@@ -7,6 +7,7 @@ import re
 # Third-party imports (Django)
 from auditlog.models import LogEntry
 from django.contrib.contenttypes.fields import GenericForeignKey
+from django.db.models import FileField
 from django.template.defaultfilters import stringfilter
 from django.utils.encoding import smart_str
 
@@ -542,6 +543,22 @@ def history_changes_display(entry):
     for key, val in result.items():
         if isinstance(val, (list, tuple)) and len(val) >= 2 and val[0] != "__m2m__":
             result[key] = ["" if v == "None" else v for v in val]
+
+    # A file field is stored as its path inside the media folder
+    if model:
+        for field_name in changes_dict:
+            try:
+                field = model._meta.get_field(field_name)
+            except FieldDoesNotExist:
+                continue
+            if not isinstance(field, FileField):
+                continue
+            key = str(getattr(field, "verbose_name", field_name))
+            val = result.get(key)
+            if isinstance(val, (list, tuple)) and len(val) >= 2 and val[0] != "__m2m__":
+                result[key] = [
+                    v.rsplit("/", 1)[-1] if isinstance(v, str) else v for v in val
+                ]
 
     # Drop fields whose "change" isn't real - e.g. a Decimal re-saved with
     # different precision ("40199.14" -> "40199.1400000000") or "0.00" vs "0".

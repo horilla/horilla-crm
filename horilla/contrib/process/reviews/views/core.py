@@ -108,9 +108,9 @@ class ReviewProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
 
     @cached_property
     def new_button(self):
-        """Primary: edit review process (opens modal)."""
+        """Primary: add a review rule (opens modal)."""
 
-        if not self.request.user.has_perm("reviews.change_reviewprocess"):
+        if not self.request.user.has_perm("reviews.add_reviewprocess"):
             return None
         pk = self.request.GET.get("pk")
         if not pk:
@@ -131,7 +131,7 @@ class ReviewProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
 
     @cached_property
     def second_button(self):
-        """Secondary: add or edit review rule (opens modal)."""
+        """Secondary: edit the review process (opens modal)."""
 
         if not self.request.user.has_perm("reviews.change_reviewprocess"):
             return None
@@ -200,10 +200,10 @@ class ReviewProcessListView(LoginRequiredMixin, HorillaListView):
         query_string = urlencode(query_params)
         attrs = {
             "hx-get": f"{{get_detail_url}}?{query_string}",
-            "hx-target": "#mainContent",
+            "hx-target": "#review-process-view",
             "hx-swap": "outerHTML",
             "hx-push-url": "true",
-            "hx-select": "#mainContent",
+            "hx-select": "#review-process-detail-view",
             "permission": "reviews.view_reviewprocess",
             "own_permission": "reviews.view_own_reviewprocess",
             "owner_field": "owner",
@@ -340,13 +340,16 @@ class ReviewProcessDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("reviews.delete_reviewrule", modal=True),
+    permission_required_or_denied("reviews.delete_reviewprocess", modal=True),
     name="dispatch",
 )
 class ReviewRuleDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete view for review rule."""
 
     model = ReviewRule
+    # ReviewRule is permission-exempt, so the generic delete_reviewrule check can
+    # never pass; the decorator above already requires delete on the review process.
+    check_delete_permission = False
 
     def get_post_delete_response(self):
         return HxTriggerResponse()
@@ -415,6 +418,12 @@ class ReviewProcessDetailView(LoginRequiredMixin, TemplateView):
                             getattr(c, "value", None),
                         )
         context["field_label_map"] = field_label_map
+        context["can_change_process"] = self.request.user.has_perm(
+            "reviews.change_reviewprocess"
+        )
+        context["can_delete_process"] = self.request.user.has_perm(
+            "reviews.delete_reviewprocess"
+        )
         return context
 
 
@@ -437,6 +446,17 @@ class ReviewRuleFormView(LoginRequiredMixin, HorillaSingleFormView):
     condition_related_name = "conditions"
     condition_order_by = ["order", "created_at"]
     condition_field_title = _("Condition")
+
+    @property
+    def permission_required(self):
+        """
+        ReviewRule is permission-exempt, so the generic form's own check would look
+        for a rule permission that doesn't exist. Rules follow the review process:
+        adding one needs add, editing one needs change.
+        """
+        if self.kwargs.get("pk"):
+            return ["reviews.change_reviewprocess"]
+        return ["reviews.add_reviewprocess"]
 
     def dispatch(self, request, *args, **kwargs):
         """

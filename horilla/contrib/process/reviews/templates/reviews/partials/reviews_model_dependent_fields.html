@@ -9,24 +9,23 @@
     <div class="relative">
         {{ form.review_fields }}
     </div>
-    {% if form.review_fields.errors %}
-        <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-            {% for error in form.review_fields.errors %}
-                {{ error }}
-            {% endfor %}
-        </div>
-    {% endif %}
+    {% error_box form.review_fields.errors %}
 </div>
 
 <div id="condition-fields-container" hx-swap-oob="true">
     <div class="flex items-center gap-2 mb-2 condition-row" data-row-id="0" id="condition-row-0">
-        <div class="grid grid-cols-{{ condition_fields|length }} gap-2 flex-1">
+        {% if "logical_operator" in condition_fields %}
+            <input type="hidden" name="logical_operator_0" value="and">
+        {% endif %}
+        <div class="flex gap-2 flex-1">
             {% for field_name in condition_fields %}
-                <div>
-                    <div id="id_{{ field_name }}_0_container">
-                        {% render_field_with_name form field_name "0" %}
+                {% if field_name != "logical_operator" %}
+                    <div id="id_{{ field_name }}_0_cell" class="flex-1 min-w-0">
+                        <div id="id_{{ field_name }}_0_container">
+                            {% render_field_with_name form field_name "0" %}
+                        </div>
                     </div>
-                </div>
+                {% endif %}
             {% endfor %}
         </div>
     </div>

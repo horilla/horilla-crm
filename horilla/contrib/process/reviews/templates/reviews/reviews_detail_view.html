@@ -8,78 +8,70 @@
 
         <div id="details-content" class="pt-2 h-[500px]">
             <div class="border border-primary-300 rounded-md mb-4">
-                <div class="px-4 pt-4 pb-2 border-b border-primary-300">
-                    <h3 class="text-sm font-semibold text-color-800 mb-3">
-                        {% trans "Entry Criteria" %}
-                    </h3>
-                    <div class="text-sm text-dark-200 mb-5">
-                        {% if entry_criteria %}
-                            <ul class="list-disc ps-4">
-                                {% for c in entry_criteria %}
-                                    <li>
-                                        {{ field_label_map|get_item:c.field|default:c.field }}
-                                        {{ c.get_operator_display }} {{ c.value_display|default:c.value }}
-                                        {% if entry_criteria|length > 1 and not forloop.last %}
-                                            ({{ c.logical_operator|upper }})
-                                        {% endif %}
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        {% else %}
-                            <p class="text-dark-200">
-                                {% trans "No entry criteria set. This review process applies to all records in the module." %}
-                            </p>
-                        {% endif %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 p-4 text-sm">
+                    <div>
+                        <h3 class="text-sm font-semibold text-color-800 mb-2">
+                            {% trans "Entry Criteria" %}
+                        </h3>
+                        <div class="text-sm text-dark-200">
+                            {% if entry_criteria %}
+                                <ul class="list-disc ps-4 space-y-1">
+                                    {% for c in entry_criteria %}
+                                        <li>
+                                            {{ field_label_map|get_item:c.field|default:c.field }}
+                                            {{ c.get_operator_display }} {{ c.value_display|default:c.value }}
+                                            {% if entry_criteria|length > 1 and not forloop.last %}
+                                                ({{ c.logical_operator|upper }})
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-dark-200">
+                                    {% trans "No entry criteria set. This review process applies to all records in the module." %}
+                                </p>
+                            {% endif %}
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4 text-sm">
-                        <div>
-                            <h3 class="text-sm font-semibold text-color-800 mb-3">
-                                {% trans "Actions" %}
-                            </h3>
-                            <div class="space-y-2">
-                                <div class="text-sm flex">
-                                    <span class="text-dark-200 font-semibold w-40">{% trans "Execute on" %}</span>
-                                    <span class="flex-1 text-dark-200"><span class="pe-2"
-                                        >:</span>{{ obj.get_execute_display }}</span>
-                                </div>
-                                <div class="text-sm flex">
-                                    <span class="text-dark-200 font-semibold w-40">{% trans "Resubmission" %}</span>
-                                    <span class="flex-1 text-dark-200"><span class="pe-2"
-                                        >:</span>{{ obj.notify_on_submission|yesno:"Yes,No" }}</span>
-                                </div>
-                                <div class="text-sm flex">
-                                    <span class="text-dark-200 font-semibold w-40">{% trans "Approval" %}</span>
-                                    <span class="flex-1 text-dark-200"><span class="pe-2"
-                                        >:</span>{{ obj.notify_on_approval|yesno:"Yes,No" }}</span>
-                                </div>
-                                <div class="text-sm flex">
-                                    <span class="text-dark-200 font-semibold w-40">{% trans "Rejection" %}</span>
-                                    <span class="flex-1 text-dark-200"><span class="pe-2"
-                                        >:</span>{{ obj.notify_on_rejection|yesno:"Yes,No" }}</span>
-                                </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-color-800 mb-2">
+                            {% trans "Fields to Review" %}
+                        </h3>
+                        {% if obj.review_fields %}
+                            <div class="flex flex-wrap gap-1.5">
+                                {% for f in obj.review_fields %}
+                                    <span class="px-2 py-0.5 rounded bg-primary-100 text-primary-600 text-xs font-medium">
+                                        {{ field_label_map|get_item:f|default:f }}
+                                    </span>
+                                {% endfor %}
                             </div>
-                        </div>
+                        {% else %}
+                            <span class="text-dark-200">-</span>
+                        {% endif %}
+                    </div>
+                </div>
 
+                <div class="border-t border-primary-300 px-4 py-3 text-sm">
+                    <h3 class="text-sm font-semibold text-color-800 mb-2">
+                        {% trans "Actions" %}
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-2">
                         <div>
-                            <h3 class="text-sm font-semibold text-color-800 mb-3">
-                                {% trans "Fields to Review" %}
-                            </h3>
-                            <div class="text-sm flex">
-                                <span class="text-dark-200 font-semibold w-40">{% trans "Fields" %}</span>
-                                <span class="flex-1 text-dark-200">
-                                    <span class="pe-2">:</span>
-                                    {% if obj.review_fields %}
-                                        {% for f in obj.review_fields %}
-                                            {% if not forloop.first %},
-                                            {% endif %}
-                                            {{ field_label_map|get_item:f|default:f }}
-                                        {% endfor %}
-                                    {% else %}
-                                        -
-                                    {% endif %}
-                                </span>
-                            </div>
+                            <span class="block text-xs text-dark-200">{% trans "Execute on" %}</span>
+                            <span class="font-semibold text-color-800">{{ obj.get_execute_display }}</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-dark-200">{% trans "Resubmission" %}</span>
+                            <span class="font-semibold text-color-800">{{ obj.notify_on_submission|yesno:"Yes,No" }}</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-dark-200">{% trans "Approval" %}</span>
+                            <span class="font-semibold text-color-800">{{ obj.notify_on_approval|yesno:"Yes,No" }}</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-dark-200">{% trans "Rejection" %}</span>
+                            <span class="font-semibold text-color-800">{{ obj.notify_on_rejection|yesno:"Yes,No" }}</span>
                         </div>
                     </div>
                 </div>
@@ -109,7 +101,9 @@
                                     </div>
 
                                     <div class="flex items-center gap-4">
+                                        {% if can_change_process or can_delete_process %}
                                         <div class="flex tablebtn" onclick="event.stopPropagation()">
+                                            {% if can_change_process %}
                                             <button
                                                 type="button"
                                                 class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
@@ -126,6 +120,8 @@
                                                     width="16"
                                                 >
                                             </button>
+                                            {% endif %}
+                                            {% if can_delete_process %}
                                             <button
                                                 type="button"
                                                 class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
@@ -142,7 +138,9 @@
                                                     width="16"
                                                 >
                                             </button>
+                                            {% endif %}
                                         </div>
+                                        {% endif %}
                                         <svg
                                             class="w-5 transform transition-transform"
                                             xmlns="http://www.w3.org/2000/svg"
@@ -165,30 +163,11 @@
                                             <div class="text-sm flex">
                                                 <span
                                                     class="text-dark-200 font-semibold w-40"
-                                                >{% trans "Conditions" %}</span>
-                                                <span class="flex-1 text-dark-200">
-                                                    <span class="pe-2">:</span>
-                                                    {% if rule.rule_criteria %}
-                                                        {% for c in rule.rule_criteria %}
-                                                            {{ field_label_map|get_item:c.field|default:c.field }}
-                                                            {{ c.get_operator_display }}
-                                                            {{ c.value_display|default:c.value }}{% if rule.rule_criteria|length > 1 and not forloop.last %}
-                                                                ({{ c.logical_operator|upper }})
-                                                            {% endif %}
-                                                        {% endfor %}
-                                                    {% else %}
-                                                        -
-                                                    {% endif %}
-                                                </span>
-                                            </div>
-                                            <div class="text-sm flex">
-                                                <span
-                                                    class="text-dark-200 font-semibold w-40"
                                                 >{% trans "Approver Type" %}</span>
                                                 <span class="flex-1 text-dark-200"><span class="pe-2"
                                                     >:</span>{{ rule.get_approver_type_display }}</span>
                                             </div>
-                                            <div class="text-sm flex md:col-span-2">
+                                            <div class="text-sm flex">
                                                 <span
                                                     class="text-dark-200 font-semibold w-40"
                                                 >{% trans "Approver" %}</span>
@@ -211,6 +190,25 @@
                                                         {% else %}
                                                             -
                                                         {% endif %}
+                                                    {% endif %}
+                                                </span>
+                                            </div>
+                                            <div class="text-sm flex md:col-span-2">
+                                                <span
+                                                    class="text-dark-200 font-semibold w-40"
+                                                >{% trans "Conditions" %}</span>
+                                                <span class="flex-1 text-dark-200">
+                                                    <span class="pe-2">:</span>
+                                                    {% if rule.rule_criteria %}
+                                                        {% for c in rule.rule_criteria %}
+                                                            {{ field_label_map|get_item:c.field|default:c.field }}
+                                                            {{ c.get_operator_display }}
+                                                            {{ c.value_display|default:c.value }}{% if rule.rule_criteria|length > 1 and not forloop.last %}
+                                                                ({{ c.logical_operator|upper }})
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    {% else %}
+                                                        -
                                                     {% endif %}
                                                 </span>
                                             </div>

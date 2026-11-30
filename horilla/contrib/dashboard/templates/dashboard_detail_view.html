@@ -32,7 +32,7 @@
                                     data-component-id="{{ component.id }}"
                                 >
                                     <div
-                                        class="edit-drag-handle hidden absolute start-2 top-2 cursor-grab text-gray-400 z-20"
+                                        class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                         title="{% trans 'Drag to reorder' %}"
                                     >
                                         <i class="fa-solid fa-grip-vertical"></i>
@@ -70,19 +70,26 @@
                                     data-component-id="{{ component.id }}"
                                 >
                                     {# overflow-visible on chart cards so ECharts tooltips are not clipped; tables keep overflow hidden via inner wrapper if needed #}
-                                    <div class="h-full shadow-sm bg-white rounded-lg z-0 p-4 relative {% if component.component_type == 'chart' %}overflow-visible{% else %}overflow overflow-hidden{% endif %}">
+                                    <div class="h-full shadow-sm bg-white rounded-lg p-4 relative {% if component.component_type == 'chart' %}overflow-visible{% else %}overflow overflow-hidden{% endif %}">
                                         <div
-                                            class="edit-drag-handle hidden absolute start-2 top-2 cursor-grab text-gray-400 z-20"
+                                            class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                             title="{% trans 'Drag to reorder' %}"
                                         >
                                             <i class="fa-solid fa-grip-vertical"></i>
                                         </div>
                                         <div class="flex items-center justify-between mb-3">
-                                            <h3 class="text-md font-semibold">{{ component.name }}</h3>
+                                            <div>
+                                                <h3 class="text-md font-semibold">{{ component.name }}</h3>
+                                                {% if component.description %}
+                                                    <p class="text-xs text-gray-500">{{ component.description }}</p>
+                                                {% endif %}
+                                            </div>
                                             {% has_perm "dashboard.change_dashboard" as can_change_dashboard %}
+                                            {% has_perm "dashboard.change_own_dashboard" as can_change_own_dashboard %}
                                             {% has_perm "dashboard.delete_dashboard" as can_delete_dashboard %}
-                                            {% if component.component_type == 'chart' or component.component_type == 'table_data' and can_change_dashboard or component.component_type == 'table_data' and instance.dashboard_owner == request.user or component.component_type == 'table_data' and can_delete_dashboard %}
-                                                <div class="relative dropdown-wrapper z-[10]">
+                                            {% has_perm "dashboard.delete_own_dashboard" as can_delete_own_dashboard %}
+                                            {% if component.component_type == 'chart' or component.component_type == 'table_data' and can_change_dashboard or component.component_type == 'table_data' and can_change_own_dashboard and instance.dashboard_owner == request.user or component.component_type == 'table_data' and can_delete_dashboard or component.component_type == 'table_data' and can_delete_own_dashboard and instance.dashboard_owner == request.user %}
+                                                <div class="relative dropdown-wrapper z-[5]">
                                                     <button
                                                         id="dropdownbtn-{{ component.id }}"
                                                         type="button"
@@ -119,7 +126,8 @@
 
                                                             <!-- Edit/Update option - for chart and table components -->
                                                             {% has_perm "dashboard.change_dashboard" as can_change_dashboard %}
-                                                            {% if can_change_dashboard or instance.dashboard_owner == request.user %}
+                                                            {% has_perm "dashboard.change_own_dashboard" as can_change_own_dashboard %}
+                                                            {% if can_change_dashboard or can_change_own_dashboard and instance.dashboard_owner == request.user %}
                                                                 {% if component.component_type == 'chart' or component.component_type == 'table_data' %}
                                                                     {% if not component.reports %}
                                                                         <li>
@@ -151,8 +159,7 @@
                                                                 </li>
                                                             {% endif %}
 
-                                                            {% has_perm "dashboard.delete_dashboard" as can_delete_dashboard %}
-                                                            {% if can_delete_dashboard %}
+                                                            {% if can_delete_dashboard or can_delete_own_dashboard and instance.dashboard_owner == request.user %}
                                                                 <li>
                                                                     <a
                                                                         href="#"

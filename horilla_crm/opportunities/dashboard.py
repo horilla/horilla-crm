@@ -23,6 +23,8 @@ from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
+from horilla_crm.funnel import stage_reach_counts
+
 from .models import Opportunity
 
 logger = logging.getLogger(__name__)
@@ -195,14 +197,8 @@ def _open_stage_filter():
 
 
 def create_pipeline_by_stage_chart(self, queryset, model_info):
-    """Deal value at every stage, in stage order, ending with closed won and lost."""
-    rows = [
-        row
-        for row in queryset.values("stage", "stage__name")
-        .annotate(total=Sum("amount"), stage_order=Min("stage__order"))
-        .order_by("stage_order", "stage")
-        if row["total"]
-    ]
+    """Deals that reached each stage, in stage order, ending with closed won and lost."""
+    rows = [r for r in stage_reach_counts(queryset, "stage") if r["count"]]
     if not rows:
         return None
     section = get_section_info_for_model(queryset.model)
@@ -210,8 +206,8 @@ def create_pipeline_by_stage_chart(self, queryset, model_info):
         "title": _("Deals by Stage"),
         "type": "funnel",
         "data": {
-            "labels": [row["stage__name"] or _("No stage") for row in rows],
-            "data": [float(row["total"]) for row in rows],
+            "labels": [row["name"] for row in rows],
+            "data": [row["count"] for row in rows],
             "urls": [
                 f"{section['url']}?"
                 + urlencode(
@@ -220,7 +216,7 @@ def create_pipeline_by_stage_chart(self, queryset, model_info):
                         "apply_filter": "true",
                         "field": "stage",
                         "operator": "exact",
-                        "value": row["stage"] or "",
+                        "value": sorted(row["ids"])[0],
                     }
                 )
                 for row in rows
@@ -278,7 +274,7 @@ def _stage_ids(model_class, stage_type):
 
 
 def opportunity_kpi_cards(generator, model_info):
-    """Open pipeline, won revenue and deals about to close."""
+    """Number of open deals and of won deals."""
     model_class = model_info["model"]
     qs = generator.get_queryset(model_class)
     section_info = get_section_info_for_model(model_class)
@@ -286,10 +282,8 @@ def opportunity_kpi_cards(generator, model_info):
     base = {"url": section_info["url"], "section": section_info["section"]}
     return [
         {
-            "title": _("Open Pipeline"),
-            "value": format_compact_number(
-                open_qs.aggregate(total=Sum("amount"))["total"]
-            ),
+            "title": _("Open Deals"),
+            "value": format_compact_number(open_qs.count()),
             "type": "text",
             "icon": "fa-filter-circle-dollar",
             "color": "purple",
@@ -299,12 +293,8 @@ def opportunity_kpi_cards(generator, model_info):
             ),
         },
         {
-            "title": _("Won Revenue"),
-            "value": format_compact_number(
-                qs.filter(stage__stage_type="won").aggregate(total=Sum("amount"))[
-                    "total"
-                ]
-            ),
+            "title": _("Won Deals"),
+            "value": format_compact_number(qs.filter(stage__stage_type="won").count()),
             "type": "text",
             "icon": "fa-trophy",
             "color": "green",

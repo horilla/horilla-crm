@@ -176,17 +176,6 @@ class Dashboard(HorillaCoreModel):
             context={"instance": self},
         )
 
-    def can_add_component(self, user):
-        """Whether `user` may add a component to this dashboard.
-
-        `add_dashboardcomponent` allows any dashboard; `add_own_dashboardcomponent`
-        only dashboards the user owns.
-        """
-        return user.has_perm("dashboard.add_dashboardcomponent") or (
-            user.has_perm("dashboard.add_own_dashboardcomponent")
-            and self.dashboard_owner == user
-        )
-
     def is_default_col(self):
         """Return rendered HTML indicating whether this dashboard is the default."""
 
@@ -222,8 +211,14 @@ class Dashboard(HorillaCoreModel):
             return None
 
 
+@permission_exempt_model
 class DashboardComponent(HorillaCoreModel):
-    """Individual components within a dashboard"""
+    """Individual components within a dashboard.
+
+    Permission-exempt: a component follows the permissions of its dashboard
+    (see `Dashboard.can_change`), so it has no add/change/delete permissions of
+    its own to assign.
+    """
 
     COMPONENT_TYPES = [
         ("chart", _("Charts")),
@@ -255,6 +250,12 @@ class DashboardComponent(HorillaCoreModel):
         verbose_name=_("Dashboard"),
     )
     name = models.CharField(max_length=255, verbose_name=_("Component Name"))
+    description = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True,
+        verbose_name=_("Description"),
+    )
     component_type = models.CharField(
         max_length=50,
         choices=COMPONENT_TYPES,

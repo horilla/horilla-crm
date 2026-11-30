@@ -10,6 +10,7 @@ from django.contrib import messages
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
+from horilla.contrib.generics.forms import HorillaSelect
 from horilla.contrib.generics.forms.form_class_mixin import WIDGET_INPUT_CSS_CLASS_NO_PR
 from horilla.contrib.generics.views import (
     HorillaListView,
@@ -17,7 +18,11 @@ from horilla.contrib.generics.views import (
     HorillaSingleFormView,
 )
 from horilla.contrib.reports.models import Report
+from horilla.contrib.reports.views.toolkit.report_helper import (
+    user_can_add_report_to_dashboard,
+)
 from horilla.contrib.utils.middlewares import get_active_company
+from horilla.core.exceptions import PermissionDenied
 from horilla.db import transaction
 from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse, reverse_lazy
@@ -39,6 +44,11 @@ from ..models import (
     Dashboard,
     DashboardComponent,
     DefaultHomeLayoutOrder,
+)
+from ..utils import (
+    user_can_add_component,
+    user_can_change_dashboard,
+    user_can_delete_dashboard,
 )
 from .dashboard_helper import get_table_data
 
@@ -143,7 +153,7 @@ class DashboardComponentFormView(LoginRequiredMixin, HorillaSingleFormView):
         "component_owner",
         "reports",
     ]
-    full_width_fields = ["name"]
+    full_width_fields = ["name", "description"]
     save_and_new = False
 
     def get_initial(self):
@@ -221,31 +231,28 @@ class DashboardComponentFormView(LoginRequiredMixin, HorillaSingleFormView):
 
         return final_url
 
-    def get(self, request, *args, **kwargs):
+    def has_permission(self):
+        """
+        Components follow their dashboard's permissions: adding needs the right to
+        add to the dashboard the component goes on (add_dashboard, or
+        add_own_dashboard on one's own), editing needs the right to change the
+        component's own dashboard.
+        """
+        user = self.request.user
+        if getattr(user, "is_superuser", False):
+            return True
         component_id = self.kwargs.get("pk")
-        if not component_id:
-            # Create: the component add / add own permission is already enforced by
-            # the generic form; here make sure the target dashboard is allowed too.
-            if self._can_add_to_requested_dashboard():
-                return super().get(request, *args, **kwargs)
-            return render(request, "403.html")
-
-        if request.user.has_perm("dashboard.change_dashboard") or request.user.has_perm(
-            "dashboard.add_dashboard"
-        ):
-            return super().get(request, *args, **kwargs)
-
-        component = get_object_or_404(DashboardComponent, pk=component_id)
-        if component.component_owner == request.user:
-            return super().get(request, *args, **kwargs)
-
-        return render(request, "403.html")
-
-    def post(self, request, *args, **kwargs):
-        """Block creating a component on a dashboard the user may not add to."""
-        if not self.kwargs.get("pk") and not self._can_add_to_requested_dashboard():
-            return render(request, "403.html")
-        return super().post(request, *args, **kwargs)
+        if component_id:
+            component = (
+                DashboardComponent.objects.filter(pk=component_id)
+                .select_related("dashboard")
+                .first()
+            )
+            # a missing component is left to the view's own "not found" handling
+            return component is None or user_can_change_dashboard(
+                user, component.dashboard
+            )
+        return self._can_add_to_requested_dashboard()
 
     def _can_add_to_requested_dashboard(self):
         """Every dashboard id sent (URL and body) must allow adding a component."""
@@ -264,7 +271,9 @@ class DashboardComponentFormView(LoginRequiredMixin, HorillaSingleFormView):
                 dashboard = Dashboard.objects.filter(pk=dashboard_id).first()
             except (TypeError, ValueError):
                 return False
-            if not dashboard or not dashboard.can_add_component(self.request.user):
+            if not dashboard or not user_can_add_component(
+                self.request.user, dashboard
+            ):
                 return False
         return True
 
@@ -284,6 +293,17 @@ class ComponentDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """View to handle deletion of dashboard components."""
 
     model = DashboardComponent
+    check_delete_permission = False
+
+    def get_object(self, queryset=None):
+        """Only someone who may delete the component's dashboard may delete it."""
+        obj = super().get_object(queryset)
+        user = self.request.user
+        if not (user.is_superuser or user_can_delete_dashboard(user, obj.dashboard)):
+            raise PermissionDenied(
+                _("You don't have permission to delete this component.")
+            )
+        return obj
 
     def get_post_delete_response(self):
         return HxTriggerResponse()
@@ -349,27 +369,26 @@ class AddToDashboardForm(LoginRequiredMixin, HorillaSingleFormView):
             )
         return None
 
-    def get(self, request, *args, **kwargs):
-        try:
-            component_id = self.kwargs.get("component_id")
-            if request.user.has_perm(
-                "dashboard.change_dashboard"
-            ) or request.user.has_perm("dashboard.add_dashboard"):
-                return super().get(request, *args, **kwargs)
-
-            if component_id:
-                dashboard = get_object_or_404(Dashboard, pk=component_id)
-                if dashboard.dashboard_owner == request.user:
-                    return super().get(request, *args, **kwargs)
-        except Exception as e:
-            messages.error(request, e)
-            return ScriptResponse(reload=True, msgs=True)
-
-        return render(request, "403.html")
+    def has_permission(self):
+        """Moving a component needs the right to change the dashboard it is on."""
+        user = self.request.user
+        if getattr(user, "is_superuser", False):
+            return True
+        component = (
+            DashboardComponent.objects.filter(pk=self.kwargs.get("component_id"))
+            .select_related("dashboard")
+            .first()
+        )
+        return component is not None and user_can_change_dashboard(
+            user, component.dashboard
+        )
 
     def form_valid(self, form):
         target_dashboard = form.cleaned_data["dashboard"]
         component_id = self.kwargs.get("component_id")
+
+        if not user_can_change_dashboard(self.request.user, target_dashboard):
+            return render(self.request, "403.html")
 
         try:
             original = DashboardComponent.objects.get(pk=component_id)
@@ -429,22 +448,13 @@ class ReportToDashboardForm(LoginRequiredMixin, HorillaSingleFormView):
             initial["reports"] = report_id
         return initial
 
-    def get(self, request, *args, **kwargs):
-        """Check change_dashboard/add_dashboard or dashboard ownership; then show form or 403."""
-        component_id = self.kwargs.get("component_id")
-        if (
-            getattr(request.user, "is_superuser", False)
-            or request.user.has_perm("dashboard.change_dashboard")
-            or request.user.has_perm("dashboard.add_dashboard")
-        ):
-            return super().get(request, *args, **kwargs)
-
-        if component_id:
-            dashboard = get_object_or_404(Dashboard, pk=component_id)
-            if dashboard.dashboard_owner == request.user:
-                return super().get(request, *args, **kwargs)
-
-        return render(request, "403.html")
+    def has_permission(self):
+        """
+        Adding a report to a dashboard changes the dashboard, not the report: anyone
+        who may change a dashboard may do it. The form lists only the user's own
+        dashboards unless they are a superuser, and the pick is checked on save.
+        """
+        return user_can_add_report_to_dashboard(self.request.user)
 
     def get_form(self, form_class=None):
         """Add widget attrs and restrict dashboard queryset for non-superusers."""
@@ -472,6 +482,8 @@ class ReportToDashboardForm(LoginRequiredMixin, HorillaSingleFormView):
         Create a new DashboardComponent entry using the report.
         """
         selected_dashboard = form.cleaned_data["dashboard"]
+        if not user_can_change_dashboard(self.request.user, selected_dashboard):
+            return render(self.request, "403.html")
         report_id = self.request.GET.get("report_id")
         component_type = (
             "table_data"
@@ -539,10 +551,21 @@ class _ChartViewDashboardPickForm(forms.Form):
             }
         ),
     )
+    description = forms.CharField(
+        max_length=255,
+        label=_("Description"),
+        required=False,
+        widget=forms.TextInput(
+            attrs={
+                "class": WIDGET_INPUT_CSS_CLASS_NO_PR,
+                "placeholder": _("Enter a short description"),
+            }
+        ),
+    )
     dashboard = forms.ModelChoiceField(
         queryset=Dashboard.objects.filter(is_active=True),
         label=_("Dashboard"),
-        widget=forms.Select(attrs={"class": "js-example-basic-single"}),
+        widget=HorillaSelect(attrs={"class": "js-example-basic-single"}),
     )
 
     def __init__(self, *args, user=None, **kwargs):
@@ -583,10 +606,11 @@ class ChartViewToDashboardForm(LoginRequiredMixin, FormView):
     view_id = "chart-view-to-dashboard"
 
     def dispatch(self, request, *args, **kwargs):
-        """Require dashboard add/change permission or superuser before dispatch."""
+        """Require a dashboard change permission or superuser before dispatch."""
         if not getattr(request.user, "is_superuser", False) and not (
-            request.user.has_perm("dashboard.change_dashboard")
-            or request.user.has_perm("dashboard.add_dashboard")
+            request.user.has_any_perms(
+                ["dashboard.change_dashboard", "dashboard.change_own_dashboard"]
+            )
         ):
             return render(request, "403.html", {"modal": True})
         return super().dispatch(request, *args, **kwargs)
@@ -611,7 +635,7 @@ class ChartViewToDashboardForm(LoginRequiredMixin, FormView):
                 "header": True,
                 "modal_height": False,
                 "modal_height_class": None,
-                "full_width_fields": ["name", "dashboard"],
+                "full_width_fields": ["name", "description", "dashboard"],
                 "condition_fields": [],
                 "field_permissions": {},
                 "duplicate_mode": False,
@@ -657,6 +681,8 @@ class ChartViewToDashboardForm(LoginRequiredMixin, FormView):
             chart_type = "column"
 
         selected_dashboard = form.cleaned_data["dashboard"]
+        if not user_can_change_dashboard(self.request.user, selected_dashboard):
+            return render(self.request, "403.html")
         name = (form.cleaned_data.get("name") or "").strip()
         if not name:
             messages.error(self.request, _("Please enter a component name."))
@@ -665,6 +691,7 @@ class ChartViewToDashboardForm(LoginRequiredMixin, FormView):
         DashboardComponent.objects.create(
             dashboard=selected_dashboard,
             name=name[:255],
+            description=(form.cleaned_data.get("description") or "").strip() or None,
             component_type="chart",
             chart_type=chart_type,
             reports=None,
@@ -680,7 +707,10 @@ class ChartViewToDashboardForm(LoginRequiredMixin, FormView):
 
 
 @method_decorator(
-    permission_required_or_denied("dashboard.change_dashboard"), name="dispatch"
+    permission_required_or_denied(
+        ["dashboard.change_dashboard", "dashboard.change_own_dashboard"]
+    ),
+    name="dispatch",
 )
 class ReorderComponentsView(LoginRequiredMixin, View):
     """

@@ -80,7 +80,7 @@
                 {% else %}
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <p class="text-gray-600{% if is_default_home %} mb-0{% endif %}">
-                            {% trans "Get started by creating your first dashboard or explore the overview below." %}
+                            {% trans "Here's your business at a glance. Track your leads, manage relationships, and stay on top of your sales performance." %}
                         </p>
                         {% if is_default_home %}{% include "home/onboarding.html" with part="link" %}{% endif %}
                     </div>
@@ -98,7 +98,7 @@
                                 data-id="default-kpi-{{ kpi.order }}"
                             >
                                 <div
-                                    class="edit-drag-handle hidden absolute start-2 top-2 cursor-grab text-gray-400 z-20"
+                                    class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                     title="{% trans 'Drag to reorder' %}"
                                 >
                                     <i class="fa-solid fa-grip-vertical"></i>
@@ -155,7 +155,7 @@
                             data-id="default-chart-{{ block.chart_index }}"
                         >
                             <div
-                                class="edit-drag-handle hidden absolute start-2 top-2 cursor-grab text-gray-400 z-20"
+                                class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                 title="{% trans 'Drag to reorder' %}"
                             >
                                 <i class="fa-solid fa-grip-vertical"></i>
@@ -186,7 +186,7 @@
                             data-id="default-table-{{ block.table_index }}"
                         >
                             <div
-                                class="edit-drag-handle hidden absolute start-2 top-2 cursor-grab text-gray-400 z-20"
+                                class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                 title="{% trans 'Drag to reorder' %}"
                             >
                                 <i class="fa-solid fa-grip-vertical"></i>
@@ -240,7 +240,7 @@
                                         data-component-id="{{ component.id }}"
                                     >
                                         <div
-                                            class="edit-drag-handle hidden absolute start-2 top-2 cursor-grab text-gray-400 z-20"
+                                            class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                             title="{% trans 'Drag to reorder' %}"
                                         >
                                             <i class="fa-solid fa-grip-vertical"></i>
@@ -277,15 +277,20 @@
                                         class="col-span-6 dashboard-component-card"
                                         data-component-id="{{ component.id }}"
                                     >
-                                        <div class="shadow-sm bg-white rounded-lg z-0 p-4 relative {% if component.component_type == 'chart' %}overflow-visible{% else %}overflow overflow-hidden{% endif %}">
+                                        <div class="shadow-sm bg-white rounded-lg p-4 relative {% if component.component_type == 'chart' %}overflow-visible{% else %}overflow overflow-hidden{% endif %}">
                                             <div
-                                                class="edit-drag-handle hidden absolute start-2 top-2 cursor-grab text-gray-400 z-20"
+                                                class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                                 title="{% trans 'Drag to reorder' %}"
                                             >
                                                 <i class="fa-solid fa-grip-vertical"></i>
                                             </div>
                                             <div class="flex items-center justify-between mb-3">
-                                                <h3 class="text-md font-semibold">{{ component.name }}</h3>
+                                                <div>
+                                                    <h3 class="text-md font-semibold">{{ component.name }}</h3>
+                                                    {% if component.description %}
+                                                        <p class="text-xs text-gray-500">{{ component.description }}</p>
+                                                    {% endif %}
+                                                </div>
                                             </div>
                                             {% if component.component_type == 'chart' %}
                                                 <div

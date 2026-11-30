@@ -54,7 +54,11 @@
                     <ul>
                         <li>Create multiple dashboards.</li>
                         <li>Give each dashboard a name and a description.</li>
-                        <li>Select a default dashboard.</li>
+                        <li>
+                            Turn on <strong>Is Default</strong> to show a dashboard on your Home page. Only one
+                            dashboard can be the default, and turning it on for one turns it off for the current
+                            default. Turn it off to go back to the standard home page.
+                        </li>
                         <li>Assign a dashboard owner, with view-only or edit permissions.</li>
                         <li>Navigate from the list into a dashboard's detail view.</li>
                     </ul>
@@ -94,6 +98,10 @@
                         <li>Mark any dashboard or folder as a favourite.</li>
                         <li>Favourites are available for quick access in the sidebar.</li>
                         <li>Star icons act as visual favourite indicators.</li>
+                        <li>
+                            Clicking the star, or the <strong>Is Default</strong> switch, updates only that row, so the
+                            list does not reload.
+                        </li>
                     </ul>
 
                     <h3 id="dashboard-detail-view">1.4 Dashboard Detail View &amp; Interaction</h3>
@@ -143,6 +151,10 @@
                     <h4 id="component-configuration">Component configuration fields</h4>
                     <ul>
                         <li><strong>Component Name</strong></li>
+                        <li>
+                            <strong>Description</strong> (optional): shown in small grey text under the component title
+                            on the dashboard and on the Home page. KPIs do not offer it.
+                        </li>
                         <li><strong>Module Selection</strong></li>
                         <li><strong>Component Type</strong></li>
                         <li><strong>Metric Field Selection:</strong> Count, Sum, Average, Min, Max</li>
@@ -153,6 +165,17 @@
                         <li><strong>KPI Icon</strong></li>
                         <li><strong>Condition-Based Filtering</strong></li>
                     </ul>
+                    <p>
+                        A component needs a module, at least one condition, a grouping field for a chart (a second one
+                        for stacked, radar, heatmap and sankey charts) and the columns for a table. KPIs need neither a
+                        grouping nor columns. Required fields carry a red star, and the errors are listed in a summary
+                        with links to each field.
+                    </p>
+                    <p>
+                        Components follow the permissions of the dashboard they sit on: adding, editing, moving or
+                        deleting a component needs the matching dashboard permission, or the own-record permission on
+                        your own dashboard. Folder lists show only the folders, dashboards and reports you may view.
+                    </p>
 
                     <h3 id="component-preview">1.6 Component Preview &amp; Management</h3>
                     <p><strong>Purpose:</strong> preview and manage dashboard components.</p>
@@ -235,7 +258,7 @@
                     </figure>
                     <ul>
                         <li>
-                            The system default home page shows Open Pipeline, Won Revenue, Overdue Tasks, Meetings Today
+                            The home page tiles count only the records you may view. The system default home page shows Open Deals, Won Deals, Overdue Tasks, Meetings Today
                             and New Leads, then the stage funnel, won revenue by month, deals closing soon, open tasks
                             and tasks due this week.
                         </li>

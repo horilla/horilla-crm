@@ -7,7 +7,7 @@ import logging
 # Third-party imports (Django)
 from django import forms
 
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 
 # First party imports (Horilla)
 from horilla.urls import reverse_lazy
@@ -15,6 +15,7 @@ from horilla.utils.translation import gettext_lazy as _
 
 from .field_choice_helpers import (
     add_current_metric_choice,
+    filter_company_column,
     get_displayable_field_choices,
     get_metric_choices,
 )
@@ -47,6 +48,18 @@ class DashboardForm(HorillaModelForm):
         model = Dashboard
         fields = "__all__"
         exclude = ["favourited_by"]
+        widgets = {
+            # The Yes/No toggle shows "data_help" as its hint, not help_text.
+            "is_default": forms.CheckboxInput(
+                attrs={
+                    "data_help": _(
+                        "Turn this on to show the dashboard on your Home page. Only "
+                        "one dashboard can be the default, so your current default is "
+                        "turned off."
+                    )
+                }
+            ),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -55,6 +68,16 @@ class DashboardForm(HorillaModelForm):
             if self.request.user.is_superuser
             else DashboardFolder.objects.filter(folder_owner=self.request.user)
         )
+
+
+# Chart types drawn from two groupings, so they also need a secondary one.
+TWO_GROUP_CHART_TYPES = (
+    "stacked_vertical",
+    "stacked_horizontal",
+    "radar",
+    "heatmap",
+    "sankey",
+)
 
 
 class DashboardCreateForm(HorillaModelForm):
@@ -72,6 +95,7 @@ class DashboardCreateForm(HorillaModelForm):
 
     field_order = [
         "name",
+        "description",
         "component_type",
         "chart_type",
         "module",
@@ -93,10 +117,13 @@ class DashboardCreateForm(HorillaModelForm):
         model = DashboardComponent
         fields = "__all__"
         widgets = {
-            "component_type": forms.Select(
+            "component_type": HorillaSelect(
                 attrs={
                     "id": "id_component_type",
                 }
+            ),
+            "description": forms.TextInput(
+                attrs={"placeholder": _("Enter a short description")}
             ),
         }
 
@@ -121,6 +148,11 @@ class DashboardCreateForm(HorillaModelForm):
         # Get model_name after base class initialization
         model_name = getattr(self, "model_name", None)
 
+        # The model allows a blank module (report-based components), but a
+        # component built in this form has nothing to show without one.
+        if "module" in self.fields:
+            self.fields["module"].required = True
+
         if "module" in self.fields and request and hasattr(request, "user"):
             user = request.user
             allowed_modules = []
@@ -137,7 +169,7 @@ class DashboardCreateForm(HorillaModelForm):
                     allowed_modules.append((module_key, label))
 
             if not self.instance_obj or not self.instance_obj.pk:
-                self.fields["module"].choices = [("", "---------")] + allowed_modules
+                self.fields["module"].choices = allowed_modules
                 self.fields["module"].initial = ""
             else:
                 self.fields["module"].choices = allowed_modules
@@ -214,6 +246,10 @@ class DashboardCreateForm(HorillaModelForm):
             if chart_type not in two_group_chart_types:
                 hide_fields(["secondary_grouping"], nullify=nullify_values)
 
+        if component_type == "kpi":
+            # A KPI tile has no room for a subtitle.
+            hide_fields(["description"])
+
         if component_type != "kpi":
             hide_fields(["icon", "metric_type"], nullify=nullify_values)
         else:
@@ -248,9 +284,8 @@ class DashboardCreateForm(HorillaModelForm):
                     choices=metric_choices,
                     required=False,
                     initial=current_metric or "count",
-                    widget=forms.Select(
+                    widget=HorillaSelect(
                         attrs={
-                            "class": "js-example-basic-single headselect",
                             "id": "id_metric_type",
                             "name": "metric_type",
                         }
@@ -292,9 +327,8 @@ class DashboardCreateForm(HorillaModelForm):
                     choices=y_metric_choices,
                     required=False,
                     initial=current_y_metric or "count",
-                    widget=forms.Select(
+                    widget=HorillaSelect(
                         attrs={
-                            "class": "js-example-basic-single headselect",
                             "id": "id_y_axis_metric_type",
                             "name": "y_axis_metric_type",
                         }
@@ -340,10 +374,7 @@ class DashboardCreateForm(HorillaModelForm):
                         model = get_model_by_name(instance_model_name)
 
                         if model:
-                            column_choices = get_displayable_field_choices(model)
-                            column_choices.extend(
-                                self.get_extra_choices(model, "detail")
-                            )
+                            column_choices = self._column_choices(model, columns_list)
 
                             # Recreate the field with choices
                             if self.request.method == "GET":
@@ -414,6 +445,39 @@ class DashboardCreateForm(HorillaModelForm):
             if module_value:
                 self._initialize_select_fields_for_edit(module_value)
 
+        self._require_fields_for_component_type(component_type)
+
+    def _require_fields_for_component_type(self, component_type):
+        """Mark the fields this component type cannot work without as required.
+
+        Runs last, because earlier steps rebuild some of these fields with
+        ``required=False``. A field hidden for the chosen type is skipped.
+        """
+        needed = []
+        if component_type == "chart":
+            needed.append("grouping_field")
+            chart_type = (
+                (self.data.get("chart_type") if self.is_bound else None)
+                or self.request.GET.get("chart_type")
+                or getattr(self.instance_obj, "chart_type", None)
+                or ""
+            )
+            if chart_type in TWO_GROUP_CHART_TYPES:
+                needed.append("secondary_grouping")
+        elif component_type == "table_data":
+            needed.append("columns")
+
+        for name in needed:
+            field = self.fields.get(name)
+            if field is not None and not field.widget.is_hidden:
+                field.required = True
+
+    def _column_choices(self, model, selected=()):
+        """Table column choices for ``model``, as the list views would show them."""
+        choices = get_displayable_field_choices(model)
+        choices.extend(self.get_extra_choices(model, "detail"))
+        return filter_company_column(choices, self.request, selected)
+
     def _resolve_current_model(self):
         """Model the component form currently points at, or None.
 
@@ -461,8 +525,10 @@ class DashboardCreateForm(HorillaModelForm):
                 and component_type == "table_data"
                 and not isinstance(self.fields["columns"], forms.MultipleChoiceField)
             ):
-                column_choices = get_displayable_field_choices(model)
-                column_choices.extend(self.get_extra_choices(model, "detail"))
+                saved = self.data.getlist("columns") if self.is_bound else []
+                if not saved:
+                    saved = getattr(self.instance_obj, "get_columns_list", None) or []
+                column_choices = self._column_choices(model, saved)
                 self.fields["columns"] = forms.MultipleChoiceField(
                     choices=column_choices,
                     required=False,
@@ -490,12 +556,11 @@ class DashboardCreateForm(HorillaModelForm):
                     else ""
                 )
                 self.fields["grouping_field"] = forms.ChoiceField(
-                    choices=[("", "Select Grouping Field")] + grouping_fields,
+                    choices=grouping_fields,
                     required=False,
                     initial=current_value,
-                    widget=forms.Select(
+                    widget=HorillaSelect(
                         attrs={
-                            "class": "js-example-basic-single headselect",
                             "id": "id_grouping_field",
                             "name": "grouping_field",
                         }
@@ -528,13 +593,11 @@ class DashboardCreateForm(HorillaModelForm):
                 else:
                     current_value = ""
                 self.fields["secondary_grouping"] = forms.ChoiceField(
-                    choices=[("", "Select Secondary Grouping Field")]
-                    + secondary_grouping_fields,
+                    choices=secondary_grouping_fields,
                     required=False,
                     initial=current_value,
-                    widget=forms.Select(
+                    widget=HorillaSelect(
                         attrs={
-                            "class": "js-example-basic-single headselect",
                             "id": "id_secondary_grouping",
                             "name": "secondary_grouping",
                         }
@@ -552,8 +615,37 @@ class DashboardCreateForm(HorillaModelForm):
         if self.condition_fields:
             condition_rows = self._extract_condition_rows()
             cleaned_data["condition_rows"] = condition_rows
+            # Rows missing a field or operator are dropped by the extraction,
+            # so an empty list also covers a half-filled row.
+            if not condition_rows and not self.non_field_errors():
+                self.add_error(
+                    None,
+                    _("At least one condition is required."),
+                )
+            # Everything reported at this point comes from the condition
+            # rows, so the template shows it beside them instead of at the top.
+            self.condition_errors = [str(error) for error in self.non_field_errors()]
 
         return cleaned_data
+
+    condition_errors = ()
+
+    @property
+    def error_summary_count(self):
+        """Number of entries in the error summary: failing fields plus the conditions."""
+        failing = sum(
+            1 for field in self.visible_fields() if self.errors.get(field.name)
+        )
+        return failing + (1 if self.condition_errors else 0)
+
+    @property
+    def other_non_field_errors(self):
+        """Form-level errors that are not about the condition rows."""
+        return [
+            error
+            for error in self.non_field_errors()
+            if str(error) not in self.condition_errors
+        ]
 
     def clean_columns(self):
         """Clean the columns field to store as JSON list string."""

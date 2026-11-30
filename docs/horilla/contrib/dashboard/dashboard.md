@@ -49,11 +49,13 @@ Apps that contribute **Get started** steps add `"onboarding"` to their own `auto
 ### `DashboardComponent`
 
 - **`dashboard`** FK (cascade).
+- **`description`** — optional (`blank=True, null=True`) short text shown under the component's title on the dashboard page and when the dashboard is used as home. KPI tiles don't show it, and the component form hides the field for them.
 - **`component_type`** — `chart` | `table_data` | `kpi`.
 - **`reports`** optional FK to **`Report`** — when set, chart/table can reuse saved report definition.
 - **`module`** — `HorillaContentType` limited by **`dashboard_component_models`** for ad-hoc components not tied to a `Report`.
 - Metric and grouping fields (`metric_type`, `grouping_field`, `y_axis_metric_type`, `columns`, …).
-- **`component_owner`** + **`OWNER_FIELDS`** for row-level security on components.
+- **`component_owner`** + **`OWNER_FIELDS`**.
+- Marked `@permission_exempt_model`: a component has no add/change/delete permissions of its own and follows the permissions of its dashboard (see [Permissions](#permissions)).
 
 ### `ComponentCriteria`
 
@@ -82,11 +84,15 @@ Apps that contribute **Get started** steps add `"onboarding"` to their own `auto
 
 ### `DashboardCreateForm` (`HorillaModelForm`)
 
-- **`field_order`**: `name`, `component_type`, `chart_type`, `module`, grouping/metric/column fields, then `icon`, `dashboard`, `sequence`, `component_owner`, `reports`
+- **`field_order`**: `name`, `description`, `component_type`, `chart_type`, `module`, grouping/metric/column fields, then `icon`, `dashboard`, `sequence`, `component_owner`, `reports`
 - **`Meta.fields = "__all__"`** — no extra `exclude`; chart/KPI/table fields are hidden at runtime in **`__init__`** by `component_type`
 - **View**: `DashboardComponentFormView` sets **`hidden_fields`** for `dashboard`, `sequence`, `component_owner`, `reports`, `company`, etc.
 - **Conditions**: `ComponentCriteria` via `condition_fields` on the view
 - Changing **component type** to table loads that module's table columns into the form
+
+Required fields: the form marks `module` required, `grouping_field` for a chart, `secondary_grouping` for the chart types in `TWO_GROUP_CHART_TYPES` (stacked vertical/horizontal, radar, heatmap, sankey) and `columns` for a table (`_require_fields_for_component_type()`, which runs last and skips hidden fields). `clean()` adds "At least one condition is required." when no complete condition row is given; condition errors are kept in `condition_errors` and shown beside the rows, the rest in `other_non_field_errors`, and `error_summary_count` counts failing fields plus the conditions. KPIs need neither a grouping nor columns. The template sets `novalidate`, marks required labels with an asterisk and lists the errors as links to each field.
+
+Table column choices go through `filter_company_column()` (`field_choice_helpers.py`), which drops the Company columns unless `show_all_companies` is on in the session, as the list views do; a Company column already saved or sent in `columns` stays selectable. `ColumnFieldChoicesView` uses the same helper.
 
 Core audit fields are auto-excluded via **`HORILLA_FORM_EXCLUDE`**; do not duplicate them in `Meta.exclude`.
 
@@ -94,10 +100,11 @@ Core audit fields are auto-excluded via **`HORILLA_FORM_EXCLUDE`**; do not dupli
 
 ## Views and templates
 
-- **Home** — one template, `home/home.html`, serves both the dynamic default home (`is_default_home=True`) and a dashboard used as home; `default_home.html` no longer exists. The shipped tiles come from each app's `dashboard.py` (`kpi_func`, charts, and tables on `DefaultDashboardGenerator.extra_models`): Open Pipeline, Won Revenue, Overdue Tasks, Meetings Today, New Leads, the stage funnel, won revenue by month, deals closing soon, open tasks, and tasks due this week. The date range control is the shared `components/date_range_filter.html`, with named presets (Created Today, Created Yesterday, Created This Week, Created This Month), a custom range, and All Time. Start Date and End Date use `id_date_from` and `id_date_to`. An empty chart on the home page still shows its title. "Set to Default" only shows for a layout that differs from the template default (KPIs by index, then two charts per table); saving an order equal to the default deletes the stored `DefaultHomeLayoutOrder`, and the save response returns `is_custom`.
+- **Home** — one template, `home/home.html`, serves both the dynamic default home (`is_default_home=True`) and a dashboard used as home; `default_home.html` no longer exists. The shipped tiles come from each app's `dashboard.py` (`kpi_func`, charts, and tables on `DefaultDashboardGenerator.extra_models`): Open Deals and Won Deals (counts), Overdue Tasks, Meetings Today, New Leads, the stage funnel, won revenue by month, deals closing soon, open tasks, and tasks due this week. The date range control is the shared `components/date_range_filter.html`, with named presets (Created Today, Created Yesterday, Created This Week, Created This Month), a custom range, and All Time. Start Date and End Date use `id_date_from` and `id_date_to`. An empty chart on the home page still shows its title. "Set to Default" only shows for a layout that differs from the template default (KPIs by index, then two charts per table); saving an order equal to the default deletes the stored `DefaultHomeLayoutOrder`, and the save response returns `is_custom`.
 - **Get started guide** — included in the default home only (`home/onboarding.html`); see below.
+- **Home tiles** — `DefaultDashboardGenerator.get_queryset()` filters each model to the primary keys returned by `get_viewable_queryset(user, model)`, the rule the list views use: the view permission gives every record of the active company, the view-own permission gives the user's own records, those of users under them in the role hierarchy and records shared with them, and neither gives none. The tile numbers match the list the tile opens.
 - **Dashboard detail** — `dashboard_detail_view.html` uses the generic navbar (`dashboard_detail_nav_actions.html`). Other partials live under `templates/` / `templates/home/`.
-- **Folder detail** — navigates mixed lists of child folders + dashboards (`get_detail_view_url` on folder model points at `dashboard:dashboard_folder_detail_list`). The folder pages also render `{% breadcrumb_nav breadcrumbs %}`.
+- **Folder detail** — navigates mixed lists of child folders + dashboards (`get_detail_view_url` on folder model points at `dashboard:dashboard_folder_detail_list`). It lists only the folders and dashboards the user may view (all or own), sets `action_method` per row, and shows the Actions column only when some row has an action. The folder pages also render `{% breadcrumb_nav breadcrumbs %}`.
 - **List sidebar** — `dashboard_list_view.html`, `dashboard_folder_detail.html`, `favourite_folder.html`, and `favourite_dashboard.html` include `partials/dashboard_sidebar.html`. Pass `active` as `all_dashboards`, `all_folders`, `folders`, or `dashboards`. The include marks that link with `{% hx_anchor %}` `variant="submenu"`.
 
 ### Dashboard action views (`views/dashboard_actions.py`)
@@ -106,17 +113,33 @@ Five focused views handle state mutations for dashboards.
 
 | View | Base | URL pattern | Behavior |
 |------|------|-------------|----------|
-| `DashboardDefaultToggleView` | `View` | POST | Sets `is_default=True` on target; clears `is_default` on all other dashboards for the same user+company pair |
-| `DashboardFavoriteToggleView` | `View` | POST (GET → 403) | Adds or removes the current user from `Dashboard.favourited_by` M2M |
+| `DashboardDefaultToggleView` | `View` | POST | Flips `is_default` and saves; `Dashboard.save()` clears the other defaults for the same user+company pair. Needs `change_dashboard`, or `change_own_dashboard` on the user's own dashboard |
+| `DashboardFavoriteToggleView` | `View` | POST (GET → 403) | Adds or removes the current user from `Dashboard.favourited_by` M2M (needs the same change permission as above) |
 | `DashboardCreateFormView` | `HorillaSingleFormView` | GET+POST | Create/update `Dashboard`. Initial `company` is `get_active_company()` |
 | `DashboardDeleteView` | `HorillaSingleDeleteView` | POST | Deletes dashboard and redirects |
 | `ResetDashboardLayoutOrderView` | `View` | POST | Clears `DefaultHomeLayoutOrder` rows for the current user, resetting home tile ordering |
 
-**Default toggle logic** — `DashboardDefaultToggleView` uses a queryset `update()` to deactivate all other defaults in one query, then sets the target via `save()`. This guarantees only one default dashboard per user per company at any time.
+**Default toggle logic** — `DashboardDefaultToggleView` saves through `Dashboard.save()`, which already clears any other default, so only one default dashboard exists per user per company. It returns only that row's switch (`is_default_col()`) plus a script that clicks `#reloadMessagesButton` to show the messages; the other Default switches in the list clear in the browser.
 
-**Favorite toggle** — responds only to POST (returns HTTP 403 for GET). Checks M2M membership before deciding add vs. remove.
+**Favorite toggle** — responds only to POST (returns HTTP 403 for GET). Checks M2M membership before deciding add vs. remove, and answers with an empty response; the star (`text-primary-600`) is switched in the browser after a successful request. `DashboardFolderFavoriteView` works the same way and needs `change_dashboardfolder`, or `change_own_dashboardfolder` with ownership.
 
-**HTMX reload** — all action views return a response containing `<script>$('#reloadButton').click();</script>` to trigger a list refresh without a full page load.
+**Reload** — the create/delete/reset views still return a response containing `<script>$('#reloadButton').click();</script>` to refresh the list.
+
+---
+
+## Permissions
+
+Components have no permissions of their own; they follow their dashboard. Helpers in `dashboard/utils.py`:
+
+| Helper | Rule |
+|--------|------|
+| `user_can_add_component(user, dashboard)` | `add_dashboard`, or `add_own_dashboard` on a dashboard the user owns (replaces `Dashboard.can_add_component`) |
+| `user_can_change_dashboard(user, dashboard)` | `change_dashboard`, or `change_own_dashboard` on own dashboard; also covers editing and moving a component |
+| `user_can_delete_dashboard(user, dashboard)` | `delete_dashboard`, or `delete_own_dashboard` on own dashboard; also covers deleting a component |
+
+Permission lists: `DASHBOARD_ACTION_PERMS` and `DASHBOARD_FOLDER_ACTION_PERMS` (the change/delete permissions, global and own, of the dashboard and the folder) decide whether the list views show the Actions column (`action_method` uses `has_any_perms`); each button is still checked per row with ownership. `DASHBOARD_COMPONENT_FORM_PERMS` (add or change dashboard, global or own) opens the field choice views and `ChartPreviewView` that feed the component form.
+
+Component views (`views/component.py`): `DashboardComponentFormView`, `AddToDashboardForm` and `ReportToDashboardForm` check through the form's `has_permission` (creating needs the right to add to every requested dashboard; editing needs the right to change the component's dashboard). `ChartViewToDashboardForm`, `ReorderComponentsView` and `ComponentDeleteView` check the dashboard involved, and the target dashboard on save. Adding a report or chart view to a dashboard changes the dashboard, so `user_can_add_report_to_dashboard(user)` takes only the user and needs a dashboard change permission (global or own). The chart card passes its dashboard as `instance`, so the card menu shows Edit and Delete by the dashboard's permissions and ownership.
 
 ---
 

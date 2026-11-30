@@ -75,14 +75,20 @@ class LoginHistoryDisplayExtension(HorillaCoreModel):
         return f"{browser} — {first_part}" if first_part else browser
 
     def formatted_datetime(self):
-        """Return formatted local date-time string."""
-        local_dt = localtime(self.date_time)
-        return (
-            local_dt.strftime("%d %b %Y, %I:%M %p")
-            .lower()
-            .replace("am", "a.m.")
-            .replace("pm", "p.m.")
+        """The login time in the signed-in user's date-time format and time zone."""
+        # Lazy import: the generics app imports models when it loads.
+        from horilla.contrib.generics.templatetags.horilla_tags._shared import (
+            _get_request_user_company,
+            format_datetime_value,
         )
+
+        _request, user, company = _get_request_user_company()
+        formatted = format_datetime_value(
+            self.date_time, user=user, company=company, convert_timezone=True
+        )
+        if formatted:
+            return formatted
+        return localtime(self.date_time).strftime("%d %b %Y, %I:%M %p")
 
     def is_login_icon(self):
         """Return HTML for login/logout icon based on is_logged_in status."""

@@ -17,7 +17,7 @@ from horilla.contrib.generics.views import (
 )
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import ValidationError
-from horilla.shortcuts import get_object_or_404
+from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse, reverse_lazy
 from horilla.utils.decorators import (
     htmx_required,
@@ -164,7 +164,12 @@ class NotificationTemplateListView(LoginRequiredMixin, HorillaListView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["notifications.add_notificationtemplate"]),
+    permission_required_or_denied(
+        [
+            "notifications.add_notificationtemplate",
+            "notifications.change_notificationtemplate",
+        ]
+    ),
     name="dispatch",
 )
 class NotificationTemplateCreateUpdateView(LoginRequiredMixin, FormView):
@@ -174,6 +179,7 @@ class NotificationTemplateCreateUpdateView(LoginRequiredMixin, FormView):
 
     form_class = NotificationTemplateForm
     template_name = "notification_template/template_form.html"
+    modal_height = True
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -183,6 +189,14 @@ class NotificationTemplateCreateUpdateView(LoginRequiredMixin, FormView):
     def dispatch(self, request, *args, **kwargs):
         """Resolve template by pk and set self.object; handle errors with modal close."""
         self.template_id = kwargs.get("pk")
+        # Creating needs add; editing needs change (the decorator lets either in).
+        required_perm = (
+            "notifications.change_notificationtemplate"
+            if self.template_id
+            else "notifications.add_notificationtemplate"
+        )
+        if not request.user.has_perm(required_perm):
+            return render(request, "403.html", {"modal": True})
         if self.template_id:
             try:
                 self.object = get_object_or_404(
@@ -217,6 +231,7 @@ class NotificationTemplateCreateUpdateView(LoginRequiredMixin, FormView):
             context["submit_text"] = _("Save Template")
 
         context["action_url"] = self.get_form_action_url()
+        context["modal_height"] = self.modal_height
         return context
 
     def get_form_action_url(self):
@@ -231,31 +246,35 @@ class NotificationTemplateCreateUpdateView(LoginRequiredMixin, FormView):
     def form_valid(self, form):
         """Save template with company, show success message, and return modal-close script."""
         try:
-            mail_template = form.save(commit=False)
-            mail_template.company = get_active_company()
-            if not self.object:
-                mail_template.created_by = self.request.user
-            mail_template.updated_by = self.request.user
-            mail_template.save()
+            notification_template = form.save(commit=False)
+            notification_template.company = get_active_company()
+            if not notification_template.created_by_id:
+                notification_template.created_by = self.request.user
+            notification_template.updated_by = self.request.user
+            notification_template.save()
             if self.object:
                 messages.success(
                     self.request,
                     _('Notification template "{}" updated successfully.').format(
-                        mail_template.title
+                        notification_template.title
                     ),
                 )
             else:
                 messages.success(
                     self.request,
                     _('Notification template "{}" created successfully.').format(
-                        mail_template.title
+                        notification_template.title
                     ),
                 )
 
             return ScriptResponse(reload=True, close=True)
 
         except ValidationError as e:
-            messages.error(self.request, str(e))
+            if hasattr(e, "error_dict"):
+                for field, errors in e.error_dict.items():
+                    form.add_error(field if field in form.fields else None, errors)
+            else:
+                form.add_error(None, e)
             return self.form_invalid(form)
 
 

@@ -6,6 +6,9 @@ These models represent the structure of the data and include any
 relationships, constraints, and behaviors.
 """
 
+# Standard library imports
+from datetime import timedelta
+
 # Third-party imports (Django)
 from django.conf import settings
 
@@ -18,6 +21,7 @@ from horilla.core.exceptions import ValidationError
 from horilla.db import models
 from horilla.registry.limiters import limit_content_types
 from horilla.urls import reverse_lazy
+from horilla.utils import timezone
 from horilla.utils.translation import gettext_lazy as _
 
 
@@ -231,23 +235,83 @@ class Activity(HorillaCoreModel):
         return self.subject or self.title or f"{self.activity_type} {self.pk}"
 
     def clean(self):
-        """Ensure a mail server is configured when an invitation email template is set."""
+        """
+        Check the dates and that a mail server is configured when an invitation
+        email template is set.
+
+        Runs for the activity forms and for Edit Details alike, so the rules live here
+        once.
+        """
         super().clean()
+        errors = self._date_errors()
         if (
             self.mail_template_id
             and not HorillaMailConfiguration.objects.filter(
                 mail_channel="outgoing"
             ).exists()
         ):
-            raise ValidationError(
-                {
-                    "mail_template": _(
-                        "No outgoing mail configuration is set up. "
-                        "Please configure a mail server before selecting an "
-                        "invitation email template."
-                    )
-                }
+            errors["mail_template"] = _(
+                "No outgoing mail configuration is set up. "
+                "Please configure a mail server before selecting an "
+                "invitation email template."
             )
+        if errors:
+            raise ValidationError(errors)
+
+    def _date_errors(self):
+        """
+        Date errors as ``{field: message}``: a date may not be in the past and the
+        end must come after the start.
+
+        A date left as it was saved is not checked, so an overdue activity can
+        still be edited. The forms post minutes only, hence the one minute of
+        tolerance.
+        """
+        errors = {}
+        day_only = bool(self.is_all_day) and not self.is_online
+        now = timezone.now()
+        today = timezone.localdate()
+        saved = (
+            Activity.objects.filter(pk=self.pk)
+            .values("start_datetime", "end_datetime", "due_datetime")
+            .first()
+            if self.pk
+            else None
+        ) or {}
+
+        for name in ("start_datetime", "end_datetime", "due_datetime"):
+            value = getattr(self, name)
+            if not value:
+                continue
+            if day_only and name != "due_datetime":
+                is_past = timezone.localtime(value).date() < today
+            else:
+                is_past = value < now
+            old = saved.get(name)
+            if is_past and old and abs(value - old) < timedelta(minutes=1):
+                is_past = False
+            if is_past:
+                label = self._meta.get_field(name).verbose_name
+                errors[name] = _("%(field)s cannot be in the past.") % {"field": label}
+
+        start, end = self.start_datetime, self.end_datetime
+        if start and end and "end_datetime" not in errors:
+            start, end = timezone.localtime(start), timezone.localtime(end)
+            if day_only:
+                if end.date() < start.date():
+                    errors["end_datetime"] = _(
+                        "End date cannot be before the start date."
+                    )
+            elif start.date() == end.date():
+                if start.time() >= end.time():
+                    errors["end_datetime"] = _(
+                        "End time must be later than start time on the same date."
+                    )
+            elif end <= start:
+                errors["end_datetime"] = _(
+                    "End date and time must be later than start date and time."
+                )
+        return errors
 
     def save(self, *args, **kwargs):
         if self.activity_type == "log_call" and self.call_duration_display:
@@ -277,6 +341,21 @@ class Activity(HorillaCoreModel):
         }
         return reverse_lazy(url_map[self.activity_type], kwargs={"pk": self.pk})
 
+    def view_access_parent(self):
+        """
+        The record this activity is listed on. The activity can be opened (its
+        detail page and tabs) with the activity's own view permission, or by
+        anyone who may view this record; an activity with no record uses the
+        activity permissions alone.
+        """
+        return self.related_object
+
+    def can_user_view(self, user):
+        """``owner_method`` hook: may ``user`` open this activity's detail page?"""
+        from horilla.contrib.generics.views.details import check_record_access
+
+        return check_record_access(user, self)
+
     def get_activity_edit_url(self):
         """
         Return the URL for editing the activity using the generic activity edit form.
@@ -289,12 +368,21 @@ class Activity(HorillaCoreModel):
         """
         return reverse_lazy("activity:delete_activity", kwargs={"pk": self.pk})
 
+    @staticmethod
+    def _all_day_date(value):
+        """Return the calendar date of an all-day activity's start/end (no time)."""
+        if not value:
+            return None
+        if timezone.is_aware(value):
+            value = timezone.localtime(value)
+        return value.date()
+
     def get_start_date(self):
         """
         Return the start date or due date or created at date based on activity type.
         """
         if self.activity_type in ["event", "meeting"] and self.is_all_day:
-            return _("All Day Event")
+            return self._all_day_date(self.start_datetime) or _("All Day Event")
         return self.start_datetime or self.due_datetime or self.created_at
 
     def get_end_date(self):
@@ -302,7 +390,7 @@ class Activity(HorillaCoreModel):
         Return the end date or due date or created at date based on activity type.
         """
         if self.activity_type in ["event", "meeting"] and self.is_all_day:
-            return _("All Day Event")
+            return self._all_day_date(self.end_datetime) or _("All Day Event")
         return self.end_datetime or self.due_datetime or self.created_at
 
     def meeting_link_col(self):
@@ -349,17 +437,30 @@ class Activity(HorillaCoreModel):
     def status_col(self):
         """
         Return an inline status select dropdown for the all-activity list view.
-        Rows that are read-only (locked or from another record) show plain text.
+        Rows that are read-only (locked or from another record) show the same
+        dropdown, disabled, so the column keeps one look.
         """
+        from horilla.contrib.activity.methods import can_change_activity
         from horilla.contrib.generics.history import is_foreign_row, is_record_locked
+        from horilla.contrib.utils.middlewares import _thread_local
 
-        if is_foreign_row(self) or is_record_locked(self.related_object):
-            return self.get_status_display()
+        # Without change access the dropdown is shown disabled instead of an
+        # editable select whose update the server would refuse. An activity on
+        # a record follows that record's permissions, otherwise the activity's.
+        request = getattr(_thread_local, "request", None)
+        user = getattr(request, "user", None)
+        can_change = bool(user) and can_change_activity(user, self)
+
         return render_template(
             path="activity_status_col.html",
             context={
                 "instance": self,
                 "status_choices": self.STATUS_CHOICES,
+                "read_only": bool(
+                    not can_change
+                    or is_foreign_row(self)
+                    or is_record_locked(self.related_object)
+                ),
             },
         )
 

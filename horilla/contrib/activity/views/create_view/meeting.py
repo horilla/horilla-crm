@@ -2,8 +2,10 @@
 Meeting create/update form view.
 """
 
-# Third-party imports (Django)
 from django.contrib import messages
+
+# Third-party imports (Django)
+from django.forms.utils import ErrorDict
 
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
@@ -67,6 +69,19 @@ class MeetingsCreateForm(
                     except (HorillaContentType.DoesNotExist, ValueError, TypeError):
                         pass
 
+            # The All Day toggle reloads the form with GET; keep what the user
+            # has already entered instead of resetting it.
+            if "status" in self.request.GET:
+                for name, form_field in self.form_class.base_fields.items():
+                    if name in ("is_all_day", "is_online") or (
+                        name not in self.request.GET
+                    ):
+                        continue
+                    if getattr(form_field.widget, "allow_multiple_selected", False):
+                        initial[name] = self.request.GET.getlist(name)
+                    else:
+                        initial[name] = self.request.GET.get(name)
+
             if toggle_is_all_day == "true" and self.kwargs.get("pk"):
                 initial["is_all_day"] = False
             elif all_day is not None:
@@ -89,7 +104,8 @@ class MeetingsCreateForm(
                     ct_row = HorillaContentType.objects.get(model=model_name.lower())
                     initial["content_type"] = ct_row.id
                 initial["activity_type"] = "meeting"
-                initial["owner"] = self.request.user
+                if not self.request.GET.get("owner"):
+                    initial["owner"] = self.request.user
 
         return initial
 
@@ -155,6 +171,8 @@ class MeetingsCreateForm(
                 except Http404:
                     pass
             form = self.get_form()
+            # Toggle only re-renders the layout; don't show validation errors
+            form._errors = ErrorDict()
             context = self.get_context_data(form=form)
             return self.render_to_response(context)
         return super().post(request, *args, **kwargs)

@@ -6,6 +6,9 @@ Generic (multi-type) Activity create/update form view.
 import datetime
 from types import SimpleNamespace
 
+# Third-party imports (Django)
+from django.forms.utils import ErrorDict
+
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.views import HorillaSingleFormView
@@ -19,6 +22,7 @@ from horilla.web import ScriptResponse
 
 # Local imports (Horilla)
 from ...forms import ActivityCreateForm
+from ...methods import can_change_activity
 from ...models import Activity
 from .meeting_helpers import generate_meeting_url, send_meeting_invites
 
@@ -36,6 +40,24 @@ class ActivityCreateView(LoginRequiredMixin, HorillaSingleFormView):
     view_id = "activity-form-view"
     save_and_new = False
     full_width_fields = ["description", "notes"]
+
+    def has_permission(self):
+        """
+        Editing follows the activity's own permission or the record it is listed
+        on (the same rule as the Edit icon and the status dropdown); creating
+        and duplicating use the usual add permissions.
+        """
+        user = self.request.user
+        if user.is_superuser:
+            return True
+        pk = self.kwargs.get("pk")
+        duplicating = str(self.request.GET.get("duplicate", "")).lower() == "true"
+        if pk and not duplicating:
+            activity = Activity.objects.filter(pk=pk).first()
+            if activity is None:
+                return True  # the view reports "not found"
+            return can_change_activity(user, activity)
+        return super().has_permission()
 
     # Fields shared by every activity type's form, in the order they should
     # appear before the type-specific fields.
@@ -372,6 +394,8 @@ class ActivityCreateView(LoginRequiredMixin, HorillaSingleFormView):
         if request.POST.get("_toggle_field") == "is_online":
             self.object = getattr(self, "object", None)
             form = self.get_form()
+            # Toggle only re-renders the layout; don't show validation errors
+            form._errors = ErrorDict()
             context = self.get_context_data(form=form)
             return self.render_to_response(context)
         return super().post(request, *args, **kwargs)

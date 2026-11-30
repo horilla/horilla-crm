@@ -14,7 +14,7 @@ from django.utils.dateparse import parse_datetime
 from horilla.auth.models import User
 from horilla.contrib.core.mixins import OwnerQuerysetMixin
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.core.exceptions import ValidationError
 from horilla.db.models import Q
 from horilla.urls import reverse_lazy
@@ -51,14 +51,30 @@ def _show_all_day_dates(form):
         if value is not None and timezone.is_aware(value):
             value = timezone.localtime(value)
         form.initial[name] = value.strftime("%Y-%m-%d") if value else None
+    start_field = form.fields.get("start_datetime")
+    if start_field is not None:
+        start_field.help_text = _(
+            "All day: select the date(s) this covers. Time is not needed."
+        )
 
 
 def _restore_datetime_values(form):
     """Back from All Day: date-only values need a time to fill a date-time input."""
+    data = None
     for name, time in (("start_datetime", "09:00"), ("end_datetime", "09:30")):
         value = form.initial.get(name)
         if isinstance(value, str) and len(value.strip()) == 10:
             form.initial[name] = f"{value.strip()}T{time}"
+        # A bound form (e.g. re-rendered by the Online toggle) shows the posted
+        # value, so a date-only value from All Day would otherwise show blank.
+        if form.is_bound:
+            posted = form.data.get(name)
+            if isinstance(posted, str) and len(posted.strip()) == 10:
+                if data is None:
+                    data = form.data.copy()
+                data[name] = f"{posted.strip()}T{time}"
+    if data is not None:
+        form.data = data
 
 
 def _apply_all_day_times(form, cleaned_data):
@@ -72,42 +88,8 @@ def _apply_all_day_times(form, cleaned_data):
     start = timezone.localtime(start).replace(hour=0, minute=0, second=0, microsecond=0)
     end = timezone.localtime(cleaned_data.get("end_datetime") or start)
     end = end.replace(hour=23, minute=59, second=0, microsecond=0)
-    if end.date() < start.date():
-        form.add_error(
-            "end_datetime",
-            ValidationError(_("End date cannot be before the start date.")),
-        )
-        return
     cleaned_data["start_datetime"] = start
     cleaned_data["end_datetime"] = end
-
-
-def _validate_not_past(form, field_name, value, date_only=False):
-    """
-    Add a form error if `value` falls before now.
-
-    With `date_only` (all-day activities) only the day is compared, so
-    today is still allowed after the start time has passed.
-
-    On edit (instance already saved), skip fields left unchanged from their
-    saved value so an already-overdue activity can still be saved without
-    re-triggering this error.
-    """
-    if not value:
-        return
-    if date_only:
-        if timezone.localtime(value).date() >= timezone.localdate():
-            return
-    elif value >= timezone.now():
-        return
-    if form.instance.pk and value == form.initial.get(field_name):
-        return
-    field = form.fields.get(field_name)
-    label = (field.label if field else None) or field_name.replace("_", " ").title()
-    form.add_error(
-        field_name,
-        ValidationError(_("%(field)s cannot be in the past.") % {"field": label}),
-    )
 
 
 class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
@@ -117,7 +99,7 @@ class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
         choices=[],
         required=False,
         label=_("Meeting Provider"),
-        widget=forms.Select(
+        widget=HorillaSelect(
             attrs={
                 "class": "w-full border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:border-primary-500",
                 "data-online-field": "true",
@@ -133,10 +115,10 @@ class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
         "subject",
         "status",
         "owner",
-        "start_datetime",
-        "end_datetime",
         "participants",
         "meeting_host",
+        "start_datetime",
+        "end_datetime",
         "is_all_day",
         "is_online",
         "location",
@@ -191,7 +173,7 @@ class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
                     "hx-vals": '{"_toggle_field": "is_online"}',
                 }
             ),
-            "reminder": forms.Select(
+            "reminder": HorillaSelect(
                 attrs={
                     "class": "w-full border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:border-primary-500",
                 }
@@ -237,8 +219,9 @@ class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
             self.initial["is_all_day"] = False
             self.fields["location"].widget = forms.HiddenInput()
             self.fields["location"].required = False
+            _restore_datetime_values(self)
         else:
-            self.fields["location"].required = True
+            self.fields["location"].required = False
             is_all_day = (
                 self.data.get("is_all_day", False)
                 if self.data
@@ -265,9 +248,7 @@ class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
             {"data-online-field": "true"}
         )
         if not is_online:
-            self.fields["meeting_provider"].widget.attrs.update(
-                {"data-initially-hidden": "true"}
-            )
+            self.fields.pop("meeting_provider", None)
 
         # Limit mail_template choices to templates linked to Activity or with no content type
         try:
@@ -331,23 +312,13 @@ class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-        start_datetime = cleaned_data.get("start_datetime")
-        end_datetime = cleaned_data.get("end_datetime")
         is_all_day = cleaned_data.get("is_all_day")
         if cleaned_data.get("is_online"):
             cleaned_data["is_all_day"] = False
             is_all_day = False
             cleaned_data["location"] = ""
         else:
-            loc = (cleaned_data.get("location") or "").strip()
-            cleaned_data["location"] = loc
-            if not loc and "location" not in self.errors:
-                self.add_error(
-                    "location",
-                    ValidationError(
-                        "In-person meetings require a location (room, building, or address)."
-                    ),
-                )
+            cleaned_data["location"] = (cleaned_data.get("location") or "").strip()
 
         # Read the hidden email list posted by the pills widget
         raw = ""
@@ -356,30 +327,9 @@ class MeetingsForm(OwnerQuerysetMixin, HorillaModelForm):
         emails = [e.strip().lower() for e in raw.split(",") if e.strip()]
         cleaned_data["external_participants"] = emails
 
-        day_only = bool(is_all_day)
-        _validate_not_past(self, "start_datetime", start_datetime, date_only=day_only)
-        _validate_not_past(self, "end_datetime", end_datetime, date_only=day_only)
-        if day_only:
+        # The dates are checked by Activity.clean().
+        if is_all_day:
             _apply_all_day_times(self, cleaned_data)
-
-        if not is_all_day and start_datetime and end_datetime:
-            if start_datetime.date() == end_datetime.date():
-                if start_datetime.time() >= end_datetime.time():
-                    raise ValidationError(
-                        {
-                            "end_datetime": (
-                                "End time must be later than start time "
-                                "on the same date."
-                            )
-                        }
-                    )
-            elif end_datetime <= start_datetime:
-                # Different dates: validate full datetime
-                raise ValidationError(
-                    {
-                        "end_datetime": "End date and time must be later than start date and time."
-                    }
-                )
         return cleaned_data
 
 
@@ -486,10 +436,10 @@ class TaskForm(OwnerQuerysetMixin, HorillaModelForm):
             "activity_type": forms.HiddenInput(),
         }
 
-    def clean(self):
-        cleaned_data = super().clean()
-        _validate_not_past(self, "due_datetime", cleaned_data.get("due_datetime"))
-        return cleaned_data
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # The model leaves the title blank for other activity types; a task needs one.
+        self.fields["title"].required = True
 
 
 class EventForm(OwnerQuerysetMixin, HorillaModelForm):
@@ -588,34 +538,11 @@ class EventForm(OwnerQuerysetMixin, HorillaModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-        start_datetime = cleaned_data.get("start_datetime")
-        end_datetime = cleaned_data.get("end_datetime")
         is_all_day = cleaned_data.get("is_all_day")
 
-        day_only = bool(is_all_day)
-        _validate_not_past(self, "start_datetime", start_datetime, date_only=day_only)
-        _validate_not_past(self, "end_datetime", end_datetime, date_only=day_only)
-        if day_only:
+        # The dates are checked by Activity.clean().
+        if is_all_day:
             _apply_all_day_times(self, cleaned_data)
-
-        if not is_all_day and start_datetime and end_datetime:
-            if start_datetime.date() == end_datetime.date():
-                if start_datetime.time() >= end_datetime.time():
-                    raise ValidationError(
-                        {
-                            "end_datetime": (
-                                "End time must be later than start time "
-                                "on the same date."
-                            )
-                        }
-                    )
-            elif end_datetime <= start_datetime:
-                # Different dates: validate full datetime
-                raise ValidationError(
-                    {
-                        "end_datetime": "End date and time must be later than start date and time."
-                    }
-                )
         return cleaned_data
 
 
@@ -666,7 +593,7 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
             "google_event_id",
         ]
         widgets = {
-            "activity_type": forms.Select(
+            "activity_type": HorillaSelect(
                 attrs={
                     "hx-target": "#activity-form-view-container",
                     "hx-swap": "outerHTML",
@@ -685,7 +612,7 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
                     "id": "id_is_all_day",
                 }
             ),
-            "content_type": forms.Select(
+            "content_type": HorillaSelect(
                 attrs={
                     "hx-target": "#activity-form-view-container",
                     "hx-swap": "outerHTML",
@@ -801,6 +728,7 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
             self.fields["activity_type"].initial = self.initial["activity_type"]
 
         content_type_id = current_content_type_id
+        rendered_choices = []
         field_name = "object_id"
         submitted_values = self.data.getlist(field_name) if self.data else None
         initial_value = self.initial.get(field_name, None)
@@ -831,17 +759,37 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
                     objects = self.get_related_objects_queryset(
                         self.request.user if self.request else None, model_class
                     )[:100]
-                    self.fields["object_id"].choices = [
-                        ("", "Select Related Object")
-                    ] + [(obj.id, str(obj)) for obj in objects]
+                    choices = [(obj.id, str(obj)) for obj in objects]
+                    # The record this activity is already saved against stays
+                    # selectable, even without view access to its type, so editing
+                    # never blanks it (and a save never drops the link).
+                    saved_pk = self._saved_related_pk(self.instance, content_type)
+                    if saved_pk and saved_pk not in {pk for pk, _label in choices}:
+                        saved_obj = model_class.objects.filter(pk=saved_pk).first()
+                        if saved_obj is not None:
+                            choices.insert(0, (saved_obj.pk, str(saved_obj)))
+                    if saved_pk:
+                        # Rendered into the field itself, so the saved record shows
+                        # at once instead of waiting for a lookup request, which
+                        # a user without access to the record's type cannot make.
+                        saved_choice = next(
+                            ((pk, label) for pk, label in choices if pk == saved_pk),
+                            None,
+                        )
+                        if saved_choice is not None:
+                            rendered_choices = [saved_choice]
+                    self.fields["object_id"].choices = choices
             except HorillaContentType.DoesNotExist:
                 object_id_attrs["data-url"] = ""
-                self.fields["object_id"].choices = [("", "Select Related Object")]
+                self.fields["object_id"].choices = []
         else:
             object_id_attrs["data-url"] = ""
-            self.fields["object_id"].choices = [("", "Select Related Object")]
+            self.fields["object_id"].choices = []
 
-        self.fields["object_id"].widget = forms.Select(attrs=object_id_attrs)
+        object_id_attrs["data-placeholder"] = _("Select Related Object")
+        self.fields["object_id"].widget = HorillaSelect(
+            attrs=object_id_attrs, choices=rendered_choices
+        )
 
         if activity_type == "meeting":
             self._configure_activity_meeting_fields(base_url)
@@ -869,6 +817,13 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
                         if self.instance.pk:
                             related = getattr(self.instance, name)
                             field.initial = list(related.values_list("pk", flat=True))
+                        else:
+                            # A hidden multi-value field needs a list. New
+                            # activities can carry a single pre-filled value here
+                            # (the current user's id), which this widget cannot
+                            # render, and the field is not shown for this type.
+                            field.initial = []
+                            self.initial[name] = []
                     else:
                         field.widget = forms.HiddenInput()
                         # Drop any stale initial value (e.g. a due_datetime computed
@@ -881,14 +836,19 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-        start_datetime = cleaned_data.get("start_datetime")
-        end_datetime = cleaned_data.get("end_datetime")
         is_all_day = cleaned_data.get("is_all_day")
         content_type = cleaned_data.get("content_type")
         object_id = cleaned_data.get("object_id")
 
-        # Validate object_id against content_type with owner filtration
-        if content_type and object_id:
+        # Validate object_id against content_type with owner filtration. The link
+        # the activity is already saved with is kept as it is: it was valid when it
+        # was made, and the user may not be able to see that record any more.
+        unchanged_link = bool(
+            content_type
+            and object_id
+            and self._saved_related_pk(self.instance, content_type) == int(object_id)
+        )
+        if content_type and object_id and not unchanged_link:
             try:
                 model_class = content_type.model_class()
 
@@ -916,11 +876,8 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
                     {"object_id": "Invalid object selection."}
                 ) from exc
 
-        if self._visible_fields is None or "due_datetime" in self._visible_fields:
-            _validate_not_past(self, "due_datetime", cleaned_data.get("due_datetime"))
+        # The dates are checked by Activity.clean().
         day_only = bool(is_all_day) and not cleaned_data.get("is_online")
-        _validate_not_past(self, "start_datetime", start_datetime, date_only=day_only)
-        _validate_not_past(self, "end_datetime", end_datetime, date_only=day_only)
         if day_only:
             _apply_all_day_times(self, cleaned_data)
 
@@ -934,36 +891,9 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
                 is_all_day = False
                 cleaned_data["location"] = ""
             else:
-                loc = (cleaned_data.get("location") or "").strip()
-                cleaned_data["location"] = loc
-                if not loc and "location" not in self.errors:
-                    self.add_error(
-                        "location",
-                        ValidationError(
-                            "In-person meetings require a location "
-                            "(room, building, or address)."
-                        ),
-                    )
+                cleaned_data["location"] = (cleaned_data.get("location") or "").strip()
             is_all_day = cleaned_data.get("is_all_day")
 
-        # Existing date/time validation
-        if not is_all_day and start_datetime and end_datetime:
-            if start_datetime.date() == end_datetime.date():
-                if start_datetime.time() >= end_datetime.time():
-                    raise ValidationError(
-                        {
-                            "end_datetime": (
-                                "End time must be later than start time "
-                                "on the same date."
-                            )
-                        }
-                    )
-            elif end_datetime <= start_datetime:
-                raise ValidationError(
-                    {
-                        "end_datetime": "End date and time must be later than start date and time."
-                    }
-                )
         return cleaned_data
 
     def _meeting_provider_choices(self, user):
@@ -1031,7 +961,7 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
             choices=provider_choices,
             required=False,
             label=prev_label,
-            widget=forms.Select(
+            widget=HorillaSelect(
                 attrs={
                     "class": (
                         "js-example-basic-single headselect w-full border border-gray-300 "
@@ -1061,18 +991,19 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
                 self.fields["location"].widget = forms.HiddenInput()
                 self.fields["location"].required = False
         elif "location" in self.fields:
-            self.fields["location"].required = True
+            self.fields["location"].required = False
 
         self.fields["meeting_provider"].widget.attrs.update(
             {"data-online-field": "true"}
         )
         if not is_online:
-            self.fields["meeting_provider"].widget.attrs.update(
-                {"data-initially-hidden": "true"}
-            )
+            self.fields.pop("meeting_provider", None)
 
     def _restrict_content_types(self):
-        """Offer only models the user can view (view or view_own permission)."""
+        """
+        Offer only the models whose records the user may change (``change`` or
+        ``change_own``): an activity can be added only to a record they can change.
+        """
         user = self.request.user if self.request else None
         field = self.fields.get("content_type")
         if field is None or not user or user.is_superuser:
@@ -1083,29 +1014,95 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
             if model_class is None:
                 continue
             meta = model_class._meta
-            if user.has_perm(f"{meta.app_label}.view_{meta.model_name}") or (
-                user.has_perm(f"{meta.app_label}.view_own_{meta.model_name}")
+            if user.has_perm(f"{meta.app_label}.change_{meta.model_name}") or (
+                user.has_perm(f"{meta.app_label}.change_own_{meta.model_name}")
             ):
                 allowed_ids.append(ct.pk)
         if self.instance.pk and self.instance.content_type_id:
             allowed_ids.append(self.instance.content_type_id)
         field.queryset = field.queryset.filter(pk__in=allowed_ids)
 
+    @staticmethod
+    def _saved_related_pk(activity, content_type):
+        """
+        The pk of the record ``activity`` is saved against, when that record is of
+        ``content_type`` (the type being shown); otherwise None.
+        """
+        if (
+            activity is None
+            or not getattr(activity, "pk", None)
+            or not activity.object_id
+            or activity.content_type_id != getattr(content_type, "pk", None)
+        ):
+            return None
+        return int(activity.object_id)
+
     @classmethod
     def get_select2_queryset(cls, request, model, field_name):
         """Queryset the select2 endpoint should use for the given field."""
         if field_name == "object_id":
-            return cls.get_related_objects_queryset(request.user, model)
+            queryset = cls.get_related_objects_queryset(request.user, model)
+            saved_pk = cls._saved_related_pk_for_request(request, model)
+            if saved_pk:
+                # Keep the record the activity being edited is saved against.
+                queryset = model._default_manager.filter(
+                    Q(pk__in=queryset.values("pk")) | Q(pk=saved_pk)
+                )
+            return queryset
         return None
+
+    @classmethod
+    def user_can_use(cls, user):
+        """
+        The record pickers also open for a user who may change the activity being
+        edited only through the record it is listed on (no activity permission).
+        The edited activity's id comes in the request as ``object_id``.
+        """
+        from horilla.contrib.utils.middlewares import _thread_local
+
+        from .methods import can_change_activity
+
+        request = getattr(_thread_local, "request", None)
+        activity_id = request.GET.get("object_id") if request else None
+        if not str(activity_id).isdigit():
+            return False
+        activity = Activity.objects.filter(pk=activity_id).first()
+        return activity is not None and can_change_activity(user, activity)
+
+    @classmethod
+    def _saved_related_pk_for_request(cls, request, model):
+        """
+        The record the activity being edited is saved against, when ``model`` is its
+        type and the user may edit that activity; the edited activity's id comes in
+        the request as ``object_id``.
+        """
+        activity_id = request.GET.get("object_id")
+        if not str(activity_id).isdigit():
+            return None
+        activity = Activity.objects.filter(pk=activity_id).first()
+        if activity is None:
+            return None
+        from .methods import can_change_activity
+
+        if not can_change_activity(request.user, activity):
+            return None
+        content_type = HorillaContentType.objects.get_for_model(model)
+        return cls._saved_related_pk(activity, content_type)
 
     @staticmethod
     def get_related_objects_queryset(user, model_class):
         """
-        Records of model_class the user may relate an activity to: everything
-        with the view permission, otherwise only records owned by the user
-        (and their subordinates when they hold the view_own permission).
+        Records of model_class the user may relate an activity to: the ones they
+        may change. Adding an activity to a record needs the right to change it
+        (the same rule as the Add buttons on the record's own tab), so that is
+        everything with ``change_<model>``, or, with ``change_own_<model>``, the
+        records owned by the user (or by the users below them), plus any record
+        that grants them change access (such as a team role).
         """
         from horilla.contrib.core.utils import get_allowed_user_ids
+        from horilla.contrib.generics.views.helpers.queryset_utils import (
+            get_granted_access_filter,
+        )
 
         queryset = model_class.objects.all()
         if not user or not user.is_authenticated:
@@ -1114,7 +1111,7 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
             return queryset
 
         meta = model_class._meta
-        if user.has_perm(f"{meta.app_label}.view_{meta.model_name}"):
+        if user.has_perm(f"{meta.app_label}.change_{meta.model_name}"):
             return queryset
 
         if model_class is User:
@@ -1124,16 +1121,16 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
         if not owner_fields:
             return queryset.none()
 
-        if user.has_perm(f"{meta.app_label}.view_own_{meta.model_name}"):
+        query = Q(pk__in=[])
+        if user.has_perm(f"{meta.app_label}.change_own_{meta.model_name}"):
             allowed_ids = list(get_allowed_user_ids(user))
-        else:
-            allowed_ids = [user.pk]
-
-        query = Q()
-        for owner_field in owner_fields:
-            lookup = "id__in" if owner_field == "id" else f"{owner_field}__id__in"
-            query |= Q(**{lookup: allowed_ids})
-        return queryset.filter(query)
+            for owner_field in owner_fields:
+                lookup = "id__in" if owner_field == "id" else f"{owner_field}__id__in"
+                query |= Q(**{lookup: allowed_ids})
+        granted = get_granted_access_filter(model_class, user, "change")
+        if granted is not None:
+            query |= granted
+        return queryset.filter(query).distinct()
 
     def _get_allowed_user_ids(self, user):
         """Get list of allowed user IDs (self + subordinates)"""

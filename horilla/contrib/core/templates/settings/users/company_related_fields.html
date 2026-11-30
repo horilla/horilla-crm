@@ -10,8 +10,10 @@
             name="role"
             id="id_role"
             class="js-example-basic-single headselect text-color-600 p-2 w-full border border-dark-50 rounded-md focus-visible:outline-0 text-sm focus:border-primary-600"
+            data-placeholder="{% trans "Select an Option" %}"
+            data-allow-clear="true"
         >
-            <option value="">---------</option>
+            <option value="" data-hide-in-list>---------</option>
             {% for role in roles %}
                 <option value="{{ role.pk }}" {% if selected_role == role.pk %}selected{% endif %}>
                     {{ role.role_name }}
@@ -33,8 +35,10 @@
             name="department"
             id="id_department"
             class="js-example-basic-single headselect text-color-600 p-2 w-full border border-dark-50 rounded-md focus-visible:outline-0 text-sm focus:border-primary-600"
+            data-placeholder="{% trans "Select an Option" %}"
+            data-allow-clear="true"
         >
-            <option value="">---------</option>
+            <option value="" data-hide-in-list>---------</option>
             {% for department in departments %}
                 <option value="{{ department.pk }}" {% if selected_department == department.pk %}selected{% endif %}>
                     {{ department.department_name }}
@@ -56,8 +60,10 @@
             name="currency"
             id="id_currency"
             class="js-example-basic-single headselect text-color-600 p-2 w-full border border-dark-50 rounded-md focus-visible:outline-0 text-sm focus:border-primary-600"
+            data-placeholder="{% trans "Select an Option" %}"
+            data-allow-clear="true"
         >
-            <option value="">---------</option>
+            <option value="" data-hide-in-list>---------</option>
             {% for currency in currencies %}
                 <option value="{{ currency.pk }}" {% if selected_currency == currency.pk %}selected{% endif %}>
                     {{ currency.currency }}{% if currency.is_default %} (Default){% endif %}

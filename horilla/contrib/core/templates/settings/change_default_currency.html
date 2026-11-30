@@ -29,8 +29,9 @@
                             id="id_currency"
                             required=""
                             class="js-example-basic-single headselect w-full"
+                            data-placeholder="{% trans "Select an Option" %}"
                         >
-                            <option value="" selected>---------</option>
+                            <option value="" selected data-hide-in-list>---------</option>
                             {% for currency in currencies %}
                                 <option value="{{ currency.pk }}">{{ currency.currency }}</option>
                             {% endfor %}

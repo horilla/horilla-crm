@@ -22,8 +22,14 @@
             </div>
         </div>
         <div class="relative">
-            <select name="mail_template" id="id_mail_template" required class="js-example-basic-single headselect">
-                <option value="">---------</option>
+            <select
+                name="mail_template"
+                id="id_mail_template"
+                required
+                class="js-example-basic-single headselect"
+                data-placeholder='{% trans "Select an Option" %}'
+            >
+                <option value="" data-hide-in-list>---------</option>
                 {% for template in mail_templates %}
                     <option
                         value="{{ template.pk }}"
@@ -36,11 +42,7 @@
                 {% endfor %}
             </select>
         </div>
-        {% if mail_template_errors %}
-            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                {% for error in mail_template_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
-            </div>
-        {% endif %}
+        {% error_box mail_template_errors %}
     </div>
 {% else %}
     <div id="mail_template_container" style="display: none" hx-swap-oob="outerHTML"></div>
@@ -73,8 +75,9 @@
                 id="id_notification_template"
                 required
                 class="js-example-basic-single headselect"
+                data-placeholder='{% trans "Select an Option" %}'
             >
-                <option value="">---------</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for template in notification_templates %}
                     <option
                         value="{{ template.pk }}"
@@ -87,11 +90,7 @@
                 {% endfor %}
             </select>
         </div>
-        {% if notification_template_errors %}
-            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                {% for error in notification_template_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
-            </div>
-        {% endif %}
+        {% error_box notification_template_errors %}
     </div>
 {% else %}
     <div id="notification_template_container" style="display: none" hx-swap-oob="outerHTML"></div>
@@ -106,8 +105,14 @@
             </div>
         </div>
         <div class="relative">
-            <select name="mail_server" id="id_mail_server" required class="js-example-basic-single headselect">
-                <option value="">---------</option>
+            <select
+                name="mail_server"
+                id="id_mail_server"
+                required
+                class="js-example-basic-single headselect"
+                data-placeholder='{% trans "Select an Option" %}'
+            >
+                <option value="" data-hide-in-list>---------</option>
                 {% for server in mail_servers %}
                     <option value="{{ server.pk }}" {% if server.pk == mail_server_id %}selected="selected"{% endif %}>
                         {{ server }}
@@ -115,11 +120,7 @@
                 {% endfor %}
             </select>
         </div>
-        {% if mail_server_errors %}
-            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                {% for error in mail_server_errors %}{{ error }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
-            </div>
-        {% endif %}
+        {% error_box mail_server_errors %}
     </div>
 {% else %}
     <div id="mail_server_container" style="display: none" hx-swap-oob="outerHTML"></div>

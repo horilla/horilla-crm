@@ -325,8 +325,10 @@
                                         required
                                     {% endif %}
                                     style="width: 100%"
+                                    data-placeholder="{% trans "Select" %} {{ field.verbose_name|lower }}"
+                                    {% if not field.required %}data-allow-clear="true"{% endif %}
                                 >
-                                    <option value="">{% trans "Select" %} {{ field.verbose_name|lower }}</option>
+                                    <option value="" data-hide-in-list>---------</option>
                                     {% if field.choices %}
                                         {% for value, label in field.choices %}
                                             <option value="{{ value }}">{{ label }}</option>

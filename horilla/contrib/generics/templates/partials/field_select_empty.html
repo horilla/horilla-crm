@@ -10,12 +10,14 @@
         hx-include="{{ hx_include }}"
         hx-trigger="change,load"
     {% endif %}
+    data-placeholder="{% trans "Select an Option" %}"
+    data-allow-clear="true"
 >
     {% if field_choices %}
         {% for value, label in field_choices %}
-            <option value="{{ value }}">{{ label }}</option>
+            <option value="{{ value }}"{% if not value %} data-hide-in-list{% endif %}>{{ label }}</option>
         {% endfor %}
     {% else %}
-        <option value="">---------</option>
+        <option value="" data-hide-in-list>---------</option>
     {% endif %}
 </select>

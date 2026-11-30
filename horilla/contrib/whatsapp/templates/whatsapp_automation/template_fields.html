@@ -8,8 +8,11 @@
             </label>
         </div>
         <div class="relative">
-            <select name="whatsapp_account" id="id_whatsapp_account" class="js-example-basic-single headselect">
-                <option value="">---------</option>
+            <select name="whatsapp_account" id="id_whatsapp_account" class="js-example-basic-single headselect"
+            data-placeholder="{% trans "Select an Option" %}"
+            data-allow-clear="true"
+        >
+                <option value="" data-hide-in-list>---------</option>
                 {% for account in accounts %}
                     <option value="{{ account.pk }}" {% if account.pk == selected_account %}selected="selected"{% endif %}>
                         {{ account.display_name|default:account.display_phone_number|default:account.phone_number_id }}{% if account.display_phone_number %} · {{ account.display_phone_number }}{% endif %}
@@ -27,8 +30,11 @@
             </label>
         </div>
         <div class="relative">
-            <select name="whatsapp_template" id="id_whatsapp_template" class="js-example-basic-single headselect">
-                <option value="">---------</option>
+            <select name="whatsapp_template" id="id_whatsapp_template" class="js-example-basic-single headselect"
+            data-placeholder="{% trans "Select an Option" %}"
+            data-allow-clear="true"
+        >
+                <option value="" data-hide-in-list>---------</option>
                 {% for template in templates %}
                     <option value="{{ template.pk }}" {% if template.pk == selected_template %}selected="selected"{% endif %}>
                         {{ template.title }}{% if template.account %} · {{ template.account }}{% endif %}

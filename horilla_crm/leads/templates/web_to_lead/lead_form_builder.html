@@ -8,7 +8,12 @@
         >
         </div>
 
-        {% if saved_form and not form_data %}
+        {% if read_only_empty %}
+            {% trans "No lead capture form has been created yet." as no_capture_form %}
+            <div class="flex items-center justify-center py-16">
+                {% include "components/empty_state.html" with message=no_capture_form %}
+            </div>
+        {% elif saved_form and not form_data %}
             <div id="savedFormView">
                 {% include "web_to_lead/form_saved_success.html" with form_url=form_url html_code=saved_form.generated_html %}
             </div>
@@ -23,10 +28,6 @@
                 {% csrf_token %}
 
                 <div class="col-span-6">
-                    <h3 class="text-sm font-semibold border-b border-[solid] border-[#e7e7e7] pb-2 mb-3">
-                        {% trans "Form Builder" %}
-                    </h3>
-
                     <!-- Form Name -->
                     <label for="form_name" class="text-xs font-semibold text-color-600">{% trans "Form Name" %}</label>
                     <input
@@ -43,11 +44,7 @@
                         hx-swap="outerHTML"
                         class="mb-3 text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600 {% if errors.form_name %}border-red-500{% endif %}"
                     >
-                    {% if errors.form_name %}
-                        <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                            {{ errors.form_name.0 }}
-                        </div>
-                    {% endif %}
+                    {% error_box errors.form_name %}
 
                     <!-- Field Selection -->
                     <div class="grid grid-cols-12 gap-2">
@@ -118,13 +115,7 @@
                             </div>
                         </div>
                     </div>
-                    {% if form.non_field_errors %}
-                        <div class="bg-red-50 text-red-600 p-2 rounded text-xs mb-3">
-                            {% for err in form.non_field_errors %}
-                                <p>{{ err }}</p>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+                    {% error_box form.non_field_errors %}
                     <!-- Return URL Enable Toggle -->
                     <div class="text-sm flex gap-2 relative mb-3 mt-3 items-center">
                         <span class="text-xs text-color-600">{% trans "Enable Return URL" %}</span>
@@ -163,11 +154,7 @@
                                 required
                                 class="mb-3 text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600 {% if errors.return_url %}border-red-500{% endif %}"
                             >
-                            {% if errors.return_url %}
-                                <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                                    {{ errors.return_url.0 }}
-                                </div>
-                            {% endif %}
+                            {% error_box errors.return_url %}
                         {% else %}
                             <!-- Success Message (Default) -->
                             <label for="success_message" class="text-xs font-semibold text-color-600 flex gap-1">
@@ -206,7 +193,10 @@
 
                     <!-- Language -->
                     <div class="flex flex-col gap-2 mb-3">
-                        <label for="language" class="text-xs font-semibold text-color-600">{% trans "Language" %}</label>
+                        <label
+                            for="language"
+                            class="text-xs font-semibold text-color-600"
+                        >{% trans "Language" %}</label>
                         <select
                             name="language"
                             id="language"
@@ -243,8 +233,9 @@
                             id="lead_owner"
                             required
                             class="js-example-basic-single headselect w-full"
+                            data-placeholder='{% trans "Select Lead Owner" %}'
                         >
-                            <option value="">{% trans "Select Lead Owner" %}</option>
+                            <option value="" data-hide-in-list>---------</option>
 
                             {% for user in lead_owners %}
                                 <option
@@ -282,11 +273,7 @@
                             </p>
                         </div>
 
-                        {% if errors.lead_owner %}
-                            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                                {{ errors.lead_owner.0 }}
-                            </div>
-                        {% endif %}
+                        {% error_box errors.lead_owner %}
                     </div>
 
                     <!-- Color Picker -->

@@ -7,10 +7,12 @@
                         {% if field_name == 'assigned_to' %}
                             <select
                                 name="assigned_to_{{ row_id }}"
+                                required
                                 class="js-example-basic-single headselect {% if form_submitted and not field_val %}border-red-500{% endif %}"
                                 id="id_assigned_to_{{ row_id }}"
+                                data-placeholder="{% trans "Select User" %}"
                             >
-                                <option value="">{% trans "Select User" %}</option>
+                                <option value="" data-hide-in-list>---------</option>
                                 {% for user in users %}
                                     <option
                                         value="{{ user.id }}"
@@ -23,59 +25,14 @@
                                 {% endfor %}
                             </select>
                             {% if form_submitted and not field_val %}
-                                <p class="text-red-500 text-xs mt-1">{% trans "This field is required." %}</p>
-                            {% endif %}
-                        {% elif field_name == 'period' %}
-                            <select
-                                name="period_{{ row_id }}"
-                                class="js-example-basic-single headselect {% if form_submitted and not field_val %}border-red-500{% endif %}"
-                                id="id_period_{{ row_id }}"
-                            >
-                                <option value="">{% trans "Select Period" %}</option>
-                                {% for choice in period_choices %}
-                                    <option
-                                        value="{{ choice.0 }}"
-                                        {% if field_val == choice.0|stringformat:"s" %}
-                                            selected
-                                        {% endif %}
-                                    >
-                                        {{ choice.1 }}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                            {% if form_submitted and not field_val %}
-                                <p class="text-red-500 text-xs mt-1">{% trans "This field is required." %}</p>
-                            {% endif %}
-                        {% elif field_name == 'forcasts_type' %}
-                            <select
-                                name="forcasts_type_{{ row_id }}"
-                                class="js-example-basic-single headselect {% if form_submitted and not field_val %}border-red-500{% endif %}"
-                                id="id_forcasts_type_{{ row_id }}"
-                                hx-post="{% url 'forecast:update_target_help_text' %}?row_id={{ row_id }}"
-                                hx-target="{% if  row_id %}#target_amount_help_text_{{ row_id }}{% else %}#target_amount_help_text{% endif %}"
-                                hx-swap="innerHTML"
-                                hx-include="{% if  row_id %}#id_forcasts_type_{{ row_id }}{% else %}#id_forcasts_type_0{% endif %}"
-                                hx-trigger="change"
-                            >
-                                <option value="">{% trans "Select Forecast Type" %}</option>
-                                {% for choice in forecast_type_choices %}
-                                    <option
-                                        value="{{ choice.0 }}"
-                                        {% if field_val == choice.0|stringformat:"s" %}
-                                            selected
-                                        {% endif %}
-                                    >
-                                        {{ choice.1 }}
-                                    </option>
-                                {% endfor %}
-                            </select>
-                            {% if form_submitted and not field_val %}
-                                <p class="text-red-500 text-xs mt-1">{% trans "This field is required." %}</p>
+                                {% trans "This field is required." as required_msg %}{% error_box required_msg extra_attr="data-field-error" %}
                             {% endif %}
                         {% elif field_name == 'target_amount' %}
+                            <div class="relative">
                             <input
                                 type="number"
                                 name="target_amount_{{ row_id }}"
+                                required
                                 class="text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600 {% if form_submitted and not field_val %}border-red-500{% else %}border-dark-50{% endif %}"
                                 placeholder="{% trans 'Enter Target' %}"
                                 step="0.01"
@@ -83,15 +40,10 @@
                                 id="id_target_amount_{{ row_id }}"
                                 value="{{ field_val|default:'' }}"
                             >
-                            {% if form_submitted and not field_val %}
-                                <p class="text-red-500 text-xs mt-1">{% trans "This field is required." %}</p>
-                            {% endif %}
-                            <div
-                                id="{% if  row_id %}target_amount_help_text_{{ row_id }}{% else %}target_amount_help_text{% endif %}"
-                                class="text-xs text-gray-500 mt-1"
-                            >
-                                {% trans "Enter the target amount" %}
                             </div>
+                            {% if form_submitted and not field_val %}
+                                {% trans "This field is required." as required_msg %}{% error_box required_msg extra_attr="data-field-error" %}
+                            {% endif %}
                         {% endif %}
                     </div>
                 </div>

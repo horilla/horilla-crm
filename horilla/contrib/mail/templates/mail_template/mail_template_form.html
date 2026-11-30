@@ -15,21 +15,22 @@
         hx-on::before-request="syncEditorContent()"
     >
         {% csrf_token %}
+        {% error_box form.non_field_errors size="sm" extra_attr="data-form-error" %}
 
         <div class="overflow-hidden overflow-y-auto h-[600px]">
-            <label for="title" class="text-xs font-semibold text-color-600">{{ form.title.label }}</label>
+            <div class="mb-4">
+            <label for="title" class="text-xs font-semibold text-color-600">{{ form.title.label }} <span class="text-red-500">*</span></label>
             <input
                 type="text"
                 id="title"
                 name="title"
                 placeholder="{% trans 'Enter Template Title' %}"
                 value="{{ form.title.value|default:'' }}"
-                class="mb-4 text-color-600 p-2 placeholder:text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
+                class="text-color-600 p-2 placeholder:text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
                 required
             >
-            {% if form.title.errors %}
-                <div class="text-red-500 text-xs mb-2">{{ form.title.errors.0 }}</div>
-            {% endif %}
+            {% error_box form.title.errors extra_attr="data-field-error" %}
+            </div>
 
             <!-- Subject Field -->
             <div class="mb-4">
@@ -48,11 +49,7 @@
                         [transition:.3s] focus:border-primary-600
                     "
                 >
-                {% if form.subject.errors %}
-                    <div class="text-red-500 text-xs mt-1">
-                        {{ form.subject.errors.0 }}
-                    </div>
-                {% endif %}
+                {% error_box form.subject.errors extra_attr="data-field-error" %}
             </div>
 
             <!-- Content Type Field -->
@@ -62,8 +59,10 @@
                     name="content_type"
                     id="content_type"
                     class="js-example-basic-single w-full"
+                    data-placeholder="{% trans "Select content type (optional)" %}"
+                    data-allow-clear="true"
                 >
-                    <option value="">{% trans "Select content type (optional)" %}</option>
+                    <option value="" data-hide-in-list>---------</option>
                     {% for value, label in form.fields.content_type.choices %}
                         <option
                             value="{{ value }}"
@@ -75,16 +74,12 @@
                         </option>
                     {% endfor %}
                 </select>
-                {% if form.content_type.errors %}
-                    <div class="text-red-500 text-xs mb-2">
-                        {{ form.content_type.errors.0 }}
-                    </div>
-                {% endif %}
+                {% error_box form.content_type.errors extra_attr="data-field-error" %}
             </div>
 
             <!-- Template Body -->
             <div class="flex justify-between items-center mb-1">
-                <label for="body" class="text-xs font-semibold text-color-600">{{ form.body.label }}
+                <label for="body" class="text-xs font-semibold text-color-600">{{ form.body.label }} <span class="text-red-500">*</span>
                 </label>
 
                 <div class="flex gap-1">
@@ -94,9 +89,7 @@
                 </div>
             </div>
             {{ form.body }}
-            {% if form.body.errors %}
-                <div class="text-red-500 text-xs mt-2">{{ form.body.errors.0 }}</div>
-            {% endif %}
+            {% error_box form.body.errors extra_attr="data-field-error" %}
         </div>
         <div class="flex justify-end gap-3 pt-4">
             {% btn body type="submit" id="save-template-btn" %}

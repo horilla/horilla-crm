@@ -10,8 +10,10 @@
     hx-vals='{"builder": "{{ builder }}", "row_id": "{{ row_id }}", "render": "value_widget"}'
     hx-trigger="change"
     hx-indicator="this"
+    data-placeholder="{% trans "Select a field" %}"
+    data-allow-clear="true"
 >
-    <option value="">{% trans "Select a field" %}</option>
+    <option value="" data-hide-in-list>---------</option>
     {% for choice in field_choices %}
         <option value="{{ choice.name }}" {% if choice.name == field_name %}selected{% endif %}>{{ choice.label }}</option>
     {% endfor %}

@@ -9,7 +9,7 @@ from django.core.exceptions import ValidationError
 # First party imports (Horilla)
 from horilla.apps import apps
 from horilla.contrib.core.mixins import OwnerQuerysetMixin
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.generics.forms.condition_fields import get_model_field_choices
 from horilla.contrib.mail.models import HorillaMailConfiguration
 from horilla.contrib.utils.middlewares import get_active_company
@@ -246,7 +246,7 @@ class HorillaAutomationForm(OwnerQuerysetMixin, HorillaModelForm):
                     "hx-get": reverse_lazy("automations:get_template_fields"),
                     "hx-target": "body",
                     "hx-swap": "none",
-                    "hx-include": "[name='delivery_channel'],[name='model'],[name='mail_to']",
+                    "hx-include": "[name='delivery_channel'],[name='model'],[name='mail_to'],[name='mail_template'],[name='mail_server'],[name='notification_template']",
                     "hx-vals": f'{{"automation_id": "{automation_id}"}}',
                     # Trigger on delivery_channel change, model change, and on load
                     "hx-trigger": f"change, change from:#{model_field_id}, load",
@@ -286,7 +286,7 @@ class HorillaAutomationForm(OwnerQuerysetMixin, HorillaModelForm):
                 label=existing.label,
                 help_text=existing.help_text,
                 initial=initial_value,
-                widget=forms.Select(
+                widget=HorillaSelect(
                     attrs={
                         "class": "js-example-basic-single headselect w-full",
                     }
@@ -302,6 +302,26 @@ class HorillaAutomationForm(OwnerQuerysetMixin, HorillaModelForm):
         ]:
             if fname in self.fields:
                 self.fields[fname].required = False
+
+        # Show the red * on the schedule fields clean() requires, whenever the
+        # scheduled trigger is selected (run time stays optional).
+        trigger_value = (
+            self.data.get("trigger")
+            if self.is_bound
+            else (
+                self.initial.get("trigger")
+                or getattr(self.instance_obj, "trigger", None)
+            )
+        )
+        if trigger_value == "scheduled":
+            for fname in [
+                "schedule_date_field",
+                "schedule_offset_direction",
+                "schedule_offset_amount",
+                "schedule_offset_unit",
+            ]:
+                if fname in self.fields:
+                    self.fields[fname].required = True
 
     def _get_model_field_choices(self, model_name):
         """Field choices for automation conditions (shared generic builder)."""

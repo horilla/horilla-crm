@@ -6,8 +6,11 @@
                 {% trans "No value needed" %}
             </span>
     {% elif field_info.type == 'boolean' %}
-        <select name="value" class="js-example-basic-single w-full">
-            <option value="">-</option>
+        <select name="value" class="js-example-basic-single w-full"
+        data-placeholder="{% trans "Select an Option" %}"
+        data-allow-clear="true"
+    >
+            <option value="" data-hide-in-list>---------</option>
             <option value="True">{% trans "Yes" %}</option>
             <option value="False">{% trans "No" %}</option>
         </select>

@@ -14,6 +14,7 @@ from horilla.auth.models import User
 from horilla.contrib.generics.forms import (
     HorillaModelForm,
     HorillaMultiStepForm,
+    HorillaSelect,
     PasswordInputWithEye,
 )
 
@@ -107,9 +108,7 @@ class UserFormClass(HorillaMultiStepForm):
             choices=[],
             label=self._meta.model._meta.get_field("state").verbose_name,
             required=False,
-            widget=forms.Select(
-                attrs={"id": "id_state", "class": "js-example-basic-single headselect"}
-            ),
+            widget=HorillaSelect(attrs={"id": "id_state"}),
         )
 
         if "country" in self.data:
@@ -207,9 +206,7 @@ class UserFormSingle(HorillaModelForm):
             choices=[],
             label=self._meta.model._meta.get_field("state").verbose_name,
             required=False,
-            widget=forms.Select(
-                attrs={"id": "id_state", "class": "js-example-basic-single headselect"}
-            ),
+            widget=HorillaSelect(attrs={"id": "id_state"}),
         )
 
         if "country" in self.data:

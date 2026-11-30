@@ -13,7 +13,7 @@ from django.utils.safestring import mark_safe
 
 # First party imports (Horilla)
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.core.exceptions import ValidationError
 from horilla.urls import reverse_lazy
 from horilla.utils.html import strip_tags
@@ -39,12 +39,33 @@ def get_field_choices(model):
     legitimately want to confirm them as required. Attempting to relax one is
     refused by ``FieldRequirement.clean``.
     """
+    from .utils.field_requirements import get_field_requirements_for_model
+
+    overrides = get_field_requirements_for_model(model)
     choices = []
     for field in get_configurable_fields(model):
         label = str(field.verbose_name)
         if not can_relax_requirement(field):
             label = _("%(label)s (always required)") % {"label": label}
+        else:
+            # Show what the field is right now, so it is clear which ones are
+            # already required: the saved setting wins over the model default.
+            if overrides.get(field.name, not field.blank):
+                label = _("%(label)s (Required)") % {"label": label}
         choices.append((field.name, label))
+
+    # Custom fields are listed too; saving one updates its own "Required" setting.
+    from .utils.custom_fields import (
+        custom_field_form_name,
+        get_custom_field_definitions,
+        safe_custom_field_label,
+    )
+
+    for defn in get_custom_field_definitions(model):
+        label = safe_custom_field_label(defn)
+        if defn.is_required:
+            label = _("%(label)s (Required)") % {"label": label}
+        choices.append((custom_field_form_name(defn), label))
     return choices
 
 
@@ -63,9 +84,9 @@ class FieldRequirementForm(HorillaModelForm):
         self.fields["content_type"].queryset = HorillaContentType.objects.filter(
             limit_content_types()
         )
-        self.fields["content_type"].empty_label = _("Select Model")
         self.fields["content_type"].widget.attrs.update(
             {
+                "data-placeholder": _("Select Model"),
                 "hx-get": reverse_lazy(
                     "field_management:field_requirement_field_choices"
                 ),
@@ -80,10 +101,9 @@ class FieldRequirementForm(HorillaModelForm):
         self.fields["field_name"] = forms.ChoiceField(
             choices=self._resolve_field_choices(),
             label=_("Field"),
-            widget=forms.Select(
+            widget=HorillaSelect(
                 attrs={
                     "id": "id_field_name",
-                    "class": "js-example-basic-single headselect",
                 }
             ),
         )
@@ -102,7 +122,7 @@ class FieldRequirementForm(HorillaModelForm):
 
     def _resolve_field_choices(self):
         """Return the field choices for the currently selected model."""
-        choices = [("", _("Select Field"))]
+        choices = []
         model = self._selected_model()
         if model is None:
             return choices
@@ -141,7 +161,7 @@ class FormLayoutCreateForm(HorillaModelForm):
         self.fields["content_type"].queryset = HorillaContentType.objects.filter(
             pk__in=available
         )
-        self.fields["content_type"].empty_label = _("Select Model")
+        self.fields["content_type"].widget.attrs["data-placeholder"] = _("Select Model")
         self.fields["content_type"].label = _("Model")
 
 
@@ -194,7 +214,7 @@ def get_supported_custom_field_models():
     ]
 
 
-class FieldTypeSelect(forms.Select):
+class FieldTypeSelect(HorillaSelect):
     """Select that toggles the choices textarea when Multiple Choice is picked."""
 
     def render(self, name, value, attrs=None, renderer=None):

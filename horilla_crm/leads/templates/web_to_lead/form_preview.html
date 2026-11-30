@@ -58,17 +58,14 @@
                     class="mb-3 text-gray-600 p-2 w-full border border-dark-50 rounded-md text-sm focus:outline-none"
                     disabled
                 >
-                    <option value="">{% trans "Select options" %}</option>
+                    <option value="">---------</option>
                 </select>
             {% elif field.choices %}
                 <select
                     class="mb-3 text-gray-600 p-2 w-full border border-dark-50 rounded-md text-sm focus:outline-none"
                     disabled
                 >
-                    <option value="">
-                        {% blocktrans with vname=field.verbose_name|lower|force_escape %}Select
-                            {{ vname }}{% endblocktrans %}
-                    </option>
+                    <option value="">---------</option>
 
                     {% for choice_value, choice_label in field.choices %}
                         <option value="{{ choice_value }}">{{ choice_label }}</option>

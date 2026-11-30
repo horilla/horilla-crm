@@ -8,6 +8,7 @@ import logging
 # Third-party imports (Django)
 from django import forms
 
+from horilla.contrib.generics.forms import HorillaSelect
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 
 # First-party imports (Horilla)
@@ -24,9 +25,9 @@ class CurrencyForm(forms.Form):
 
     currency = forms.ModelChoiceField(
         queryset=MultipleCurrency.objects.none(),
-        empty_label=_("Select a currency"),
         label=_("New Currency"),
         required=True,
+        widget=HorillaSelect(attrs={"data-placeholder": _("Select a currency")}),
     )
 
     def __init__(self, *args, company=None, **kwargs):
@@ -44,9 +45,11 @@ class ConversionRateForm(forms.Form):
 
     new_default_currency = forms.ModelChoiceField(
         queryset=MultipleCurrency.objects.none(),
-        empty_label=_("Select a new default currency"),
         label=_("Change Default Currency"),
         required=False,
+        widget=HorillaSelect(
+            attrs={"data-placeholder": _("Select a new default currency")}
+        ),
     )
 
     def __init__(self, *args, company=None, **kwargs):

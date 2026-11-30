@@ -9,7 +9,11 @@ with validation and dynamic queryset setup to prevent circular references.
 from django import forms
 
 from horilla.contrib.core.mixins import OwnerQuerysetMixin
-from horilla.contrib.generics.forms import HorillaModelForm, HorillaMultiStepForm
+from horilla.contrib.generics.forms import (
+    HorillaModelForm,
+    HorillaMultiStepForm,
+    HorillaSelect,
+)
 
 # First party imports (Horilla)
 from horilla.core.exceptions import ValidationError
@@ -167,7 +171,7 @@ class AddChildAccountForm(forms.Form):
     account = forms.ModelChoiceField(
         queryset=Account.objects.none(),  # Will be set in __init__
         label=_("Select Account"),
-        widget=forms.Select(
+        widget=HorillaSelect(
             attrs={
                 "class": "select2-pagination w-full text-sm",
                 "data-placeholder": select_placeholder_lazy(Account._meta.verbose_name),

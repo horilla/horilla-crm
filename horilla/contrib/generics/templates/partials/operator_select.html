@@ -10,8 +10,10 @@
         hx-swap="outerHTML"
         hx-push-url="false"
         hx-trigger="change"
+        data-placeholder="{% trans "Select Operator" %}"
+        data-allow-clear="true"
     >
-        <option value="">{% trans "Select Operator" %}</option>
+        <option value="" data-hide-in-list>---------</option>
         {% for operator in operators %}
             <option value="{{ operator.0 }}">{{ operator.1 }}</option>
         {% endfor %}

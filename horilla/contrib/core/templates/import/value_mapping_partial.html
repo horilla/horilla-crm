@@ -1,8 +1,20 @@
 <div id="value-mapping-{{ field.name }}" class="{% if field.unique_file_values %}block{% else %}hidden{% endif %}">
-    <h4 class="text-sm font-semibold mb-1">{% trans "Match values for" %} {{ field.verbose_name }}</h4>
-    <p class="text-xs text-gray-500 mb-2">
-        {% trans "These values were found in your file. Choose what each one should become." %}
-    </p>
+    {% trans "These values were found in your file. Choose what each one should become." as values_help %}
+    <div class="flex justify-between items-center mb-2">
+        <h4 class="text-sm font-semibold flex-1 min-w-0">{% trans "Match values for" %} {{ field.verbose_name }}</h4>
+        <span
+            class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0"
+            title="{{ values_help }}"
+            aria-label="{{ values_help }}"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                <path
+                    fill="currentColor"
+                    d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z"
+                />
+            </svg>
+        </span>
+    </div>
     <table class="w-full border border-[#efefef]">
         <thead>
             <tr>
@@ -25,8 +37,10 @@
                                     hx-target="#status-{{ field.name }}-{{ slug_value }}"
                                     hx-trigger="change"
                                     hx-swap="innerHTML"
+                                    data-placeholder="{% trans "Select Choice" %}"
+                                    data-allow-clear="true"
                                 >
-                                    <option value="">{% trans "Select Choice" %}</option>
+                                    <option value="" data-hide-in-list>---------</option>
                                     {% for choice in field.choices %}
                                         {% with manual_val=choice_mappings|lookup:slug_value %}
                                             {% if manual_val == choice.value %}
@@ -59,8 +73,10 @@
                                     hx-target="#status-{{ field.name }}-{{ slug_value }}"
                                     hx-trigger="change"
                                     hx-swap="innerHTML"
+                                    data-placeholder="{% trans "Select Related Object" %}"
+                                    data-allow-clear="true"
                                 >
-                                    <option value="">{% trans "Select Related Object" %}</option>
+                                    <option value="" data-hide-in-list>---------</option>
                                     {% for fk_choice in field.foreign_key_choices %}
                                         {% with manual_val=fk_mappings|lookup:slug_value %}
                                             {% if manual_val|stringformat:"s" == fk_choice.id|stringformat:"s" %}
@@ -89,29 +105,35 @@
                             {% if field.is_choice_field %}
                                 {% if choice_mappings|lookup:slug_value %}
                                     <span
-                                        class="bg-green-100 text-green-500 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        class="bg-primary-100 border border-primary-600 text-primary-600 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        style="display:inline-block;white-space:nowrap"
                                     >{% trans "Mapped" %}</span>
                                 {% elif auto_choice_mappings|lookup:slug_value %}
                                     <span
-                                        class="bg-green-100 text-green-500 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        class="bg-primary-100 border border-primary-600 text-primary-600 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        style="display:inline-block;white-space:nowrap"
                                     >{% trans "Auto Mapped" %}</span>
                                 {% else %}
                                     <span
-                                        class="bg-red-100 text-red-500 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        class="map-badge-open bg-primary-600 text-white text-xs font-medium px-2 py-0.5 rounded-full"
+                                        style="display:inline-block;white-space:nowrap"
                                     >{% trans "Not Mapped" %}</span>
                                 {% endif %}
                             {% elif field.is_foreign_key %}
                                 {% if fk_mappings|lookup:slug_value %}
                                     <span
-                                        class="bg-green-100 text-green-500 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        class="bg-primary-100 border border-primary-600 text-primary-600 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        style="display:inline-block;white-space:nowrap"
                                     >{% trans "Mapped" %}</span>
                                 {% elif auto_fk_mappings|lookup:slug_value %}
                                     <span
-                                        class="bg-green-100 text-green-500 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        class="bg-primary-100 border border-primary-600 text-primary-600 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        style="display:inline-block;white-space:nowrap"
                                     >{% trans "Auto Mapped" %}</span>
                                 {% else %}
                                     <span
-                                        class="bg-red-100 text-red-500 text-xs font-medium px-2 py-0.5 rounded-full"
+                                        class="map-badge-open bg-primary-600 text-white text-xs font-medium px-2 py-0.5 rounded-full"
+                                        style="display:inline-block;white-space:nowrap"
                                     >{% trans "Not Mapped" %}</span>
                                 {% endif %}
                             {% endif %}

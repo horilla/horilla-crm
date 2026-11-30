@@ -7,7 +7,10 @@ widget/initial configuration used by both HorillaModelForm and HorillaMultiStepF
 
 # Third-party imports (Django)
 from django import forms
+from django.forms.utils import pretty_name
+from django_countries.widgets import LazySelect
 
+from horilla.contrib.generics.forms.widgets import HorillaSelect
 from horilla.core.exceptions import ImproperlyConfigured, ValidationError
 
 # First party imports (Horilla)
@@ -77,6 +80,33 @@ class HorillaFormMixin:
     """
 
     boolean_labels = {}
+
+    def __getitem__(self, name):
+        """
+        On first render of a field, make sure a single select uses ``HorillaSelect`` (one
+        blank hidden from the list, "x" to clear when optional) and has a
+        "Select <label>" placeholder. Code that declares ``HorillaSelect`` itself is left as
+        is; this only replaces a plain ``forms.Select`` that Django generated (for example
+        for a model field). Done here, not in ``__init__``, so it also covers widgets that a
+        form replaces during its own ``__init__``.
+        """
+        done = self.__dict__.setdefault("_select_blank_done", set())
+        if name not in done:
+            done.add(name)
+            field = self.fields.get(name)
+            widget = getattr(field, "widget", None)
+            if type(widget) in (forms.Select, LazySelect):
+                widget = HorillaSelect(attrs=widget.attrs, choices=widget.choices)
+                widget.is_required = field.required
+                field.widget = widget
+            if (
+                isinstance(widget, HorillaSelect)
+                and "data-placeholder" not in widget.attrs
+            ):
+                widget.attrs["data-placeholder"] = select_placeholder(
+                    field.label or pretty_name(name)
+                )
+        return super().__getitem__(name)
 
     @classmethod
     def _boolean_label_errors(cls):

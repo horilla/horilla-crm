@@ -1,4 +1,4 @@
-# Generic forms (`horilla_generics/forms/generics.py`)
+# Generic forms (`horilla/contrib/generics/forms/generics.py`)
 
 ## Purpose
 
@@ -10,13 +10,12 @@ It includes forms/widgets for:
 - Timeline span settings
 - List column selection
 - Saved filter list naming
-- Password input UX helper
 - History date-range filtering
-- Row-composed field rendering
-- Phone number input with country-code selector
+- Row-composed field rendering (`RowField`)
+- Phone number field with country-code selector (`PhoneField`)
 - Attachment create/edit (title/file/description)
 
-This module is a mixed "form toolkit" rather than a single feature file.
+This module holds forms and form fields. The widgets they use (`HorillaSelect`, `PhoneWidget`, `RowFieldWidget`, `PasswordInputWithEye`, ...) live in `widgets.py` — see `widgets.md`.
 
 ---
 
@@ -29,15 +28,12 @@ This module is a mixed "form toolkit" rather than a single feature file.
 - `HorillaHistoryForm` (`Form`)
 - `HorillaAttachmentForm` (`ModelForm`)
 
-Custom widgets/fields:
+Custom fields:
 
-- `PasswordInputWithEye`
-- `RowFieldWidget`
 - `RowField`
-- `CustomFileInput`
-- `PhoneWidget`
 - `PhoneField`
-- `CheckboxGridSelectMultiple`
+
+Widgets (`PasswordInputWithEye`, `RowFieldWidget`, `CustomFileInput`, `CheckboxGridSelectMultiple`, `DayQuickFillWidget`, `PhoneWidget`) moved to `widgets.py`; see `widgets.md`.
 
 ---
 
@@ -54,7 +50,7 @@ Fields:
 - `model_name` (hidden)
 - `app_label` (hidden)
 - `view_type` (hidden)
-- `field_name` (select)
+- `field_name` (select, a `HorillaSelect`; see `widgets.md`), labelled "Field Name"
 
 ### Dynamic choice loading
 
@@ -159,18 +155,9 @@ Used by helper views that create/update saved filter list definitions.
 
 ---
 
-## `PasswordInputWithEye` (widget)
+## `PasswordInputWithEye`
 
-Custom password widget that adds built-in show/hide eye button.
-
-Features:
-
-- default CSS classes for consistent styling
-- wraps password input in relative container
-- injects toggle button + inline JS function `togglePassword(...)`
-- swaps eye icon between visible/hidden states.
-
-Useful for forms requiring password visibility toggle without extra template code.
+Moved to `widgets.py`; see `widgets.md`.
 
 ---
 
@@ -198,88 +185,31 @@ Designed for history tab/list date narrowing.
 
 ---
 
-## `RowFieldWidget` + `RowField`
+## `RowField`
 
-Reusable pair for rendering multiple logical subfields in one row.
+`MultiValueField` for rendering several logical subfields in one row. It pairs with `RowFieldWidget` (see `widgets.md`).
 
-### `RowFieldWidget` (`MultiWidget`)
-
-- template: `forms/widgets/row_field_widget.html`
-- built from `field_configs` list
-- supports `select` and `text` subwidgets
-- `decompress()` returns list values as-is, otherwise one `None` per subwidget
-- injects `field_configs` into template context.
-
-### `RowField` (`MultiValueField`)
-
-- builds corresponding subfields from same config
+- builds the subfields from the same `field_configs` as the widget
 - sets `is_row_field = True`
-- `compress()` returns raw `data_list` (no custom merge logic)
+- `compress()` returns the raw `data_list` (no custom merge logic)
 
-Useful when UI needs grouped controls that still post as one logical field.
-
----
-
-## `CustomFileInput` (widget)
-
-Enhanced file input widget:
-
-- template: `forms/widgets/custom_file_input.html`
-- adds `selected_filename` to context
-- extracts filename from `FieldFile` or string path
-
-Used by attachment forms for better file display UX.
+Useful when the UI needs grouped controls that still post as one logical field.
 
 ---
 
-## `CheckboxGridSelectMultiple` (widget)
+## `CustomFileInput` and `CheckboxGridSelectMultiple`
 
-`CheckboxSelectMultiple` subclass that renders options as a responsive grid of checkbox pills (`forms/widgets/checkbox_grid_select.html` / `checkbox_grid_option.html`). `input_type` is `None` so generic form templates do not mistake it for a single boolean switch; `create_option` still emits `type="checkbox"` per option.
+Moved to `widgets.py`; see `widgets.md`.
 
 ---
 
-## `PhoneWidget` + `PhoneField`
+## `PhoneField`
 
-Reusable pair that adds a country-dial-code Select2 selector alongside a phone number text input, storing the combined result in the underlying `CharField` as `+XX NNNNNN`.
+Pairs with `PhoneWidget` (see `widgets.md`): a country-dial-code selector next to a phone number text input, storing the combined result in the underlying `CharField` as `+XX NNNNNN`. **No migration required** — the model field type is unchanged.
 
-**No migration required** — the model field type is unchanged.
+The dial-code choices come from `PHONE_COUNTRY_CODES` (in `widgets.py`), built with the `phonenumbers` library. **Dependency:** `pip install phonenumbers`
 
-### `_build_phone_country_codes()`
-
-Module-level helper that builds the dial-code choices list at import time using the `phonenumbers` library (Google libphonenumber dataset):
-
-- iterates `phonenumbers.SUPPORTED_REGIONS`
-- deduplicates codes (e.g. +1 covers US, CA, and several Caribbean territories)
-- sorts numerically by dial code
-- falls back to `[("", "+")]` if `phonenumbers` is not installed
-
-Result is stored in `PHONE_COUNTRY_CODES` and shared by both `PhoneWidget` and `PhoneField`.
-
-**Dependency:** `pip install phonenumbers`
-
-### `PhoneWidget` (`MultiWidget`)
-
-Renders a flex-row container with:
-
-1. A `<select>` using `js-example-basic-single headselect` class (initialized as Select2)
-2. A plain `<input type="text">` for the number
-
-The `render()` method also injects a per-field inline `<script>` that:
-
-- initializes Select2 on page load (via `DOMContentLoaded`)
-- re-initializes on HTMX swaps (via `htmx:afterSwap`)
-- guards against double-init using `$(el).data('select2')`
-- uses a unique function name per widget instance (safe for multi-phone forms)
-
-Layout is a `flex` container with `gap-2`, with the code selector in a `25%` div and the number input in a `75%` div.
-
-**`decompress(value)`** splits a stored string like `"+91 9876543210"` back into `["+91", "9876543210"]`:
-
-- matches longest known dial code first
-- falls back to splitting on first space
-- handles values stored without a code prefix
-
-### `PhoneField` (`MultiValueField`)
+### Behaviour
 
 - wraps `ChoiceField` (dial code) + `CharField` (number)
 - both sub-fields are `required=False`
@@ -309,6 +239,7 @@ Fields:
 - `title`
 - `file`
 - `description`
+- `is_pinned`
 
 Widget setup:
 
@@ -316,7 +247,17 @@ Widget setup:
 - `file`: `CustomFileInput` (hidden input style)
 - `description`: `HorillaSummernoteWidget` (from `forms/rich_text.py`, `"full"` preset) with `height` and `styleTags` overrides
 
-The widget's `format_value()` double-escapes `&lt;`/`&gt;` in saved HTML so the inplace editor does not decode them on load; the form itself has no custom `__init__`.
+The widget's `format_value()` double-escapes `&lt;`/`&gt;` in saved HTML so the inplace editor does not decode them on load.
+
+### Inline mode (`HorillaAttachmentForm(inline=True)`)
+
+The Notes and Attachments tab builds the form with `inline=True`:
+
+- `title` is optional, has no label and shows the placeholder "Title (optional)"
+- when editing in place (`instance.pk`), `is_pinned` is removed and the title input starts empty unless the stored title was typed (`show_title`)
+- `description` uses `HorillaSummernoteWidget(preset="chatter")` with the editor direction set to `rtl` for right-to-left languages
+- `file` is a hidden `FileInput`; when the entry already has a file, a hidden `remove_file` field is added
+- `clean()` stores `None` for a blank title; a blank title needs a note or a file, otherwise `description` gets "Write a note or attach a file to log it."
 
 **Durable XSS control** is on the model: `HorillaAttachment.save()` runs `sanitize_plain_text(title)` and `sanitize_html(description)` — see [attachments.md](../views/attachments.md#xss-sanitization-on-save).
 
@@ -352,11 +293,11 @@ Common consumers:
 ## Caveats and notes
 
 - Several forms depend on runtime kwargs/context; creating them without expected kwargs may produce empty choices.
-- Inline JS in `PasswordInputWithEye.render()` can duplicate function definition if widget rendered multiple times on one page.
+- Inline JS in `PasswordInputWithEye.render()` (see `widgets.md`) can duplicate function definition if widget rendered multiple times on one page.
 - `ColumnSelectionForm` mutates bound `self.data` to sanitize invalid `visible_fields` after choices are built; the read/copy/write path uses a local `form_data` variable. Useful for debugging posted payloads when columns change between requests.
 - `HorillaAttachmentForm` description escaping lives in the widget's `format_value()` and is editor-load only; persisted content is sanitized in `HorillaAttachment.save()`.
-- `PhoneWidget` injects a `<script>` tag per field instance. Forms with multiple phone fields (e.g. Contact with `phone`, `secondary_phone`, `assistant_phone`) each get their own script with a unique function name — no collision.
-- `PHONE_COUNTRY_CODES` is built once at module import time. If `phonenumbers` is not installed the list degrades to a single placeholder entry `("", "+")`.
+- `PhoneWidget` renders no per-field script; its code select is initialised by the app-wide `htmx:afterSwap` handler in `global.js`, so forms with several phone fields (e.g. Contact with `phone`, `secondary_phone`, `assistant_phone`) do not collide.
+- `PHONE_COUNTRY_CODES` (in `widgets.py`) is built once at module import time. If `phonenumbers` is not installed the list degrades to the blank entry only.
 - Stored phone values created before this widget was introduced (plain numbers without a country code) are handled gracefully — `decompress()` places the raw value in the number sub-field and leaves the code selector blank.
 
 ---

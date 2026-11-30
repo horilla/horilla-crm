@@ -231,6 +231,19 @@ Readonly-violation and similar errors use `horilla.core.exceptions.ValidationErr
 
 ---
 
+## Single-choice dropdowns: `__getitem__`
+
+`HorillaFormMixin.__getitem__(name)` runs the first time a field is rendered or read from the form. For a single select it:
+
+1. replaces a plain `forms.Select` that Django generated (for example the default widget of a model field), and `django_countries`' `LazySelect`, with a `HorillaSelect`, keeping its attrs and choices;
+2. sets `data-placeholder` to "Select <field label>" when the widget has no placeholder yet.
+
+`HorillaSelect` then renders one blank option that is never listed as a choice, and an "x" to clear optional fields (see `widgets.md`).
+
+It runs at render time, not in `__init__`, so it also covers widgets a form replaces during its own `__init__`. A form that already declares `HorillaSelect(...)` is left as is. Plain `forms.Form` / `forms.ModelForm` classes do not use this mixin and must declare `HorillaSelect` themselves.
+
+---
+
 ## Automatic phone field widget injection
 
 ## `_apply_phone_fields()`
@@ -292,7 +305,8 @@ Storage format is `+XX NNNNNN` in the existing `CharField` — **no migration ne
 - remove disallowed fields early,
 - enforce readonly integrity during cleaning,
 - apply unified attrs on dynamic FK/M2M/date/time widgets,
-- auto-apply phone widgets to phone-named fields.
+- auto-apply phone widgets to phone-named fields,
+- give single-choice dropdowns the shared blank-option behaviour (`__getitem__`).
 
 Typical pattern:
 

@@ -11,7 +11,11 @@ from django.core.validators import validate_email
 
 # First party imports (Horilla)
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.forms import HorillaModelForm, PasswordInputWithEye
+from horilla.contrib.generics.forms import (
+    HorillaModelForm,
+    HorillaSelect,
+    PasswordInputWithEye,
+)
 from horilla.contrib.generics.forms.rich_text import HorillaSummernoteWidget
 from horilla.core.exceptions import ValidationError
 
@@ -133,9 +137,12 @@ class MailTemplateSelectForm(forms.Form):
     template = forms.ModelChoiceField(
         queryset=HorillaMailTemplate.objects.none(),
         label=_("Select Mail Template"),
-        empty_label=_("Choose a template"),
         required=True,
-        widget=forms.Select(attrs={"class": "js-example-basic-single headselect"}),
+        widget=HorillaSelect(
+            attrs={
+                "data-placeholder": _("Choose a template"),
+            }
+        ),
     )
 
     def __init__(self, *args, model_name=None, **kwargs):

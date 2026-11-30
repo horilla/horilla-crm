@@ -16,9 +16,8 @@
                     id="id_mail_server"
                     class="js-example-basic-single headselect w-full"
                     data-placeholder="{% trans 'Select mail server' %}"
-                    required
-                >
-                    <option value="">{% trans "Select mail server" %}</option>
+                    required>
+                    <option value="" data-hide-in-list>---------</option>
                     {% for server in mail_servers %}
                         <option value="{{ server.pk }}">{{ server }}</option>
                     {% endfor %}

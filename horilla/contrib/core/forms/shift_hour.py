@@ -16,6 +16,7 @@ from horilla.contrib.generics.forms import (
     CheckboxGridSelectMultiple,
     DayQuickFillWidget,
     HorillaModelForm,
+    HorillaSelect,
 )
 from horilla.utils.choices import DAY_LABELS, SHORT_TO_DAY_PREFIX, WEEK_ORDER
 from horilla.utils.translation import gettext_lazy as _
@@ -286,7 +287,7 @@ class ShiftHourForm(HorillaModelForm):
             "name": forms.TextInput(
                 attrs={"placeholder": _("e.g. US Shift, APAC Support")}
             ),
-            "timing_type": forms.Select(
+            "timing_type": HorillaSelect(
                 attrs={
                     "id": "id_shift_timing_type",
                     "hx-trigger": "change",
@@ -295,7 +296,7 @@ class ShiftHourForm(HorillaModelForm):
                     "hx-include": "#shift-hour-form-view",
                 }
             ),
-            "break1_mode": forms.Select(
+            "break1_mode": HorillaSelect(
                 attrs={
                     "id": "id_break1_mode",
                     "hx-trigger": "change",
@@ -304,7 +305,7 @@ class ShiftHourForm(HorillaModelForm):
                     "hx-include": "#shift-hour-form-view",
                 }
             ),
-            "break2_mode": forms.Select(
+            "break2_mode": HorillaSelect(
                 attrs={
                     "id": "id_break2_mode",
                     "hx-trigger": "change",

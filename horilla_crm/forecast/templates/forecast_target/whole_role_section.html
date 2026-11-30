@@ -2,38 +2,42 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
             <div class="flex justify-between items-center mb-2">
-                <label for="id_wr_period" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Period" %}</label>
+                <label for="id_wr_period" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Period" %}<span class="text-red-500"> *</span></label>
             </div>
             <select
                 name="wr_period"
+                required
                 id="id_wr_period"
                 class="js-example-basic-single headselect {% if form_submitted and not wr_period %}border-red-500{% endif %}"
+                data-placeholder="{% trans "Select Period" %}"
             >
-                <option value="">{% trans "Select Period" %}</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for choice in period_choices %}
                     <option value="{{ choice.0 }}" {% if wr_period == choice.0|stringformat:"s" %}selected{% endif %}>{{ choice.1 }}</option>
                 {% endfor %}
             </select>
             {% if form_submitted and not wr_period %}
-                <p class="text-red-500 text-xs mt-1">{% trans "This field is required." %}</p>
+                {% trans "This field is required." as required_msg %}{% error_box required_msg extra_attr="data-field-error" %}
             {% endif %}
         </div>
         <div>
             <div class="flex justify-between items-center mb-2">
-                <label for="id_wr_type" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Forecast Type" %}</label>
+                <label for="id_wr_type" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Forecast Type" %}<span class="text-red-500"> *</span></label>
             </div>
             <select
                 name="wr_type"
+                required
                 id="id_wr_type"
                 class="js-example-basic-single headselect {% if form_submitted and not wr_type %}border-red-500{% endif %}"
+                data-placeholder="{% trans "Select Forecast Type" %}"
             >
-                <option value="">{% trans "Select Forecast Type" %}</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for choice in forecast_type_choices %}
                     <option value="{{ choice.0 }}" {% if wr_type == choice.0|stringformat:"s" %}selected{% endif %}>{{ choice.1 }}</option>
                 {% endfor %}
             </select>
             {% if form_submitted and not wr_type %}
-                <p class="text-red-500 text-xs mt-1">{% trans "This field is required." %}</p>
+                {% trans "This field is required." as required_msg %}{% error_box required_msg extra_attr="data-field-error" %}
             {% endif %}
         </div>
     </div>
@@ -41,7 +45,7 @@
     {% if wr_rows or wr_role_rows %}
         <div class="flex items-center justify-between gap-2 flex-wrap">
             {% if wr_mode == "roles" %}
-                {% trans "Each role's share is divided equally among its users and saved as a normal target for each. Shares start equal per user, so a role with more users gets more. They must add up to the role target." as split_help %}
+                {% trans "The target is divided equally among the users of the lowest roles to start. A role above them shows the roles below it plus its own share, which starts at 0. Change a role's figure, or open it and change a user, to give it a share of its own." as split_help %}
             {% else %}
                 {% trans "Each share is saved as a normal target for that user. The shares must add up to the role target." as split_help %}
             {% endif %}
@@ -57,7 +61,7 @@
                     type="button"
                     id="wr-equal"
                     class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                >{% trans "Split Equally" %}</button>
+                >{% if wr_mode == "roles" %}{% trans "Reset Split" %}{% else %}{% trans "Split Equally" %}{% endif %}</button>
             </div>
         </div>
         <div class="border border-dark-50 rounded-md max-h-[18rem] overflow-y-auto custom-scroll">
@@ -80,7 +84,7 @@
                 <tbody>
                     {% if wr_mode == "roles" %}
                         {% for row in wr_role_rows %}
-                            <tr class="border-t border-dark-50 bg-primary-100 wr-role-row" data-role="{{ row.role_id }}">
+                            <tr class="border-t border-dark-50 bg-primary-100 wr-role-row" data-role="{{ row.role_id }}" data-depth="{{ row.depth }}">
                                 <td class="p-2" style="padding-inline-start: calc(0.5rem + {{ row.depth }} * 1rem);">
                                     <div class="flex items-center gap-1">
                                         <button
@@ -103,10 +107,10 @@
                                         step="0.01"
                                         min="0"
                                         class="wr-role-share text-color-600 p-1.5 w-36 border border-dark-50 rounded-md focus-visible:outline-0 text-sm [transition:.3s] focus:border-primary-600"
-                                        name="share_role_{{ row.role_id }}"
                                         value="{{ row.share }}"
                                         data-equal="{{ row.equal }}"
                                         data-users="{{ row.user_count }}"
+                                        {% if not row.is_leaf %}title="{% trans 'The roles below plus the own share of this role. Change it to give this role a share of its own.' %}"{% endif %}
                                         aria-label="{% trans 'Share for role' %} {{ row.name }}"
                                     >
                                 </td>
@@ -197,17 +201,18 @@
         el.classList.add('hidden');
       });
       var total = parseFloat(root.dataset.total) || 0;
-      // by role: the role rows' totals are what add up to the role target; their users'
-      // shares sit underneath. By user: every row is a user's share.
-      var byRole = root.querySelectorAll('tr.wr-role-row').length > 0;
-      var inputs = root.querySelectorAll(byRole ? '.wr-role-share' : '.wr-share');
+      // by role: every role row shows its branch (its own share plus the roles below it);
+      // the people underneath hold the real figures. By user: every row is a share.
+      var roleRows = Array.prototype.slice.call(root.querySelectorAll('tr.wr-role-row'));
+      var byRole = roleRows.length > 0;
       var manual = document.getElementById('wr-manual');
       var remaining = document.getElementById('wr-remaining');
       var full = document.getElementById('wr-full');
       var sum = document.getElementById('wr-sum');
       var sumPct = document.getElementById('wr-sum-pct');
       var equalBtn = document.getElementById('wr-equal');
-      if (!inputs.length) return;
+      var userInputs = root.querySelectorAll(byRole ? '.wr-user-share' : '.wr-share');
+      if (!userInputs.length) return;
 
       function fmt(n) {
         return n.toLocaleString(undefined, {maximumFractionDigits: 2});
@@ -215,44 +220,61 @@
       function cents(value) {
         return Math.round((parseFloat(value) || 0) * 100);
       }
+      function pct(v) {
+        return total ? Math.round(v / total * 100) + '%' : '0%';
+      }
       function usersOf(roleId) {
         return root.querySelectorAll('tr.wr-user-row[data-role="' + roleId + '"] .wr-user-share');
       }
-      // divide an amount equally among a role's users; the last takes the odd cent
-      function distribute(roleRow, amount) {
+      // what a role holds itself: its people's shares added up (in cents)
+      function ownOf(row) {
+        var c = 0;
+        usersOf(row.dataset.role).forEach(function (input) { c += cents(input.value); });
+        return c;
+      }
+      // own share plus every role below (roles are listed top-down: the rows that follow
+      // it until the depth drops are its subtree)
+      function branchOf(i) {
+        var depth = parseInt(roleRows[i].dataset.depth, 10) || 0, c = ownOf(roleRows[i]);
+        for (var j = i + 1; j < roleRows.length; j++) {
+          if ((parseInt(roleRows[j].dataset.depth, 10) || 0) <= depth) break;
+          c += ownOf(roleRows[j]);
+        }
+        return c;
+      }
+      // divide an amount (cents) equally among a role's users; the last takes the odd cent
+      function distribute(roleRow, c) {
         var users = usersOf(roleRow.dataset.role);
-        var n = users.length, c = cents(amount);
+        var n = users.length;
         if (!n) return;
         var base = Math.floor(c / n);
         users.forEach(function (input, i) {
           input.value = ((i === n - 1 ? c - base * (n - 1) : base) / 100).toFixed(2);
         });
       }
-      function roleTotalFromUsers(roleRow) {
-        var c = 0;
-        usersOf(roleRow.dataset.role).forEach(function (input) { c += cents(input.value); });
-        roleRow.querySelector('.wr-role-share').value = (c / 100).toFixed(2);
-      }
       function recalc() {
         var s = 0;
-        inputs.forEach(function (input) {
-          var v = parseFloat(input.value) || 0;
-          var row = input.closest('tr');
-          s += v;
-          row.querySelector('.wr-pct').textContent = total ? Math.round(v / total * 100) + '%' : '0%';
-          var each = row.querySelector('.wr-each');
-          if (each) {
-            each.textContent = fmt(v / (parseFloat(input.dataset.users) || 1));
-          }
-        });
-        root.querySelectorAll('tr.wr-user-row').forEach(function (row) {
-          var v = parseFloat(row.querySelector('.wr-user-share').value) || 0;
-          row.querySelector('.wr-pct').textContent = total ? Math.round(v / total * 100) + '%' : '0%';
-        });
+        userInputs.forEach(function (input) { s += parseFloat(input.value) || 0; });
+        if (byRole) {
+          roleRows.forEach(function (row, i) {
+            var branch = branchOf(i) / 100;
+            row.querySelector('.wr-role-share').value = branch.toFixed(2);
+            row.querySelector('.wr-pct').textContent = pct(branch);
+            var users = parseFloat(row.querySelector('.wr-role-share').dataset.users) || 1;
+            row.querySelector('.wr-each').textContent = fmt(ownOf(row) / 100 / users);
+          });
+          root.querySelectorAll('tr.wr-user-row').forEach(function (row) {
+            row.querySelector('.wr-pct').textContent = pct(parseFloat(row.querySelector('.wr-user-share').value) || 0);
+          });
+        } else {
+          userInputs.forEach(function (input) {
+            input.closest('tr').querySelector('.wr-pct').textContent = pct(parseFloat(input.value) || 0);
+          });
+        }
         s = Math.round(s * 100) / 100;
         var rem = Math.round((total - s) * 100) / 100;
         sum.textContent = fmt(s);
-        sumPct.textContent = total ? Math.round(s / total * 100) + '%' : '0%';
+        sumPct.textContent = pct(s);
         full.classList.toggle('hidden', !(total && rem === 0));
         remaining.classList.toggle('hidden', !(total && rem !== 0));
         if (total && rem !== 0) {
@@ -263,14 +285,13 @@
       root.addEventListener('input', function (e) {
         var field = e.target;
         if (field.classList.contains('wr-role-share')) {
-          // a new role total: divide it equally among that role's users
-          distribute(field.closest('tr'), field.value);
-        } else if (field.classList.contains('wr-user-share')) {
-          // a user's own figure: the role's total follows it
-          roleTotalFromUsers(
-            root.querySelector('tr.wr-role-row[data-role="' + field.closest('tr').dataset.role + '"]')
-          );
-        } else if (!field.classList.contains('wr-share')) {
+          // a role's figure: whatever is more than the roles below it is its own share,
+          // divided equally among its people
+          var row = field.closest('tr');
+          var i = roleRows.indexOf(row);
+          var below = branchOf(i) - ownOf(row);
+          distribute(row, Math.max(0, cents(field.value) - below));
+        } else if (!field.classList.contains('wr-user-share') && !field.classList.contains('wr-share')) {
           return;
         }
         manual.value = '1';
@@ -289,7 +310,7 @@
         });
       });
       equalBtn.addEventListener('click', function () {
-        root.querySelectorAll('.wr-role-share, .wr-user-share, .wr-share').forEach(function (input) {
+        root.querySelectorAll('.wr-user-share, .wr-share').forEach(function (input) {
           input.value = input.dataset.equal;
         });
         manual.value = '0';

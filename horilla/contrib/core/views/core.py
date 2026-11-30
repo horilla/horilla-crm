@@ -21,6 +21,7 @@ from django.core.cache import cache
 from django.test import RequestFactory
 from django.utils._os import safe_join
 from django.utils.safestring import mark_safe
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 from django.views.generic.base import RedirectView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
@@ -88,9 +89,13 @@ def is_jwt_token_valid(auth_header):
         return None
 
 
+@xframe_options_sameorigin
 def protected_media(request, path):
     """
     Serve a media file after a session or JWT check.
+
+    Horilla's own pages may frame these files (the PDF hover preview); other
+    sites still cannot.
 
     Anonymous callers are sent to the login page before the path is looked
     up, so a missing file and a real file give the same response.
@@ -774,7 +779,7 @@ class GetCountrySubdivisionsView(LoginRequiredMixin, View):
                 ),
                 None,
             )
-        options = mark_safe('<option value="">Select State</option>')
+        options = mark_safe('<option value="" data-hide-in-list>---------</option>')
 
         if country_code:
             subdivisions = pycountry.subdivisions.get(country_code=country_code.upper())

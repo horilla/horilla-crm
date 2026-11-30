@@ -16,177 +16,248 @@
         {% csrf_token %}
         <input type="hidden" name="app_label" value="{{ app_label }}">
         <input type="hidden" name="module" value="{{ module }}">
-        <div class="overflow-y-auto overflow-x-auto h-[380px] mb-4 overflow-hidden custom-scroll">
-            <table class="w-full mb-8">
-                <thead class="sticky top-0 bg-primary-300 text-primary-600 z-50">
-                    <tr>
-                        <th class="text-sm font-bold text-start p-3 bg-primary-300 z-50 rounded-ss-md">
-                            {% trans "Field" %}
-                        </th>
-                        <th class="text-sm font-bold text-start p-3 bg-primary-300 z-50">{% trans "Column in Your File" %}</th>
-                        <th class="text-sm font-bold text-start p-3 bg-primary-300 z-50">
-                            {% trans "Fallback Value" %}
-                            <span class="block text-xs font-normal">{% trans "Used when the file cell is empty" %}</span>
-                        </th>
-                        <th class="text-sm font-bold text-start p-3 bg-primary-300 z-50">{% trans "Example from File" %}</th>
-                        <th class="text-sm font-bold text-start p-3 bg-primary-300 z-50">{% trans "Status" %}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for field in model_fields %}
+        <style>
+            #import-map-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-height: 380px; grid-template-rows: minmax(0, 1fr); margin-bottom: 16px; }
+            #import-map-layout.has-detail { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+            #import-field-detail { display: none; }
+            #import-map-layout.has-detail #import-field-detail { display: block; }
+            @media (max-width: 767px) { #import-map-layout, #import-map-layout.has-detail { grid-template-columns: 1fr; max-height: none; } }
+            #import-field-list, #import-field-detail { overflow-y: auto; min-height: 0; }
+            /* Same hover and selected look as the split-view tiles */
+            #import-field-list .import-field-row { transition: background-color .3s cubic-bezier(0.22, 1, 0.36, 1); }
+            #import-field-list .import-field-row.is-active > td { background-color: var(--split-view-active-bg, #FCEDEB); }
+            #import-field-list .import-field-row.is-active > td:first-child { border-inline-start: 4px solid var(--split-view-active-border, #E54F38); }
+            #import-field-list .import-field-row.is-active .import-field-name { color: var(--split-view-active-border, #E54F38); font-weight: 600; }
+        </style>
+        {% trans "Check values" as check_label %}{% trans "Not Mapped" as unmapped_label %}{% trans "Mapped" as mapped_label %}{% trans "Using Fallback" as fallback_label %}{% trans "Mapped + Fallback" as mixed_label %}
+        <div
+            id="import-map-layout"
+            {% if open_field %}class="has-detail" data-open="{{ open_field }}"{% endif %}
+            style="visibility: hidden;"
+            data-label-check="{{ check_label }}"
+            data-label-not="{{ unmapped_label }}"
+            data-label-done="{{ mapped_label }}"
+            data-label-fallback="{{ fallback_label }}"
+            data-label-mixed="{{ mixed_label }}"
+        >
+            <div id="import-field-list" class="custom-scroll">
+                <table class="w-full">
+                    <thead class="sticky top-0 bg-primary-300 text-primary-600 z-50">
                         <tr>
-                            <td class="text-sm border border-[#efefef] text-start p-3">
-                                {{ field.verbose_name }}
-                                {% if field.required %}<span class="text-red-500">*</span>{% endif %}
-                            </td>
-                            <td class="text-sm border border-[#efefef] text-start p-3">
-                                <select
-                                    name="file_header_{{ field.name }}"
-                                    class="js-example-basic-single headselect w-full"
-                                    {% if field.is_choice_field or field.is_foreign_key %}
-                                        hx-get="{% url 'core:get_unique_values' %}?field_name={{ field.name }}&app_label={{ app_label }}&module={{ module }}"
-                                        hx-target="#value-mapping-{{ field.name }}"
-                                        hx-swap="outerHTML"
-                                        hx-trigger="change"
-                                    {% endif %}
-                                    hx-post="{% url 'core:update_field_status' %}?field_name={{ field.name }}"
-                                    hx-target="#status-{{ field.name }}"
-                                    hx-trigger="change"
-                                    hx-swap="innerHTML"
-                                >
-                                    <option value="">{% trans "Select Column" %}</option>
-                                    {% for header in headers %}
-                                        <option
-                                            value="{{ header }}"
-                                            {% if auto_mappings and auto_mappings|lookup:field.name == header %}
-                                                selected
-                                            {% endif %}
-                                        >
-                                            {{ header }}
-                                        </option>
-                                    {% endfor %}
-                                </select>
-                                {% if validation_errors and validation_errors|lookup:field.name %}
-                                    <div class="text-red-500 text-xs mt-1">
-                                        {% for error in validation_errors|lookup:field.name %}
-                                            {{ error }}<br>
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-                            </td>
-                            <td class="text-sm border border-[#efefef] text-start p-3">
-                                {% if field.is_choice_field %}
-                                    <select
-                                        name="replace_{{ field.name }}"
-                                        class="js-example-basic-single headselect w-full"
-                                    >
-                                        <option value="">{% trans "No fallback" %}</option>
-                                        {% for choice in field.choices %}
-                                            <option
-                                                value="{{ choice.value }}"
-                                                {% if replace_values and replace_values|lookup:field.name == choice.value %}
-                                                    selected
-                                                {% endif %}
-                                            >
-                                                {{ choice.label }}
-                                            </option>
-                                        {% endfor %}
-                                    </select>
-                                {% elif field.is_foreign_key %}
-                                    <select
-                                        name="replace_{{ field.name }}"
-                                        class="js-example-basic-single headselect w-full"
-                                    >
-                                        <option value="">{% trans "No fallback" %}</option>
-                                        {% for fk_choice in field.foreign_key_choices %}
-                                            <option
-                                                value="{{ fk_choice.id }}"
-                                                {% if replace_values and replace_values|lookup:field.name == fk_choice.id|stringformat:"s" %}
-                                                    selected
-                                                {% endif %}
-                                            >
-                                                {{ fk_choice.display }}
-                                            </option>
-                                        {% endfor %}
-                                    </select>
-                                {% else %}
-                                    <input
-                                        type="text"
-                                        name="replace_{{ field.name }}"
-                                        placeholder='{% trans "Fallback value (optional)" %}'
-                                        value="{% if replace_values %}{{ replace_values|lookup:field.name|default:'' }}{% endif %}"
-                                        class="text-color-600 px-2 py-1 border border-dark-50 rounded-md text-xs w-full"
-                                    >
-                                {% endif %}
-                            </td>
-                            <td class="text-sm border border-[#efefef] text-start p-3">
-                                {% with mapped_header=auto_mappings|lookup:field.name %}
-                                    {% if sample_data and mapped_header %}
-                                        {% for sample in sample_data|slice:":1" %}
-                                            {% for key, value in sample.items %}
-                                                {% if key|lower == mapped_header|lower %}
-                                                    {{ value }}
-                                                {% endif %}
-                                            {% endfor %}
-                                        {% endfor %}
-                                    {% else %}
-                                        {% trans "No example" %}
-                                    {% endif %}
-                                {% endwith %}
-                            </td>
-                            <td
-                                class="text-sm border border-[#efefef] text-start p-3 whitespace-nowrap"
-                                id="status-{{ field.name }}"
-                            >
-                                {% if auto_mappings and auto_mappings|lookup:field.name %}
-                                    <span
-                                        class="bg-green-100 text-green-500 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full"
-                                    >{% trans "Auto Mapped" %}</span>
-                                {% else %}
-                                    <span
-                                        class="bg-red-100 text-red-500 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full"
-                                    >{% trans "Not Mapped" %}</span>
-                                {% endif %}
-                            </td>
+                            <th class="text-sm font-bold text-start p-3 bg-primary-300 rounded-ss-md">{% trans "Field" %}</th>
+                            <th class="text-sm font-bold text-start p-3 bg-primary-300">{% trans "Mapped File Column" %}</th>
+                            <th class="text-sm font-bold text-start p-3 bg-primary-300">{% trans "Status" %}</th>
                         </tr>
-                        {% if field.is_choice_field or field.is_foreign_key %}
-                            <tr>
-                                <td colspan="5" class="text-sm border border-[#efefef] p-3">
-                                    <div
-                                        id="value-mapping-{{ field.name }}"
-                                        {% if auto_mappings and auto_mappings|lookup:field.name %}
-                                            hx-get="{% url 'core:get_unique_values' %}?field_name={{ field.name }}&app_label={{ app_label }}&module={{ module }}&file_header_{{ field.name }}={{ auto_mappings|lookup:field.name }}"
-                                            hx-trigger="change,load"
-                                            hx-target="#value-mapping-{{ field.name }}"
-                                            hx-swap="outerHTML"
-                                        {% endif %}
-                                    >
-                                    </div>
+                    </thead>
+                    <tbody>
+                        {% for field in model_fields %}
+                            <tr
+                                class="import-field-row group cursor-pointer hover:bg-primary-50{% if field.name == open_field %} is-active{% endif %}"
+                                data-field="{{ field.name }}"
+                                data-required="{% if field.required %}1{% endif %}"
+                            >
+                                <td class="text-sm border border-[#efefef] text-start p-3">
+                                    <span class="import-field-name inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5">
+                                        {{ field.verbose_name }}{% if field.required %}&nbsp;<span class="text-red-500">*</span>{% endif %}
+                                    </span>
+                                </td>
+                                <td class="text-sm border border-[#efefef] text-start p-3" data-map-col="{{ field.name }}">{% if auto_mappings and auto_mappings|lookup:field.name %}{{ auto_mappings|lookup:field.name }}{% else %}&mdash;{% endif %}</td>
+                                <td
+                                    class="text-sm border border-[#efefef] text-start p-3 whitespace-nowrap"
+                                    id="status-{{ field.name }}"
+                                >
+                                    {% if auto_mappings and auto_mappings|lookup:field.name %}
+                                        <span
+                                            class="bg-primary-100 border border-primary-600 text-primary-600 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full"
+                                            style="display:inline-block;white-space:nowrap"
+                                        >{% if not auto_guess or auto_guess|lookup:field.name == auto_mappings|lookup:field.name %}{% trans "Auto Mapped" %}{% else %}{% trans "Mapped" %}{% endif %}</span>
+                                    {% else %}
+                                        <span
+                                            class="map-badge-open bg-primary-600 text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded-full"
+                                            style="display:inline-block;white-space:nowrap"
+                                        >{% trans "Not Mapped" %}</span>
+                                    {% endif %}
                                 </td>
                             </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-sm border border-[#efefef] text-center p-3">
+                                    {% trans "No model fields available" %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="import-field-detail" class="custom-scroll">
+                {% for field in model_fields %}
+                    <div class="import-detail border border-[#efefef] rounded-md p-4" data-detail="{{ field.name }}"{% if field.name != open_field %} style="display: none;"{% endif %}>
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-sm font-bold text-primary-600">
+                                {{ field.verbose_name }}
+                                {% if field.required %}<span class="text-red-500">*</span>{% endif %}
+                            </h4>
+                            <button type="button" class="import-close text-lg leading-none text-color-600 hover:text-primary-600" aria-label="{% trans 'Close' %}">&times;</button>
+                        </div>
+
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-semibold text-color-600 flex-1 min-w-0">
+                                {% blocktrans with name=field.verbose_name %}Which column in your file has the {{ name }}?{% endblocktrans %}
+                            </label>
+                        </div>
+                        <select
+                            name="file_header_{{ field.name }}"
+                            class="js-example-basic-single headselect w-full"
+                            data-width="100%"
+                            {% if field.is_choice_field or field.is_foreign_key %}
+                                hx-get="{% url 'core:get_unique_values' %}?field_name={{ field.name }}&app_label={{ app_label }}&module={{ module }}"
+                                hx-target="#value-mapping-{{ field.name }}"
+                                hx-swap="outerHTML"
+                                hx-trigger="change"
+                            {% endif %}
+                            hx-post="{% url 'core:update_field_status' %}?field_name={{ field.name }}"
+                            hx-target="#status-{{ field.name }}"
+                            hx-trigger="change"
+                            hx-swap="innerHTML"
+                            data-placeholder="{% trans "Select Column" %}"
+                            data-allow-clear="true"
+                        >
+                            <option value="" data-hide-in-list>---------</option>
+                            {% for header in headers %}
+                                <option
+                                    value="{{ header }}"
+                                    {% if auto_mappings and auto_mappings|lookup:field.name == header %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ header }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        {% if validation_errors and validation_errors|lookup:field.name %}
+                            <div class="text-red-500 text-xs mt-1">
+                                {% for error in validation_errors|lookup:field.name %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            </div>
                         {% endif %}
-                    {% empty %}
-                        <tr>
-                            <td colspan="5" class="text-sm border border-[#efefef] text-center p-3">
-                                {% trans "No model fields available" %}
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+
+                        <p class="text-sm mt-3">
+                            <span class="text-xs font-semibold text-color-600">{% trans "Example from File" %}:</span>
+                            {% with mapped_header=auto_mappings|lookup:field.name %}
+                                {% if sample_data and mapped_header %}
+                                    {% for sample in sample_data|slice:":1" %}
+                                        {% for key, value in sample.items %}
+                                            {% if key|lower == mapped_header|lower %}
+                                                {{ value }}
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% endfor %}
+                                {% else %}
+                                    {% trans "No example" %}
+                                {% endif %}
+                            {% endwith %}
+                        </p>
+
+                        {% if field.is_choice_field or field.is_foreign_key %}
+                            {% trans "Used when the file has nothing for this field: the cell is empty, a value has no match below, or no column is selected." as fallback_help %}
+                        {% else %}
+                            {% trans "Used when the file has nothing for this field: the cell is empty, or no column is selected." as fallback_help %}
+                        {% endif %}
+                        <div class="flex justify-between items-center mt-3 mb-2">
+                            <label class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Fallback Value" %}</label>
+                            <span
+                                class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0"
+                                title="{{ fallback_help }}"
+                                aria-label="{{ fallback_help }}"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                                    <path
+                                        fill="currentColor"
+                                        d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z"
+                                    />
+                                </svg>
+                            </span>
+                        </div>
+                        {% if field.is_choice_field %}
+                            <select
+                                name="replace_{{ field.name }}"
+                                class="js-example-basic-single headselect w-full"
+                                data-width="100%"
+                                data-placeholder="{% trans "Select Fallback" %}"
+                                data-allow-clear="true"
+                            >
+                                <option value="" data-hide-in-list>---------</option>
+                                {% for choice in field.choices %}
+                                    <option
+                                        value="{{ choice.value }}"
+                                        {% if replace_values and replace_values|lookup:field.name == choice.value %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ choice.label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        {% elif field.is_foreign_key %}
+                            <select
+                                name="replace_{{ field.name }}"
+                                class="js-example-basic-single headselect w-full"
+                                data-width="100%"
+                                data-placeholder="{% trans "Select Fallback" %}"
+                                data-allow-clear="true"
+                            >
+                                <option value="" data-hide-in-list>---------</option>
+                                {% for fk_choice in field.foreign_key_choices %}
+                                    <option
+                                        value="{{ fk_choice.id }}"
+                                        {% if replace_values and replace_values|lookup:field.name == fk_choice.id|stringformat:"s" %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ fk_choice.display }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        {% else %}
+                            <input
+                                type="text"
+                                name="replace_{{ field.name }}"
+                                placeholder='{% trans "Fallback value (optional)" %}'
+                                value="{% if replace_values %}{{ replace_values|lookup:field.name|default:'' }}{% endif %}"
+                                class="text-color-600 p-2 placeholder:text-xs w-full border border-dark-50 rounded-md focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
+                            >
+                        {% endif %}
+
+                        {% if field.is_choice_field or field.is_foreign_key %}
+                            <div class="mt-4">
+                                <div
+                                    id="value-mapping-{{ field.name }}"
+                                    {% if auto_mappings and auto_mappings|lookup:field.name %}
+                                        hx-get="{% url 'core:get_unique_values' %}?field_name={{ field.name }}&app_label={{ app_label }}&module={{ module }}&file_header_{{ field.name }}={{ auto_mappings|lookup:field.name }}"
+                                        hx-trigger="change,load"
+                                        hx-target="#value-mapping-{{ field.name }}"
+                                        hx-swap="outerHTML"
+                                    {% endif %}
+                                >
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
         </div>
 
         <div class="flex gap-2 justify-between">
-            <button
-                type="button"
-                hx-get="{% url 'core:import_data' %}"
-                hx-target="#import-container"
-                hx-swap="innerHTML"
-                class="backBtn btn-with-icon flex gap-3 text-sm px-5 py-2 rounded-md text-primary-600 bg-primary-100 hover:bg-primary-600 hover:text-white transition duration-300 cursor-pointer"
-            >
-                {% trans "Previous" %}
-            </button>
-            {% btn _("Next") extra_class="nextBtn" type="submit" %}
+            {% url 'core:import_data' as back_import_data %}
+            {% btn _("Previous") variant="outline" type="button" extra_class="backBtn btn-with-icon flex gap-3" hx_get=back_import_data hx_target="#import-container" hx_swap="innerHTML" %}
+            <div class="flex gap-2">
+                {% if validation_errors %}
+                    {% btn _("Skip Errors & Continue") variant="outline" type="submit" name="skip_errors" value="1" title=_("Continue without fixing. Rows with these errors are skipped and listed in the import error file.") %}
+                {% endif %}
+                {% btn _("Next") extra_class="nextBtn" type="submit" %}
+            </div>
         </div>
     </form>
 

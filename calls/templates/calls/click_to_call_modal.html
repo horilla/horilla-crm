@@ -20,11 +20,7 @@
                 {% modal_header _("Make a Call") %}
             {% endif %}
 
-            {% if error %}
-                <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mb-3">
-                    {{ error }}
-                </div>
-            {% endif %}
+            {% error_box error %}
 
             <div class="grid grid-cols-1 gap-4 mb-3">
                 {% if not phone_number %}
@@ -78,15 +74,18 @@
                             name="provider_id"
                             class="js-example-basic-single headselect w-full"
                             required
+                            data-placeholder='{% trans "Select Provider" %}'
                         >
-                            <option value="">{% trans "Select Provider" %}</option>
+                            <option value="" data-hide-in-list>---------</option>
                             {% for provider in providers %}
                                 <option value="{{ provider.pk }}">{{ provider.name }}</option>
                             {% endfor %}
                         </select>
                     </div>
                 {% else %}
-                    <p class="text-xs text-gray-500">{% trans "No calling provider is available. Please contact your administrator." %}</p>
+                    <p class="text-xs text-gray-500">
+                        {% trans "No calling provider is available. Please contact your administrator." %}
+                    </p>
                 {% endif %}
             </div>
         </div>

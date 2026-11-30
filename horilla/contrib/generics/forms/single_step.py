@@ -13,6 +13,11 @@ from django import forms
 from django.templatetags.static import static
 
 from horilla.auth.models import User
+from horilla.contrib.generics.forms.widgets import (
+    SELECT2_CLASS,
+    HorillaSelect,
+    PasswordInputWithEye,
+)
 from horilla.contrib.utils.middlewares import get_active_company
 
 # First party imports (Horilla)
@@ -120,6 +125,7 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
 
         condition_fields_module.add_generic_htmx_to_field(self)
         self._apply_phone_fields()
+        self._mark_saved_secret_fields()
 
         for field_name, field in self.fields.items():
             if getattr(field, "is_custom_field", False):
@@ -319,7 +325,9 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
                                     base_queryset = base_queryset.exclude(
                                         pk__in=excluded_hook(field_name)
                                     )
-                                queryset = base_queryset[:100]
+                                queryset = self._scope_fk_queryset_to_viewable(
+                                    base_queryset, related_model, field_name
+                                )[:100]
                                 initial_choices = [
                                     (obj.pk, str(obj)) for obj in queryset
                                 ]
@@ -358,15 +366,13 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
                             ):
                                 self._apply_readonly_to_select_attrs(widget_attrs)
                                 field.disabled = True
-                            field.widget = forms.Select(
+                            field.widget = HorillaSelect(
                                 choices=[("", "---------")] + initial_choices,
                                 attrs=widget_attrs,
                             )
 
                     elif isinstance(field.widget, forms.Select):
-                        field.widget.attrs.update(
-                            {"class": "js-example-basic-single headselect"}
-                        )
+                        field.widget.attrs.update({"class": SELECT2_CLASS})
                         if model_field and self._should_disable_select_for_permission(
                             field_name, model_field
                         ):
@@ -402,6 +408,9 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
         self.full_width_fields = kwargs.pop("full_width_fields", [])
         self.dynamic_create_fields = kwargs.pop("dynamic_create_fields", [])
         self.hidden_fields = kwargs.pop("hidden_fields", [])
+        # Fields a view deliberately leaves unscoped by the related model's
+        # view permission (see HorillaSingleFormView.unrestricted_fields).
+        self._unrestricted_fields = set(kwargs.pop("unrestricted_fields", None) or ())
         self.condition_fields = kwargs.pop("condition_fields", [])
         self.condition_model = kwargs.pop("condition_model", None)
         self.condition_related_name = kwargs.pop("condition_related_name", None)
@@ -513,6 +522,47 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
             )
             field.widget = forms.TimeInput(attrs=attrs)
 
+    def _saved_secret_fields(self):
+        """Names of password-widget model fields that already hold a stored value.
+
+        Stored secrets are never rendered back, so on edit these inputs are
+        empty; a blank submit means "keep the current value".
+        """
+        if not (self.instance and self.instance.pk):
+            return []
+        names = []
+        for name, field in self.fields.items():
+            if not isinstance(field.widget, PasswordInputWithEye):
+                continue
+            if name not in {f.name for f in self.instance._meta.concrete_fields}:
+                continue
+            if getattr(self.instance, name, None):
+                names.append(name)
+        return names
+
+    def _mark_saved_secret_fields(self):
+        """Tell the password widget to show the "saved" hint on edit."""
+        for name in self._saved_secret_fields():
+            field = self.fields[name]
+            field.widget.keep_existing = True
+            if not field.help_text:
+                field.help_text = _(
+                    "A value is already saved and hidden for security. "
+                    "Leave blank to keep it, or enter a new one to replace it."
+                )
+
+    def full_clean(self):
+        """Fill blank saved-secret inputs with the stored value before validating."""
+        if self.is_bound:
+            names = self._saved_secret_fields()
+            if names:
+                self.data = self.data.copy()
+                for name in names:
+                    key = self.add_prefix(name)
+                    if not self.data.get(key):
+                        self.data[key] = getattr(self.instance, name)
+        super().full_clean()
+
     def clean(self):
         """Validate and normalize condition fields; strip condition data when no condition_model."""
         cleaned_data = super().clean()
@@ -571,7 +621,7 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
                             )
 
                 elif isinstance(field, forms.ChoiceField) and not isinstance(
-                    field, forms.ModelChoiceField
+                    field, (forms.ModelChoiceField, forms.MultipleChoiceField)
                 ):
                     if hasattr(field, "choices") and field.choices:
                         valid_choices = [choice[0] for choice in field.choices]
@@ -661,6 +711,33 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
             return list(User.objects.values_list("id", flat=True))
 
         return list(get_allowed_user_ids(user))
+
+    def _scope_fk_queryset_to_viewable(self, queryset, related_model, field_name):
+        """Limit the options first listed in an FK dropdown to records the user may view.
+
+        Without this the dropdown opens with the first 100 records of the related
+        model (e.g. every Account or Contact), whatever the user's view / view_own
+        permission on that model. ``view_<model>`` keeps the full list, ``view_own``
+        narrows it to records owned by the user or their subordinates, and a user
+        with neither gets none. User fields are scoped by the owner mixins and
+        models without owner fields are plain lookups, so both are left alone, as
+        are fields a view marks as unrestricted.
+        """
+        user = getattr(getattr(self, "request", None), "user", None)
+        if (
+            user is None
+            or user.is_superuser
+            or related_model is User
+            or field_name in getattr(self, "_unrestricted_fields", set())
+            or not getattr(related_model, "OWNER_FIELDS", None)
+        ):
+            return queryset
+
+        from horilla.contrib.generics.views.helpers.queryset_utils import (
+            filter_viewable_queryset,
+        )
+
+        return filter_viewable_queryset(user, related_model, queryset)
 
     def _scope_fk_queryset_to_company(self, queryset, related_model):
         """Narrow a plain (auto-built) FK queryset to the active company.

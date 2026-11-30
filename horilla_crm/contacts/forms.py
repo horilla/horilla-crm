@@ -11,7 +11,12 @@ Includes:
 from django import forms
 
 from horilla.contrib.core.mixins import OwnerQuerysetMixin
-from horilla.contrib.generics.forms import HorillaModelForm, HorillaMultiStepForm
+from horilla.contrib.generics.forms import (
+    SELECT2_CLASS,
+    HorillaModelForm,
+    HorillaMultiStepForm,
+    HorillaSelect,
+)
 
 # First party imports (Horilla)
 from horilla.core.exceptions import ValidationError
@@ -45,6 +50,8 @@ class ContactFormClass(OwnerQuerysetMixin, HorillaMultiStepForm):
 
         model = Contact
         fields = "__all__"
+        # The score is computed from the scoring rules on save, never typed in.
+        exclude = ["contact_score"]
 
     step_fields = {
         1: [
@@ -85,9 +92,7 @@ class ContactFormClass(OwnerQuerysetMixin, HorillaMultiStepForm):
             choices=[],
             label=self._meta.model._meta.get_field("address_state").verbose_name,
             required=False,
-            widget=forms.Select(
-                attrs={"id": "id_state", "class": "js-example-basic-single headselect"}
-            ),
+            widget=HorillaSelect(attrs={"id": "id_state"}),
         )
 
         if "address_country" in self.data:
@@ -165,9 +170,7 @@ class ContactSingleForm(OwnerQuerysetMixin, HorillaModelForm):
             choices=[],
             label=self._meta.model._meta.get_field("address_state").verbose_name,
             required=False,
-            widget=forms.Select(
-                attrs={"id": "id_state", "class": "js-example-basic-single headselect"}
-            ),
+            widget=HorillaSelect(attrs={"id": "id_state"}),
         )
 
         if "address_country" in self.data:
@@ -202,7 +205,7 @@ class ChildContactForm(forms.Form):
     contact = forms.ModelChoiceField(
         queryset=Contact.objects.none(),  # Will be set in __init__
         label=_("Select Contact"),
-        widget=forms.Select(
+        widget=HorillaSelect(
             attrs={
                 "class": "select2-pagination w-full text-sm",
                 "data-placeholder": select_placeholder_lazy(Contact._meta.verbose_name),
@@ -324,6 +327,4 @@ class InboxAddAsContactForm(OwnerQuerysetMixin, forms.ModelForm):
         owner = self.fields["contact_owner"]
         owner.required = True
         owner.initial = getattr(request, "user", None) and request.user.pk
-        owner.widget.attrs.update(
-            {"class": "js-example-basic-single headselect", "style": "width: 100%"}
-        )
+        owner.widget.attrs.update({"class": SELECT2_CLASS, "style": "width: 100%"})

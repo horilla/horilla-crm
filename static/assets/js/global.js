@@ -288,6 +288,39 @@ function closeExport(viewId) {
         ModalManager.close("exportModal", "exportBox", false);
     }
 }
+
+// "Select all" of the export column lists: one box per section (available / additional)
+function syncExportSelectAll(form, key) {
+    const selectAll = form.querySelector(`[data-export-select-all="${key}"]`);
+    const columns = form.querySelectorAll(`[data-export-columns="${key}"] input[type="checkbox"]`);
+    if (!selectAll || !columns.length) {
+        return;
+    }
+    const checked = Array.from(columns).filter(function (box) { return box.checked; }).length;
+    selectAll.checked = checked === columns.length;
+    selectAll.indeterminate = checked > 0 && checked < columns.length;
+}
+
+document.addEventListener("change", function (event) {
+    const box = event.target;
+    const form = box instanceof HTMLInputElement ? box.closest("form[id^='exportForm-']") : null;
+    if (!form) {
+        return;
+    }
+    if (box.hasAttribute("data-export-select-all")) {
+        const key = box.getAttribute("data-export-select-all");
+        form.querySelectorAll(`[data-export-columns="${key}"] input[type="checkbox"]`).forEach(function (column) {
+            column.checked = box.checked;
+        });
+        box.indeterminate = false;
+        return;
+    }
+    const group = box.closest("[data-export-columns]");
+    if (group) {
+        syncExportSelectAll(form, group.getAttribute("data-export-columns"));
+    }
+});
+
 document.body.addEventListener("openNotificationDetailModal", function () { openModal(); });
 
 function closeConfirm(button) {
@@ -1053,8 +1086,31 @@ function drop(ev) {
         }
     } else {
         const draggedElement = document.getElementById(data);
+
+        // A column may ask for a dialog instead of a plain move (e.g. Convert,
+        // or a Lost reason). The card stays where it is until the dialog saves.
+        if (draggedElement && target && target.dataset.dropUrl) {
+            if (draggedElement.closest(".kanban-block") === target) return;
+            const dropUrl = target.dataset.dropUrl.replace("__id__", data.split("-")[1]);
+            const openFn = window[target.dataset.dropOpen];
+            if (typeof openFn === "function") openFn();
+            htmx.ajax("GET", dropUrl, {
+                target: target.dataset.dropTarget || "#modalBox",
+                swap: "innerHTML",
+            });
+            return;
+        }
+
         if (draggedElement && target) {
+            const sourceBlock = draggedElement.closest(".kanban-block");
+            const previousSibling = draggedElement.nextElementSibling;
+            lastKanbanMove = { draggedElement, sourceBlock, target, previousSibling };
             target.querySelector(".items-container").appendChild(draggedElement);
+            // The server no longer re-renders the board, so keep the counts in sync here.
+            if (sourceBlock && sourceBlock !== target) {
+                adjustKanbanColumnCount(sourceBlock, -1);
+                adjustKanbanColumnCount(target, 1);
+            }
 
             const targetColumn = target.dataset.columnKey;
             const itemId = data.split("-")[1];
@@ -1094,6 +1150,37 @@ function drop(ev) {
                 values: postValues,
             }).then(() => { kanbanRequestInFlight = false; }).catch(() => { kanbanRequestInFlight = false; });
         }
+    }
+}
+
+// The last card move, kept so a refused move can be undone without a reload.
+let lastKanbanMove = null;
+
+function revertRejectedKanbanMove() {
+    const move = lastKanbanMove;
+    lastKanbanMove = null;
+    if (!move || !move.sourceBlock || move.sourceBlock === move.target) return;
+    const container = move.sourceBlock.querySelector(".items-container");
+    if (!container) return;
+    if (move.previousSibling && move.previousSibling.parentNode === container) {
+        container.insertBefore(move.draggedElement, move.previousSibling);
+    } else {
+        container.appendChild(move.draggedElement);
+    }
+    adjustKanbanColumnCount(move.target, -1);
+    adjustKanbanColumnCount(move.sourceBlock, 1);
+}
+
+// The server sends HX-Trigger: kanbanMoveRejected when a move is refused.
+document.addEventListener("kanbanMoveRejected", revertRejectedKanbanMove);
+
+// Add `delta` to the item count shown in a kanban column header.
+function adjustKanbanColumnCount(block, delta) {
+    const el = block.querySelector(".kanban-column-count");
+    if (!el) return;
+    const current = parseInt(el.textContent.trim(), 10);
+    if (!isNaN(current)) {
+        el.textContent = Math.max(0, current + delta);
     }
 }
 
@@ -1369,11 +1456,6 @@ function initializeSelect2Pagination() {
                                 ? Object.assign({}, r, { id: String(r.id) })
                                 : r;
                         });
-                        // Offer an empty choice for optional single selects so a value can be unset.
-                        // Select2 hides results whose id equals the placeholder id (''), hence the stand-in id.
-                        if (!isMultiple && !$this.prop('required') && params.page === 1 && !params.term) {
-                            results = [{ id: '__empty__', text: '---------' }].concat(results);
-                        }
                         return {
                             results: results,
                             pagination: {
@@ -1384,6 +1466,7 @@ function initializeSelect2Pagination() {
                     cache: false,
                 },
                 placeholder: placeholder,
+                allowClear: !isMultiple && !$this.prop('required'),
                 minimumInputLength: 0,
                 theme: 'default',
                 width: '100%',
@@ -1527,8 +1610,17 @@ window.reinitializeSelect2 = function () {
     safeInitializeSelect2();
 };
 
+// A tabbed view loads one #filterpanel per tab (duplicate ids), so the init functions
+// below run once for every panel, using each panel's own buttons and handles.
+function forEachFilterPanel(fn) {
+    document.querySelectorAll("#filterpanel").forEach(fn);
+}
+
 function initFilterPanelDrag() {
-    var panel = document.getElementById("filterpanel");
+    forEachFilterPanel(initFilterPanelDragFor);
+}
+
+function initFilterPanelDragFor(panel) {
     var handle = panel && panel.querySelector(".filter-panel-drag-handle");
     if (!panel || !handle) return;
 
@@ -1608,7 +1700,10 @@ function applyFilterPanelVisibilityPreference() {
 window.applyFilterPanelVisibilityPreference = applyFilterPanelVisibilityPreference;
 
 function initFilterPanelResize() {
-    var panel = document.getElementById("filterpanel");
+    forEachFilterPanel(initFilterPanelResizeFor);
+}
+
+function initFilterPanelResizeFor(panel) {
     if (!panel) return;
     var resizeWRight = panel.querySelector(".filter-panel-resize-w:not(.filter-panel-resize-w-left)");
     var resizeWLeft = panel.querySelector(".filter-panel-resize-w-left");
@@ -1709,10 +1804,12 @@ function initFilterPanelResize() {
 }
 
 function initFilterPanelSizeControls() {
-    var panel = document.getElementById("filterpanel");
-    if (!panel) return;
-    var minBtn = document.getElementById("filterPanelMinBtn");
-    var maxBtn = document.getElementById("filterPanelMaxBtn");
+    forEachFilterPanel(initFilterPanelSizeControlsFor);
+}
+
+function initFilterPanelSizeControlsFor(panel) {
+    var minBtn = panel.querySelector("#filterPanelMinBtn");
+    var maxBtn = panel.querySelector("#filterPanelMaxBtn");
     if (!minBtn && !maxBtn) return;
 
     var STORAGE_KEY = "filterPanelSizeMode";
@@ -1747,13 +1844,16 @@ function initFilterPanelSizeControls() {
 
         var isMax = isNowMax;
 
-        if (minBtn) {
+        // Use this panel's own buttons (every tab has its own panel)
+        var elMin = el.querySelector("#filterPanelMinBtn");
+        var elMax = el.querySelector("#filterPanelMaxBtn");
+        if (elMin) {
             // Show shrink only when currently in a "max" (wider) state
-            minBtn.style.display = isMax ? "inline-flex" : "none";
+            elMin.style.display = isMax ? "inline-flex" : "none";
         }
-        if (maxBtn) {
+        if (elMax) {
             // Show expand when not already maximized
-            maxBtn.style.display = isMax ? "none" : "inline-flex";
+            elMax.style.display = isMax ? "none" : "inline-flex";
         }
     }
 
@@ -2372,7 +2472,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Add column to list: client-side move/reorder (no request until Save)
+    // Add column to list: client-side reorder (no request until Save)
     function syncColumnSelectFromVisible(form) {
         var visibleList = document.getElementById('visibleFields');
         var select = form && form.querySelector('select[name="visible_fields"]');
@@ -2391,104 +2491,57 @@ document.addEventListener('DOMContentLoaded', function () {
             select.appendChild(opt);
         });
     }
-    function columnLiAsAvailable(li, form) {
-        var fieldName = li.getAttribute('data-field-name');
+    function columnLiRow(li, form, attr, iconColor) {
         var verboseName = li.getAttribute('data-verbose-name');
-        var linkClass = form.getAttribute('data-available-link-class') || 'field-list-move hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 text-left';
-        var a = document.createElement('a');
-        a.href = '#';
-        a.setAttribute('role', 'button');
-        a.setAttribute('data-action', 'add');
-        a.className = linkClass;
-        a.textContent = verboseName;
+        var row = document.createElement('div');
+        row.className = form.getAttribute(attr) || '';
+        var icon = document.createElement('i');
+        icon.className = 'fa-solid fa-grip-vertical text-xs shrink-0 ' + iconColor;
+        var label = document.createElement('span');
+        label.textContent = verboseName;
+        row.appendChild(icon);
+        row.appendChild(label);
         li.innerHTML = '';
-        li.setAttribute('data-field-name', fieldName);
-        li.setAttribute('data-verbose-name', verboseName);
-        li.appendChild(a);
+        li.appendChild(row);
     }
-    function columnLiAsVisible(li, form) {
-        var fieldName = li.getAttribute('data-field-name');
-        var verboseName = li.getAttribute('data-verbose-name');
-        var linkClass = form.getAttribute('data-visible-link-class') || 'field-list-move ps-8 pr-16 bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.8rem]';
-        var wrap = document.createElement('div');
-        wrap.className = 'flex justify-between items-center relative';
-        var a = document.createElement('a');
-        a.href = '#';
-        a.setAttribute('role', 'button');
-        a.setAttribute('data-action', 'remove');
-        a.className = linkClass;
-        a.textContent = verboseName;
-        var btnWrap = document.createElement('div');
-        btnWrap.className = 'flex absolute end-0 h-full';
-        var up = document.createElement('button');
-        up.type = 'button';
-        up.setAttribute('data-action', 'move_up');
-        up.className = 'field-list-move border-[1px] border-e-[0px] border-[solid] w-8 text-primary-600 text-xs transition duration-300';
-        up.innerHTML = '<i class="fa-solid fa-angle-up"></i>';
-        var down = document.createElement('button');
-        down.type = 'button';
-        down.setAttribute('data-action', 'move_down');
-        down.className = 'field-list-move border-[1px] border-[solid] w-8 text-primary-600 text-xs transition duration-300 rounded-e-[5px]';
-        down.innerHTML = '<i class="fa-solid fa-angle-down"></i>';
-        btnWrap.appendChild(up);
-        btnWrap.appendChild(down);
-        wrap.appendChild(a);
-        wrap.appendChild(btnWrap);
-        li.innerHTML = '';
-        li.setAttribute('data-field-name', fieldName);
-        li.setAttribute('data-verbose-name', verboseName);
-        li.appendChild(wrap);
-    }
-    document.body.addEventListener('click', function (e) {
-        var form = e.target.closest('#fieldSelectorForm');
-        var trigger = e.target.closest('.field-list-move');
-        if (!form || !trigger) return;
-        e.preventDefault();
-        e.stopPropagation();
-        var action = trigger.getAttribute('data-action');
-        var li = trigger.closest('li[data-field-name]');
-        if (!li) return;
-        var fieldName = li.getAttribute('data-field-name');
-        var verboseName = li.getAttribute('data-verbose-name');
+    function columnLiAsAvailable(li, form) { columnLiRow(li, form, 'data-available-link-class', ''); }
+    function columnLiAsVisible(li, form) { columnLiRow(li, form, 'data-visible-link-class', ''); }
+
+    // Add column to list: drag & drop between/within Available and Visible lists
+    function initColumnSelectorSortable() {
+        var form = document.getElementById('fieldSelectorForm');
         var availableList = document.getElementById('availableFields');
         var visibleList = document.getElementById('visibleFields');
-        var select = form.querySelector('select[name="visible_fields"]');
-        if (!availableList || !visibleList || !select) return;
-        if (action === 'add') {
-            columnLiAsVisible(li, form);
-            visibleList.appendChild(li);
-            var opt = document.createElement('option');
-            opt.value = fieldName;
-            opt.selected = true;
-            opt.textContent = verboseName;
-            select.appendChild(opt);
-        } else if (action === 'remove') {
-            columnLiAsAvailable(li, form);
-            availableList.appendChild(li);
-            var opts = select.querySelectorAll('option');
-            for (var i = 0; i < opts.length; i++) {
-                if (opts[i].value === fieldName) { opts[i].remove(); break; }
-            }
-        } else if (action === 'move_up') {
-            var prev = li.previousElementSibling;
-            if (prev) {
-                visibleList.insertBefore(li, prev);
-            } else {
-                visibleList.appendChild(li);
-            }
-            syncColumnSelectFromVisible(form);
-        } else if (action === 'move_down') {
-            var next = li.nextElementSibling;
-            if (next) {
-                visibleList.insertBefore(next, li);
-            } else {
-                visibleList.insertBefore(li, visibleList.firstChild);
-            }
-            syncColumnSelectFromVisible(form);
-        }
-    });
+        if (!form || !availableList || !visibleList || typeof Sortable === 'undefined') return;
+        if (availableList.dataset.sortableInit === '1') return;
+        availableList.dataset.sortableInit = '1';
+        visibleList.dataset.sortableInit = '1';
+        var common = {
+            group: 'column-fields',
+            animation: 150,
+            ghostClass: 'opacity-50',
+            draggable: 'li[data-field-name]',
+            onAdd: function (evt) {
+                var li = evt.item;
+                if (evt.to === visibleList) {
+                    columnLiAsVisible(li, form);
+                } else {
+                    columnLiAsAvailable(li, form);
+                }
+                syncColumnSelectFromVisible(form);
+            },
+            onUpdate: function (evt) {
+                if (evt.to === visibleList) syncColumnSelectFromVisible(form);
+            },
+        };
+        Sortable.create(availableList, Object.assign({}, common, { sort: false }));
+        Sortable.create(visibleList, Object.assign({}, common));
+    }
+    document.body.addEventListener('htmx:afterSettle', initColumnSelectorSortable);
+    document.body.addEventListener('htmx:load', initColumnSelectorSortable);
+    initColumnSelectorSortable();
 
-    // Detail field selector: client-side move/reorder (no request until Save)
+    // Detail field selector: client-side reorder (no request until Save)
     function syncDetailHiddenInputs(form, section) {
         var visibleListId = section === 'header' ? 'headerVisibleFields' : 'detailsVisibleFields';
         var containerId = section === 'header' ? 'header-fields-inputs' : 'details-fields-inputs';
@@ -2520,101 +2573,57 @@ document.addEventListener('DOMContentLoaded', function () {
             availableList.appendChild(li);
         }
     }
-    function detailFieldLiAsAvailable(li, form) {
-        var fieldName = li.getAttribute('data-field-name');
-        var verboseName = li.getAttribute('data-verbose-name');
-        var section = li.getAttribute('data-section');
-        var linkClass = form.getAttribute('data-available-link-class') || 'detail-field-list-move hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 text-left';
-        var a = document.createElement('a');
-        a.href = '#';
-        a.setAttribute('role', 'button');
-        a.setAttribute('data-action', 'add');
-        a.className = linkClass;
-        a.textContent = verboseName;
+    function detailFieldLiRow(li, form, attr, iconColor) {
+        var row = document.createElement('div');
+        row.className = form.getAttribute(attr) || '';
+        var icon = document.createElement('i');
+        icon.className = 'fa-solid fa-grip-vertical text-xs shrink-0 ' + iconColor;
+        var label = document.createElement('span');
+        label.textContent = li.getAttribute('data-verbose-name');
+        row.appendChild(icon);
+        row.appendChild(label);
         li.innerHTML = '';
-        li.setAttribute('data-field-name', fieldName);
-        li.setAttribute('data-verbose-name', verboseName);
-        li.setAttribute('data-section', section);
-        li.appendChild(a);
+        li.appendChild(row);
     }
-    function detailFieldLiAsVisible(li, form) {
-        var fieldName = li.getAttribute('data-field-name');
-        var verboseName = li.getAttribute('data-verbose-name');
-        var section = li.getAttribute('data-section');
-        var linkClass = form.getAttribute('data-visible-link-class') || 'detail-field-list-move ps-8 pr-16 bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.8rem]';
-        var wrap = document.createElement('div');
-        wrap.className = 'flex justify-between items-center relative';
-        var a = document.createElement('a');
-        a.href = '#';
-        a.setAttribute('role', 'button');
-        a.setAttribute('data-action', 'remove');
-        a.className = linkClass;
-        a.textContent = verboseName;
-        var btnWrap = document.createElement('div');
-        btnWrap.className = 'flex absolute end-0 h-full';
-        var up = document.createElement('button');
-        up.type = 'button';
-        up.setAttribute('data-action', 'move_up');
-        up.className = 'detail-field-list-move border-[1px] border-e-[0px] border-[solid] w-8 text-primary-600 text-xs transition duration-300';
-        up.innerHTML = '<i class="fa-solid fa-angle-up"></i>';
-        var down = document.createElement('button');
-        down.type = 'button';
-        down.setAttribute('data-action', 'move_down');
-        down.className = 'detail-field-list-move border-[1px] border-[solid] w-8 text-primary-600 text-xs transition duration-300 rounded-e-[5px]';
-        down.innerHTML = '<i class="fa-solid fa-angle-down"></i>';
-        btnWrap.appendChild(up);
-        btnWrap.appendChild(down);
-        wrap.appendChild(a);
-        wrap.appendChild(btnWrap);
-        li.innerHTML = '';
-        li.setAttribute('data-field-name', fieldName);
-        li.setAttribute('data-verbose-name', verboseName);
-        li.setAttribute('data-section', section);
-        li.appendChild(wrap);
+    function detailFieldLiAsAvailable(li, form) { detailFieldLiRow(li, form, 'data-available-link-class', ''); }
+    function detailFieldLiAsVisible(li, form) { detailFieldLiRow(li, form, 'data-visible-link-class', ''); }
+
+    // Detail field selector: drag & drop (within a section) between Available/Visible lists
+    function initDetailSelectorSortable() {
+        var form = document.getElementById('detailFieldSelectorForm');
+        if (!form || typeof Sortable === 'undefined') return;
+        ['header', 'details'].forEach(function (section) {
+            var availableList = document.getElementById(section + 'AvailableFields');
+            var visibleList = document.getElementById(section + 'VisibleFields');
+            if (!availableList || !visibleList || availableList.dataset.sortableInit === '1') return;
+            availableList.dataset.sortableInit = '1';
+            visibleList.dataset.sortableInit = '1';
+            var common = {
+                group: 'detail-' + section,
+                animation: 150,
+                ghostClass: 'opacity-50',
+                draggable: 'li[data-field-name]',
+                onAdd: function (evt) {
+                    if (evt.to === visibleList) {
+                        detailFieldLiAsVisible(evt.item, form);
+                    } else {
+                        detailFieldLiAsAvailable(evt.item, form);
+                    }
+                },
+                onSort: function () {
+                    var emptyLi = visibleList.querySelector('li:not([data-field-name])');
+                    if (emptyLi && visibleList.querySelector('li[data-field-name]')) emptyLi.remove();
+                    syncDetailAvailablePlaceholder(availableList);
+                    syncDetailHiddenInputs(form, section);
+                },
+            };
+            Sortable.create(availableList, Object.assign({}, common, { sort: false }));
+            Sortable.create(visibleList, Object.assign({}, common));
+        });
     }
-    document.body.addEventListener('click', function (e) {
-        var form = e.target.closest('#detailFieldSelectorForm');
-        var trigger = e.target.closest('.detail-field-list-move');
-        if (!form || !trigger) return;
-        e.preventDefault();
-        e.stopPropagation();
-        var action = trigger.getAttribute('data-action');
-        var li = trigger.closest('li[data-section][data-field-name]');
-        if (!li) return;
-        var section = li.getAttribute('data-section');
-        var fieldName = li.getAttribute('data-field-name');
-        var verboseName = li.getAttribute('data-verbose-name');
-        var availableList = document.getElementById(section === 'header' ? 'headerAvailableFields' : 'detailsAvailableFields');
-        var visibleList = document.getElementById(section === 'header' ? 'headerVisibleFields' : 'detailsVisibleFields');
-        if (!availableList || !visibleList) return;
-        if (action === 'add') {
-            detailFieldLiAsVisible(li, form);
-            visibleList.appendChild(li);
-            syncDetailAvailablePlaceholder(availableList);
-            syncDetailHiddenInputs(form, section);
-        } else if (action === 'remove') {
-            detailFieldLiAsAvailable(li, form);
-            availableList.appendChild(li);
-            syncDetailAvailablePlaceholder(availableList);
-            syncDetailHiddenInputs(form, section);
-        } else if (action === 'move_up') {
-            var prev = li.previousElementSibling;
-            if (prev && prev.matches('li[data-field-name]')) {
-                visibleList.insertBefore(li, prev);
-            } else {
-                visibleList.appendChild(li);
-            }
-            syncDetailHiddenInputs(form, section);
-        } else if (action === 'move_down') {
-            var next = li.nextElementSibling;
-            if (next && next.matches('li[data-field-name]')) {
-                visibleList.insertBefore(next, li);
-            } else {
-                visibleList.insertBefore(li, visibleList.firstChild);
-            }
-            syncDetailHiddenInputs(form, section);
-        }
-    });
+    document.body.addEventListener('htmx:afterSettle', initDetailSelectorSortable);
+    document.body.addEventListener('htmx:load', initDetailSelectorSortable);
+    initDetailSelectorSortable();
 
     // Sync hidden inputs right before form submit so removed/moved fields are persisted
     document.body.addEventListener('submit', function (e) {
@@ -3825,3 +3834,74 @@ document.addEventListener('DOMContentLoaded', function () {
     })();
 
 }());
+
+
+// Blank (placeholder) options are never listed as choices in any select2 dropdown.
+// See horilla/utils/select_widgets.py for how the blank option is rendered.
+if (window.jQuery && jQuery.fn.select2 && jQuery.fn.select2.defaults) {
+    jQuery.fn.select2.defaults.set("templateResult", formatResultOption);
+}
+
+/* Whole-row click for list views.
+   A <tr class="row-open"> (see partials/list_view_rows.html) forwards a click on any
+   part of the row to its first data cell (td.row-open-first), which carries the
+   detail-view attributes. Reusing that cell means every attribute and handler it has
+   (hx-get, hx-on:click, onclick, ...) runs exactly once, so nothing is copied to the
+   other cells. Clicks on interactive content (links, buttons, inputs, selects, select2,
+   elements with their own htmx request or onclick, [data-no-row-click]) are ignored,
+   as are clicks that end a text selection. */
+document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0) {
+        return;
+    }
+    var target = event.target;
+    if (!target || !target.closest) {
+        return;
+    }
+    var row = target.closest("tr.row-open");
+    if (!row) {
+        return;
+    }
+    var firstCell = row.querySelector("td.row-open-first");
+    if (!firstCell || firstCell.contains(target)) {
+        return; // the first cell handles its own click
+    }
+    var interactive = target.closest(
+        "a,button,input,select,textarea,label,.select2-container,[contenteditable]," +
+        "[hx-get],[hx-post],[hx-put],[hx-delete],[onclick],[data-no-row-click]"
+    );
+    if (interactive && row.contains(interactive)) {
+        return;
+    }
+    var selection = window.getSelection && window.getSelection();
+    if (selection && String(selection).length > 0) {
+        return;
+    }
+    firstCell.click();
+});
+
+// Hide the side menu column when no menu item is visible to the user (each item
+// needs a permission they may lack). Runs on page load and after every htmx swap,
+// so it also covers links that swap only part of the page.
+(function () {
+    var style = document.createElement("style");
+    style.textContent =
+        "html[data-sidebar-empty] #sideMenu{width:0!important;border:0!important;transition:none!important}" +
+        "html[data-sidebar-empty] #mainContent{padding-inline-start:0!important}" +
+        "html[data-sidebar-empty] #toggleSideMenu{display:none!important}";
+    document.head.appendChild(style);
+
+    function syncEmptySidebar() {
+        var sideMenu = document.getElementById("sideMenu");
+        var empty = false;
+        if (sideMenu) {
+            var items = document.getElementById("subSidebar");
+            empty = !items || !items.querySelector(".subSidebarItem");
+        }
+        document.documentElement.toggleAttribute("data-sidebar-empty", empty);
+    }
+
+    document.addEventListener("DOMContentLoaded", syncEmptySidebar);
+    document.addEventListener("htmx:afterSettle", syncEmptySidebar);
+    document.addEventListener("htmx:historyRestore", syncEmptySidebar);
+})();

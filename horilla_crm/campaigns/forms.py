@@ -8,7 +8,11 @@ Handles dynamic field visibility and validation to maintain campaign integrity.
 from django import forms
 
 from horilla.contrib.core.mixins import OwnerQuerysetMixin
-from horilla.contrib.generics.forms import HorillaModelForm, HorillaMultiStepForm
+from horilla.contrib.generics.forms import (
+    HorillaModelForm,
+    HorillaMultiStepForm,
+    HorillaSelect,
+)
 
 # First party imports (Horilla)
 from horilla.core.exceptions import ValidationError
@@ -138,7 +142,7 @@ class CampaignMemberForm(HorillaModelForm):
         model = CampaignMember
         fields = "__all__"
         widgets = {
-            "member_type": forms.Select(
+            "member_type": HorillaSelect(
                 attrs={
                     "class": "form-select",
                     "hx-get": reverse_lazy("campaigns:add_campaign_members"),
@@ -178,6 +182,16 @@ class CampaignMemberForm(HorillaModelForm):
         elif member_type == "contact":
             self.fields["lead"].widget = forms.HiddenInput()
 
+    def clean(self):
+        """Require the lead or the contact that the member type calls for."""
+        cleaned_data = super().clean()
+        member_type = cleaned_data.get("member_type")
+        if member_type == "lead" and not cleaned_data.get("lead"):
+            self.add_error("lead", _("Select a lead."))
+        elif member_type == "contact" and not cleaned_data.get("contact"):
+            self.add_error("contact", _("Select a contact."))
+        return cleaned_data
+
     def save(self, commit=True):
         """Persist member type to model field before saving."""
         instance = super().save(commit=False)
@@ -195,7 +209,7 @@ class ChildCampaignForm(forms.Form):
     campaign = forms.ModelChoiceField(
         queryset=Campaign.objects.none(),
         label=_("Select Campaign"),
-        widget=forms.Select(
+        widget=HorillaSelect(
             attrs={
                 "class": "select2-pagination w-full text-sm",
                 "data-placeholder": select_placeholder_lazy(
@@ -209,7 +223,6 @@ class ChildCampaignForm(forms.Form):
                 "id": "id_campaign",
             }
         ),
-        help_text=_("Select campaign"),
     )
 
     parent_campaign = forms.ModelChoiceField(

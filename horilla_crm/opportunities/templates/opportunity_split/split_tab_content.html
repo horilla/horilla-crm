@@ -38,8 +38,9 @@
                                     class="js-example-basic-single w-full"
                                     onblur="autoSaveSplits(this)"
                                     required
+                                    data-placeholder="{% trans "Select User" %}"
                                 >
-                                    <option value="">{% trans "Select User" %}</option>
+                                    <option value="" data-hide-in-list>---------</option>
                                     {% for user in users %}
                                         <option
                                             value="{{ user.id }}"

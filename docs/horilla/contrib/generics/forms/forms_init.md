@@ -19,7 +19,8 @@ instead of importing each submodule directly.
 The module imports and re-exports from internal submodules:
 
 - `horilla_generics.forms.constants` — `HORILLA_FORM_EXCLUDE`
-- `horilla_generics.forms.generics` — helper/config forms and widgets
+- `horilla_generics.forms.generics` — helper/config forms and form fields
+- `horilla_generics.forms.widgets` — widgets (`HorillaSelect`, `PhoneWidget`, `PasswordInputWithEye`, ...) and the `SELECT2_CLASS` constant
 - `horilla_generics.forms.multi_step` — `HorillaMultiStepForm`
 - `horilla_generics.forms.single_step` — `HorillaModelForm` (including `get_fieldsets()`)
 
@@ -28,7 +29,10 @@ This exposes:
 - `HorillaModelForm` (single-step base form)
 - `HorillaMultiStepForm` (wizard/multi-step base form)
 - `HORILLA_FORM_EXCLUDE` (core field exclude list)
+- `HorillaSelect` — the shared single-choice dropdown (one blank option, hidden from the list, "x" to clear when optional); see `widgets.md`
+- `SELECT2_CLASS` — the select2 class string `HorillaSelect` uses by default
 - `PhoneWidget` — country-code Select2 + number input widget
+- `PasswordInputWithEye`, `RowFieldWidget`, `CustomFileInput`, `CheckboxGridSelectMultiple`, `DayQuickFillWidget` — other widgets from `widgets.py`
 - `PhoneField` — `MultiValueField` that compresses to `+XX NNNNNN` in a CharField
 - generic helper forms from `generics.py` (e.g., settings/selection/helper forms)
 
@@ -98,11 +102,12 @@ Both are valid; package-level import is mainly for convenience.
 
 ## Relationship to form architecture
 
-This `__init__.py` sits above three form layers:
+This `__init__.py` sits above four layers:
 
 - `single_step.py`: base form behavior for normal forms (`HorillaModelForm`)
 - `multi_step.py`: step-wise/wizard behavior (`HorillaMultiStepForm`)
 - `generics.py`: helper/config forms used by generic views
+- `widgets.py`: the widgets those forms use
 
 By exporting all of them, the package becomes a single entry point for form classes used across `horilla_generics.views`.
 

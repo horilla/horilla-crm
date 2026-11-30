@@ -26,10 +26,12 @@ from horilla.web import HttpResponse
 # Local imports
 from ..field_choice_helpers import (
     add_current_metric_choice,
+    filter_company_column,
     get_displayable_field_choices,
     get_metric_choices,
 )
 from ..model_lookup import resolve_model_from_module
+from ..utils import DASHBOARD_COMPONENT_FORM_PERMS
 
 logger = logging.getLogger(__name__)
 
@@ -66,7 +68,8 @@ class ExtraFieldChoicesView(View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("dashboard.add_dashboard"), name="dispatch"
+    permission_required_or_denied(DASHBOARD_COMPONENT_FORM_PERMS),
+    name="dispatch",
 )
 class ModuleFieldChoicesView(ExtraFieldChoicesView):
     """
@@ -134,7 +137,7 @@ class ModuleFieldChoicesView(ExtraFieldChoicesView):
             if name not in default_exclude
         )
 
-        field_choices = [("", "Select Field")] + model_fields
+        field_choices = [("", "---------")] + model_fields
 
         return render(
             request,
@@ -151,7 +154,8 @@ class ModuleFieldChoicesView(ExtraFieldChoicesView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("dashboard.add_dashboard"), name="dispatch"
+    permission_required_or_denied(DASHBOARD_COMPONENT_FORM_PERMS),
+    name="dispatch",
 )
 class ColumnFieldChoicesView(ExtraFieldChoicesView):
     """
@@ -174,7 +178,11 @@ class ColumnFieldChoicesView(ExtraFieldChoicesView):
                 "partials/column_field_select_empty.html",
             )
 
-        column_fields = self.get_displayable_choices(model, "detail")
+        column_fields = filter_company_column(
+            self.get_displayable_choices(model, "detail"),
+            request,
+            request.GET.getlist("columns"),
+        )
 
         field_choices = [("", "Add Columns")] + column_fields
 
@@ -187,7 +195,8 @@ class ColumnFieldChoicesView(ExtraFieldChoicesView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("dashboard.add_dashboard"), name="dispatch"
+    permission_required_or_denied(DASHBOARD_COMPONENT_FORM_PERMS),
+    name="dispatch",
 )
 class GroupingFieldChoicesView(ExtraFieldChoicesView):
     """
@@ -222,7 +231,8 @@ class GroupingFieldChoicesView(ExtraFieldChoicesView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("dashboard.add_dashboard"), name="dispatch"
+    permission_required_or_denied(DASHBOARD_COMPONENT_FORM_PERMS),
+    name="dispatch",
 )
 class SecondaryGroupingFieldChoicesView(ExtraFieldChoicesView):
     """
@@ -259,7 +269,8 @@ class SecondaryGroupingFieldChoicesView(ExtraFieldChoicesView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("dashboard.add_dashboard"), name="dispatch"
+    permission_required_or_denied(DASHBOARD_COMPONENT_FORM_PERMS),
+    name="dispatch",
 )
 class MetricFieldChoicesView(ExtraFieldChoicesView):
     """
@@ -293,7 +304,8 @@ class MetricFieldChoicesView(ExtraFieldChoicesView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("dashboard.add_dashboard"), name="dispatch"
+    permission_required_or_denied(DASHBOARD_COMPONENT_FORM_PERMS),
+    name="dispatch",
 )
 class YAxisMetricFieldChoicesView(ExtraFieldChoicesView):
     """

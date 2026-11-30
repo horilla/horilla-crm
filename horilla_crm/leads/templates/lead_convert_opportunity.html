@@ -9,11 +9,7 @@
             class="text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
             value="{{ form.opportunity_name.value|default:'' }}"
         >
-        {% if form.opportunity_name.errors %}
-            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-sm mb-4 mt-2">
-                {{ form.opportunity_name.errors.0 }}
-            </div>
-        {% endif %}
+        {% error_box form.opportunity_name.errors size="sm" %}
     </div>
 {% else %}
     <div class="flex flex-col mb-3">
@@ -29,8 +25,9 @@
                 data-dependency-model="accounts.Account"
                 data-dependency-field="account"
                 data-field-name="opportunity"
+                data-allow-clear="true"
             >
-                <option value="">{% trans "Select Opportunity" %}</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for value, label in form.fields.existing_opportunity.choices %}
                     {% if value %}
                         <option
@@ -59,10 +56,6 @@
                 class="text-gray-500 text-xs mt-1"
             >{% trans "Select an account to see available opportunities" %}</small>
         {% endif %}
-        {% if form.existing_opportunity.errors %}
-            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-sm mb-4 mt-2">
-                {{ form.existing_opportunity.errors.0 }}
-            </div>
-        {% endif %}
+        {% error_box form.existing_opportunity.errors size="sm" %}
     </div>
 {% endif %}

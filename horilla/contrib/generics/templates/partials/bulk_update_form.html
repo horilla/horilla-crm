@@ -21,8 +21,10 @@
                                     name="bulk_update_value_{{ field.name }}"
                                     class="js-example-basic-single headselect"
                                     style="width: 100%"
+                                    data-placeholder="{% trans "Select state/province" %}"
+                                    data-allow-clear="true"
                                 >
-                                    <option value="">{% trans "Select state/province" %}</option>
+                                    <option value="" data-hide-in-list>---------</option>
                                 </select>
                             </div>
                         {% elif field.type == 'text' or field.type == 'char' %}
@@ -31,7 +33,7 @@
                                 id="bulkUpdateValue_{{ field.name }}"
                                 name="bulk_update_value_{{ field.name }}"
                                 class="h-[38px] text-color-600 p-2 placeholder:text-xs text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm transition focus:border-primary-600"
-                                placeholder="{% blocktrans with field=field.verbose_name|lower|force_escape %}Enter {{ field }}{% endblocktrans %}"
+                                placeholder="{% blocktrans with field=field.verbose_name|force_escape %}Enter {{ field }}{% endblocktrans %}"
                             >
                         {% elif field.type == 'number' or field.type == 'integer' %}
                             <input
@@ -39,7 +41,7 @@
                                 id="bulkUpdateValue_{{ field.name }}"
                                 name="bulk_update_value_{{ field.name }}"
                                 class="h-[38px] text-color-600 p-2 placeholder:text-xs text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm transition focus:border-primary-600"
-                                placeholder="{% blocktrans with field=field.verbose_name|lower|force_escape %}Enter {{ field }}{% endblocktrans %}"
+                                placeholder="{% blocktrans with field=field.verbose_name|force_escape %}Enter {{ field }}{% endblocktrans %}"
                             >
                         {% elif field.type == 'float' or field.type == 'decimal' %}
                             <input
@@ -48,7 +50,7 @@
                                 id="bulkUpdateValue_{{ field.name }}"
                                 name="bulk_update_value_{{ field.name }}"
                                 class="h-[38px] text-color-600 p-2 placeholder:text-xs text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm transition focus:border-primary-600"
-                                placeholder="{% blocktrans with field=field.verbose_name|lower|force_escape %}Enter {{ field }}{% endblocktrans %}"
+                                placeholder="{% blocktrans with field=field.verbose_name|force_escape %}Enter {{ field }}{% endblocktrans %}"
                             >
                         {% elif field.type == 'boolean' %}
                             <div class="flex w-full mb-3">
@@ -57,7 +59,10 @@
                                     name="bulk_update_value_{{ field.name }}"
                                     class="js-example-basic-single headselect"
                                     style="width: 100%"
+                                    data-placeholder="{% blocktrans with field=field.verbose_name|force_escape %}Select {{ field }}{% endblocktrans %}"
+                                    data-allow-clear="true"
                                 >
+                                    <option value="" data-hide-in-list>---------</option>
                                     <option value="True">{% trans "Yes" %}</option>
                                     <option value="False">{% trans "No" %}</option>
                                 </select>
@@ -75,11 +80,10 @@
                                         hx-trigger="change"
                                         hx-swap="innerHTML"
                                     {% endif %}
+                                    data-placeholder="{% blocktrans with field=field.verbose_name|force_escape %}Select {{ field }}{% endblocktrans %}"
+                                    data-allow-clear="true"
                                 >
-                                    <option value="">
-                                        {% blocktrans with field=field.verbose_name|lower|force_escape %}Select
-                                            {{ field }}{% endblocktrans %}
-                                    </option>
+                                    <option value="" data-hide-in-list>---------</option>
                                     {% for choice in field.choices %}
                                         <option value="{{ choice.value }}">{{ choice.label }}</option>
                                     {% endfor %}
@@ -107,11 +111,10 @@
                                         name="bulk_update_value_{{ field.name }}"
                                         class="js-example-basic-single headselect"
                                         style="width: 100%"
+                                        data-placeholder="{% blocktrans with field=field.verbose_name|force_escape %}Select {{ field }}{% endblocktrans %}"
+                                        data-allow-clear="true"
                                     >
-                                        <option value="">
-                                            {% blocktrans with field=field.verbose_name|lower|force_escape %}Select
-                                                {{ field }}{% endblocktrans %}
-                                        </option>
+                                        <option value="" data-hide-in-list>---------</option>
                                         {% for choice in field.choices %}
                                             <option value="{{ choice.value }}">{{ choice.label }}</option>
                                         {% endfor %}
@@ -123,10 +126,10 @@
                                         class="select2-pagination w-full"
                                         style="width: 100"
                                         data-url="{% url 'generics:model_select2' field.app_label field.model %}"
+                                        data-placeholder="{% blocktrans with name=field.verbose_name %}Select {{ name }}{% endblocktrans %}"
+                                        data-allow-clear="true"
                                     >
-                                        <option value="">
-                                            {% blocktrans with name=field.verbose_name|lower %}Select {{ name }}{% endblocktrans %}
-                                        </option>
+                                        <option value="" data-hide-in-list>---------</option>
                                         {% for choice in field.choices %}
                                             <option value="{{ choice.value }}">{{ choice.label }}</option>
                                         {% endfor %}
@@ -139,7 +142,7 @@
                                 id="bulkUpdateValue_{{ field.name }}"
                                 name="bulk_update_value_{{ field.name }}"
                                 class="h-[38px] text-color-600 p-2 placeholder:text-xs text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm transition focus:border-primary-600"
-                                placeholder="{% blocktrans with field=field.verbose_name|lower|force_escape %}Enter {{ field }}{% endblocktrans %}"
+                                placeholder="{% blocktrans with field=field.verbose_name|force_escape %}Enter {{ field }}{% endblocktrans %}"
                             >
                         {% endif %}
                     </div>

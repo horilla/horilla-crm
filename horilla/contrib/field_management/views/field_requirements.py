@@ -238,7 +238,9 @@ class FieldRequirementFieldChoicesView(LoginRequiredMixin, View):
         Get HTML options for the configurable fields of the selected model.
         """
         content_type_id = request.GET.get("content_type")
-        options = format_html('<option value="">{}</option>', _("Select Field"))
+        options = format_html(
+            '<option value="" data-hide-in-list>{}</option>', "---------"
+        )
 
         if content_type_id:
             try:

@@ -16,6 +16,7 @@ from django.template.loader import render_to_string
 
 # First party imports (Horilla)
 from horilla.contrib.core.models import HorillaContentType
+from horilla.contrib.generics.forms import SELECT2_CLASS
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.extension.forms import FormExtension
 from horilla.extension.view import ViewExtension
@@ -97,14 +98,14 @@ class AutomationWhatsAppFormExtension(FormExtension):
             field.required = False
             field.empty_label = "---------"
             field.queryset = active_accounts(company)
-            field.widget.attrs.update({"class": "js-example-basic-single headselect"})
+            field.widget.attrs.update({"class": SELECT2_CLASS})
         if "whatsapp_template" in self.fields:
             field = self.fields["whatsapp_template"]
             field.required = False
             field.queryset = field.queryset.filter(
                 pk__in=[t.pk for t in usable_templates(company, content_type)]
             )
-            field.widget.attrs.update({"class": "js-example-basic-single headselect"})
+            field.widget.attrs.update({"class": SELECT2_CLASS})
 
         self._place_and_hide_whatsapp_fields()
 

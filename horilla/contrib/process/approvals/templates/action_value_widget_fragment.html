@@ -2,8 +2,10 @@
     <select
         id="action-popup-value"
         class="js-example-basic-single headselect text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
+        data-placeholder="{% trans "Select Value" %}"
+        data-allow-clear="true"
     >
-        <option value="">{% trans "Select value" %}</option>
+        <option value="" data-hide-in-list>---------</option>
         {% for c in widget.choices %}
             <option value="{{ c.value }}">{{ c.label }}</option>
         {% endfor %}

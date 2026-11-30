@@ -13,8 +13,10 @@
             name="mail_template"
             id="id_mail_template"
             class="js-example-basic-single headselect"
+            data-placeholder="{% trans "Select Mail Template" %}"
+            data-allow-clear="true"
         >
-            <option value="">{% trans "Select Mail Template" %}</option>
+            <option value="" data-hide-in-list>---------</option>
             {% for tmpl in mail_templates %}
                 <option value="{{ tmpl.pk }}" {% if selected_mail == tmpl.pk|stringformat:"s" %}selected{% endif %}>
                     {{ tmpl }}
@@ -40,8 +42,10 @@
             name="notification_template"
             id="id_notification_template"
             class="js-example-basic-single headselect"
+            data-placeholder="{% trans "Select Notification Template" %}"
+            data-allow-clear="true"
         >
-            <option value="">{% trans "Select Notification Template" %}</option>
+            <option value="" data-hide-in-list>---------</option>
             {% for tmpl in notification_templates %}
                 <option
                     value="{{ tmpl.pk }}"

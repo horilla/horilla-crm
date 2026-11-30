@@ -13,7 +13,7 @@ Edit Details save (``save_all_fields``), with its checks and extensions.
 from django.contrib import messages
 
 from horilla.contrib.core.utils import get_field_permissions_for_model
-from horilla.contrib.generics.forms.generics import PHONE_COUNTRY_CODES, PhoneWidget
+from horilla.contrib.generics.forms.widgets import PHONE_COUNTRY_CODES, PhoneWidget
 from horilla.contrib.generics.history import is_record_locked
 from horilla.contrib.generics.views.helpers.edit_field import (
     get_extra_fields_provider,
@@ -176,7 +176,7 @@ def editable_fields(request, obj, section_view, hooks, errors=None):
     """
     The inputs of the phone form for ``obj``: the Details tab body without
     the fields the user may not change (field permissions,
-    ``non_editable_fields``, and what ``hooks.get_allowed_fields`` leaves
+    ``get_non_editable_fields()``, and what ``hooks.get_allowed_fields`` leaves
     out, e.g. under a pending approval), then the custom fields they may
     change. ``errors`` maps a field name to the message shown under it.
     """
@@ -184,7 +184,7 @@ def editable_fields(request, obj, section_view, hooks, errors=None):
     user = request.user
     model = obj.__class__
     permissions = get_field_permissions_for_model(user, model)
-    non_editable = set(section_view.non_editable_fields)
+    non_editable = set(section_view.get_non_editable_fields())
     allowed = hooks.get_allowed_fields(request, obj)
     resolver = get_field_info_resolver()
     infos = []

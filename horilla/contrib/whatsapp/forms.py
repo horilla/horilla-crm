@@ -7,7 +7,11 @@ from django import forms
 from django.db import transaction
 
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.forms import HorillaModelForm, PasswordInputWithEye
+from horilla.contrib.generics.forms import (
+    HorillaModelForm,
+    HorillaSelect,
+    PasswordInputWithEye,
+)
 from horilla.contrib.utils.middlewares import get_active_company
 
 # First party imports (Horilla)
@@ -36,6 +40,8 @@ class WhatsAppAccountForm(HorillaModelForm):
     stored value is encrypted and never decrypted back into a form field.
     """
 
+    _SECRET_FIELDS = ("access_token", "webhook_verify_token", "app_secret")
+
     class Meta:
         """Meta class for WhatsAppAccountForm."""
 
@@ -55,10 +61,22 @@ class WhatsAppAccountForm(HorillaModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Stored secrets are never shown back, so a blank edit keeps them.
-        self.fields["access_token"].required = not self.instance.pk
-        self.fields["webhook_verify_token"].required = False
-        self.fields["app_secret"].required = True
+        # Mandatory fields. Stored secrets are never shown back, so on edit they
+        # stay marked required but a blank submit keeps the stored value.
+        for name in (
+            "phone_number_id",
+            "display_phone_number",
+            "business_account_id",
+            "access_token",
+            "webhook_verify_token",
+            "app_secret",
+        ):
+            self.fields[name].required = True
+        if self.instance.pk and self.is_bound:
+            self.data = self.data.copy()
+            for name in self._SECRET_FIELDS:
+                if not self.data.get(self.add_prefix(name)):
+                    self.data[self.add_prefix(name)] = getattr(self.instance, name)
 
         default_bot_rule_qs = WhatsAppBotRule.objects.filter(
             trigger_type="inbound_message", content_type__isnull=True
@@ -85,6 +103,13 @@ class WhatsAppAccountForm(HorillaModelForm):
         value = self.cleaned_data.get("webhook_verify_token")
         if not value and self.instance.pk:
             return self.instance.webhook_verify_token
+        return value
+
+    def clean_app_secret(self):
+        """Keep the existing encrypted secret when the field is left blank."""
+        value = self.cleaned_data.get("app_secret")
+        if not value and self.instance.pk:
+            return self.instance.app_secret
         return value
 
 
@@ -148,7 +173,7 @@ class WhatsAppTemplateForm(HorillaModelForm):
             }
         )
 
-        choices = [("", _("Select a template"))]
+        choices = []
         if account and account.business_account_id:
             client = WhatsAppCloudAPIClient(account)
             try:
@@ -172,7 +197,7 @@ class WhatsAppTemplateForm(HorillaModelForm):
             choices=choices,
             label=self.fields["name"].label,
             required=True,
-            widget=forms.Select(
+            widget=HorillaSelect(
                 attrs={
                     "class": "js-example-basic-single headselect w-full text-sm",
                     "data-placeholder": _("Select a template"),
@@ -269,7 +294,7 @@ class WhatsAppTemplateForm(HorillaModelForm):
                 required=False,
                 label=_("Variable %(n)s") % {"n": index},
                 initial=saved[index - 1] if index <= len(saved) else "",
-                widget=forms.Select(
+                widget=HorillaSelect(
                     attrs={"class": "js-example-basic-single headselect w-full text-sm"}
                 ),
                 help_text=(
@@ -371,7 +396,7 @@ class WhatsAppFlowForm(HorillaModelForm):
 
             company = Company.objects.order_by("pk").first()
 
-        choices = [("", _("Select a WhatsApp Flow"))]
+        choices = []
         account = (
             WhatsAppAccount.objects.filter(company=company, is_active=True)
             .order_by("-is_primary")
@@ -404,7 +429,7 @@ class WhatsAppFlowForm(HorillaModelForm):
             choices=choices,
             label=_("Flow"),
             required=True,
-            widget=forms.Select(
+            widget=HorillaSelect(
                 attrs={
                     "class": "js-example-basic-single headselect w-full text-sm",
                     "data-placeholder": _("Select a WhatsApp Flow"),
@@ -665,7 +690,7 @@ class WhatsAppBotRuleNodeForm(HorillaModelForm):
         queryset=None,
         required=False,
         label=_("Template"),
-        widget=forms.Select(
+        widget=HorillaSelect(
             attrs={
                 "class": "js-example-basic-single headselect w-full text-sm",
                 "data-placeholder": _("Select a template"),
@@ -693,7 +718,7 @@ class WhatsAppBotRuleNodeForm(HorillaModelForm):
             "names below - the node always updates whatever record is "
             "actually linked at runtime."
         ),
-        widget=forms.Select(
+        widget=HorillaSelect(
             attrs={
                 "class": "js-example-basic-single headselect w-full text-sm",
                 "data-placeholder": _("Select a model"),
@@ -705,7 +730,7 @@ class WhatsAppBotRuleNodeForm(HorillaModelForm):
         required=False,
         label=_("Meta WhatsApp Flow"),
         help_text=_("Used by Send Meta Flow nodes: the static Meta Flow to send."),
-        widget=forms.Select(
+        widget=HorillaSelect(
             attrs={
                 "class": "js-example-basic-single headselect w-full text-sm",
                 "data-placeholder": _("Select a WhatsApp Flow"),
@@ -752,6 +777,19 @@ class WhatsAppBotRuleNodeForm(HorillaModelForm):
             if self.instance.pk
             else {}
         )
+
+        # One start node per rule: once the rule has one (other than this
+        # node), the checkbox is dropped and new nodes are saved as not-start.
+        flow_id = self.instance.flow_id
+        if not flow_id:
+            request = getattr(self, "request", None)
+            flow_id = request.GET.get("flow") if request else None
+        if flow_id and "is_start" in self.fields:
+            other_start = WhatsAppBotRuleNode.objects.filter(
+                flow_id=flow_id, is_start=True
+            ).exclude(pk=self.instance.pk)
+            if other_start.exists():
+                del self.fields["is_start"]
 
         from horilla.contrib.core.models import HorillaContentType
         from horilla.registry.limiters import limit_content_types
@@ -934,6 +972,8 @@ class WhatsAppBotRuleNodeForm(HorillaModelForm):
         one dangerous case: this node IS the start node, and this save says
         it no longer is.
         """
+        if "is_start" not in self.fields:
+            return
         if not self.instance.pk or not self.instance.is_start:
             return
         if cleaned_data.get("is_start"):
@@ -1211,9 +1251,7 @@ class WhatsAppBotRuleEdgeForm(HorillaModelForm):
                     help_text=_(
                         "Which branch/option of the source node this edge fires for."
                     ),
-                    widget=forms.Select(
-                        attrs={"class": "js-example-basic-single headselect"}
-                    ),
+                    widget=HorillaSelect(),
                 )
 
     def clean(self):
@@ -1224,4 +1262,34 @@ class WhatsAppBotRuleEdgeForm(HorillaModelForm):
             raise forms.ValidationError(
                 _("Source and target nodes must belong to the same flow.")
             )
+        if source_node and target_node and self._creates_loop(source_node, target_node):
+            self.add_error(
+                "target_node",
+                _(
+                    "This connection would create a loop: '%(target)s' already "
+                    "leads back to '%(source)s'. Choose a different target node."
+                )
+                % {"target": target_node.node_key, "source": source_node.node_key},
+            )
         return cleaned_data
+
+    def _creates_loop(self, source_node, target_node):
+        """True if target_node can already reach source_node (or is it)."""
+        if source_node.pk == target_node.pk:
+            return True
+        edges = WhatsAppBotRuleEdge.objects.filter(source_node__flow=source_node.flow)
+        if self.instance.pk:
+            edges = edges.exclude(pk=self.instance.pk)
+        graph = {}
+        for src, tgt in edges.values_list("source_node_id", "target_node_id"):
+            graph.setdefault(src, []).append(tgt)
+        seen, stack = set(), [target_node.pk]
+        while stack:
+            current = stack.pop()
+            if current == source_node.pk:
+                return True
+            if current in seen:
+                continue
+            seen.add(current)
+            stack.extend(graph.get(current, []))
+        return False

@@ -9,7 +9,11 @@ import logging
 from django import forms
 
 # First party imports (Horilla)
-from horilla.contrib.generics.forms import HorillaModelForm, HorillaMultiStepForm
+from horilla.contrib.generics.forms import (
+    HorillaModelForm,
+    HorillaMultiStepForm,
+    HorillaSelect,
+)
 
 # First-party imports (Horilla)
 from horilla.urls import reverse_lazy
@@ -102,9 +106,7 @@ class CompanyMultistepFormClass(OwnerQuerysetMixin, HorillaMultiStepForm):
             choices=[],
             label=self._meta.model._meta.get_field("state").verbose_name,
             required=False,
-            widget=forms.Select(
-                attrs={"id": "id_state", "class": "js-example-basic-single headselect"}
-            ),
+            widget=HorillaSelect(attrs={"id": "id_state"}),
         )
 
         if "country" in self.data:
@@ -198,9 +200,7 @@ class CompanyFormClassSingle(HorillaModelForm):
             choices=[],
             label=self._meta.model._meta.get_field("state").verbose_name,
             required=False,
-            widget=forms.Select(
-                attrs={"id": "id_state", "class": "js-example-basic-single headselect"}
-            ),
+            widget=HorillaSelect(attrs={"id": "id_state"}),
         )
 
         if "country" in self.data:

@@ -28,8 +28,10 @@
                     hx-trigger="change"
                     hx-push-url="false"
                     hx-include="#up-filter-row-{{ row.row_id }} [name='field']"
+                    data-placeholder="{% trans "Select Field" %}"
+                    data-allow-clear="true"
                 >
-                    <option value="">{% trans "Select Field" %}</option>
+                    <option value="" data-hide-in-list>---------</option>
                     {% for field in filter_fields %}
                         <option value="{{ field.name }}" {% if row.field == field.name %}selected{% endif %}>
                             {{ field.verbose_name }}
@@ -51,8 +53,10 @@
                     hx-swap="outerHTML"
                     hx-push-url="false"
                     hx-trigger="change"
+                    data-placeholder="{% trans "Select Operator" %}"
+                    data-allow-clear="true"
                 >
-                    <option value="">{% trans "Select Operator" %}</option>
+                    <option value="" data-hide-in-list>---------</option>
                     {% for value, label in row.operators %}
                         <option value="{{ value }}" {% if row.operator == value %}selected{% endif %}>
                             {{ label }}

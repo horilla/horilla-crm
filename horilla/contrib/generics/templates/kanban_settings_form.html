@@ -18,8 +18,10 @@
                         class="js-example-basic-single w-full"
                         name="{{ form.field_name.name }}"
                         id="{{ form.field_name.auto_id }}"
+                        data-placeholder="{% trans "Select an Option" %}"
+                        data-allow-clear="true"
                     >
-                        <option value="">---------</option>
+                        <option value="" data-hide-in-list>---------</option>
                         {% for value, label in form.fields.field_name.choices %}
                             <option value="{{ value }}" {% if value == form.field_name.value %}selected{% endif %}>
                                 {{ label }}

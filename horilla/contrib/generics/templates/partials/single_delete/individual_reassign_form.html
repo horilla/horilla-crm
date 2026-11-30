@@ -37,8 +37,10 @@
                                     name="bulk_target_id"
                                     id="bulk-target-select"
                                     class="js-example-basic-single headselect"
+                                    data-placeholder="{% trans "Select Target" %}"
+                                    data-allow-clear="true"
                                 >
-                                    <option value="">{% trans "Select Target" %}</option>
+                                    <option value="" data-hide-in-list>---------</option>
                                     {% for target in available_targets %}
                                         <option value="{{ target.id }}">{{ target }}</option>
                                     {% endfor %}

@@ -19,6 +19,7 @@ from django.db.models.fields.files import ImageFieldFile
 from django_countries.fields import Country, CountryField
 
 from horilla.auth.models import User
+from horilla.contrib.generics.forms.widgets import HorillaSelect
 from horilla.core.exceptions import ValidationError
 
 # First party imports (Horilla)
@@ -818,7 +819,7 @@ class HorillaMultiStepForm(HorillaFormMixin, forms.ModelForm):
         attrs = self._build_select2_fk_attrs(
             field_name, model_field, initial_value, object_id=object_id
         )
-        field.widget = forms.Select(
+        field.widget = HorillaSelect(
             choices=[("", "---------")] + initial_choices,
             attrs=attrs,
         )

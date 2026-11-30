@@ -14,6 +14,7 @@ import logging
 from django import forms
 
 from horilla.apps import apps
+from horilla.contrib.generics.forms.widgets import SELECT2_CLASS, HorillaSelect
 
 # First party imports (Horilla)
 from horilla.contrib.generics.related_fields import iter_related_fields
@@ -34,7 +35,7 @@ def _condition_select_attrs(field_name, row_id, data_placeholder=None):
     # No data-placeholder: Select2 would treat the empty option as the placeholder
     # and hide it, leaving no way to clear the row's selection.
     return {
-        "class": "js-example-basic-single headselect",
+        "class": SELECT2_CLASS,
         "id": f"id_{field_name}_{row_id}",
         "name": f"{field_name}_{row_id}",
     }
@@ -122,7 +123,7 @@ def add_condition_fields(form):
                     choices=form.condition_field_choices[field_name],
                     required=False,
                     label=_condition_field_label(model_field, field_name),
-                    widget=forms.Select(attrs=attrs),
+                    widget=HorillaSelect(attrs=attrs),
                 )
                 if existing_field:
                     form_field.initial = existing_field
@@ -146,7 +147,7 @@ def add_condition_fields(form):
                     choices=choices,
                     required=False,
                     label=_condition_field_label(model_field, field_name),
-                    widget=forms.Select(
+                    widget=HorillaSelect(
                         attrs=_condition_select_attrs(
                             field_name, row_id, data_placeholder=placeholder
                         )
@@ -188,7 +189,7 @@ def add_condition_fields(form):
                     choices=[("", "---------")] + initial_choices,
                     required=False,
                     label=_condition_field_label(model_field, field_name),
-                    widget=forms.Select(attrs=_attrs),
+                    widget=HorillaSelect(attrs=_attrs),
                 )
                 form_field.is_custom_field = True
                 form.fields[field_name] = form_field
@@ -940,6 +941,28 @@ def clean_condition_fields(form, cleaned_data):
             form.add_error(
                 None,
                 _("Operator is required when a field is selected."),
+            )
+
+        # The reverse: an operator or value without a field would be dropped
+        # silently on save, so reject it.
+        orphan_row = False
+        orphan_ids = set()
+        for key in form.data.keys():
+            for prefix in ("operator_", "value_", "value_start_", "value_end_"):
+                if key.startswith(prefix) and key[len(prefix) :].isdigit():
+                    orphan_ids.add(key[len(prefix) :])
+        for row_id in orphan_ids:
+            if form.data.get(f"field_{row_id}", "").strip():
+                continue
+            if any(
+                form.data.get(f"{prefix}{row_id}", "").strip()
+                for prefix in ("operator_", "value_", "value_start_", "value_end_")
+            ):
+                orphan_row = True
+        if orphan_row:
+            form.add_error(
+                None,
+                _("Field is required when an operator or value is given."),
             )
 
     # Validate submitted "field" values are actual model fields (whitelist check)

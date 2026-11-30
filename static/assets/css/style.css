@@ -1173,11 +1173,6 @@ canvas {
   transition: 0.3s;
 }
 
-.member-footer div.downline button:hover {
-  background-color: var(--split-view-active-border, #e54f38);
-  border: 1px solid var(--split-view-active-border, #e54f38);
-}
-
 .member-footer div.downline button:hover svg {
   color: white;
 }
@@ -1186,51 +1181,6 @@ canvas {
   width: 16px;
   transition: 0.3s;
   color: #333;
-}
-
-/* First button */
-.downline button:nth-child(1) {
-  background-color: #e0f7fa;
-}
-
-/* Second button */
-.downline button:nth-child(2) {
-  background-color: #e8f5e9;
-}
-
-/* Third button */
-.downline button:nth-child(3) {
-  background-color: #f3e5f5;
-}
-
-/* Fourth button */
-.downline button:nth-child(4) {
-  background-color: #cef0de;
-}
-
-/* Fifth button */
-.downline button:nth-child(5) {
-  background-color: #cef0de;
-}
-
-.downline button:nth-child(5):hover,
-.downline button:nth-child(1):hover,
-.downline button:nth-child(2):hover,
-.downline button:nth-child(3):hover,
-.downline button:nth-child(4):hover {
-  background-color: var(--split-view-active-border, #e54f38);
-  border: 1px solid var(--split-view-active-border, #e54f38);
-}
-
-/* Role card action colours (per action, independent of position) */
-.member-footer div.downline button.role-action-add-user { background-color: #e0f7fa; }
-.member-footer div.downline button.role-action-add-role { background-color: #e8f5e9; }
-.member-footer div.downline button.role-action-view-user { background-color: #f3e5f5; }
-.member-footer div.downline button.role-action-edit-role { background-color: #fff3cd; }
-.member-footer div.downline button.role-action-delete-role { background-color: #e5e7eb; }
-.member-footer div.downline button[class*="role-action-"]:hover {
-  background-color: var(--split-view-active-border, #e54f38);
-  border: 1px solid var(--split-view-active-border, #e54f38);
 }
 
 /* Viewport */
@@ -1287,20 +1237,6 @@ canvas {
   text-align: center;
 }
 
-.error-title {
-  font-size: 25px;
-  font-weight: 700;
-  color: #212529;
-  margin-bottom: 12px;
-}
-
-.error-description {
-  font-size: 16px;
-    color: #6c757d;
-    margin-bottom: 20px;
-    max-width: 600px;
-}
-
 /* Hide default radio */
 input[type="radio"] {
   display: none !important;
@@ -1352,67 +1288,9 @@ input[type="radio"] {
   padding-inline-end: 0.75rem;
 }
 
-/* Record detail prev/next control group (split view) */
-.detail-record-nav {
-  display: flex;
-  gap: 0;
-  overflow: hidden;
-  margin-inline-start: 0.5rem;
-  box-shadow: 0px 0px 20px 0px rgb(0 0 0 / 5%);
-}
-
-.detail-record-nav-btn--prev {
-  border-inline-end: 1px solid white;
-  border-start-start-radius: 5px;
-  border-end-start-radius: 5px;
-}
-
-.detail-record-nav-btn--next {
-  border-start-end-radius: 5px;
-  border-end-end-radius: 5px;
-}
-
 .error-container {
   text-align: center;
 }
-
-.error-title {
-  font-size: 25px;
-  font-weight: 700;
-  color: #212529;
-  margin-bottom: 12px;
-}
-
-.error-description {
-  font-size: 16px;
-  color: #6c757d;
-  margin-bottom: 8px;
-}
-
-.file-preview {
-  background: #e54f380f;
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
-  margin-bottom: 10px;
-  border: 2px dashed #e54f3840;
-  position: relative;
-  overflow: hidden;
-}
-
-/* .file-preview::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(
-    circle,
-    rgba(102, 126, 234, 0.05) 0%,
-    transparent 70%
-  );
-} */
 
 .file-icon {
   width: 40px;
@@ -1459,53 +1337,12 @@ input[type="radio"] {
   text-decoration: underline;
 }
 
-.details-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.detail-card {
-  background: white;
-  padding: 10px 15px;
-  border-radius: 10px;
-
-  border: 1px solid #e2e8f0;
-  transition: all 0.3s ease;
-}
-
-.detail-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  color: #a0aec0;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  margin-bottom: 3px;
-}
-
-.detail-value {
-  font-size: 13px;
-  color: #2d3748;
-  font-weight: 500;
-}
-
 .notes-section {
   background: white;
   padding: 15px;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
   /* margin-bottom: 30px; */
-}
-
-.notes-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 13px;
-  color: #2d3748;
-  font-weight: 600;
-  font-size: 13px;
 }
 
 /* .notes-textarea {
@@ -1742,117 +1579,6 @@ img {
   bottom: 0;
 }
 
-.core-module-icon {
-  width: 80px;
-  height: 80px;
-  background: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.core-module-icon img {
-  width: 50px;
-}
-
-
-.core-module-info h2 {
-  font-size: 2rem;
-  font-weight: 600;
-}
-
-.core-module-info p {
-  font-size: 1rem;
-  opacity: 0.9;
-}
-
-.core-version {
-  background: rgba(255, 255, 255, 0.25);
-  padding: 8px 20px;
-  border-radius: 50px;
-  font-size: 1.2rem;
-  font-weight: 600;
-  backdrop-filter: blur(1px);
-  border: 1px solid #ffffff33;
-}
-
-.modules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-  gap: 20px;
-  margin-bottom: 40px;
-}
-
-.module-card {
-  cursor: pointer;
-  background: white;
-  border-radius: 12px;
-  padding: 30px;
-  transition: all 0.3s ease;
-  border: 1px solid #f2f2f2;
-  position: relative;
-  overflow: hidden;
-}
-
-
-.module-card:hover {
-  transform: translateY(-5px);
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 20px -20px;
-}
-
-.module-card:hover::before {
-  transform: scaleY(1);
-}
-
-.module-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.module-icon {
-  width: 50px;
-  height: 50px;
-  background: #fcedeb;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-}
-
-.module-icon img {
-  width: 25px;
-}
-
-.module-name {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #2d3436;
-}
-
-.module-version {
-  display: inline-block;
-  background: rgb(229 79 56 / 10%);
-  border: 1px solid rgb(229 79 56 / 20%);
-  color: #e54f38;
-  padding: 5px 15px;
-  border-radius: 20px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.5px;
-}
-
-.module-description {
-  color: #636e72;
-  font-size: 0.95rem;
-  margin-top: 15px;
-  line-height: 1.6;
-}
-
 @media (max-width: 768px) {
   .header h1 {
     font-size: 2rem;
@@ -1862,19 +1588,6 @@ img {
     padding: 30px;
     text-align: center;
     justify-content: center;
-  }
-
-  .core-module-info h2 {
-    font-size: 1.5rem;
-  }
-
-  .core-version {
-    font-size: 1.2rem;
-    padding: 12px 24px;
-  }
-
-  .modules-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1899,6 +1612,27 @@ input::placeholder {
   background-color: #E54F38;
 }
 
+
+/* Clickable list rows: highlight the whole row on hover, same colour as the split view tile hover */
+tr.row-open:hover > td {
+  background-color: #f6f6f6 !important;
+}
+tr.row-open > td {
+  cursor: pointer;
+}
+tr.row-open > td[data-no-row-click] {
+  cursor: default;
+}
+/* Card / kanban: hovering anywhere on a clickable card turns its title primary-600 */
+[data-row-open]:hover .card-open-title,
+[data-row-open]:hover .card-open-title span {
+  color: var(--split-view-active-border, #E54F38) !important;
+}
+
+/* ...and the first column text turns primary-600 while the row is hovered */
+tr.row-open:hover > td.row-open-first {
+  color: var(--split-view-active-border, #E54F38);
+}
 
 .list-cell-border-l {
   box-shadow: inset 0 -1px 0 0 var(--list-border-color, #e9e9e9), inset -1px 0 0 0 var(--list-border-color, #e9e9e9);
@@ -2304,7 +2038,7 @@ input[type="time"][style*="clock_icon"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   transition: border-color 0.3s;
 }
-.bool-seg:hover { border-color: #e54f38; }
+.bool-seg:hover { border-color: var(--split-view-active-border, #e54f38); }
 .bool-seg > span {
   flex: 1;
   display: flex;
@@ -2318,8 +2052,72 @@ input[type="time"][style*="clock_icon"]::-webkit-calendar-picker-indicator {
   white-space: nowrap;
   transition: background-color 0.15s, color 0.15s;
 }
+input[type="checkbox"] { cursor: pointer; }
+input[type="checkbox"]:disabled,
+input[type="checkbox"][readonly] { cursor: not-allowed; }
 input[type="checkbox"]:not(:checked) + .bool-seg > span:first-child { background: #f0f0f0; color: #515151; }
-input[type="checkbox"]:checked + .bool-seg > span:last-child { background: #e54f38; color: #fff; }
-input[type="checkbox"]:focus-visible + .bool-seg { border-color: #e54f38; box-shadow: 0 0 0 3px rgba(229, 79, 56, 0.25); }
+input[type="checkbox"]:checked + .bool-seg > span:last-child { background: var(--split-view-active-border, #e54f38); color: #fff; }
+input[type="checkbox"]:focus-visible + .bool-seg { border-color: var(--split-view-active-border, #e54f38); box-shadow: 0 0 0 3px color-mix(in srgb, var(--split-view-active-border, #e54f38) 25%, transparent); }
 input[type="checkbox"]:disabled + .bool-seg,
 input[type="checkbox"][readonly] + .bool-seg { opacity: 0.6; cursor: not-allowed; }
+
+/* Single select "x" (clear) button: sits just left of the dropdown arrow, vertically centred */
+.select2-container--default .select2-selection--single {
+  position: relative !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__clear {
+  position: absolute !important;
+  top: 50% !important;
+  inset-inline-end: 22px !important;
+  transform: translateY(-50%);
+  margin: 0 !important;
+  float: none !important;
+  line-height: 1 !important;
+  height: auto !important;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #888;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__clear:hover {
+  color: #e54f38;
+}
+
+/* keep long values from running under the "x" - only when the "x" is shown */
+.select2-container--default .select2-selection--single.select2-selection--clearable .select2-selection__rendered {
+  padding-inline-end: 38px !important;
+}
+
+/* Until the panel's size script has run (it adds filter-panel-min / filter-panel-max and
+   sets each button's display inline), show neither size button, so a freshly loaded tab
+   does not flash both. */
+#filterpanel:not(.filter-panel-min):not(.filter-panel-max) #filterPanelMinBtn,
+#filterpanel:not(.filter-panel-min):not(.filter-panel-max) #filterPanelMaxBtn {
+  display: none;
+}
+
+/* Notes composer: smaller "Log a note…" placeholder */
+.notes-editor .note-placeholder,
+.notes-editor .note-editable[contenteditable="true"]:empty:before {
+  font-size: 13px !important;
+}
+
+/* Notes composer: icons turn red (primary) when their button is hovered */
+.notes-foot button:hover .notes-ico,
+.notes-foot label:hover .notes-ico,
+.notes-foot label:has(input:checked) .notes-ico {
+  filter: invert(31%) sepia(96%) saturate(2800%) hue-rotate(350deg) brightness(95%);
+}
+
+/* Column / detail field selectors: show move cursor on draggable rows */
+#availableFields li[data-field-name],
+#visibleFields li[data-field-name],
+#headerAvailableFields li[data-field-name],
+#headerVisibleFields li[data-field-name],
+#detailsAvailableFields li[data-field-name],
+#detailsVisibleFields li[data-field-name] {
+  cursor: move;
+}

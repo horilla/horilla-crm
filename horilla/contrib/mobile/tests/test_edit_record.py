@@ -19,7 +19,7 @@ from .base import MOBILE_INSTALLED, MobileTestBase
 
 if MOBILE_INSTALLED:
     from horilla.contrib.core.models import Company, FieldPermission, HorillaContentType
-    from horilla.contrib.generics.forms.generics import PhoneWidget
+    from horilla.contrib.generics.forms.widgets import PhoneWidget
 
     from .models import MobileTestRecord
 

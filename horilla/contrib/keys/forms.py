@@ -6,7 +6,7 @@ Forms for the keys app
 from django import forms
 
 from horilla.contrib.core.models import Company
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.utils.middlewares import _thread_local
 
 # First party imports (Horilla)
@@ -27,6 +27,8 @@ class ShortcutKeyForm(HorillaModelForm):
     """
     Form for creating and updating keyboard shortcut keys for users.
     """
+
+    field_order = ["page", "command", "key"]
 
     class Meta:
         """
@@ -90,10 +92,10 @@ class ShortcutKeyForm(HorillaModelForm):
                     choices.append((url, label))
 
         self.fields["page"] = forms.ChoiceField(
-            choices=[("", _("Select Page"))] + choices,
+            choices=choices,
             label=_("Page"),
             required=True,
-            widget=forms.Select(
+            widget=HorillaSelect(
                 attrs={
                     "class": "js-example-basic-single headselect w-full text-sm",
                     "data-placeholder": _("Select Page"),
@@ -105,10 +107,10 @@ class ShortcutKeyForm(HorillaModelForm):
         command_choices = self._get_command_choices()
 
         self.fields["command"] = forms.ChoiceField(
-            choices=[("", _("Select Command Key"))] + command_choices,
+            choices=command_choices,
             label=_("Command Key"),
             required=True,
-            widget=forms.Select(
+            widget=HorillaSelect(
                 attrs={
                     "class": "js-example-basic-single headselect w-full text-sm",
                     "data-placeholder": _("Select Command Key"),

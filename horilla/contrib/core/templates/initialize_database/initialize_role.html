@@ -108,8 +108,11 @@
                             <div class="col-span-3">
                                 <label class="text-sm text-color-600">{% trans "Parent Role" %}</label>
                                 <div class="w-full pt-1">
-                                    <select name="parent_role" class="js-example-basic-single">
-                                        <option value="">{% trans "Select Parent Role" %}</option>
+                                    <select name="parent_role" class="js-example-basic-single"
+                                    data-placeholder="{% trans "Select Parent Role" %}"
+                                    data-allow-clear="true"
+                                >
+                                        <option value="" data-hide-in-list>---------</option>
                                         {% for role in roles %}
                                             {% if role.id != edit_role.id %}
                                                 <option
@@ -131,8 +134,11 @@
                             <div class="col-span-3">
                                 <label class="text-sm text-color-600">{% trans "Parent Role" %}</label>
                                 <div class="w-full pt-1">
-                                    <select name="parent_role" class="js-example-basic-single">
-                                        <option value="">{% trans "Select Parent Role" %}</option>
+                                    <select name="parent_role" class="js-example-basic-single"
+                                    data-placeholder="{% trans "Select Parent Role" %}"
+                                    data-allow-clear="true"
+                                >
+                                        <option value="" data-hide-in-list>---------</option>
                                         {% for role in roles %}
                                             <option value="{{ role.id }}">{{ role.role_name }}</option>
                                         {% endfor %}

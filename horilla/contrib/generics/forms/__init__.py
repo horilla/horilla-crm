@@ -12,16 +12,20 @@ from horilla.contrib.generics.forms.generics import (
     TimelineSpanByForm,
     ColumnSelectionForm,
     SaveFilterListForm,
-    PasswordInputWithEye,
     HorillaHistoryForm,
-    RowFieldWidget,
     RowField,
-    CustomFileInput,
     HorillaAttachmentForm,
-    PhoneWidget,
     PhoneField,
+)
+from horilla.contrib.generics.forms.widgets import (
+    SELECT2_CLASS,
     CheckboxGridSelectMultiple,
+    CustomFileInput,
     DayQuickFillWidget,
+    HorillaSelect,
+    PasswordInputWithEye,
+    PhoneWidget,
+    RowFieldWidget,
 )
 from horilla.contrib.generics.forms.multi_step import HorillaMultiStepForm
 from horilla.contrib.generics.forms.single_step import HorillaModelForm
@@ -40,6 +44,8 @@ __all__ = [
     "HorillaAttachmentForm",
     "CheckboxGridSelectMultiple",
     "DayQuickFillWidget",
+    "HorillaSelect",
+    "SELECT2_CLASS",
     # Phone widgets
     "PhoneWidget",
     "PhoneField",

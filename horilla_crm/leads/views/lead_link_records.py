@@ -6,12 +6,15 @@ from django.contrib import messages
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
+from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.views import HorillaSingleFormView
 from horilla.contrib.generics.views.details import check_record_access
 from horilla.shortcuts import get_object_or_404, render
+from horilla.urls import reverse_lazy
 from horilla.utils import timezone
 from horilla.utils.decorators import htmx_required, method_decorator
+from horilla.utils.functional import cached_property
 from horilla.utils.translation import gettext_lazy as _
-from horilla.views.generic import FormView
 from horilla.web import ScriptResponse
 
 # Local imports
@@ -19,44 +22,57 @@ from horilla_crm.contacts.models import Contact
 from horilla_crm.leads.models import Lead
 from horilla_crm.opportunities.models import Opportunity
 
-_SELECT_ATTRS = {"class": "select2-pagination w-full text-sm"}
 
+class LeadLinkRecordsForm(HorillaModelForm):
+    """Pick the Contact and Opportunity a converted lead belongs to; both are required.
 
-class LeadLinkRecordsForm(forms.Form):
-    """Pick the Contact and Opportunity a converted lead belongs to; each is optional."""
+    The fields are named after ``Lead.converted_contact`` / ``converted_opportunity``
+    (not editable, so declared here rather than in ``Meta.fields``) so the generic
+    form gives them the usual ajax select boxes. Defined next to its view, not in
+    ``forms.py``, so custom fields are not attached to this partial form.
+    """
 
-    contact = forms.ModelChoiceField(
+    converted_contact = forms.ModelChoiceField(
         queryset=Contact.objects.all(),
-        required=False,
+        required=True,
         label=_("Contact"),
-        widget=forms.Select(attrs=_SELECT_ATTRS),
+        help_text=_(
+            "The lead's activities, notes and emails will also show on this contact."
+        ),
     )
-    opportunity = forms.ModelChoiceField(
+    converted_opportunity = forms.ModelChoiceField(
         queryset=Opportunity.objects.all(),
-        required=False,
+        required=True,
         label=_("Opportunity"),
-        widget=forms.Select(attrs=_SELECT_ATTRS),
+        help_text=_(
+            "The lead's activities, notes and emails will also show on this opportunity."
+        ),
     )
 
-    def __init__(self, *args, user=None, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.user = user
+    class Meta:
+        """Meta class for LeadLinkRecordsForm"""
 
-    def _check_visible(self, field_name):
-        record = self.cleaned_data.get(field_name)
-        if record is not None and not check_record_access(self.user, record):
-            self.add_error(field_name, _("You do not have access to this record."))
+        model = Lead
+        fields = []
+
+    def __init__(self, *args, request=None, **kwargs):
+        super().__init__(*args, request=request, **kwargs)
+        self.user = getattr(request, "user", None)
+        for name in ("converted_contact", "converted_opportunity"):
+            self.initial.setdefault(name, getattr(self.instance, name, None))
 
     def clean(self):
-        """Check that the user may see the selected records, if any. The form is valid even if both are empty."""
+        """Check that the user may see the selected records."""
         cleaned = super().clean()
-        for field_name in ("contact", "opportunity"):
-            self._check_visible(field_name)
+        for field_name in ("converted_contact", "converted_opportunity"):
+            record = cleaned.get(field_name)
+            if record is not None and not check_record_access(self.user, record):
+                self.add_error(field_name, _("You do not have access to this record."))
         return cleaned
 
 
 @method_decorator(htmx_required, name="dispatch")
-class LeadLinkRecordsView(LoginRequiredMixin, FormView):
+class LeadLinkRecordsView(LoginRequiredMixin, HorillaSingleFormView):
     """
     Modal to connect a converted lead with existing records, for leads that were
     converted before links were stored or outside the Convert button.
@@ -64,8 +80,25 @@ class LeadLinkRecordsView(LoginRequiredMixin, FormView):
     Only the link fields change; the lead itself stays read-only.
     """
 
-    template_name = "lead_link_records.html"
-    form_class = LeadLinkRecordsForm
+    model = Lead
+    # Listing ``fields`` without a ``form_class`` marks this as a partial form, so
+    # it gets no Default Form / Custom Layout tabs (like Change Owner). The form
+    # itself comes from get_form_class, as the link fields are not editable.
+    fields = ["converted_contact", "converted_opportunity"]
+    full_width_fields = ["converted_contact", "converted_opportunity"]
+    modal_height = False
+    form_title = _("Link Records")
+    # Access is checked in dispatch: convert permission, not change permission.
+    skip_permission_check = True
+
+    def get_form_class(self):
+        """Return the link records form."""
+        return LeadLinkRecordsForm
+
+    @cached_property
+    def form_url(self):
+        """Form URL for the link records dialog"""
+        return reverse_lazy("leads:lead_link_records", kwargs={"pk": self.kwargs["pk"]})
 
     def dispatch(self, request, *args, **kwargs):
         """Load the lead; only a converted lead can be linked, by users who may convert it."""
@@ -89,53 +122,12 @@ class LeadLinkRecordsView(LoginRequiredMixin, FormView):
             return ScriptResponse(reload=True, msgs=True, close=True)
         return super().dispatch(request, *args, **kwargs)
 
-    def get_form_kwargs(self):
-        """Pass the user to the form, so it can check access to the selected records."""
-        kwargs = super().get_form_kwargs()
-        kwargs["user"] = self.request.user
-        return kwargs
-
-    def get_initial(self):
-        """Return the lead's current links, for the form's initial data."""
-        return {
-            "contact": self.lead.converted_contact,
-            "opportunity": self.lead.converted_opportunity,
-        }
-
-    def get_context_data(self, **kwargs):
-        """Add the lead and per-field data for the select boxes to the template context."""
-        context = super().get_context_data(**kwargs)
-        context["lead"] = self.lead
-        context["link_fields"] = self._link_fields(context["form"])
-        return context
-
-    @staticmethod
-    def _link_fields(form):
-        """Per-field data for the select boxes: ajax source and the current choice."""
-        fields = []
-        for bound in form:
-            model = bound.field.queryset.model
-            selected = form.initial.get(bound.name) if not form.is_bound else None
-            if form.is_bound and bound.value():
-                selected = bound.field.queryset.filter(pk=bound.value()).first()
-            fields.append(
-                {
-                    "name": bound.name,
-                    "label": bound.label,
-                    "app_label": model._meta.app_label,
-                    "model_name": model.__name__,
-                    "selected": selected,
-                    "errors": bound.errors,
-                }
-            )
-        return fields
-
     def form_valid(self, form):
         """Store the links without touching the (locked) lead's other fields."""
         data = form.cleaned_data
         Lead.objects.filter(pk=self.lead.pk).update(
-            converted_contact=data["contact"],
-            converted_opportunity=data["opportunity"],
+            converted_contact=data["converted_contact"],
+            converted_opportunity=data["converted_opportunity"],
             converted_at=self.lead.converted_at or timezone.now(),
         )
         messages.success(self.request, _("Lead linked."))

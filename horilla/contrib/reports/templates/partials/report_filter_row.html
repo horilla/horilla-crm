@@ -23,8 +23,10 @@
                 hx-swap="innerHTML"
                 hx-trigger="change"
                 hx-push-url="false"
+                data-placeholder="{% trans "Select Field" %}"
+                data-allow-clear="true"
             >
-                <option value="">{% trans "Select Field" %}</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for f in grouping_fields %}
                     <option value="{{ f.name }}" {% if f.name == field %}selected{% endif %}>{{ f.verbose_name }}</option>
                 {% endfor %}

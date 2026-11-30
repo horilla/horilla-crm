@@ -193,7 +193,7 @@ class FieldInfoResolver(View):
 
         elif isinstance(field, models.CharField) and self._is_phone_field(field):
             field_info["field_type"] = "phone"
-            from horilla.contrib.generics.forms.generics import PhoneWidget
+            from horilla.contrib.generics.forms.widgets import PhoneWidget
 
             # A distinct id: the record's Update form renders the same widget
             # with the default id, and select2 clashes when both are on a page.
@@ -593,21 +593,29 @@ def build_edit_all_fields_context(
 
     # Cancel does ``hx-get`` on this URL; an empty one makes htmx GET the
     # POST-only update URL (405), so always fall back to the record page.
+    cancel_reload = False
     if not cancel_url:
+        cancel_reload = True
         from django.urls import NoReverseMatch, reverse
 
         detail_url_name = request.GET.get("detail_url_name", "")
         if detail_url_name:
-            try:
-                cancel_url = reverse(detail_url_name, kwargs={"pk": obj.pk})
-            except NoReverseMatch:
-                pass
+            # The detail url name is usually passed without its app namespace.
+            candidates = [detail_url_name]
+            if ":" not in detail_url_name:
+                candidates.insert(0, f"{app_label}:{detail_url_name}")
+            for candidate in candidates:
+                try:
+                    cancel_url = reverse(candidate, kwargs={"pk": obj.pk})
+                    break
+                except NoReverseMatch:
+                    continue
 
     from horilla.contrib.core.utils import get_field_permissions_for_model
     from horilla.contrib.generics.views.details import HorillaDetailView
 
     field_permissions = get_field_permissions_for_model(request.user, model)
-    non_editable_fields = section_view.non_editable_fields
+    non_editable_fields = section_view.get_non_editable_fields()
     can_update = HorillaDetailView.check_update_permission(section_view)
     # Set by extensions (e.g. approvals) to narrow which fields may be edited.
     allowed_fields = getattr(request, "bulk_edit_allowed_fields", None)
@@ -659,6 +667,7 @@ def build_edit_all_fields_context(
         "model_name": model_name,
         "pipeline_field": pipeline_field,
         "cancel_url": cancel_url,
+        "cancel_reload": cancel_reload and bool(cancel_url),
         "detail_url_name": request.GET.get("detail_url_name", ""),
     }
 
@@ -721,7 +730,7 @@ def keep_posted_value(field_info, request):
     """
     name = field_info["name"]
     if field_info["field_type"] == "phone":
-        from horilla.contrib.generics.forms.generics import PhoneWidget
+        from horilla.contrib.generics.forms.widgets import PhoneWidget
 
         posted = [request.POST.get(f"{name}_0", ""), request.POST.get(f"{name}_1", "")]
         field_info["phone_widget_html"] = PhoneWidget(
@@ -769,7 +778,7 @@ def save_all_fields(request, obj, section_view, hooks):
     The save behind :class:`UpdateAllFieldsView`, for any page that edits a
     record's fields (the phone app uses it too). Only fields of the Details
     tab body (``section_view.get_effective_body()``) that the user may
-    ``readwrite``, that aren't in ``non_editable_fields`` and that
+    ``readwrite``, that aren't in ``get_non_editable_fields()`` and that
     ``hooks.get_allowed_fields`` allows are applied, each with :meth:`FieldInfoResolver.apply_field_value` (``save=False``;
     many-to-many values are written at once). Anything else posted goes to
     :class:`ExtraFieldsProvider` (custom fields, saved at once). When every
@@ -791,13 +800,14 @@ def save_all_fields(request, obj, section_view, hooks):
     model = obj.__class__
     body = section_view.get_effective_body()
     field_permissions = get_field_permissions_for_model(request.user, model)
-    non_editable_fields = section_view.non_editable_fields
+    non_editable_fields = section_view.get_non_editable_fields()
     resolver = get_field_info_resolver()
     errors = result.errors
     changed_fields = result.changed_fields
     allowed_fields = hooks.get_allowed_fields(request, obj)
     form_fields = _get_form_fields(section_view, obj, request)
     m2m_changed = False
+    model_field_names = {name for _verbose, name in body}
     for verbose_name, field_name in body:
         field_perm = field_permissions.get(field_name, "readwrite")
         submitted = field_name in request.POST or any(
@@ -849,7 +859,6 @@ def save_all_fields(request, obj, section_view, hooks):
     # These always save immediately (no in-memory-only equivalent
     # for a separate-table value) rather than gating on the
     # in-progress obj.save() below.
-    model_field_names = {name for _verbose, name in body}
     extra_provider = get_extra_fields_provider()
     extra_names = set()
     for key in list(request.POST.keys()):
@@ -864,7 +873,28 @@ def save_all_fields(request, obj, section_view, hooks):
         except Exception as e:
             errors[name] = str(e)
 
-    if errors or not changed_fields:
+    # Rules that involve several fields, or the whole record, live in the model's
+    # ``clean()`` (a model form runs it too), so they cannot be checked one field at
+    # a time above. An error on an editable field shows under it; any other error
+    # shows as a message above the form.
+    if changed_fields and not errors:
+        try:
+            obj.clean()
+        except ValidationError as e:
+            if hasattr(e, "error_dict"):
+                other = []
+                for name, error_list in e.error_dict.items():
+                    text = " ".join(m for item in error_list for m in item.messages)
+                    if name in model_field_names:
+                        errors[name] = text
+                    else:
+                        other.append(text)
+                if other and not errors:
+                    result.save_error = ValidationError(other)
+            else:
+                result.save_error = e
+
+    if errors or result.save_error or not changed_fields:
         return result
     result.response = hooks.check_before_save(request, obj, changed_fields)
     if result.response is not None:
@@ -998,17 +1028,6 @@ class UpdateAllFieldsView(LoginRequiredMixin, View):
                 cancel_url=request.POST.get("return_url", ""),
                 field_errors=result.errors,
             )
-            # Say so right away too, naming each field by its label.
-            labels = {
-                entry["info"]["name"]: entry["info"]["verbose_name"]
-                for entry in context["fields"]
-            }
-            for field_name, error in result.errors.items():
-                messages.error(
-                    request,
-                    _("%(field)s: %(message)s")
-                    % {"field": labels.get(field_name, field_name), "message": error},
-                )
             return render(request, "partials/edit_all_fields.html", context)
 
         from django.utils.http import url_has_allowed_host_and_scheme
@@ -1023,7 +1042,24 @@ class UpdateAllFieldsView(LoginRequiredMixin, View):
 
         context = section_view.get_context_data(object=obj)
         context["self_url"] = self_url
-        return render(request, self.template_name, context)
+        response = render(request, self.template_name, context)
+
+        # The header card sits outside the tab content, so refresh it too.
+        current_url = request.headers.get("HX-Current-URL", "")
+        if current_url and url_has_allowed_host_and_scheme(
+            current_url,
+            allowed_hosts={request.get_host()},
+            require_https=request.is_secure(),
+        ):
+            import json
+
+            response.content += (
+                "<script>if(document.getElementById('detailHeaderCard')){"
+                f"htmx.ajax('GET',{json.dumps(current_url)},"
+                "{target:'#detailHeaderCard',select:'#detailHeaderCard',"
+                "swap:'outerHTML'});}</script>"
+            ).encode()
+        return response
 
 
 def get_update_all_fields_view():

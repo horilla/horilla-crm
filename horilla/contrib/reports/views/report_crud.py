@@ -12,7 +12,7 @@ from django.views.decorators.http import require_POST
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin, login_redirect
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.generics.views import HorillaSingleFormView
 from horilla.shortcuts import get_object_or_404, redirect, render
 from horilla.urls import reverse_lazy
@@ -165,28 +165,28 @@ class ChangeChartTypeView(LoginRequiredMixin, HorillaSingleFormView):
                 choices=chart_choices,
                 label=_("Chart type"),
                 required=True,
-                widget=forms.Select(attrs={"class": "w-full p-2 border rounded"}),
+                widget=HorillaSelect(attrs={"class": "w-full p-2 border rounded"}),
             )
 
             chart_field = forms.ChoiceField(
                 choices=field_choices,
                 label=_("X-axis (Group by)"),
                 required=False,
-                widget=forms.Select(attrs={"class": "w-full p-2 border rounded"}),
+                widget=HorillaSelect(attrs={"class": "w-full p-2 border rounded"}),
             )
 
             chart_field_stacked = forms.ChoiceField(
                 choices=field_choices,
                 label=_("Stack by (second group)"),
                 required=False,
-                widget=forms.Select(attrs={"class": "w-full p-2 border rounded"}),
+                widget=HorillaSelect(attrs={"class": "w-full p-2 border rounded"}),
             )
 
             chart_value_field = forms.ChoiceField(
                 choices=numeric_choices,
                 label=_("Y-axis (Value)"),
                 required=False,
-                widget=forms.Select(attrs={"class": "w-full p-2 border rounded"}),
+                widget=HorillaSelect(attrs={"class": "w-full p-2 border rounded"}),
             )
 
             class Meta:

@@ -36,6 +36,7 @@ from horilla.contrib.core.availability_select import (
     AvailabilitySelect,
     unavailable_title,
 )
+from horilla.contrib.generics.forms import SELECT2_CLASS
 from horilla.contrib.generics.forms.condition_fields import (
     get_condition_field_extension,
 )
@@ -67,7 +68,7 @@ APPLY_FIELD = "apply_assignment_rule"
 # Class of the select shown for the owner while the rule is applied. It is a
 # plain select with the people already listed: the ajax select the owner field
 # normally uses would load every user again and ignore the restriction.
-OWNER_SELECT_CLASS = "js-example-basic-single headselect"
+OWNER_SELECT_CLASS = SELECT2_CLASS
 
 # The checkbox lives in the field container that holds the owner select; the
 # browser swaps the content of that box when the checkbox is toggled.

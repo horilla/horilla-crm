@@ -6,6 +6,7 @@ from django import forms
 
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.core.utils import get_user_field_permission
+from horilla.contrib.generics.forms import HorillaSelect
 from horilla.contrib.generics.forms.form_class_mixin import WIDGET_INPUT_CSS_CLASS_NO_PR
 from horilla.contrib.utils.middlewares import get_current_request
 from horilla.utils import timezone
@@ -15,8 +16,10 @@ from horilla.utils.translation import gettext as _
 from ..models import (
     CustomFieldDefinition,
     CustomFieldValue,
+    boolean_display,
     format_choice_display,
     parse_choice_values,
+    to_boolean_value,
     to_date_value,
     to_datetime_value,
 )
@@ -35,6 +38,7 @@ INLINE_FIELD_TYPES = {
     "single_choice": "select",
     "date": "date",
     "datetime": "datetime-local",
+    "boolean": "select",
 }
 
 DATE_FIELD_TYPES = ("date", "datetime")
@@ -237,7 +241,7 @@ def build_custom_form_fields(model):
                 choices=[("", "---------")] + choices_list,
                 required=defn.is_required,
                 label=safe_custom_field_label(defn),
-                widget=forms.Select(
+                widget=HorillaSelect(
                     attrs={
                         "class": "js-example-basic-single headselect w-full",
                         "data-placeholder": "Select an Option...",
@@ -264,6 +268,12 @@ def build_custom_form_fields(model):
                     },
                     format=DATETIME_INPUT_FORMAT,
                 ),
+            )
+        elif defn.field_type == "boolean":
+            field = forms.BooleanField(
+                required=False,
+                label=safe_custom_field_label(defn),
+                widget=forms.CheckboxInput(attrs={"class": "peer sr-only"}),
             )
         else:
             continue
@@ -347,11 +357,15 @@ def coerce_custom_field_value(definition, value):
         return to_date_value(value)
     if definition.field_type == "datetime":
         return to_datetime_value(value)
+    if definition.field_type == "boolean":
+        return to_boolean_value(value)
     return value
 
 
 def format_custom_field_display(definition, value):
     """Plain-text value for detail, list, export, and inline display."""
+    if definition.field_type == "boolean":
+        return boolean_display(value)
     if definition.field_type == "choice":
         return format_choice_display(value)
     if definition.field_type in DATE_FIELD_TYPES:

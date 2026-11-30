@@ -20,19 +20,17 @@
         {% if form.week_start_day.field.required %}
             required
         {% endif %}
+        data-placeholder='{% trans "Select" %} {{ form.week_start_day.label }}'
+        {% if not form.week_start_day.field.required %}
+            data-allow-clear="true"
+        {% endif %}
     >
-        <option value="">{% trans "Select" %} {{ form.week_start_day.label }}</option>
+        <option value="" data-hide-in-list>---------</option>
         {% for value, label in form.week_start_day.field.choices %}
             <option value="{{ value }}" {% if week_start_day_value == value %}selected{% endif %}>
                 {{ label }}
             </option>
         {% endfor %}
     </select>
-    {% if form.week_start_day.errors %}
-        <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-            {% for error in form.week_start_day.errors %}
-                {{ error }}
-            {% endfor %}
-        </div>
-    {% endif %}
+    {% error_box form.week_start_day.errors %}
 </div>

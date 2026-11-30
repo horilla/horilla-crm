@@ -1,26 +1,20 @@
 {% with sel_class="js-example-basic-single headselect text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600" input_class="text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600" %}
     <div id="approval-compose-dynamic">
-        <p class="text-xs font-semibold text-color-600 mb-2">{% trans "Who should approve" %}</p>
+        <div class="flex justify-between items-center mb-1">
+<p class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Who Should Approve" %} <span class="text-red-500">*</span></p>
+{% trans "Add the approvers for this rule. Each row is one approval step; the order number sets when that approver is asked." as help_msg %}{% include "partials/help_icon.html" with text=help_msg %}
+</div>
         <input type="hidden" name="steps-TOTAL_FORMS" id="id_steps-TOTAL_FORMS" value="{{ rows|length }}">
+        <div class="mb-2 p-2 border border-dark-50 rounded-md bg-gray-50/40">
+            <div class="hidden md:grid {% if rows|length > 1 %}md:grid-cols-[5rem_1fr_1fr_1.5rem]{% else %}md:grid-cols-[5rem_1fr_1fr]{% endif %} gap-2 items-center mb-1 text-xs font-semibold text-color-600">
+                <span>{% trans "Order" %}</span>
+                <span>{% trans "Approver Type" %}</span>
+                <span>{% trans "Approver" %}</span>
+                {% if rows|length > 1 %}<span></span>{% endif %}
+            </div>
         {% for row in rows %}
-            <div class="mb-3 p-3 border border-dark-50 rounded-md bg-gray-50/40 approval-step-row">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs text-gray-500 w-5">{{ forloop.counter }}</span>
-                    <button
-                        type="button"
-                        class="text-red-500 text-sm px-1"
-                        hx-post="{{ dynamic_url }}"
-                        hx-target="#approval-compose-dynamic"
-                        hx-swap="outerHTML"
-                        hx-include="#approval-process-rule-compose-form"
-                        hx-vals='{"action":"remove","row_idx":"{{ forloop.counter0 }}"}'
-                    >
-                        -
-                    </button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
-                    <div class="flex flex-col gap-1">
-                        <label class="text-xs font-semibold text-color-600">{% trans "Order" %}</label>
+            <div class="grid grid-cols-1 {% if rows|length > 1 %}md:grid-cols-[5rem_1fr_1fr_1.5rem]{% else %}md:grid-cols-[5rem_1fr_1fr]{% endif %} gap-2 items-center mb-2 last:mb-0 approval-step-row">
+                    <div>
                         <input
                             type="number"
                             min="1"
@@ -30,7 +24,6 @@
                         >
                     </div>
                     <div class="flex flex-col gap-1">
-                        <label class="text-xs font-semibold text-color-600">{% trans "Approver type" %}</label>
                         <select
                             name="steps-{{ forloop.counter0 }}-approver_type"
                             class="{{ sel_class }}"
@@ -53,15 +46,14 @@
                                     selected
                                 {% endif %}
                             >
-                                {% trans "Record owner" %}
+                                {% trans "Record Owner" %}
                             </option>
                         </select>
                     </div>
-                    <div class="flex flex-col gap-1">
+                    <div>
                         {% if row.approver_type == "role" %}
-                            <label class="text-xs font-semibold text-color-600">{% trans "Role" %}</label>
                             <select name="steps-{{ forloop.counter0 }}-role_identifier" class="{{ sel_class }}">
-                                <option value="">{% trans "Select role" %}</option>
+                                <option value="">---------</option>
                                 {% for role in roles %}
                                     <option
                                         value="{{ role.role_name }}"
@@ -75,14 +67,16 @@
                             </select>
                             <input type="hidden" name="steps-{{ forloop.counter0 }}-approver_user" value="">
                         {% elif row.approver_type == "owner_manager" %}
-                            <label class="text-xs font-semibold text-color-600">{% trans "Record owner" %}</label>
-                            <div class="text-xs text-gray-500 p-2 border border-dark-50 rounded-md bg-gray-50">
-                                {% trans "Approver will be resolved from the record owner at runtime." %}
+                            <div
+                                style="font-size:0.75rem;line-height:1.25rem"
+                                class="{{ input_class }} flex items-center bg-gray-50 truncate"
+                                title="{% trans 'Approver will be resolved from the record owner at runtime.' %}"
+                            >
+                                {% trans "Resolved From Record Owner" %}
                             </div>
                             <input type="hidden" name="steps-{{ forloop.counter0 }}-approver_user" value="">
                             <input type="hidden" name="steps-{{ forloop.counter0 }}-role_identifier" value="">
                         {% else %}
-                            <label class="text-xs font-semibold text-color-600">{% trans "User" %}</label>
                             <select
                                 name="steps-{{ forloop.counter0 }}-approver_user"
                                 class="select2-pagination w-full"
@@ -95,12 +89,28 @@
                             <input type="hidden" name="steps-{{ forloop.counter0 }}-role_identifier" value="">
                         {% endif %}
                     </div>
-                </div>
+                    {% if rows|length > 1 %}
+                    <div class="flex justify-center">
+                        <button
+                            type="button"
+                            title="{% trans 'Remove approver' %}"
+                            aria-label="{% trans 'Remove approver' %}"
+                            class="inline-flex items-center justify-center w-6 h-6 rounded-full text-red-500 hover:bg-red-50 text-lg leading-none"
+                            hx-post="{{ dynamic_url }}"
+                            hx-target="#approval-compose-dynamic"
+                            hx-swap="outerHTML"
+                            hx-include="#approval-process-rule-compose-form"
+                            hx-vals='{"action":"remove","row_idx":"{{ forloop.counter0 }}"}'
+                        >
+                            &times;
+                        </button>
+                    </div>
+                    {% endif %}
             </div>
         {% endfor %}
         <button
             type="button"
-            class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors mb-2"
+            class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors mt-1"
             hx-post="{{ dynamic_url }}"
             hx-target="#approval-compose-dynamic"
             hx-swap="outerHTML"
@@ -109,11 +119,15 @@
         >
             + {% trans "Add More Approvers" %}
         </button>
+        </div>
 
         {% if has_multiple_approvers %}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 mt-3">
                 <div class="flex flex-col gap-1">
-                    <label class="text-xs font-semibold text-color-600">{% trans "Set overall approval method" %}</label>
+                    <div class="flex justify-between items-center mb-1">
+<label class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Set Overall Approval Method" %}</label>
+{% trans "Anyone: one approval is enough. Everyone: all approvers must approve." as help_msg %}{% include "partials/help_icon.html" with text=help_msg %}
+</div>
                     <select
                         name="who_overall_method"
                         class="{{ sel_class }}"
@@ -134,7 +148,10 @@
                 </div>
                 {% if who_overall_method == "everyone" %}
                     <div class="flex flex-col gap-1">
-                        <label class="text-xs font-semibold text-color-600">{% trans "Specify the order" %}</label>
+                        <div class="flex justify-between items-center mb-1">
+<label class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Specify The Order" %}</label>
+{% trans "Sequential: approvers are asked one by one in step order. Parallel: all approvers are asked at the same time." as help_msg %}{% include "partials/help_icon.html" with text=help_msg %}
+</div>
                         <select
                             name="who_approval_order"
                             class="{{ sel_class }}"
@@ -162,7 +179,10 @@
 
         <div class="rounded-md border border-dark-50 mb-4">
             <div class="p-3 grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
-                <span class="text-xs font-semibold text-color-700">{% trans "Notify approver" %}</span>
+                <span class="text-xs font-semibold text-color-700 flex items-center">
+<span>{% trans "Notify Approver" %}</span>
+{% trans "Tell approvers when a request is waiting for them." as help_msg %}{% include "partials/help_icon.html" with text=help_msg %}
+</span>
                 <label class="inline-flex items-center gap-2 text-xs text-color-700">
                     <input
                         type="checkbox"
@@ -189,14 +209,14 @@
         </div>
 
         <div class="rounded-md border border-dark-50 mb-4">
-            <div class="px-3 py-2 text-xs font-semibold text-color-700">{% trans "Record Modification" %}</div>
-            <div class="p-3">
+            <div class="px-3 py-2 flex justify-between items-center text-xs font-semibold text-color-700">
+<span class="flex-1 min-w-0">{% trans "Record Modification" %}</span>
+{% if stage_wise %}{% trans "Choose which fields users can edit at each approval stage, while the record is waiting for approval and after it is rejected." as help_msg %}{% else %}{% trans "Choose which fields users can edit while the record is waiting for approval and after it is rejected. One setting applies to the whole process (Anyone, Parallel, or a single approver)." as help_msg %}{% endif %}{% include "partials/help_icon.html" with text=help_msg %}
+</div>
+            <div class="px-3 pb-3">
                 {% if stage_wise %}
-                    <p class="text-xs text-gray-500 mb-3">
-                        {% trans "Configure field access per approval stage (sequential approval)." %}
-                    </p>
                     <div class="text-xs font-semibold text-color-700 mb-2">
-                        a) {% trans "While waiting for approval" %}
+                        a) {% trans "While Waiting For Approval" %}
                     </div>
                     {% for row in waiting_stage_rows %}
                         <div class="mb-4 pb-4 {% if not forloop.last %}border-b border-primary-100{% endif %}">
@@ -205,7 +225,6 @@
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
                                 <div class="flex flex-col gap-1 md:col-span-2">
-                                    <label class="text-xs font-semibold text-color-600">{% trans "Field access" %}</label>
                                     <select
                                         name="record_waiting_scope_{{ row.stage_key }}"
                                         class="{{ sel_class }}"
@@ -244,7 +263,7 @@
                     {% endfor %}
 
                     <div class="text-xs font-semibold text-color-700 mb-2 mt-4">
-                        b) {% trans "When record is in rejected state" %}
+                        b) {% trans "When Record Is In Rejected State" %}
                     </div>
                     {% for row in rejected_stage_rows %}
                         <div class="mb-4 pb-4 {% if not forloop.last %}border-b border-primary-100{% endif %}">
@@ -253,7 +272,6 @@
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
                                 <div class="flex flex-col gap-1 md:col-span-2">
-                                    <label class="text-xs font-semibold text-color-600">{% trans "Field access" %}</label>
                                     <select
                                         name="record_rejected_scope_{{ row.stage_key }}"
                                         class="{{ sel_class }}"
@@ -291,15 +309,11 @@
                         </div>
                     {% endfor %}
                 {% else %}
-                    <p class="text-xs text-gray-500 mb-3">
-                        {% trans "One setting applies to the whole process (Anyone, Parallel, or a single approver)." %}
-                    </p>
                     <div class="text-xs font-semibold text-color-700 mb-1">
-                        a) {% trans "While waiting for approval" %}
+                        a) {% trans "While Waiting For Approval" %}
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                         <div class="flex flex-col gap-1 md:col-span-2">
-                            <label class="text-xs font-semibold text-color-600">{% trans "Field access" %}</label>
                             <select
                                 name="record_waiting_scope"
                                 class="{{ sel_class }}"
@@ -331,11 +345,10 @@
                     </div>
 
                     <div class="text-xs font-semibold text-color-700 mb-1">
-                        b) {% trans "When record is in rejected state" %}
+                        b) {% trans "When Record Is In Rejected State" %}
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div class="flex flex-col gap-1 md:col-span-2">
-                            <label class="text-xs font-semibold text-color-600">{% trans "Field access" %}</label>
                             <select
                                 name="record_rejected_scope"
                                 class="{{ sel_class }}"

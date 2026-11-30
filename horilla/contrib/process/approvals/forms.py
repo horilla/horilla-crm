@@ -9,7 +9,7 @@ from django.forms import inlineformset_factory
 
 # First party imports (Horilla)
 from horilla.contrib.core.models import Role
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.utils.middlewares import get_active_company, get_current_request
 
 # First party imports (Horilla)
@@ -100,6 +100,18 @@ class ApprovalRuleForm(ApprovalBaseForm):
         fields = "__all__"
         keep_on_form = ["is_active"]
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        help_texts = {
+            "model": "",
+            "trigger_on_create": _("Start approval when a new record is created."),
+            "trigger_on_edit": _("Start approval when an existing record is edited."),
+            "is_active": _("Only one process can be active per module at a time."),
+        }
+        for name, text in help_texts.items():
+            if name in self.fields:
+                self.fields[name].help_text = text
+
     def clean(self):
         cleaned_data = super().clean()
         is_active = cleaned_data.get("is_active")
@@ -144,16 +156,14 @@ class ApprovalProcessRuleComposeForm(ApprovalBaseForm):
     """Create a process rule with friendly fields (no raw JSON input)."""
 
     APPROVAL_ACTION_CHOICES = [
-        ("", _("Select action")),
-        ("update_field", _("Edit field")),
-        ("assign_task", _("Assign task")),
+        ("update_field", _("Edit Field")),
+        ("assign_task", _("Assign Task")),
         ("mail", _("Mail")),
         ("notification", _("Notification")),
     ]
     REJECTION_ACTION_CHOICES = [
-        ("", _("Select action")),
-        ("update_field", _("Edit field")),
-        ("assign_task", _("Assign task")),
+        ("update_field", _("Edit Field")),
+        ("assign_task", _("Assign Task")),
         ("mail", _("Mail")),
         ("notification", _("Notification")),
     ]
@@ -324,6 +334,9 @@ class ApprovalProcessRuleComposeForm(ApprovalBaseForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["order"].help_text = _(
+            "Rules are checked in this order; the first rule whose conditions match is used."
+        )
         cfg = {}
         if self.instance and getattr(self.instance, "rule_config", None):
             cfg = self.instance.rule_config or {}
@@ -496,12 +509,12 @@ class ApprovalStepForm(ApprovalBaseForm):
                     "min": 1,
                 }
             ),
-            "approver_type": forms.Select(
+            "approver_type": HorillaSelect(
                 attrs={
                     "class": "oh-select w-full",
                 }
             ),
-            "approver_user": forms.Select(
+            "approver_user": HorillaSelect(
                 attrs={
                     "class": "oh-select oh-select-2 w-full",
                 }
@@ -516,13 +529,20 @@ class ApprovalStepForm(ApprovalBaseForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["order"].help_text = _(
+            "Position of this step. Steps are approved in ascending order."
+        )
+        self.fields["approver_type"].help_text = _("Who will approve at this step.")
+        self.fields["role_identifier"].help_text = _(
+            "Select the role whose members can approve (used when approver is Role)."
+        )
         # Match requested UI wording/order.
         self.fields["approver_type"].choices = [
             ("user", _("User")),
             ("role", _("Role")),
-            ("owner_manager", _("Record owner")),
+            ("owner_manager", _("Record Owner")),
         ]
-        role_choices = [("", _("Select role"))]
+        role_choices = []
         for role in Role.objects.all().order_by("role_name"):
             role_choices.append((role.role_name, role.role_name))
         current_val = self.initial.get("role_identifier") or (
@@ -534,7 +554,8 @@ class ApprovalStepForm(ApprovalBaseForm):
             required=False,
             choices=role_choices,
             label=self.fields["role_identifier"].label,
-            widget=forms.Select(
+            help_text=self.fields["role_identifier"].help_text,
+            widget=HorillaSelect(
                 attrs={
                     "class": "js-example-basic-single headselect text-color-600 p-2 placeholder:text-xs pr-[40px] w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600",
                 }

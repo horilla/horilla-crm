@@ -7,11 +7,14 @@ import logging
 
 # Third-party imports (Django)
 from django import forms
+from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 # First party imports (Horilla)
 from horilla.apps import apps
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import SELECT2_CLASS, HorillaModelForm
+from horilla.contrib.generics.forms.condition_fields import get_condition_model_fields
 from horilla.contrib.generics.forms.form_class_mixin import WIDGET_INPUT_CSS_CLASS
 from horilla.db import models
 from horilla.urls import reverse_lazy
@@ -110,21 +113,10 @@ class MatchingRuleForm(HorillaModelForm):
 
     def _extract_field_choices(self, model_class):
         """Extract field choices from model class."""
-        excluded_fields = [
-            "id",
-            "pk",
-            "created_at",
-            "updated_at",
-            "created_by",
-            "updated_by",
-            "company",
-            "additional_info",
-        ]
         field_choices = []
 
-        for field in model_class._meta.get_fields():
-            if not hasattr(field, "name") or field.name in excluded_fields:
-                continue
+        # Same field list the "add" form gets from the HTMX endpoint
+        for field in get_condition_model_fields(model_class):
             if not isinstance(
                 field, (models.CharField, models.TextField, models.EmailField)
             ):
@@ -241,6 +233,12 @@ class DuplicateRuleForm(HorillaModelForm):
                     "if(c){c.style.display=this.checked?'':'none';}});"
                     "var m=document.getElementById('alert_message_container');"
                     "if(m){m.style.display=this.checked?'none':'';}"
+                    "document.querySelectorAll('.alert-msg-star').forEach("
+                    "s=>{s.style.display=this.checked?'':'none';});"
+                    "document.querySelectorAll('.alert-msg-shared-star').forEach("
+                    "s=>{s.style.display=this.checked?'none':'';});"
+                    "var a=document.getElementById('id_alert_message');"
+                    "if(a){a.required=!this.checked;}"
                 )
             }
         ),
@@ -316,6 +314,25 @@ class DuplicateRuleForm(HorillaModelForm):
                 "alert_message_on_edit", ""
             )
 
+        for field_name, text in (
+            ("alert_message_on_create", _("Alert Message (Create)")),
+            ("alert_message_on_edit", _("Alert Message (Edit)")),
+        ):
+            self.fields[field_name].label = format_html(
+                '{} <span class="alert-msg-star text-red-500"{}>*</span>',
+                text,
+                "" if use_separate else mark_safe(' style="display:none"'),
+            )
+
+        if use_separate and "alert_message" in self.fields:
+            # Field is not required while hidden, so the template draws no star;
+            # add one that appears when the user switches back to a shared message.
+            self.fields["alert_message"].label = format_html(
+                '{} <span class="alert-msg-shared-star text-red-500"'
+                ' style="display:none">*</span>',
+                _("Alert Message"),
+            )
+
         if use_separate:
             if "alert_message" in self.fields:
                 self.fields["alert_message"].required = False
@@ -337,7 +354,7 @@ class DuplicateRuleForm(HorillaModelForm):
 
             self.fields["content_type"].widget.attrs.update(
                 {
-                    "class": "js-example-basic-single headselect",
+                    "class": SELECT2_CLASS,
                     "hx-get": reverse_lazy("duplicates:matching_rule_choices_view"),
                     "hx-target": "#id_matching_rule",
                     "hx-swap": "outerHTML",
@@ -424,6 +441,11 @@ class DuplicateRuleForm(HorillaModelForm):
                         "Matching rule must apply to the same content type as duplicate rule. Please select a matching rule for the selected module."
                     ),
                 )
+
+        if cleaned_data.get("use_separate_alert_messages"):
+            for field_name in self.SEPARATE_MESSAGE_FIELDS:
+                if not (cleaned_data.get(field_name) or "").strip():
+                    self.add_error(field_name, _("This field is required."))
 
         return cleaned_data
 

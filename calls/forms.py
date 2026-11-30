@@ -6,7 +6,7 @@ from django import forms
 # First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.generics.forms import HorillaModelForm
-from horilla.contrib.generics.forms.generics import PasswordInputWithEye
+from horilla.contrib.generics.forms.widgets import PasswordInputWithEye
 from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
 
@@ -146,6 +146,19 @@ class CallProviderForm(HorillaModelForm):
             }
         )
 
+        # A new provider needs its token to connect; the Mock provider has none.
+        # Editing keeps the stored secret when the field is left blank (below).
+        if not pk and "api_secret" in self.fields:
+            is_mock = (
+                self.is_bound
+                and self.data.get(self.add_prefix("provider_type"))
+                == CallProvider.PROVIDER_MOCK
+            )
+            self.fields["api_secret"].required = not is_mock
+            self.fields["api_secret"].error_messages["required"] = _(
+                "Enter the auth token / API secret."
+            )
+
         # Secret fields: set placeholder so user knows to leave blank to keep existing value.
         if pk:
             for field_name in self.SECRET_FIELDS:
@@ -213,8 +226,9 @@ class CallAccessRolesForm(forms.Form):
 
     allowed_roles = forms.ModelMultipleChoiceField(
         queryset=None,
-        required=False,
+        required=True,
         label=_("Roles"),
+        error_messages={"required": _("Select at least one role.")},
         widget=forms.SelectMultiple(
             attrs={
                 "class": "select2-pagination w-full",
@@ -240,8 +254,9 @@ class CallAccessUsersForm(forms.Form):
 
     allowed_users = forms.ModelMultipleChoiceField(
         queryset=None,
-        required=False,
+        required=True,
         label=_("Users"),
+        error_messages={"required": _("Select at least one user.")},
         widget=forms.SelectMultiple(
             attrs={
                 "class": "select2-pagination w-full",

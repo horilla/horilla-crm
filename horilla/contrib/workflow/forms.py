@@ -5,7 +5,7 @@ Forms for the workflow app
 # Third-party imports (Django)
 from django import forms
 
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.mail.models import HorillaMailConfiguration
 
 # First party imports (Horilla)
@@ -38,6 +38,11 @@ class WorkflowRuleForm(HorillaModelForm):
         model = WorkflowRule
         fields = "__all__"
         keep_on_form = ("is_active",)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # The module is self-explanatory, so no help icon next to it.
+        self.fields["model"].help_text = ""
 
 
 _INPUT_CLASS = (
@@ -128,6 +133,11 @@ class ActionConfigMixin:
             self.fields[name] = forms.CharField(
                 required=False, widget=forms.HiddenInput()
             )
+        # action_type is a hidden input here; its error is shown by the
+        # action templates under the type picker.
+        self.fields["action_type"].error_messages["required"] = _(
+            "Select an action type."
+        )
 
     def _seed_action_config_initials(self):
         """Populate hidden-field initials from the saved action_config on the instance."""
@@ -205,10 +215,52 @@ class ActionConfigMixin:
         ):
             self.add_error(None, _("Select a template."))
 
+    def _clean_action_fields(self, cleaned_data):
+        """
+        Require what the chosen action needs to run. The compose fields are
+        hidden inputs, so each error is added to its field and shown by the
+        action templates under the matching control.
+        """
+        action_type = cleaned_data.get("action_type")
+        if not action_type:
+            return
+
+        def blank(name):
+            return not (cleaned_data.get(name) or "").strip()
+
+        recipients_error = _("Select at least one recipient in To or Also send to.")
+        if action_type == "update_field":
+            if blank("update_field"):
+                self.add_error("update_field", _("Select a field."))
+            if blank("update_value"):
+                self.add_error("update_value", _("Enter the value to set."))
+        elif action_type == "assign_task":
+            if blank("task_title"):
+                self.add_error("task_title", _("Enter a task title."))
+        elif action_type == "email":
+            if blank("email_template_id"):
+                self.add_error("email_template_id", _("Select a mail template."))
+            if blank("email_to") and blank("email_also_send_to"):
+                self.add_error("email_to", recipients_error)
+        elif action_type == "notification":
+            if blank("notification_template_id") and blank(
+                "notification_custom_message"
+            ):
+                self.add_error(
+                    "notification_template_id",
+                    _("Select a notification template or enter a custom message."),
+                )
+            if blank("notification_to") and blank("notification_also_notify_to"):
+                self.add_error("notification_to", recipients_error)
+        elif get_action_channel(action_type) is not None:
+            if blank("channel_to") and blank("channel_also_send_to"):
+                self.add_error("channel_to", recipients_error)
+
     def clean(self):
         """Build action_config from hidden fields and attach it to cleaned_data."""
         cleaned_data = super().clean()
         self._clean_action_type(cleaned_data)
+        self._clean_action_fields(cleaned_data)
         cleaned_data["action_config"] = self._build_action_config(cleaned_data)
         if (
             cleaned_data.get("action_type") == "email"
@@ -290,7 +342,7 @@ class WorkflowTimeTriggerActionForm(ActionConfigMixin, forms.ModelForm):
                     "min": "1",
                 }
             ),
-            "delay_unit": forms.Select(
+            "delay_unit": HorillaSelect(
                 attrs={
                     "class": (
                         "js-example-basic-single headselect text-color-600 px-2 py-1 "
@@ -301,7 +353,7 @@ class WorkflowTimeTriggerActionForm(ActionConfigMixin, forms.ModelForm):
                     "style": "width: auto;",
                 }
             ),
-            "delay_direction": forms.Select(
+            "delay_direction": HorillaSelect(
                 attrs={
                     "class": (
                         "js-example-basic-single headselect text-color-600 px-2 py-1 "
@@ -319,7 +371,7 @@ class WorkflowTimeTriggerActionForm(ActionConfigMixin, forms.ModelForm):
                     "min": "1",
                 }
             ),
-            "repeat_every_unit": forms.Select(
+            "repeat_every_unit": HorillaSelect(
                 attrs={
                     "class": (
                         "js-example-basic-single headselect text-color-600 px-2 py-1 "
@@ -330,9 +382,9 @@ class WorkflowTimeTriggerActionForm(ActionConfigMixin, forms.ModelForm):
                     "style": "width: auto;",
                 }
             ),
-            "trigger_date_field": forms.Select(
+            "trigger_date_field": HorillaSelect(
                 attrs={
-                    "class": "w-full text-sm border border-dark-50 rounded-md p-2 focus-visible:outline-0 focus:border-primary-600 text-color-600",
+                    "class": "js-example-basic-single headselect w-full text-sm border border-dark-50 rounded-md p-2 focus-visible:outline-0 focus:border-primary-600 text-color-600",
                     "id": "tt-trigger-date-field",
                 }
             ),

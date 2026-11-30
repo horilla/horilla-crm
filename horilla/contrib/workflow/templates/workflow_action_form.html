@@ -14,8 +14,8 @@
             <input type="hidden" name="order" value="{{ next_order }}">
 
             {# Action type select #}
-            <div class="flex flex-col gap-1 mb-4">
-                <label class="text-xs font-semibold font-medium text-color-600">{% trans "Action type" %}</label>
+            <div class="flex flex-col gap-1 mb-4{% if form.action_type.errors %} [&_.select2-selection]:!border-red-600{% endif %}">
+                {% include "partials/workflow_field_label.html" with required=True label=_("Action Type") help=_("What the workflow does when the rule fires: change a field, create a task, or send a mail, notification or other message.") %}
                 <select
                     id="wf-action-type-select"
                     name="action_type"
@@ -25,13 +25,18 @@
                     hx-swap="innerHTML"
                     hx-include="#wf-action-type-select"
                     hx-trigger="change"
+                    data-placeholder='{% trans "Select action type" %}'
+                    data-allow-clear="true"
                 >
-                    <option value="">{% trans "Select action type" %}</option>
+                    <option value="" data-hide-in-list>---------</option>
                     {# The built-ins, then the delivery channels (action_types.get_action_type_choices) #}
                     {% for value, label in action_type_choices %}
-                        <option value="{{ value }}" {% if form.instance.action_type == value %}selected{% endif %}>{{ label }}</option>
+                        <option value="{{ value }}" {% if form.instance.action_type == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
                     {% endfor %}
                 </select>
+                {% error_box form.action_type.errors extra_attr="data-field-error" %}
             </div>
 
             {# Dynamic fields area — pre-rendered on edit, loaded via HTMX on type change #}
@@ -42,18 +47,7 @@
             </div>
 
             {# Form errors #}
-            {% if form.non_field_errors %}
-                <div class="bg-red-50 text-red-500 rounded px-4 py-3 text-sm mt-3">
-                    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
-                </div>
-            {% endif %}
-            {% for field in form.visible_fields %}
-                {% if field.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-4 py-3 text-sm mt-2">
-                        {{ field.label }}: {% for error in field.errors %}{{ error }}{% endfor %}
-                    </div>
-                {% endif %}
-            {% endfor %}
+            {% error_box form.non_field_errors size="sm" extra_class="mt-3" %}
 
             <div class="flex justify-end gap-2 mt-4">
                 {% btn sizing="text-sm px-3 py-2" type="submit" %}

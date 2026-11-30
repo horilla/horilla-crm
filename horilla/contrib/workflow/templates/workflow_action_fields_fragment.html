@@ -1,7 +1,7 @@
 {% if action == "update_field" %}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Field" %}</label>
+        <div class="flex flex-col gap-1 {% if form.update_field.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with required=True label=_("Field") help=_("The field on the record that this action will change.") %}
             <select
                 id="wf-field-update-field"
                 name="update_field"
@@ -11,17 +11,21 @@
                 hx-swap="innerHTML"
                 hx-vals='js:{"field_name": document.getElementById("wf-field-update-field").value}'
                 hx-trigger="change"
+                data-placeholder='{% trans "Select field" %}'
+                data-allow-clear="true"
             >
-                <option value="">{% trans "Select field" %}</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for f in field_meta %}
                     <option value="{{ f.name }}" {% if current_values.update_field == f.name %}selected{% endif %}>
                         {{ f.label }}
                     </option>
                 {% endfor %}
             </select>
+
+            {% error_box form.update_field.errors extra_attr="data-field-error" %}
         </div>
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Value" %}</label>
+        <div class="flex flex-col gap-1 {% if form.update_value.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with required=True label=_("Value") help=_("The new value set on that field each time the rule runs this action.") %}
             <div id="wf-field-value-wrap">
                 <input
                     id="wf-field-update-value"
@@ -31,22 +35,24 @@
                     class="text-color-600 p-2 w-full border border-dark-50 rounded-md text-sm focus-visible:outline-0 focus:border-primary-600"
                 >
             </div>
+            {% error_box form.update_value.errors extra_attr="data-field-error" %}
         </div>
     </div>
 {% elif action == "assign_task" %}
     <div class="grid grid-cols-1 gap-3 mt-3">
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Task title" %}</label>
+        <div class="flex flex-col gap-1 {% if form.task_title.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with required=True label=_("Task title") help=_("Title of the task that is created for the record.") %}
             <input
                 name="task_title"
                 type="text"
                 value="{{ current_values.task_title|default:'' }}"
                 class="text-color-600 p-2 w-full border border-dark-50 rounded-md text-sm focus-visible:outline-0 focus:border-primary-600"
             >
+            {% error_box form.task_title.errors extra_attr="data-field-error" %}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold font-medium text-color-600">{% trans "Due basis" %}</label>
+                {% include "partials/workflow_field_label.html" with label=_("Due basis") help=_("The date the due date is counted from: when the record was created or when it was last updated.") %}
                 <select
                     name="task_due_basis"
                     class="js-example-basic-single headselect w-full border border-dark-50 rounded-md text-sm text-color-600 p-2 focus-visible:outline-0 focus:border-primary-600"
@@ -70,7 +76,7 @@
                 </select>
             </div>
             <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold font-medium text-color-600">{% trans "Due in days" %}</label>
+                {% include "partials/workflow_field_label.html" with label=_("Due in days") help=_("Days after the basis date that the task is due. 0 means the same day.") %}
                 <input
                     name="task_due_in_days"
                     type="number"
@@ -82,7 +88,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold font-medium text-color-600">{% trans "Status" %}</label>
+                {% include "partials/workflow_field_label.html" with label=_("Status") help=_("Status the task starts with.") %}
                 <select
                     name="task_status"
                     class="js-example-basic-single headselect w-full border border-dark-50 rounded-md text-sm text-color-600 p-2 focus-visible:outline-0 focus:border-primary-600"
@@ -104,7 +110,7 @@
                 </select>
             </div>
             <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold font-medium text-color-600">{% trans "Priority" %}</label>
+                {% include "partials/workflow_field_label.html" with label=_("Priority") help=_("Priority given to the task.") %}
                 <select
                     name="task_priority"
                     class="js-example-basic-single headselect w-full border border-dark-50 rounded-md text-sm text-color-600 p-2 focus-visible:outline-0 focus:border-primary-600"
@@ -127,7 +133,7 @@
             </div>
         </div>
         <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Task description" %}</label>
+            {% include "partials/workflow_field_label.html" with label=_("Task description") help=_("Optional details added to the task.") %}
             <textarea
                 name="task_description"
                 rows="3"
@@ -137,14 +143,16 @@
     </div>
 {% elif action == "email" %}
     <div class="grid grid-cols-1 gap-3 mt-3">
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Mail template" %}</label>
+        <div class="flex flex-col gap-1 {% if form.email_template_id.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with required=True label=_("Mail template") help=_("The mail template that is sent. Merge fields in it are filled in from the record.") %}
             <select
                 id="wf-email-template-sel"
                 name="email_template_id"
                 class="js-example-basic-single headselect w-full border border-dark-50 rounded-md text-sm text-color-600 p-2 focus-visible:outline-0 focus:border-primary-600"
+                data-placeholder='{% trans "Select template" %}'
+                data-allow-clear="true"
             >
-                <option value="">{% trans "Select template" %}</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for t in mail_templates %}
                     <option
                         value="{{ t.pk }}"
@@ -156,9 +164,10 @@
                     </option>
                 {% endfor %}
             </select>
+            {% error_box form.email_template_id.errors extra_attr="data-field-error" %}
         </div>
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "To (email field / email / self)" %}</label>
+        <div class="flex flex-col gap-1 {% if form.email_to.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with label=_("To (email field / email / self)") help=_("Who receives the mail: an email field of the record, or the user who triggered the rule.") %}
             <input type="hidden" name="email_to" id="wf-email-to-val" value="{{ current_values.email_to|default:'' }}">
             <select
                 id="wf-email-to-sel"
@@ -169,9 +178,10 @@
                     <option value="{{ value }}">{{ label }}</option>
                 {% endfor %}
             </select>
+            {% error_box form.email_to.errors extra_attr="data-field-error" %}
         </div>
         <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Also send to" %}</label>
+            {% include "partials/workflow_field_label.html" with label=_("Also send to") help=_("Extra users who also receive it, in addition to the recipients above.") %}
             <input
                 type="hidden"
                 name="email_also_send_to"
@@ -215,13 +225,15 @@
     </script>
 {% elif action == "notification" %}
     <div class="grid grid-cols-1 gap-3 mt-3">
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Notification template" %}</label>
+        <div class="flex flex-col gap-1 {% if form.notification_template_id.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with label=_("Notification template") help=_("The notification template that is sent. Merge fields in it are filled in from the record.") %}
             <select
                 name="notification_template_id"
                 class="js-example-basic-single headselect w-full border border-dark-50 rounded-md text-sm text-color-600 p-2 focus-visible:outline-0 focus:border-primary-600"
+                data-placeholder='{% trans "Select template" %}'
+                data-allow-clear="true"
             >
-                <option value="">{% trans "Select template" %}</option>
+                <option value="" data-hide-in-list>---------</option>
                 {% for t in notification_templates %}
                     <option
                         value="{{ t.pk }}"
@@ -233,9 +245,10 @@
                     </option>
                 {% endfor %}
             </select>
+            {% error_box form.notification_template_id.errors extra_attr="data-field-error" %}
         </div>
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "To (record field / self)" %}</label>
+        <div class="flex flex-col gap-1 {% if form.notification_to.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with label=_("To (record field / self)") help=_("Who is notified: a user field of the record, or the user who triggered the rule.") %}
             <input
                 type="hidden"
                 name="notification_to"
@@ -251,9 +264,10 @@
                     <option value="{{ value }}">{{ label }}</option>
                 {% endfor %}
             </select>
+            {% error_box form.notification_to.errors extra_attr="data-field-error" %}
         </div>
         <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Also notify to" %}</label>
+            {% include "partials/workflow_field_label.html" with label=_("Also notify to") help=_("Extra users who are also notified, in addition to the recipients above.") %}
             <input
                 type="hidden"
                 name="notification_also_notify_to"
@@ -271,9 +285,7 @@
             </select>
         </div>
         <div class="flex flex-col gap-1">
-            <label
-                class="text-xs font-semibold font-medium text-color-600"
-            >{% trans "Custom message (optional, overrides template)" %}</label>
+            {% include "partials/workflow_field_label.html" with label=_("Custom message (optional, overrides template)") help=_("If filled in, this text is sent instead of the template's message. Leave empty to use the template.") %}
             <textarea
                 name="notification_custom_message"
                 rows="3"
@@ -310,19 +322,19 @@
     <div class="grid grid-cols-1 gap-3 mt-3">
         {% if channel_template_kind %}
             <div class="flex flex-col gap-1">
-                <label class="text-xs font-semibold font-medium text-color-600">
-                    {% if channel_template_kind == "mail" %}
-                        {% trans "Mail template" %}
-                    {% else %}
-                        {% trans "Notification template" %}
-                    {% endif %}
-                </label>
+                {% if channel_template_kind == "mail" %}
+                    {% include "partials/workflow_field_label.html" with label=_("Mail template") help=_("The mail template that is sent. Merge fields in it are filled in from the record.") %}
+                {% else %}
+                    {% include "partials/workflow_field_label.html" with label=_("Notification template") help=_("The notification template that is sent. Merge fields in it are filled in from the record.") %}
+                {% endif %}
                 <select
                     id="wf-channel-template-sel"
                     name="channel_template_id"
                     class="js-example-basic-single headselect w-full border border-dark-50 rounded-md text-sm text-color-600 p-2 focus-visible:outline-0 focus:border-primary-600"
+                    data-placeholder='{% trans "Select template" %}'
+                    data-allow-clear="true"
                 >
-                    <option value="">{% trans "Select template" %}</option>
+                    <option value="" data-hide-in-list>---------</option>
                     {% if channel_template_kind == "mail" %}
                         {% for t in mail_templates %}
                             <option
@@ -349,8 +361,8 @@
                 </select>
             </div>
         {% endif %}
-        <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "To" %}</label>
+        <div class="flex flex-col gap-1 {% if form.channel_to.errors %}[&_select]:!border-red-600 [&_input]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600{% endif %}">
+            {% include "partials/workflow_field_label.html" with label=_("To") help=_("Who receives the message: a field of the record, or type a phone number or address.") %}
             <input
                 type="hidden"
                 name="channel_to"
@@ -366,9 +378,10 @@
                     <option value="{{ value }}">{{ label }}</option>
                 {% endfor %}
             </select>
+            {% error_box form.channel_to.errors extra_attr="data-field-error" %}
         </div>
         <div class="flex flex-col gap-1">
-            <label class="text-xs font-semibold font-medium text-color-600">{% trans "Also send to" %}</label>
+            {% include "partials/workflow_field_label.html" with label=_("Also send to") help=_("Extra users who also receive it, in addition to the recipients above.") %}
             <input
                 type="hidden"
                 name="channel_also_send_to"

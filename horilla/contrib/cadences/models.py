@@ -78,6 +78,7 @@ class Cadence(HorillaCoreModel):
                 "toggle_url": reverse_lazy(
                     "cadences:cadence_activate", kwargs={"pk": self.pk}
                 ),
+                "change_permission": "cadences.change_cadence",
             },
         )
 
@@ -135,6 +136,7 @@ class CadenceCondition(HorillaCoreModel):
         verbose_name_plural = _("Cadence Conditions")
 
 
+@permission_exempt_model
 class CadenceFollowUp(HorillaCoreModel):
     """
     Follow-up action in a cadence bucket.
@@ -434,7 +436,7 @@ class CadenceFollowUp(HorillaCoreModel):
         if self.do_this_unit == "immediately":
             self.do_this_value = None
         elif not self.do_this_value:
-            errors["do_this_value"] = _("Enter value for selected Do This unit.")
+            errors["do_this_value"] = _("This field is required.")
 
     def _validate_type_required_fields(self, errors):
         if self.followup_type == "call":
@@ -442,7 +444,7 @@ class CadenceFollowUp(HorillaCoreModel):
             self.call_status = "scheduled"
 
         required_fields = self.TYPE_REQUIRED_FIELDS.get(self.followup_type, ())
-        msg = _("This field is required for selected follow-up type.")
+        msg = _("This field is required.")
         for field_name in required_fields:
             flag = self.RECORD_OWNER_FLAGS.get(field_name)
             if flag and getattr(self, flag, False):
@@ -589,9 +591,25 @@ class CadenceEnrollment(HorillaCoreModel):
 
     def unenroll_action_col(self):
         """Un-enroll button for the list's action column (disabled when not allowed)."""
+        from horilla.contrib.utils.middlewares import _thread_local
+
+        from .views.enrollment import can_change_record
+
+        # Un-enrolling changes the record, so the button is enabled only for
+        # users who may change it (the server checks the same rule).
+        user = getattr(getattr(_thread_local, "request", None), "user", None)
+        model = self.content_type.model_class()
+        record = (
+            model.objects.filter(pk=self.object_id).first()
+            if model is not None
+            else None
+        )
+        allowed = bool(
+            user and record is not None and can_change_record(user, model, record)
+        )
         return render_template(
             path="cadence_unenroll_action_col.html",
-            context={"instance": self},
+            context={"instance": self, "can_unenroll": allowed and self.can_unenroll()},
         )
 
     def completed_at_col(self):

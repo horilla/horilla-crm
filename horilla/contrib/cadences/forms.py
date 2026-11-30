@@ -11,7 +11,7 @@ from horilla.apps import apps
 from horilla.auth.models import User
 from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.mail.models import HorillaMailConfiguration, HorillaMailTemplate
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import ValidationError
@@ -148,6 +148,10 @@ class CadenceForm(HorillaModelForm):
                 initial[key] = request.GET.get(key)
             kwargs["initial"] = initial
         super().__init__(*args, **kwargs)
+
+        if "module" in self.fields:
+            # "Target module" only repeats the label.
+            self.fields["module"].help_text = ""
 
         if "module" in self.fields and self.request:
             reload_path = self.request.path
@@ -289,12 +293,6 @@ class CadenceFollowUpForm(HorillaModelForm):
         if "branch_from" in self.fields:
             self.fields["branch_from"].widget = forms.HiddenInput()
             self.fields["branch_from"].required = False
-        self.fields["followup_type"].widget.attrs[
-            "class"
-        ] = "js-example-basic-single headselect"
-        self.fields["do_this_unit"].widget.attrs[
-            "class"
-        ] = "js-example-basic-single headselect"
 
         if form_url and htmx_trigger_target:
             htmx_attrs = {
@@ -341,6 +339,16 @@ class CadenceFollowUpForm(HorillaModelForm):
         for field_name in all_type_fields:
             if field_name not in visible_type_fields and field_name in self.fields:
                 self.fields.pop(field_name, None)
+
+        # The fields the type needs are required, so they show the asterisk and the
+        # standard message. The owner fields stay optional here: they are not needed
+        # when their "record owner" box is ticked, which the model checks.
+        for field_name in CadenceFollowUp.TYPE_REQUIRED_FIELDS.get(followup_type, ()):
+            if (
+                field_name in self.fields
+                and field_name not in CadenceFollowUp.RECORD_OWNER_FLAGS
+            ):
+                self.fields[field_name].required = True
 
         do_this_unit_value = None
         if self.is_bound:
@@ -392,9 +400,8 @@ class CadenceFollowUpForm(HorillaModelForm):
             status_choices = self._get_previous_status_choices(
                 previous_type, followup_number
             )
-            self.fields["previous_status"].widget = forms.Select(
+            self.fields["previous_status"].widget = HorillaSelect(
                 choices=[("", "---------"), *status_choices],
-                attrs={"class": "js-example-basic-single headselect"},
             )
         else:
             self.fields.pop("previous_status", None)
@@ -430,7 +437,7 @@ class CadenceFollowUpForm(HorillaModelForm):
             label=field.label,
             help_text=field.help_text,
             required=True,
-            widget=forms.Select(),
+            widget=HorillaSelect(),
         )
 
     def _configure_channel_followup_fields(self, channel, cadence_id):
@@ -465,7 +472,7 @@ class CadenceFollowUpForm(HorillaModelForm):
                 label=_("Mail Template") if kind == TEMPLATE_MAIL else _("Template"),
                 help_text=_("The text of the message, rendered for the record."),
                 initial=config.get("template_id") or None,
-                widget=forms.Select(attrs=select_attrs),
+                widget=HorillaSelect(attrs=select_attrs),
             )
 
         model_class = (
@@ -486,7 +493,7 @@ class CadenceFollowUpForm(HorillaModelForm):
             label=_("Send to"),
             help_text=_("Who on the record receives this message."),
             initial=initial_to,
-            widget=forms.Select(attrs=select_attrs),
+            widget=HorillaSelect(attrs=select_attrs),
         )
 
     def _clean_channel_followup(self, cleaned):
@@ -573,12 +580,23 @@ class CadenceFollowUpForm(HorillaModelForm):
             label=label,
             help_text=help_text,
             initial=initial_to,
-            widget=forms.Select(
+            widget=HorillaSelect(
                 attrs={
                     "class": "js-example-basic-single headselect w-full",
                 }
             ),
         )
+
+    def _update_errors(self, errors):
+        """
+        Keep one error per field: the model repeats the required error a field
+        already shows.
+        """
+        error_dict = getattr(errors, "error_dict", None)
+        if error_dict:
+            for name in [name for name in error_dict if name in self._errors]:
+                del error_dict[name]
+        super()._update_errors(errors)
 
     def clean(self):
         cleaned = super().clean()
@@ -844,6 +862,23 @@ class CadenceEnrollForm(HorillaModelForm):
 
         model = CadenceEnrollment
         fields = []
+
+    @classmethod
+    def user_can_use(cls, user):
+        """
+        The cadence dropdown is open to whoever may change the record being
+        enrolled (remembered in the session when the Enroll form opened), with
+        no cadence permission needed.
+        """
+        from horilla.contrib.utils.middlewares import _thread_local
+
+        from .views.enrollment import can_change_record
+
+        request = getattr(_thread_local, "request", None)
+        session = getattr(request, "session", None)
+        ref = session.get(ENROLL_RECORD_SESSION_KEY) if session is not None else None
+        record = load_cadence_record(ref) if ref else None
+        return record is not None and can_change_record(user, type(record), record)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

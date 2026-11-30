@@ -2,6 +2,8 @@
 {% block settings %}
     <link rel="stylesheet" href="{% static 'cadences/css/cadence_detail.css' %}">
     {% has_perm "cadences.view_cadence" as can_view_cadence %}
+    {% has_perm "cadences.add_cadence" as can_add_cadence %}
+    {% has_perm "cadences.delete_cadence" as can_delete_cadence %}
 
     {% if can_view_cadence %}
         <div
@@ -44,7 +46,7 @@
                                                     data-followup-pk="{{ c.pk }}"
                                                     data-branch-from-id="{% if c.branch_from_id %}{{ c.branch_from_id }}{% endif %}"
                                                 >
-                                                    {% if can_update %}
+                                                    {% if can_update or can_delete_cadence and row.show_delete_followup %}
                                                         <button
                                                             class="card-item-menu-btn p-1.5 pt-0 text-gray-400 hover:text-primary-600"
                                                             id="followup-card-menu-btn-{{ c.pk }}"
@@ -76,19 +78,21 @@
                                                                 class="py-2 text-sm"
                                                                 aria-labelledby="followup-card-menu-btn-{{ c.pk }}"
                                                             >
-                                                                <li>
-                                                                    <button
-                                                                        type="button"
-                                                                        class="block px-3 py-1 hover:text-primary-600 transition duration-300 text-xs w-full flex"
-                                                                        hx-get="{{ c.get_edit_url }}"
-                                                                        hx-target="#modalBox"
-                                                                        hx-swap="innerHTML"
-                                                                        onclick="openModal()"
-                                                                    >
-                                                                        {% trans "Edit" %}
-                                                                    </button>
-                                                                </li>
-                                                                {% if row.show_delete_followup %}
+                                                                {% if can_update %}
+                                                                    <li>
+                                                                        <button
+                                                                            type="button"
+                                                                            class="block px-3 py-1 hover:text-primary-600 transition duration-300 text-xs w-full flex"
+                                                                            hx-get="{{ c.get_edit_url }}"
+                                                                            hx-target="#modalBox"
+                                                                            hx-swap="innerHTML"
+                                                                            onclick="openModal()"
+                                                                        >
+                                                                            {% trans "Edit" %}
+                                                                        </button>
+                                                                    </li>
+                                                                {% endif %}
+                                                                {% if row.show_delete_followup and can_delete_cadence %}
                                                                     <li>
                                                                         <button
                                                                             type="button"
@@ -136,23 +140,22 @@
                                                         </p>
                                                     </div>
 
-                                                    <div class="cadence-field-block">
-                                                        <p class="mb-1.5 text-xs font-semibold text-dark-600">
-                                                            {% trans "Due Date" %}
-                                                        </p>
-                                                        <p class="text-xs text-[#565E6C]">
-                                                            {% if row.kind == "task" %}
+                                                    {% if row.kind == "task" or row.kind == "call" %}
+                                                        <div class="cadence-field-block">
+                                                            <p class="mb-1.5 text-xs font-semibold text-dark-600">
+                                                                {% trans "Due Date" %}
+                                                            </p>
+                                                            <p class="text-xs text-[#565E6C]">
                                                                 {% trans "Trigger date +" %}
-                                                                {{ c.due_after_days|default:0 }} {% trans "day(s)" %}
-                                                            {% elif row.kind == "call" %}
-                                                                {% trans "Trigger date +" %}
-                                                                {{ c.call_start_after_days|default:0 }}
-                                                                {% trans "day(s)" %}
-                                                            {% else %}
-                                                                —
-                                                            {% endif %}
-                                                        </p>
-                                                    </div>
+                                                                {% if row.kind == "task" %}
+                                                                    {{ c.due_after_days|default:0 }} {% trans "day(s)" %}
+                                                                {% else %}
+                                                                    {{ c.call_start_after_days|default:0 }}
+                                                                    {% trans "day(s)" %}
+                                                                {% endif %}
+                                                            </p>
+                                                        </div>
+                                                    {% endif %}
 
                                                     {% if row.kind == "task" %}
                                                         <div class="cadence-field-block">
@@ -188,7 +191,7 @@
                                                         </div>
                                                     {% endif %}
 
-                                                    {% if can_update and row.show_card_add_branch %}
+                                                    {% if can_add_cadence and row.show_card_add_branch %}
                                                         <button
                                                             type="button"
                                                             class="cadence-add-branch"
@@ -215,7 +218,7 @@
                                                     {% endif %}
                                                 </div>
                                                 <div class="cadence-card-bottom-add w-full">
-                                                    {% if can_update and row.show_card_add_below_next %}
+                                                    {% if can_add_cadence and row.show_card_add_below_next %}
                                                         <button
                                                             type="button"
                                                             class="cadence-add-sibling relative z-[2]"
@@ -246,7 +249,7 @@
                                     {% endif %}
                                 {% endfor %}
 
-                                {% if can_update and col.show_standalone_add %}
+                                {% if can_add_cadence and col.show_standalone_add %}
                                     <div class="cadence-column-bottom-add flex justify-center">
                                         <button
                                             type="button"
@@ -280,7 +283,7 @@
                                         <p class="text-xs leading-relaxed text-dark-600 sm:text-sm">
                                             {% trans "Get started by adding an Email, Task, or Call follow-up to your Cadence." %}
                                         </p>
-                                        {% if can_update and not cadence_columns.0.rows %}
+                                        {% if can_add_cadence and not cadence_columns.0.rows %}
                                             <button
                                                 type="button"
                                                 class="inline-flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-primary-800"

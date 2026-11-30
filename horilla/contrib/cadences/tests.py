@@ -1020,6 +1020,52 @@ class ChannelFollowUpFormTests(ChannelFollowUpTestCase):
         )
 
 
+class FollowUpRequiredFieldTests(ChannelFollowUpTestCase):
+    """The fields a type needs are marked required and use the standard message."""
+
+    def form(self, followup_type, **data):
+        values = {
+            "cadence": self.cadence.pk,
+            "followup_number": 1,
+            "followup_type": followup_type,
+            "do_this_unit": "immediately",
+        }
+        values.update(data)
+        return CadenceFollowUpForm(data=values)
+
+    def messages(self, form, field):
+        return [str(message) for message in form.errors.get(field, [])]
+
+    def test_task_fields_are_marked_required(self):
+        fields = self.form("task").fields
+        for name in ("subject", "due_after_days", "task_status", "task_priority"):
+            self.assertTrue(fields[name].required, name)
+
+    def test_call_and_email_fields_are_marked_required(self):
+        call = self.form("call").fields
+        for name in ("call_start_after_days", "purpose"):
+            self.assertTrue(call[name].required, name)
+        email = self.form("email").fields
+        for name in ("to", "email_template"):
+            self.assertTrue(email[name].required, name)
+
+    def test_record_owner_fields_stay_optional_on_the_field(self):
+        """Not needed when the "record owner" box is ticked, so the model decides."""
+        self.assertFalse(self.form("task").fields["task_owner"].required)
+        self.assertFalse(self.form("call").fields["call_owner"].required)
+
+    def test_missing_fields_use_the_standard_message(self):
+        form = self.form("task")
+        self.assertFalse(form.is_valid())
+        self.assertEqual(self.messages(form, "subject"), ["This field is required."])
+        self.assertEqual(self.messages(form, "task_owner"), ["This field is required."])
+
+    def test_owner_is_not_needed_when_it_comes_from_the_record(self):
+        form = self.form("task", task_owner_from_record="on")
+        form.is_valid()
+        self.assertNotIn("task_owner", form.errors)
+
+
 class ChannelFollowUpDetailTests(ChannelFollowUpTestCase):
     """The cadence board shows a channel follow-up's label and template."""
 

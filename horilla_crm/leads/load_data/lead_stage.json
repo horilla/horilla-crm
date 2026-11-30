@@ -13,8 +13,8 @@
             "name": "New",
             "order": 1,
             "color": null,
-            "is_final": false,
-            "probability": "10.00"
+            "probability": "10.00",
+            "stage_type": "open"
         }
     },
     {
@@ -31,8 +31,8 @@
             "name": "Contacted",
             "order": 2,
             "color": null,
-            "is_final": false,
-            "probability": "30.00"
+            "probability": "30.00",
+            "stage_type": "open"
         }
     },
     {
@@ -49,8 +49,8 @@
             "name": "Qualified",
             "order": 3,
             "color": null,
-            "is_final": false,
-            "probability": "60.00"
+            "probability": "60.00",
+            "stage_type": "open"
         }
     },
     {
@@ -67,8 +67,8 @@
             "name": "Proposal",
             "order": 4,
             "color": null,
-            "is_final": false,
-            "probability": "80.00"
+            "probability": "80.00",
+            "stage_type": "open"
         }
     },
     {
@@ -83,10 +83,10 @@
             "updated_at": "2025-06-17T05:50:07Z",
             "updated_by": 1,
             "name": "Lost",
-            "order": 5,
+            "order": 6,
             "color": null,
-            "is_final": false,
-            "probability": "00.00"
+            "probability": "00.00",
+            "stage_type": "lost"
         }
     },
     {
@@ -101,10 +101,10 @@
             "updated_at": "2025-06-17T05:50:07Z",
             "updated_by": 1,
             "name": "Convert",
-            "order": 6,
+            "order": 5,
             "color": null,
-            "is_final": true,
-            "probability": "100.00"
+            "probability": "100.00",
+            "stage_type": "won"
         }
     },
     {
@@ -121,8 +121,8 @@
             "name": "Unworked",
             "order": 1,
             "color": null,
-            "is_final": false,
-            "probability": "10.00"
+            "probability": "10.00",
+            "stage_type": "open"
         }
     },
     {
@@ -139,8 +139,8 @@
             "name": "In Discussion",
             "order": 2,
             "color": null,
-            "is_final": false,
-            "probability": "30.00"
+            "probability": "30.00",
+            "stage_type": "open"
         }
     },
     {
@@ -157,8 +157,8 @@
             "name": "Vetted",
             "order": 3,
             "color": null,
-            "is_final": false,
-            "probability": "60.00"
+            "probability": "60.00",
+            "stage_type": "open"
         }
     },
     {
@@ -175,8 +175,8 @@
             "name": "Quote Sent",
             "order": 4,
             "color": null,
-            "is_final": false,
-            "probability": "80.00"
+            "probability": "80.00",
+            "stage_type": "open"
         }
     },
     {
@@ -191,10 +191,10 @@
             "updated_at": "2025-06-17T05:50:07Z",
             "updated_by": 1,
             "name": "Dropped",
-            "order": 5,
+            "order": 6,
             "color": null,
-            "is_final": false,
-            "probability": "00.00"
+            "probability": "00.00",
+            "stage_type": "lost"
         }
     },
     {
@@ -209,10 +209,10 @@
             "updated_at": "2025-06-17T05:50:07Z",
             "updated_by": 1,
             "name": "Converted",
-            "order": 6,
-            "is_final": true,
+            "order": 5,
             "color": null,
-            "probability": "100.00"
+            "probability": "100.00",
+            "stage_type": "won"
         }
     }
 ]

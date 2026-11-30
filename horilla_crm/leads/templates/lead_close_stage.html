@@ -1,0 +1,189 @@
+<div class="p-5 relative bg-white rounded-lg shadow-sm w-fit min-w-full">
+    {% modal_header _("Select Closed Stage") %}
+
+    <form
+        id="lead-close-form"
+        hx-post="{% url 'leads:close_lead_stage' lead.pk %}"
+        hx-target="body"
+        hx-swap="beforeend"
+        hx-on::before-request="leadCloseBeforeSubmit(event, this)"
+    >
+        {% csrf_token %}
+
+        <div class="mb-4">
+            <p class="text-sm text-gray-600 mb-4">
+                {% trans "Please select whether this lead is Converted or Lost:" %}
+            </p>
+            {% if lead.lead_status %}
+                <div class="mb-4 p-3 border border-dark-50 rounded-lg">
+                    <p class="text-xs mb-1">{% trans "Current stage:" %}</p>
+                    <p class="text-sm font-semibold">
+                        {{ lead.lead_status.name }}
+                        {% if is_lost and lead.lost_reason %}
+                            <span class="font-normal text-gray-600">&middot; {{ lead.lost_reason.name }}</span>
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+
+            <p id="stage-error" class="hidden text-sm text-red-600 mb-3">
+                {% trans "Please select Converted or Lost." %}
+            </p>
+
+            <div class="space-y-3">
+                <div class="p-4 border border-dark-50 rounded-lg hover:border-primary-600 transition duration-300 {% if not can_convert %}opacity-60{% endif %}">
+                    <div class="radio-group">
+                        <label class="flex items-center gap-3 {% if can_convert %}cursor-pointer{% else %}cursor-not-allowed{% endif %}">
+                            <input
+                                hidden
+                                type="radio"
+                                name="outcome"
+                                value="convert"
+                                {% if not can_convert %}disabled{% endif %}
+                                {% if can_convert and not is_lost %}checked{% endif %}
+                            >
+                            <span class="custom-radio"></span>
+                            <div class="flex-1">
+                                <div class="font-semibold text-gray-900 flex items-center gap-2">
+                                    {% if won_stage %}{{ won_stage.name }}{% else %}{% trans "Convert" %}{% endif %}
+                                </div>
+                                {% if not can_convert %}
+                                    <div class="text-xs text-gray-500">
+                                        {% trans "You don't have permission to convert this lead." %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="ms-4 flex items-center gap-2">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    {% trans "Won" %}
+                                </span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                {% if lost_stage %}
+                    <div class="p-4 border border-dark-50 rounded-lg hover:border-primary-600 transition duration-300">
+                        <div class="radio-group">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input
+                                    hidden
+                                    type="radio"
+                                    name="outcome"
+                                    value="lost"
+                                    {% if is_lost %}checked{% endif %}
+                                >
+                                <span class="custom-radio"></span>
+                                <div class="flex-1">
+                                    <div class="font-semibold text-gray-900 flex items-center gap-2">
+                                        {{ lost_stage.name }}
+                                    </div>
+                                </div>
+                                <div class="ms-4 flex items-center gap-2">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        {% trans "Lost" %}
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
+                        <div id="lost-reason-box" class="hidden pt-3">
+                            <label for="lost_reason" class="block text-xs mb-1">{% trans "Lost reason" %}</label>
+                            <select
+                                id="lost_reason"
+                                name="lost_reason"
+                                class="js-example-basic-single headselect text-color-600 p-2 text-sm w-full border border-dark-50 rounded-md focus-visible:outline-0 focus:border-primary-600"
+                                data-placeholder="{% trans "Select a reason" %}"
+                                data-allow-clear="true"
+                            >
+                                <option value="" data-hide-in-list>---------</option>
+                                {% for reason in lost_reasons %}
+                                    <option value="{{ reason.pk }}" {% if reason.pk == current_reason_id %}selected{% endif %}>{{ reason.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <p id="reason-error" class="hidden text-xs text-red-600 mt-1">
+                                {% trans "Please select a lost reason." %}
+                            </p>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <p class="text-sm text-yellow-800">
+                            {% trans "No Lost stage is configured for this company. Add a lead stage with the type Lost first." %}
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4">
+            <button
+                type="submit"
+                class="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 transition duration-300"
+            >
+                {% trans "Close Lead" %}
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    (function () {
+        const form = document.getElementById('lead-close-form');
+        const convertUrl = "{% url 'leads:convert_lead' lead.pk %}";
+
+        function selected() {
+            return form.querySelector('input[name="outcome"]:checked');
+        }
+
+        function updateSelectedState() {
+            const chosen = selected();
+            const box = document.getElementById('lost-reason-box');
+            if (box) box.classList.toggle('hidden', !(chosen && chosen.value === 'lost'));
+        }
+
+        form.querySelectorAll('input[name="outcome"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                document.getElementById('stage-error').classList.add('hidden');
+                updateSelectedState();
+            });
+        });
+
+        // Convert opens the existing conversion screen; Lost posts the form.
+        window.leadCloseBeforeSubmit = function (event, formEl) {
+            const chosen = selected();
+            if (!chosen) {
+                event.preventDefault();
+                document.getElementById('stage-error').classList.remove('hidden');
+                return;
+            }
+            if (chosen.value === 'convert') {
+                event.preventDefault();
+                closeModal();
+                openContentModal();
+                htmx.ajax('GET', convertUrl, { target: '#contentModalBox', swap: 'innerHTML' });
+                return;
+            }
+            const reason = document.getElementById('lost_reason');
+            if (!reason || !reason.value) {
+                event.preventDefault();
+                document.getElementById('reason-error').classList.remove('hidden');
+            }
+        };
+
+        // Searchable dropdown (select2). The dropdown is kept inside the box so it
+        // works within the modal.
+        const reasonSelect = window.jQuery && jQuery.fn.select2 ? jQuery('#lost_reason') : null;
+        if (reasonSelect && !reasonSelect.hasClass('select2-hidden-accessible')) {
+            reasonSelect.select2({
+                width: '100%',
+                placeholder: "{% trans 'Select a reason' %}",
+                dropdownParent: jQuery('#lost-reason-box'),
+            });
+            reasonSelect.on('change', function () {
+                document.getElementById('reason-error').classList.add('hidden');
+            });
+        }
+
+        updateSelectedState();
+    })();
+</script>

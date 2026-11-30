@@ -30,31 +30,41 @@ from horilla_crm.contacts.models import Contact
 from horilla_crm.scoring_rules.utils import compute_score
 
 DEFAULT_OPPORTUNITY_INIT_STAGES = (
-    {"name": _("Prospecting"), "order": 1, "probability": 10, "is_final": False},
-    {"name": _("Qualification"), "order": 2, "probability": 20, "is_final": False},
-    {"name": _("Needs Analysis"), "order": 3, "probability": 30, "is_final": False},
-    {"name": _("Value Proposition"), "order": 4, "probability": 50, "is_final": False},
+    {"name": _("Prospecting"), "order": 1, "probability": 10, "stage_type": "open"},
+    {"name": _("Qualification"), "order": 2, "probability": 20, "stage_type": "open"},
+    {"name": _("Needs Analysis"), "order": 3, "probability": 30, "stage_type": "open"},
+    {
+        "name": _("Value Proposition"),
+        "order": 4,
+        "probability": 50,
+        "stage_type": "open",
+    },
     {
         "name": _("Id. Decision Makers"),
         "order": 5,
         "probability": 60,
-        "is_final": False,
+        "stage_type": "open",
     },
     {
         "name": _("Perception Analysis"),
         "order": 6,
         "probability": 70,
-        "is_final": False,
+        "stage_type": "open",
     },
     {
         "name": _("Proposal/Price Quote"),
         "order": 7,
         "probability": 80,
-        "is_final": False,
+        "stage_type": "open",
     },
-    {"name": _("Negotiation/Review"), "order": 8, "probability": 90, "is_final": False},
-    {"name": _("Closed Lost"), "order": 9, "probability": 0, "is_final": False},
-    {"name": _("Closed Won"), "order": 10, "probability": 100, "is_final": True},
+    {
+        "name": _("Negotiation/Review"),
+        "order": 8,
+        "probability": 90,
+        "stage_type": "open",
+    },
+    {"name": _("Closed Won"), "order": 9, "probability": 100, "stage_type": "won"},
+    {"name": _("Closed Lost"), "order": 10, "probability": 0, "stage_type": "lost"},
 )
 
 
@@ -76,9 +86,6 @@ class OpportunityStage(HorillaCoreModel):
         decimal_places=2,
         verbose_name=_("Probability"),
         help_text=_("Default probability percentage for this stage"),
-    )
-    is_final = models.BooleanField(
-        default=False, db_index=True, verbose_name=_("Is Final Stage")
     )
     stage_type = models.CharField(
         max_length=10,
@@ -107,6 +114,18 @@ class OpportunityStage(HorillaCoreModel):
             raise ValidationError(_("Order must be a non-negative integer."))
 
     @property
+    def is_final(self):
+        """True for the Closed Won stage (always the last stage)."""
+        return self.stage_type == "won"
+
+    @is_final.setter
+    def is_final(self, value):
+        if value:
+            self.stage_type = "won"
+        elif self.stage_type == "won":
+            self.stage_type = "open"
+
+    @property
     def is_won(self):
         """Helper property to check if this is a won stage"""
         return self.stage_type == "won"
@@ -126,47 +145,55 @@ class OpportunityStage(HorillaCoreModel):
             previous_final = None
             if self.is_final:
                 previous_final = (
-                    OpportunityStage.objects.filter(is_final=True, company=self.company)
+                    OpportunityStage.objects.filter(
+                        stage_type="won", company=self.company
+                    )
                     .exclude(pk=self.pk)
                     .first()
                 )
                 if previous_final:
                     OpportunityStage.objects.filter(pk=previous_final.pk).update(
-                        is_final=False
+                        stage_type="open"
                     )
 
             if self.pk is None:
                 # For new stages, use provided order or next available order
-                desired_order = self.order
                 if not self.order:
                     self.order = self.get_next_order_for_company(self.company)
-                    desired_order = self.order
-                else:
-                    # Check if the provided order already exists for this company
-                    if OpportunityStage.objects.filter(
-                        company=self.company, order=self.order
-                    ).exists():
-                        # If order conflicts, use a temporary high value to avoid constraint violation
-                        # The _reorder_all_statuses method will handle proper ordering
-                        # Find a safe temporary value that won't conflict
-                        max_order = OpportunityStage.objects.filter(
-                            company=self.company
-                        ).aggregate(max_order=models.Max("order"))["max_order"]
-                        # Use a value that's guaranteed to be unique (higher than max + large offset)
-                        # and higher than reordering temp values (10000+)
-                        self.order = max((max_order or 0) + 50000, 100000)
-                    else:
-                        desired_order = self.order
-                self._desired_position = desired_order if not self.is_final else None
+                desired_order = self.order
+                self._take_free_order()
+                self._desired_position = (
+                    desired_order if self.stage_type == "open" else None
+                )
             else:
                 original = OpportunityStage.objects.get(pk=self.pk)
-                is_final_changed = self.is_final != original.is_final
+                type_changed = self.stage_type != original.stage_type
 
-                if is_final_changed or self.order != original.order:
-                    self._desired_position = self.order if not self.is_final else None
+                if type_changed or self.order != original.order:
+                    desired_order = self.order
+                    if self.order != original.order:
+                        self._take_free_order()
+                    self._desired_position = (
+                        desired_order if self.stage_type == "open" else None
+                    )
 
             super().save(*args, **kwargs)
             self._reorder_all_statuses(previous_final=previous_final)
+
+    def _take_free_order(self):
+        """
+        (company, order) is unique. If this stage's order is already used by
+        another stage, park it on a free high value; _reorder_all_statuses
+        then puts every stage in its proper place.
+        """
+        taken = OpportunityStage.objects.filter(
+            company=self.company, order=self.order
+        ).exclude(pk=self.pk)
+        if taken.exists():
+            max_order = OpportunityStage.objects.filter(company=self.company).aggregate(
+                max_order=models.Max("order")
+            )["max_order"]
+            self.order = max((max_order or 0) + 50000, 100000)
 
     def _reorder_all_statuses(self, previous_final=None):
         """
@@ -180,7 +207,8 @@ class OpportunityStage(HorillaCoreModel):
         )
 
         final_statuses = [s for s in company_statuses if s.is_final]
-        non_final_statuses = [s for s in company_statuses if not s.is_final]
+        lost_statuses = [s for s in company_statuses if s.stage_type == "lost"]
+        non_final_statuses = [s for s in company_statuses if s.stage_type == "open"]
 
         if len(final_statuses) > 1:
             if self.is_final and self in final_statuses:
@@ -190,7 +218,7 @@ class OpportunityStage(HorillaCoreModel):
             for status in [
                 s for s in company_statuses if s.is_final and s not in final_statuses
             ]:
-                OpportunityStage.objects.filter(pk=status.pk).update(is_final=False)
+                OpportunityStage.objects.filter(pk=status.pk).update(stage_type="open")
 
         if hasattr(self, "_desired_position") and self._desired_position is not None:
             desired_order = self._desired_position
@@ -208,9 +236,11 @@ class OpportunityStage(HorillaCoreModel):
 
         if previous_final and previous_final in non_final_statuses:
             non_final_statuses.remove(previous_final)
-            reordered_statuses = non_final_statuses + [previous_final] + final_statuses
+            reordered_statuses = (
+                non_final_statuses + [previous_final] + final_statuses + lost_statuses
+            )
         else:
-            reordered_statuses = non_final_statuses + final_statuses
+            reordered_statuses = non_final_statuses + final_statuses + lost_statuses
 
         temp_order_start = 10000
         for idx, status in enumerate(reordered_statuses):
@@ -250,7 +280,7 @@ class OpportunityStage(HorillaCoreModel):
                 ):
                     last_stage = remaining_statuses[-1]
                     OpportunityStage.objects.filter(pk=last_stage.pk).update(
-                        is_final=True
+                        stage_type="won"
                     )
             except Company.DoesNotExist:
                 return
@@ -260,7 +290,7 @@ class OpportunityStage(HorillaCoreModel):
         """
         Get the next available order number for a company, just before final stage
         """
-        max_order = cls.objects.filter(company=company, is_final=False).aggregate(
+        max_order = cls.objects.filter(company=company, stage_type="open").aggregate(
             max_order=models.Max("order")
         )["max_order"]
         return (max_order or 0) + 1
@@ -450,11 +480,12 @@ class Opportunity(HorillaCoreModel):
         """Converted leads whose activities, notes and emails also show here."""
         return list(self.converted_from_leads.all())
 
-    # opportunity_access levels that grant each action, via OpportunityTeamMember.
+    # opportunity_access levels that grant each action, via OpportunityTeamMember:
+    # Read Only views; Read/Write also adds and edits; Owner also deletes.
     TEAM_ACCESS_LEVELS_FOR_ACTION = {
         "view": ["read", "edit", "owner"],
         "change": ["edit", "owner"],
-        "delete": ["edit", "owner"],
+        "delete": ["owner"],
     }
 
     class Meta:
@@ -522,17 +553,46 @@ class Opportunity(HorillaCoreModel):
 
         return self.owner_id in get_allowed_user_ids(user)
 
+    def _is_owner_with_perm(self, user, action):
+        """
+        Owner (or owner's superior) access for ``action``, but only when the
+        user's role actually grants the matching ``<action>_own_opportunity``
+        permission. Without this check a user holding only ``view_own`` would
+        pass ``owner_method`` checks for edit/delete too.
+        """
+        return self._is_owner(user) and user.has_perm(
+            f"opportunities.{action}_own_opportunity"
+        )
+
+    def _has_team_grant_with_perm(self, user, action):
+        """
+        A team role grants ``action`` through its access level alone (Read Only
+        views, Read/Write also edits, Owner also deletes); the user's role does not
+        need the matching ``*_own_opportunity`` permission.
+        """
+        return self.has_granted_access(user, action)
+
     def is_view_granted(self, user):
-        """owner_method hook for list-view actions requiring view-level access."""
-        return self._is_owner(user) or self.has_granted_access(user, "view")
+        """owner_method hook for actions requiring view-level access."""
+        return self._is_owner_with_perm(user, "view") or self._has_team_grant_with_perm(
+            user, "view"
+        )
 
     def is_change_granted(self, user):
-        """owner_method hook for list-view actions requiring change-level access."""
-        return self._is_owner(user) or self.has_granted_access(user, "change")
+        """owner_method hook for actions requiring change-level access."""
+        return self._is_owner_with_perm(
+            user, "change"
+        ) or self._has_team_grant_with_perm(user, "change")
 
     def is_delete_granted(self, user):
-        """owner_method hook for list-view actions requiring delete-level access."""
-        return self._is_owner(user) or self.has_granted_access(user, "delete")
+        """owner_method hook for actions requiring delete-level access."""
+        return self._is_owner_with_perm(
+            user, "delete"
+        ) or self._has_team_grant_with_perm(user, "delete")
+
+    def is_add_granted(self, user):
+        """owner_method hook for actions that create from this record (e.g. Duplicate)."""
+        return self._is_owner_with_perm(user, "add")
 
     DYNAMIC_METHODS = ["get_change_owner_url", "get_edit_url", "get_detail_url"]
 
@@ -1161,6 +1221,7 @@ class OpportunitySettings(HorillaCoreModel):
         )
 
 
+@permission_exempt_model
 class OpportunitySplitType(HorillaCoreModel):
     """
     Defines split types (Revenue, Overlay, etc.) .
@@ -1210,6 +1271,8 @@ class OpportunitySplitType(HorillaCoreModel):
                     "opportunities:opportunity_split_toggle_active",
                     kwargs={"pk": self.pk},
                 ),
+                # Greyed out for users who lack it (the toggle endpoint needs it).
+                "change_permission": "opportunities.change_opportunitysplit",
             },
         )
 

@@ -14,10 +14,12 @@ from .models import (
     LeadAssignmentRule,
     LeadCaptureForm,
     LeadStatus,
+    LostReason,
 )
 
 admin.site.register(Lead)
 admin.site.register(LeadStatus)
+admin.site.register(LostReason)
 admin.site.unregister(LogEntry)
 admin.site.register(EmailToLeadConfig)
 admin.site.register(LeadCaptureForm)

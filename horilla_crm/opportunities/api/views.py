@@ -58,7 +58,7 @@ class OpportunityStageViewSet(
     ]
     scope_list_to_view_permission = True
     search_fields = ["name"]
-    filterset_fields = ["stage_type", "is_final", "company"]
+    filterset_fields = ["stage_type", "company"]
 
 
 class OpportunityViewSet(SearchFilterMixin, BulkOperationsMixin, viewsets.ModelViewSet):

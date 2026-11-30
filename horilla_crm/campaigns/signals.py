@@ -110,14 +110,14 @@ def update_campaign_metrics(campaign):
             opportunities = campaign.opportunities.all()
             campaign.opportunities_in_campaign = opportunities.count()
 
-            won_opps_by_final = opportunities.filter(stage__is_final=True)
+            won_opps_by_final = opportunities.filter(stage__stage_type="won")
             campaign.won_opportunities_in_campaign = won_opps_by_final.count()
 
             # Opportunity values
             value_opps = opportunities.aggregate(total=Sum("amount"))["total"] or 0
 
             value_won_opps = (
-                opportunities.filter(stage__is_final=True).aggregate(
+                opportunities.filter(stage__stage_type="won").aggregate(
                     total=Sum("amount")
                 )["total"]
                 or 0

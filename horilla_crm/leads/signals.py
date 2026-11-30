@@ -79,7 +79,7 @@ def ensure_default_lead_stages_on_go_home(sender, company, request, **kwargs):
             name=stage["name"],
             order=stage["order"],
             probability=stage["probability"],
-            is_final=stage["is_final"],
+            stage_type=stage["stage_type"],
         )
 
 

@@ -523,7 +523,7 @@ class Campaign(HorillaCoreModel):
         from horilla.db.models import Sum
 
         opportunities = self.opportunities.all()
-        won_opps_by_final = opportunities.filter(stage__is_final=True)
+        won_opps_by_final = opportunities.filter(stage__stage_type="won")
         value_opps = opportunities.aggregate(total=Sum("amount"))["total"] or 0
         value_won_opps = won_opps_by_final.aggregate(total=Sum("amount"))["total"] or 0
 

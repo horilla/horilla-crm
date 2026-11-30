@@ -24,7 +24,7 @@ from horilla_crm.accounts.models import Account
 from horilla_crm.contacts.models import Contact, ContactAccountRelationship
 from horilla_crm.leads.forms import LeadConversionForm
 from horilla_crm.leads.models import Lead, LeadStatus
-from horilla_crm.leads.views.core import missing_convert_targets
+from horilla_crm.leads.views import core as lead_core
 from horilla_crm.opportunities.models import (
     Opportunity,
     OpportunityContactRole,
@@ -146,9 +146,11 @@ class LeadConversionView(LoginRequiredMixin, FormView):
         cannot create, which stop the conversion before the form opens.
 
         Extensions (``_inherit_view``) may narrow it, e.g. a deployment whose
-        conversion does not always create an Account.
+        conversion does not always create an Account. The check is read from
+        ``lead_core`` at call time, so an ``_inherit_mixin`` patch of
+        ``missing_convert_targets`` reaches this view.
         """
-        return missing_convert_targets(self.request.user)
+        return lead_core.missing_convert_targets(self.request.user)
 
     def check_conversion_permissions(self, form):
         """
@@ -225,7 +227,7 @@ class LeadConversionView(LoginRequiredMixin, FormView):
 
         with transaction.atomic():
             try:
-                lead_status = LeadStatus.objects.filter(is_final=True).first()
+                lead_status = LeadStatus.objects.filter(stage_type="won").first()
                 company = get_active_company(self.request)
                 account = self.process_account(form, company)
                 contact = self.process_contact(form, account, company)

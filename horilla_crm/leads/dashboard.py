@@ -16,6 +16,8 @@ from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
+from horilla_crm.funnel import stage_reach_counts
+
 from .models import Lead
 
 
@@ -123,39 +125,31 @@ def create_lead_charts_by_stage(self, queryset, model_info):
         if not hasattr(queryset.model, "lead_status"):
             return None
 
-        data = (
-            queryset.values("lead_status_id", "lead_status__name")
-            .annotate(count=Count("id"))
-            .order_by("lead_status__order", "lead_status_id")
-        )
-
-        if not data.exists():
+        rows = [r for r in stage_reach_counts(queryset, "lead_status") if r["count"]]
+        if not rows:
             return None
 
-        labels = [row["lead_status__name"] or _("No stage") for row in data]
-        values = [row["count"] for row in data]
-
         section = get_section_info_for_model(queryset.model)
-        urls = []
-        for row in data:
-            pk = row["lead_status_id"]
-            query = urlencode(
+        urls = [
+            f"{section['url']}?"
+            + urlencode(
                 {
                     "section": section["section"],
                     "apply_filter": "true",
                     "field": "lead_status",
                     "operator": "exact",
-                    "value": str(pk) if pk is not None else "",
+                    "value": str(sorted(r["ids"])[0]),
                 }
             )
-            urls.append(f"{section['url']}?{query}")
+            for r in rows
+        ]
 
         return {
             "title": _("Leads by Stage"),
             "type": "funnel",
             "data": {
-                "labels": labels,
-                "data": values,
+                "labels": [r["name"] for r in rows],
+                "data": [r["count"] for r in rows],
                 "urls": urls,
                 "labelField": _("Lead Stage"),
             },

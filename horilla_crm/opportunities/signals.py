@@ -62,15 +62,13 @@ def ensure_default_opportunity_stages_on_go_home(sender, company, request, **kwa
 
     user = request.user if request.user.is_authenticated else User.objects.first()
     for stage in DEFAULT_OPPORTUNITY_INIT_STAGES:
-        probability = stage["probability"]
         OpportunityStage.objects.create(
             company=company,
             created_by=user,
             name=stage["name"],
             order=stage["order"],
-            probability=probability,
-            is_final=stage["is_final"],
-            stage_type=_opportunity_stage_type(probability),
+            probability=stage["probability"],
+            stage_type=stage["stage_type"],
         )
 
 

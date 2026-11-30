@@ -71,7 +71,7 @@ class UpdateOpportunityStageOrderView(LoginRequiredMixin, View):
 
                 for i, id in enumerate(ids):
                     status = statuses[id]
-                    if not status.is_final:
+                    if status.stage_type == "open":
                         temp_order = temp_order_start + i
                         OpportunityStage.objects.filter(id=status.id).update(
                             order=temp_order
@@ -79,7 +79,7 @@ class UpdateOpportunityStageOrderView(LoginRequiredMixin, View):
 
                 for order, id in enumerate(ids, start=1):
                     status = statuses[id]
-                    if not status.is_final:
+                    if status.stage_type == "open":
                         OpportunityStage.objects.filter(id=status.id).update(
                             order=order
                         )
@@ -94,21 +94,27 @@ class UpdateOpportunityStageOrderView(LoginRequiredMixin, View):
 
     def _ensure_final_stages_last(self, company):
         """
-        Ensures all final stages are ordered after non-final stages
+        Keeps the order open stages, then Closed Won, then Closed Lost
         """
         non_final = list(
-            OpportunityStage.objects.filter(company=company, is_final=False).order_by(
-                "order", "id"
-            )
+            OpportunityStage.objects.filter(
+                company=company, stage_type="open"
+            ).order_by("order", "id")
         )
 
         final = list(
-            OpportunityStage.objects.filter(company=company, is_final=True).order_by(
+            OpportunityStage.objects.filter(company=company, stage_type="won").order_by(
                 "order", "id"
             )
         )
 
-        all_stages = non_final + final
+        lost = list(
+            OpportunityStage.objects.filter(
+                company=company, stage_type="lost"
+            ).order_by("order", "id")
+        )
+
+        all_stages = non_final + final + lost
 
         max_existing_order = (
             OpportunityStage.objects.filter(company=company).aggregate(
@@ -157,7 +163,10 @@ class LoadOpportunityStagesView(LoginRequiredMixin, View):
             company = get_object_or_404(Company, id=company_id)
         except Exception as e:
             raise HttpNotFound(e) from e
-        default_stages = DEFAULT_OPPORTUNITY_INIT_STAGES
+        default_stages = [
+            {**d, "is_final": d["stage_type"] == "won"}
+            for d in DEFAULT_OPPORTUNITY_INIT_STAGES
+        ]
 
         all_stages = (
             OpportunityStage.all_objects.filter(company_id=company_id)
@@ -165,7 +174,7 @@ class LoadOpportunityStagesView(LoginRequiredMixin, View):
                 "name",
                 "order",
                 "probability",
-                "is_final",
+                "stage_type",
                 "company__name",
                 "company_id",
             )
@@ -185,7 +194,7 @@ class LoadOpportunityStagesView(LoginRequiredMixin, View):
                     "name": stage["name"],
                     "order": stage["order"],
                     "probability": stage["probability"],
-                    "is_final": stage["is_final"],
+                    "is_final": stage["stage_type"] == "won",
                 }
             )
 

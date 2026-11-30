@@ -10,7 +10,6 @@ from horilla.auth.models import User
 from horilla.contrib.core.models import Company
 from horilla.contrib.core.progress import BASE_STEPS, ProgressStepsMixin
 from horilla.contrib.core.views.initialiaze_database import InitializeRoleView
-from horilla.contrib.utils.middlewares import get_active_company
 from horilla.db import transaction
 from horilla.shortcuts import get_object_or_404, redirect, render
 from horilla.urls import reverse_lazy
@@ -24,6 +23,16 @@ from horilla.web import HttpNotFound, HttpResponse
 
 # Local imports
 from horilla_crm.leads.models import DEFAULT_LEAD_INIT_STAGES, LeadStatus
+
+
+def stage_type_for(is_final, probability):
+    """Stage type for a wizard row: Converted if ticked, Lost at 0%, else Open."""
+    if is_final:
+        return "won"
+    return "lost" if not probability else "open"
+
+
+from horilla.contrib.utils.middlewares import get_active_company
 from horilla_crm.leads.signals import lead_stage_created
 
 
@@ -56,7 +65,10 @@ class LoadLeadStagesView(LoginRequiredMixin, View):
             company = get_object_or_404(Company, id=company_id)
         except Exception as e:
             raise HttpNotFound(e) from e
-        default_stages = DEFAULT_LEAD_INIT_STAGES
+        default_stages = [
+            {**d, "is_final": d["stage_type"] == "won"}
+            for d in DEFAULT_LEAD_INIT_STAGES
+        ]
 
         all_stages = (
             LeadStatus.all_objects.filter(company_id=company_id)
@@ -64,7 +76,7 @@ class LoadLeadStagesView(LoginRequiredMixin, View):
                 "name",
                 "order",
                 "probability",
-                "is_final",
+                "stage_type",
                 "company__name",
                 "company_id",
             )
@@ -84,7 +96,7 @@ class LoadLeadStagesView(LoginRequiredMixin, View):
                     "name": stage["name"],
                     "order": stage["order"],
                     "probability": stage["probability"],
-                    "is_final": stage["is_final"],
+                    "is_final": stage["stage_type"] == "won",
                 }
             )
 
@@ -189,14 +201,17 @@ class CustomStagesFormView(LoginRequiredMixin, View):
                 "name",
                 "order",
                 "probability",
-                "is_final",
+                "stage_type",
                 "company__name",
                 "company_id",
             )
             .order_by("company_id", "order")
         )
 
-        default_stages = DEFAULT_LEAD_INIT_STAGES
+        default_stages = [
+            {**d, "is_final": d["stage_type"] == "won"}
+            for d in DEFAULT_LEAD_INIT_STAGES
+        ]
 
         unique_stages = {}
 
@@ -210,7 +225,7 @@ class CustomStagesFormView(LoginRequiredMixin, View):
                     "name": stage["name"],
                     "order": stage["order"],
                     "probability": stage["probability"],
-                    "is_final": stage["is_final"],
+                    "is_final": stage["stage_type"] == "won",
                 }
 
         combined_stages = []
@@ -382,7 +397,9 @@ class SaveCustomStagesView(LoginRequiredMixin, View, ProgressStepsMixin):
                         defaults={
                             "order": stage_data["order"],
                             "probability": stage_data["probability"],
-                            "is_final": stage_data["is_final"],
+                            "stage_type": stage_type_for(
+                                stage_data["is_final"], stage_data["probability"]
+                            ),
                         },
                     )
 
@@ -634,7 +651,7 @@ class CreateStageGroupView(LoginRequiredMixin, View, ProgressStepsMixin):
                     name=stage_names[i],
                     order=order,
                     probability=probability,
-                    is_final=is_final,
+                    stage_type=stage_type_for(is_final, probability),
                     company=company,
                     created_by=(
                         request.user

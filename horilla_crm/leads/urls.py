@@ -82,6 +82,16 @@ urlpatterns = [
         name="lead_link_records",
     ),
     path(
+        "lead-lost-reason/<int:pk>/",
+        views.LeadLostReasonFormView.as_view(),
+        name="lead_lost_reason",
+    ),
+    path(
+        "close-lead-stage/<int:pk>/",
+        views.LeadCloseStageView.as_view(),
+        name="close_lead_stage",
+    ),
+    path(
         "convert-lead/<int:pk>/",
         views.LeadConversionView.as_view(),
         name="convert_lead",
@@ -116,6 +126,32 @@ urlpatterns = [
         "create-lead-stage/",
         views.CreateLeadStage.as_view(),
         name="create_lead_stage",
+    ),
+    path("lost-reason-view/", views.LostReasonView.as_view(), name="lost_reason_view"),
+    path(
+        "lost-reason-nav-view/",
+        views.LostReasonNavbar.as_view(),
+        name="lost_reason_nav_view",
+    ),
+    path(
+        "lost-reason-list-view/",
+        views.LostReasonListView.as_view(),
+        name="lost_reason_list_view",
+    ),
+    path(
+        "create-lost-reason/",
+        views.CreateLostReason.as_view(),
+        name="create_lost_reason",
+    ),
+    path(
+        "edit-lost-reason/<int:pk>/",
+        views.CreateLostReason.as_view(),
+        name="edit_lost_reason",
+    ),
+    path(
+        "delete-lost-reason/<int:pk>/",
+        views.LostReasonDeleteView.as_view(),
+        name="delete_lost_reason",
     ),
     path(
         "toggle-order-field/",

@@ -74,7 +74,7 @@ class OpportunityStageNavbar(LoginRequiredMixin, HorillaNavView):
     @cached_property
     def new_button(self):
         """Return new button configuration if user has create permission."""
-        if self.request.user.has_perm("opportunities:create_opportunitystage"):
+        if self.request.user.has_perm("opportunities.add_opportunitystage"):
             return {
                 "url": f"""{reverse_lazy("opportunities:create_opportunity_stage")}?new=true""",
                 "attrs": {"id": "opportunity-stage-create"},
@@ -124,17 +124,18 @@ class OpportunityStageListView(LoginRequiredMixin, HorillaListView):
 
     def no_record_add_button(self):
         """Return add button configuration when no records exist."""
-        if self.request.user.has_perm("opportunities:create_opportunitystage"):
+        if self.request.user.has_perm("opportunities.add_opportunitystage"):
             return {
                 "url": f"""{reverse_lazy("opportunities:create_opportunity_stage")}?new=true""",
                 "attrs": 'id="opportunity-stage-create"',
             }
         return None
 
+    list_column_visibility = False
     columns = [
         "order",
         "name",
-        ("is_final", "is_final_col"),
+        (_("Is Final Stage"), "is_final_col"),
         "probability",
         "stage_type",
     ]
@@ -144,7 +145,7 @@ class OpportunityStageListView(LoginRequiredMixin, HorillaListView):
             "action": _("Edit"),
             "src": "assets/icons/edit.svg",
             "img_class": "w-4 h-4",
-            "permission": "opportunities:change_opportunitystage",
+            "permission": "opportunities.change_opportunitystage",
             "attrs": """
                     hx-get="{get_edit_url}?new=true"
                     hx-target="#modalBox"
@@ -156,7 +157,7 @@ class OpportunityStageListView(LoginRequiredMixin, HorillaListView):
             "action": _("Delete"),
             "src": "assets/icons/a4.svg",
             "img_class": "w-4 h-4",
-            "permission": "opportunities:delete_opportunitystage",
+            "permission": "opportunities.delete_opportunitystage",
             "attrs": """
                         hx-post="{get_delete_url}"
                         hx-target="#deleteModeBox"
@@ -200,11 +201,11 @@ class ChangeFinalStage(LoginRequiredMixin, View):
                         order=temp_order_start + idx
                     )
 
-                OpportunityStage.objects.filter(company=company, is_final=True).exclude(
-                    pk=new_final_stage.pk
-                ).update(is_final=False)
+                OpportunityStage.objects.filter(
+                    company=company, stage_type="won"
+                ).exclude(pk=new_final_stage.pk).update(stage_type="open")
 
-                new_final_stage.is_final = True
+                new_final_stage.stage_type = "won"
                 new_final_stage.save()
 
             messages.success(request, _("Final stage changed successfully."))
@@ -219,9 +220,6 @@ class ChangeFinalStage(LoginRequiredMixin, View):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("opportunities.add_opportunitystage"), name="dispatch"
-)
 class CreateOpportunityStage(LoginRequiredMixin, HorillaSingleFormView):
     """View for creating and editing opportunity stages."""
 
@@ -251,12 +249,14 @@ class CreateOpportunityStage(LoginRequiredMixin, HorillaSingleFormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("opportunities.change_opportunitystage"),
+    permission_required_or_denied(
+        ["opportunities.add_opportunitystage", "opportunities.change_opportunitystage"]
+    ),
     name="dispatch",
 )
 class OpportynityToggleOrderFieldView(LoginRequiredMixin, TemplateView):
     """
-    HTMX endpoint to toggle the visibility of the order field based on is_final checkbox
+    HTMX endpoint to toggle the visibility of the order field based on the chosen stage type
     """
 
     template_name = "partials/order_field.html"
@@ -264,12 +264,16 @@ class OpportynityToggleOrderFieldView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         """Get context data for order field toggle."""
         context = super().get_context_data(**kwargs)
-        is_final = self.request.POST.get("is_final") or self.request.GET.get("is_final")
+        stage_type = self.request.POST.get("stage_type") or self.request.GET.get(
+            "stage_type"
+        )
         current_order_value = self.request.POST.get(
             "order", ""
         ) or self.request.GET.get("order", "")
 
-        context["show_order_field"] = is_final != "on"
+        # Converted / Closed Won and Lost stages are always placed last, so
+        # they have no order of their own to enter.
+        context["show_order_field"] = stage_type not in ("won", "lost")
 
         if context["show_order_field"] and not current_order_value:
             company = get_active_company()

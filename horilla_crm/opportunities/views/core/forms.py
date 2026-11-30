@@ -99,7 +99,7 @@ class OpportunityMultiStepFormView(LoginRequiredMixin, HorillaMultiStepFormView)
     detail_url_name = "opportunities:opportunity_detail_view"
     dynamic_create_field_mapping = {
         "stage": {
-            "fields": ["name", "order", "probability", "stage_type", "is_final"],
+            "fields": ["name", "order", "probability", "stage_type"],
             "initial": {
                 "order": OpportunityStage.get_next_order_for_company,
             },
@@ -158,7 +158,7 @@ class OpportunitySingleFormView(LoginRequiredMixin, HorillaSingleFormView):
     detail_url_name = "opportunities:opportunity_detail_view"
     dynamic_create_field_mapping = {
         "stage": {
-            "fields": ["name", "order", "probability", "stage_type", "is_final"],
+            "fields": ["name", "order", "probability", "stage_type"],
             "initial": {
                 "order": OpportunityStage.get_next_order_for_company,
             },
@@ -204,7 +204,10 @@ class OpportunitySingleFormView(LoginRequiredMixin, HorillaSingleFormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("opportunities.add_opportunity"), name="dispatch"
+    permission_required_or_denied(
+        ["opportunities.add_opportunity", "opportunities.add_own_opportunity"]
+    ),
+    name="dispatch",
 )
 class RelatedOpportunityFormView(LoginRequiredMixin, HorillaMultiStepFormView):
     """Multi-step form view for creating opportunities related to contacts."""
@@ -296,7 +299,10 @@ class RelatedOpportunityFormView(LoginRequiredMixin, HorillaMultiStepFormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("opportunities.add_opportunity"), name="dispatch"
+    permission_required_or_denied(
+        ["opportunities.add_opportunity", "opportunities.add_own_opportunity"]
+    ),
+    name="dispatch",
 )
 class RelatedOpportunitySingleFormView(LoginRequiredMixin, HorillaSingleFormView):
     """Single-step form view for creating opportunities related to contacts."""

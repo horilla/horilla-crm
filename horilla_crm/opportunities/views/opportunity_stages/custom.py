@@ -68,7 +68,7 @@ class CustomOppStagesFormView(LoginRequiredMixin, View):
                 "name",
                 "order",
                 "probability",
-                "is_final",
+                "stage_type",
                 "company__name",
                 "company_id",
             )
@@ -124,12 +124,17 @@ class CustomOppStagesFormView(LoginRequiredMixin, View):
                 "probability": 90,
                 "is_final": False,
             },
-            {"name": _("Closed Lost"), "order": 9, "probability": 0, "is_final": False},
             {
                 "name": _("Closed Won"),
-                "order": 10,
+                "order": 9,
                 "probability": 100,
                 "is_final": True,
+            },
+            {
+                "name": _("Closed Lost"),
+                "order": 10,
+                "probability": 0,
+                "is_final": False,
             },
         ]
 
@@ -145,7 +150,7 @@ class CustomOppStagesFormView(LoginRequiredMixin, View):
                     "name": stage["name"],
                     "order": stage["order"],
                     "probability": stage["probability"],
-                    "is_final": stage["is_final"],
+                    "is_final": stage["stage_type"] == "won",
                 }
 
         combined_stages = []
@@ -289,7 +294,7 @@ class SaveCustomOppStagesView(LoginRequiredMixin, View):
                         request,
                         f"Probability must be between 0 and 100 for stage: {name}",
                     )
-                if probability == 100.0:
+                if probability == 100.0 or is_final:
                     stage_type = "won"
                 elif probability == 0.0:
                     stage_type = "lost"
@@ -323,7 +328,6 @@ class SaveCustomOppStagesView(LoginRequiredMixin, View):
                         defaults={
                             "order": stage_data["order"],
                             "probability": stage_data["probability"],
-                            "is_final": stage_data["is_final"],
                             "stage_type": stage_data["stage_type"],
                         },
                     )
@@ -467,7 +471,7 @@ class CreateOppStageGroupView(LoginRequiredMixin, View):
                     response.status_code = 400
                     return response
 
-                if probability == 100.0:
+                if probability == 100.0 or is_final:
                     stage_type = "won"
                 elif probability == 0.0:
                     stage_type = "lost"
@@ -478,7 +482,6 @@ class CreateOppStageGroupView(LoginRequiredMixin, View):
                     name=stage_names[i],
                     order=order,
                     probability=probability,
-                    is_final=is_final,
                     company=company,
                     created_by=(
                         request.user

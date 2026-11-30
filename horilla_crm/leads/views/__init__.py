@@ -13,6 +13,14 @@ from horilla_crm.leads.views.core import (
     LeadSplitView,
     LeadTimelineView,
 )
+from horilla_crm.leads.views.close_stage import LeadCloseStageView
+from horilla_crm.leads.views.lost_reason import (
+    LostReasonView,
+    LostReasonNavbar,
+    LostReasonListView,
+    CreateLostReason,
+    LostReasonDeleteView,
+)
 from horilla_crm.leads.views.lead_stage import (
     LeadsStageView,
     LeadStageNavbar,
@@ -55,6 +63,7 @@ from horilla_crm.leads.views.lead_actions import (
     LeadFormView,
     LeadsSingleFormView,
     LeadChangeOwnerForm,
+    LeadLostReasonFormView,
 )
 from horilla_crm.leads.views.lead_conversion import LeadConversionView
 from horilla_crm.leads.views.lead_link_records import LeadLinkRecordsView
@@ -137,6 +146,7 @@ __all__ = [
     "LeadFormView",
     "LeadsSingleFormView",
     "LeadChangeOwnerForm",
+    "LeadLostReasonFormView",
     # Lead Conversion Views
     "LeadConversionView",
     "LeadLinkRecordsView",

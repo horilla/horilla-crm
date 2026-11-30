@@ -296,7 +296,7 @@ class LeadStatusViewSet(SearchFilterMixin, BulkOperationsMixin, viewsets.ModelVi
     filterset_fields = [
         "name",
         "order",
-        "is_final",
+        "stage_type",
         "probability",
         "is_active",
         "created_by",
@@ -341,7 +341,7 @@ class LeadStatusViewSet(SearchFilterMixin, BulkOperationsMixin, viewsets.ModelVi
     @action(detail=False, methods=["get"])
     def final_stages(self, request):
         """Get lead statuses that are marked as final stages"""
-        queryset = self.filter_queryset(self.get_queryset().filter(is_final=True))
+        queryset = self.filter_queryset(self.get_queryset().filter(stage_type="won"))
         page = self.paginate_queryset(queryset)
         if page is not None:
             serializer = self.get_serializer(page, many=True)

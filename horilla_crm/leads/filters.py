@@ -5,7 +5,7 @@ from horilla.contrib.core.mixins import OwnerFiltersetMixin
 from horilla.contrib.generics.filters import HorillaFilterSet
 
 # Local imports
-from .models import Lead, LeadAssignmentRule, LeadStatus
+from .models import Lead, LeadAssignmentRule, LeadStatus, LostReason
 
 
 class LeadFilter(OwnerFiltersetMixin, HorillaFilterSet):
@@ -42,6 +42,18 @@ class LeadStatusFilter(HorillaFilterSet):
         """Meta class for LeadStatusFilter"""
 
         model = LeadStatus
+        fields = "__all__"
+        exclude = ["additional_info"]
+        search_fields = ["name"]
+
+
+class LostReasonFilter(HorillaFilterSet):
+    """LostReason Filter"""
+
+    class Meta:
+        """Meta class for LostReasonFilter"""
+
+        model = LostReason
         fields = "__all__"
         exclude = ["additional_info"]
         search_fields = ["name"]

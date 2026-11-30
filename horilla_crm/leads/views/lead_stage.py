@@ -118,7 +118,14 @@ class LeadStageListView(LoginRequiredMixin, HorillaListView):
             }
         return None
 
-    columns = ["order", "name", ("is_final", "is_final_col"), "probability"]
+    list_column_visibility = False
+    columns = [
+        "order",
+        "name",
+        (_("Is Final Stage"), "is_final_col"),
+        "probability",
+        "stage_type",
+    ]
     actions = [
         {
             "action": "Edit",
@@ -175,9 +182,6 @@ class ChangeFinalStage(LoginRequiredMixin, View):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadstatus"), name="dispatch"
-)
 class CreateLeadStage(LoginRequiredMixin, HorillaSingleFormView):
     """View to create or edit a LeadStatus instance."""
 
@@ -205,11 +209,12 @@ class CreateLeadStage(LoginRequiredMixin, HorillaSingleFormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("leads.change_leadstatus"), name="dispatch"
+    permission_required_or_denied(["leads.add_leadstatus", "leads.change_leadstatus"]),
+    name="dispatch",
 )
 class ToggleOrderFieldView(LoginRequiredMixin, TemplateView):
     """
-    HTMX endpoint to toggle the visibility of the order field based on is_final checkbox
+    HTMX endpoint to toggle the visibility of the order field based on the chosen stage type
     """
 
     template_name = "partials/order_field.html"
@@ -217,12 +222,16 @@ class ToggleOrderFieldView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         """Return template state for order-field visibility and default value."""
         context = super().get_context_data(**kwargs)
-        is_final = self.request.POST.get("is_final") or self.request.GET.get("is_final")
+        stage_type = self.request.POST.get("stage_type") or self.request.GET.get(
+            "stage_type"
+        )
         current_order_value = self.request.POST.get(
             "order", ""
         ) or self.request.GET.get("order", "")
 
-        context["show_order_field"] = is_final != "on"
+        # Converted / Closed Won and Lost stages are always placed last, so
+        # they have no order of their own to enter.
+        context["show_order_field"] = stage_type not in ("won", "lost")
 
         if context["show_order_field"] and not current_order_value:
             company = get_active_company()
@@ -283,7 +292,7 @@ class UpdateLeadStageOrderView(LoginRequiredMixin, View):
                 # Update orders while maintaining final stage constraints
                 for order, status_id in enumerate(ids, start=1):
                     status = statuses[status_id]
-                    if not status.is_final:  # Only update order for non-final stages
+                    if status.stage_type == "open":  # only open stages are reordered
                         if status.order != order:
                             status.order = order
                             status.save(update_fields=["order"])
@@ -298,21 +307,27 @@ class UpdateLeadStageOrderView(LoginRequiredMixin, View):
 
     def _ensure_final_stages_last(self, company):
         """
-        Ensures all final stages are ordered after non-final stages
+        Keeps the order open stages, then Converted, then Lost
         """
         non_final = list(
-            LeadStatus.objects.filter(company=company, is_final=False).order_by(
+            LeadStatus.objects.filter(company=company, stage_type="open").order_by(
                 "order", "id"
             )
         )
 
         final = list(
-            LeadStatus.objects.filter(company=company, is_final=True).order_by(
+            LeadStatus.objects.filter(company=company, stage_type="won").order_by(
+                "order", "id"
+            )
+        )
+
+        lost = list(
+            LeadStatus.objects.filter(company=company, stage_type="lost").order_by(
                 "order", "id"
             )
         )
 
         with transaction.atomic():
-            for order, status in enumerate(non_final + final, start=1):
+            for order, status in enumerate(non_final + final + lost, start=1):
                 if status.order != order:
                     LeadStatus.objects.filter(id=status.id).update(order=order)

@@ -117,12 +117,29 @@ LINK_RECORDS_ACTION = {
 }
 
 
+def _lead_default_layout(request, default="kanban"):
+    """Converted leads are list-only; every other lead view keeps its default.
+
+    Resolved from the view type rather than written into the URL, so switching
+    the view type back does not carry a stale layout parameter along.
+    """
+    if request.GET.get("view_type") == "converted_lead":
+        return "list"
+    return default
+
+
 class LeadView(LoginRequiredMixin, HorillaView):
     """
     Render the lead page.
     """
 
     default_layout = "kanban"
+
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        # Instance-level override keeps `default_layout` a plain class attribute
+        # that extensions can read or replace.
+        self.default_layout = _lead_default_layout(request, self.default_layout)
 
     nav_url = reverse_lazy("leads:leads_nav")
     list_url = reverse_lazy("leads:leads_list")
@@ -163,6 +180,12 @@ class LeadNavbar(LoginRequiredMixin, HorillaNavView):
 
     default_layout = "kanban"
 
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        # Instance-level override keeps `default_layout` a plain class attribute
+        # that extensions can read or replace.
+        self.default_layout = _lead_default_layout(request, self.default_layout)
+
     search_url = reverse_lazy("leads:leads_list")
     main_url = reverse_lazy("leads:leads_view")
     filterset_class = LeadFilter
@@ -174,7 +197,6 @@ class LeadNavbar(LoginRequiredMixin, HorillaNavView):
     timeline_url = reverse_lazy("leads:leads_timeline")
     model_name = "Lead"
     model_app_label = "leads"
-    exclude_kanban_fields = "lead_owner"
     enable_actions = True
     enable_quick_filters = True
     column_selector_exclude_fields = [
@@ -363,7 +385,7 @@ class LeadListView(LoginRequiredMixin, HorillaListView):
         view_type = self.request.GET.get("view_type") or self.get_default_view_type()
         if view_type == "converted_lead":
             queryset = queryset.filter(is_convert=True)
-            self.actions = None
+            self.actions = [LINK_RECORDS_ACTION]
             self.no_record_add_button = False
             self.no_record_msg = _("Not found coverted leads")
             self.bulk_update_option = False
@@ -451,11 +473,11 @@ class LeadKanbanView(LoginRequiredMixin, HorillaKanbanView):
 
     model = Lead
     view_id = "Lead_Kanban"
+    group_expand_fields = ("lead_status",)
     filterset_class = LeadFilter
     search_url = reverse_lazy("leads:leads_list")
     main_url = reverse_lazy("leads:leads_view")
     group_by_field = "lead_status"
-    exclude_kanban_fields = "lead_owner"
     columns = [
         "title",
         "first_name",
@@ -493,17 +515,58 @@ class LeadKanbanView(LoginRequiredMixin, HorillaKanbanView):
 
         if group_by == "lead_status" and "grouped_items" in context:
             filtered_grouped_items = {}
+            link_columns = []
             num_columns = 0
+
+            converted_url_params = {"view_type": "converted_lead"}
+            if "section" in self.request.GET:
+                converted_url_params["section"] = self.request.GET.get("section")
+            converted_url = (
+                f"{reverse_lazy('leads:leads_view')}?{urlencode(converted_url_params)}"
+            )
+
+            convert_drop_url = str(
+                reverse_lazy("leads:convert_lead", kwargs={"pk": 0})
+            ).replace("/0/", "/__id__/")
+            lost_drop_url = str(
+                reverse_lazy("leads:lead_lost_reason", kwargs={"pk": 0})
+            ).replace("/0/", "/__id__/")
 
             for key, group_data in context["grouped_items"].items():
                 related = group_data.get("related_obj")
-                if related is not None and getattr(related, "is_final", False):
+                if related is not None and related.stage_type == "won":
+                    # Converted leads never appear on the board (they are read-only),
+                    # so show the won stage as a pointer to the Converted Lead list
+                    # instead of an empty column.
+                    link_columns.append(
+                        {
+                            "label": group_data.get("label") or related.name,
+                            "count": super()
+                            .get_queryset()
+                            .filter(is_convert=True)
+                            .count(),
+                            "message": _(
+                                "Converted leads are read-only and are listed separately."
+                            ),
+                            "link_label": _("View Converted Leads"),
+                            "url": converted_url,
+                            "drop_url": convert_drop_url,
+                            "drop_target": "#contentModalBox",
+                            "drop_open": "openContentModal",
+                        }
+                    )
                     continue
+                if related is not None and related.stage_type == "lost":
+                    # Dropping a card on Lost asks for the lost reason first.
+                    group_data["drop_url"] = lost_drop_url
+                    group_data["drop_target"] = "#modalBox"
+                    group_data["drop_open"] = "openModal"
                 filtered_grouped_items[key] = group_data
                 num_columns += 1
 
             context["grouped_items"] = filtered_grouped_items
-            context["num_columns"] = num_columns
+            context["link_columns"] = link_columns
+            context["num_columns"] = num_columns + len(link_columns)
 
         return context
 
@@ -529,12 +592,12 @@ class LeadGroupByView(LoginRequiredMixin, HorillaGroupByView):
 
     model = Lead
     view_id = "leads-group-by"
+    group_expand_fields = ("lead_status",)
     filterset_class = LeadFilter
     search_url = reverse_lazy("leads:leads_list")
     enable_quick_filters = True
     main_url = reverse_lazy("leads:leads_view")
     group_by_field = "lead_status"
-    exclude_kanban_fields = "lead_owner"
     max_visible_actions = 5
 
     columns = [
@@ -580,9 +643,9 @@ class LeadGroupByView(LoginRequiredMixin, HorillaGroupByView):
             # One query for all columns instead of LeadStatus.objects.get per key
             status_ids = [k for k in context["grouped_items"] if k is not None]
             final_ids = set(
-                LeadStatus.objects.filter(pk__in=status_ids, is_final=True).values_list(
-                    "pk", flat=True
-                )
+                LeadStatus.objects.filter(
+                    pk__in=status_ids, stage_type="won"
+                ).values_list("pk", flat=True)
             )
             filtered_grouped_items = {
                 key: group_data
@@ -679,7 +742,7 @@ class LeadChartView(LoginRequiredMixin, HorillaChartView):
             key = row[group_by]
             if key is not None:
                 try:
-                    if LeadStatus.objects.filter(pk=key, is_final=True).exists():
+                    if LeadStatus.objects.filter(pk=key, stage_type="won").exists():
                         continue
                 except Exception:
                     pass
@@ -710,7 +773,7 @@ class LeadChartView(LoginRequiredMixin, HorillaChartView):
             if pk is None:
                 return False
             try:
-                return LeadStatus.objects.filter(pk=pk, is_final=True).exists()
+                return LeadStatus.objects.filter(pk=pk, stage_type="won").exists()
             except Exception:
                 return False
 
@@ -917,51 +980,82 @@ class LeadDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailView)
     pipeline_field = "lead_status"
     tab_url = reverse_lazy("leads:lead_detail_view_tabs")
 
+    def _current_stage_type(self):
+        """stage_type of the lead's current stage (None when it has none)."""
+        status = getattr(self.get_object(), "lead_status", None)
+        return getattr(status, "stage_type", None)
+
     def get_pipeline_choices(self):
-        """Annotate ``is_final`` from LeadStatus.related_obj (CRM-only)."""
+        """
+        Pipeline flow for a lead: the open stages in order, then a single
+        "Closed" pill, like opportunities. Convert and Lost are the two ways a
+        lead closes, so they are chosen in a dialog behind that pill. Once the
+        lead is Lost the pill shows that stage in red and the open stages are
+        not shown as completed.
+        """
         pipeline = super().get_pipeline_choices()
         if not isinstance(pipeline, list):
             return pipeline
+
+        current_type = self._current_stage_type()
+        choices, closed_related, lost_current = [], None, None
         for choice in pipeline:
             related = choice.get("related_obj")
-            choice["is_final"] = bool(
-                related is not None and getattr(related, "is_final", False)
+            kind = getattr(related, "stage_type", "open")
+            if kind == "open":
+                choice["is_final"] = False
+                if current_type == "lost":
+                    choice["is_completed"] = False
+                choices.append(choice)
+                continue
+            closed_related = closed_related or related
+            if kind == "lost" and choice["is_current"]:
+                lost_current = choice
+
+        if lost_current is not None:
+            lost_current.update(
+                is_completed=False, is_final=True, use_custom_colors=True
             )
-        return pipeline
+            choices.append(lost_current)
+        elif closed_related is not None:
+            choices.append(
+                self._make_pipeline_choice(
+                    _("Closed"),
+                    "closed",
+                    False,
+                    False,
+                    related_obj=closed_related,
+                )
+            )
+            choices[-1]["is_final"] = True
+        return choices
+
+    def get_pipeline_custom_colors(self):
+        """Red pill for the Lost stage, like Closed Lost on opportunities."""
+        if self._current_stage_type() == "lost":
+            return {
+                "bg_color": "bg-red-600",
+                "text_color": "text-white",
+                "hover_color": None,
+            }
+        return None
 
     @cached_property
     def final_stage_action(self):
         """
-        Final stage ("Convert") action for lead.
-
-        Always returns a truthy dict so the pipeline template never falls
-        back to its generic hx-post to `update_pipeline` for this stage â€”
-        that endpoint would set lead_status to the final stage directly
-        without creating the Account/Contact/Opportunity records. When the
-        user lacks permission to convert, the dict carries no hx-get, so
-        the pill renders inert instead of opening the conversion modal.
+        Action of the "Closed" pill: opens the dialog where the lead is
+        converted or marked lost. It is always a truthy dict, so the pipeline
+        template never falls back to its generic hx-post to `update_pipeline`,
+        which would set the stage directly (skipping conversion and the lost
+        reason).
         """
-        if _convert_action_hidden_if(self.object):
-            return {
-                # Mouse events must stay live (no pointer-events:none) so
-                # action_tooltip.js can still show the aria-label tooltip on
-                # hover. The click itself is blocked via preventDefault, and
-                # !important pins the pill's own resting bg-primary-400/
-                # text-primary-600 colors against its hover:bg-primary-600/
-                # hover:text-white classes so hovering doesn't visibly change it.
-                "hx-on:click": "event.preventDefault();",
-                "style": (
-                    "cursor:not-allowed;"
-                    "background-color:#FBE5E1!important;"
-                    "color:#E54F38!important;"
-                ),
-                "aria-label": _("You don't have permission to convert this lead"),
-            }
         return {
-            "hx-get": reverse_lazy("leads:convert_lead", kwargs={"pk": self.object.pk}),
-            "hx-target": "#contentModalBox",
+            "hx-get": reverse_lazy(
+                "leads:close_lead_stage", kwargs={"pk": self.object.pk}
+            ),
+            "hx-target": "#modalBox",
             "hx-swap": "innerHTML",
-            "hx-on:click": "openContentModal();",
+            "onclick": "openModal()",
         }
 
     actions = LeadListView.actions

@@ -16,7 +16,7 @@ from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
-from .models import Lead, LeadStatus
+from .models import Lead, LeadStatus, LostReason
 
 
 @floating_menu.register
@@ -52,6 +52,15 @@ class LeadsSettings:
             "perm": "leads.view_leadstatus",
         },
         {
+            "label": LostReason()._meta.verbose_name_plural,
+            "url": reverse_lazy("leads:lost_reason_view"),
+            "hx-target": "#settings-content",
+            "hx-push-url": "true",
+            "hx-select": "#lost-reason-view",
+            "hx-select-oob": "#settings-sidebar",
+            "perm": "leads.view_lostreason",
+        },
+        {
             "label": _("Assignment Rules"),
             "url": reverse_lazy("leads:leads_assignment_view"),
             "hx-target": "#settings-content",
@@ -76,7 +85,7 @@ class LeadsSettings:
             "hx-push-url": "true",
             "hx-select": "#lead-form-builder",
             "hx-select-oob": "#settings-sidebar",
-            "perm": "leads.add_leadcaptureform",
+            "perm": "leads.view_leadcaptureform",
         },
     ]
 

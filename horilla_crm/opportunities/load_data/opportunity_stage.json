@@ -13,7 +13,6 @@
             "name": "Prospecting",
             "order": 1,
             "probability": "10.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -31,7 +30,6 @@
             "name": "Qualification",
             "order": 2,
             "probability": "20.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -49,7 +47,6 @@
             "name": "Needs Analysis",
             "order": 3,
             "probability": "30.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -67,7 +64,6 @@
             "name": "Value Proposition",
             "order": 4,
             "probability": "50.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -85,7 +81,6 @@
             "name": "Id. Decision Makers",
             "order": 5,
             "probability": "60.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -103,7 +98,6 @@
             "name": "Perception Analysis",
             "order": 6,
             "probability": "70.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -121,7 +115,6 @@
             "name": "Proposal/Price Quote",
             "order": 7,
             "probability": "80.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -139,7 +132,6 @@
             "name": "Negotiation/Review",
             "order": 8,
             "probability": "90.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -155,9 +147,8 @@
             "updated_at": "2025-10-13T10:35:19.928Z",
             "updated_by": 1,
             "name": "Closed Lost",
-            "order": 9,
+            "order": 10,
             "probability": "00.00",
-            "is_final": false,
             "stage_type": "lost"
         }
     },
@@ -173,9 +164,8 @@
             "updated_at": "2025-10-13T10:35:19.928Z",
             "updated_by": 1,
             "name": "Closed Won",
-            "order": 10,
+            "order": 9,
             "probability": "100.00",
-            "is_final": true,
             "stage_type": "won"
         }
     },
@@ -193,7 +183,6 @@
             "name": "Initial Outreach",
             "order": 1,
             "probability": "10.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -211,7 +200,6 @@
             "name": "Discovery Call",
             "order": 2,
             "probability": "20.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -229,7 +217,6 @@
             "name": "Requirements Review",
             "order": 3,
             "probability": "30.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -247,7 +234,6 @@
             "name": "Solution Presentation",
             "order": 4,
             "probability": "50.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -265,7 +251,6 @@
             "name": "Stakeholder Mapping",
             "order": 5,
             "probability": "60.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -283,7 +268,6 @@
             "name": "Competitive Positioning",
             "order": 6,
             "probability": "70.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -301,7 +285,6 @@
             "name": "Quote Delivered",
             "order": 7,
             "probability": "80.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -319,7 +302,6 @@
             "name": "Contract Negotiation",
             "order": 8,
             "probability": "90.00",
-            "is_final": false,
             "stage_type": "open"
         }
     },
@@ -335,9 +317,8 @@
             "updated_at": "2025-10-13T10:35:19.928Z",
             "updated_by": 1,
             "name": "Deal Lost",
-            "order": 9,
+            "order": 10,
             "probability": "00.00",
-            "is_final": false,
             "stage_type": "lost"
         }
     },
@@ -353,9 +334,8 @@
             "updated_at": "2025-10-13T10:35:19.928Z",
             "updated_by": 1,
             "name": "Deal Won",
-            "order": 10,
+            "order": 9,
             "probability": "100.00",
-            "is_final": true,
             "stage_type": "won"
         }
     }

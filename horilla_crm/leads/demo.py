@@ -26,7 +26,8 @@ def prepare_demo_rows(rows):
         company = fields.get("company")
         if company not in first_status:
             status = (
-                lead_status.objects.filter(company_id=company, is_final=False)
+                lead_status.objects.filter(company_id=company)
+                .exclude(stage_type="won")
                 .order_by("order")
                 .first()
             )

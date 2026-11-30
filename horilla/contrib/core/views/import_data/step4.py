@@ -33,7 +33,12 @@ from horilla.views.generic import View
 from ...models import ImportHistory
 
 # Local imports
-from .base import get_model_verbose_name
+from .base import (
+    count_importable_fields,
+    get_field_verbose_names,
+    get_model_verbose_name,
+    get_unused_columns,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -79,6 +84,11 @@ class ImportStep4View(View):
                 "unmapped_count": unmapped_count,
                 "module": module,
                 "module_verbose_name": module_verbose_name,
+                "match_field_labels": get_field_verbose_names(
+                    module, app_label, import_data.get("match_fields", [])
+                ),
+                "field_total": count_importable_fields(module, app_label),
+                "unused_columns": get_unused_columns(import_data),
                 "app_label": app_label,
                 "single_import": single_import,
             },
@@ -168,7 +178,10 @@ class ImportStep4View(View):
             import_history.duration_seconds = Decimal(str(duration))
 
             # Determine status
-            if result["error_count"] == 0:
+            if result["total_rows"] == 0:
+                import_history.status = "failed"
+                import_history.error_summary = [str(_("The file has no data rows."))]
+            elif result["error_count"] == 0:
                 import_history.status = "success"
             elif result["successful_rows"] > 0:
                 import_history.status = "partial"
@@ -176,6 +189,18 @@ class ImportStep4View(View):
                 import_history.status = "failed"
 
             import_history.save()
+
+            if result["total_rows"] == 0:
+                return render(
+                    request,
+                    "common/message_fragment.html",
+                    {
+                        "message": _(
+                            "The file has no data rows, so nothing was imported."
+                        ),
+                        "variant": "sm",
+                    },
+                )
 
             # Render success page with results
 
@@ -186,6 +211,9 @@ class ImportStep4View(View):
                     "result": result,
                     "import_data": import_data,
                     "import_history": import_history,
+                    "module_verbose_name": get_model_verbose_name(
+                        import_data.get("module", ""), import_data.get("app_label", "")
+                    ),
                     "single_import": single_import,
                 },
             )
@@ -351,6 +379,7 @@ class ImportStep4View(View):
 
         with transaction.atomic():
             existing_objs = {}
+            unique_seen = None
             if match_fields and import_option in ["1", "2", "3"]:
                 filters = {
                     f"{f}__in": [
@@ -438,10 +467,17 @@ class ImportStep4View(View):
                                     try:
                                         value = int(value)
                                     except ValueError:
-                                        row_errors.append(
-                                            f"Integer field '{meta['verbose_name']}': Cannot convert '{original_value}' to integer"
-                                        )
-                                        value = None
+                                        # Invalid value in the file: use the fallback if set
+                                        fallback = replace_values.get(model_field)
+                                        try:
+                                            if fallback in (None, ""):
+                                                raise ValueError
+                                            value = int(fallback)
+                                        except (ValueError, TypeError):
+                                            row_errors.append(
+                                                f"Integer field '{meta['verbose_name']}': Cannot convert '{original_value}' to integer"
+                                            )
+                                            value = None
                                 else:
                                     value = None
 
@@ -464,10 +500,17 @@ class ImportStep4View(View):
                                             else:
                                                 value = Decimal(str(value))
                                         except (ValueError, Exception):
-                                            row_errors.append(
-                                                f"Decimal field '{meta['verbose_name']}': Cannot convert '{original_value}' to decimal"
-                                            )
-                                            value = None
+                                            # Invalid value in the file: use the fallback if set
+                                            fallback = replace_values.get(model_field)
+                                            try:
+                                                if fallback in (None, ""):
+                                                    raise ValueError
+                                                value = Decimal(str(float(fallback)))
+                                            except (ValueError, TypeError, Exception):
+                                                row_errors.append(
+                                                    f"Decimal field '{meta['verbose_name']}': Cannot convert '{original_value}' to decimal"
+                                                )
+                                                value = None
                                 else:
                                     value = None
 
@@ -694,6 +737,37 @@ class ImportStep4View(View):
                         )
                         continue
 
+                    # Skip rows that would duplicate a model-defined unique key
+                    unique_fields = getattr(model, "IMPORT_UNIQUE_FIELDS", None)
+                    if unique_fields and import_option in ("1", "3"):
+                        if (
+                            import_option == "3"
+                            and match_fields
+                            and tuple(mapped.get(f) for f in match_fields)
+                            in existing_objs
+                        ):
+                            unique_fields = None
+                    if unique_fields and import_option in ("1", "3"):
+                        if unique_seen is None:
+                            unique_seen = set(model.objects.values_list(*unique_fields))
+                        ukey = tuple(
+                            (
+                                company.pk
+                                if f == "company_id" and company
+                                else mapped.get(f)
+                            )
+                            for f in unique_fields
+                        )
+                        if ukey in unique_seen:
+                            msg = "Record already exists (duplicate entry). Skipped."
+                            error_count += 1
+                            errors.append(f"Row {row_index}: {msg}")
+                            detailed_errors.append(
+                                {"row_number": row_index, "errors": msg}
+                            )
+                            continue
+                        unique_seen.add(ukey)
+
                     # Handle import_option
                     if import_option == "1":  # create only
                         if match_fields:
@@ -730,6 +804,7 @@ class ImportStep4View(View):
                             obj.created_by = mapped.get("created_by", user)
                             obj.updated_by = user
                         obj.company = company
+                        obj._import_row = row_index
                         created.append(obj)
 
                     elif import_option == "2":  # update only
@@ -745,6 +820,7 @@ class ImportStep4View(View):
                                 user,
                                 company,
                             )
+                            instance._import_row = row_index
                             updated_groups[frozenset(changed_fields)].append(instance)
                         else:
                             error_count += 1
@@ -780,6 +856,7 @@ class ImportStep4View(View):
                                 user,
                                 company,
                             )
+                            instance._import_row = row_index
                             updated_groups[frozenset(changed_fields)].append(instance)
                         else:
                             obj = model(**mapped)
@@ -789,6 +866,7 @@ class ImportStep4View(View):
                                 obj.created_by = mapped.get("created_by", user)
                                 obj.updated_by = user
                             obj.company = company
+                            obj._import_row = row_index
                             created.append(obj)
                             if match_fields:
                                 existing_objs[key] = obj
@@ -804,18 +882,52 @@ class ImportStep4View(View):
                         }
                     )
 
+            def _record_failure(obj, exc):
+                nonlocal error_count
+                row_no = getattr(obj, "_import_row", None)
+                msg = f"Database error - {exc}"
+                error_count += 1
+                errors.append(f"Row {row_no}: {msg}")
+                detailed_errors.append({"row_number": row_no, "errors": msg})
+
             if created:
-                model.objects.bulk_create(created, batch_size=create_batch_size)
-                created_count = len(created)
+                try:
+                    with transaction.atomic():
+                        model.objects.bulk_create(created, batch_size=create_batch_size)
+                    created_count = len(created)
+                except Exception:  # pylint: disable=broad-except
+                    # Bulk insert failed: save row by row, skip only bad rows
+                    for obj in created:
+                        try:
+                            with transaction.atomic():
+                                obj.pk = None
+                                obj._state.adding = True
+                                obj.save()
+                            created_count += 1
+                        except Exception as exc:  # pylint: disable=broad-except
+                            _record_failure(obj, exc)
 
             for fields, objs in updated_groups.items():
-                if fields:
-                    for i in range(0, len(objs), update_batch_size):
-                        batch = objs[i : i + update_batch_size]
-                        model.objects.bulk_update(
-                            batch, fields=list(fields), batch_size=len(batch)
-                        )
+                if not fields:
+                    continue
+                for i in range(0, len(objs), update_batch_size):
+                    batch = objs[i : i + update_batch_size]
+                    try:
+                        with transaction.atomic():
+                            model.objects.bulk_update(
+                                batch, fields=list(fields), batch_size=len(batch)
+                            )
                         updated_count += len(batch)
+                    except Exception:  # pylint: disable=broad-except
+                        for obj in batch:
+                            try:
+                                with transaction.atomic():
+                                    model.objects.bulk_update(
+                                        [obj], fields=list(fields)
+                                    )
+                                updated_count += 1
+                            except Exception as exc:  # pylint: disable=broad-except
+                                _record_failure(obj, exc)
 
         # Generate error CSV if there are errors
         error_file_path = None
@@ -834,12 +946,13 @@ class ImportStep4View(View):
             "created_count": created_count,
             "updated_count": updated_count,
             "error_count": error_count,
-            "errors": errors[:5],
+            "errors": errors[:3],
             "total_rows": total_rows,
             "successful_rows": successful_rows,
             "success_rate": round(success_rate, 1),
             "error_file_path": error_file_path,
-            "has_more_errors": len(errors) > 5,
+            "has_more_errors": len(errors) > 3,
+            "remaining_errors": max(len(errors) - 3, 0),
         }
 
     def _update_instance(

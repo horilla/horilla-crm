@@ -10,11 +10,12 @@ from functools import lru_cache
 
 # Third-party imports (Django)
 from dateutil.relativedelta import relativedelta
+
+# First party imports (Horilla)
+from django.core.exceptions import ValidationError
 from djmoney.settings import CURRENCY_CHOICES
 
 from horilla.contrib.utils.methods import render_template
-
-# First party imports (Horilla)
 from horilla.db import models
 from horilla.urls import reverse_lazy
 from horilla.utils.choices import DAY_CHOICES, MONTH_CHOICES
@@ -99,6 +100,29 @@ class MultipleCurrency(HorillaCoreModel):
 
     def __str__(self):
         return str(self.currency)
+
+    IMPORT_UNIQUE_FIELDS = ("company_id", "currency")
+
+    def clean(self):
+        """Prevent adding the same currency twice for a company."""
+        super().clean()
+        if self.currency:
+            company_id = self.company_id
+            if company_id is None:
+                from horilla.contrib.utils.middlewares import (
+                    _thread_local,
+                    get_active_company,
+                )
+
+                company = get_active_company(getattr(_thread_local, "request", None))
+                company_id = company.pk if company else None
+            duplicates = MultipleCurrency.all_objects.filter(
+                company_id=company_id, currency=self.currency
+            ).exclude(pk=self.pk)
+            if duplicates.exists():
+                raise ValidationError(
+                    {"currency": _("This currency has already been added.")}
+                )
 
     def get_currency_code(self):
         """

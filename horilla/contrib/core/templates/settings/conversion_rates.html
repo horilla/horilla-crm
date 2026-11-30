@@ -21,7 +21,7 @@
                 <div class="space-y-4">
                     <h3 class="text-sm font-semibold text-gray-800">{% trans "Active Currencies" %}</h3>
                     {% for currency in other_currencies %}
-                        <div class="flex items-center space-x-3">
+                        <div class="grid items-center gap-3" style="grid-template-columns: auto minmax(0,1fr) minmax(0,1.2fr);">
                             <span class="text-sm pt-2 font-medium text-gray-700 whitespace-nowrap">
                                 1 {{ current_default.currency }} =
                             </span>
@@ -32,9 +32,9 @@
                                 value="{{ currency.conversion_rate|default:'0.00' }}"
                                 step="0.000001"
                                 required
-                                class="w-1/2 text-color-600 p-2 placeholder:text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
+                                class="text-color-600 p-2 placeholder:text-xs w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
                             >
-                            <span class="text-sm font-medium text-gray-700 whitespace-nowrap">
+                            <span class="text-sm font-medium text-gray-700 break-words">
                                 {{ currency.get_currency_display }} - ({{ currency.currency }})
                             </span>
                         </div>

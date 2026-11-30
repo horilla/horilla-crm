@@ -43,6 +43,17 @@ from ..utils import fetch_exchange_rate_with_source
 logger = logging.getLogger(__name__)
 
 
+CLOSE_DELETE_MODALS_JS = "".join(
+    f"try{{{fn}();}}catch(e){{}}"
+    for fn in (
+        "CloseDeleteConfirmModal",
+        "closeDeleteModeModal",
+        "closeDeleteModal",
+        "closeModal",
+    )
+)
+
+
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
     permission_required_or_denied("core.view_multiplecurrency"), name="dispatch"
@@ -65,6 +76,12 @@ class CompanyMultipleCurrency(LoginRequiredMixin, TemplateView):
         else:
             cmp = self.request.user.company
         context["has_company"] = bool(cmp)
+        panel = self.request.headers.get(
+            "X-Currency-Panel"
+        ) or self.request.COOKIES.get("currencyPanel", "settings")
+        context["initial_panel"] = (
+            panel if panel in ("settings", "list", "dated") else "settings"
+        )
         if not cmp:
             return context
         currencies = MultipleCurrency.objects.filter(company=cmp)
@@ -73,6 +90,13 @@ class CompanyMultipleCurrency(LoginRequiredMixin, TemplateView):
         context["cmp"] = cmp
         context["currencies"] = currencies
         context["currency_count"] = currencies.count()
+        if context["initial_panel"] == "dated" and context["currency_count"] < 2:
+            context["initial_panel"] = "list"
+        if (
+            context["initial_panel"] != "settings"
+            and not cmp.activate_multiple_currencies
+        ):
+            context["initial_panel"] = "settings"
 
         def _select(field, label, choices, help="", disabled=False):
             return {
@@ -196,7 +220,7 @@ class CompanyMultipleCurrency(LoginRequiredMixin, TemplateView):
         else:
             cmp = request.user.company
 
-        if not request.user.has_perm("core.change_company"):
+        if not request.user.has_perm("core.change_multiplecurrency"):
             return render(request, "403.html")
 
         field = request.POST.get("field")
@@ -352,9 +376,7 @@ class CurrencyNavbar(LoginRequiredMixin, HorillaNavView):
             )
         if MultipleCurrency.objects.filter(company=company).count() < 2:
             return actions
-        if user.has_perm("core.change_multiplecurrency") and user.has_perm(
-            "core.change_company"
-        ):
+        if user.has_perm("core.change_multiplecurrency"):
             actions.append(
                 {
                     "action": _("Change Default Currency"),
@@ -454,7 +476,7 @@ class FetchExchangeRateView(LoginRequiredMixin, View):
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
     permission_required_or_denied(
-        ["core.change_multiplecurrency", "core.change_company"],
+        "core.change_multiplecurrency",
     ),
     name="dispatch",
 )
@@ -484,7 +506,7 @@ class RefreshExchangeRatesView(LoginRequiredMixin, View):
                     _("%(n)s rate(s) updated via %(src)s.")
                     % {"n": updated, "src": source},
                 )
-        return ScriptResponse(msgs=True, extra="$('#reloadCurrencyButton').click();")
+        return ScriptResponse(msgs=True, extra="$('#tab-currency-view').click();")
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -575,7 +597,7 @@ class CurrencyListView(LoginRequiredMixin, HorillaListView):
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
     permission_required_or_denied(
-        ["core.change_multiplecurrency", "core.change_company"],
+        "core.change_multiplecurrency",
         modal=True,
     ),
     name="dispatch",
@@ -713,7 +735,7 @@ class ChangeDefaultCurrencyView(LoginRequiredMixin, View):
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
     permission_required_or_denied(
-        ["core.change_multiplecurrency", "core.change_company"],
+        "core.change_multiplecurrency",
         modal=True,
     ),
     name="dispatch",
@@ -897,6 +919,15 @@ class AddCurrencyView(LoginRequiredMixin, HorillaSingleFormView):
         Adjust fields based on whether editing or adding a currency before form creation.
         """
         pk = self.kwargs.get("pk") or self.request.GET.get("id")
+        if pk and not MultipleCurrency.all_objects.filter(pk=pk).exists():
+            messages.error(
+                request,
+                _("%(model)s matching query does not exist.")
+                % {"model": MultipleCurrency._meta.verbose_name},
+            )
+            return ScriptResponse(
+                msgs=True, close=True, extra="$('#tab-currency-view').click();"
+            )
         if not pk:
             company = get_active_company(request)
             if not company or not company.activate_multiple_currencies:
@@ -1092,7 +1123,7 @@ class DatedConversionRateFormView(LoginRequiredMixin, FormView):
                     updated_by=self.request.user,
                 )
 
-        return ScriptResponse(close=True, extra="$('#reloadCurrencyButton').click();")
+        return ScriptResponse(close=True, extra="$('#tab-currency-view').click();")
 
     def form_invalid(self, form):
         """Re-render dated conversion rate form with validation errors."""
@@ -1220,11 +1251,39 @@ class CurrencyDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
             return response
         return super().delete(request, *args, **kwargs)
 
+    def get(self, request, *args, **kwargs):
+        """If the record is already gone, just refresh the currency section."""
+        if not MultipleCurrency.all_objects.filter(pk=kwargs.get("pk")).exists():
+            messages.error(
+                request,
+                _("%(model)s matching query does not exist.")
+                % {"model": MultipleCurrency._meta.verbose_name},
+            )
+            return self.get_post_delete_response()
+        return super().get(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        """If the record is already gone, just refresh the currency section."""
+        if not MultipleCurrency.all_objects.filter(pk=kwargs.get("pk")).exists():
+            messages.error(
+                request,
+                _("%(model)s matching query does not exist.")
+                % {"model": MultipleCurrency._meta.verbose_name},
+            )
+            return self.get_post_delete_response()
+        return super().post(request, *args, **kwargs)
+
     def get_post_delete_response(self):
-        return HxTriggerResponse(
-            id="reloadCurrencyButton",
-            extra="closeDeleteModeModal();",
+        # Some delete confirmations post with hx-swap="none", which would drop
+        # this body; retarget so the script runs, then reload the tab like Add.
+        response = ScriptResponse(
+            msgs=True,
+            close=True,
+            extra="$('#tab-currency-view').click();" + CLOSE_DELETE_MODALS_JS,
         )
+        response["HX-Retarget"] = "#modalBox"
+        response["HX-Reswap"] = "innerHTML"
+        return response
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -1244,8 +1303,22 @@ class DatedConversionRateEditView(LoginRequiredMixin, HorillaSingleFormView):
     hidden_fields = ["company"]
     full_width_fields = ["conversion_rate"]
     return_response = ScriptResponse(
-        close=True, extra="$('#reloadCurrencyButton').click();"
+        close=True, extra="$('#tab-currency-view').click();"
     )
+
+    def dispatch(self, request, *args, **kwargs):
+        """If the rate is already gone, close the modal and refresh."""
+        pk = kwargs.get("pk")
+        if pk and not DatedConversionRate.all_objects.filter(pk=pk).exists():
+            messages.error(
+                request,
+                _("%(model)s matching query does not exist.")
+                % {"model": DatedConversionRate._meta.verbose_name},
+            )
+            return ScriptResponse(
+                msgs=True, close=True, extra="$('#tab-currency-view').click();"
+            )
+        return super().dispatch(request, *args, **kwargs)
 
     @cached_property
     def form_url(self):
@@ -1267,8 +1340,35 @@ class DatedConversionRateDeleteView(LoginRequiredMixin, HorillaSingleDeleteView)
 
     model = DatedConversionRate
 
+    def get(self, request, *args, **kwargs):
+        """If the rate is already gone, just refresh the list."""
+        if not DatedConversionRate.all_objects.filter(pk=kwargs.get("pk")).exists():
+            messages.error(
+                request,
+                _("%(model)s matching query does not exist.")
+                % {"model": DatedConversionRate._meta.verbose_name},
+            )
+            return self.get_post_delete_response()
+        return super().get(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        """If the rate is already gone, just refresh the list."""
+        if not DatedConversionRate.all_objects.filter(pk=kwargs.get("pk")).exists():
+            messages.error(
+                request,
+                _("%(model)s matching query does not exist.")
+                % {"model": DatedConversionRate._meta.verbose_name},
+            )
+            return self.get_post_delete_response()
+        return super().post(request, *args, **kwargs)
+
     def get_post_delete_response(self):
-        return ScriptResponse(
+        response = ScriptResponse(
             msgs=True,
-            extra="$('#reloadCurrencyButton').click();closeDeleteModeModal();",
+            close=True,
+            extra="$('#tab-currency-view').click();" + CLOSE_DELETE_MODALS_JS,
         )
+        # Keep the body from being dropped by hx-swap="none" confirmations
+        response["HX-Retarget"] = "#modalBox"
+        response["HX-Reswap"] = "innerHTML"
+        return response

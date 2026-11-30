@@ -40,6 +40,7 @@ class ShiftHourListView(LoginRequiredMixin, HorillaListView):
 
     model = ShiftHour
     view_id = "shift-hour-list-view"
+    owner_filtration = False
     bulk_select_option = True
     search_url = reverse_lazy("core:shift_hour_list_view")
     store_ordered_ids = True
@@ -124,7 +125,6 @@ class ShiftHourFormView(LoginRequiredMixin, HorillaSingleFormView):
     form_class = ShiftHourForm
     view_id = "shift-hour-form-view"
     full_width_fields = [
-        "timing_type",
         "week_days",
         "break1_week_days",
         "break2_week_days",
@@ -191,6 +191,9 @@ class ShiftHourDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete a shift hour."""
 
     model = ShiftHour
+    # core.delete_businesshour is enforced by the decorator above; don't also
+    # require core.delete_shifthour on the record.
+    check_delete_permission = False
 
     def get_post_delete_response(self):
         return HttpResponse(

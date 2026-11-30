@@ -86,7 +86,7 @@ class BusinessHourFormView(LoginRequiredMixin, HorillaSingleFormView):
     model = BusinessHour
     form_class = BusinessHourForm
     view_id = "business-hour-form-view"
-    full_width_fields = ["timing_type", "week_days", "day_quick_fill"]
+    full_width_fields = ["week_days", "day_quick_fill"]
     hidden_fields = ["company"]
     save_and_new = False
     return_response = ScriptResponse(
@@ -139,7 +139,12 @@ class BusinessHourFormView(LoginRequiredMixin, HorillaSingleFormView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(permission_required_or_denied("core.view_holiday"), name="dispatch")
+@method_decorator(
+    permission_required_or_denied(
+        ["core.view_businesshour", "core.view_holiday"], require_all=True
+    ),
+    name="dispatch",
+)
 class BusinessHourHolidayListView(LoginRequiredMixin, HorillaListView):
     """Generic list view for holidays linked to a specific business hour."""
 
@@ -220,7 +225,10 @@ class BusinessHourHolidayListView(LoginRequiredMixin, HorillaListView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.view_businesshour"), name="dispatch"
+    permission_required_or_denied(
+        ["core.view_businesshour", "core.view_holiday"], require_all=True
+    ),
+    name="dispatch",
 )
 class BusinessHourHolidayModalView(LoginRequiredMixin, TemplateView):
     """Renders the holiday list inside #contentModalBox."""
@@ -249,7 +257,10 @@ class BusinessHourHolidayModalView(LoginRequiredMixin, TemplateView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.change_businesshour"), name="dispatch"
+    permission_required_or_denied(
+        ["core.change_businesshour", "core.view_holiday"], require_all=True
+    ),
+    name="dispatch",
 )
 class BusinessHourAddHolidayView(LoginRequiredMixin, HorillaSingleFormView):
     """Modal form to select and link unlinked all-users holidays to a business hour."""

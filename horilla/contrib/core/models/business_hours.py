@@ -35,6 +35,21 @@ from .base import HorillaCoreModel
 logger = logging.getLogger(__name__)
 
 
+def _format_user_time(value):
+    """Format a time with the request user's time format (company's as fallback)."""
+    # Lazy import: the generics app imports models at load time.
+    from horilla.contrib.generics.templatetags.horilla_tags._shared import (
+        _get_request_user_company,
+        format_datetime_value,
+    )
+
+    _request, user, company = _get_request_user_company()
+    result = format_datetime_value(
+        value, user=user, company=company, convert_timezone=False
+    )
+    return result if result else time_format(value, "P")
+
+
 def _format_card_time_range(start_label: str, end_label: str) -> str:
     """
     Join formatted times with a spaced en dash.
@@ -268,7 +283,7 @@ class BusinessHour(BusinessHourDayMixin, HorillaCoreModel):
         def fmt(t):
             if not t:
                 return "—"
-            return time_format(t, "P")
+            return _format_user_time(t)
 
         selected = set(self.normalized_week_day_codes())
         # One entry per weekday: [first_code, last_code, hours_text]
@@ -319,7 +334,7 @@ class BusinessHour(BusinessHourDayMixin, HorillaCoreModel):
         def fmt(t):
             if not t:
                 return "—"
-            return time_format(t, "P")
+            return _format_user_time(t)
 
         if self.business_hour_type in ("24_7", "24_5"):
             return [str(_("24 hours"))]
@@ -599,7 +614,7 @@ class ShiftHour(BusinessHourDayMixin, HorillaCoreModel):
         def format_time_value(value):
             if not value:
                 return "--:--"
-            return time_format(value, "P")
+            return _format_user_time(value)
 
         def is_midnight(t):
             return t is None or t == time(0, 0)
@@ -707,7 +722,7 @@ class ShiftHour(BusinessHourDayMixin, HorillaCoreModel):
             ds = getattr(self, f"{slot}_default_start")
             de = getattr(self, f"{slot}_default_end")
             if ds and de:
-                return f"{time_format(ds, 'P')} – {time_format(de, 'P')}"
+                return f"{_format_user_time(ds)} – {_format_user_time(de)}"
             return str(_("Same (incomplete)"))
         return str(_("Different per day"))
 
@@ -730,7 +745,7 @@ class ShiftHour(BusinessHourDayMixin, HorillaCoreModel):
         def format_range(start, end):
             if not (start and end):
                 return None
-            return f"{time_format(start, 'P')} – {time_format(end, 'P')}"
+            return f"{_format_user_time(start)} – {_format_user_time(end)}"
 
         raw = getattr(self, f"{slot}_week_days", None)
         if isinstance(raw, str):

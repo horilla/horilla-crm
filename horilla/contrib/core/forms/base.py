@@ -17,6 +17,7 @@ from horilla.contrib.generics.forms import (
     CheckboxGridSelectMultiple,
     DayQuickFillWidget,
     HorillaModelForm,
+    HorillaSelect,
     PasswordInputWithEye,
 )
 
@@ -138,7 +139,7 @@ class HolidayForm(HorillaModelForm):
                     "hx-include": "#holiday-form-view",
                 }
             ),
-            "frequency": forms.Select(
+            "frequency": HorillaSelect(
                 attrs={
                     "id": "id_frequency",
                     "hx-trigger": "change",
@@ -147,7 +148,7 @@ class HolidayForm(HorillaModelForm):
                     "hx-include": "#holiday-form-view",
                 }
             ),
-            "monthly_repeat_type": forms.Select(
+            "monthly_repeat_type": HorillaSelect(
                 attrs={
                     "id": "id_monthly_repeat_type",
                     "hx-trigger": "change",
@@ -156,7 +157,7 @@ class HolidayForm(HorillaModelForm):
                     "hx-include": "#holiday-form-view",
                 }
             ),
-            "yearly_repeat_type": forms.Select(
+            "yearly_repeat_type": HorillaSelect(
                 attrs={
                     "id": "id_yearly_repeat_type",
                     "hx-trigger": "change",
@@ -538,6 +539,12 @@ class BusinessHourHolidayForm(HorillaModelForm):
             self.instance.holidays.add(*selected)
 
 
+_MSG_END_AFTER_START = _(
+    "End time must be after start time on the same day. "
+    "Use 24-hour time (for example 5:30 PM as 17:30, not 05:30)."
+)
+
+
 class BusinessHourForm(HorillaModelForm):
     """Form class for BusinessHour model."""
 
@@ -588,7 +595,7 @@ class BusinessHourForm(HorillaModelForm):
 
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": _("e.g. US Business Hours")}),
-            "business_hour_type": forms.Select(
+            "business_hour_type": HorillaSelect(
                 attrs={
                     "id": "id_business_hour_type",
                     "hx-trigger": "change",
@@ -597,7 +604,7 @@ class BusinessHourForm(HorillaModelForm):
                     "hx-include": "#business-hour-form-view",
                 }
             ),
-            "timing_type": forms.Select(
+            "timing_type": HorillaSelect(
                 attrs={
                     "id": "id_timing_type",
                     "hx-trigger": "change",
@@ -623,6 +630,10 @@ class BusinessHourForm(HorillaModelForm):
         for name in ("business_hour_type", "timing_type"):
             if name in self.fields:
                 self.fields[name].widget.attrs["hx-get"] = base_url
+
+        # The model help texts only repeat each field's label, so don't show them.
+        for field in self.fields.values():
+            field.help_text = ""
 
         def hide_fields(field_list, nullify=False):
             for name in field_list:
@@ -739,6 +750,33 @@ class BusinessHourForm(HorillaModelForm):
                 default_start = cleaned_data.get("default_start_time")
                 default_end = cleaned_data.get("default_end_time")
 
+                if not week_days:
+                    self.add_error(
+                        "week_days", _("Select at least one weekday for the hours.")
+                    )
+                for name, value, message in (
+                    (
+                        "default_start_time",
+                        default_start,
+                        _(
+                            "Start time is required when using the same hours every day."
+                        ),
+                    ),
+                    (
+                        "default_end_time",
+                        default_end,
+                        _("End time is required when using the same hours every day."),
+                    ),
+                ):
+                    if value is None and name not in self.errors:
+                        self.add_error(name, message)
+                if (
+                    default_start is not None
+                    and default_end is not None
+                    and default_end <= default_start
+                ):
+                    self.add_error("default_end_time", _MSG_END_AFTER_START)
+
                 # Map short codes to full field names
                 for short_code in week_days:
                     day = SHORT_TO_DAY_PREFIX.get(short_code)
@@ -753,6 +791,8 @@ class BusinessHourForm(HorillaModelForm):
                     end = cleaned_data.get(f"{full}_end")
                     if start and end:
                         week_days_selected.append(short)
+                        if end <= start:
+                            self.add_error(f"{full}_end", _MSG_END_AFTER_START)
                     elif start or end:
                         # A half-filled day would otherwise be silently saved as closed
                         self.add_error(
@@ -832,6 +872,8 @@ class RegionalFormattingForm(HorillaModelForm):
         hx_post_url = reverse_lazy("core:regional_formating_view")
 
         for field in self.fields.values():
+            # The labels are self-explanatory here, so no help text icon
+            field.help_text = ""
             if not isinstance(field.widget, forms.HiddenInput):
                 field.widget.attrs.update(
                     {

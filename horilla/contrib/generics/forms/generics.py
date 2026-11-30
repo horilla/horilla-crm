@@ -7,6 +7,7 @@ Contains form classes and helpers used across the horilla.contrib.generics app.
 # Standard library imports
 import logging
 import re
+from html import unescape
 
 # Django imports
 # Third-party imports (Django)
@@ -14,6 +15,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.db.models.fields import Field
 from django.utils.encoding import force_str
+from django.utils.html import strip_tags
 
 from horilla.contrib.core.models import (
     HorillaAttachment,
@@ -22,13 +24,20 @@ from horilla.contrib.core.models import (
     TimelineSpanBy,
 )
 from horilla.contrib.generics.forms.rich_text import HorillaSummernoteWidget
+from horilla.contrib.generics.forms.widgets import (
+    PHONE_COUNTRY_CODES,
+    CustomFileInput,
+    HorillaSelect,
+    PhoneWidget,
+    RowFieldWidget,
+)
 from horilla.contrib.utils.middlewares import _thread_local
 
 # Horilla application imports
 # First party imports (Horilla)
 from horilla.utils.date_ranges import get_date_range_choices, get_preset_date_bounds
-from horilla.utils.html import format_html
 from horilla.utils.text import enter_placeholder
+from horilla.utils.translation import get_language_bidi
 from horilla.utils.translation import gettext_lazy as _
 
 # Third-party imports
@@ -37,7 +46,6 @@ from horilla.utils.translation import gettext_lazy as _
 logger = logging.getLogger(__name__)
 
 
-# Define your horilla.contrib.generics forms here
 class KanbanGroupByForm(forms.ModelForm):
     """Form for configuring group-by settings for Kanban or Group By view."""
 
@@ -50,7 +58,7 @@ class KanbanGroupByForm(forms.ModelForm):
             "model_name": forms.HiddenInput(),
             "app_label": forms.HiddenInput(),
             "view_type": forms.HiddenInput(),
-            "field_name": forms.Select(),
+            "field_name": HorillaSelect(),
         }
 
     def __init__(self, *args, **kwargs):
@@ -58,6 +66,7 @@ class KanbanGroupByForm(forms.ModelForm):
         exclude_fields = kwargs.pop("exclude_fields", [])
         include_fields = kwargs.pop("include_fields", [])
         super().__init__(*args, **kwargs)
+        self.fields["field_name"].label = _("Field Name")
 
         # Try to resolve model/app from data, then initial, then instance
         model_name = (
@@ -128,8 +137,8 @@ class TimelineSpanByForm(forms.ModelForm):
         widgets = {
             "model_name": forms.HiddenInput(),
             "app_label": forms.HiddenInput(),
-            "start_field": forms.Select(),
-            "end_field": forms.Select(),
+            "start_field": HorillaSelect(),
+            "end_field": HorillaSelect(),
         }
 
     def __init__(self, *args, **kwargs):
@@ -315,52 +324,6 @@ class SaveFilterListForm(forms.Form):
         return cleaned_data
 
 
-class PasswordInputWithEye(forms.PasswordInput):
-    """Password input widget with eye icon toggle for showing/hiding password."""
-
-    def __init__(self, attrs=None):
-        """Initialize widget with default styling and optional extra attrs."""
-        default_attrs = {
-            "class": "text-color-600 p-2 placeholder:text-xs font-normal w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm transition duration-300 focus:border-primary-600 pr-10",
-        }
-        if attrs:
-            default_attrs.update(attrs)
-        super().__init__(attrs=default_attrs)
-
-    def render(self, name, value, attrs=None, renderer=None):
-        """Render password input with eye toggle button markup."""
-        password_input = super().render(name, value, attrs, renderer)
-
-        return format_html(
-            """
-            <div class="relative">
-                {}
-                <button type="button" class="absolute inset-y-0 end-0 pe-3 flex items-center"
-                        onclick="togglePassword(this)">
-                    <img src="/static/assets/icons/eye-hide.svg"
-                        alt="Toggle Password"
-                        class="w-4 h-4 text-gray-400 hover:text-gray-600 cursor-pointer" />
-                </button>
-            </div>
-            <script>
-            function togglePassword(btn) {{
-                const container = btn.closest('.relative');
-                const passwordField = container.querySelector('input');
-                const eyeIcon = btn.querySelector('img');
-                if (passwordField.type === 'password') {{
-                    passwordField.type = 'text';
-                    eyeIcon.src = '/static/assets/icons/eye.svg';
-                }} else {{
-                    passwordField.type = 'password';
-                    eyeIcon.src = '/static/assets/icons/eye-hide.svg';
-                }}
-            }}
-            </script>
-            """,
-            password_input,
-        )
-
-
 class HorillaHistoryForm(forms.Form):
     """Base form for filtering history by a date range (same options as the dashboard)."""
 
@@ -413,48 +376,6 @@ class HorillaHistoryForm(forms.Form):
         ]
 
 
-class RowFieldWidget(forms.MultiWidget):
-    """Multi-widget for rendering multiple fields in a single row layout."""
-
-    template_name = "forms/widgets/row_field_widget.html"
-
-    def __init__(self, field_configs, attrs=None):
-        widgets = []
-        self.field_configs = field_configs
-        for config in field_configs:
-            if config["type"] == "select":
-                widgets.append(
-                    forms.Select(
-                        attrs={
-                            "class": "normal-seclect headselect",
-                            "choices": config.get("choices", []),
-                        }
-                    )
-                )
-            elif config["type"] == "text":
-                widgets.append(
-                    forms.TextInput(
-                        attrs={
-                            "class": "h-[35px] text-color-600 p-2 placeholder:text-xs w-full border border-dark-50 rounded-md focus-visible:outline-0 placeholder:text-dark-100 text-sm transition focus:border-primary-600",
-                            "placeholder": config.get("placeholder", "Enter Value"),
-                        }
-                    )
-                )
-        super().__init__(widgets, attrs)
-
-    def decompress(self, value):
-        """Split a combined value into one value per subwidget."""
-        if isinstance(value, (list, tuple)):
-            return list(value)
-        return [None] * len(self.widgets)
-
-    def get_context(self, name, value, attrs):
-        """Add field_configs to the widget template context."""
-        context = super().get_context(name, value, attrs)
-        context["field_configs"] = self.field_configs
-        return context
-
-
 class RowField(forms.MultiValueField):
     """Multi-value field for handling multiple related fields in a row layout."""
 
@@ -484,211 +405,6 @@ class RowField(forms.MultiValueField):
     def compress(self, data_list):
         """Return the list of subfield values as the combined value for the row."""
         return data_list
-
-
-class CustomFileInput(forms.ClearableFileInput):
-    """Custom file input widget with enhanced display and preview capabilities."""
-
-    template_name = "forms/widgets/custom_file_input.html"
-
-    def get_context(self, name, value, attrs):
-        """Add selected_filename and other display data to the widget template context."""
-        context = super().get_context(name, value, attrs)
-
-        selected_filename = None
-        if value:
-            # Check if it's a FieldFile object
-            if hasattr(value, "name") and value.name:
-                # Extract just the filename from the full path
-                selected_filename = value.name.split("/")[-1]
-            elif isinstance(value, str):
-                selected_filename = value.split("/")[-1]
-
-        context["selected_filename"] = selected_filename
-        return context
-
-
-class CheckboxGridSelectMultiple(forms.CheckboxSelectMultiple):
-    """Checkbox-grid widget for any multi-choice field (weekdays, roles, etc).
-
-    Renders options as a responsive grid of bordered checkbox+label
-    pills instead of Django's default stacked ``<ul><li>`` list or the
-    select2 tag-input that generic Horilla forms apply to ordinary
-    ``forms.Select``-based widgets. Drop-in replacement for
-    ``forms.SelectMultiple``/``forms.CheckboxSelectMultiple`` on any
-    ``ModelMultipleChoiceField`` or ``MultipleChoiceField``.
-
-    Generic form templates (e.g. single_form_view.html) key off
-    ``widget.input_type == "checkbox"`` to detect a *single* boolean
-    toggle field and render it as an on/off switch. That check can't
-    tell a lone ``CheckboxInput`` apart from this multi-option widget,
-    since Django gives both the same ``input_type`` value. ``input_type``
-    is set to ``None`` here so this widget is treated as a regular field
-    by those templates; ``create_option`` is overridden to still emit
-    ``type="checkbox"`` on each individual option input, since Django's
-    ``ChoiceWidget.create_option`` otherwise reads that type from
-    ``self.input_type`` too.
-    """
-
-    template_name = "forms/widgets/checkbox_grid_select.html"
-    option_template_name = "forms/widgets/checkbox_grid_option.html"
-    input_type = None
-
-    def create_option(self, *args, **kwargs):
-        """Create a checkbox option for the checkbox grid select multiple widget."""
-        option = super().create_option(*args, **kwargs)
-        option["type"] = "checkbox"
-        return option
-
-
-class DayQuickFillWidget(forms.Widget):
-    """UI-only helper that bulk-fills the per-day start/end time inputs.
-
-    Renders a start/end time pair plus one checkbox per weekday and an
-    "Apply" button. Nothing here is submitted (the inputs carry no ``name``);
-    the inline script copies the chosen range into the ``<day>_start`` /
-    ``<day>_end`` inputs of the ticked days. Use it with a non-model,
-    ``required=False`` form field placed before the per-day fields.
-    """
-
-    template_name = "forms/widgets/day_quick_fill.html"
-
-    def __init__(self, attrs=None, field_prefix=""):
-        """``field_prefix`` is what sits between ``id_`` and ``<day>_start``/``_end``.
-
-        Empty for ``monday_start``; ``"break1_diff_"`` for ``break1_diff_monday_start``.
-        """
-        super().__init__(attrs)
-        self.field_prefix = field_prefix
-
-    def get_context(self, name, value, attrs):
-        """Add the weekday list (short code, label, field-name prefix)."""
-        # Local import: keeps this module's import graph unchanged
-        from horilla.utils.choices import DAY_LABELS, SHORT_TO_DAY_PREFIX, WEEK_ORDER
-
-        context = super().get_context(name, value, attrs)
-        context["widget"]["field_prefix"] = self.field_prefix
-        context["widget"]["days"] = [
-            {
-                "code": code,
-                "label": DAY_LABELS[code],
-                "prefix": SHORT_TO_DAY_PREFIX[code],
-            }
-            for code in WEEK_ORDER
-        ]
-        return context
-
-    def value_from_datadict(self, data, files, name):
-        """Never read back; this widget is display-only."""
-        return None
-
-
-# Phone country-dial-code data: (dial_code, country_name)
-def _build_phone_country_codes():
-    """Build sorted, deduplicated dial-code choices from the phonenumbers library."""
-    try:
-        import phonenumbers
-
-        seen = set()
-        codes = []
-        for region in sorted(phonenumbers.SUPPORTED_REGIONS):
-            dial = phonenumbers.country_code_for_region(region)
-            label = f"+{dial}"
-            if label not in seen:
-                seen.add(label)
-                codes.append((label, label))
-        codes.sort(key=lambda x: int(x[0][1:]))
-        return [("", "+")] + codes
-    except ImportError:
-        return [("", "+")]
-
-
-PHONE_COUNTRY_CODES = _build_phone_country_codes()
-
-
-class PhoneWidget(forms.MultiWidget):
-    """Phone input widget combining a country-code selector and a number input.
-
-    Stores the combined value in the underlying CharField as ``+XX NNNNNN``.
-    No migration is required — the field type is unchanged.
-    """
-
-    template_name = "forms/widgets/phone_widget.html"
-
-    def __init__(self, attrs=None, placeholder=None):
-        widgets = [
-            forms.Select(
-                choices=PHONE_COUNTRY_CODES,
-                attrs={
-                    "class": "js-example-basic-single headselect phone-country-code",
-                    "data-placeholder": "+",
-                },
-            ),
-            forms.TextInput(
-                attrs={
-                    "class": (
-                        "phone-number-input text-color-600 p-2 placeholder:text-xs "
-                        "w-full border border-dark-50 rounded-md "
-                        "focus-visible:outline-0 placeholder:text-dark-100 text-sm "
-                        "[transition:.3s] focus:border-primary-600"
-                    ),
-                    "placeholder": placeholder or _("Enter Phone Number"),
-                }
-            ),
-        ]
-        super().__init__(widgets, attrs)
-
-    def decompress(self, value):
-        """Split stored ``+XX NNNNNN`` into [dial_code, number]."""
-        if value:
-            value = value.strip()
-            if value.startswith("+"):
-                # Match longest known dial code first
-                for code, _ in PHONE_COUNTRY_CODES[1:]:
-                    if value.startswith(code):
-                        rest = value[len(code) :].strip()
-                        return [code, rest]
-                parts = value.split(" ", 1)
-                if len(parts) == 2:
-                    return parts
-                return ["", value]
-            return ["", value]
-        return ["", ""]
-
-    def render(self, name, value, attrs=None, renderer=None):
-        """Render as a flex row: [Select2 country-code select][number input]."""
-        if not isinstance(value, list):
-            value = self.decompress(value)
-        code_widget, number_widget = self.widgets
-        final_attrs = self.build_attrs(self.attrs, attrs or {})
-        id_ = final_attrs.get("id", f"id_{name}")
-        select_id = f"{id_}_0"
-
-        code_html = code_widget.render(f"{name}_0", value[0], {"id": select_id})
-        number_html = number_widget.render(f"{name}_1", value[1], {"id": f"{id_}_1"})
-
-        if isinstance(code_widget, forms.HiddenInput):
-            return format_html(
-                '<div class="phone-widget-wrapper">{}{}</div>',
-                code_html,
-                number_html,
-            )
-
-        # No per-field init script here: the country-code <select> carries
-        # "js-example-basic-single" (see widgets above), so the app-wide
-        # htmx:afterSwap handler in global.js already re-initialises it,
-        # scoped to the swapped content. A per-field script bound its own
-        # permanent document-level listener keyed by this element's id;
-        # since ids are reused across wizard steps, that listener kept
-        # firing select2() on later steps' hidden replacement input too.
-        return format_html(
-            '<div class="flex items-center gap-2 w-full phone-widget-wrapper mt-1">'
-            '<div style="width:25%;flex-shrink:0">{}</div>'
-            '<div style="width:75%">{}</div>'
-            "</div>",
-            code_html,
-            number_html,
-        )
 
 
 class PhoneField(forms.MultiValueField):
@@ -812,16 +528,27 @@ class HorillaAttachmentForm(forms.ModelForm):
         if inline:
             # Compact composer on the detail page: title is optional.
             self.fields["title"].required = False
+            self.fields["title"].label = ""
+            self.fields["title"].widget.attrs.update(
+                {
+                    "class": "notes-title-input w-full bg-primary-50 text-sm font-semibold text-gray-800 placeholder:font-normal placeholder:text-gray-400 focus:outline-none",
+                    "placeholder": _("Title (optional)"),
+                    "autocomplete": "off",
+                }
+            )
             if self.instance.pk:
-                # Editing in place: note text and file can change; title and
-                # pin state are left as they are.
-                for name in ("is_pinned", "title"):
-                    self.fields.pop(name, None)
+                # Editing in place: the pin state stays as it is. A title that
+                # was derived from the note is not offered as one to edit.
+                self.fields.pop("is_pinned", None)
+                self.initial["title"] = (
+                    self.instance.title_text if self.instance.show_title else ""
+                )
             self.fields["description"].widget = HorillaSummernoteWidget(
                 preset="chatter",
                 settings={
                     "placeholder": str(_("Log a note…")),
                     "disableResizeEditor": True,
+                    "direction": "rtl" if get_language_bidi() else "ltr",
                 },
             )
             if self.instance.pk and self.instance.file:
@@ -841,25 +568,21 @@ class HorillaAttachmentForm(forms.ModelForm):
         if removing:
             # False tells the model form to clear the stored file.
             cleaned["file"] = False
-        if self.inline and not (cleaned.get("title") or "").strip():
-            if self.instance.pk and self.instance.show_title:
-                if removing and not HorillaAttachment.derive_title(
-                    cleaned.get("description"), ""
-                ):
-                    self.add_error("description", _("Write a note or keep the file."))
-                # A typed title is kept when only the note text is edited.
-                cleaned["title"] = self.instance.title
-                return cleaned
-            upload = cleaned.get("file")
-            filename = getattr(upload, "name", "") or (
-                self.instance.file.name if self.instance.file and not removing else ""
-            )
-            title = HorillaAttachment.derive_title(cleaned.get("description"), filename)
-            if title:
-                cleaned["title"] = title
-                self.errors.pop("title", None)
-            else:
-                self.add_error(
-                    "description", _("Write a note or attach a file to log it.")
+        if self.inline:
+            title = (cleaned.get("title") or "").strip()
+            cleaned["title"] = title or None
+            if not title:
+                # No title is stored for an entry logged without one; it needs a
+                # note or a file instead.
+                has_text = bool(
+                    unescape(strip_tags(cleaned.get("description") or "")).strip()
                 )
+                has_file = bool(
+                    cleaned.get("file") or (self.instance.file and not removing)
+                )
+                if not (has_text or has_file):
+                    self.add_error(
+                        "description", _("Write a note or attach a file to log it.")
+                    )
+                self.errors.pop("title", None)
         return cleaned

@@ -70,7 +70,51 @@ class HorillaKanbanGroupByView(FormView):
         kwargs["include_fields"] = include_fields
         kwargs["initial"] = kwargs.get("initial") or {}
         kwargs["initial"]["view_type"] = view_type
+        if not self.request.POST and model_name and app_label:
+            selected = self._get_current_group_field(
+                model_name, app_label, view_type, exclude_fields, include_fields
+            )
+            if selected:
+                kwargs["initial"]["field_name"] = selected
         return kwargs
+
+    def _get_current_group_field(
+        self, model_name, app_label, view_type, exclude_fields, include_fields
+    ):
+        """Return the saved group-by field, else the view's default/first allowed field."""
+        view_type = view_type or "kanban"
+        saved = (
+            KanbanGroupBy.all_objects.filter(
+                model_name=model_name,
+                app_label=app_label,
+                user=self.request.user,
+                view_type=view_type,
+            )
+            .values_list("field_name", flat=True)
+            .first()
+        )
+        choices = KanbanGroupBy(
+            model_name=model_name, app_label=app_label
+        ).get_model_groupby_fields(
+            user=self.request.user,
+            exclude_fields=exclude_fields,
+            include_fields=include_fields,
+        )
+        allowed = [c[0] for c in choices]
+        if saved in allowed:
+            return saved
+        try:
+            model = apps.get_model(app_label=app_label, model_name=model_name)
+            registry = (
+                HorillaGroupByView if view_type == "group_by" else HorillaKanbanView
+            )._view_registry
+            view_cls = registry.get(model)
+            default = getattr(view_cls, "group_by_field", None)
+        except LookupError:
+            default = None
+        if default in allowed:
+            return default
+        return allowed[0] if allowed else None
 
     def get_context_data(self, **kwargs):
         """Add group_by_view_type and settings_title to template context."""

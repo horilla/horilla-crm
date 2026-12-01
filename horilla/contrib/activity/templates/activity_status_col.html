@@ -1,15 +1,28 @@
-<form
-    hx-post="{% url 'activity:activity_status_update' instance.pk %}"
-    hx-trigger="change from:find select"
-    hx-swap="outerHTML"
-    class="w-full"
->
-    {% csrf_token %}
-    <select name="status" class="js-example-basic-single headselect mt-0 w-full">
-        {% for val, label in status_choices %}
-            <option value="{{ val }}" {% if instance.status == val %}selected{% endif %}>
-                {{ label }}
-            </option>
-        {% endfor %}
-    </select>
-</form>
+{% if read_only %}
+    {# Read-only row (e.g. a converted lead): same dropdown as the other rows, but disabled. #}
+    <div class="w-full" title="{% trans 'Read-only' %}">
+        <select class="js-example-basic-single headselect mt-0 w-full" disabled aria-disabled="true">
+            {% for val, label in status_choices %}
+                <option value="{{ val }}" {% if instance.status == val %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+{% else %}
+    <form
+        hx-post="{% url 'activity:activity_status_update' instance.pk %}"
+        hx-trigger="change from:find select"
+        hx-swap="outerHTML"
+        class="w-full"
+    >
+        {% csrf_token %}
+        <select name="status" class="js-example-basic-single headselect mt-0 w-full">
+            {% for val, label in status_choices %}
+                <option value="{{ val }}" {% if instance.status == val %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+{% endif %}

@@ -18,11 +18,22 @@ register_model_for_feature(
         "automation",
         "mail_template",
         "export_data",
+        "import_data",
         "notification_template",
         "report_choices",
         "dashboard_component",
     ],
     options={
+        # Set by the app, not typed in: the call length is worked out from
+        # call_duration_display on save, the rest come from the meeting integrations.
+        "import_data": {
+            "exclude_fields": [
+                "call_duration_seconds",
+                "google_event_id",
+                "meeting_url",
+                "external_participants",
+            ]
+        },
         "global_search": {
             "search_fields": [
                 "subject",
@@ -41,6 +52,6 @@ register_model_for_feature(
                 "status",
                 ("Owner", "owner"),
             ],
-        }
+        },
     },
 )

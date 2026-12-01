@@ -2,9 +2,15 @@
 Tests for the activity app
 """
 
+# Standard library imports
+from datetime import timedelta
+
 # Third-party imports (Django)
 from auditlog.models import LogEntry
+from django.contrib.auth.signals import user_logged_in
 from django.test import TestCase
+from django.urls import reverse
+from login_history.models import post_login
 
 # First party imports (Horilla)
 from horilla.contrib.activity.models import Activity
@@ -13,6 +19,7 @@ from horilla.contrib.generics.templatetags.horilla_tags.history_display import (
     create_status_display,
     create_type_display,
 )
+from horilla.utils import timezone
 from horilla.utils.translation import override
 
 
@@ -115,17 +122,107 @@ class AllDayActivityDateTests(TestCase):
         """Only the day is checked for an all-day event, so today is allowed."""
         from datetime import timedelta
 
-        from horilla.contrib.activity.forms import EventForm
         from horilla.utils import timezone
 
         earlier_today = timezone.localtime().replace(hour=0, minute=1)
-        form = EventForm()
-        form.cleaned_data = {}
-        from horilla.contrib.activity.forms import _validate_not_past
-
-        _validate_not_past(form, "start_datetime", earlier_today, date_only=True)
-        self.assertNotIn("start_datetime", form.errors)
-        _validate_not_past(
-            form, "start_datetime", earlier_today - timedelta(days=1), date_only=True
+        today = Activity(
+            activity_type="event", is_all_day=True, start_datetime=earlier_today
         )
-        self.assertIn("start_datetime", form.errors)
+        self.assertNotIn("start_datetime", today._date_errors())
+        yesterday = Activity(
+            activity_type="event",
+            is_all_day=True,
+            start_datetime=earlier_today - timedelta(days=1),
+        )
+        self.assertIn("start_datetime", yesterday._date_errors())
+
+    def test_the_forms_report_a_date_error_once(self):
+        """A past start and an end before the start each give one error on the field."""
+        from datetime import timedelta
+
+        from horilla.contrib.activity.forms import EventForm
+        from horilla.utils import timezone
+
+        now = timezone.localtime()
+        form = EventForm(
+            {
+                "subject": "Demo",
+                "start_datetime": (now - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M"),
+                "end_datetime": (now - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M"),
+            }
+        )
+        form.is_valid()
+        self.assertEqual(len(form.errors["start_datetime"]), 1)
+        self.assertEqual(len(form.errors["end_datetime"]), 1)
+
+
+class ActivityEditDetailsDateTests(TestCase):
+    """Edit Details on an activity checks its dates like the activity forms do."""
+
+    def setUp(self):
+        from horilla.auth.models import User
+
+        self.company = Company.objects.create(
+            name="Acme", email="acme@example.com", country="US"
+        )
+        self.user = User.objects.create_superuser(
+            username="admin",
+            email="admin@example.com",
+            password="pass",
+            company=self.company,
+        )
+        # django-login-history reads request.META['HTTP_USER_AGENT'] on login,
+        # which the test client's bare request doesn't set.
+        user_logged_in.disconnect(post_login)
+        self.addCleanup(user_logged_in.connect, post_login)
+        self.client.force_login(self.user)
+        self.start = timezone.now() + timedelta(days=3)
+        self.activity = Activity.objects.create(
+            subject="Demo",
+            activity_type="meeting",
+            status="scheduled",
+            company=self.company,
+            owner=self.user,
+            start_datetime=self.start,
+            end_datetime=self.start + timedelta(hours=1),
+        )
+
+    def _edit(self, **values):
+        url = reverse(
+            "generics:update_all_fields",
+            kwargs={
+                "pk": self.activity.pk,
+                "app_label": "activity",
+                "model_name": "Activity",
+            },
+        )
+        return self.client.post(url, values, HTTP_HX_REQUEST="true")
+
+    @staticmethod
+    def _local(value):
+        return timezone.localtime(value).strftime("%Y-%m-%dT%H:%M")
+
+    def test_end_before_start_is_rejected(self):
+        """An end earlier than the start shows an error and saves nothing."""
+        response = self._edit(
+            end_datetime=self._local(self.start - timedelta(hours=2)),
+        )
+        self.assertContains(response, "must be later than start")
+        self.activity.refresh_from_db()
+        self.assertEqual(self.activity.end_datetime, self.start + timedelta(hours=1))
+
+    def test_a_past_date_is_rejected(self):
+        """A start moved into the past shows an error and saves nothing."""
+        response = self._edit(
+            start_datetime=self._local(timezone.now() - timedelta(days=2)),
+        )
+        self.assertContains(response, "cannot be in the past")
+        self.activity.refresh_from_db()
+        self.assertEqual(self.activity.start_datetime, self.start)
+
+    def test_a_valid_change_is_saved(self):
+        """A later end on the same activity is still accepted."""
+        new_end = self.start + timedelta(hours=3)
+        self._edit(end_datetime=self._local(new_end))
+        self.activity.refresh_from_db()
+        self.assertEqual(self._local(self.activity.end_datetime), self._local(new_end))

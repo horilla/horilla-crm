@@ -19,11 +19,24 @@ from horilla.db import models
 from horilla.db.models import Manager, QuerySet
 from horilla.urls import reverse
 from horilla.utils.html import escape, format_html
+from horilla.utils.text import enter_placeholder, select_placeholder
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
 from ._registry import register
 from ._shared import _get_request_user_company, display_fk, format_datetime_value
+
+
+@register.filter
+def select_ph(label):
+    """Return the generic \"Select <Label>\" placeholder."""
+    return select_placeholder(label)
+
+
+@register.filter
+def enter_ph(label):
+    """Return the generic \"Enter <Label>\" placeholder."""
+    return enter_placeholder(label)
 
 
 def _format_string(string, instance):
@@ -148,6 +161,17 @@ def get_item_form(dictionary, key):
 def is_image_field(field):
     """Return True if the bound field's underlying Field is a Django ImageField."""
     return isinstance(getattr(field, "field", field), FormImageField)
+
+
+@register.filter
+def file_url(value):
+    """Return the URL of a stored file, or "" when there is none (e.g. a fresh upload)."""
+    if isinstance(value, str):
+        return value
+    try:
+        return value.url if value else ""
+    except (ValueError, AttributeError):
+        return ""
 
 
 @register.filter

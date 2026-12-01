@@ -1,7 +1,7 @@
 <style>
-    /* Country code only needs room for the longest dial code (e.g. +989). */
+    /* Country code only needs room for the longest dial code (e.g. +989) plus the clear "x" and arrow. */
     #details-bulk-edit-form .phone-widget-wrapper > div:first-child {
-        width: 4.5rem !important;
+        width: 5.5rem !important;
     }
     #details-bulk-edit-form .phone-widget-wrapper > div:last-child {
         width: auto !important;
@@ -19,7 +19,7 @@
         hx-swap="outerHTML"
     >
         <input type="hidden" name="return_url" value="{{ cancel_url }}">
-        {% include "partials/inline_edit_banner.html" with form=True banner_title=obj banner_image=obj.get_avatar cancel_url=cancel_url target="closest #details-tab-content" %}
+        {% include "partials/inline_edit_banner.html" with form=True banner_title=obj banner_image=obj.get_avatar cancel_url=cancel_url cancel_reload=cancel_reload target="closest #details-tab-content" %}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {% for entry in fields %}
                 {% with field_info=entry.info %}

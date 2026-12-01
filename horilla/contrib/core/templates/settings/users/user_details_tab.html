@@ -12,9 +12,7 @@
             {% csrf_token %}
             {% include "partials/inline_edit_banner.html" with cancel_url=tab_url target="#user-detail-view" %}
 
-            {% if form.non_field_errors %}
-                <div class="text-xs text-red-600 mb-3">{{ form.non_field_errors }}</div>
-            {% endif %}
+            {% error_box form.non_field_errors size="sm" extra_attr="data-form-error" %}
 
             {% include "partials/inline_edit_form_sections.html" %}
         </form>

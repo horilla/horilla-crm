@@ -10,8 +10,13 @@ a model, a form class and its templates.
 """
 
 # Third-party imports (Django)
+import uuid
+
 from django.contrib import messages
 from django.core.exceptions import FieldDoesNotExist
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
+from django.core.files.uploadedfile import SimpleUploadedFile
 
 # First party imports (Horilla)
 from horilla.db import models
@@ -22,6 +27,7 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.web import ScriptResponse
 
 FILE_FIELD_TYPES = (models.FileField, models.ImageField)
+PENDING_DIR = "inline_edit_tmp"
 
 
 class HorillaInlineEditMixin:
@@ -133,16 +139,63 @@ class HorillaInlineEditMixin:
         if not self.can_change():
             messages.error(request, _("You do not have permission to edit this."))
             return ScriptResponse(reload=True, status=403)
-        form = self.form_class(
-            request.POST, request.FILES, instance=obj, request=request
-        )
+        files = self.restore_pending_files(request)
+        form = self.form_class(request.POST, files, instance=obj, request=request)
         if not form.is_valid():
+            form.pending_files = self.stash_pending_files(form, files)
             return self.render_inline(request, obj, form=form)
         obj = form.save()
+        self.discard_pending_files(request)
         self.clear_removed_files(request, form, obj)
         self.after_save(request, obj)
         messages.success(request, self.success_message)
         return self.on_saved(request, obj)
+
+    def restore_pending_files(self, request):
+        """
+        Uploads of this submit plus any stashed by an earlier failed submit
+        (``_pending_<field>``), so a valid file survives other fields' errors.
+        """
+        files = request.FILES.copy()
+        for key, path in request.POST.items():
+            name = key[len("_pending_") :]
+            if not key.startswith("_pending_") or name in files:
+                continue
+            if not path.startswith(f"{PENDING_DIR}/") or ".." in path:
+                continue
+            if request.POST.get(f"id_{name}_clear") == "true":
+                continue
+            try:
+                with default_storage.open(path) as stored:
+                    content = stored.read()
+            except (FileNotFoundError, OSError):
+                continue
+            files[name] = SimpleUploadedFile(
+                path.rsplit("/", 1)[-1].split("_", 1)[-1], content
+            )
+        return files
+
+    def stash_pending_files(self, form, files):
+        """Store the form's valid uploads; return ``{field: {"path", "url"}}``."""
+        pending = {}
+        for name in files:
+            if name in form.errors or name not in form.fields:
+                continue
+            upload = files[name]
+            upload.seek(0)
+            path = default_storage.save(
+                f"{PENDING_DIR}/{uuid.uuid4().hex}_{upload.name}",
+                ContentFile(upload.read()),
+            )
+            pending[name] = {"path": path, "url": default_storage.url(path)}
+        return pending
+
+    def discard_pending_files(self, request):
+        """Delete files stashed by earlier failed submits."""
+        for key, path in request.POST.items():
+            if key.startswith("_pending_") and path.startswith(f"{PENDING_DIR}/"):
+                if ".." not in path and default_storage.exists(path):
+                    default_storage.delete(path)
 
     def clear_removed_files(self, request, form, obj):
         """Delete file fields whose "Remove photo" was used without a new upload."""

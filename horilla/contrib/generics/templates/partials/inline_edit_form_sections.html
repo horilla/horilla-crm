@@ -1,11 +1,11 @@
 <style>
-    /* Country code only needs room for the longest dial code (e.g. +989). */
+    /* Country code only needs room for the longest dial code (e.g. +989) plus the clear "x" and arrow. */
     .inline-edit-sections .phone-widget-wrapper > div:first-child {
-        width: 4.5rem !important;
+        width: 5.5rem !important;
     }
     .inline-edit-sections .phone-widget-wrapper > div:last-child {
-        width: auto !important;
         flex: 1 1 0%;
+        width: auto !important;
         min-width: 0;
     }
 </style>
@@ -16,51 +16,69 @@
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
             {% for field in fieldset.fields %}
-                <div data-field-name="{{ field.name }}"{% if field.field.widget.attrs.fullwidth %} class="md:col-span-2"{% endif %}>
+                <div
+                    data-field-name="{{ field.name }}"
+                    class="{% if field.errors %}[&_input]:!border-red-600 [&_select]:!border-red-600 [&_textarea]:!border-red-600 [&_.select2-selection]:!border-red-600 {% endif %}flex flex-col{% if field.field.widget.attrs.fullwidth %} md:col-span-2{% endif %}"
+                >
                     {% if field.field.widget.input_type == 'file' and field.field|is_image_field %}
-                        <label class="text-xs font-semibold text-color-600 mb-1 block">{{ field.label }}</label>
-                        <div class="flex items-center gap-3">
-                            <div
-                                id="{{ field.id_for_label }}-dropzone"
-                                class="relative w-16 h-16 flex-shrink-0 cursor-pointer"
-                                onclick="document.getElementById('{{ field.id_for_label }}').click()"
-                            >
-                                <div class="relative w-16 h-16 rounded-full overflow-hidden bg-gray-100 border border-dark-50 shadow-sm transition hover:shadow-md flex items-center justify-center">
-                                    <img
-                                        id="{{ field.id_for_label }}-preview"
-                                        src="{% if field.value %}{{ field.value.url }}{% endif %}"
-                                        alt=""
-                                        class="absolute top-0 start-0 w-16 h-16 object-cover"
-                                        style="{% if not field.value %}display:none;{% endif %}"
-                                        onload="this.style.removeProperty('display'); this.nextElementSibling.style.display='none';"
-                                        onerror="this.style.display='none';"
-                                    >
+                        <label class="text-xs font-semibold text-color-600 mb-1 block">{{ field.label }}
+                            {% if field.field.required %}<span class="text-red-600">*</span>{% endif %}</label>
+                        {% with pending=form.pending_files|get_item_form:field.name %}{% with preview_url=pending.url|default:field.value|file_url %}
+                                <div class="flex items-center gap-3">
                                     <div
-                                        id="{{ field.id_for_label }}-placeholder"
-                                        class="flex items-center justify-center pointer-events-none"
-                                        style="{% if field.value %}display:none;{% endif %}"
+                                        id="{{ field.id_for_label }}-dropzone"
+                                        class="relative w-16 h-16 flex-shrink-0 cursor-pointer"
+                                        onclick="document.getElementById('{{ field.id_for_label }}').click()"
                                     >
-                                        <i class="fa-solid fa-image text-lg text-gray-400"></i>
+                                        <div class="relative w-16 h-16 rounded-full overflow-hidden bg-gray-100 border border-dark-50 shadow-sm transition hover:shadow-md flex items-center justify-center">
+                                            <img
+                                                id="{{ field.id_for_label }}-preview"
+                                                src="{{ preview_url|default:'' }}"
+                                                alt=""
+                                                class="absolute top-0 start-0 w-16 h-16 object-cover"
+                                                style="{% if not preview_url %}display:none;{% endif %}"
+                                                onload="this.style.removeProperty('display'); this.nextElementSibling.style.display='none'"
+                                                onerror="this.style.display='none'"
+                                            >
+                                            <div
+                                                id="{{ field.id_for_label }}-placeholder"
+                                                class="flex items-center justify-center pointer-events-none"
+                                                style="{% if preview_url %}display:none;{% endif %}"
+                                            >
+                                                <i class="fa-solid fa-image text-lg text-gray-400"></i>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="absolute bottom-0 end-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary-600 text-white border-2 border-white shadow-sm pointer-events-none"
+                                        >
+                                            <i class="fa-solid fa-camera text-[9px]"></i>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <p class="text-[11px] text-gray-500">{% trans "JPG or PNG" %}</p>
+                                        <button
+                                            type="button"
+                                            id="{{ field.id_for_label }}-clear"
+                                            class="text-xs text-primary-600 hover:text-primary-700 font-medium transition-colors text-start"
+                                            style="{% if preview_url %}display:block;{% else %}display:none;{% endif %}"
+                                        >
+                                            {% trans "Remove photo" %}
+                                        </button>
                                     </div>
                                 </div>
-                                <span class="absolute bottom-0 end-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary-600 text-white border-2 border-white shadow-sm pointer-events-none">
-                                    <i class="fa-solid fa-camera text-[9px]"></i>
-                                </span>
-                            </div>
-                            <div class="flex flex-col">
-                                <p class="text-[11px] text-gray-500">{% trans "JPG or PNG" %}</p>
-                                <button
-                                    type="button"
-                                    id="{{ field.id_for_label }}-clear"
-                                    class="text-xs text-primary-600 hover:text-primary-700 font-medium transition-colors text-start"
-                                    style="{% if field.value %}display:block;{% else %}display:none;{% endif %}"
-                                >
-                                    {% trans "Remove photo" %}
-                                </button>
-                            </div>
-                        </div>
+                            {% endwith %}{% endwith %}
+                        {% if pending %}<input
+                                type="hidden"
+                                name="_pending_{{ field.name }}"
+                                value="{{ pending.path }}"
+                            >{% endif %}
                         <div style="display: none">{{ field }}</div>
-                        <input type="hidden" name="id_{{ field.name }}_clear" id="{{ field.id_for_label }}_clear_input" value="false">
+                        <input
+                            type="hidden"
+                            name="id_{{ field.name }}_clear"
+                            id="{{ field.id_for_label }}_clear_input"
+                            value="false"
+                        >
                         <script>
                             (function () {
                                 const input = document.getElementById('{{ field.id_for_label }}');
@@ -96,12 +114,16 @@
                     {% elif field.field.widget.input_type == 'checkbox' %}
                         {% include "partials/boolean_segmented.html" with field=field %}
                     {% else %}
-                        <label class="text-xs font-semibold text-color-600" for="{{ field.id_for_label }}">{{ field.label }}</label>
-                        {{ field }}
+                        <div class="{% if 'select' in field.field.widget.attrs.class|lower or field.field.widget.input_type == 'select' %}mb-2{% else %}mb-1{% endif %}">
+                            <label
+                                class="text-xs font-semibold text-color-600"
+                                for="{{ field.id_for_label }}"
+                            >{{ field.label }} {% if field.field.required %}<span class="text-red-600"
+                                    >*</span>{% endif %}</label>
+                        </div>
+                        <div class="relative">{{ field }}</div>
                     {% endif %}
-                    {% if field.errors %}
-                        <div class="text-xs text-red-600 mt-1">{{ field.errors }}</div>
-                    {% endif %}
+                    {% error_box field.errors extra_attr="data-field-error" %}
                 </div>
             {% endfor %}
         </div>

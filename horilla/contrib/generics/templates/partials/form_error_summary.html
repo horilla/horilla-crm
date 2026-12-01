@@ -1,9 +1,8 @@
-
 {% load i18n %}
-{% if form.errors %}
-    <div class="hidden has-[a]:flex bg-red-50 text-red-500 px-4 py-3 rounded-lg text-sm mb-4 me-2 items-center gap-3" role="alert">
-        <div class="font-semibold whitespace-nowrap">{% if form.errors|length == 1 %}{% trans "Please check this field:" %}{% else %}{% trans "Please check these fields:" %}{% endif %}</div>
-        <div class="flex flex-nowrap items-center gap-2 overflow-x-auto min-w-0">
+{% if form.errors and form.visible_fields|length > 8 %}
+    <div class="hidden has-[a]:flex bg-red-50 text-red-500 px-4 py-3 rounded-lg text-sm mb-4 me-2 items-start gap-3" role="alert">
+        <div class="font-semibold whitespace-nowrap shrink-0 py-0.5">{% if form.errors|length == 1 %}{% trans "Please check this field:" %}{% else %}{% trans "Please check these fields:" %}{% endif %}</div>
+        <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
             {% for field in form %}
                 {% if not field.is_hidden and field.errors %}
                     <a

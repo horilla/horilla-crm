@@ -178,6 +178,8 @@ class GetFieldValueWidgetView(LoginRequiredMixin, View):
             )
             operator_choices = [("", "---------")] + list(filter_ops_for_type)
 
+            # The blank option is only the closed-state placeholder (same as
+            # HorillaSelect): hidden from the opened list via data-hide-in-list.
             options_iter = (
                 (
                     escape(force_str(val)),
@@ -185,15 +187,16 @@ class GetFieldValueWidgetView(LoginRequiredMixin, View):
                         ' selected="selected"'
                         if str(val) == str(existing_operator)
                         else ""
-                    ),
+                    )
+                    + (" data-hide-in-list" if val in ("", None) else ""),
                     escape(force_str(label)),
                 )
                 for val, label in operator_choices
             )
             options_html = format_html_join(
                 "",
-                '<option value="{}" {}>{}</option>',
-                options_iter,
+                '<option value="{}"{}>{}</option>',
+                ((v, mark_safe(a), l) for v, a, l in options_iter),
             )
             # HTMX so changing operator refetches value widget (e.g. "between" -> two inputs)
             hx_vals = json.dumps(
@@ -213,6 +216,7 @@ class GetFieldValueWidgetView(LoginRequiredMixin, View):
                 '<div id="id_operator_{}_container" hx-swap-oob="true">'
                 '<select name="operator_{}" id="id_operator_{}" '
                 'class="js-example-basic-single headselect" '
+                'data-placeholder="Select Operator" '
                 'hx-get="{}" hx-target="#id_value_{}_container" hx-swap="innerHTML" '
                 'hx-vals="{}" hx-include="{}" hx-trigger="change">{}</select></div>',
                 row_id,
@@ -450,16 +454,18 @@ class GetFieldValueWidgetView(LoginRequiredMixin, View):
             for choice_value, choice_label in choices
         )
         options_html = format_html(
-            '<option value="">---------{}</option>', ""
+            '<option value="" data-hide-in-list>---------{}</option>', ""
         ) + format_html_join(
             "",
             '<option value="{}" {}>{}</option>',
             options_iter,
         )
         return format_html(
-            '<select name="value_{}" id="id_value_{}" class="js-example-basic-single headselect">{}</select>',
+            '<select name="value_{}" id="id_value_{}" class="js-example-basic-single headselect" '
+            'data-placeholder="{}">{}</select>',
             row_id,
             row_id,
+            _("Select Value"),
             options_html,
         )
 
@@ -498,12 +504,14 @@ class GetFieldValueWidgetView(LoginRequiredMixin, View):
         true_selected = "selected" if existing_value == "True" else ""
         false_selected = "selected" if existing_value == "False" else ""
         return format_html(
-            '<select name="value_{}" id="id_value_{}" class="js-example-basic-single headselect">'
-            '<option value="">---------</option>'
+            '<select name="value_{}" id="id_value_{}" class="js-example-basic-single headselect" '
+            'data-placeholder="{}">'
+            '<option value="" data-hide-in-list>---------</option>'
             '<option value="True" {}>True</option>'
             '<option value="False" {}>False</option></select>',
             row_id,
             row_id,
+            _("Select Value"),
             true_selected,
             false_selected,
         )

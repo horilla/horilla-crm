@@ -257,8 +257,26 @@ class HorillaAutomation(HorillaCoreModel):
     get_mail_to_display.short_description = _("Send To")
 
     def get_also_sent_to(self):
-        """Comma-separated names of the users in ``also_sent_to``."""
-        return ", ".join(str(user) for user in self.also_sent_to.all()) or None
+        """The users in ``also_sent_to`` as compact chips (one line, "+N", full list in a dialog)."""
+        users = list(self.also_sent_to.all())
+        if not users:
+            return None
+        # Local imports: generics template tags import core models
+        from horilla.contrib.generics.templatetags.horilla_tags._shared import (
+            _get_request_user_company,
+        )
+        from horilla.contrib.generics.templatetags.horilla_tags.display_tags import (
+            render_user_chip_list,
+        )
+
+        _request, viewer, _company = _get_request_user_company()
+        return render_user_chip_list(
+            users,
+            viewer,
+            self,
+            "detail",
+            str(self._meta.get_field("also_sent_to").verbose_name),
+        )
 
     get_also_sent_to.short_description = _("Also Send To")
 
@@ -272,6 +290,21 @@ class HorillaAutomation(HorillaCoreModel):
             channel = get_delivery_channel(key)
             labels.append(str(channel.label) if channel is not None else key)
         return ", ".join(labels)
+
+    def get_schedule_date_field_display(self):
+        """The verbose name of the scheduled date field (the stored value is the field name)."""
+        name = self.schedule_date_field
+        if not name:
+            return ""
+        model_class = self.model.model_class() if self.model else None
+        if model_class is not None:
+            try:
+                return str(model_class._meta.get_field(name).verbose_name).title()
+            except Exception:  # pylint: disable=broad-except
+                pass
+        return name.replace("_", " ").title()
+
+    get_schedule_date_field_display.short_description = _("Target Date Field")
 
     def clean(self):
         """Validate template fields based on delivery_channel."""

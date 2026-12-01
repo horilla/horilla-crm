@@ -8,8 +8,9 @@
     hx-include="[name='{{ field_name }}'],[name='operator_{{ row_id }}'],#id_value_{{ row_id }},[name='model']"
     hx-vals="{{ hx_vals_json }}"
     hx-trigger="change,load"
+    data-placeholder="Select Field Name"
 >
     {% for value, label in field_choices %}
-        <option value="{{ value }}">{{ label }}</option>
+        <option value="{{ value }}"{% if not value %} data-hide-in-list{% endif %}>{{ label }}</option>
     {% endfor %}
 </select>

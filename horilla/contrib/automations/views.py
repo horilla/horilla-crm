@@ -170,19 +170,7 @@ class HorillaAutomationListView(LoginRequiredMixin, HorillaListView):
 
     def get_queryset(self):
         """Exclude Big Deal Alert automations, which have their own dedicated list."""
-        queryset = super().get_queryset()
-        big_deal_ids = set(
-            queryset.filter(additional_info__big_deal=True).values_list("pk", flat=True)
-        )
-        # The parent stored the ordered ids before this exclusion; drop the
-        # Big Deal ones so the detail modal's next/previous never lands on them.
-        if big_deal_ids:
-            self.request.session[self.ordered_ids_key] = [
-                pk
-                for pk in self.request.session.get(self.ordered_ids_key, [])
-                if pk not in big_deal_ids
-            ]
-        return queryset.exclude(additional_info__big_deal=True)
+        return super().get_queryset().exclude(additional_info__big_deal=True)
 
     def no_record_add_button(self):
         """Return configuration for the 'no records' Load Automation button when permitted."""
@@ -232,7 +220,6 @@ class HorillaAutomationFormView(LoginRequiredMixin, HorillaSingleFormView):
 
     model = HorillaAutomation
     form_class = HorillaAutomationForm
-    modal_height = False
     condition_fields = ["field", "operator", "value", "logical_operator"]
     condition_model = AutomationCondition
     condition_field_title = _("Condition")
@@ -617,6 +604,20 @@ class TemplateFieldsView(LoginRequiredMixin, View):
             except HorillaAutomation.DoesNotExist:
                 pass
 
+        # Keep what the user already picked in the form (the trigger refires on
+        # every channel/model change); fall back to the saved automation.
+        def _posted_pk(name, current):
+            value = request.GET.get(name)
+            if value and value.isdigit():
+                return int(value)
+            return current
+
+        mail_template_id = _posted_pk("mail_template", mail_template_id)
+        notification_template_id = _posted_pk(
+            "notification_template", notification_template_id
+        )
+        mail_server_id = _posted_pk("mail_server", mail_server_id)
+
         company = get_active_company(request)
 
         if not company:
@@ -730,7 +731,7 @@ class HorillaAutomationDetailView(LoginRequiredMixin, HorillaModalDetailView):
         "get_also_sent_to",
     ]
     _SCHEDULE_FIELDS = [
-        "schedule_date_field",
+        "get_schedule_date_field_display",
         "schedule_offset_direction",
         "schedule_offset_amount",
         "schedule_offset_unit",

@@ -34,6 +34,7 @@ from horilla.contrib.generics.views.kanban import HorillaKanbanView
 from horilla.contrib.generics.views.timeline import HorillaTimelineView
 from horilla.contrib.generics.views.attachments import (
     HorillaNotesAttachementSectionView,
+    HorillaNotesAttachementDetailView,
     HorillaNotesAttachmentCreateView,
     HorillaNotesAttachmentDeleteView,
     HorillaNotesAttachmentPinView,
@@ -86,6 +87,7 @@ __all__ = [
     "HorillaTimelineView",
     # Attachment Views
     "HorillaNotesAttachementSectionView",
+    "HorillaNotesAttachementDetailView",
     "HorillaNotesAttachmentCreateView",
     "HorillaNotesAttachmentDeleteView",
     "HorillaNotesAttachmentPinView",

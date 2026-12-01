@@ -2,33 +2,126 @@
     <div class="flex flex-wrap items-center justify-between gap-3 pb-3 flex-shrink-0">
         <div class="flex items-center gap-3">
             <h3 class="text-md font-semibold hidden lg:block">{% trans "Notes and Attachments" %}</h3>
-            <span class="text-xs font-semibold px-2 py-1 rounded-full bg-primary-100 text-primary-700">{{ attachment_total }}</span>
+            <span
+                class="text-xs font-semibold px-2 py-1 rounded-full bg-primary-100 text-primary-700"
+            >{{ attachment_total }}</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-            <label class="flex items-center gap-2 rounded-lg border border-[#e9e9e9] bg-white px-3 min-w-0">
-                <i class="fa-solid fa-magnifying-glass text-xs text-gray-400"></i>
+            <div class="relative w-56 max-w-full">
                 <input
                     id="notesSearch"
-                    type="search"
+                    type="text"
                     placeholder="{% trans 'Search notes and files' %}"
                     aria-label="{% trans 'Search' %}"
-                    class="w-44 py-1.5 text-xs bg-transparent focus:outline-none"
+                    class="text-color-600 horilla-search-input--toolbar py-1.5 w-full border border-dark-50 rounded-md focus-visible:outline-0 placeholder:text-[#d3d3d3] placeholder:text-xs text-xs [transition:.3s] focus:border-primary-600"
                 >
-            </label>
-            <div class="flex gap-1 rounded-lg border border-[#e9e9e9] bg-white p-[3px]" id="notesFilter" role="group">
-                <button type="button" data-f="all" aria-pressed="true" class="notes-f rounded-md px-3 py-1 text-xs font-medium">{% trans "All" %}</button>
-                <button type="button" data-f="note" aria-pressed="false" class="notes-f rounded-md px-3 py-1 text-xs font-medium">{% trans "Notes" %}</button>
-                <button type="button" data-f="file" aria-pressed="false" class="notes-f rounded-md px-3 py-1 text-xs font-medium">{% trans "Files" %}</button>
+                <span class="horilla-search-btn-end pointer-events-none flex items-center">
+                    <img src="{% static 'assets/icons/search.svg' %}" alt="" width="16">
+                </span>
+            </div>
+            <div class="flex gap-1 rounded-lg border border-dark-50 dark:border-gray-700 bg-white dark:bg-gray-800 p-[3px]" id="notesFilter" role="group">
+                <button
+                    type="button"
+                    data-f="all"
+                    aria-pressed="true"
+                    class="notes-f rounded-md px-3 py-1 text-xs font-medium text-dark-400 dark:text-gray-300 aria-pressed:bg-primary-600 aria-pressed:text-white"
+                >
+                    {% trans "All" %}
+                </button>
+                <button
+                    type="button"
+                    data-f="note"
+                    aria-pressed="false"
+                    class="notes-f rounded-md px-3 py-1 text-xs font-medium text-dark-400 dark:text-gray-300 aria-pressed:bg-primary-600 aria-pressed:text-white"
+                >
+                    {% trans "Notes" %}
+                </button>
+                <button
+                    type="button"
+                    data-f="file"
+                    aria-pressed="false"
+                    class="notes-f rounded-md px-3 py-1 text-xs font-medium text-dark-400 dark:text-gray-300 aria-pressed:bg-primary-600 aria-pressed:text-white"
+                >
+                    {% trans "Files" %}
+                </button>
             </div>
         </div>
     </div>
     <style>
-        #notesFilter .notes-f { color: #7a7272; }
-        #notesFilter .notes-f[aria-pressed="true"] { background: var(--color-primary-600, #e54f38); color: #fff; }
-        .notes-entry:has(form[id^="notes-edit-"]) .notes-actions { display: none; }
-        .notes-rich ul { list-style: disc; padding-inline-start: 1.25rem; margin: .25rem 0; }
-        .notes-rich ol { list-style: decimal; padding-inline-start: 1.25rem; margin: .25rem 0; }
-        .notes-rich a { color: var(--color-primary-600, #e54f38); text-decoration: underline; }
+        .notes-entry:has(form[id^='notes-edit-']) .notes-actions {
+            display: none;
+        }
+        /* Hover actions use the same grouped buttons as the list view's action column. */
+        .notes-actions > :first-child {
+            border-start-start-radius: 5px;
+            border-end-start-radius: 5px;
+        }
+        .notes-actions > :last-child {
+            border-inline-end-width: 0;
+            border-start-end-radius: 5px;
+            border-end-end-radius: 5px;
+        }
+        .notes-actions > :only-child {
+            border-radius: 5px;
+        }
+        .notes-rich ul {
+            margin: 0.25rem 0;
+            padding-inline-start: 1.25rem;
+            list-style: disc;
+        }
+        .notes-rich ol {
+            margin: 0.25rem 0;
+            padding-inline-start: 1.25rem;
+            list-style: decimal;
+        }
+        /* Composer: a one-line box that opens into a titled card. */
+        .notes-composer .notes-head,
+        .notes-composer .notes-foot {
+            display: none;
+        }
+        .notes-composer.is-open .notes-head,
+        .notes-composer.is-open .notes-foot {
+            display: flex;
+        }
+        .notes-composer .note-toolbar {
+            display: none;
+        }
+        .notes-composer.show-tools .note-toolbar {
+            display: block;
+        }
+        /* Standard Summernote frame (as in the notification template), set inside the card. */
+        .notes-composer .notes-editor {
+            padding: 0.5rem 0.75rem;
+        }
+        /* Closed: keep the original flat one-line box. */
+        .notes-composer:not(.is-open) .notes-editor {
+            padding: 0;
+        }
+        .notes-composer:not(.is-open) .note-editor.note-frame {
+            margin: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        .notes-composer .note-statusbar {
+            display: none;
+        }
+        .notes-composer .note-editing-area .note-editable {
+            height: auto !important;
+            min-height: 40px;
+            max-height: 120px;
+            padding: 10px 12px;
+            overflow-y: auto;
+        }
+        /* Entries: two lines, "Show more" opens up to five, then the text scrolls. */
+        .notes-text {
+            max-height: 2.5rem;
+            overflow: hidden;
+        }
+        .notes-text.is-expanded {
+            max-height: 6.25rem;
+            overflow-y: auto;
+        }
     </style>
 
     <div class="flex-1 min-h-0 min-w-0 overflow-y-auto custom-scroll pb-2">
@@ -38,10 +131,15 @@
 
         {% for group in attachment_groups %}
             <section class="notes-group mb-4" data-group>
-                <div class="my-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                    <span class="h-px flex-1 bg-[#ebe8e8]"></span>
-                    <span>{% if group.pinned %}<i class="fa-solid fa-thumbtack me-1 text-primary-600"></i>{% endif %}{{ group.label }}</span>
-                    <span class="h-px flex-1 bg-[#ebe8e8]"></span>
+                <div class="my-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-dark-100">
+                    <span class="h-px flex-1 bg-dark-50"></span>
+                    <span>{% if group.pinned %}<img
+                                src="{% static 'assets/icons/pin-r.svg' %}"
+                                alt=""
+                                width="12"
+                                class="me-1 inline-block align-[-1px]"
+                            >{% endif %}{{ group.label }}</span>
+                    <span class="h-px flex-1 bg-dark-50"></span>
                 </div>
                 <div class="flex flex-col gap-4">
                     {% for card in group.cards %}
@@ -49,7 +147,7 @@
                             <article
                                 class="notes-entry group/entry relative flex gap-3"
                                 data-kind="{{ card.kind }}"
-                                data-text="{{ att.title|lower }} {{ att.created_by.get_full_name|lower }} {{ att.file_basename|lower }} {{ att.description|striptags|lower|truncatechars:400 }}"
+                                data-text="{{ att.title_text|lower }} {{ att.created_by.get_full_name|lower }} {{ att.file_basename|lower }} {{ att.description|striptags|lower|truncatechars:400 }}"
                             >
                                 <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-600">
                                     {{ att.created_by.get_full_name|default:"?"|slice:":1"|upper }}
@@ -57,57 +155,106 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="mb-1 flex flex-wrap items-baseline gap-2">
                                         <span class="text-sm font-semibold">{{ att.created_by.get_full_name }}</span>
-                                        <time class="text-xs text-gray-500">{{ att.created_at|date:"h:i A" }}</time>
-                                        <span class="rounded-full px-2 py-px text-[10px] font-semibold uppercase tracking-wide {% if card.kind == 'note' %}bg-[#fbf7ee] text-[#9a7a2c] border border-[#efe3c6]{% else %}bg-[#f7f6f6] text-gray-500{% endif %}">
+                                        <time
+                                            class="text-xs text-dark-400"
+                                        >{{ att.created_at|user_datetime_format }}</time>
+                                        <span
+                                            class="rounded-full px-2 py-px text-[10px] font-semibold uppercase tracking-wide bg-primary-100 text-primary-600 border border-primary-500"
+                                        >
                                             {% if card.kind == 'note' %}{% trans "Note" %}{% else %}{% trans "File" %}{% endif %}
                                         </span>
                                         {% if card.foreign %}{{ att.history_source_col }}{% endif %}
                                     </div>
-                                    <div id="notes-body-{{ att.pk }}">
-                                        {% include "partials/notes_entry_bubble.html" %}
+                                    <div class="relative">
+                                        <div id="notes-body-{{ att.pk }}">
+                                            {% include "partials/notes_entry_bubble.html" %}
+                                        </div>
+                                        <div
+                                            class="notes-actions tablebtn absolute end-3 top-[6px] flex opacity-0 transition-opacity group-hover/entry:opacity-100 focus-within:opacity-100"
+                                            onclick="event.stopPropagation()"
+                                        >
+                                            <button
+                                                type="button"
+                                                title="{% trans 'Expand' %}"
+                                                aria-label="{% trans 'Expand' %}"
+                                                class="w-8 h-[22px] bg-dark-25 flex justify-center border-e border-e-white hover:bg-dark-50 transition duration-300 items-center"
+                                                hx-get="{{ att.get_detail_view_url }}"
+                                                hx-target="#contentModalBox"
+                                                hx-swap="innerHTML"
+                                                onclick="openContentModal()"
+                                            >
+                                                <img
+                                                    src="{% static 'assets/icons/expand-solid.svg' %}"
+                                                    alt=""
+                                                    width="13"
+                                                >
+                                            </button>
+                                            {% if att.file %}
+                                                <a
+                                                    href="{{ att.file.url }}"
+                                                    download
+                                                    title="{% trans 'Download' %}"
+                                                    aria-label="{% trans 'Download' %}"
+                                                    class="w-8 h-[22px] bg-dark-25 flex justify-center border-e border-e-white hover:bg-dark-50 transition duration-300 items-center"
+                                                ><img
+                                                        src="{% static 'assets/icons/download-line.svg' %}"
+                                                        alt=""
+                                                        width="13"
+                                                    ></a>
+                                            {% endif %}
+                                            {% if card.can_pin %}
+                                                <button
+                                                    type="button"
+                                                    title="{% if att.is_pinned %}{% trans 'Unpin' %}{% else %}{% trans 'Pin' %}{% endif %}"
+                                                    aria-label="{% if att.is_pinned %}{% trans 'Unpin' %}{% else %}{% trans 'Pin' %}{% endif %}"
+                                                    class="w-8 h-[22px] bg-dark-25 flex justify-center border-e border-e-white hover:bg-dark-50 transition duration-300 items-center"
+                                                    hx-post="{% url 'generics:notes_attachment_pin' att.pk %}"
+                                                    hx-target="#notes-attachments-main"
+                                                    hx-swap="beforeend"
+                                                >
+                                                    {% if att.is_pinned %}<img
+                                                            src="{% static 'assets/icons/pin-r.svg' %}"
+                                                            alt=""
+                                                            width="13"
+                                                        >{% else %}<img
+                                                            src="{% static 'assets/icons/pin.svg' %}"
+                                                            alt=""
+                                                            width="13"
+                                                        >{% endif %}
+                                                </button>
+                                            {% endif %}
+                                            {% if card.can_edit %}
+                                                <button
+                                                    type="button"
+                                                    title="{% trans 'Edit' %}"
+                                                    aria-label="{% trans 'Edit' %}"
+                                                    data-notes-edit
+                                                    class="w-8 h-[22px] bg-dark-25 flex justify-center border-e border-e-white hover:bg-dark-50 transition duration-300 items-center"
+                                                    hx-get="{{ att.get_edit_url }}?inline=1"
+                                                    hx-target="#notes-body-{{ att.pk }}"
+                                                    hx-swap="innerHTML"
+                                                >
+                                                    <img src="{% static 'assets/icons/edit.svg' %}" alt="" width="13">
+                                                </button>
+                                            {% endif %}
+                                            {% if card.can_delete %}
+                                                <button
+                                                    type="button"
+                                                    title="{% trans 'Delete' %}"
+                                                    aria-label="{% trans 'Delete' %}"
+                                                    class="w-8 h-[22px] bg-dark-25 flex justify-center border-e border-e-white hover:bg-dark-50 transition duration-300 items-center"
+                                                    hx-post="{{ att.get_delete_url }}"
+                                                    hx-target="#deleteModeBox"
+                                                    hx-swap="innerHTML"
+                                                    hx-trigger="click"
+                                                    hx-vals='{"check_dependencies": "true"}'
+                                                    onclick="openDeleteModeModal()"
+                                                >
+                                                    <img src="{% static 'assets/icons/a4.svg' %}" alt="" width="13">
+                                                </button>
+                                            {% endif %}
+                                        </div>
                                     </div>
-                                </div>
-
-                                <div
-                                    class="notes-actions absolute end-2 top-6 flex items-center gap-0.5 rounded-md border border-[#e9e9e9] bg-white p-0.5 opacity-0 transition-opacity group-hover/entry:opacity-100 focus-within:opacity-100"
-                                    onclick="event.stopPropagation()"
-                                >
-                                    {% if att.file %}
-                                        <a href="{{ att.file.url }}" download title="{% trans 'Download' %}" class="flex h-7 w-7 items-center justify-center rounded text-gray-500 hover:bg-primary-100 hover:text-primary-600"><i class="fa-solid fa-download text-xs"></i></a>
-                                    {% endif %}
-                                    {% if card.can_pin %}
-                                        <button
-                                            type="button"
-                                            title="{% if att.is_pinned %}{% trans 'Unpin' %}{% else %}{% trans 'Pin' %}{% endif %}"
-                                            class="flex h-7 w-7 items-center justify-center rounded hover:bg-primary-100 {% if att.is_pinned %}text-primary-600{% else %}text-gray-500 hover:text-primary-600{% endif %}"
-                                            hx-post="{% url 'generics:notes_attachment_pin' att.pk %}"
-                                            hx-target="#notes-attachments-main"
-                                            hx-swap="beforeend"
-                                        ><i class="fa-solid fa-thumbtack text-xs"></i></button>
-                                    {% endif %}
-                                    {% if card.can_edit %}
-                                        <button
-                                            type="button"
-                                            title="{% trans 'Edit' %}"
-                                            class="flex h-7 w-7 items-center justify-center rounded text-gray-500 hover:bg-primary-100 hover:text-primary-600"
-                                            hx-get="{{ att.get_edit_url }}?inline=1"
-                                            hx-target="#notes-body-{{ att.pk }}"
-                                            hx-swap="innerHTML"
-                                        ><i class="fa-solid fa-pen text-xs"></i></button>
-                                    {% endif %}
-                                    {% if card.can_delete %}
-                                        <button
-                                            type="button"
-                                            title="{% trans 'Delete' %}"
-                                            class="flex h-7 w-7 items-center justify-center rounded text-gray-500 hover:bg-red-50 hover:text-red-600"
-                                            hx-post="{{ att.get_delete_url }}"
-                                            hx-target="#deleteModeBox"
-                                            hx-swap="innerHTML"
-                                            hx-trigger="click"
-                                            hx-vals='{"check_dependencies": "true"}'
-                                            onclick="openDeleteModeModal()"
-                                        ><i class="fa-solid fa-trash text-xs"></i></button>
-                                    {% endif %}
                                 </div>
                             </article>
                         {% endwith %}
@@ -117,17 +264,18 @@
         {% empty %}
             <div class="flex flex-col items-center justify-center py-12 text-center">
                 <img src="{% static 'assets/img/not-found.svg' %}" alt="" class="mb-4 h-36">
-                <p class="text-sm text-gray-500">{% trans "Nothing to show yet. Please add your Attachments." %}</p>
+                <p class="text-sm text-dark-400">{% trans "Nothing to show yet. Please add your Attachments." %}</p>
             </div>
         {% endfor %}
         <p
             id="notesNoMatch"
-            class="hidden py-10 text-center text-sm text-gray-500"
+            class="hidden py-10 text-center text-sm text-dark-400"
             data-search="{% trans 'No entries match your search.' %}"
             data-note="{% trans 'No notes yet.' %}"
             data-file="{% trans 'No files attached yet.' %}"
             data-all="{% trans 'Nothing to show yet.' %}"
-        ></p>
+        >
+        </p>
     </div>
 </div>
 <script>
@@ -158,6 +306,35 @@
     (function () {
         var root = document.getElementById('notes-attachments-main');
         if (!root) return;
+        /* Show "Show more" only on notes that are cut off at two lines. */
+        function measureClamps() {
+            root.querySelectorAll('.notes-text').forEach(function (t) {
+                var btn = t.nextElementSibling;
+                if (!btn || !btn.hasAttribute('data-notes-more')) return;
+                btn.hidden = !t.classList.contains('is-expanded') && t.scrollHeight <= t.clientHeight + 1;
+            });
+        }
+        /* Hover preview floats over the list, so the scrolling list never clips it. */
+        root.addEventListener('mouseover', function (e) {
+            var pill = e.target.closest('[data-file-pill]');
+            var box = pill && pill.querySelector('[data-file-preview]');
+            if (!box) return;
+            var r = pill.getBoundingClientRect();
+            var h = box.offsetHeight || 220, w = box.offsetWidth || 260;
+            var top = r.top - h - 8 >= 8 ? r.top - h - 8 : r.bottom + 8;
+            box.style.top = Math.max(8, Math.min(top, window.innerHeight - h - 8)) + 'px';
+            var rtl = document.documentElement.dir === 'rtl';
+            var left = rtl ? r.right - w : r.left;
+            box.style.left = Math.max(8, Math.min(left, window.innerWidth - w - 8)) + 'px';
+        });
+        root.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-notes-more]');
+            if (!btn) return;
+            var open = btn.previousElementSibling.classList.toggle('is-expanded');
+            btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+        });
+        document.body.addEventListener('htmx:afterSettle', measureClamps);
+        measureClamps();
         var filter = 'all', query = '';
         function apply() {
             var shown = 0;

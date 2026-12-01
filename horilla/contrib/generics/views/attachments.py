@@ -10,19 +10,18 @@ from datetime import timedelta
 # Third-party imports (Django)
 from django.contrib import messages
 from django.utils import timezone
-from django.utils.formats import date_format
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaAttachment, HorillaContentType
-from horilla.contrib.core.utils import get_allowed_user_ids
 from horilla.contrib.utils.middlewares import get_active_company
+from horilla.extension.formatting import get_datetime_formatter
 from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import DetailView, FormView, View
-from horilla.web import HttpResponse, HxTriggerResponse, ScriptResponse
+from horilla.web import Http404, HttpResponse, HxTriggerResponse, ScriptResponse
 
 from ..forms import HorillaAttachmentForm
 
@@ -36,9 +35,10 @@ from ..history import (
 )
 from .delete import HorillaSingleDeleteView
 from .details import (
+    HorillaModalDetailView,
+    check_child_delete_access,
     check_record_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 
 logger = logging.getLogger(__name__)
@@ -74,15 +74,9 @@ class HorillaNotesAttachementSectionView(DetailView):
         can_change_parent = has_global_change or check_record_change_access(
             user, self.object
         )
-        can_delete_parent = has_global_delete or check_record_delete_access(
+        can_delete_parent = has_global_delete or check_child_delete_access(
             user, self.object
         )
-        allowed_ids = get_allowed_user_ids(user)
-
-        def _owned(att):
-            created_by = getattr(att, "created_by", None)
-            return not created_by or created_by.pk in allowed_ids
-
         today = timezone.localdate()
 
         def _day_label(att):
@@ -91,7 +85,9 @@ class HorillaNotesAttachementSectionView(DetailView):
                 return _("Today")
             if day == today - timedelta(days=1):
                 return _("Yesterday")
-            return date_format(day, "M d, Y")
+            return get_datetime_formatter().format(
+                day, user=request.user, company=get_active_company(request)
+            )
 
         pinned, groups, total = [], [], 0
         for att in queryset.select_related("created_by").order_by("-created_at"):
@@ -100,15 +96,11 @@ class HorillaNotesAttachementSectionView(DetailView):
             card = {
                 "obj": att,
                 "foreign": foreign,
-                "can_edit": writable
-                and can_change_parent
-                and (has_global_change or _owned(att)),
-                "can_delete": writable
-                and can_delete_parent
-                and (has_global_delete or _owned(att)),
-                "can_pin": writable
-                and can_change_parent
-                and (has_global_change or _owned(att)),
+                # An entry on a record follows that record's permissions, not who
+                # created the entry.
+                "can_edit": writable and can_change_parent,
+                "can_delete": writable and can_delete_parent,
+                "can_pin": writable and can_change_parent,
                 "kind": "file" if att.file else "note",
             }
             total += 1
@@ -121,6 +113,10 @@ class HorillaNotesAttachementSectionView(DetailView):
             groups[-1]["cards"].append(card)
         if pinned:
             groups.insert(0, {"label": _("Pinned"), "cards": pinned, "pinned": True})
+        # Order the detail modal's previous and next buttons follow.
+        request.session["ordered_ids_horillaattachment"] = [
+            card["obj"].pk for group in groups for card in group["cards"]
+        ]
 
         context = super().get_context_data()
         context["attachment_groups"] = groups
@@ -134,6 +130,53 @@ class HorillaNotesAttachementSectionView(DetailView):
                 f"&object_id={self.object.pk}&inline=1"
             )
         return render(request, self.template_name, context)
+
+
+class HorillaNotesAttachementDetailView(HorillaModalDetailView):
+    """Detail modal for one note or attachment, opened from the expand button."""
+
+    template_name = "notes_attachments_detail.html"
+    model = HorillaAttachment
+    title = _("Notes and Attachment")
+
+    def get(self, request, *args, **kwargs):
+        """Load attachment detail or return error script if not found."""
+        try:
+            self.object = self.get_object()
+        except Http404:
+            self.object = None
+
+        if not self.object:
+            messages.error(self.request, _("The requested attachment does not exist."))
+            return ScriptResponse(reload=True, msgs=True, extra="closeContentModal();")
+
+        related_obj = self.object.related_object
+        if related_obj and not check_record_access(request.user, related_obj):
+            return render(request, "403.html", status=403)
+
+        user = request.user
+        can_change = can_delete = False
+        if related_obj:
+            app = related_obj._meta.app_label
+            model_name = related_obj._meta.model_name
+            locked = is_record_locked(related_obj)
+            has_global_change = not locked and (
+                user.is_superuser or user.has_perm(f"{app}.change_{model_name}")
+            )
+            has_global_delete = not locked and (
+                user.is_superuser or user.has_perm(f"{app}.delete_{model_name}")
+            )
+            can_change = has_global_change or check_record_change_access(
+                user, related_obj
+            )
+            can_delete = has_global_delete or check_child_delete_access(
+                user, related_obj
+            )
+
+        context = self.get_context_data()
+        context["can_change_attachment"] = can_change
+        context["can_delete_attachment"] = can_delete
+        return self.render_to_response(context)
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -183,9 +226,9 @@ class HorillaNotesAttachmentCreateView(LoginRequiredMixin, FormView):
 
     def check_related_object_permission(self, related_object, permission_type="add"):
         """
-        Allow add/change when user has change access on the parent record.
-        For Change Own users editing a note, also verify the note's created_by
-        is in the user's allowed set (own or subordinate).
+        Allow add/change when user has change access on the parent record
+        (globally, or as its owner with the own permission). Who created the
+        note or attachment does not matter.
         """
         user = self.request.user
         app = related_object._meta.app_label
@@ -193,16 +236,6 @@ class HorillaNotesAttachmentCreateView(LoginRequiredMixin, FormView):
         has_global_change = user.is_superuser or user.has_perm(f"{app}.change_{model}")
         if not (has_global_change or check_record_change_access(user, related_object)):
             return False
-        if permission_type == "change" and not has_global_change:
-            pk = self.kwargs.get("pk")
-            if pk:
-                try:
-                    attachment = self.model.objects.get(pk=pk)
-                    created_by = getattr(attachment, "created_by", None)
-                    if created_by and created_by.pk not in get_allowed_user_ids(user):
-                        return False
-                except self.model.DoesNotExist:
-                    pass
         return True
 
     def dispatch(self, request, *args, **kwargs):
@@ -314,8 +347,7 @@ class HorillaNotesAttachmentPinView(LoginRequiredMixin, View):
             if user.is_superuser or user.has_perm(f"{app}.change_{model}"):
                 allowed = True
             elif check_record_change_access(user, related):
-                created_by = getattr(attachment, "created_by", None)
-                allowed = not created_by or created_by.pk in get_allowed_user_ids(user)
+                allowed = True
         if not allowed:
             messages.error(
                 request, _("You don't have permission to pin this attachment.")
@@ -351,11 +383,7 @@ class HorillaNotesAttachmentDeleteView(LoginRequiredMixin, HorillaSingleDeleteVi
             model = related_object._meta.model_name
             has_global_change = user.has_perm(f"{app}.change_{model}")
             if has_global_change or check_record_change_access(user, related_object):
-                if has_global_change:
-                    return super().dispatch(request, *args, **kwargs)
-                created_by = getattr(attachment, "created_by", None)
-                if not created_by or created_by.pk in get_allowed_user_ids(user):
-                    return super().dispatch(request, *args, **kwargs)
+                return super().dispatch(request, *args, **kwargs)
 
         messages.error(
             request, _("You don't have permission to delete this attachment.")

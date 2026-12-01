@@ -161,6 +161,11 @@ urlpatterns = [
         name="get_model_field_choices",
     ),
     path(
+        "notes-attachment-views/<int:pk>/",
+        views.HorillaNotesAttachementDetailView.as_view(),
+        name="notes_attachment_view",
+    ),
+    path(
         "notes-attachment-create/",
         views.HorillaNotesAttachmentCreateView.as_view(),
         name="notes_attachment_create",

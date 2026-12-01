@@ -1,27 +1,50 @@
 <div
-    class="min-w-0 rounded-[4px_12px_12px_12px] border p-3 break-words [overflow-wrap:anywhere] {% if att.is_pinned %}border-primary-600{% elif not att.file %}border-[#efe3c6] bg-[#fbf7ee]{% else %}border-[#e9e9e9] bg-white{% endif %}"
+    class="relative min-w-0 rounded-xl rounded-ss-[4px] border bg-white break-words [overflow-wrap:anywhere] {% if att.is_pinned %}border-primary-300{% else %}border-dark-50{% endif %}"
 >
-    {% if att.show_title %}<h4 class="text-sm font-semibold">{{ att.title }}</h4>{% endif %}
+    {% if att.show_title %}
+        <h4 class="flex h-8 items-center border-b px-3 text-xs font-semibold leading-none {% if att.is_pinned %}rounded-ss-[3px] rounded-se-[11px] border-primary-300 bg-primary-100 text-primary-600{% else %}border-dark-50 text-dark-500{% endif %}">{{ att.title_html }}</h4>
+    {% endif %}
+    <div class="p-3">
     {% if att.description %}
-        <div class="notes-rich mt-1 text-sm text-gray-700">{{ att.description|sanitize_html }}</div>
+        <div class="notes-text notes-rich text-sm [&_a]:text-primary-600 [&_a]:underline">{{ att.description|sanitize_html }}</div>
+        <button
+            type="button"
+            data-notes-more
+            hidden
+            data-more="{% trans 'Show more' %}"
+            data-less="{% trans 'Show less' %}"
+            class="mt-1 text-xs font-medium text-primary-600 hover:underline"
+        >{% trans "Show more" %}</button>
     {% endif %}
     {% if att.file %}
-        {% if att.is_image %}
-            <a href="{{ att.file.url }}" target="_blank" rel="noopener" class="inline-block max-w-full">
-            <img
-                src="{{ att.file.url }}"
-                alt="{{ att.file_basename }}"
-                loading="lazy"
-                class="mt-2 max-h-52 max-w-full rounded-lg border border-[#e9e9e9] object-contain bg-[#f7f6f6]"
-            >
-            </a>
-            <p class="mt-1 text-xs text-gray-500">{{ att.file_basename }} · {{ att.file.size|filesizeformat }}</p>
-        {% else %}
-            <div class="mt-2 inline-flex max-w-full items-center gap-2 rounded-lg border border-[#e9e9e9] bg-[#f7f6f6] px-2.5 py-1.5 text-xs text-gray-700">
-                <i class="fa-regular fa-file text-gray-400"></i>
-                <span class="truncate">{{ att.file_basename }}</span>
-                <span class="flex-shrink-0 text-gray-400">{{ att.file.size|filesizeformat }}</span>
-            </div>
-        {% endif %}
+        <a
+            href="{{ att.file.url }}"
+            target="_blank"
+            rel="noopener"
+            data-file-pill
+            class="group/file relative mt-2 inline-flex max-w-full items-center gap-2 rounded-lg border border-dark-50 bg-primary-50 px-2.5 py-1.5 text-xs text-dark-200 hover:border-primary-600 hover:text-primary-600"
+        >
+            <i class="fa-regular {% if att.is_image %}fa-image{% else %}fa-file{% endif %} text-dark-100"></i>
+            <span class="truncate">{{ att.file_basename }}</span>
+            <span class="flex-shrink-0 text-dark-100">{{ att.file.size|filesizeformat }}</span>
+            <span data-file-preview class="pointer-events-none fixed z-50 hidden rounded-lg border border-dark-50 bg-white p-1 shadow-lg group-hover/file:block">
+                {% if att.is_image %}
+                    <img src="{{ att.file.url }}" alt="" class="max-h-48 max-w-[16rem] rounded object-contain">
+                {% elif att.is_pdf %}
+                    {# The frame is wider than its box so Chrome's scrollbar falls outside and is clipped. #}
+                    <span class="relative block h-64 w-72 overflow-hidden rounded bg-white">
+                        <iframe src="{{ att.file.url }}#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="{{ att.file_basename }}" loading="lazy" tabindex="-1" class="absolute start-0 top-0 block h-full border-0 bg-white" style="width: calc(100% + 24px)"></iframe>
+                    </span>
+                {% else %}
+                    <span class="flex w-56 flex-col items-center gap-1 px-3 py-4 text-center">
+                        <i class="fa-regular fa-file text-3xl text-dark-100"></i>
+                        <span class="text-xs font-semibold text-dark-200">{{ att.file_extension|default:"FILE" }}</span>
+                        <span class="w-full truncate text-xs text-dark-400">{{ att.file_basename }}</span>
+                        <span class="text-[11px] text-dark-100">{{ att.file.size|filesizeformat }} &middot; {% trans "Click to download" %}</span>
+                    </span>
+                {% endif %}
+            </span>
+        </a>
     {% endif %}
+    </div>
 </div>

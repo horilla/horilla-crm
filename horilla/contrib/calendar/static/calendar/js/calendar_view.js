@@ -12,6 +12,90 @@ function showCalendarMessage(level, text) {
     showMessages();
 }
 
+/*
+ * The user's date / time / datetime formats (Python strftime patterns from
+ * CALENDAR_CONFIG.formats) applied to FullCalendar's own labels. FullCalendar hands
+ * these functions UTC-based "markers" whose UTC fields are the displayed wall-clock time.
+ */
+function calendarStrftime(marker, pattern) {
+    const pad = (n, width) => String(n).padStart(width || 2, '0');
+    const lang = document.documentElement.lang || undefined;
+    const name = (options) => {
+        try {
+            return new Intl.DateTimeFormat(lang, Object.assign({ timeZone: 'UTC' }, options)).format(marker);
+        } catch (e) {
+            return new Intl.DateTimeFormat(undefined, Object.assign({ timeZone: 'UTC' }, options)).format(marker);
+        }
+    };
+    const hours = marker.getUTCHours();
+    const tokens = {
+        Y: () => marker.getUTCFullYear(),
+        y: () => pad(marker.getUTCFullYear() % 100),
+        m: () => pad(marker.getUTCMonth() + 1),
+        d: () => pad(marker.getUTCDate()),
+        H: () => pad(hours),
+        I: () => pad(hours % 12 || 12),
+        M: () => pad(marker.getUTCMinutes()),
+        S: () => pad(marker.getUTCSeconds()),
+        f: () => pad(marker.getUTCMilliseconds() * 1000, 6),
+        p: () => (hours < 12 ? 'AM' : 'PM'),
+        b: () => name({ month: 'short' }),
+        B: () => name({ month: 'long' }),
+        a: () => name({ weekday: 'short' }),
+        A: () => name({ weekday: 'long' }),
+        '%': () => '%',
+    };
+    return pattern.replace(/%([A-Za-z%])/g, (whole, key) => (tokens[key] ? tokens[key]() : whole));
+}
+
+// A time pattern with no hour in it (e.g. "%M:%S") cannot label a time slot.
+function calendarTimePattern() {
+    const pattern = CALENDAR_CONFIG.formats.time;
+    return /%[HI]/.test(pattern) ? pattern : '%H:%M';
+}
+
+// The date pattern without its day, for a title that names a whole month.
+function calendarMonthPattern() {
+    return CALENDAR_CONFIG.formats.date
+        .replace(/%d[\s,\/.-]*/, '')
+        .replace(/[\s,\/.-]+$/, '')
+        .replace(/,(\s*%[Yy])/, '$1');
+}
+
+// A browser Date (or date string) in the user's datetime format. Used where the
+// server did not send a ready-made display string.
+function calendarDateTimeText(value) {
+    const date = value instanceof Date ? value : new Date(value);
+    if (isNaN(date)) {
+        return '';
+    }
+    const marker = new Date(Date.UTC(
+        date.getFullYear(), date.getMonth(), date.getDate(),
+        date.getHours(), date.getMinutes(), date.getSeconds()
+    ));
+    return calendarStrftime(marker, CALENDAR_CONFIG.formats.datetime);
+}
+
+function calendarSameDay(a, b) {
+    return a.getUTCFullYear() === b.getUTCFullYear()
+        && a.getUTCMonth() === b.getUTCMonth()
+        && a.getUTCDate() === b.getUTCDate();
+}
+
+function calendarTimeLabel(arg) {
+    return calendarStrftime(arg.date.marker, calendarTimePattern());
+}
+
+// A title for one day, or a range of days (the week).
+function calendarDateTitle(arg) {
+    const pattern = CALENDAR_CONFIG.formats.date;
+    const start = calendarStrftime(arg.start.marker, pattern);
+    if (!arg.end || calendarSameDay(arg.start.marker, arg.end.marker)) {
+        return start;
+    }
+    return start + (arg.defaultSeparator || ' - ') + calendarStrftime(arg.end.marker, pattern);
+}
+
 function getCalendarUrl(baseUrl) {
     if (window.currentDisplayOnly) {
         return baseUrl + (baseUrl.includes('?') ? '&' : '?') + 'display_only=' + encodeURIComponent(window.currentDisplayOnly);
@@ -347,30 +431,31 @@ function initCalendar() {
 
         views: {
             timeGridDay: {
+                titleFormat: calendarDateTitle,
                 dayHeaderFormat: {
                     weekday: 'long',
                     day: 'numeric'
                 }
             },
             timeGridWeek: {
+                titleFormat: calendarDateTitle,
                 dayHeaderFormat: {
                     weekday: 'short',
                     day: 'numeric'
                 }
             },
+            dayGridMonth: {
+                titleFormat: (arg) => calendarStrftime(arg.start.marker, calendarMonthPattern()),
+            },
             multiMonthYear: {
                 type: "multiMonth",
+                titleFormat: (arg) => calendarStrftime(arg.start.marker, '%Y'),
                 duration: { years: 1 },
                 buttonText: "Year",
             },
         },
 
-        slotLabelFormat: {
-            hour: 'numeric',
-            minute: '2-digit',
-            omitZeroMinute: false,
-            meridiem: 'short'
-        },
+        slotLabelFormat: calendarTimeLabel,
 
         events: function(fetchInfo, successCallback, failureCallback) {
             const selectedTypes = Array.from(document.querySelectorAll('.calendar-checkbox:checked'))
@@ -408,11 +493,7 @@ function initCalendar() {
             } catch (e) {}
             syncActiveTabToView();
         },
-        eventTimeFormat: {
-            hour: "numeric",
-            minute: "2-digit",
-            meridiem: "short",
-        },
+        eventTimeFormat: calendarTimeLabel,
         eventClick: function (info) {
             info.jsEvent.preventDefault();
             const event = info.event;
@@ -439,10 +520,10 @@ function initCalendar() {
                                 <div class="truncate" title="${safeDescription}">${safeDescription}</div>
                                 <div class="font-bold">${CALENDAR_CONFIG.i18n.startDate}</div>
                                 <div>:</div>
-                                <div>${event.extendedProps.start_display || event.start?.toLocaleString()}</div>
+                                <div>${event.extendedProps.start_display || (event.start ? calendarDateTimeText(event.start) : '')}</div>
                                 <div class="font-bold">${CALENDAR_CONFIG.i18n.endDate}</div>
                                 <div>:</div>
-                                <div>${event.extendedProps.end_display || event.end?.toLocaleString() || 'N/A'}</div>
+                                <div>${event.extendedProps.end_display || (event.end ? calendarDateTimeText(event.end) : 'N/A')}</div>
                             </div>
                         </div>
                     `;
@@ -486,9 +567,9 @@ function initCalendar() {
                 // Custom calendar events carry the real type in activityType.
                 const activityType = event.extendedProps.activityType || event.extendedProps.calendarType || "";
                 const isTask = activityType === "task";
-                const dueDateDisplay = event.extendedProps.due_date_display || (event.extendedProps.dueDate ? new Date(event.extendedProps.dueDate).toLocaleString() : "—");
-                const startDisplay = event.extendedProps.start_display || (event.start ? event.start.toLocaleString() : "—");
-                const endDisplay = event.extendedProps.end_display || (event.end ? event.end.toLocaleString() : "—");
+                const dueDateDisplay = event.extendedProps.due_date_display || (event.extendedProps.dueDate ? calendarDateTimeText(event.extendedProps.dueDate) : "—");
+                const startDisplay = event.extendedProps.start_display || (event.start ? calendarDateTimeText(event.start) : "—");
+                const endDisplay = event.extendedProps.end_display || (event.end ? calendarDateTimeText(event.end) : "—");
                 const assignedToList = event.extendedProps.assignedTo || [];
                 const assigneeNames = assignedToList.map(user =>
                     [user.first_name, user.last_name].filter(Boolean).join(" ") || user.email || ""
@@ -506,9 +587,9 @@ function initCalendar() {
                 const safeEventUrl = escapeHtml(event.url || '');
                 const safeDeleteUrl = escapeHtml(event.extendedProps.deleteUrl || '');
                 const safeDetailUrl = escapeHtml(event.extendedProps.detailUrl || '');
-                // Sent only in the Team view: what the user may do on this record
-                const canChange = event.extendedProps.canChange !== false;
-                const canDelete = event.extendedProps.canDelete !== false;
+                // Sent by the server for every activity: what the user may do on it
+                const canChange = event.extendedProps.canChange === true;
+                const canDelete = event.extendedProps.canDelete === true;
 
                 const dateRows = isTask
                     ? `<div class="font-bold">${CALENDAR_CONFIG.i18n.dueDate}</div>
@@ -544,9 +625,11 @@ function initCalendar() {
                                 <div>:</div>
                                 <div class="truncate" title="${safeStatus}">${safeStatus}</div>
                             </div>
-                            ${status != "completed" && window.hasActivityChangeOwnPerm && window.statusFieldPermission === "readwrite" && canChange ? `
+                            ${status != "completed" && window.statusFieldPermission === "readwrite" && canChange ? `
                             <button type="button"
                                 onclick="updateEventStatus('${escapeJsString(event.extendedProps.activityId || event.id)}', 'completed')"
+                                title="${CALENDAR_CONFIG.i18n.markAsComplete}"
+                                aria-label="${CALENDAR_CONFIG.i18n.markAsComplete}"
                                 class="w-full mt-2 py-1.5 px-3 text-xs font-medium rounded-md bg-primary-100 text-primary-600 border border-primary-200 transition duration-300 flex items-center justify-center gap-1.5"
                             >
                                 <i class="fas fa-check"></i>
@@ -565,7 +648,7 @@ function initCalendar() {
 
                 icons = `
                         <div class="flex tablebtn mt-3">
-                        ${window.hasActivityChangeOwnPerm && canChange ? `
+                        ${canChange ? `
                             <button type="button"
                                 onclick="editEvent('${safeEventIdJs}', '${safeEventUrlJs}')"
                                 class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
@@ -576,7 +659,7 @@ function initCalendar() {
                                 <i class="fas fa-edit text-color-600"></i>
                             </button>
                             ` : '' }
-                            ${window.hasActivityDeletePerm && canDelete ? `
+                            ${canDelete ? `
                             <button type="button"
                                 onclick="deleteEvent('${safeEventIdJs}', '${safeDeleteUrlJs}')"
                                 class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
@@ -661,7 +744,15 @@ function initCalendar() {
                         `;
                 }
 
-                if (window.hasUnavailabilityCreatePerm) {
+                // A day that is over cannot be marked unavailable (the form
+                // rejects it too), so the option is not offered there.
+                const now = new Date();
+                const todayStr = now.getFullYear() + "-"
+                    + String(now.getMonth() + 1).padStart(2, "0") + "-"
+                    + String(now.getDate()).padStart(2, "0");
+                const isPastDay = String(clickedDate).slice(0, 10) < todayStr;
+
+                if (window.hasUnavailabilityCreatePerm && !isPastDay) {
                     content += `
                             <button
                                 onclick="markDateUnavailable('${safeClickedDate}')"
@@ -673,6 +764,11 @@ function initCalendar() {
                 }
 
                 content += '</div>';
+
+                // Nothing to offer (e.g. only unavailability on a past day)
+                if (content === '<div class="flex flex-col gap-2"></div>') {
+                    return;
+                }
 
                 showPopup(content, x, y);
             },

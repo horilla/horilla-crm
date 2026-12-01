@@ -481,9 +481,9 @@
 
         window.statusFieldPermission = "{{ status_field_permission }}";
 
-        window.hasUnavailabilityCreatePerm = {% if perms.calendar.add_useravailability or perms.calendar.add_own_useravailability %}true{% else %}false{% endif %};
-        window.hasUnavailabilityChangeOwnPerm = {% if perms.calendar.change_useravailability or perms.calendar.change_own_useravailability %}true{% else %}false{% endif %};
-        window.hasUnavailabilityDeletePerm = {% if perms.calendar.delete_userunavalability or perms.calendar.delete_own_userunavalability %}true{% else %}false{% endif %};
+        window.hasUnavailabilityCreatePerm = true;
+        window.hasUnavailabilityChangeOwnPerm = true;
+        window.hasUnavailabilityDeletePerm = true;
 
         window.CALENDAR_CONFIG = {
             csrfToken: "{{ csrf_token }}",
@@ -496,6 +496,11 @@
             },
             icons: {
                 delete: "{% static 'assets/icons/a4.svg' %}",
+            },
+            formats: {
+                date: "{{ display_formats.date|escapejs }}",
+                time: "{{ display_formats.time|escapejs }}",
+                datetime: "{{ display_formats.datetime|escapejs }}",
             },
             i18n: {
                 failedLoadEditForm: "{{ _("Failed to load edit form")|escapejs }}",

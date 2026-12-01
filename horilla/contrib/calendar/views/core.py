@@ -15,6 +15,7 @@ from horilla.contrib.generics.templatetags.horilla_tags.display_tags import (
     render_user_chip,
 )
 from horilla.contrib.utils.middlewares import get_active_company
+from horilla.extension.formatting import get_datetime_formatter
 from horilla.shortcuts import render
 from horilla.utils.decorators import (
     htmx_required,
@@ -145,6 +146,19 @@ class CalendarView(LoginRequiredMixin, TemplateView):
         )
         context["status_field_permission"] = status_field_permission
         context["team_scope_available"] = _team_scope_available(self.request.user)
+
+        # strftime patterns (user's, else the company's) the calendar uses for its
+        # title, time axis and event times.
+        user = self.request.user
+        formatter = get_datetime_formatter()
+        format_company = company or getattr(user, "company", None)
+        context["display_formats"] = {
+            "date": formatter._resolve_date_format(user=user, company=format_company),
+            "time": formatter._resolve_time_format(user=user, company=format_company),
+            "datetime": formatter._resolve_datetime_format(
+                user=user, company=format_company
+            ),
+        }
 
         context["custom_calendars"] = CustomCalendar.objects.filter(
             user=self.request.user, is_active=True

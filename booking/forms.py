@@ -53,8 +53,8 @@ class BookingPageForm(HorillaModelForm):
         fields = [
             # ── Section 1: Booking Form Information ──────────────────────────
             "business_hour",  # hidden — auto-assigned from company
-            "shift_hour",
             "title",
+            "shift_hour",
             "description",
             "duration",
             "is_online",
@@ -160,8 +160,8 @@ class BookingPageForm(HorillaModelForm):
             "title": _("Booking Form Information"),
             "description": "",
             "fields": [
-                "shift_hour",
                 "title",
+                "shift_hour",
                 "description",
                 "duration",
                 "is_online",

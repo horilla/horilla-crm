@@ -17,6 +17,7 @@ from horilla.core.exceptions import ValidationError
 from horilla.db import models
 from horilla.db.models.signals import pre_save
 from horilla.urls import reverse_lazy
+from horilla.utils import timezone
 from horilla.utils.choices import LANGUAGE_CHOICES
 from horilla.utils.translation import gettext_lazy as _
 
@@ -199,7 +200,11 @@ class Contact(HorillaCoreModel):
         )
 
     def clean(self):
-        """Validate that parent_contact does not create a circular hierarchy."""
+        """Validate the birth date and that parent_contact does not create a circular hierarchy."""
+        if self.birth_date and self.birth_date > timezone.localdate():
+            raise ValidationError(
+                {"birth_date": _("Birth date cannot be in the future.")}
+            )
         if self.parent_contact_id:
             ancestor = self.parent_contact
             while ancestor is not None:

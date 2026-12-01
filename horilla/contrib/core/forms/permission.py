@@ -44,6 +44,7 @@ class AddUsersToRoleForm(forms.Form):
                 "data-placeholder": "Select User",
                 "multiple": "multiple",
                 "data-field-name": "users",
+                "data-form-class": "horilla.contrib.core.forms.AddUsersToRoleForm",
                 "id": "id_users",
             }
         ),
@@ -75,6 +76,15 @@ class AddUsersToRoleForm(forms.Form):
         company = (role.company if role else None) or get_active_company(self.request)
         if company:
             self.fields["users"].queryset = User.objects.filter(company=company)
+
+    @classmethod
+    def get_select2_label(cls, obj, field_name):
+        """Show the user's current role next to their name in the dropdown."""
+        if field_name != "users":
+            return None
+        role = getattr(obj, "role", None)
+        label = str(obj)
+        return f"{label} ({role})" if role else f"{label} ({_('No role')})"
 
     def clean(self):
         """Ensure no user is already assigned to the selected role."""

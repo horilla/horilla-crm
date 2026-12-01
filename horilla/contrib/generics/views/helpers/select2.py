@@ -10,6 +10,7 @@ import inspect
 import logging
 
 # Third-party imports (Django)
+from django.contrib.auth import get_user_model
 from django.core.paginator import Paginator
 
 from horilla.apps import apps
@@ -69,10 +70,43 @@ def _can_use_form_for_model(user, form_class):
     """
     meta = getattr(form_class, "_meta", None)
     parent_model = getattr(meta, "model", None)
+    user_can_use = getattr(form_class, "user_can_use", None)
     if parent_model is None:
-        user_can_use = getattr(form_class, "user_can_use", None)
         return bool(callable(user_can_use) and user_can_use(user))
+    # A model form may also answer for itself (e.g. Enroll Cadence, usable by
+    # whoever may change the record being enrolled).
+    if callable(user_can_use) and user_can_use(user):
+        return True
     return _has_any_perm(user, parent_model, ("add", "add_own", "change", "change_own"))
+
+
+def _is_lookup_field_of_form(form_class, field_name, model):
+    """
+    True when ``field_name`` is a relation of the form's model that points at
+    ``model``, and ``model`` is plain reference data: it has no owner fields (so
+    nothing is "owned"), and it is not the user model. Choices such as customer
+    roles, types or categories are offered to anyone filling in the form, since
+    the form would show them anyway; they are not records the user needs a view
+    permission on.
+    """
+    parent_model = getattr(getattr(form_class, "_meta", None), "model", None)
+    if (
+        parent_model is None
+        or not field_name
+        or getattr(model, "OWNER_FIELDS", None)
+        or issubclass(model, get_user_model())
+    ):
+        return False
+    try:
+        field = parent_model._meta.get_field(field_name)
+    except Exception:
+        return False
+    target = getattr(field, "related_model", None)
+    return bool(
+        getattr(field, "is_relation", False)
+        and target is not None
+        and issubclass(model, target)
+    )
 
 
 class HorillaSelect2DataView(LoginRequiredMixin, View):
@@ -121,6 +155,7 @@ class HorillaSelect2DataView(LoginRequiredMixin, View):
         if not (
             can_view
             or (form_class and field_name and _can_use_form_for_model(user, form_class))
+            or (form_class and _is_lookup_field_of_form(form_class, field_name, model))
         ):
             return JsonResponse({"results": [], "pagination": {"more": False}})
         if not can_view:
@@ -176,10 +211,12 @@ class HorillaSelect2DataView(LoginRequiredMixin, View):
             except Exception as e:
                 logger.error("[Select2] Could not resolve queryset from form: %s", e)
 
+        form_scoped_itself = False
         if form_class and field_name and hasattr(form_class, "get_select2_queryset"):
             form_queryset = form_class.get_select2_queryset(request, model, field_name)
             if form_queryset is not None:
                 queryset = form_queryset
+                form_scoped_itself = True
 
         if queryset is not None:
             # The URL model must be the model actually being served; otherwise the
@@ -187,6 +224,18 @@ class HorillaSelect2DataView(LoginRequiredMixin, View):
             qs_model = queryset.model
             if not (issubclass(qs_model, model) or issubclass(model, qs_model)):
                 return JsonResponse({"results": [], "pagination": {"more": False}})
+            if (
+                not user.is_superuser
+                and not form_scoped_itself
+                and getattr(qs_model, "OWNER_FIELDS", None)
+                and not issubclass(qs_model, get_user_model())
+            ):
+                # A form/filter queryset is not scoped by ownership, so a user
+                # with view_own (or no view access) would be offered every
+                # record. Apply the same view / view_own rule as below.
+                from .queryset_utils import filter_viewable_queryset
+
+                queryset = filter_viewable_queryset(user, qs_model, queryset)
 
         if queryset is None:
             # No form/filter scoped queryset: require plain view permission.
@@ -249,6 +298,14 @@ class HorillaSelect2DataView(LoginRequiredMixin, View):
             except (ValueError, LookupError, AttributeError):
                 queryset = queryset.none()
 
+        def option_text(obj):
+            label_hook = getattr(form_class, "get_select2_label", None)
+            if form_class and field_name and label_hook:
+                label = label_hook(obj, field_name)
+                if label:
+                    return label
+            return str(obj) or f"Unnamed {model_name} {obj.pk}"
+
         if ids:
             try:
                 id_list = [
@@ -257,11 +314,7 @@ class HorillaSelect2DataView(LoginRequiredMixin, View):
                 if id_list:
                     queryset = queryset.filter(pk__in=id_list)
                     results = [
-                        {
-                            "id": obj.pk,
-                            "text": str(obj) or f"Unnamed {model_name} {obj.pk}",
-                        }
-                        for obj in queryset
+                        {"id": obj.pk, "text": option_text(obj)} for obj in queryset
                     ]
                     return JsonResponse(
                         {"results": results, "pagination": {"more": False}}
@@ -284,8 +337,7 @@ class HorillaSelect2DataView(LoginRequiredMixin, View):
         page_obj = paginator.get_page(page)
 
         results = [
-            {"id": obj.pk, "text": str(obj) or f"Unnamed {model_name} {obj.pk}"}
-            for obj in page_obj.object_list
+            {"id": obj.pk, "text": option_text(obj)} for obj in page_obj.object_list
         ]
 
         return JsonResponse(

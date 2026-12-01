@@ -235,8 +235,8 @@ class RoleUsersListView(LoginRequiredMixin, HorillaListView):
         ):
             htmx_attrs = {
                 "hx-get": f"{{get_detail_view_url}}?{query_string}",
-                "hx-target": "#role-container",
-                "hx-swap": "outerHTML",
+                "hx-target": "#role-view",
+                "hx-swap": "innerHTML",
                 "hx-push-url": "true",
                 "hx-select": "#users-view",
                 "hx-on:click": "closeContentModal()",
@@ -564,7 +564,7 @@ class RolesHierarchyView(LoginRequiredMixin, TemplateView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(permission_required_or_denied("core.view_teamrole"), name="dispatch")
+@method_decorator(permission_required_or_denied("core.view_role"), name="dispatch")
 class RoleListView(LoginRequiredMixin, HorillaListView):
     """
     List view of team role

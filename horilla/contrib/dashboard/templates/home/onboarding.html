@@ -79,7 +79,7 @@
                 </div>
                 {% btn _("Skip For Now") variant="outline" extra_class="cursor-pointer" type="button" hx_post=skip_url hx_target="#onboarding" hx_swap="outerHTML" %}
                 {% btn body tag="a" href=onboarding.next_step.url extra_class="inline-flex items-center gap-2 whitespace-nowrap" %}
-                    {% trans "Set Up Now" %}<i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                    {% trans "Set Up Now" %}<i class="fa-solid {% if LANGUAGE_BIDI %}fa-arrow-left{% else %}fa-arrow-right{% endif %} text-xs" aria-hidden="true"></i>
                 {% endbtn %}
             </div>
             {% else %}

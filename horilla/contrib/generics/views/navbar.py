@@ -414,8 +414,9 @@ class HorillaNavView(TemplateView):
             if filterset_class and hasattr(filterset_class, "get_search_field_labels")
             else {}
         )
-        # The dropdown rebuilds its state from the page URL, so it needs the URL push
-        context["list_search_enabled"] = bool(field_labels) and self.search_push_url
+        # A list that does not push the URL (e.g. a tab inside another page) gets the
+        # same dropdown; list_search.js then keeps its state in the search input instead
+        context["list_search_enabled"] = bool(field_labels)
         context["one_view_only"] = self.one_view_only
         context["reload_option"] = self.reload_option
         context["search_option"] = self.search_option
@@ -557,11 +558,14 @@ class HorillaNavView(TemplateView):
             search_url = str(self.search_url) if self.search_url else self.request.path
             quick_filter_params = self.request.GET.copy()
             quick_filter_params.pop("page", None)
+            for key in ("remove_filter", "clear_all_filters"):
+                quick_filter_params.pop(key, None)
             quick_filter_params["show_add_quick_filter"] = "true"
             add_quick_filter_action = {
                 "action": _("Add Quick Filter"),
                 "attrs": f"""
                     hx-get="{search_url}?{quick_filter_params.urlencode()}"
+                    hx-push-url="false"
                     onclick="openModal()"
                     hx-target="#modalBox"
                     hx-swap="innerHTML"

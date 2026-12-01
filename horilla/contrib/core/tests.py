@@ -6,7 +6,7 @@ Tests for the core app.
 import ast
 import socket
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 from io import StringIO
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,6 +18,7 @@ import environ
 
 # Third-party imports (Django)
 from django.contrib.auth.models import AnonymousUser
+from django.contrib.auth.signals import user_logged_in
 from django.contrib.sessions.backends.signed_cookies import SessionStore
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
@@ -30,6 +31,8 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
 
 # First-party / Horilla imports
+from login_history.models import post_login
+
 from horilla.auth.models import User
 from horilla.contrib.core.api.serializers import HolidaySerializer
 from horilla.contrib.core.apps import CoreConfig
@@ -1764,6 +1767,135 @@ class HolidayDemoDataTests(TestCase):
         self.assertEqual(
             str(holiday.get_recurrence_description()), "Every year on 26 October"
         )
+
+
+class HolidaySearchDropdownTests(TestCase):
+    """The Holidays tab has the same search box as the other lists: a dropdown of fields."""
+
+    def setUp(self):
+        cache.clear()
+        # django-login-history reads request.META["HTTP_USER_AGENT"] on login, which the
+        # test client's force_login does not send
+        user_logged_in.disconnect(post_login)
+        self.addCleanup(user_logged_in.connect, post_login)
+        self.company = Company.objects.create(
+            name="Acme", email="acme@example.com", country="US"
+        )
+        self.user = User.objects.create_superuser(
+            username="holiday_admin",
+            email="holiday_admin@example.com",
+            password="x",
+            company=self.company,
+        )
+        self.client.force_login(self.user)
+
+    def get(self, name, **params):
+        """GET a holiday view the way htmx does."""
+        return self.client.get(reverse(name), params, HTTP_HX_REQUEST="true")
+
+    def test_the_navbar_has_the_search_dropdown(self):
+        """The tab does not push its URL, so the dropdown keeps its state itself."""
+        response = self.get("core:holiday_nav")
+        self.assertContains(response, 'id="listSearch"')
+        self.assertContains(response, 'id="listSearchDd"')
+        self.assertContains(response, 'data-push="false"')
+
+    def test_the_dropdown_offers_the_search_field(self):
+        """Typing asks the list for the dropdown rows."""
+        Holiday.objects.create(
+            name="Founders Day",
+            start_date=timezone.localdate(),
+            end_date=timezone.localdate(),
+            company=self.company,
+            created_by=self.user,
+            updated_by=self.user,
+        )
+        response = self.get("core:holiday_list_view", search_suggest="found")
+        self.assertContains(response, "found")
+        self.assertContains(response, 'data-field="')
+
+    def test_a_field_search_filters_the_list(self):
+        """The dropdown applies sf=<field>:<text>."""
+        today = timezone.localdate()
+        Holiday.objects.create(
+            name="Founders Day",
+            start_date=today,
+            end_date=today,
+            company=self.company,
+            created_by=self.user,
+            updated_by=self.user,
+        )
+        Holiday.objects.create(
+            name="Harvest",
+            start_date=today + timedelta(days=30),
+            end_date=today + timedelta(days=30),
+            company=self.company,
+            created_by=self.user,
+            updated_by=self.user,
+        )
+        response = self.get("core:holiday_list_view", sf="name:found")
+        self.assertContains(response, "Founders Day")
+        self.assertNotContains(response, "Harvest")
+
+    def test_the_applied_tag_never_pushes_a_url(self):
+        """
+        The tag shown after a search is rendered by the list view. Closing it must not
+        put the partial /holiday-view/ in the address bar (that drops the settings page).
+        """
+        today = timezone.localdate()
+        Holiday.objects.create(
+            name="Founders Day",
+            start_date=today,
+            end_date=today,
+            company=self.company,
+            created_by=self.user,
+            updated_by=self.user,
+        )
+        response = self.get("core:holiday_list_view", sf="name:found")
+        html = response.content.decode()
+        self.assertIn("applied", html.lower())
+        self.assertNotIn('hx-push-url="true"', html)
+        self.assertIn('hx-push-url="false"', html)
+
+
+class UserHolidaySearchDropdownTests(HolidaySearchDropdownTests):
+    """My Settings > Holidays has the same search box."""
+
+    def make(self, name, days=0):
+        """A holiday every user gets."""
+        day = timezone.localdate() + timedelta(days=days)
+        return Holiday.objects.create(
+            name=name,
+            start_date=day,
+            end_date=day,
+            all_users=True,
+            company=self.company,
+            created_by=self.user,
+            updated_by=self.user,
+        )
+
+    def test_the_navbar_has_the_search_dropdown(self):
+        """The page is its own URL, so the dropdown reads state from the address bar."""
+        response = self.get("core:user_holiday_nav")
+        self.assertContains(response, 'id="listSearch"')
+        self.assertNotContains(response, 'data-push="false"')
+
+    def test_the_dropdown_offers_the_search_field(self):
+        """Typing asks the list for the dropdown rows."""
+        self.make("Founders Day")
+        response = self.get("core:user_holiday_list", search_suggest="found")
+        self.assertContains(response, 'data-field="')
+
+    def test_a_field_search_filters_the_list(self):
+        """The dropdown applies sf=<field>:<text>."""
+        self.make("Founders Day")
+        self.make("Harvest", days=30)
+        response = self.get("core:user_holiday_list", sf="name:found")
+        self.assertContains(response, "Founders Day")
+        self.assertNotContains(response, "Harvest")
+
+    def test_the_applied_tag_never_pushes_a_url(self):
+        """Not applicable: this page pushes its own URL."""
 
 
 class HolidayImportActionTests(SimpleTestCase):

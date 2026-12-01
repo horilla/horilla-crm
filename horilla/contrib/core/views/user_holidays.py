@@ -85,7 +85,14 @@ class UserHolidayListView(LoginRequiredMixin, HorillaListView):
         (_("Holiday Type"), "holiday_type"),
     ]
 
+    # The queryset is limited to the holidays that apply to the user below, so skip the
+    # permission-based record filter.
+    owner_filtration = False
+
     def get_queryset(self):
+        # Start from the base queryset: it applies the search, the field searches and the
+        # sort. Building one from scratch would skip all of them.
+        queryset = super().get_queryset()
         user = self.request.user
         app_label = self.model._meta.app_label
         model_name = self.model._meta.model_name
@@ -93,14 +100,14 @@ class UserHolidayListView(LoginRequiredMixin, HorillaListView):
         if user.has_perm(f"{app_label}.view_{model_name}") or user.has_perm(
             f"{app_label}.view_own_{model_name}"
         ):
-            queryset = self.model.objects.filter(
+            queryset = queryset.filter(
                 Q(all_users=True) | Q(specific_users=user)
             ).distinct()
         else:
-            queryset = self.model.objects.none()
+            queryset = queryset.none()
 
         if self.store_ordered_ids:
-            self.request.session[f"ordered_ids_{self.model.__name__.lower()}"] = list(
+            self.request.session[self.ordered_ids_key] = list(
                 queryset.values_list("pk", flat=True)
             )
 

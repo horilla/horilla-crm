@@ -4,7 +4,7 @@
 
 A dropdown under the list's search input lets the user pick **which field** to search, or a **quick filter**, instead of searching every field at once. The input itself is unchanged; what is applied shows in the navbar's **applied-filter tag** (see `partials/applied_filters_slot.html`), which also removes it.
 
-It is shown for any navbar whose `filterset_class` has `Meta.search_fields` and which pushes the URL (`search_push_url`). Other navbars keep the plain search input.
+It is shown for any navbar whose `filterset_class` has `Meta.search_fields` (`list_search_enabled` in the navbar context is true when the filterset returns field labels, whether or not the navbar pushes the URL). A navbar that pushes the URL (`search_push_url = True`) reads what is applied from the page URL. One that does not (a tab inside another page, such as Holidays in Company Information) gets `data-push="false"` on `#listSearch`, and `list_search.js` keeps what is applied in the query of the search input's own `hx-get` instead.
 
 ## What the user gets
 
@@ -12,7 +12,9 @@ It is shown for any navbar whose `filterset_class` has `Meta.search_fields` and 
 - An empty box opens **Recent Searches** (last five, kept in the browser per list) and, when the list has a filter panel, **Quick Filters**: My Records, Created Today, Created Yesterday, Created This Week, Created This Month, each with a count. A quick filter is an **ordinary filter row**: it is added to the filter panel, counted in the filter badge, listed in the tag's card, saved with "Save to List" and removed like any other filter. Ones already applied are hidden.
 - When nothing matches, the dropdown offers **Search all modules**, which opens global search.
 - Keyboard: Up / Down, Enter, Esc.
-- The tag shows each field search as `Email Contains gmail`. Different fields combine with AND, the same field repeated with OR. With only searches applied, the tag's close button clears them all; with real filters too, the card lists them and each row removes just that one. Clear All removes everything.
+- The tag shows each field search as `Email Contains gmail`. Different fields combine with AND, the same field repeated with OR. With only searches applied, the tag's close button clears them all; with real filters too, the tag's close button is **Clear All** (tooltip "Clear All", `clear_all_filters=true`) and removes everything, while the card lists the filters and each row removes just that one.
+- A new search replaces the earlier field searches: choosing a field search, **Search All**, pressing Enter with typed text and picking a recent search first drop the existing `sf` values (`dropFieldSearches` in `list_search.js`), so searches do not pile up as "1/2" on the tag.
+- **Add Quick Filter** keeps the search after a search was cleared: `handle_quick_filter_get` carries the filters and search from the page URL htmx reports (`HX-Current-URL`, falling back to the link's own query), drops `show_add_quick_filter`, `page`, `remove_filter` and `clear_all_filters`, and answers with `HX-Push-Url: false` so the modal never changes the browser URL. `HorillaListView.get` answers the form before any filter or search handling.
 
 ## Query parameters
 

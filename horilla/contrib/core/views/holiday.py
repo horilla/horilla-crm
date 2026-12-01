@@ -116,6 +116,9 @@ class HolidayListView(LoginRequiredMixin, HorillaListView):
     filter_panel_option = False
     search_url = reverse_lazy("core:holiday_list_view")
     main_url = reverse_lazy("core:holiday_view")
+    # A tab inside Company Information: the list's own URL is a partial and must never
+    # reach the address bar (the applied-filter tag would push it when closed)
+    filter_url_push = False
     store_ordered_ids = True
     list_column_visibility = False
     bulk_update_option = False

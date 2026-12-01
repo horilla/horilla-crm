@@ -28,6 +28,11 @@
         var suggestUrl = root.dataset.suggestUrl;
         var mainUrl = root.dataset.mainUrl;
         var recentKey = root.dataset.recentKey || "horilla_list_recent";
+        // A list that does not push its URL (a tab inside another page) has no page URL to
+        // read: its state is the query of the input's own hx-get, kept up to date here.
+        var pushed = root.dataset.push !== "false";
+        var embedded = null;
+        var searchApplied = !!input.value; // a typed search is in effect (not pushed lists)
         var timer = null;
         var requestId = 0;
         var selected = 0;
@@ -106,9 +111,19 @@
             return wrap;
         }
 
-        // The page URL is the source of truth: what the tag shows is what is applied
+        // What is applied: the page URL, or the input's own request when the URL is not pushed
+        function currentParams() {
+            if (pushed) return new URLSearchParams(window.location.search);
+            if (embedded === null) {
+                var url = input.getAttribute("hx-get") || "";
+                embedded = url.indexOf("?") > -1 ? url.slice(url.indexOf("?") + 1) : "";
+            }
+            return new URLSearchParams(embedded);
+        }
+
+        // The applied state is the source of truth: what the tag shows is what is applied
         function suggestParams(text) {
-            var params = new URLSearchParams(window.location.search);
+            var params = currentParams();
             DROP.concat(["search", "quick_filters"]).forEach(function (key) {
                 params.delete(key);
             });
@@ -147,7 +162,7 @@
         // Apply sends: same target and swap, with the navbar refreshed so the
         // applied-filter tag shows it. The element only carries those htmx attributes.
         function applyFilterRow(field, operator, value) {
-            var current = new URLSearchParams(window.location.search);
+            var current = currentParams();
             var columns = {};
             ROW_KEYS.forEach(function (key) {
                 columns[key] = current.getAll(key);
@@ -201,20 +216,34 @@
         // Add a field search to the page URL and reload the list the way typing does:
         // point the input's hx-get at the new URL, then fire its "search" trigger.
         function apply(name, value) {
-            var params = new URLSearchParams(window.location.search);
+            var params = currentParams();
             var hadField = params.getAll("field").some(Boolean); // a filter row is filled in
-            DROP.concat(OWNED_BY_INPUT).forEach(function (key) {
+            // A new search replaces the previous one instead of adding to it
+            DROP.concat(OWNED_BY_INPUT, ["sf"]).forEach(function (key) {
                 params.delete(key);
             });
             params.append(name, value);
             if (hadField) params.set("apply_filter", "true");
+            if (!pushed) embedded = params.toString();
             input.setAttribute("hx-get", mainUrl + "?" + params.toString());
             input.value = "";
             closeDropdown();
             if (window.htmx) {
                 window.htmx.process(input);
+                searchApplied = false;
                 window.htmx.trigger(input, "search");
             }
+        }
+
+        // Forget the field searches (sf) so a new typed search stands alone: they are
+        // part of the page URL, or of the input's own request when the URL is not pushed.
+        function dropFieldSearches() {
+            var params = currentParams();
+            if (!params.has("sf")) return;
+            params.delete("sf");
+            if (!pushed) embedded = params.toString();
+            input.setAttribute("hx-get", mainUrl + "?" + params.toString());
+            if (window.htmx) window.htmx.process(input);
         }
 
         function choose(row) {
@@ -223,8 +252,10 @@
                 var text = row.dataset.text;
                 saveRecent(text);
                 if (row.dataset.field === "all") {
-                    // Search every field with the typed text
+                    // Search every field with the typed text, replacing earlier field searches
+                    dropFieldSearches();
                     closeDropdown();
+                    searchApplied = true;
                     if (window.htmx) window.htmx.trigger(input, "search");
                 } else {
                     apply("sf", row.dataset.field + ":" + text);
@@ -234,6 +265,8 @@
             } else if (type === "recent") {
                 input.value = row.dataset.text;
                 input.focus();
+                dropFieldSearches();
+                searchApplied = true;
                 if (window.htmx) window.htmx.trigger(input, "search");
                 loadSuggestions();
             }
@@ -261,13 +294,16 @@
                     // Nothing typed: Enter must not pick a quick filter. If a search is
                     // applied, an empty box clears it.
                     closeDropdown();
-                    if (new URLSearchParams(window.location.search).get("search") && window.htmx) {
+                    if ((pushed ? currentParams().get("search") : searchApplied) && window.htmx) {
+                        searchApplied = false;
                         window.htmx.trigger(input, "search");
                     }
                 } else if (all[selected] && !dd.classList.contains("hidden")) {
                     choose(all[selected]);
                 } else {
                     saveRecent(input.value);
+                    dropFieldSearches();
+                    searchApplied = true;
                     if (window.htmx) window.htmx.trigger(input, "search");
                 }
             } else if (event.key === "Escape") {

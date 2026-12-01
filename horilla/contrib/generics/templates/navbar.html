@@ -190,7 +190,7 @@
             {% if search_option %}
                 <div
                     class="relative hidden sm:block"
-                    {% if list_search_enabled %}id="listSearch" data-suggest-url="{{ search_url }}" data-main-url="{{ main_url }}" data-recent-key="horilla_list_recent:{{ main_url }}" data-recent-label="{% trans "Recent Searches" %}" data-clear-label="{% trans "Clear" %}"{% if filter_option %} data-quick-filters="true"{% endif %}{% endif %}
+                    {% if list_search_enabled %}id="listSearch" data-suggest-url="{{ search_url }}" data-main-url="{{ main_url }}"{% if search_push_url == "false" %} data-push="false"{% endif %} data-recent-key="horilla_list_recent:{{ main_url }}" data-recent-label="{% trans "Recent Searches" %}" data-clear-label="{% trans "Clear" %}"{% if filter_option %} data-quick-filters="true"{% endif %}{% endif %}
                 >
                     <input
                         type="text"
@@ -234,7 +234,7 @@
                         <button
                             type="button"
                             onclick="htmx.trigger('#reloadButton', 'click')"
-                            title="{% trans 'Reload' %}"
+                            title="{% trans 'Refresh' %}"
                             class="bg-[#f3f4f6] w-6 h-6 md:w-8 md:h-8 flex items-center justify-center rounded transition duration-300 cursor-pointer"
                         >
                             <img src="{% static 'assets/icons/l5.svg' %}" alt="" width="17">

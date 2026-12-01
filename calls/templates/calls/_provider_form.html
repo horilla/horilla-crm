@@ -9,23 +9,21 @@
     <input type="hidden" name="action" value="save">
 
     <div class="mb-4">
-        <label class="text-xs font-semibold text-color-600">
+        <label for="caller-id-{{ card.provider.pk }}" class="text-xs font-semibold text-color-600">
             {% trans "Caller ID" %}
-            <span class="text-gray-400 font-normal">{% trans "(optional)" %}</span>
+            <span class="text-red-500">*</span>
         </label>
-        <input
-            type="text"
-            name="agent_id"
-            value="{{ card.agent_id }}"
-            placeholder="{% trans 'Your phone number (e.g. +919XXXXXXXXX)' %}"
-            class="w-full border border-dark-50 rounded-md px-3 py-1.5 text-sm mt-1 focus:outline-none focus:border-primary-500"
-        >
-        <p class="text-xs text-gray-400 mt-1.5">
-            {% trans "Leave blank to use the provider's default number set by your administrator." %}
-        </p>
-    </div>
-
-    <div class="flex justify-end">
-        {% btn type="submit" %}
+        <div class="flex flex-wrap items-center gap-3 mt-1">
+            <input
+                type="text"
+                id="caller-id-{{ card.provider.pk }}"
+                name="agent_id"
+                value="{{ card.agent_id }}"
+                required
+                placeholder="{% trans 'Your phone number (e.g. +919XXXXXXXXX)' %}"
+                class="block w-full max-w-sm min-w-0 border border-dark-50 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:border-primary-500"
+            >
+            {% btn type="submit" %}
+        </div>
     </div>
 </form>

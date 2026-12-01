@@ -37,7 +37,8 @@ logger = logging.getLogger(__name__)
 
 
 @method_decorator(
-    permission_required_or_denied("calls.view_callintegrationsetting"), name="dispatch"
+    permission_required_or_denied("calls.change_callintegrationsetting"),
+    name="dispatch",
 )
 class CallIntegrationSettingsView(LoginRequiredMixin, View):
     """
@@ -126,7 +127,8 @@ class CallIntegrationSettingsView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("calls.view_callintegrationsetting"), name="dispatch"
+    permission_required_or_denied("calls.change_callintegrationsetting"),
+    name="dispatch",
 )
 class CallSettingsTabView(LoginRequiredMixin, HorillaTabView):
     """Tab bar for the Call Integration settings page (Access Control / Providers)."""
@@ -136,23 +138,28 @@ class CallSettingsTabView(LoginRequiredMixin, HorillaTabView):
     def setup(self, request, *args, **kwargs):
         """Define the tabs for the settings page."""
         super().setup(request, *args, **kwargs)
+        # Each tab is listed only when its own content view would let the user in.
         self.tabs = [
             {
                 "title": _("Access Control"),
                 "url": reverse_lazy("calls:settings_access_control"),
                 "id": "access-control",
             },
-            {
-                "title": _("Providers"),
-                "url": reverse_lazy("calls:settings_providers"),
-                "id": "providers",
-            },
         ]
+        if request.user.has_perm("calls.view_callprovider"):
+            self.tabs.append(
+                {
+                    "title": _("Providers"),
+                    "url": reverse_lazy("calls:settings_providers"),
+                    "id": "providers",
+                }
+            )
 
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("calls.view_callintegrationsetting"), name="dispatch"
+    permission_required_or_denied("calls.change_callintegrationsetting"),
+    name="dispatch",
 )
 class CallAccessControlTabContent(LoginRequiredMixin, View):
     """HTMX content for the Access Control tab inside Call Integration settings."""
@@ -209,6 +216,7 @@ class CallAccessRolesView(LoginRequiredMixin, HorillaSingleFormView):
     form_class = CallAccessRolesForm
     form_title = _("Select Roles")
     form_url = reverse_lazy("calls:call_access_roles")
+    permission_required = "calls.change_callintegrationsetting"
     full_width_fields = ["allowed_roles"]
     modal_height = False
     save_and_new = False
@@ -249,6 +257,7 @@ class CallAccessUsersView(LoginRequiredMixin, HorillaSingleFormView):
     form_class = CallAccessUsersForm
     form_title = _("Select Users")
     form_url = reverse_lazy("calls:call_access_users")
+    permission_required = "calls.change_callintegrationsetting"
     full_width_fields = ["allowed_users"]
     modal_height = False
     save_and_new = False
@@ -328,7 +337,8 @@ class _CallAccessDetailView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("calls.view_callintegrationsetting"), name="dispatch"
+    permission_required_or_denied("calls.change_callintegrationsetting"),
+    name="dispatch",
 )
 class CallAccessRolesDetailView(_CallAccessDetailView):
     """Read-only modal listing all roles that currently have call access."""
@@ -351,7 +361,8 @@ class CallAccessRolesDetailView(_CallAccessDetailView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("calls.view_callintegrationsetting"), name="dispatch"
+    permission_required_or_denied("calls.change_callintegrationsetting"),
+    name="dispatch",
 )
 class CallAccessUsersDetailView(_CallAccessDetailView):
     """Read-only modal listing all users that currently have call access."""
@@ -445,12 +456,18 @@ class CallUserSettingsView(LoginRequiredMixin, View):
 
         company = get_active_company(request)
         if action == "save":
+            agent_id = request.POST.get("agent_id", "").strip()
+            if not agent_id:
+                messages.error(
+                    request, _("Caller ID is required. Your changes were not saved.")
+                )
+                return self.get(request, *args, **kwargs)
             mapping, _created = AgentMapping.all_objects.get_or_create(
                 provider=provider,
                 user=request.user,
                 defaults={"company": company, "created_by": request.user},
             )
-            mapping.agent_id = request.POST.get("agent_id", "")
+            mapping.agent_id = agent_id
             mapping.save(update_fields=["agent_id"])
         elif action == "remove":
             AgentMapping.objects.filter(provider=provider, user=request.user).delete()

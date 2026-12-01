@@ -197,6 +197,7 @@ class ExportSchedule(HorillaCoreModel):
         ("daily", _("Daily")),
         ("weekly", _("Weekly")),
         ("monthly", _("Monthly")),
+        ("yearly", _("Yearly")),
     )
 
     user = models.ForeignKey(
@@ -228,22 +229,31 @@ class ExportSchedule(HorillaCoreModel):
 
     # ---- monthly / weekly specifics ----
     day_of_month = models.PositiveSmallIntegerField(
-        null=True, blank=True, help_text=_("1-31 for monthly")
+        null=True,
+        blank=True,
+        help_text=_("1-31 for monthly"),
+        verbose_name=_("Day of Month"),
     )
     weekday = models.CharField(
         max_length=9,
         null=True,
         blank=True,
         choices=DAY_CHOICES,
+        verbose_name=_("Day of Week"),
     )
 
-    start_date = models.DateField(null=True, blank=True)
-    end_date = models.DateField(null=True, blank=True)
+    start_date = models.DateField(null=True, blank=True, verbose_name=_("Start Date"))
+    end_date = models.DateField(null=True, blank=True, verbose_name=_("End Date"))
 
     # Yearly
-    yearly_day_of_month = models.PositiveSmallIntegerField(null=True, blank=True)
+    yearly_day_of_month = models.PositiveSmallIntegerField(
+        null=True, blank=True, verbose_name=_("Day of Month")
+    )
     yearly_month = models.PositiveSmallIntegerField(
-        null=True, blank=True, choices=[(i, i) for i in range(1, 13)]
+        null=True,
+        blank=True,
+        choices=[(i, i) for i in range(1, 13)],
+        verbose_name=_("Month"),
     )
 
     last_run = models.DateField(
@@ -268,8 +278,12 @@ class ExportSchedule(HorillaCoreModel):
         return f"{self.user} – {self.frequency} – {self.export_format}"
 
     def module_names_display(self):
-        """Return the module names as a comma-separated string."""
-        return ", ".join(self.modules)
+        """Return the module verbose names as a comma-separated string."""
+        labels = []
+        for name in self.modules or []:
+            model = next((m for m in apps.get_models() if m.__name__ == name), None)
+            labels.append(str(model._meta.verbose_name) if model else str(name))
+        return ", ".join(labels)
 
     def last_executed(self):
         """Return formatted last run date"""

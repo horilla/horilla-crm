@@ -28,7 +28,9 @@
             <div class="mb-6">
                 <div class="flex justify-between items-center mb-2">
                     <label class="block text-xs font-medium text-gray-700">{% trans "Columns (Optional)" %}</label>
-                    {% btn _("Unselect All") variant="outline" sizing="text-xs px-3 py-1.5" extra_class="toggle-select-all-btn" type="button" id="globalScheduleToggleBtn" onclick="toggleAllScheduleFieldsChecked(this, '#schedule-fields-wrapper')" %}
+                    {% if schedule_modules|length > 1 %}
+                        {% btn _("Unselect All") variant="outline" sizing="text-xs px-3 py-1.5" extra_class="toggle-select-all-btn" type="button" id="globalScheduleToggleBtn" onclick="toggleAllScheduleFieldsChecked(this, '#schedule-fields-wrapper')" %}
+                    {% endif %}
                 </div>
                 <div id="schedule-fields-wrapper">
                     {% for module in schedule_modules %}
@@ -66,7 +68,7 @@
                                     </svg>
                                 </button>
                             </div>
-                            <div class="accordion-content text-sm text-dark-500 bg-white">
+                            <div class="accordion-content export-columns-scroll text-sm text-dark-500 bg-white">
                                 <div class="grid grid-cols-2 gap-3 p-4">
                                     {% for field in module.fields %}
                                         <label class="flex items-center gap-2 text-sm">
@@ -92,7 +94,7 @@
 
             <!-- Frequency -->
             <div class="mb-6">
-                <label class="block text-xs font-medium text-gray-700 mb-2">{% trans "Frequency" %}</label>
+                <label class="block text-xs font-medium text-gray-700 mb-2">{% trans "Frequency" %} <span class="text-red-500">*</span></label>
                 <div class="radio-group flex flex-wrap gap-6">
                     <!-- Daily -->
                     <label class="flex items-center gap-2 cursor-pointer">
@@ -158,7 +160,19 @@
 
             <!-- Weekly: Day of Week -->
             <div id="weeklyFields" class="mb-6 {% if selected_frequency_option != 'weekly' %}hidden{% endif %}">
-                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Day of week" %}</label>
+                <div class="flex justify-between items-center mb-1">
+                    <label class="block text-xs font-medium text-gray-700 flex-1 min-w-0">{% trans "Day of week" %} <span class="text-red-500">*</span></label>
+                    {% trans "The export runs every week on this day." as help_text %}
+                    <span
+                        class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0"
+                        title="{{ help_text }}"
+                        aria-label="{{ help_text }}"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                            <path fill="currentColor" d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z" />
+                        </svg>
+                    </span>
+                </div>
                 <select name="weekday" class="js-example-basic-single headselect w-full">
                     {% for day in weekdays %}
                         <option value="{{ day }}">{{ day|capfirst }}</option>
@@ -173,7 +187,19 @@
 
             <!-- Monthly: Day of Month -->
             <div id="monthlyFields" class="mb-6 {% if selected_frequency_option != 'monthly' %}hidden{% endif %}">
-                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Day of month" %}</label>
+                <div class="flex justify-between items-center mb-1">
+                    <label class="block text-xs font-medium text-gray-700 flex-1 min-w-0">{% trans "Day of month" %} <span class="text-red-500">*</span></label>
+                    {% trans "The export runs on this day every month. In months without this day (for example the 31st in April), it is skipped." as help_text %}
+                    <span
+                        class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0"
+                        title="{{ help_text }}"
+                        aria-label="{{ help_text }}"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                            <path fill="currentColor" d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z" />
+                        </svg>
+                    </span>
+                </div>
                 <select name="day_of_month" class="js-example-basic-single headselect w-full">
                     {% for d in days_in_month %}
                         <option value="{{ d }}">{{ d }}</option>
@@ -188,7 +214,19 @@
 
             <!-- Yearly: Day of Month -->
             <div id="yearlyDayField" class="mb-6 {% if selected_frequency_option != 'yearly' %}hidden{% endif %}">
-                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Day of month" %}</label>
+                <div class="flex justify-between items-center mb-1">
+                    <label class="block text-xs font-medium text-gray-700 flex-1 min-w-0">{% trans "Day of month" %} <span class="text-red-500">*</span></label>
+                    {% trans "The export runs on this day of the selected month every year. In years without this date (for example 29 February), it is skipped." as help_text %}
+                    <span
+                        class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0"
+                        title="{{ help_text }}"
+                        aria-label="{{ help_text }}"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                            <path fill="currentColor" d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z" />
+                        </svg>
+                    </span>
+                </div>
                 <select name="yearly_day_of_month" class="js-example-basic-single headselect w-full">
                     {% for d in days_in_month %}
                         <option value="{{ d }}">{{ d }}</option>
@@ -203,7 +241,7 @@
 
             <!-- Yearly: Month -->
             <div id="yearlyMonthField" class="mb-6 {% if selected_frequency_option != 'yearly' %}hidden{% endif %}">
-                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Month" %}</label>
+                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Month" %} <span class="text-red-500">*</span></label>
                 <select name="yearly_month" class="js-example-basic-single headselect w-full">
                     {% for m, name in months %}
                         <option value="{{ m }}">{{ name }}</option>
@@ -218,7 +256,7 @@
 
             <!-- Start Date -->
             <div class="mb-6">
-                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Start Date" %}</label>
+                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Start Date" %} <span class="text-red-500">*</span></label>
                 <input
                     type="date"
                     name="start_date"

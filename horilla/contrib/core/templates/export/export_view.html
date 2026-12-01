@@ -48,7 +48,7 @@
                     <!-- Select Module -->
                     <div class="md:w-1/2">
                         <div class="flex flex-col gap-1 select-module">
-                            <label class="text-xs font-semibold text-color-600">{% trans "Select Module" %}</label>
+                            <label class="text-xs font-semibold text-color-600">{% trans "Select Module" %} <span class="text-red-500">*</span></label>
                             <select
                                 data-placeholder="{% trans 'Choose Module' %}"
                                 name="module"
@@ -72,7 +72,7 @@
 
                     <!-- Export Format -->
                     <div class="md:w-1/2 flex flex-col justify-between">
-                        <label class="text-xs font-semibold text-color-600">{% trans "Export Format" %}</label>
+                        <label class="text-xs font-semibold text-color-600">{% trans "Export Format" %} <span class="text-red-500">*</span></label>
                         <select
                             data-placeholder="{% trans 'Select Export Format' %}"
                             name="export_format"
@@ -104,8 +104,10 @@
                 >
                     {% modal_header _('Select Columns to Export (Optional)') on_close="closeExportColumnsModal()" %}
 
-                    <div class="flex justify-end mb-2">
-                        {% btn _("Unselect All") variant="outline" sizing="text-xs px-3 py-1.5" extra_class="toggle-select-all-btn" type="button" id="globalExportToggleBtn" onclick="toggleAllExportFieldsChecked(this, '#export-fields-wrapper')" %}
+                    <div id="globalExportToggleWrap" class="hidden">
+                        <div class="flex justify-end mb-2">
+                            {% btn _("Unselect All") variant="outline" sizing="text-xs px-3 py-1.5" extra_class="toggle-select-all-btn" type="button" id="globalExportToggleBtn" onclick="toggleAllExportFieldsChecked(this, '#export-fields-wrapper')" %}
+                        </div>
                     </div>
 
                     <div id="export-fields-wrapper">
@@ -145,7 +147,7 @@
                                         </svg>
                                     </button>
                                 </div>
-                                <div class="accordion-content text-sm text-dark-500 bg-white">
+                                <div class="accordion-content export-columns-scroll text-sm text-dark-500 bg-white">
                                     <div class="grid grid-cols-3 gap-4 p-4">
                                         {% for field in module.fields %}
                                             <label class="flex items-center gap-2 text-sm">

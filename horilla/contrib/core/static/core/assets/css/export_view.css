@@ -4,3 +4,10 @@
 #exportform.htmx-request #exportSpinner {
   display: flex;
 }
+
+/* Column pickers: show about six rows, then scroll inside the box instead of clipping at 500px. */
+.accordion-content.open.export-columns-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  padding-bottom: 0;
+}

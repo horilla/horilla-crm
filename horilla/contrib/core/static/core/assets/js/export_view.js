@@ -73,6 +73,8 @@ $(document).ready(function() {
       var moduleName = $(this).data('export-fields');
       $(this).toggleClass('hidden', selected.indexOf(moduleName) === -1);
     });
+    // The global toggle only matters with 2+ modules; a single module has its own master checkbox.
+    $('#globalExportToggleWrap').toggleClass('hidden', selected.length < 2);
     syncGlobalExportToggleState();
   }
 

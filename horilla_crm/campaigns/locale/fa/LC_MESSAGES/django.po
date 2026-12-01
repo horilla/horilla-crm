@@ -248,3 +248,72 @@ msgstr ""
 
 msgid "View Hierarchy"
 msgstr "مشاهده سلسله‌مراتب"
+
+msgid "Actual Return by Campaign Type"
+msgstr "بازگشت واقعی بر اساس نوع کمپین"
+
+msgid "Return (won revenue ÷ spend)"
+msgstr "بازگشت (درآمد به‌دست‌آمده ÷ هزینه)"
+
+msgid "Running Campaigns"
+msgstr "کمپین‌های در حال اجرا"
+
+msgid "Campaign Spend"
+msgstr "هزینه‌ی کمپین"
+
+msgid "Expected Campaign Revenue"
+msgstr "درآمد مورد انتظار کمپین"
+
+msgid "No campaigns are running."
+msgstr "هیچ کمپینی در حال اجرا نیست."
+
+msgid "Ends On"
+msgstr "تاریخ پایان"
+
+msgid "Budget"
+msgstr "بودجه"
+
+msgid "Spent"
+msgstr "هزینه‌شده"
+
+msgid "Revenue actually won divided by money spent, for each channel"
+msgstr "درآمدی که واقعاً به دست آمده تقسیم بر هزینه‌ی صرف‌شده، برای هر کانال"
+
+msgid "Working with the Campaigns List"
+msgstr "کار با فهرست کمپین‌ها"
+
+msgid "Find your marketing campaigns, switch layouts, select rows and add a new campaign."
+msgstr "کمپین‌های بازاریابی‌تان را پیدا کنید، چیدمان را تغییر دهید، ردیف‌ها را انتخاب کنید و کمپین جدید اضافه کنید."
+
+msgid "campaigns"
+msgstr "کمپین‌ها"
+
+msgid "A campaign is a marketing effort, like an email, webinar or ad."
+msgstr "کمپین یک فعالیت بازاریابی است، مثل ایمیل، وبینار یا تبلیغ."
+
+msgid "Add a new campaign here. A short form opens."
+msgstr "از اینجا کمپین جدید اضافه کنید. یک فرم کوتاه باز می‌شود."
+
+msgid "Inside a Campaign"
+msgstr "داخل یک کمپین"
+
+msgid "The summary, status and tabs of a campaign: activity, members, related opportunities, notes and history."
+msgstr "خلاصه، وضعیت و زبانه‌های یک کمپین: فعالیت، اعضا، فرصت‌های مرتبط، یادداشت‌ها و تاریخچه."
+
+msgid "One campaign in full: its dates, status and linked records."
+msgstr "یک کمپین به‌طور کامل: تاریخ‌ها، وضعیت و رکوردهای مرتبط."
+
+msgid "The campaign's status: New, Planned, In Progress, Completed or Aborted. Click one to update it."
+msgstr "وضعیت کمپین: جدید، برنامه‌ریزی‌شده، در حال انجام، تکمیل‌شده یا لغوشده. برای به‌روزرسانی روی یکی کلیک کنید."
+
+msgid "The leads and contacts you are reaching."
+msgstr "سرنخ‌ها و مخاطبانی که به آن‌ها دسترسی دارید."
+
+msgid "Child Campaigns"
+msgstr "کمپین‌های فرزند"
+
+msgid "Smaller campaigns that belong to this one."
+msgstr "کمپین‌های کوچک‌تری که زیرمجموعه‌ی این کمپین‌اند."
+
+msgid "Deals this campaign helped create."
+msgstr "معامله‌هایی که این کمپین به ایجادشان کمک کرده است."

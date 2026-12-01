@@ -581,3 +581,6 @@ msgstr "کاربران دارای دسترسی"
 
 msgid "Roles With Access"
 msgstr "نقش‌های دارای دسترسی"
+
+msgid "Enabled  — users can now create meeting links"
+msgstr "فعال شد — کاربران اکنون می‌توانند لینک جلسه بسازند"

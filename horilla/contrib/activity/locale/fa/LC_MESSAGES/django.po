@@ -451,3 +451,102 @@ msgstr "محدود کردن گزینه‌های شیء مرتبط به رکور�
 
 msgid "This record is read-only."
 msgstr "این رکورد فقط خواندنی است."
+
+msgid "Open Tasks by Owner"
+msgstr "وظایف باز بر اساس مسئول"
+
+msgid "Unassigned"
+msgstr "بدون مسئول"
+
+msgid "Open Tasks by Priority"
+msgstr "وظایف باز بر اساس اولویت"
+
+msgid "Today's Meetings & Events"
+msgstr "جلسات و رویدادهای امروز"
+
+msgid "Everything scheduled for today, earliest first"
+msgstr "همه‌ی برنامه‌های امروز، به ترتیب زمان"
+
+msgid "No meetings or events today."
+msgstr "امروز جلسه یا رویدادی ندارید."
+
+msgid "Starts At"
+msgstr "زمان شروع"
+
+msgid "Tasks Due This Week"
+msgstr "وظایف این هفته"
+
+msgid "Overdue tasks and tasks due in the next 7 days"
+msgstr "وظایف عقب‌افتاده و وظایفی که تا ۷ روز آینده سررسید دارند"
+
+msgid "No tasks due this week. You're all caught up!"
+msgstr "این هفته وظیفه‌ای سررسید ندارد. همه‌ی کارها انجام شده است!"
+
+msgid "Due"
+msgstr "سررسید"
+
+msgid "Who has the most open tasks"
+msgstr "چه کسی بیشترین وظیفه‌ی باز را دارد"
+
+msgid "Open tasks grouped by urgency"
+msgstr "وظایف باز بر اساس فوریت"
+
+msgid "Overdue Tasks"
+msgstr "وظایف عقب‌افتاده"
+
+msgid "Meetings Today"
+msgstr "جلسات امروز"
+
+msgid "One activity in full: what it is, when it is due and who it is for."
+msgstr "یک فعالیت به‌طور کامل: چه کاری است، چه زمانی سررسید دارد و برای کیست."
+
+msgid "The status of the activity. Click one to update where it stands."
+msgstr "وضعیت فعالیت. برای به‌روزرسانی وضعیت، روی یکی کلیک کنید."
+
+msgid "The record this activity is for."
+msgstr "رکوردی که این فعالیت برای آن است."
+
+msgid "Inside an Activity"
+msgstr "داخل یک فعالیت"
+
+msgid "The status, details and tabs of an activity: the record it is for, notes and history."
+msgstr "وضعیت، جزئیات و زبانه‌های یک فعالیت: رکورد مرتبط، یادداشت‌ها و تاریخچه."
+
+msgid "Working with Activities"
+msgstr "کار با فعالیت‌ها"
+
+msgid "Find your tasks, meetings, calls and events, and open the record each one is for."
+msgstr "وظایف، جلسات، تماس‌ها و رویدادهایتان را پیدا کنید و رکورد مرتبط با هر کدام را باز کنید."
+
+msgid "The tasks, meetings, calls and events you have to do, in one list."
+msgstr "وظایف، جلسات، تماس‌ها و رویدادهایی که باید انجام دهید، در یک فهرست."
+
+msgid "Tabs"
+msgstr "زبانه‌ها"
+
+msgid "Each tab shows one kind of activity: Tasks, Meetings, Calls or Events."
+msgstr "هر زبانه یک نوع فعالیت را نشان می‌دهد: وظایف، جلسات، تماس‌ها یا رویدادها."
+
+msgid "Add a task, meeting, call or event."
+msgstr "یک وظیفه، جلسه، تماس یا رویداد اضافه کنید."
+
+msgid "Open this menu to choose how the activities are shown."
+msgstr "برای انتخاب نحوه‌ی نمایش فعالیت‌ها، این منو را باز کنید."
+
+msgid "Pick a Layout"
+msgstr "انتخاب چیدمان"
+
+msgid "List shows rows. Kanban shows cards in columns."
+msgstr "لیست ردیف‌ها را نشان می‌دهد. کانبان کارت‌ها را در ستون‌ها نشان می‌دهد."
+
+msgid "Open an Activity"
+msgstr "باز کردن یک فعالیت"
+
+msgid "Click a subject to open the activity."
+msgstr "برای باز کردن فعالیت، روی موضوع آن کلیک کنید."
+
+msgid "The record the activity is for. Click it to open that record."
+msgstr "رکوردی که فعالیت برای آن است. برای باز کردن آن رکورد کلیک کنید."
+
+msgid "Edit, duplicate or delete the activity."
+msgstr "فعالیت را ویرایش، کپی یا حذف کنید."

@@ -745,7 +745,7 @@ msgstr "پیوند فرصت انتخاب شده"
 
 #, python-format
 msgid "You don't have permission to %(actions)s."
-msgstr ""
+msgstr "اجازه‌ی %(actions)s را ندارید."
 
 msgid "Define the stages a lead moves through in your pipeline."
 msgstr "مراحلی را که یک سرنخ در پایپ لاین شما طی می‌کند، تعریف کنید."
@@ -1005,3 +1005,127 @@ msgstr "شرکت سرنخ"
 #: horilla_crm/leads/templates/lead_status/lead_stages_modal.html:100
 msgid "Select Lead Stages for %(company_name)s"
 msgstr "انتخاب مراحل سرنخ برای %(company_name)s"
+
+#, python-format
+msgid "Rule “%(rule)s” applies. The owner is picked from its people by round robin, the next person in turn; you can choose another one."
+msgstr "قانون «%(rule)s» اعمال می‌شود. مالک به‌صورت نوبتی از افراد این قانون انتخاب می‌شود، یعنی نفر بعدی در نوبت؛ می‌توانید فرد دیگری را انتخاب کنید."
+
+msgid "The matching rule assigns the lead to one of its people by its assignment method (least lead count or round robin); the selected Owner is used when no rule matches."
+msgstr "قانون منطبق، سرنخ را با روش تخصیص خودش (کمترین تعداد سرنخ یا نوبتی) به یکی از افرادش می‌سپارد؛ اگر هیچ قانونی منطبق نباشد، مالک انتخاب‌شده استفاده می‌شود."
+
+msgid "Assignment Method"
+msgstr "روش تخصیص"
+
+msgid "How one person is chosen when several can be assigned: the one with the fewest leads, or each person in turn."
+msgstr "وقتی چند نفر قابل تخصیص هستند، یک نفر چگونه انتخاب شود: کسی که کمترین سرنخ را دارد، یا هر نفر به نوبت."
+
+msgid "Last Assigned User"
+msgstr "آخرین کاربر تخصیص‌یافته"
+
+msgid "Least Lead Count"
+msgstr "کمترین تعداد سرنخ"
+
+msgid "Round Robin"
+msgstr "نوبتی"
+
+msgid "Allow Owner Reassignment"
+msgstr "اجازه‌ی تغییر مالک"
+
+msgid "Allow users to change the owner of a lead that was assigned by this rule. When off, only users who can change all leads can change it."
+msgstr "کاربران بتوانند مالک سرنخی را که این قانون تخصیص داده است تغییر دهند. اگر خاموش باشد، فقط کاربرانی که اجازه‌ی تغییر همه‌ی سرنخ‌ها را دارند می‌توانند آن را تغییر دهند."
+
+msgid "Set up your lead stages"
+msgstr "مراحل سرنخ را تنظیم کنید"
+
+msgid "Define the stages your leads move through."
+msgstr "مراحلی را که سرنخ‌ها از آن‌ها عبور می‌کنند تعریف کنید."
+
+msgid "Import Leads"
+msgstr "وارد کردن سرنخ‌ها"
+
+msgid "Add your first leads"
+msgstr "اولین سرنخ‌هایتان را اضافه کنید"
+
+msgid "Add leads one by one, or import them from a CSV or Excel file."
+msgstr "سرنخ‌ها را یکی‌یکی اضافه کنید یا از یک فایل CSV یا اکسل وارد کنید."
+
+msgid "The owner of a lead assigned by an assignment rule cannot be changed."
+msgstr "مالک سرنخی که با قانون تخصیص واگذار شده است قابل تغییر نیست."
+
+msgid "Cannot use Email notification"
+msgstr "امکان استفاده از اعلان ایمیلی نیست"
+
+msgid "Configure outgoing mail to send an email when a lead is assigned by this rule."
+msgstr "برای ارسال ایمیل هنگام تخصیص سرنخ با این قانون، ایمیل خروجی را پیکربندی کنید."
+
+msgid "Converting a lead creates or links an Account, a Contact and an Opportunity. Please ask your administrator to grant you the missing permissions."
+msgstr "تبدیل سرنخ یک حساب، یک مخاطب و یک فرصت ایجاد یا پیوند می‌دهد. لطفاً از مدیر سیستم بخواهید دسترسی‌های لازم را به شما بدهد."
+
+msgid "You don't have permission to convert this lead because you can't create the following records:"
+msgstr "اجازه‌ی تبدیل این سرنخ را ندارید، چون نمی‌توانید این رکوردها را بسازید:"
+
+msgid "If checked, the matching assignment rule picks the owner (by the rule's assignment method: least lead count or round robin), and the selected Lead Owner is used when no rule matches. If unchecked, rules are skipped and the selected Lead Owner is always used."
+msgstr "اگر تیک بخورد، قانون تخصیص منطبق مالک را انتخاب می‌کند (با روش تخصیص همان قانون: کمترین تعداد سرنخ یا نوبتی) و اگر هیچ قانونی منطبق نباشد، مالک سرنخ انتخاب‌شده استفاده می‌شود. اگر تیک نخورد، قوانین نادیده گرفته می‌شوند و همیشه مالک سرنخ انتخاب‌شده استفاده می‌شود."
+
+msgid "Working with the Leads list"
+msgstr "کار با فهرست سرنخ‌ها"
+
+msgid "Search, filter, switch layouts, select rows and take actions on your leads."
+msgstr "جستجو، فیلتر، تغییر چیدمان، انتخاب ردیف‌ها و انجام اقدامات روی سرنخ‌ها."
+
+msgid "leads"
+msgstr "سرنخ‌ها"
+
+msgid "Inside a lead"
+msgstr "داخل یک سرنخ"
+
+msgid "The summary, stages and tabs of a lead: activity, related records, notes and history."
+msgstr "خلاصه، مراحل و زبانه‌های یک سرنخ: فعالیت، رکوردهای مرتبط، یادداشت‌ها و تاریخچه."
+
+#, python-format
+msgid "create %(model)s"
+msgstr "ایجاد %(model)s"
+
+#, python-format
+msgid "All users selected in the “%(rule)s” assignment rule are currently unavailable."
+msgstr "همه‌ی کاربرانی که در قانون تخصیص «%(rule)s» انتخاب شده‌اند در حال حاضر در دسترس نیستند."
+
+msgid "Untick “Assign using rules” and select another user as the owner."
+msgstr "تیک «تخصیص با استفاده از قوانین» را بردارید و کاربر دیگری را به‌عنوان مالک انتخاب کنید."
+
+msgid "New Leads (7 Days)"
+msgstr "سرنخ‌های جدید (۷ روز)"
+
+msgid "Hot Leads"
+msgstr "سرنخ‌های داغ"
+
+msgid "Highest-revenue open leads that are still in play"
+msgstr "سرنخ‌های بازی که بیشترین درآمد را دارند و هنوز در جریان‌اند"
+
+msgid "Where your leads are coming from"
+msgstr "سرنخ‌هایتان از کجا می‌آیند"
+
+msgid "How leads are spread across the pipeline"
+msgstr "سرنخ‌ها چگونه در پایپ لاین پخش شده‌اند"
+
+#, python-format
+msgid "%(user)s is unavailable until %(date)s. Choose another person rule “%(rule)s” assigns to."
+msgstr "%(user)s تا %(date)s در دسترس نیست. فرد دیگری را از میان کسانی که قانون «%(rule)s» به آن‌ها تخصیص می‌دهد انتخاب کنید."
+
+msgid "Users on leave are skipped automatically when a lead is assigned."
+msgstr "کاربرانی که در مرخصی‌اند هنگام تخصیص سرنخ به‌طور خودکار کنار گذاشته می‌شوند."
+
+msgid "Working with the Leads List"
+msgstr "کار با فهرست سرنخ‌ها"
+
+msgid "A lead is a person or company that might become a customer."
+msgstr "سرنخ شخص یا شرکتی است که ممکن است مشتری شود."
+
+msgid "Inside a Lead"
+msgstr "داخل یک سرنخ"
+
+msgid "One lead in full: who they are and everything done with them."
+msgstr "یک سرنخ به‌طور کامل: چه کسی است و هر کاری که با او انجام شده است."
+
+msgid "Campaigns this lead is part of."
+msgstr "کمپین‌هایی که این سرنخ در آن‌ها عضو است."

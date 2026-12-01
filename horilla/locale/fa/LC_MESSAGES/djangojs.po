@@ -72,3 +72,6 @@ msgstr "اعلان خوانده نشده ای وجود ندارد"
 
 msgid "No notifications"
 msgstr "اعلانی وجود ندارد"
+
+msgid "Select an Option"
+msgstr "یک گزینه را انتخاب کنید"

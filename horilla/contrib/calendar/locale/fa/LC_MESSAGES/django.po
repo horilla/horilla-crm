@@ -765,3 +765,93 @@ msgstr "کاربری مطابق یافت نشد."
 
 msgid "No users assigned yet."
 msgstr "هنوز کاربری تخصیص داده نشده است."
+
+msgid "To cannot be earlier than From."
+msgstr "«تا» نمی‌تواند قبل از «از» باشد."
+
+msgid "Add a task, call, meeting or event on that day."
+msgstr "در آن روز یک وظیفه، تماس، جلسه یا رویداد اضافه کنید."
+
+msgid "Block out the time when you are not available."
+msgstr "زمان‌هایی را که در دسترس نیستید مسدود کنید."
+
+msgid "An Event"
+msgstr "یک رویداد"
+
+msgid "Click an event to see its details."
+msgstr "برای دیدن جزئیات یک رویداد روی آن کلیک کنید."
+
+msgid "Event Details"
+msgstr "جزئیات رویداد"
+
+msgid "See the details and act on them: mark a task as complete, edit it, delete it or open its record."
+msgstr "جزئیات را ببینید و روی آن اقدام کنید: وظیفه را تکمیل‌شده علامت بزنید، ویرایش یا حذفش کنید یا رکوردش را باز کنید."
+
+msgid "Mine shows your own events. Team adds the events of your team."
+msgstr "«خودم» رویدادهای خودتان را نشان می‌دهد. «تیم» رویدادهای تیمتان را هم اضافه می‌کند."
+
+msgid "In Team view, choose whose events to show. All members shows everyone in your team."
+msgstr "در نمای تیم، انتخاب کنید رویدادهای چه کسانی نمایش داده شود. «همه‌ی اعضا» همه‌ی اعضای تیمتان را نشان می‌دهد."
+
+msgid "Choose Members"
+msgstr "انتخاب اعضا"
+
+msgid "Search for a name, tick the members you want and click Select. The calendar then shows only their events."
+msgstr "نامی را جستجو کنید، اعضای موردنظر را تیک بزنید و «انتخاب» را بزنید. سپس تقویم فقط رویدادهای آن‌ها را نشان می‌دهد."
+
+msgid "Colour the events by their type or by their status."
+msgstr "رویدادها را بر اساس نوع یا وضعیتشان رنگ‌بندی کنید."
+
+msgid "Status Colours"
+msgstr "رنگ‌های وضعیت"
+
+msgid "Completed and Not completed each get a colour. Tick one to show those events, untick it to hide them."
+msgstr "«تکمیل‌شده» و «تکمیل‌نشده» هر کدام یک رنگ دارند. برای نمایش آن رویدادها تیک بزنید و برای پنهان کردنشان تیک را بردارید."
+
+msgid "Tick a calendar to show its events. Untick it to hide them."
+msgstr "برای نمایش رویدادهای یک تقویم تیکش را بزنید و برای پنهان کردنشان تیک را بردارید."
+
+msgid "Add a Calendar"
+msgstr "افزودن تقویم"
+
+msgid "Add a calendar of your own."
+msgstr "یک تقویم برای خودتان اضافه کنید."
+
+msgid "Calendar Options"
+msgstr "گزینه‌های تقویم"
+
+msgid "Show only this calendar, or change its colours."
+msgstr "فقط همین تقویم را نشان دهید یا رنگ‌هایش را تغییر دهید."
+
+msgid "Using the Calendar"
+msgstr "کار با تقویم"
+
+msgid "See your tasks, meetings and time off, add to them and choose what shows."
+msgstr "وظایف، جلسات و مرخصی‌هایتان را ببینید، به آن‌ها اضافه کنید و انتخاب کنید چه چیزی نمایش داده شود."
+
+msgid "Your tasks, meetings, events and time off in one place."
+msgstr "وظایف، جلسات، رویدادها و مرخصی‌هایتان در یک جا."
+
+msgid "This Period"
+msgstr "این دوره"
+
+msgid "The month, week or day you are looking at."
+msgstr "ماه، هفته یا روزی که در حال دیدنش هستید."
+
+msgid "Move Around"
+msgstr "جابه‌جایی"
+
+msgid "Go to the previous or next period. Today brings you back to now."
+msgstr "به دوره‌ی قبل یا بعد بروید. «امروز» شما را به زمان حال برمی‌گرداند."
+
+msgid "Day, Week, Month, Year"
+msgstr "روز، هفته، ماه، سال"
+
+msgid "Choose how much time you see at once."
+msgstr "انتخاب کنید چه مقدار از زمان را یک‌جا ببینید."
+
+msgid "Click Any Day"
+msgstr "روی هر روزی کلیک کنید"
+
+msgid "Click any day, or any time slot in the day and week views, to open this small menu."
+msgstr "روی هر روز، یا در نمای روز و هفته روی هر بازه‌ی زمانی، کلیک کنید تا این منوی کوچک باز شود."

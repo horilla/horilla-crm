@@ -218,3 +218,39 @@ msgstr "افزودن به‌عنوان مخاطب"
 
 msgid "Link Leads"
 msgstr "پیوند سرنخ‌ها"
+
+msgid "Working with the Contacts List"
+msgstr "کار با فهرست مخاطبان"
+
+msgid "Find the people you deal with, switch layouts, select rows and add a new contact."
+msgstr "افرادی را که با آن‌ها سروکار دارید پیدا کنید، چیدمان را تغییر دهید، ردیف‌ها را انتخاب کنید و مخاطب جدید اضافه کنید."
+
+msgid "contacts"
+msgstr "مخاطبین"
+
+msgid "A contact is a person you deal with, usually at an account."
+msgstr "مخاطب کسی است که با او سروکار دارید، معمولاً در یک حساب."
+
+msgid "Add a new contact here. A short form opens."
+msgstr "از اینجا مخاطب جدید اضافه کنید. یک فرم کوتاه باز می‌شود."
+
+msgid "Inside a Contact"
+msgstr "داخل یک مخاطب"
+
+msgid "The summary and tabs of a contact: activity, related records, notes and history."
+msgstr "خلاصه و زبانه‌های یک مخاطب: فعالیت، رکوردهای مرتبط، یادداشت‌ها و تاریخچه."
+
+msgid "One contact in full: the person and everything linked to them."
+msgstr "یک مخاطب به‌طور کامل: خود شخص و هر چیزی که به او پیوند دارد."
+
+msgid "Contacts grouped under this one."
+msgstr "مخاطبانی که زیرمجموعه‌ی این مخاطب‌اند."
+
+msgid "Campaigns this person is part of."
+msgstr "کمپین‌هایی که این شخص در آن‌ها عضو است."
+
+msgid "Deals this person takes part in."
+msgstr "معامله‌هایی که این شخص در آن‌ها نقش دارد."
+
+msgid "The companies this person belongs to."
+msgstr "شرکت‌هایی که این شخص به آن‌ها تعلق دارد."

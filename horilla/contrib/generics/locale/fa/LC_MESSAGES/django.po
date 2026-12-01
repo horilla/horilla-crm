@@ -1459,3 +1459,102 @@ msgstr "انتخاب %(name)s"
 #: horilla/contrib/generics/templates/related_list_content.html:9
 msgid "View and manage %(title)s related to this %(name)s."
 msgstr "%(title)s مرتبط با این %(name)s را مشاهده و مدیریت کنید."
+
+msgid "End time must be after start time."
+msgstr "زمان پایان باید بعد از زمان شروع باشد."
+
+msgid "Set a time range once and apply it to several days. You can still edit each day afterwards."
+msgstr "یک بازه‌ی زمانی را یک بار تعیین کنید و برای چند روز اعمال کنید. بعداً هم می‌توانید هر روز را جداگانه ویرایش کنید."
+
+msgid "Select at least one day."
+msgstr "دست‌کم یک روز را انتخاب کنید."
+
+msgid "Enter both a start and an end time."
+msgstr "هم زمان شروع و هم زمان پایان را وارد کنید."
+
+msgid "No records match this filter"
+msgstr "هیچ رکوردی با این فیلتر مطابقت ندارد"
+
+msgid "for"
+msgstr "برای"
+
+msgid "Press Enter to see all results"
+msgstr "برای دیدن همه‌ی نتایج Enter را بزنید"
+
+msgid "No results for"
+msgstr "نتیجه‌ای پیدا نشد برای"
+
+msgid "Recent Searches"
+msgstr "جستجوهای اخیر"
+
+msgid "where"
+msgstr "شرط"
+
+#, python-format
+msgid "%(counter)s filter"
+msgid_plural "%(counter)s filters"
+msgstr[0] "%(counter)s فیلتر"
+msgstr[1] "%(counter)s فیلتر"
+
+msgid "Select state/province"
+msgstr "انتخاب استان"
+
+msgid "No matches in this list."
+msgstr "در این فهرست موردی پیدا نشد."
+
+msgid "Search all modules"
+msgstr "جستجو در همه‌ی ماژول‌ها"
+
+msgid "Quick Filters"
+msgstr "فیلترهای سریع"
+
+msgid "Log a note…"
+msgstr "یک یادداشت بنویسید…"
+
+msgid "Write a note or keep the file."
+msgstr "یک یادداشت بنویسید یا فایل را نگه دارید."
+
+msgid "Write a note or attach a file to log it."
+msgstr "برای ثبت، یک یادداشت بنویسید یا فایلی پیوست کنید."
+
+msgid "Remove file"
+msgstr "حذف فایل"
+
+msgid "Pin"
+msgstr "سنجاق"
+
+msgid "Log note"
+msgstr "ثبت یادداشت"
+
+msgid "Nothing to show yet. Please add your Attachments."
+msgstr "هنوز چیزی برای نمایش نیست. لطفاً پیوست‌هایتان را اضافه کنید."
+
+msgid "No entries match your search."
+msgstr "هیچ موردی با جستجوی شما مطابقت ندارد."
+
+msgid "No notes yet."
+msgstr "هنوز یادداشتی نیست."
+
+msgid "No files attached yet."
+msgstr "هنوز فایلی پیوست نشده است."
+
+msgid "Nothing to show yet."
+msgstr "هنوز چیزی برای نمایش نیست."
+
+msgid "Search notes and files"
+msgstr "جستجو در یادداشت‌ها و فایل‌ها"
+
+msgid "Files"
+msgstr "فایل‌ها"
+
+msgid "Please check these fields:"
+msgstr "لطفاً این فیلدها را بررسی کنید:"
+
+msgid "Please check this field:"
+msgstr "لطفاً این فیلد را بررسی کنید:"
+
+msgid "Pinned"
+msgstr "سنجاق‌شده"
+
+msgid "You don't have permission to pin this attachment."
+msgstr "اجازه‌ی سنجاق کردن این پیوست را ندارید."

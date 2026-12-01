@@ -24,6 +24,10 @@ HORILLA_BEAT_SCHEDULE = {
         "task": "horilla.contrib.mail.tasks.fetch_emails_to_incoming_mail",
         "schedule": crontab(minute="*"),  # Every minute
     },
+    "check-mail-bounces-every-minute": {
+        "task": "horilla.contrib.mail.tasks.check_mail_bounces",
+        "schedule": crontab(minute="*"),
+    },
     "prune-expired-deleted-message-ids-daily": {
         "task": "horilla.contrib.mail.tasks.prune_expired_deleted_message_ids",
         "schedule": crontab(hour=3, minute=0),  # Once a day, off-peak

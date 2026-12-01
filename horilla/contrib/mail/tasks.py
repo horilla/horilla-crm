@@ -19,7 +19,8 @@ import email.utils
 import imaplib
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
+from email.header import decode_header, make_header
 
 # Third-party imports (Django)
 import requests
@@ -33,6 +34,7 @@ from horilla.contrib.mail.fetch_hooks import (
 )
 from horilla.contrib.mail.models import (
     DeletedIncomingMessageId,
+    HorillaMail,
     HorillaMailAttachment,
     HorillaMailConfiguration,
     IncomingMail,
@@ -169,7 +171,8 @@ def send_scheduled_mail_task(self, mail_id):
             mail = HorillaMail.objects.get(pk=mail_id)
             mail.mail_status = "failed"
             mail.mail_status_message = str(e)
-            mail.save(update_fields=["mail_status", "mail_status_message"])
+            mail.sent_at = timezone.now()
+            mail.save(update_fields=["mail_status", "mail_status_message", "sent_at"])
         except Exception:
             pass
 
@@ -185,7 +188,10 @@ def send_scheduled_mail_task(self, mail_id):
             if mail.mail_status == "scheduled":
                 mail.mail_status = "failed"
                 mail.mail_status_message = str(e)
-                mail.save(update_fields=["mail_status", "mail_status_message"])
+                mail.sent_at = timezone.now()
+                mail.save(
+                    update_fields=["mail_status", "mail_status_message", "sent_at"]
+                )
         except Exception:
             pass
 
@@ -319,7 +325,8 @@ def send_mail_async(mail_id, context=None):
             mail = HorillaMail.objects.get(pk=mail_id)
             mail.mail_status = "failed"
             mail.mail_status_message = str(e)
-            mail.save(update_fields=["mail_status", "mail_status_message"])
+            mail.sent_at = timezone.now()
+            mail.save(update_fields=["mail_status", "mail_status_message", "sent_at"])
         except Exception:
             pass
         return f"Failed to send mail {mail_id}: {str(e)}"
@@ -404,6 +411,56 @@ def fetch_emails_to_incoming_mail():
         "total_filtered_by_keywords": total_filtered,
         "details": results,
     }
+
+
+@shared_task
+def check_mail_bounces():
+    """
+    Mark recently sent mails as bounced by looking for delivery-failure
+    notices (from mailer-daemon/postmaster) in the incoming IMAP mailboxes.
+
+    This runs on its own, so it does not depend on the inbox fetch, on a
+    Lead/Contact hook config, or on a notice not already being saved as an
+    IncomingMail. It only does work while some mail was sent recently.
+    """
+    since = timezone.now() - timedelta(days=3)
+    if not HorillaMail.objects.filter(
+        mail_status__in=["sent", "delivered", "opened"], sent_at__gte=since
+    ).exists():
+        return {"checked": 0}
+
+    imap_date = (datetime.now() - timedelta(days=3)).strftime("%d-%b-%Y")
+    checked = 0
+    mailboxes = HorillaMailConfiguration.objects.filter(
+        mail_channel="incoming", is_active=True, type="mail"
+    )
+    for mail_config in mailboxes:
+        conn = None
+        try:
+            if mail_config.use_ssl:
+                conn = imaplib.IMAP4_SSL(mail_config.host, mail_config.port)
+            else:
+                conn = imaplib.IMAP4(mail_config.host, mail_config.port)
+                if mail_config.use_tls:
+                    conn.starttls()
+            conn.login(mail_config.username, mail_config.get_decrypted_password())
+            conn.select("inbox", readonly=True)
+            for sender in ("mailer-daemon", "postmaster"):
+                _res, data = conn.search(None, f'(SINCE {imap_date} FROM "{sender}")')
+                for e_id in data[0].split():
+                    _res, msg_data = conn.fetch(e_id, "(BODY.PEEK[])")
+                    msg = email.message_from_bytes(msg_data[0][1])
+                    _mark_mails_bounced_from_dsn(msg)
+                    checked += 1
+        except Exception:  # pylint: disable=broad-except
+            logger.exception("Bounce check failed for %s", mail_config.username)
+        finally:
+            if conn:
+                try:
+                    conn.logout()
+                except Exception:  # pylint: disable=broad-except
+                    pass
+    return {"checked": checked}
 
 
 @shared_task
@@ -713,6 +770,16 @@ def _save_outlook_attachments(mail_config, graph_item_id, incoming_mail):
         )
 
 
+def _decode_mime_header(value):
+    """Decode an RFC 2047 encoded header (e.g. ``=?UTF-8?B?...?=``) to text."""
+    if not value:
+        return ""
+    try:
+        return str(make_header(decode_header(str(value))))
+    except Exception:  # pylint: disable=broad-except
+        return str(value)
+
+
 def _decode_part_payload(part):
     """
     Decode a MIME part's payload using its own declared charset, falling
@@ -761,6 +828,84 @@ def _extract_imap_body(msg):
     return plain_body or "", False
 
 
+def _failed_recipients_from_bounce(msg):
+    """
+    Return (recipients, reason) if ``msg`` is a permanent-failure delivery
+    status notification (a bounce), else ``([], "")``.
+    """
+    sender = email.utils.parseaddr(msg.get("From", ""))[1].lower()
+    is_dsn = msg.get_content_type() == "multipart/report" or sender.split("@")[0] in (
+        "mailer-daemon",
+        "postmaster",
+    )
+    if not is_dsn:
+        return [], ""
+
+    recipients = []
+    reason = ""
+    permanent = False
+    for part in msg.walk():
+        if part.get_content_type() != "message/delivery-status":
+            continue
+        # The payload is a list of header blocks (one per-message, then one per recipient)
+        for block in part.get_payload():
+            if not hasattr(block, "get"):
+                continue
+            if (block.get("Action") or "").strip().lower() == "failed":
+                permanent = True
+                final = block.get("Final-Recipient") or block.get("Original-Recipient")
+                if final:
+                    recipients.append(final.split(";")[-1].strip().lower())
+                reason = reason or (block.get("Diagnostic-Code") or "").strip()
+
+    if not recipients:
+        # Some servers send a plain bounce with no machine-readable part
+        failed = msg.get("X-Failed-Recipients")
+        subject = _decode_mime_header(msg.get("Subject")).lower()
+        if failed and "delay" not in subject:
+            permanent = True
+            recipients = [a.strip().lower() for a in failed.split(",") if a.strip()]
+    if not permanent:
+        return [], ""
+    return recipients, reason
+
+
+def _is_bounce_notification(msg):
+    """True for automatic delivery-failure/delay notices (mailer-daemon, postmaster)."""
+    sender = email.utils.parseaddr(msg.get("From", ""))[1].lower()
+    return msg.get_content_type() == "multipart/report" or sender.split("@")[0] in (
+        "mailer-daemon",
+        "postmaster",
+    )
+
+
+def _mark_mails_bounced_from_dsn(msg):
+    """Mark the matching outbox mail as bounced when ``msg`` is a bounce notice."""
+    recipients, reason = _failed_recipients_from_bounce(msg)
+    if not recipients:
+        return
+    since = timezone.now() - timedelta(days=7)
+    for address in recipients:
+        mail = (
+            HorillaMail.objects.filter(
+                mail_status__in=["sent", "delivered", "opened"],
+                sent_at__gte=since,
+                to__icontains=address,
+            )
+            .order_by("-sent_at")
+            .first()
+        )
+        if not mail:
+            continue
+        mail.mail_status = "bounced"
+        mail.bounced_at = timezone.now()
+        if not mail.sent_at:
+            mail.sent_at = mail.bounced_at
+        mail.mail_status_message = reason or f"Delivery failed for: {address}"
+        mail.save()
+        logger.info("Marked mail %s as bounced for %s", mail.pk, address)
+
+
 def process_email_message(msg, mail_config, config, allowed_senders, hook):
     """
     Process an email message from IMAP: always persist it as an IncomingMail
@@ -774,6 +919,15 @@ def process_email_message(msg, mail_config, config, allowed_senders, hook):
     if _is_duplicate_message([message_id]):
         return "skipped"
 
+    try:
+        _mark_mails_bounced_from_dsn(msg)
+    except Exception:  # pylint: disable=broad-except
+        logger.exception("Failed to process bounce notification")
+
+    # Bounce notices only update the outbox status; they don't belong in the inbox
+    if _is_bounce_notification(msg):
+        return "skipped"
+
     in_reply_to = msg.get("In-Reply-To", "")
     references = msg.get("References", "")
 
@@ -782,13 +936,13 @@ def process_email_message(msg, mail_config, config, allowed_senders, hook):
         return "skipped"
 
     sender = email.utils.parseaddr(msg["From"])[1]
-    sender_name = email.utils.parseaddr(msg["From"])[0]
-    cc = msg.get("Cc", "")
+    sender_name = _decode_mime_header(email.utils.parseaddr(msg["From"])[0])
+    cc = _decode_mime_header(msg.get("Cc", ""))
 
     if allowed_senders and sender.lower() not in allowed_senders:
         return "skipped"
 
-    subject = msg.get("Subject", "(No Subject)")
+    subject = _decode_mime_header(msg.get("Subject")) or "(No Subject)"
     body, is_html_body = _extract_imap_body(msg)
 
     # Content filters (e.g. keywords) only apply when this mailbox has a

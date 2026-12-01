@@ -20,8 +20,8 @@
                     </span>
                 </div>
                 <div class="flex">
-                    <span class="font-medium text-gray-700 w-16">{% trans "To:" %}</span>
-                    <span class="text-gray-900">
+                    <span class="font-medium text-gray-700 w-16 shrink-0">{% trans "To:" %}</span>
+                    <span class="text-gray-900 min-w-0 break-all max-h-24 overflow-y-auto">
                         {% if to_email %}
                             {{ to_email }}
                         {% else %}

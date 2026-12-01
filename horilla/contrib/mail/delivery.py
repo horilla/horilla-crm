@@ -248,7 +248,14 @@ class MailChannel(DeliveryChannel):
                         mail.refresh_from_db()
                         mail.mail_status = "failed"
                         mail.mail_status_message = str(e)
-                        mail.save(update_fields=["mail_status", "mail_status_message"])
+                        mail.sent_at = timezone.now()
+                        mail.save(
+                            update_fields=[
+                                "mail_status",
+                                "mail_status_message",
+                                "sent_at",
+                            ]
+                        )
                     except Exception:
                         pass
                 finally:

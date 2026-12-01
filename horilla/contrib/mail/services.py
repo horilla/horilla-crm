@@ -45,6 +45,37 @@ def _has_mx_record(domain: str) -> bool:
         return True  # If DNS lookup fails for any other reason, allow the send
 
 
+def _mailbox_rejection(address: str, from_email: str = "") -> str:
+    """
+    Ask the recipient's own mail server (RCPT TO, nothing is sent) whether the
+    mailbox exists. Returns the server's rejection text when it says the
+    mailbox does not exist (permanent 5xx), else "" - including when the server
+    can't be reached (e.g. outbound port 25 blocked), so sending is never
+    blocked by an inconclusive check.
+    """
+    import smtplib
+
+    m = _EMAIL_RE.match(address)
+    if not m:
+        return ""
+    try:
+        import dns.resolver
+
+        records = sorted(
+            dns.resolver.resolve(m.group(1), "MX"), key=lambda r: r.preference
+        )
+        host = str(records[0].exchange).rstrip(".")
+        with smtplib.SMTP(host, 25, timeout=8) as smtp:
+            smtp.ehlo_or_helo_if_needed()
+            smtp.mail(from_email or "")
+            code, reply = smtp.rcpt(address)
+        if code in (550, 551, 553, 554):
+            return reply.decode(errors="replace") if reply else f"{code} rejected"
+    except Exception:  # pylint: disable=broad-except
+        pass
+    return ""
+
+
 def _find_undeliverable(recipients: list) -> list:
     """Return list of addresses whose domain has no MX/A record."""
     bad = []
@@ -76,7 +107,25 @@ class HorillaMailManager:
             # shows exactly what was sent, regardless of who views it later.
             mail.rendered_subject = subject
             mail.rendered_body = body
-            mail.save(update_fields=["rendered_subject", "rendered_body"])
+            # Keep the subject column populated even when it came from a template
+            if not mail.subject and subject:
+                mail.subject = subject[:255]
+            # Record who sent it up front, so bounced/failed mails show it too
+            if not mail.send_by_id:
+                request = getattr(_thread_local, "request", None)
+                user = getattr(request, "user", None)
+                if user and not user.is_anonymous:
+                    mail.send_by = user
+                elif mail.created_by_id:
+                    mail.send_by_id = mail.created_by_id
+            mail.save(
+                update_fields=[
+                    "rendered_subject",
+                    "rendered_body",
+                    "subject",
+                    "send_by",
+                ]
+            )
 
             to = [
                 email.strip() for email in (mail.to or "").split(",") if email.strip()
@@ -95,12 +144,24 @@ class HorillaMailManager:
             undeliverable = _find_undeliverable(to)
             if undeliverable:
                 mail.mail_status = "bounced"
-                mail.bounced_at = timezone.now()
+                mail.bounced_at = mail.sent_at = timezone.now()
                 mail.mail_status_message = (
                     f"No mail server found for: {', '.join(undeliverable)}"
                 )
                 mail.save()
                 return
+
+            # Ask the recipient's server whether the mailbox exists; this catches
+            # wrong addresses on real domains without needing an incoming mailbox
+            from_addr = mail.sender.from_email if mail.sender else ""
+            for addr in to:
+                rejection = _mailbox_rejection(addr, from_addr)
+                if rejection:
+                    mail.mail_status = "bounced"
+                    mail.bounced_at = mail.sent_at = timezone.now()
+                    mail.mail_status_message = f"{addr}: {rejection}"
+                    mail.save()
+                    return
 
             from django.core.mail import EmailMultiAlternatives, get_connection
 
@@ -187,9 +248,10 @@ class HorillaMailManager:
 
             if isinstance(e, smtplib.SMTPRecipientsRefused):
                 mail.mail_status = "bounced"
-                mail.bounced_at = timezone.now()
+                mail.bounced_at = mail.sent_at = timezone.now()
                 mail.mail_status_message = str(e)
             else:
                 mail.mail_status = "failed"
                 mail.mail_status_message = str(e)
+                mail.sent_at = timezone.now()  # time of the attempt
             mail.save()

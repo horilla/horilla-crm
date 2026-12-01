@@ -10,13 +10,7 @@
         {% csrf_token %}
         <div class="p-5">
             {% modal_header _("Test Email Configuration") %}
-            {% if form.non_field_errors %}
-                <div class="bg-red-50 text-red-500 rounded px-4 py-3 text-sm mb-4">
-                    {% for error in form.non_field_errors %}
-                        {{ error }}<br>
-                    {% endfor %}
-                </div>
-            {% endif %}
+            {% error_box form.non_field_errors size="sm" %}
 
             <div class="overflow-hidden overflow-y-auto pe-2">
                 <div class="grid grid-cols-1 gap-4 mb-3">
@@ -28,6 +22,20 @@
                                     <span class="text-red-500">*</span>
                                 {% endif %}
                             </label>
+                            {% if form.to_email.help_text %}
+                                <span
+                                    class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0"
+                                    title="{{ form.to_email.help_text|striptags }}"
+                                    aria-label="{{ form.to_email.help_text|striptags }}"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                                        <path
+                                            fill="currentColor"
+                                            d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z"
+                                        />
+                                    </svg>
+                                </span>
+                            {% endif %}
                         </div>
 
                         <input
@@ -44,17 +52,7 @@
                             {% endif %}
                         >
 
-                        {% if form.to_email.help_text %}
-                            <div class="text-xs text-gray-500 mt-1">{{ form.to_email.help_text }}</div>
-                        {% endif %}
-
-                        {% if form.to_email.errors %}
-                            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                                {% for error in form.to_email.errors %}
-                                    {{ error }}
-                                {% endfor %}
-                            </div>
-                        {% endif %}
+                        {% error_box form.to_email.errors %}
                     </div>
                 </div>
             </div>

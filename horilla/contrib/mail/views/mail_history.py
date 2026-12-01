@@ -5,6 +5,8 @@ Mail History Views
 # Standard library imports
 from functools import cached_property
 
+from django.db.models.functions import Coalesce
+
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.generics.views import HorillaListView, HorillaNavView, HorillaView
@@ -167,4 +169,11 @@ class MailHistoryListView(LoginRequiredMixin, HorillaListView):
         return []
 
     def get_queryset(self):
-        return super().get_queryset().order_by("-sent_at", "-created_at")
+        # Mails with no sent time yet (scheduled, drafts) would otherwise
+        # sort to the very bottom, so fall back to the scheduled, then creation time.
+        return (
+            super()
+            .get_queryset()
+            .annotate(sort_at=Coalesce("sent_at", "scheduled_at", "created_at"))
+            .order_by("-sort_at", "-created_at")
+        )

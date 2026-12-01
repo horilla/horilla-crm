@@ -355,7 +355,7 @@ class BranchDetailContent(CompanyDetailsTab):
 
     def on_saved(self, request, obj):
         """Reload the page so the navbar, dropdown and sections all refresh."""
-        return ScriptResponse(reload=True)
+        return ScriptResponse(reload=True, msgs=True)
 
 
 @method_decorator(htmx_required, name="dispatch")

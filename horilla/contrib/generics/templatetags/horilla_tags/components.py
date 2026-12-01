@@ -1,10 +1,12 @@
 """Reusable component tags (inclusion tags) for Horilla templates."""
 
+from collections.abc import Mapping
 from inspect import getfullargspec
 
 from django.template.base import Node
 from django.template.library import parse_bits
 from django.template.loader import get_template
+from django.utils.functional import Promise
 from django.utils.html import conditional_escape, format_html
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
@@ -77,6 +79,12 @@ SPINNER_SIZES = {
     "sm": "h-5 w-5",
     "md": "h-6 w-6",
     "lg": "h-8 w-8",
+}
+
+# Shared red error box. Colour and shape stay fixed; size only changes spacing.
+ERROR_BOX_SIZES = {
+    "xs": "text-xs mt-1",
+    "sm": "text-sm mb-4",
 }
 
 
@@ -180,6 +188,70 @@ def spinner(size="lg", *, centered=False, wrapper_class=""):
         "size_class": SPINNER_SIZES[size],
         "centered": centered,
         "wrapper_class": wrapper_class,
+    }
+
+
+def _error_messages(errors):
+    """A list of messages. A bare string is one message, not one character each.
+
+    ``gettext_lazy`` is not a ``str``. Listing it walks the translated text
+    one character at a time, so a translated message stays one item.
+    A map such as ``form.errors`` yields field names when listed, so its
+    values are flattened into messages instead.
+    """
+    if not errors:
+        return []
+    if isinstance(errors, (str, Promise)):
+        return [errors]
+    if isinstance(errors, Mapping):
+        messages = []
+        for field_errors in errors.values():
+            if isinstance(field_errors, (str, Promise)):
+                messages.append(field_errors)
+            else:
+                messages.extend(field_errors)
+        return messages
+    return list(errors)
+
+
+def _error_attribute(name, value):
+    """One escaped HTML attribute. An empty value is a boolean attribute.
+
+    Built here so the template never writes ``{{ name }}="{{ value }}"``, which
+    is not valid HTML and ``djangofmt`` rejects.
+    """
+    name = (name or "").strip()
+    if not name:
+        return ""
+    if value:
+        return format_html('{}="{}"', name, value)
+    return format_html("{}", name)
+
+
+@register.inclusion_tag("components/_error_box.html")
+def error_box(errors=None, size="xs", *, extra_class="", extra_attr="", attr_value=""):
+    """Render the shared red error box.
+
+    ``size`` defaults to ``xs`` (``text-xs px-3 py-2 mt-1``), the field error.
+    ``sm`` is ``px-4 py-3 text-sm mb-4``, the form or page error. ``errors`` is
+    looped with ``<br>`` between messages. An empty list renders nothing.
+    ``extra_class`` is appended. ``extra_attr`` is one HTML attribute; leave
+    ``attr_value`` empty for a boolean attribute such as ``data-field-error``.
+
+    Usage:
+        {% error_box field.errors extra_attr="data-field-error" %}
+        {% error_box form.non_field_errors size="sm" extra_attr="data-form-error" %}
+    """
+    if size not in ERROR_BOX_SIZES:
+        raise ValueError(
+            f"Unknown error box size {size!r}; expected one of "
+            f"{', '.join(ERROR_BOX_SIZES)}"
+        )
+    return {
+        "messages": _error_messages(errors),
+        "size_class": ERROR_BOX_SIZES[size],
+        "extra_class": (extra_class or "").strip(),
+        "extra_attribute": _error_attribute(extra_attr, attr_value),
     }
 
 
@@ -309,7 +381,7 @@ def hx_anchor(label, *, variant=None, href="#", active=False, **attrs):
     Usage:
         {% hx_anchor _("All Dashboards") variant="submenu" active=True hx_get=url %}
         {% hx_anchor _("All Folders") variant="submenu" hx_get=url %}
-        {% hx_anchor _("Change Chart") variant="base" hx_get=url hx_target="#modalBox" hx_swap="innerHTML" %}
+        {% hx_anchor _("Edit") variant="base" hx_get=url hx_target="#modalBox" %}
     """
     if variant is not None and variant not in HX_ANCHOR_VARIANTS:
         raise ValueError(
@@ -388,7 +460,7 @@ def btn(
 
     Usage:
         {% btn type="submit" %}
-        {% btn type="submit" hx_indicator="#single-form-save-spinner" loading_id="single-form-save-spinner" %}
+        {% btn type="submit" hx_indicator="#save-spinner" loading_id="save-spinner" %}
         {% btn body type="submit" sizing="p-3 w-full" extra_class="flex gap-3 justify-center" %}
             <img src="..." alt="">
             {% trans "Sign In" %}

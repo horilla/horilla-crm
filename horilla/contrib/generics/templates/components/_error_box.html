@@ -1,0 +1,10 @@
+{% if messages %}
+    <div
+        class="bg-red-100 text-red-500 rounded px-3 py-2 {{ size_class }}{% if extra_class %} {{ extra_class }}{% endif %}"
+        {% if extra_attribute %}
+            {{ extra_attribute }}
+        {% endif %}
+    >
+        {% for message in messages %}{{ message }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+    </div>
+{% endif %}

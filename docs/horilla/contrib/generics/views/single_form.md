@@ -20,7 +20,7 @@ Template: `single_form_view.html`
 
 `{% block form_fields %}` and `{% block condition_section %}` are the two override points. A subclass template (for example `forecast_target_form.html`) replaces the generated fields or the condition rows and keeps the shell: form tag, CSRF, header, errors, scroll area, and save button.
 
-When the form has field errors, `partials/form_error_summary.html` lists them as **Please check this field** or **Please check these fields**, with a link that scrolls to that field. The field area scrolls (`max-h-[620px]` when `modal_height` is set, otherwise `modal_height_class`).
+When the form has field errors, `partials/form_error_summary.html` lists them as **Please check this field** or **Please check these fields**, with a link that scrolls to that field. The chips wrap inside the box, and the box is shown only when the form has more than 8 visible fields (a small form shows the error under each field). The red message under a field or above the form is a separate box. The shared tag for that box is `{% error_box %}` ([components.md](../templatetags/horilla_tags/components.md)). `single_form_view.html` uses it for the non-field errors (`size="sm"`) and for each field's errors. The field area scrolls (`max-h-[620px]` when `modal_height` is set, otherwise `modal_height_class`).
 
 ---
 
@@ -41,6 +41,7 @@ class HorillaSingleFormView(FormViewCommonMixin, FormView):
 | `full_width_fields` | `None` | Fields rendered full width. |
 | `dynamic_create_fields` | `None` | FK/M2M fields that support inline dynamic create. |
 | `hidden_fields` | `[]` | Hard-hidden form fields. |
+| `unrestricted_fields` | `[]` | Relation fields whose dropdown is not limited to the records the user may view (see `HorillaModelForm`). Passed to the form as `unrestricted_fields`. |
 | `condition_fields` | `None` | Enables condition-row UI (rule builder style). |
 | `condition_model` | `None` | Related condition model for condition-row persistence. |
 | `condition_field_choices` | `None` | Optional predefined choices for condition fields. |
@@ -99,7 +100,7 @@ That builder uses:
 - `model`, `fields`, `exclude`,
 - `full_width_fields`, `dynamic_create_fields`,
 - `condition_fields`, `condition_model`, `condition_field_choices`,
-- `hidden_fields`,
+- `hidden_fields`, `unrestricted_fields`,
 - field permissions (`hidden` / `readonly` / `readwrite`),
 - duplicate/create/update mode rules.
 
@@ -119,6 +120,7 @@ Adds a rich kwargs set to the form:
 - filtered `dynamic_create_fields`
 - condition metadata (`condition_fields`, model, choices, relation names)
 - `hidden_fields`
+- `unrestricted_fields` (only when set)
 - `condition_hx_include`
 - `field_permissions`
 - `duplicate_mode`

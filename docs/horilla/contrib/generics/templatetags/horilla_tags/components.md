@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`components.py` is the shared markup for buttons, badges, breadcrumbs, and HTMX anchors. Tags render templates under `horilla/contrib/generics/templates/components/`.
+`components.py` is the shared markup for buttons, badges, breadcrumbs, the red error box, and HTMX anchors. Tags render templates under `horilla/contrib/generics/templates/components/`.
 
 `horilla_tags` is a built-in library. Do not add `{% load horilla_tags %}`.
 
@@ -55,6 +55,29 @@ Renders `components/_spinner.html`. Sizes are `xs`, `sm`, `md`, and `lg` (the de
 {% spinner %}
 {% spinner "sm" centered=True %}
 ```
+
+## `{% error_box %}`
+
+Renders `components/_error_box.html`. This is a new Horilla tag. The colour, shape and padding stay `bg-red-100 text-red-500 rounded px-3 py-2`; size only changes the text size and the margin. `size` is `xs` (the default) or `sm`. Any other size raises `ValueError`, the same way `{% spinner %}` rejects an unknown size.
+
+| Size | Extra classes | Use |
+|------|---------------|-----|
+| `xs` | `text-xs mt-1` | A field error |
+| `sm` | `text-sm mb-4` | A form or page error |
+
+When a hand-written `bg-red-50 text-red-500` box is replaced by this tag, the size follows the text class already on that box. A box with `text-xs` takes no `size` argument, because `xs` is the default. A box with `text-sm` must pass `size="sm"`. The parameter name is `size`, not `sizing`.
+
+`errors` is rendered in a loop with `<br>` between messages and none after the last. `None` and an empty list render no `<div>`, so the caller does not wrap the tag in `{% if %}`. A string, including a lazy translation (`gettext_lazy`), is one message. A Django `ErrorList` is the loop. A map such as `form.errors` is flattened into its messages, not its field names. Messages are escaped.
+
+`extra_class` is appended after the size classes. `extra_attr` is one HTML attribute name. An empty `attr_value` writes that name as a boolean attribute (`data-field-error` with no `=`). The name and value are escaped in Python and passed to the template as one attribute, so the template never writes `{{ name }}="{{ value }}"`.
+
+```django
+{% error_box field.errors extra_attr="data-field-error" %}
+{% error_box form.non_field_errors size="sm" extra_attr="data-form-error" %}
+{% error_box errors size="sm" extra_class="flex gap-1 me-2" extra_attr="role" attr_value="alert" %}
+```
+
+This is the message box. `partials/form_error_summary.html` is the "Please check these fields" link row and stays an include. The generic list, kanban, group-by, timeline, field-selection, quick-filter, custom-stages, inline-edit and single-form templates use this tag, as do the error alerts of several other apps (mail, core, workflow, reports, WhatsApp, leads).
 
 ## `{% status_badge %}`
 
@@ -143,6 +166,7 @@ Not an inclusion tag. `body` reads until `{% endbtn %}`. Colour tokens are `prim
 | `reload_button` | Hidden button that refreshes one container |
 | `modal_header` | Title bar and close icon |
 | `spinner` | Theme-coloured loading ring |
+| `error_box` | Shared red error box (`xs` under a field, `sm` on a form) |
 | `status_badge` | Enabled / disabled pill |
 | `breadcrumb_nav` | Folder trail |
 | `hx_anchor` | Sidebar link (`submenu`) or dropdown item (`base`) |

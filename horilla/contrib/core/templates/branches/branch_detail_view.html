@@ -3,6 +3,7 @@
     {% has_perm "core.view_company" as can_view_company %}
     {% if can_view_company %}
         <div id="branches-view" class="h-full flex flex-col" data-viewport-fit>
+            {% include "messages.html" %}
             {% reload_button "#branches-view" hx_select_oob="#dropdown-companies" %}
             <div
                 id="navBar"

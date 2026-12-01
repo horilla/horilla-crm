@@ -2,7 +2,8 @@
 {% block my_settings %}
     <div id="my-profile-view" class="h-full flex flex-col" data-viewport-fit>
         {% include "messages.html" %}
-        {% reload_button "#my-profile-view" %}
+        {# A saved name or photo also shows in the settings sidebar and the header, so refresh those with the page #}
+        {% reload_button "#my-profile-view" hx_select_oob="#my-settings-sidebar, #header-user" %}
         <div
             id="navBar"
             class="flex-shrink-0"

@@ -1,6 +1,5 @@
 <div class="p-5">
     {% modal_header _("Preview Error") on_close="closeContentModal()" %}
-    <div class="bg-red-50 border border-dark-50 rounded-md p-4">
-        <p class="text-red-600">{% trans "Error generating preview:" %} {{ error_message }}</p>
-    </div>
+    {% trans "Error generating preview:" as preview_label %}
+    {% error_box preview_label|concat:" "|concat:error_message size="sm" %}
 </div>

@@ -8,9 +8,9 @@
         {% trans "Are you sure you want to proceed ?" %}
     </p>
     {% if warning %}
-        <p class="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-md p-3 mb-4">
+        <div class="mb-4 p-3 bg-yellow-50 border border-[#f3edb0] rounded-lg text-xs text-yellow-800">
             {{ warning|safe }}
-        </p>
+        </div>
     {% endif %}
     <form
         hx-post="{{ request.path }}"
@@ -20,11 +20,7 @@
         {% csrf_token %}
         {% if form %}
             <div class="space-y-3 mb-4">
-                {% for error in form.non_field_errors %}
-                    <p data-form-error class="text-sm text-red-600 bg-red-50 border border-red-200 rounded-md p-3">
-                        {{ error }}
-                    </p>
-                {% endfor %}
+                {% error_box form.non_field_errors size="sm" extra_attr="data-form-error" %}
                 {% for field in form.visible_fields %}
                     <div>
                         <label
@@ -35,9 +31,7 @@
                         {% if field.help_text %}
                             <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
                         {% endif %}
-                        {% for error in field.errors %}
-                            <p data-form-error class="text-xs text-red-500 mt-1">{{ error }}</p>
-                        {% endfor %}
+                        {% error_box field.errors extra_attr="data-field-error" %}
                     </div>
                 {% endfor %}
             </div>

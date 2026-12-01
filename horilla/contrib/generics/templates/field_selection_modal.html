@@ -108,9 +108,7 @@
         <div id="tab-content-wrapper" class="col-span-9">
             <div id="tab-content">
                 {% if error %}
-                    <div class="bg-red-50 border border-red-200 text-red-600 px-4 py-2 rounded mb-4">
-                        {{ error }}
-                    </div>
+                    {% error_box error size="sm" %}
                 {% else %}
                     <!-- Loading spinner -->
                     <div id="loading-spinner" class="htmx-indicator w-full items-center justify-center">

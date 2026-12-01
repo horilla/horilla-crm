@@ -9,15 +9,15 @@
 
         {% if checks %}
             {% if overall == "ok" %}
-                <div class="mb-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800">
+                <div class="bg-green-50 text-green-500 rounded px-4 py-3 text-sm mb-4">
                     {% trans "Connected. Every check passed." %}
                 </div>
             {% elif overall == "warn" %}
-                <div class="mb-4 rounded-lg bg-yellow-50 px-4 py-3 text-sm text-yellow-800">
+                <div class="bg-yellow-50 text-yellow-500 rounded px-4 py-3 text-sm mb-4">
                     {% trans "Connected, with warnings. Review the items below." %}
                 </div>
             {% else %}
-                <div class="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div class="bg-red-50 text-red-500 rounded px-4 py-3 text-sm mb-4">
                     {% trans "Connection problem. Fix the items marked below." %}
                 </div>
             {% endif %}
@@ -26,8 +26,10 @@
                 {% for check in checks %}
                     <li class="flex gap-3 rounded-lg border border-dark-50 px-3 py-2.5">
                         <span
-                            class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white
-                                {% if check.status == 'ok' %}bg-green-600{% elif check.status == 'warn' %}bg-yellow-600{% else %}bg-red-600{% endif %}"
+                            class="
+                                mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white
+                                {% if check.status == 'ok' %}bg-green-600{% elif check.status == 'warn' %}bg-yellow-600{% else %}bg-red-600{% endif %}
+                            "
                             aria-hidden="true"
                         >
                             {% if check.status == "ok" %}&#10003;{% elif check.status == "warn" %}!{% else %}&times;{% endif %}
@@ -46,7 +48,6 @@
             </ul>
         {% endif %}
 
-
         {% if can_send %}
             <form
                 hx-post="{{ account.get_test_connection_url }}"
@@ -56,7 +57,10 @@
             >
                 {% csrf_token %}
                 <div id="whatsapp-test-feedback"></div>
-                <label for="whatsapp-test-number" class="text-xs text-color-600">{% trans "Send a test message to" %}</label>
+                <label
+                    for="whatsapp-test-number"
+                    class="text-xs text-color-600"
+                >{% trans "Send a test message to" %}</label>
                 <input
                     type="tel"
                     id="whatsapp-test-number"

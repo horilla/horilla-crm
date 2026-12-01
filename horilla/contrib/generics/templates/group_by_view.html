@@ -105,9 +105,7 @@
     {% endif %}
 
     {% if error %}
-        <div class="p-4 mb-4 text-sm text-red-600 bg-red-50 rounded-lg text-center">
-            {{ error }}
-        </div>
+        {% error_box error size="sm" %}
     {% elif grouped_items %}
         {% include "partials/group_by_bulk_actions.html" %}
         <div

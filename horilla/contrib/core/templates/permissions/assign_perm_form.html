@@ -125,7 +125,9 @@
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-3 sm:gap-x-6 lg:gap-x-8 text-xs text-dark-300 items-center w-[calc(100%-15rem)] px-4 sm:px-0">
                                     {% for perm in model.permissions %}
-                                        <label class="flex items-center min-w-0 {% if perm.label|length > 12 %}sm:col-span-2{% else %}whitespace-nowrap{% endif %}">
+                                        <label
+                                            class="flex items-center min-w-0 {% if perm.label|length > 12 %}sm:col-span-2{% else %}whitespace-nowrap{% endif %}"
+                                        >
                                             <input
                                                 type="checkbox"
                                                 name="permissions"
@@ -145,15 +147,7 @@
                 </div>
             </div>
 
-            {% if form.errors %}
-                <div class="bg-red-50 rounded-md p-3">
-                    {% for field, errors in form.errors.items %}
-                        {% for error in errors %}
-                            <p class="text-sm text-red-600">{{ error }}</p>
-                        {% endfor %}
-                    {% endfor %}
-                </div>
-            {% endif %}
+            {% error_box form.errors size="sm" %}
         </div>
 
         <div class="flex justify-end gap-2 p-4 bg-gray-50">
@@ -163,43 +157,4 @@
         </div>
     </form>
 </div>
-<script>
-    function getBulkSelectedUsers() {
-        var users = [];
-        $('#selected-users option:selected').each(function() {
-            users.push($(this).val());
-        });
-        return users;
-    }
-
-    function updateSelectedUserIds() {
-        var users = getBulkSelectedUsers();
-        $('#selected-user-ids').val(users.join(','));
-        console.log('Updated selected user IDs:', users.join(','));
-    }
-
-    function getSelectedUserIds() {
-        updateSelectedUserIds();
-        return $('#selected-user-ids').val();
-    }
-
-    function toggleBulkChecked($elm) {
-        var is_checked = $elm.is(':checked');
-        $elm.closest('.bulk-permItem').find('.bulk-individual-perm').prop('checked', is_checked);
-    }
-
-    function toggleAllBulkChecked(el) {
-        var $elm = $(el);
-        var is_checked = $elm.is(':checked');
-
-        $('.bulk-model-select-all, .bulk-individual-perm').prop('checked', is_checked);
-    }
-
-    $(document).ready(function() {
-        $('#selected-users').on('select2:select select2:unselect', function() {
-            updateSelectedUserIds();
-        });
-
-        setTimeout(updateSelectedUserIds, 500);
-    });
-</script>
+<script src="{% static 'core/assets/js/permissions.js' %}"></script>

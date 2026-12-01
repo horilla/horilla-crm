@@ -19,9 +19,7 @@
     {% reload_button "#"|add:view_id indicator="#timeline-loading-"|add:view_id %}
 
     {% if timeline_error %}
-        <div class="p-4 mb-4 text-sm text-red-600 bg-red-50 rounded-lg text-center">
-            {{ timeline_error }}
-        </div>
+        {% error_box timeline_error size="sm" %}
     {% elif timeline_items %}
         <div class="timeline-toolbar flex items-center gap-8 mb-2.5 flex-wrap">
             {% if timeline_group_by_choices %}
@@ -174,10 +172,12 @@
                         </div>
 
                         <div
-                            class="relative min-h-[200px] js-timeline-track bg-white dark:bg-gray-950"
+                            class="relative flex-1 min-h-[200px] js-timeline-track bg-white dark:bg-gray-950"
                             id="timeline-track-{{ view_id|safe }}"
                             data-range-start="{{ timeline_range_start|date:'Y-m-d' }}"
                             data-range-end="{{ timeline_range_end|date:'Y-m-d' }}"
+                            data-fiscal-start-month="{{ timeline_fiscal_start_month|default:1 }}"
+                            data-fiscal-label-ending-year="{% if timeline_fiscal_label_ending_year %}true{% else %}false{% endif %}"
                             data-scale="{{ timeline_scale|default:'months' }}"
                         >
                             {% for row in timeline_group_rows %}

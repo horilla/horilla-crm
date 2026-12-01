@@ -8,10 +8,10 @@ import ast
 import logging
 from datetime import date, datetime, timedelta
 
+# First party imports (Horilla)
+from horilla.contrib.core.services.relative_dates import get_fiscal_start
 from horilla.db.models import CharField, DateField, DateTimeField, ForeignKey
 from horilla.shortcuts import redirect
-
-# First party imports (Horilla)
 from horilla.utils import timezone as django_tz
 from horilla.utils.translation import gettext_lazy as _
 from horilla.web import QueryDict
@@ -199,6 +199,9 @@ class HorillaTimelineView(HorillaListView):
             if field.name in exclude_fields:
                 continue
             if include_fields is not None and field.name not in include_fields:
+                continue
+            # Fields that cannot be edited (editable=False) are not offered.
+            if not getattr(field, "editable", True):
                 continue
             if isinstance(field, CharField) and getattr(field, "choices", None):
                 choices.append(
@@ -447,6 +450,10 @@ class HorillaTimelineView(HorillaListView):
         context["timeline_range_start"] = range_start
         context["timeline_range_end"] = range_end
         context["timeline_scale"] = timeline_scale
+        (
+            context["timeline_fiscal_start_month"],
+            context["timeline_fiscal_label_ending_year"],
+        ) = get_fiscal_start()
         context["timeline_scale_choices"] = [
             ("days", _("Days")),
             ("weeks", _("Weeks")),

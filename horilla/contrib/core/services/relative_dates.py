@@ -48,6 +48,19 @@ def _get_config(company):
     return FiscalYear.objects.filter(company=company).first()
 
 
+def get_fiscal_start(company=None):
+    """
+    Return ``(start_month, label_by_ending_year)`` for the company's fiscal year:
+    the month (1-12) it starts in, and whether its years are named after the
+    year they end in. January and the starting year when no fiscal year is set.
+    """
+    config = _get_config(company or get_active_company())
+    if config is None:
+        return 1, False
+    month = _MONTH_NUMBER.get((config.start_date_month or "").lower(), 1)
+    return month, config.display_year_based_on == "ending_year"
+
+
 def _clamp_day(year, month, day):
     return date(year, month, min(day, monthrange(year, month)[1]))
 

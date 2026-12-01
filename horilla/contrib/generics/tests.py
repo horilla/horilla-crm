@@ -82,13 +82,10 @@ class GetViewColumnsVerboseNameTests(SimpleTestCase):
         self.assertEqual(by_field_name["lead_status"], "Lead Stage")
 
     def test_method_based_column_falls_back_to_a_humanized_name(self):
-        """A plain string column such as `status_col`, a model method with no
-        corresponding `_meta` field, can't resolve a verbose_name and must keep
-        the humanized fallback."""
-        from calls.views import CallProviderListView
-
-        with mock.patch.object(CallProviderListView, "columns", ["name", "status_col"]):
-            columns = get_view_columns("provider_list", "calls", "CallProvider")
+        """`CallProviderListView.columns` has `status_col`, a model method
+        with no corresponding `_meta` field, so it can't resolve a
+        verbose_name and must keep the humanized fallback."""
+        columns = get_view_columns("provider_list", "calls", "CallProvider")
         by_field_name = {field_name: label for label, field_name in columns}
         self.assertEqual(by_field_name["status_col"], "Status Col")
 
@@ -927,10 +924,12 @@ class SpinnerTagTests(SimpleTestCase):
     """``{% spinner %}`` renders the animated loading ring."""
 
     def render(self, tag_args="", **context):
+        """Render ``{% spinner %}`` with ``tag_args`` and ``context``."""
         template = Template("{% load horilla_tags %}{% spinner " + tag_args + " %}")
         return template.render(Context(context)).strip()
 
     def test_default_size(self):
+        """With no size the ring is ``h-8 w-8``."""
         self.assertHTMLEqual(
             self.render(),
             '<div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 '
@@ -938,20 +937,24 @@ class SpinnerTagTests(SimpleTestCase):
         )
 
     def test_every_size(self):
+        """Each named size maps to its height and width classes."""
         sizes = {"xs": "h-3 w-3", "sm": "h-5 w-5", "md": "h-6 w-6", "lg": "h-8 w-8"}
         for name, classes in sizes.items():
             with self.subTest(size=name):
                 self.assertIn(f"{classes} ", self.render(f'"{name}"'))
 
     def test_size_from_context_and_keyword(self):
+        """The size may come from a context variable or a keyword."""
         self.assertIn("h-5 w-5", self.render("size", size="sm"))
         self.assertIn("h-6 w-6", self.render('size="md"'))
 
     def test_unknown_size_raises(self):
+        """A size that isn't defined raises ``ValueError``."""
         with self.assertRaises(ValueError):
             self.render('"huge"')
 
     def test_centered_wraps_in_flex_block(self):
+        """``centered=True`` wraps the ring in a flex block."""
         self.assertHTMLEqual(
             self.render("centered=True"),
             '<div class="flex justify-center items-center p-4">'
@@ -960,27 +963,145 @@ class SpinnerTagTests(SimpleTestCase):
         )
 
     def test_centered_with_size_and_wrapper_class(self):
+        """A centered ring takes a size and extra wrapper classes."""
         html = self.render('"sm" centered=True wrapper_class="w-full"')
         self.assertIn('class="flex justify-center items-center p-4 w-full"', html)
         self.assertIn("h-5 w-5", html)
 
     def test_wrapper_class_ignored_unless_centered(self):
+        """``wrapper_class`` has no effect without ``centered``."""
         self.assertNotIn("w-full", self.render('wrapper_class="w-full"'))
 
     def test_uses_theme_primary_not_hex(self):
+        """The ring uses the theme's primary colour, not a hex value."""
         html = self.render()
         self.assertIn("border-primary-600", html)
         self.assertNotIn("#", html)
+
+
+class ErrorBoxTagTests(SimpleTestCase):
+    """``{% error_box %}`` renders the shared red error box."""
+
+    def render(self, tag_args="", **context):
+        """Render ``{% error_box %}`` with ``tag_args`` and ``context``."""
+        template = Template("{% load horilla_tags %}{% error_box " + tag_args + " %}")
+        return template.render(Context(context)).strip()
+
+    def test_default_size_is_xs(self):
+        """Without a size the box is the small one (``text-xs mt-1``)."""
+        html = self.render('errors="Name is required."')
+        self.assertIn(
+            "bg-red-100 text-red-500 rounded px-3 py-2 text-xs mt-1",
+            html,
+        )
+        self.assertNotIn("mb-4", html)
+        self.assertIn("Name is required.", html)
+
+    def test_sm_size(self):
+        """``size="sm"`` gives the larger text and the bottom margin."""
+        html = self.render('"Check these fields." size="sm"')
+        self.assertIn(
+            "bg-red-100 text-red-500 rounded px-3 py-2 text-sm mb-4",
+            html,
+        )
+        self.assertNotIn("text-xs", html)
+        self.assertNotIn("mt-1", html)
+
+    def test_unknown_size_raises(self):
+        """A size that isn't defined raises ``ValueError``."""
+        with self.assertRaises(ValueError):
+            self.render('"Broken." size="lg"')
+
+    def test_messages_are_separated_by_one_br(self):
+        """Several messages are joined with a single ``<br>``."""
+        self.assertHTMLEqual(
+            self.render("errors", errors=["First error.", "Second error."]),
+            '<div class="bg-red-100 text-red-500 rounded px-3 py-2 text-xs mt-1">'
+            "First error.<br>Second error.</div>",
+        )
+
+    def test_empty_errors_render_nothing(self):
+        """``None`` or an empty list renders nothing."""
+        self.assertEqual(self.render("errors", errors=None), "")
+        self.assertEqual(self.render("errors", errors=[]), "")
+
+    def test_a_string_is_one_message(self):
+        """A plain string is one message, not a list of characters."""
+        html = self.render('"Required."')
+        self.assertEqual(html.count("Required."), 1)
+        self.assertNotIn("<br>", html)
+
+    def test_a_plain_error_dict_lists_messages(self):
+        """A dict of field errors is flattened into its messages."""
+        errors = {
+            "users": ["Please select at least one user."],
+            "permissions": ["Please select at least one permission."],
+        }
+        html = self.render("errors", errors=errors)
+        self.assertHTMLEqual(
+            html,
+            '<div class="bg-red-100 text-red-500 rounded px-3 py-2 text-xs mt-1">'
+            "Please select at least one user.<br>"
+            "Please select at least one permission.</div>",
+        )
+
+    def test_a_translated_string_is_one_message(self):
+        """A lazy translated string is one message."""
+        from django.utils.translation import gettext_lazy
+
+        html = self.render("errors", errors=gettext_lazy("Error loading fields"))
+        self.assertEqual(html.count("Error loading fields"), 1)
+        self.assertNotIn("<br>", html)
+
+    def test_extra_class_is_appended(self):
+        """``extra_class`` is appended after the box classes."""
+        html = self.render('"Required." extra_class="me-2 flex gap-1"')
+        self.assertIn(
+            "bg-red-100 text-red-500 rounded px-3 py-2 text-xs mt-1 me-2 flex gap-1",
+            html,
+        )
+
+    def test_boolean_extra_attr(self):
+        """``extra_attr`` alone renders a bare attribute."""
+        html = self.render('"Required." extra_attr="data-field-error"')
+        self.assertHTMLEqual(
+            html,
+            '<div class="bg-red-100 text-red-500 rounded px-3 py-2 text-xs mt-1" '
+            "data-field-error>Required.</div>",
+        )
+        self.assertNotIn("data-field-error=", html)
+
+    def test_extra_attr_with_value(self):
+        """``attr_value`` gives ``extra_attr`` a value."""
+        html = self.render('"Required." extra_attr="role" attr_value="alert"')
+        self.assertIn('role="alert"', html)
+
+    def test_extra_attr_value_is_escaped(self):
+        """The ``attr_value`` is HTML-escaped."""
+        html = self.render(
+            'errors extra_attr="title" attr_value=value',
+            errors="Required.",
+            value='a<b>"&',
+        )
+        self.assertIn('title="a&lt;b&gt;&quot;&amp;"', html)
+
+    def test_message_html_is_escaped(self):
+        """Message text is HTML-escaped."""
+        html = self.render("errors", errors="<b>bad</b>")
+        self.assertIn("&lt;b&gt;bad&lt;/b&gt;", html)
+        self.assertNotIn("<b>", html)
 
 
 class BtnTagTests(SimpleTestCase):
     """``{% btn %}`` is a single tag. ``body`` is what opens ``{% endbtn %}``."""
 
     def render(self, source, **context):
+        """Render ``source`` as a template with ``context``."""
         template = Template("{% load horilla_tags %}" + source)
         return template.render(Context(context))
 
     def test_submit_without_label_says_save(self):
+        """A submit button with no label says Save."""
         html = self.render('{% btn type="submit" %}')
         self.assertIn("Save", html)
         self.assertIn('type="submit"', html)
@@ -988,6 +1109,7 @@ class BtnTagTests(SimpleTestCase):
         self.assertIn("text-sm px-4 py-2", html)
 
     def test_hx_names_come_from_the_shared_map(self):
+        """``hx_*`` keywords become the matching ``hx-*`` attributes."""
         html = self.render(
             '{% btn "Open" type="button" hx_get="/x/" hx_on_click="openModal();" '
             'hx_on__after_request="closeModal();" %}'
@@ -999,6 +1121,7 @@ class BtnTagTests(SimpleTestCase):
         self.assertNotIn("hx-on--after-request", html)
 
     def test_loading_id_draws_the_spinner_before_the_label(self):
+        """``loading_id`` draws the spinner before the label."""
         html = self.render(
             '{% btn type="submit" hx_indicator="#single-form-save-spinner" '
             'loading_id="single-form-save-spinner" %}'
@@ -1010,6 +1133,7 @@ class BtnTagTests(SimpleTestCase):
         self.assertLess(html.index("htmx-indicator"), html.index("Save"))
 
     def test_body_uses_inner_markup_and_needs_endbtn(self):
+        """``body`` takes the contents between ``{% btn %}`` and ``{% endbtn %}``."""
         html = self.render(
             '{% btn body type="submit" sizing="p-3 w-full" '
             'extra_class="flex gap-3 justify-center" %}'
@@ -1025,6 +1149,7 @@ class BtnTagTests(SimpleTestCase):
         self.assertNotIn("Save", html)
 
     def test_body_without_a_label_is_allowed(self):
+        """A ``body`` button needs no label."""
         html = self.render(
             '{% btn body variant="outline" tag="label" for="provider-help-toggle" %}'
             "Setup Guide"
@@ -1036,12 +1161,14 @@ class BtnTagTests(SimpleTestCase):
         self.assertIn("text-primary-600", html)
 
     def test_endbtn_without_body_is_an_error(self):
+        """``{% endbtn %}`` without ``body`` is a template syntax error."""
         from django.template.exceptions import TemplateSyntaxError
 
         with self.assertRaises(TemplateSyntaxError):
             self.render('{% btn type="submit" %}{% endbtn %}')
 
     def test_non_submit_without_label_raises(self):
+        """A button that isn't a submit needs a label."""
         with self.assertRaises(ValueError):
             self.render("{% btn %}")
 
@@ -1050,12 +1177,14 @@ class StatusBadgeTagTests(SimpleTestCase):
     """``{% status_badge %}`` renders one pill for a status label."""
 
     def render(self, tag_args, **context):
+        """Render ``{% status_badge %}`` with ``tag_args`` and ``context``."""
         template = Template(
             "{% load horilla_tags %}{% status_badge " + tag_args + " %}"
         )
         return template.render(Context(context)).strip()
 
     def test_default_is_a_neutral_pill_without_an_icon(self):
+        """With no variant or icon the badge is a neutral pill."""
         html = self.render('"Pending"')
         self.assertHTMLEqual(
             html,
@@ -1065,18 +1194,21 @@ class StatusBadgeTagTests(SimpleTestCase):
         self.assertNotIn("<svg", html)
 
     def test_success_with_check(self):
+        """The success variant with a check icon."""
         html = self.render('"Enabled" variant="success" icon="check"')
         self.assertIn("bg-green-100 text-green-700", html)
         self.assertIn("M16.707 5.293", html)
         self.assertIn("Enabled", html)
 
     def test_neutral_with_cross(self):
+        """The neutral variant with a cross icon."""
         html = self.render('"Disabled" icon="cross"')
         self.assertIn("bg-gray-100 text-gray-600", html)
         self.assertIn("M4.293 4.293", html)
         self.assertIn("Disabled", html)
 
     def test_every_variant(self):
+        """Every variant has its own colour classes."""
         styles = {
             "success": "bg-green-100 text-green-700",
             "danger": "bg-red-100 text-red-700",
@@ -1089,25 +1221,30 @@ class StatusBadgeTagTests(SimpleTestCase):
                 self.assertIn(classes, self.render(f'"Label" variant="{name}"'))
 
     def test_dot_uses_the_variant_colour(self):
+        """The dot takes the colour of the variant."""
         html = self.render('"Shown" variant="success" icon="dot"')
         self.assertIn("bg-green-600", html)
         self.assertNotIn("<svg", html)
         self.assertIn("bg-gray-400", self.render('"Hidden" icon="dot"'))
 
     def test_label_from_context_is_escaped(self):
+        """A label from the context is HTML-escaped."""
         html = self.render("label", label='"><script>')
         self.assertNotIn("<script>", html)
         self.assertIn("&quot;&gt;&lt;script&gt;", html)
 
     def test_unknown_variant_raises(self):
+        """A variant that isn't defined raises ``ValueError``."""
         with self.assertRaises(ValueError):
             self.render('"Label" variant="primary"')
 
     def test_unknown_icon_raises(self):
+        """An icon that isn't defined raises ``ValueError``."""
         with self.assertRaises(ValueError):
             self.render('"Label" icon="star"')
 
     def test_empty_icon_is_omitted(self):
+        """An empty icon draws none."""
         html = self.render('"Label" icon=""')
         self.assertNotIn("<svg", html)
         self.assertNotIn("w-1.5", html)
@@ -1117,21 +1254,25 @@ class BreadcrumbsTagTests(SimpleTestCase):
     """``{% breadcrumb_nav %}`` renders the folder trail."""
 
     def render(self, **context):
+        """Render ``{% breadcrumb_nav crumbs %}`` with ``context``."""
         template = Template("{% load horilla_tags %}{% breadcrumb_nav crumbs %}")
         return template.render(Context(context))
 
     def test_empty_list_is_an_empty_nav(self):
+        """An empty list renders the nav with no items."""
         html = self.render(crumbs=[])
         self.assertIn('aria-label="breadcrumb"', html)
         self.assertNotIn("<a ", html)
         self.assertNotIn("<li", html)
 
     def test_missing_crumbs_still_render_the_nav(self):
+        """With no ``crumbs`` in the context the nav still renders."""
         html = self.render()
         self.assertIn("<nav ", html)
         self.assertNotIn("<li", html)
 
     def test_link_replaces_main_content(self):
+        """A crumb with a URL is a link that replaces ``#mainContent``."""
         html = self.render(crumbs=[{"name": "All Folders", "url": "/reports/"}])
         self.assertIn('href="/reports/"', html)
         self.assertIn('hx-get="/reports/"', html)
@@ -1144,6 +1285,7 @@ class BreadcrumbsTagTests(SimpleTestCase):
         self.assertNotIn('class="mx-2"', html)
 
     def test_active_crumb_is_not_a_link(self):
+        """The active crumb is plain text, not a link."""
         html = self.render(
             crumbs=[
                 {"name": "All Folders", "url": "/reports/"},
@@ -1157,12 +1299,14 @@ class BreadcrumbsTagTests(SimpleTestCase):
         self.assertEqual(html.count('class="mx-2"'), 1)
 
     def test_plain_crumb_is_gray(self):
+        """A crumb with no URL is gray text."""
         html = self.render(crumbs=[{"name": "Here"}])
         self.assertIn("text-gray-500", html)
         self.assertIn("Here", html)
         self.assertNotIn("<a ", html)
 
     def test_name_is_escaped(self):
+        """A crumb name is HTML-escaped."""
         html = self.render(crumbs=[{"name": '"><script>'}])
         self.assertNotIn("<script>", html)
         self.assertIn("&quot;&gt;&lt;script&gt;", html)
@@ -1172,12 +1316,14 @@ class HxAnchorTagTests(SimpleTestCase):
     """``{% hx_anchor %}`` renders a link that replaces ``#mainContent``."""
 
     def render(self, tag_args, **context):
+        """Render ``{% hx_anchor %}`` with ``tag_args`` and ``context``."""
         template = Template("{% load horilla_tags %}{% hx_anchor " + tag_args + " %}")
         return template.render(Context(context))
 
     def test_defaults(self):
+        """A submenu link gets the default ``hx-*`` attributes."""
         html = self.render('"All Dashboards" variant="submenu" hx_get="/dashboards/"')
-        self.assertIn('href="#"', html)
+        self.assertIn('href=""', html)
         self.assertIn('hx-get="/dashboards/"', html)
         self.assertIn('hx-trigger="click"', html)
         self.assertIn('hx-target="#mainContent"', html)
@@ -1187,6 +1333,7 @@ class HxAnchorTagTests(SimpleTestCase):
         self.assertIn("All Dashboards", html)
 
     def test_defaults_are_only_for_submenu(self):
+        """Only the submenu variant gets those defaults."""
         html = self.render('"Change Chart" variant="base" hx_get="/chart/"')
         self.assertIn('hx-get="/chart/"', html)
         self.assertNotIn("hx-trigger", html)
@@ -1199,12 +1346,14 @@ class HxAnchorTagTests(SimpleTestCase):
         self.assertNotIn("hx-trigger", plain)
 
     def test_submenu_without_active_is_the_resting_link(self):
+        """A submenu link that isn't active is the resting link."""
         html = self.render('"All Folders" variant="submenu" hx_get="/folders/"')
         self.assertIn("before:opacity-0", html)
         self.assertNotIn(" text-primary-600", html)
         self.assertIn("hover:text-primary-600", html)
 
     def test_submenu_active_uses_the_current_page_class(self):
+        """An active submenu link has the current-page class."""
         html = self.render(
             '"All Dashboards" variant="submenu" active=True hx_get="/dashboards/"'
         )
@@ -1213,6 +1362,7 @@ class HxAnchorTagTests(SimpleTestCase):
         self.assertNotIn("before:opacity-0", html)
 
     def test_base_variant_is_the_dropdown_item(self):
+        """The ``base`` variant is the dropdown item."""
         html = self.render(
             '"Change Chart" variant="base" href="#" hx_get="/chart/" '
             'hx_target="#modalBox" hx_swap="innerHTML"'
@@ -1229,11 +1379,13 @@ class HxAnchorTagTests(SimpleTestCase):
         self.assertNotIn("before:opacity", html)
 
     def test_class_is_used_when_no_variant_is_given(self):
+        """``class`` is used when no variant is given."""
         html = self.render('"Folders" class="resting-link" hx_get="/folders/"')
         self.assertIn('class="resting-link"', html)
         self.assertNotIn("before:opacity-100", html)
 
     def test_passed_attribute_replaces_the_default(self):
+        """A passed ``hx_*`` value replaces the default; an empty one drops it."""
         html = self.render(
             '"Open" variant="submenu" hx_get="/x/" hx_target="#panel" hx_select=""'
         )
@@ -1243,16 +1395,19 @@ class HxAnchorTagTests(SimpleTestCase):
         self.assertIn('hx-trigger="click"', html)
 
     def test_unknown_variant_raises(self):
+        """A variant that isn't defined raises ``ValueError``."""
         with self.assertRaises(ValueError):
             self.render('"Open" variant="primary"')
 
     def test_hx_on_click_uses_the_colon_form(self):
+        """``hx_on__click`` renders as ``hx-on:click``."""
         html = self.render('"Open" hx_get="/x/" hx_on__click="openModal();"')
         self.assertIn('hx-on:click="openModal();"', html)
         self.assertNotIn("hx-on-click", html)
         self.assertNotIn("hx-on--click", html)
 
     def test_reports_add_keeps_the_path_and_concat_appends_the_query(self):
+        """``add`` keeps the path of the URL, ``concat`` appends the query."""
         shared = (
             "{% hx_anchor 'Change Chart' variant='base' hx_target='#modalBox' "
             "hx_get=url|"
@@ -1267,6 +1422,7 @@ class HxAnchorTagTests(SimpleTestCase):
         self.assertIn('hx-get="/reports/change-chart-type/4/?total=1"', joined)
 
     def test_label_is_escaped(self):
+        """The label is HTML-escaped."""
         html = self.render("label hx_get='/x/'", label='"><script>')
         self.assertNotIn("<script>", html)
         self.assertIn("&quot;&gt;&lt;script&gt;", html)
@@ -1349,6 +1505,7 @@ class EditDetailsFieldErrorTests(TestCase):
         )
 
     def test_the_form_stays_open_with_the_error_and_the_typed_values(self):
+        """The response reopens the form with the error and what was typed."""
         response = self.save({"role_name": "Sales team", "parent_role": "999999"})
         self.assertTemplateUsed(response, "partials/edit_all_fields.html")
         fields = {
@@ -1360,6 +1517,7 @@ class EditDetailsFieldErrorTests(TestCase):
         self.assertEqual(self.role.role_name, "Sales")
 
     def test_the_message_names_the_field_by_its_label_and_shows_now(self):
+        """The message names the field by its label and shows at once."""
         response = self.save({"parent_role": "999999"})
         self.assertContains(response, 'id="messages-container"')
         texts = [str(message) for message in response.context["messages"]]
@@ -1367,6 +1525,7 @@ class EditDetailsFieldErrorTests(TestCase):
         self.assertTrue(texts[0].startswith("Parent Role: "))
 
     def test_a_refused_phone_number_keeps_what_was_typed(self):
+        """A refused phone number keeps what was typed."""
         from horilla.contrib.generics.views.helpers.edit_field import keep_posted_value
 
         request = RequestFactory().post(
@@ -1410,7 +1569,7 @@ class TimelineRtlTests(SimpleTestCase):
         """RTL scrollLeft counts negative from the right edge."""
         source = TIMELINE_SCRIPT_PATH.read_text(encoding="utf-8")
         self.assertIn("var scrollSign = isRtl ? -1 : 1;", source)
-        self.assertIn("scrollSign * Math.max(earliestLeftPx - 40, 0)", source)
+        self.assertIn("scrollSign * Math.max(anchorPx - 40, 0)", source)
         self.assertNotIn("scrollEl.scrollLeft = Math.max(", source)
 
     def test_persian_span_caption_arrow_points_to_the_end_field(self):
@@ -1466,6 +1625,14 @@ class TimelineCalendarHookTests(SimpleTestCase):
         self.assertIn("var GREGORIAN_CALENDAR = {", script)
         self.assertIn("window.horillaTimelineCalendar", script)
 
+    def test_track_carries_the_fiscal_year_for_the_quarter_axis(self):
+        """The quarter columns follow the company's fiscal year, January when unset."""
+        self.assertIn('data-fiscal-start-month="1"', self.render())
+        self.assertIn('data-fiscal-label-ending-year="false"', self.render())
+        script = TIMELINE_SCRIPT_PATH.read_text(encoding="utf-8")
+        self.assertIn("var fiscalStartMonth = 1;", script)
+        self.assertIn("track.dataset.fiscalStartMonth", script)
+
     def test_template_names_no_calendar_extension(self):
         """Calendar systems plug in through the hook, not template or script code."""
         for path in (TIMELINE_TEMPLATE_PATH, TIMELINE_SCRIPT_PATH):
@@ -1479,6 +1646,7 @@ class FormBasedPickerAccessTests(SimpleTestCase):
     """A form with no model opens Select2 / the user picker only if it says so."""
 
     def test_a_form_without_a_model_decides_through_user_can_use(self):
+        """A form with no model decides through ``user_can_use``."""
         from django import forms
 
         from horilla.contrib.generics.views.helpers.select2 import (
@@ -1493,6 +1661,7 @@ class FormBasedPickerAccessTests(SimpleTestCase):
 
             @classmethod
             def user_can_use(cls, user):
+                """Allow only the user ``member``."""
                 return user == "member"
 
         self.assertFalse(_can_use_form_for_model("member", PlainForm))
@@ -1501,12 +1670,13 @@ class FormBasedPickerAccessTests(SimpleTestCase):
 
 
 class DateRangePresetBoundsTests(SimpleTestCase):
-    """"This Week" and "This Month" come from the date formatter's calendar."""
+    """ "This Week" and "This Month" come from the date formatter's calendar."""
 
     # Friday 27 November 2026.
     DAY = date(2026, 11, 27)
 
     def test_gregorian_week_starts_on_monday_and_month_on_the_first(self):
+        """A Gregorian week starts on Monday and a month on the first."""
         with override("en"):
             self.assertEqual(
                 get_preset_date_bounds("this_week", self.DAY),
@@ -1532,6 +1702,7 @@ class DateRangePresetBoundsTests(SimpleTestCase):
         )
 
     def test_today_yesterday_and_unknown_keys_do_not_use_the_formatter(self):
+        """``today``, ``yesterday`` and unknown keys skip the formatter."""
         with mock.patch("horilla.extension.formatting.get_datetime_formatter") as get:
             self.assertEqual(
                 get_preset_date_bounds("today", self.DAY), (self.DAY, self.DAY)

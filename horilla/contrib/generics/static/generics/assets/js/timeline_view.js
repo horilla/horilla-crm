@@ -102,6 +102,10 @@
        * window.horillaTimelineCalendar to override any of these keys; bars
        * keep the Gregorian ISO dates the server sends.
        */
+      /* The company's fiscal year, read from the track on every render (see positionTimelineBars) */
+      var fiscalStartMonth = 1; /* 1-12 */
+      var fiscalLabelEndingYear = false;
+
       var GREGORIAN_CALENDAR = {
           monthStart: function (d) {
               return new Date(d.getFullYear(), d.getMonth(), 1);
@@ -109,9 +113,10 @@
           addMonths: function (monthStart, count) {
               return new Date(monthStart.getFullYear(), monthStart.getMonth() + count, 1);
           },
-          /* First quarter column starts at the range's first month */
+          /* First month of the fiscal quarter that holds d (quarters run 3 months from the fiscal year start) */
           quarterStart: function (d) {
-              return this.monthStart(d);
+              var offset = (d.getMonth() - (fiscalStartMonth - 1) + 12) % 12;
+              return new Date(d.getFullYear(), d.getMonth() - (offset % 3), 1);
           },
           formatDate: fmtYmd,
           formatDay: function (d) {
@@ -126,9 +131,16 @@
           formatWeek: function (d) {
               return d.getDate() + " " + d.toLocaleDateString(undefined, { month: "short" });
           },
+          /* "Q<n> <yy>": n counts from the fiscal year start; yy is the year that fiscal year starts (or ends) in */
           formatQuarter: function (monthStart) {
-              var quarter = Math.floor(monthStart.getMonth() / 3) + 1;
-              return "Q" + quarter + " " + monthStart.getFullYear().toString().slice(-2);
+              var month = monthStart.getMonth();
+              var quarter = Math.floor(((month - (fiscalStartMonth - 1) + 12) % 12) / 3) + 1;
+              var startYear =
+                  month >= fiscalStartMonth - 1
+                      ? monthStart.getFullYear()
+                      : monthStart.getFullYear() - 1;
+              var year = fiscalLabelEndingYear && fiscalStartMonth !== 1 ? startYear + 1 : startYear;
+              return "Q" + quarter + " " + year.toString().slice(-2);
           },
           /* (start, end) -> header text; null keeps the server-rendered range */
           formatRange: null,
@@ -185,6 +197,8 @@
           }
 
           var cal = getTimelineCalendar();
+          fiscalStartMonth = parseInt(track.dataset.fiscalStartMonth, 10) || 1;
+          fiscalLabelEndingYear = track.dataset.fiscalLabelEndingYear === "true";
           var rangeStartDate = parseYmdLocal(track.dataset.rangeStart || "");
           var rangeEndDate = parseYmdLocal(track.dataset.rangeEnd || "");
 
@@ -1084,7 +1098,14 @@
                   gridEl.style.minWidth = "100%";
               }
 
+              /* The lines run the full height of the scroll area, even when the rows end sooner */
               function sizeGridToTrack() {
+                  var scrollBox = document.getElementById("timeline-scroll-" + viewId);
+                  var axisBox = document.getElementById("timeline-axis-" + viewId);
+                  if (scrollBox) {
+                      var free = scrollBox.clientHeight - (axisBox ? axisBox.offsetHeight : 0);
+                      if (free > 0) track.style.minHeight = free + "px";
+                  }
                   var h = track.scrollHeight || track.offsetHeight;
                   if (h > 0) gridEl.style.minHeight = h + "px";
               }
@@ -1112,26 +1133,62 @@
           var scrollSign = isRtl ? -1 : 1;
           if (scrollEl) {
               if (usePixelBars && axisTotalPx > 0) {
-                  var earliestLeftPx = axisTotalPx;
+                  /* x of a date on the axis, in the same coordinates the bars use */
+                  function dateToAxisPx(d) {
+                      var px = null;
+                      if (scale === "weeks") px = dateToPxWeeks(d);
+                      else if (scale === "months") px = dateToPxMonths(d);
+                      else if (scale === "quarters") px = dateToPxQuarters(d);
+                      if (px == null) px = ((d - rangeStart) / totalMs) * axisTotalPx;
+                      return Math.min(Math.max(px, 0), axisTotalPx);
+                  }
+
+                  /*
+                   * Where to open: the current day / week / month / quarter (per scale)
+                   * when a record falls in it, otherwise the record whose start is
+                   * nearest to it. With no records, today when it is on the axis.
+                   */
+                  var nowD = new Date();
+                  var today0 = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
+                  var winStart = today0;
+                  var winEnd = new Date(today0.getTime() + dayMs);
+                  if (scale === "weeks") {
+                      winEnd = new Date(today0.getTime() + 7 * dayMs);
+                  } else if (scale === "months") {
+                      winStart = cal.monthStart(today0);
+                      winEnd = cal.addMonths(winStart, 1);
+                  } else if (scale === "quarters") {
+                      winStart = cal.quarterStart(today0);
+                      winEnd = cal.addMonths(winStart, 3);
+                  }
+
+                  var anchorD = null;
+                  var nearestDist = Infinity;
+                  var hasBarInWindow = false;
                   bars.forEach(function (bar) {
-                      var leftStr = bar.style[startEdge] || "";
-                      if (leftStr.indexOf("px") !== -1) {
-                          var leftPx = parseFloat(leftStr);
-                          if (!isNaN(leftPx) && leftPx < earliestLeftPx) {
-                              earliestLeftPx = leftPx;
-                          }
-                      } else {
-                          var leftPct2 = parseFloat(leftStr);
-                          if (!isNaN(leftPct2)) {
-                              var leftPx2 = (leftPct2 / 100) * axisTotalPx;
-                              if (leftPx2 < earliestLeftPx) {
-                                  earliestLeftPx = leftPx2;
-                              }
-                          }
+                      var s = parseYmdLocal(bar.dataset.start || "");
+                      var e = parseYmdLocal(bar.dataset.end || "") || s;
+                      if (!s) return;
+                      var eExclusive = new Date(e.getTime() + dayMs);
+                      if (s < winEnd && eExclusive > winStart) {
+                          hasBarInWindow = true;
+                          return;
+                      }
+                      var dist = s >= winEnd ? s - winEnd : winStart - eExclusive;
+                      if (dist < nearestDist) {
+                          nearestDist = dist;
+                          anchorD = s;
                       }
                   });
 
-                  scrollEl.scrollLeft = scrollSign * Math.max(earliestLeftPx - 40, 0);
+                  if (hasBarInWindow) {
+                      anchorD = winStart;
+                  } else if (!anchorD && today0 >= rangeStart && today0 < rangeEndExclusive) {
+                      anchorD = winStart;
+                  }
+
+                  var anchorPx = anchorD ? dateToAxisPx(anchorD) : 0;
+                  scrollEl.scrollLeft = scrollSign * Math.max(anchorPx - 40, 0);
               } else {
                   var trackWidthFallback2 = Math.max(totalDays * 10, 800);
                   var earliestLeftPct = 100;

@@ -21,7 +21,7 @@
                             hx-swap="innerHTML"
                             hx-vals='{"role_id": {{ role.id }}}'
                             hx-on:click="openModal()"
-                            class="role-action-add-user"
+                            class="bg-primary-600/20 hover:bg-primary-600"
                             title="{% trans 'Add Users' %}"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -39,7 +39,7 @@
                             hx-swap="innerHTML"
                             hx-vals='{"role_id": {{ role.id }}}'
                             hx-on:click="openModal()"
-                            class="role-action-add-role"
+                            class="bg-success/20 hover:bg-success"
                             title="{% trans 'Add Sub Role' %}"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -54,7 +54,7 @@
                             hx-swap="innerHTML"
                             hx-vals='{"role_id": {{ role.id }}}'
                             hx-on:click="openContentModal()"
-                            class="role-action-view-user"
+                            class="bg-secondary-700/20 hover:bg-secondary-700"
                             title="{% trans 'View Users' %}"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -71,11 +71,14 @@
                             hx-target="#modalBox"
                             hx-swap="innerHTML"
                             hx-on:click="openModal()"
-                            class="role-action-edit-role"
+                            class="bg-warning/20 hover:bg-warning"
                             title="{% trans 'Edit Role' %}"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                                <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83l3.75 3.75z" />
+                                <path
+                                    fill="currentColor"
+                                    d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83l3.75 3.75z"
+                                />
                             </svg>
                         </button>
                     {% endif %}
@@ -86,7 +89,7 @@
                             hx-swap="innerHTML"
                             hx-on:click="openDeleteModeModal()"
                             hx-vals='{"check_dependencies" : "true"}'
-                            class="role-action-delete-role"
+                            class="bg-danger/20 hover:bg-danger"
                             title="{% trans 'Delete Role' %}"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">

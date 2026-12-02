@@ -1,20 +1,22 @@
 {% extends "settings/settings.html" %}
 {% block settings %}
     {% partialdef module_card %}
-        <div class="module-header">
-            <div style="display: flex; gap: 10px; flex-flow: wrap; align-items: center">
-                <div class="module-icon bg-primary-200">
-                    {% themed_icon module.icon %}
-                </div>
-                <div class="module-name">{% trans module.name %}</div>
+    <div class="mb-5 flex items-center justify-between gap-[15px]">
+        <div style="display: flex; gap: 10px; flex-flow: wrap; align-items: center">
+            <div class="flex size-[50px] items-center justify-center rounded-xl bg-primary-200 text-2xl">
+                {% themed_icon module.icon %}
             </div>
-
-            <div class="module-version text-primary-600 bg-primary-300 border-primary-600">v{{ module.version }}</div>
+            <div class="text-xl font-semibold text-gray-900">{% trans module.name %}</div>
         </div>
 
-        <div class="module-description">
-            {% trans module.description %}
+        <div class="inline-block rounded-full border border-primary-600/20 bg-primary-600/10 px-4 py-1 text-base font-semibold tracking-wide text-primary-600">
+            v{{ module.version }}
         </div>
+    </div>
+
+    <div class="mt-4 text-base leading-relaxed text-gray-500">
+        {% trans module.description %}
+    </div>
     {% endpartialdef %}
 
     <div id="version-info-view">
@@ -36,22 +38,29 @@
                 onclick="openContentModal()"
             >
                 <div class="flex gap-5 items-center">
-                    <div class="core-module-icon">
-                        <img src="{% static core_module.icon %}" alt="{% trans 'Icon' %}">
+                    <div class="flex size-20 items-center justify-center rounded-full !bg-white">
+                        <img
+                            src="{% static core_module.icon %}"
+                            alt="{% trans 'Icon' %}"
+                            width="50"
+                            class="!filter-none"
+                        >
                     </div>
-                    <div class="core-module-info">
-                        <h2>{{ core_module.name }}</h2>
-                        <p>{{ core_module.description }}</p>
+                    <div class="space-y-1">
+                        <h2 class="text-3xl font-semibold">{{ core_module.name }}</h2>
+                        <p class="text-base">{{ core_module.description }}</p>
                     </div>
                 </div>
-                <div class="core-version">v{{ core_module.version }}</div>
+                <div class="rounded-full border-[1px] border-white/20 bg-white/25 px-6 py-3 text-xl font-semibold backdrop-blur-sm md:px-5 md:py-2">
+                    v{{ core_module.version }}
+                </div>
             </div>
 
             <div class="custom-scroll overflow overflow-hidden overflow-y-auto h-[calc(_100vh_-_480px_)]">
-                <div class="modules-grid">
+                <div class="mb-10 grid grid-cols-[repeat(auto-fill,minmax(400px,1fr))] gap-5 max-[768px]:grid-cols-1">
                     {% for module in other_modules %}
                         <div
-                            class="module-card version-info-card cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
+                            class="version-info-card relative cursor-pointer overflow-hidden rounded-xl border border-[#f2f2f2] bg-white p-[30px] transition-all duration-300 hover:-translate-y-[5px] hover:shadow-[0px_25px_20px_-20px_rgba(0,0,0,0.25)]"
                             role="button"
                             tabindex="0"
                             title="{% trans 'View version details' %}"

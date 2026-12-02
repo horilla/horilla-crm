@@ -263,7 +263,17 @@ class ApprovalProcessRuleCriteriaView(LoginRequiredMixin, HorillaSingleFormView)
 class ApprovalProcessRuleComposeView(LoginRequiredMixin, HorillaSingleFormView):
     """Modal: add a process rule with criteria, approvers, and rule automation JSON in one form."""
 
-    permission_required = ["approvals.change_approvalrule"]
+    @property
+    def permission_required(self):
+        """
+        ApprovalProcessRule is permission-exempt, so the generic form's own check
+        would look for a rule permission that doesn't exist. Rules follow the
+        approval process: adding one needs add, editing one needs change.
+        """
+        if self.kwargs.get("pk"):
+            return ["approvals.change_approvalrule"]
+        return ["approvals.add_approvalrule"]
+
     template_name = "approval_process_rule_compose.html"
     model = ApprovalProcessRule
     form_class = ApprovalProcessRuleComposeForm
@@ -481,7 +491,45 @@ class ApprovalProcessRuleComposeView(LoginRequiredMixin, HorillaSingleFormView):
             self.get_context_data(form=form, step_formset=self.step_formset)
         )
 
+    def _duplicate_approver_error(self):
+        """Return an error message if the POSTed approver rows repeat the same approver."""
+        post = self.request.POST
+        try:
+            total = int(post.get("steps-TOTAL_FORMS", "0"))
+        except ValueError:
+            total = 0
+        seen = set()
+        valid_count = 0
+        for i in range(total):
+            if post.get(f"steps-{i}-DELETE") in ("on", "true", "1"):
+                continue
+            approver_type = (post.get(f"steps-{i}-approver_type") or "user").strip()
+            if approver_type == "owner_manager":
+                key, label = ("owner_manager", ""), _("Record owner")
+            elif approver_type == "role":
+                value = (post.get(f"steps-{i}-role_identifier") or "").strip()
+                key, label = ("role", value), _("Role")
+            else:
+                value = (post.get(f"steps-{i}-approver_user") or "").strip()
+                key, label = ("user", value), _("User")
+            if approver_type != "owner_manager" and not key[1]:
+                continue
+            valid_count += 1
+            if key in seen:
+                return _(
+                    "The same approver is added more than once (%(type)s). "
+                    "Each approver can be added only once per rule."
+                ) % {"type": label}
+            seen.add(key)
+        if not valid_count:
+            return _("Add at least one approver in 'Who should approve'.")
+        return None
+
     def form_valid(self, form):
+        duplicate_error = self._duplicate_approver_error()
+        if duplicate_error:
+            form.add_error(None, duplicate_error)
+            return self.form_invalid(form)
         process = self.process
         was_update = bool(
             getattr(self, "object", None) and getattr(self.object, "pk", None)

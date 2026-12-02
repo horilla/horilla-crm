@@ -32,7 +32,9 @@ from ..models import ApprovalProcessRule, ApprovalRule
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["approvals.change_approvalrule"]),
+    permission_required_or_denied(
+        ["approvals.add_approvalrule", "approvals.change_approvalrule"]
+    ),
     name="dispatch",
 )
 class ApprovalProcessRuleRecordFieldsFragmentView(LoginRequiredMixin, View):
@@ -109,7 +111,9 @@ class ApprovalProcessRuleRecordFieldsFragmentView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["approvals.change_approvalrule"]),
+    permission_required_or_denied(
+        ["approvals.add_approvalrule", "approvals.change_approvalrule"]
+    ),
     name="dispatch",
 )
 class ApprovalProcessRuleActionValueWidgetView(LoginRequiredMixin, View):
@@ -275,7 +279,7 @@ class ApprovalProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
     @cached_property
     def new_button(self):
         """Primary: add rule (opens modal)."""
-        if not self.request.user.has_perm("approvals.change_approvalrule"):
+        if not self.request.user.has_perm("approvals.add_approvalrule"):
             return None
         obj = self.request.GET.get("obj")
         if not obj:
@@ -318,7 +322,7 @@ class ApprovalProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
     permission_required_or_denied(
-        "approvals.change_approvalrule",
+        "approvals.delete_approvalrule",
         modal=True,
     ),
     name="dispatch",
@@ -327,6 +331,9 @@ class ApprovalProcessRuleDeleteView(LoginRequiredMixin, HorillaSingleDeleteView)
     """Delete a process rule from the detail view."""
 
     model = ApprovalProcessRule
+    # ApprovalProcessRule is permission-exempt, so the generic delete_approvalprocessrule
+    # check can never pass; the decorator above already requires delete on the process.
+    check_delete_permission = False
 
     def get_post_delete_response(self):
         return ScriptResponse(reload=True)
@@ -372,6 +379,125 @@ class ApprovalProcessDetailView(DetailView):
                     except Exception:
                         break
         return normalized
+
+    @staticmethod
+    def _recipient_label(path, model_cls):
+        """Turn a stored recipient path (e.g. instance.created_by.email) into a readable name."""
+        path = (path or "").strip()
+        if not path:
+            return ""
+        if path == "self":
+            return str(_("Self (User who triggered)"))
+        parts = [p for p in path.split(".") if p != "instance"]
+        labels = []
+        current = model_cls
+        for part in parts:
+            field = None
+            if current is not None:
+                try:
+                    field = current._meta.get_field(part)
+                except Exception:
+                    field = None
+            labels.append(
+                str(
+                    getattr(field, "verbose_name", None)
+                    or part.replace("_", " ").title()
+                ).title()
+            )
+            current = getattr(field, "related_model", None) if field else None
+        return " ".join(labels)
+
+    @classmethod
+    def _recipient_labels(cls, value, model_cls):
+        """Readable, comma separated names for a comma separated recipient list."""
+        items = [v.strip() for v in str(value or "").split(",") if v.strip()]
+        return ", ".join(cls._recipient_label(v, model_cls) for v in items)
+
+    @staticmethod
+    def _user_names(value):
+        """Readable names for a comma separated list of user primary keys."""
+        from horilla.auth.models import User
+
+        ids = [v.strip() for v in str(value or "").split(",") if v.strip()]
+        if not ids:
+            return ""
+        users = {str(u.pk): u for u in User.objects.filter(pk__in=ids)}
+        return ", ".join(
+            (users[i].get_full_name() or users[i].username) if i in users else i
+            for i in ids
+        )
+
+    @staticmethod
+    def _template_title(model, pk):
+        if not pk:
+            return ""
+        obj = model.objects.filter(pk=pk).first()
+        return str(getattr(obj, "title", None) or obj) if obj else str(pk)
+
+    @staticmethod
+    def _update_value_label(model_cls, field_name, value):
+        """Show a choice label or related record name instead of the stored value."""
+        if not value or not model_cls or not field_name:
+            return value
+        try:
+            field = model_cls._meta.get_field(field_name)
+        except Exception:
+            return value
+        choices = getattr(field, "choices", None)
+        if choices:
+            for key, label in choices:
+                if str(key) == str(value):
+                    return str(label)
+        related = getattr(field, "related_model", None)
+        if getattr(field, "many_to_one", False) and related is not None:
+            obj = related.objects.filter(pk=value).first()
+            if obj is not None:
+                return str(obj)
+        return value
+
+    def _enrich_action_config(self, rule_config, model_cls):
+        """Add readable display values to each approval/rejection action config."""
+        from horilla.contrib.mail.models import HorillaMailTemplate
+        from horilla.contrib.notifications.models import NotificationTemplate
+
+        action_labels = {
+            "update_field": _("Edit Field"),
+            "assign_task": _("Assign Task"),
+            "mail": _("Mail"),
+            "notification": _("Notification"),
+        }
+        for side in ("approval", "rejection"):
+            ac = rule_config.get(f"{side}_action_config")
+            if not isinstance(ac, dict):
+                ac = {}
+            actions = [
+                a.strip()
+                for a in str(rule_config.get(f"{side}_actions") or "").split(",")
+                if a.strip()
+            ]
+            ac["actions_display"] = [str(action_labels.get(a, a)) for a in actions]
+            ac["update_field_label"] = self._resolve_field_verbose_name(
+                ac.get("update_field"), model_cls
+            )
+            ac["update_value_label"] = self._update_value_label(
+                model_cls, ac.get("update_field"), ac.get("update_value")
+            )
+            ac["email_template_name"] = self._template_title(
+                HorillaMailTemplate, ac.get("email_template_id")
+            )
+            ac["email_to_label"] = self._recipient_labels(ac.get("email_to"), model_cls)
+            ac["email_also_label"] = self._user_names(ac.get("email_also_sent_to"))
+            ac["notification_template_name"] = self._template_title(
+                NotificationTemplate, ac.get("notification_template_id")
+            )
+            ac["notification_to_label"] = self._recipient_labels(
+                ac.get("notification_to"), model_cls
+            )
+            ac["notification_also_label"] = self._user_names(
+                ac.get("notification_also_sent_to")
+            )
+            rule_config[f"{side}_action_config"] = ac
+        return rule_config
 
     @staticmethod
     def _resolve_field_verbose_name(field_name, model_cls):
@@ -425,6 +551,7 @@ class ApprovalProcessDetailView(DetailView):
         rules = list(process.process_rules.order_by("order", "id"))
         for rule in rules:
             rule.rule_config = self._normalize_rule_config(rule.rule_config or {})
+            rule.rule_config = self._enrich_action_config(rule.rule_config, model_cls)
             enriched = []
             for condition in rule.conditions.all():
                 condition.value_display = get_condition_value_display(

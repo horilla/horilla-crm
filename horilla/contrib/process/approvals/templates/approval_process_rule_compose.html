@@ -11,9 +11,10 @@
         </div>
 
         <div class="rounded-md border border-dark-50 mb-4">
-            <div class="px-3 py-2 text-xs font-semibold text-color-700">
-                {% trans "Action on approval" %}
-            </div>
+            <div class="px-3 py-2 flex justify-between items-center text-xs font-semibold text-color-700">
+<span class="flex-1 min-w-0">{% trans "Action On Approval" %}</span>
+{% trans "Runs automatically once the record is approved. You can select more than one. Edit Field: set a field on the record. Assign Task: create a follow-up task. Mail / Notification: send a message." as help_msg %}{% include "partials/help_icon.html" with text=help_msg %}
+</div>
             <div class="p-3 pt-0">
                 <div class="text-xs text-gray-500 mb-1">
                     {% trans "Selected:" %} <span id="approval-action-selected">{% trans "none" %}</span>
@@ -21,7 +22,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-2 mb-2">
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=approval&action=update_field&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -31,7 +33,8 @@
                     </button>
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=approval&action=assign_task&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -41,7 +44,8 @@
                     </button>
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=approval&action=mail&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -51,7 +55,8 @@
                     </button>
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=approval&action=notification&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -69,17 +74,19 @@
         </div>
 
         <div class="rounded-md border border-dark-50 mb-4">
-            <div class="px-3 py-2 text-xs font-semibold text-color-700">
-                {% trans "Action on rejection" %}
-            </div>
+            <div class="px-3 py-2 flex justify-between items-center text-xs font-semibold text-color-700">
+<span class="flex-1 min-w-0">{% trans "Action On Rejection" %}</span>
+{% trans "Runs automatically if the record is rejected. You can select more than one. Edit Field: set a field on the record. Assign Task: create a follow-up task. Mail / Notification: send a message." as help_msg %}{% include "partials/help_icon.html" with text=help_msg %}
+</div>
             <div class="p-3 pt-0">
                 <div class="text-xs text-gray-500 mb-1">
-                    {% trans "Selected:" %} <span id="rejection-action-selected">none</span>
+                    {% trans "Selected:" %} <span id="rejection-action-selected">{% trans "none" %}</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-2 mb-2">
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=rejection&action=update_field&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -89,7 +96,8 @@
                     </button>
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=rejection&action=assign_task&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -99,7 +107,8 @@
                     </button>
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=rejection&action=mail&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -109,7 +118,8 @@
                     </button>
                     <button
                         type="button"
-                        class="text-xs px-3 py-2 border border-primary-200 rounded-md hover:bg-primary-50"
+                        class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-3 py-2 bg-primary-300 border border-primary-200 transition-colors"
+                        style="border-radius:9999px"
                         hx-get="{% url 'approvals:approval_process_rule_action_form_view' %}?side=rejection&action=notification&process_pk={{ process_pk }}&model_name={{ action_model_name }}"
                         hx-target="#dynamicCreateModalBox"
                         hx-swap="innerHTML"
@@ -126,9 +136,25 @@
             </div>
         </div>
     </div>
+    {{ record_field_choices|json_script:"approval-record-field-choices" }}
     <script>
         (function () {
           const formId = "approval-process-rule-compose-form";
+          const fieldLabelMap = (() => {
+            try {
+              const rows = JSON.parse(
+                document.getElementById("approval-record-field-choices")?.textContent || "[]"
+              );
+              return Object.fromEntries(rows.map((r) => [r.name, r.label]));
+            } catch (e) {
+              return {};
+            }
+          })();
+          const fieldLabel = (name) => {
+            if (!name || name === "-") return "-";
+            const raw = fieldLabelMap[name] || name.split("_").join(" ");
+            return raw.replace(/\b\w/g, (m) => m.toUpperCase());
+          };
           const humanize = (value) =>
             (value || "")
               .toString()
@@ -159,30 +185,43 @@
             if (actions.includes("update_field")) {
               const fld =
                 form.querySelector(`[name="${side}_update_field"]`)?.value || "-";
-              const val =
-                form.querySelector(`[name="${side}_update_value"]`)?.value || "-";
-              lines.push(`Update Field: ${fld} -> ${val}`);
+              const valEl = form.querySelector(`[name="${side}_update_value"]`);
+              const val = valEl?.dataset.label || valEl?.value || "-";
+              lines.push(`Update Field: ${fieldLabel(fld)} -> ${val}`);
             }
             if (actions.includes("assign_task")) {
               const title =
                 form.querySelector(`[name="${side}_task_title"]`)?.value || "-";
               lines.push(`Assign Task: ${title}`);
             }
+            const shown = (name) => {
+              const el = form.querySelector(`[name="${name}"]`);
+              const raw = el?.dataset.label || el?.value || "";
+              return raw
+                .split(",")
+                .map((x) => x.trim())
+                .filter(Boolean)
+                .map((x) =>
+                  el?.dataset.label
+                    ? x
+                    : x
+                        .split(".")
+                        .filter((p) => p !== "instance")
+                        .map(humanize)
+                        .join(" > ")
+                )
+                .join(", ") || "-";
+            };
             if (actions.includes("mail")) {
-              const template =
-                form.querySelector(`[name="${side}_email_template_id"]`)?.value || "-";
-              const to = form.querySelector(`[name="${side}_email_to"]`)?.value || "-";
-              lines.push(`Mail: template ${template}, to ${to}`);
+              const also = shown(`${side}_email_also_sent_to`);
+              lines.push(
+                `Mail: ${shown(`${side}_email_template_id`)} | To: ${shown(`${side}_email_to`)}${also !== "-" ? ` | Also: ${also}` : ""}`
+              );
             }
             if (actions.includes("notification")) {
-              const tmpl =
-                form.querySelector(`[name="${side}_notification_template_id"]`)?.value || "-";
-              const to =
-                form.querySelector(`[name="${side}_notification_to"]`)?.value || "-";
-              const also =
-                form.querySelector(`[name="${side}_notification_also_sent_to"]`)?.value || "-";
+              const also = shown(`${side}_notification_also_sent_to`);
               lines.push(
-                `Notification: template ${tmpl}, to ${to}${also && also !== "-" ? `, also ${also}` : ""}`
+                `Notification: ${shown(`${side}_notification_template_id`)} | To: ${shown(`${side}_notification_to`)}${also !== "-" ? ` | Also: ${also}` : ""}`
               );
             }
 

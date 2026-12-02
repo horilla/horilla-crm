@@ -1,0 +1,60 @@
+{% comment %}Readable list of the actions a rule runs. Needs: ac (action config with *_label/_name keys), has_actions, empty_text.{% endcomment %}
+{% if has_actions %}
+    <ul class="rd-actions">
+        {% if ac.update_field or ac.update_value %}
+            <li class="rd-action">
+                <span class="rd-pill">{% trans "Edit Field" %}</span>
+                <span>{% trans "Set" %} <b>{{ ac.update_field_label|default:"-" }}</b> {% trans "to" %}
+                    <b>{{ ac.update_value_label|default:"-" }}</b></span>
+            </li>
+        {% endif %}
+        {% if ac.task_title or ac.task_description or ac.task_payload %}
+            <li class="rd-action">
+                <span class="rd-pill">{% trans "Assign Task" %}</span>
+                <span>
+                    {% trans "Create task" %} <b>{{ ac.task_title|default:"-" }}</b>
+                    <span class="block text-gray-500">
+                        {% if ac.task_payload.due_days %}{% trans "Due in" %}
+                            {{ ac.task_payload.due_days }} {% trans "day(s)" %}{% endif %}
+                        {% if ac.task_payload.priority %}
+                            · {{ ac.task_payload.priority|humanize_field_name }} {% trans "priority" %}{% endif %}
+                        {% if ac.task_payload.status %}
+                            · {{ ac.task_payload.status|humanize_field_name }}{% endif %}
+                    </span>
+                    {% if ac.task_description %}<span class="block text-gray-500">{{ ac.task_description }}</span>{% endif %}
+                </span>
+            </li>
+        {% endif %}
+        {% if ac.email_template_id or ac.email_to or ac.email_also_sent_to %}
+            <li class="rd-action">
+                <span class="rd-pill">{% trans "Send Mail" %}</span>
+                <span>
+                    <b>{{ ac.email_template_name|default:"-" }}</b>
+                    <span class="block text-gray-500">
+                        {% if ac.email_to_label %}{% trans "To" %}: {{ ac.email_to_label }}{% endif %}
+                        {% if ac.email_also_label %}
+                            · {% trans "Also" %}: {{ ac.email_also_label }}{% endif %}
+                    </span>
+                </span>
+            </li>
+        {% endif %}
+        {% if ac.notification_template_id or ac.notification_to or ac.notification_also_sent_to or ac.notification_message %}
+            <li class="rd-action">
+                <span class="rd-pill">{% trans "Send Notification" %}</span>
+                <span>
+                    <b>{{ ac.notification_template_name|default:"-" }}</b>
+                    <span class="block text-gray-500">
+                        {% if ac.notification_to_label %}{% trans "To" %}: {{ ac.notification_to_label }}{% endif %}
+                        {% if ac.notification_also_label %}
+                            · {% trans "Also" %}: {{ ac.notification_also_label }}{% endif %}
+                    </span>
+                    {% if ac.notification_message %}
+                        <span class="block text-gray-500">{% trans "Custom message" %}: {{ ac.notification_message }}</span>
+                    {% endif %}
+                </span>
+            </li>
+        {% endif %}
+    </ul>
+{% else %}
+    <div class="rd-empty">{{ empty_text }}</div>
+{% endif %}

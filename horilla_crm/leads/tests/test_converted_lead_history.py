@@ -11,8 +11,6 @@ from django.contrib.auth.signals import user_logged_in, user_logged_out
 from django.test import TestCase
 from login_history.models import post_login, post_logout
 
-from calls.models import CallIntegrationSetting
-
 # First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.activity.models import Activity
@@ -26,6 +24,7 @@ from horilla.urls import reverse
 from horilla_crm.accounts.models import Account
 from horilla_crm.contacts.models import Contact, ContactAccountRelationship
 from horilla_crm.leads.models import Lead, LeadStatus
+from horilla_crm.opportunities.models import Opportunity, OpportunityStage
 
 
 class ConvertedLeadHistoryTests(TestCase):
@@ -75,6 +74,14 @@ class ConvertedLeadHistoryTests(TestCase):
             last_name="Lovelace",
             email="ada@example.com",
             contact_owner=self.admin,
+            company=self.company,
+        )
+        self.opportunity = Opportunity.objects.create(
+            name="Pioneers deal",
+            stage=OpportunityStage.objects.create(
+                name="Prospecting", order=1, probability=10, company=self.company
+            ),
+            owner=self.admin,
             company=self.company,
         )
         self.lead_ct = HorillaContentType.objects.get_for_model(Lead)
@@ -167,6 +174,23 @@ class ConvertedLeadHistoryTests(TestCase):
         self.lead.refresh_from_db()
         self.assertEqual(self.lead.first_name, "Ada")
         self.assertTrue(Lead.objects.filter(pk=self.lead.pk).exists())
+
+    def test_link_records_needs_both_the_contact_and_the_opportunity(self):
+        """Linking a converted lead saves nothing unless both records are chosen."""
+        self.client.force_login(self.admin)
+        Lead.objects.filter(pk=self.lead.pk).update(is_convert=True)
+        url = reverse("leads:lead_link_records", kwargs={"pk": self.lead.pk})
+        self.client.post(
+            url, {"converted_contact": self.contact.pk}, HTTP_HX_REQUEST="true"
+        )
+        self.client.post(
+            url,
+            {"converted_opportunity": self.opportunity.pk},
+            HTTP_HX_REQUEST="true",
+        )
+        self.lead.refresh_from_db()
+        self.assertIsNone(self.lead.converted_contact)
+        self.assertIsNone(self.lead.converted_opportunity)
 
     def test_converted_lead_cannot_be_converted_again(self):
         """A converted lead cannot be converted again, even by a superuser."""
@@ -295,14 +319,6 @@ class ConvertedLeadHistoryTests(TestCase):
     def test_converted_lead_has_no_call_now_and_click_to_call_refuses(self):
         """The click-to-call modal opens for an unconverted lead, but not for a converted one."""
         self.client.force_login(self.admin)
-        # Click-to-call needs the calls integration switched on for the user.
-        CallIntegrationSetting.objects.update_or_create(
-            company=self.company,
-            defaults={
-                "is_enabled": True,
-                "access_type": CallIntegrationSetting.ACCESS_ALL,
-            },
-        )
         click_to_call = reverse("calls:click_to_call")
         params = {"model_name": "lead", "object_id": self.lead.pk, "phone_number": "1"}
         # Before conversion the modal opens; after, it is refused.
@@ -319,15 +335,20 @@ class ConvertedLeadHistoryTests(TestCase):
         """A converted lead can be linked to a contact, and its history shows on the contact."""
         self.client.force_login(self.admin)
         url = reverse("leads:lead_link_records", kwargs={"pk": self.lead.pk})
+        link_data = {
+            "converted_contact": self.contact.pk,
+            "converted_opportunity": self.opportunity.pk,
+        }
         # An unconverted lead cannot be linked.
-        self.client.post(url, {"contact": self.contact.pk}, HTTP_HX_REQUEST="true")
+        self.client.post(url, link_data, HTTP_HX_REQUEST="true")
         self.lead.refresh_from_db()
         self.assertIsNone(self.lead.converted_contact)
         # A lead converted before links existed (is_convert only) can.
         Lead.objects.filter(pk=self.lead.pk).update(is_convert=True)
         self.assertEqual(self.client.get(url, HTTP_HX_REQUEST="true").status_code, 200)
-        self.client.post(url, {"contact": self.contact.pk}, HTTP_HX_REQUEST="true")
+        self.client.post(url, link_data, HTTP_HX_REQUEST="true")
         self.lead.refresh_from_db()
+        self.assertEqual(self.lead.converted_opportunity, self.opportunity)
         self.assertEqual(self.lead.converted_contact, self.contact)
         self.assertIn("Lead task", self._task_list())
         # The lead's own fields are untouched.

@@ -1,22 +1,25 @@
 """Connect converted leads to a Contact or an Opportunity, from that record's page."""
 
 # Third-party imports (Django)
-from django import forms
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Q
+from django.utils.module_loading import import_string
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
+from horilla.contrib.generics.views import HorillaSingleFormView
 from horilla.contrib.generics.views.details import (
     check_record_access,
     check_record_change_access,
 )
 from horilla.shortcuts import get_object_or_404, render
+from horilla.urls import reverse_lazy
 from horilla.utils import timezone
 from horilla.utils.decorators import htmx_required, method_decorator
+from horilla.utils.functional import cached_property
 from horilla.utils.translation import gettext_lazy as _
-from horilla.views.generic import FormView, View
+from horilla.views.generic import View
 from horilla.web import JsonResponse, ScriptResponse
 
 # Local imports
@@ -62,24 +65,30 @@ class ConvertedLeadSelect2View(LoginRequiredMixin, View):
         )
 
 
-class LinkLeadsForm(forms.Form):
-    """The converted leads that belong to the record; clear one to unlink it."""
+class _LinkLeadsToRecordView(LoginRequiredMixin, HorillaSingleFormView):
+    """Shared behaviour; subclasses set ``model``, ``form`` and ``lead_field``."""
 
-    leads = forms.ModelMultipleChoiceField(
-        queryset=Lead.objects.filter(is_convert=True),
-        required=False,
-        label=_("Leads"),
-    )
-
-
-class _LinkLeadsToRecordView(LoginRequiredMixin, FormView):
-    """Shared behaviour; subclasses set ``model`` and ``lead_field``."""
-
-    template_name = "lead_link_to_record.html"
-    form_class = LinkLeadsForm
+    # Listing ``fields`` without a ``form_class`` marks this as a partial form (no
+    # Default Form / Custom Layout tabs); the form comes from get_form_class.
+    fields = ["leads"]
+    full_width_fields = ["leads"]
+    modal_height = False
+    form_title = _("Link Leads")
+    # Access is checked in dispatch: the user must be able to change the record.
+    skip_permission_check = True
     model = None
+    link_form = None  # dotted path of the form, loaded lazily
     lead_field = None
     url_name = None
+
+    def get_form_class(self):
+        """Return the link leads form for this record type."""
+        return import_string(self.link_form)
+
+    @cached_property
+    def form_url(self):
+        """Form URL for the link leads dialog"""
+        return reverse_lazy(self.url_name, kwargs={"pk": self.kwargs["pk"]})
 
     def dispatch(self, request, *args, **kwargs):
         """Check the user may change the record, and store it for later use."""
@@ -93,23 +102,6 @@ class _LinkLeadsToRecordView(LoginRequiredMixin, FormView):
     def _linked(self):
         """Return the leads currently linked to the record."""
         return Lead.objects.filter(**{self.lead_field: self.record})
-
-    def get_initial(self):
-        """Return the leads currently linked to the record, for the form's initial data."""
-        return {"leads": self._linked()}
-
-    def get_context_data(self, **kwargs):
-        """Return the leads currently linked to the record, for the template context."""
-        context = super().get_context_data(**kwargs)
-        form = context["form"]
-        if form.is_bound:
-            selected = Lead.objects.filter(
-                pk__in=[v for v in form.data.getlist("leads") if str(v).isdigit()]
-            )
-        else:
-            selected = self._linked()
-        context.update(selected_leads=selected, form_url=self.request.path)
-        return context
 
     def form_valid(self, form):
         """Update the leads linked to the record, if the user may change them."""
@@ -141,7 +133,9 @@ class ContactLinkLeadsView(_LinkLeadsToRecordView):
     """Link converted leads to a Contact."""
 
     model = Contact
+    link_form = "horilla_crm.contacts.lead_link_form.ContactLinkLeadsForm"
     lead_field = "converted_contact"
+    url_name = "leads:link_leads_to_contact"
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -149,4 +143,6 @@ class OpportunityLinkLeadsView(_LinkLeadsToRecordView):
     """Link converted leads to an Opportunity."""
 
     model = Opportunity
+    link_form = "horilla_crm.opportunities.lead_link_form.OpportunityLinkLeadsForm"
     lead_field = "converted_opportunity"
+    url_name = "leads:link_leads_to_opportunity"

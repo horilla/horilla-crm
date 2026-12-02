@@ -50,6 +50,25 @@ def get_displayable_field_choices(model):
     return choices
 
 
+COMPANY_COLUMN_NAMES = ("company", "company__name")
+
+
+def filter_company_column(choices, request, selected=()):
+    """Table column choices without Company, unless "show all companies" is on.
+
+    List views hide the Company column in the same case, so offering it here
+    would let a table pick a column that is then never shown. A Company column
+    already ``selected`` (saved earlier) stays, so the component still saves.
+    """
+    if request is not None and request.session.get("show_all_companies", False):
+        return list(choices)
+    return [
+        choice
+        for choice in choices
+        if choice[0] not in COMPANY_COLUMN_NAMES or choice[0] in selected
+    ]
+
+
 def _aggregation_choices(field_name, field_label):
     """One ``<agg>__<field_name>`` choice per aggregation for a numeric field."""
     return [

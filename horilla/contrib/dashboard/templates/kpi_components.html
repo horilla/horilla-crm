@@ -1,6 +1,6 @@
 {% load dashboard_tags %}
 <div
-    class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer w-full relative"
+    class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer w-full h-full relative"
     hx-get="{{ kpi_url }}"
     hx-target="#mainContent"
     hx-swap="outerHTML"
@@ -9,13 +9,14 @@
     hx-select="#mainContent"
     hx-select-oob="#sideMenuContainer"
 >
-    {% has_perm "dashboard.change_dashboardcomponent" as can_change_component %}
-    {% has_perm "dashboard.delete_dashboardcomponent" as can_delete_component %}
     {% has_perm "dashboard.change_dashboard" as can_change_dashboard %}
+    {% has_perm "dashboard.change_own_dashboard" as can_change_own_dashboard %}
+    {% has_perm "dashboard.delete_dashboard" as can_delete_dashboard %}
+    {% has_perm "dashboard.delete_own_dashboard" as can_delete_own_dashboard %}
 
     {% if not is_home_view %}
-        {% if can_change_component or can_delete_component or can_change_dashboard %}
-            <div class="absolute top-4 end-4 z-10">
+        {% if can_change_dashboard or can_change_own_dashboard and instance.dashboard_owner == request.user or can_delete_dashboard or can_delete_own_dashboard and instance.dashboard_owner == request.user %}
+            <div class="absolute top-4 end-4 z-[5]">
                 <div class="relative dropdown-wrapper">
                     <button
                         id="dropdownbtn-{{ component_id }}"
@@ -27,7 +28,7 @@
 
                     <div class="dropdown-content absolute bg-white border-primary-300 rounded-lg shadow-lg min-w-[150px] py-2 end-0 border border-gray-200 z-[50]">
                         <ul class="text-sm py-1" aria-labelledby="dropdownbtn-{{ component_id }}">
-                            {% if can_change_component or instance.dashboard_owner == request.user %}
+                            {% if can_change_dashboard or can_change_own_dashboard and instance.dashboard_owner == request.user %}
                                 <li>
                                     <a
                                         href="#"
@@ -42,7 +43,7 @@
                                     </a>
                                 </li>
                             {% endif %}
-                            {% if can_delete_component %}
+                            {% if can_delete_dashboard or can_delete_own_dashboard and instance.dashboard_owner == request.user %}
                                 <li>
                                     <a
                                         href="#"
@@ -59,7 +60,7 @@
                                     </a>
                                 </li>
                             {% endif %}
-                            {% if can_change_dashboard or instance.dashboard_owner == request.user %}
+                            {% if can_change_dashboard or can_change_own_dashboard and instance.dashboard_owner == request.user %}
                                 <li>
                                     <a
                                         href="#"

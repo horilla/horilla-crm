@@ -14,6 +14,7 @@ from horilla.contrib.generics.views import (
     HorillaSingleDeleteView,
     HorillaSingleFormView,
 )
+from horilla.contrib.generics.views.helpers.queryset_utils import get_viewable_queryset
 from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import (
@@ -26,6 +27,7 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 from horilla.web import (
     HttpNotFound,
+    HttpResponse,
     HxTriggerResponse,
     QueryDict,
     RefreshResponse,
@@ -35,6 +37,7 @@ from horilla.web import (
 # Local imports
 from ..filters import DashboardFilter, DashboardFolderFilter
 from ..models import Dashboard, DashboardFolder
+from ..utils import DASHBOARD_ACTION_PERMS, DASHBOARD_FOLDER_ACTION_PERMS
 
 logger = logging.getLogger(__name__)
 
@@ -87,15 +90,16 @@ class DashboardFolderFavoriteView(LoginRequiredMixin, View):
             return ScriptResponse(reload=True)
 
         user = request.user
-        if (
-            user.has_perm("dashboard.change_dashboardfolder")
-            or folder.folder_owner == user
+        if user.has_perm("dashboard.change_dashboardfolder") or (
+            user.has_perm("dashboard.change_own_dashboardfolder")
+            and folder.folder_owner == user
         ):
             if user in folder.favourited_by.all():
                 folder.favourited_by.remove(user)
             else:
                 folder.favourited_by.add(user)
-        return ScriptResponse(reload=True)
+        # The star is toggled in the browser; no need to reload the table.
+        return HttpResponse("")
 
     def get(self, request, *args, **kwargs):
         """Handle GET requests by returning a 403 error page."""
@@ -133,15 +137,11 @@ class DashboardFolderListView(LoginRequiredMixin, HorillaListView):
     @cached_property
     def action_method(self):
         """Determine the action method based on user permissions."""
-        action_method = ""
-        if (
-            self.request.user.has_perm("dashboard.change_dashboardfolder")
-            or self.request.user.has_perm("dashboard.delete_dashboardfolder")
-            or self.request.user.has_perm("dashboard.view_own_dashboardfolder")
-        ):
-            action_method = "actions"
-
-        return action_method
+        return (
+            "actions"
+            if self.request.user.has_any_perms(DASHBOARD_FOLDER_ACTION_PERMS)
+            else ""
+        )
 
     @cached_property
     def col_attrs(self):
@@ -207,16 +207,13 @@ class FolderDetailListView(LoginRequiredMixin, HorillaListView):
     @cached_property
     def action_method(self):
         """Determine the action method based on user permissions."""
-        action_method = ""
-        if (
-            self.request.user.has_perm("dashboard.change_dashboardfolder")
-            or self.request.user.has_perm("dashboard.delete_dashboardfolder")
-            or self.request.user.has_perm("dashboard.change_dashboard")
-            or self.request.user.has_perm("dashboard.delete_dashboard")
-        ):
-            action_method = "actions_detail"
-
-        return action_method
+        return (
+            "actions_detail"
+            if self.request.user.has_any_perms(
+                DASHBOARD_FOLDER_ACTION_PERMS + DASHBOARD_ACTION_PERMS
+            )
+            else ""
+        )
 
     def get(self, request, *args, **kwargs):
         if not self.model.objects.filter(
@@ -232,11 +229,40 @@ class FolderDetailListView(LoginRequiredMixin, HorillaListView):
             raise HttpNotFound(e) from e
         return super().get(request, *args, **kwargs)
 
+    def _viewable_dashboards(self, folder_id):
+        """The folder's dashboards the user may view (all, or their own)."""
+        return get_viewable_queryset(self.request.user, Dashboard).filter(
+            folder__id=folder_id
+        )
+
+    @staticmethod
+    def _has_row_action(user, obj):
+        """Whether any change or delete action shows on this row for ``user``."""
+        if isinstance(obj, DashboardFolder):
+            plain = (
+                "dashboard.change_dashboardfolder",
+                "dashboard.delete_dashboardfolder",
+            )
+            own = (
+                "dashboard.change_own_dashboardfolder",
+                "dashboard.delete_own_dashboardfolder",
+            )
+            owner = obj.folder_owner_id
+        else:
+            plain = ("dashboard.change_dashboard", "dashboard.delete_dashboard")
+            own = ("dashboard.change_own_dashboard", "dashboard.delete_own_dashboard")
+            owner = obj.dashboard_owner_id
+        return any(user.has_perm(p) for p in plain) or (
+            owner == user.pk and any(user.has_perm(p) for p in own)
+        )
+
     def get_queryset(self):
         folder_id = self.kwargs.get("pk")
         self.filterset = DashboardFolderFilter(
             self.request.GET,
-            queryset=DashboardFolder.objects.filter(parent_folder__id=folder_id),
+            queryset=get_viewable_queryset(self.request.user, DashboardFolder).filter(
+                parent_folder__id=folder_id
+            ),
             request=self.request,
         )
         return self.filterset.qs
@@ -248,11 +274,13 @@ class FolderDetailListView(LoginRequiredMixin, HorillaListView):
         folder_set = self.filterset
         dashboard_set = DashboardFilter(
             request.GET,
-            queryset=Dashboard.objects.filter(folder__id=folder_id),
+            queryset=self._viewable_dashboards(folder_id),
             request=request,
         )
-        folders = DashboardFolder.objects.filter(parent_folder__id=folder_id)
-        dashboards = Dashboard.objects.filter(folder__id=folder_id)
+        folders = get_viewable_queryset(request.user, DashboardFolder).filter(
+            parent_folder__id=folder_id
+        )
+        dashboards = self._viewable_dashboards(folder_id)
         rows = []
         if text:
             labels = folder_set.get_search_field_labels()
@@ -283,7 +311,7 @@ class FolderDetailListView(LoginRequiredMixin, HorillaListView):
         folders = self.filterset.qs
         dashboard = DashboardFilter(
             self.request.GET,
-            queryset=Dashboard.objects.filter(folder__id=folder_id),
+            queryset=self._viewable_dashboards(folder_id),
             request=self.request,
         ).qs
 
@@ -316,6 +344,12 @@ class FolderDetailListView(LoginRequiredMixin, HorillaListView):
 
         context["object_list"] = combined
         context["queryset"] = combined
+        # Show the Actions column only when some row actually has an action
+        context["action_method"] = (
+            "actions_detail"
+            if any(self._has_row_action(self.request.user, o) for o in combined)
+            else ""
+        )
 
         context["total_records_count"] = len(combined)
 
@@ -452,20 +486,6 @@ class MoveFolderView(LoginRequiredMixin, HorillaSingleFormView):
         if pk:
             return reverse_lazy("dashboard:move_folder_to_folder", kwargs={"pk": pk})
         return None
-
-    def get(self, request, *args, **kwargs):
-        folder_id = self.kwargs.get("pk")
-        if request.user.has_perm("dashboard.change_dashboard") or request.user.has_perm(
-            "dashboard.add_dashboard"
-        ):
-            return super().get(request, *args, **kwargs)
-
-        if folder_id:
-            folder = get_object_or_404(DashboardFolder, pk=folder_id)
-            if folder.folder_owner == request.user:
-                return super().get(request, *args, **kwargs)
-
-        return render(request, "403.html")
 
     def get_form(self, form_class=None):
         """Add widget attrs and restrict parent_folder queryset for non-superusers."""

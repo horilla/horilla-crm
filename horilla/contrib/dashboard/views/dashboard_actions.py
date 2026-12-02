@@ -23,7 +23,7 @@ from horilla.utils.decorators import (
 from horilla.utils.functional import cached_property
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
-from horilla.web import HxTriggerResponse, JsonResponse, ScriptResponse
+from horilla.web import HttpResponse, HxTriggerResponse, JsonResponse, ScriptResponse
 
 # Local imports
 from ..forms import DashboardForm
@@ -31,13 +31,15 @@ from ..models import Dashboard, DefaultHomeLayoutOrder
 
 logger = logging.getLogger(__name__)
 
+SHOW_MESSAGES_SCRIPT = "<script>$('#reloadMessagesButton').click();</script>"
+
 
 @method_decorator(htmx_required, name="dispatch")
 class DashboardDefaultToggleView(LoginRequiredMixin, View):
     """Toggle default dashboard for the current user via HTMX"""
 
     def post(self, request, *args, **kwargs):
-        """Handle HTMX POST to toggle the `is_default` flag for a dashboard."""
+        """Toggle `is_default` and swap only this row's switch."""
         try:
             dashboard = Dashboard.objects.get(pk=kwargs["pk"])
         except Exception as e:
@@ -48,23 +50,19 @@ class DashboardDefaultToggleView(LoginRequiredMixin, View):
             user.has_perm("dashboard.change_own_dashboard")
             and dashboard.dashboard_owner == user
         ):
-            if not dashboard.is_default:
-                Dashboard.objects.filter(
-                    dashboard_owner=request.user,
-                    company=request.user.company,
-                    is_default=True,
-                ).update(is_default=False)
-                dashboard.is_default = True
+            # Dashboard.save() already clears any other default dashboard.
+            dashboard.is_default = not dashboard.is_default
+            dashboard.save()
+            if dashboard.is_default:
                 messages.success(request, f"{dashboard.name} set as default.")
             else:
-                dashboard.is_default = False
                 messages.success(request, f"{dashboard.name} removed from default.")
-            dashboard.save()
-            return ScriptResponse(reload=True)
-        messages.error(
-            request, _("You don't have permission to change this dashboard.")
-        )
-        return ScriptResponse(reload=True)
+        else:
+            messages.error(
+                request, _("You don't have permission to change this dashboard.")
+            )
+        # Swap only this row's switch instead of reloading the table.
+        return HttpResponse(f"{dashboard.is_default_col()}{SHOW_MESSAGES_SCRIPT}")
 
     def get(self, request, *args, **kwargs):
         """Handle GET request to return the 403 page for non-POST requests."""
@@ -92,7 +90,8 @@ class DashboardFavoriteToggleView(LoginRequiredMixin, View):
                 dashboard.favourited_by.remove(user)
             else:
                 dashboard.favourited_by.add(user)
-        return ScriptResponse(reload=True)
+        # The star is toggled in the browser; no need to reload the table.
+        return HttpResponse("")
 
     def get(self, request, *args, **kwargs):
         """Handle GET request to return 403 error for non-POST requests."""

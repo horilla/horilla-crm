@@ -1,10 +1,15 @@
 <div class="flex rounded-md overflow-hidden">
     {% has_perm "dashboard.change_dashboardfolder" as can_change_folder %}
-    {% if can_change_folder  or instance.folder_owner == request.user %}
+    {% has_perm "dashboard.change_own_dashboardfolder" as can_change_own_folder %}
+    {% if can_change_folder or can_change_own_folder and instance.folder_owner == request.user %}
         <button
+            type="button"
+            title="{% trans 'Favourite' %}"
+            aria-label="{% trans 'Favourite' %}"
             class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
             hx-post="{% url 'dashboard:dashboard_folder_favourite' instance.id %}?{{ request.GET.urlencode}}"
-            hx-swap="outerHTML"
+            hx-swap="none"
+            hx-on:htmx:after-request="if (event.detail.successful) this.querySelector('i').classList.toggle('text-primary-600')"
             hx-trigger="click"
         >
             <i
@@ -12,18 +17,25 @@
             ></i>
         </button>
         <button
+            type="button"
+            title="{% trans 'Edit' %}"
+            aria-label="{% trans 'Edit' %}"
             class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
             hx-get="{% url 'dashboard:dashboard_folder_update' instance.id %}?{{ request.GET.urlencode}}"
             hx-target="#modalBox"
             hx-swap="innerHTML"
             onclick="openModal()"
         >
-            <img src="{% static 'assets/icons/edit.svg' %}" alt="{% trans 'Edit' %}" width="17">
+            <img src="{% static 'assets/icons/edit.svg' %}" alt="" width="17">
         </button>
     {% endif %}
     {% has_perm "dashboard.delete_dashboardfolder" as can_delete_folder %}
-    {% if can_delete_folder %}
+    {% has_perm "dashboard.delete_own_dashboardfolder" as can_delete_own_folder %}
+    {% if can_delete_folder or can_delete_own_folder and instance.folder_owner == request.user %}
         <button
+            type="button"
+            title="{% trans 'Delete' %}"
+            aria-label="{% trans 'Delete' %}"
             class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
             hx-post="{% url 'dashboard:dashboard_folder_delete' instance.id %}?{{ request.GET.urlencode}}"
             hx-target="#deleteModeBox"
@@ -31,7 +43,7 @@
             onclick="openDeleteModeModal()"
             hx-vals='{"check_dependencies": "true"}'
         >
-            <img src="{% static 'assets/icons/a4.svg' %}" alt="{% trans 'Delete' %}" width="17">
+            <img src="{% static 'assets/icons/a4.svg' %}" alt="" width="17">
         </button>
     {% endif %}
 </div>

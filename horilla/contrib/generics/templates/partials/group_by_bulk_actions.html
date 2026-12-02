@@ -49,8 +49,12 @@
                 <!-- Available Columns Section -->
                 <h3 class="text-sm font-semibold mb-1 mt-4">{% trans "Available Columns" %}</h3>
                 <p class="text-sm text-[#474747] mb-5">{% trans "Select which columns to export" %}</p>
+                <label class="flex items-center gap-2 mb-3 text-sm font-medium text-color-600 cursor-pointer w-fit">
+                    <input type="checkbox" data-export-select-all="available" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-600 cursor-pointer" checked>
+                    {% trans "Select all" %}
+                </label>
 
-                <div class="grid grid-cols-3 gap-4 mb-4">
+                <div class="grid grid-cols-3 gap-4 mb-4" data-export-columns="available">
                     {% for column in columns %}
                         <div class="flex items-center gap-2">
                             <input
@@ -75,7 +79,13 @@
                 <div class="mb-4">
                     <h3 class="text-sm font-semibold mb-1 mt-4">{% trans "Add Additional Columns" %}</h3>
                     <p class="text-sm text-[#474747] mb-5">{% trans "Select more fields you want to export" %}</p>
-                    <div class="grid grid-cols-3 gap-4 mb-5 max-h-48 overflow-y-auto">
+                    {% if export_additional_fields %}
+                    <label class="flex items-center gap-2 mb-3 text-sm font-medium text-color-600 cursor-pointer w-fit">
+                        <input type="checkbox" data-export-select-all="additional" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-600 cursor-pointer">
+                        {% trans "Select all" %}
+                    </label>
+                    {% endif %}
+                    <div class="grid grid-cols-3 gap-4 mb-5 max-h-48 overflow-y-auto" data-export-columns="additional">
                         {% for field in export_additional_fields %}
                             <div class="flex items-center gap-2">
                                 <input

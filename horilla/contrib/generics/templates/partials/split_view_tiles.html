@@ -7,7 +7,7 @@
                 {% endif %}
 
                 <div
-                    class="split-view-tile py-3 px-4 cursor-pointer group transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary-50 hover:translate-x-1.5 hover:shadow-sm active:scale-[0.98]"
+                    class="split-view-tile py-3 px-4 cursor-pointer group transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary-50 hover:translate-x-1.5 hover:shadow-sm active:scale-[0.98]{% if split_selected_id and data.pk|stringformat:'s' == split_selected_id %} split-view-tile-active{% endif %}"
                     data-id="{{ data.id }}"
                     {% if col_attrs_for_field|get_item:'hx-get' %}
                         {% if col_attrs_for_field.permission or col_attrs_for_field.own_permission %}

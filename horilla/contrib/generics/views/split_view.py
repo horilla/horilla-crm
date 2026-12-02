@@ -38,6 +38,8 @@ class HorillaSplitView(HorillaListView):
     paginate_by = 50
     split_detail_target = "#splitViewDetailPanel"
     split_layout_param = "layout=split"
+    # How many tiles to render when object_id sits past the first page.
+    split_restore_max_tiles = 200
 
     def get_context_data(self, **kwargs):
         """Add split-specific col_attrs so tile clicks load detail into right panel."""
@@ -45,31 +47,19 @@ class HorillaSplitView(HorillaListView):
         # Override col_attrs for split view: target right panel and request fragment
         context["split_detail_target"] = self.split_detail_target
         context["split_layout_param"] = self.split_layout_param
+        queryset = list(context.get("queryset") or [])
+        context["queryset"] = queryset
+        focus = self._split_focus_object(context, queryset)
         # Attach next/prev IDs to each object for tile nav (next/prev in detail panel)
-        queryset = context.get("queryset") or []
         for i, obj in enumerate(queryset):
             obj.split_next_id = str(queryset[i + 1].id) if i + 1 < len(queryset) else ""
             obj.split_prev_id = str(queryset[i - 1].id) if i > 0 else ""
-        # Auto-load first item in detail panel when none selected
-        context["split_first_detail_url"] = None
-        if queryset:
-            first_obj = queryset[0]
-            # Prefer get_detail_url; fall back to get_detail_view_url if available
-            detail_method_name = None
-            if hasattr(first_obj, "get_detail_url"):
-                detail_method_name = "get_detail_url"
-            elif hasattr(first_obj, "get_detail_view_url"):
-                detail_method_name = "get_detail_view_url"
-            if detail_method_name:
-                first_url = getattr(first_obj, detail_method_name)()
-                if first_url:
-                    params = {"layout": "split"}
-                    for key in ("section", "view_type"):
-                        if self.request.GET.get(key):
-                            params[key] = self.request.GET.get(key)
-                    context["split_first_detail_url"] = (
-                        first_url + "?" + urlencode(params)
-                    )
+        # Open the breadcrumb's object_id, otherwise the first tile.
+        selected = (self.request.GET.get("object_id") or "").strip()
+        context["split_selected_id"] = (
+            selected if focus is not None and str(focus.pk) == selected else ""
+        )
+        context["split_first_detail_url"] = self._split_detail_url(focus)
         split_col_attrs = self._get_split_col_attrs(queryset=queryset)
         if split_col_attrs:
             first_col = (context.get("columns") or []) and context["columns"][0]
@@ -81,6 +71,78 @@ class HorillaSplitView(HorillaListView):
                 col_attrs_dict[field_name] = split_col_attrs
                 context["col_attrs"] = col_attrs_dict
         return context
+
+    def _split_focus_object(self, context, queryset):
+        """Record to open on the right. ``object_id`` wins when it is in this list."""
+        selected = (self.request.GET.get("object_id") or "").strip()
+        if selected:
+            for obj in queryset:
+                if str(obj.pk) == selected:
+                    return obj
+            # A later page is an infinite-scroll fetch; leave that page as it is.
+            page_kwarg = getattr(self, "page_kwarg", "page")
+            if not self.request.GET.get(page_kwarg):
+                restored = self._extend_tiles_to_object(context, selected)
+                if restored is not None:
+                    return restored
+        return queryset[0] if queryset else None
+
+    def _extend_tiles_to_object(self, context, selected):
+        """
+        Include tiles through the page that holds ``selected``.
+
+        The id is resolved on the same filtered queryset as the list. A missing
+        or hidden id falls back to the first tile.
+        """
+        try:
+            full_qs = self.get_queryset()
+            ordered_ids = list(full_qs.values_list("pk", flat=True))
+        except Exception:
+            logger.exception("HorillaSplitView: could not resolve object_id")
+            return None
+        index = next(
+            (i for i, pk in enumerate(ordered_ids) if str(pk) == selected),
+            None,
+        )
+        if index is None:
+            return None
+        page_size = self.paginate_by or 50
+        max_tiles = self.split_restore_max_tiles or page_size
+        if index >= max_tiles:
+            return full_qs.filter(pk=ordered_ids[index]).first()
+        end = min(((index // page_size) + 1) * page_size, len(ordered_ids))
+        extended = list(full_qs[:end])
+        context["queryset"][:] = extended
+        context["has_next"] = end < len(ordered_ids)
+        if context["has_next"]:
+            rendered_pages = (end + page_size - 1) // page_size
+            context["next_page"] = rendered_pages + 1
+        else:
+            context["next_page"] = None
+        for obj in extended:
+            if str(obj.pk) == selected:
+                return obj
+        return None
+
+    def _split_detail_url(self, obj):
+        """Fragment URL for ``obj``, or None when the model has no detail link."""
+        if obj is None:
+            return None
+        if hasattr(obj, "get_detail_url"):
+            detail_method_name = "get_detail_url"
+        elif hasattr(obj, "get_detail_view_url"):
+            detail_method_name = "get_detail_view_url"
+        else:
+            return None
+        detail_url = getattr(obj, detail_method_name)()
+        if not detail_url:
+            return None
+        params = {"layout": "split"}
+        for key in ("section", "view_type"):
+            value = self.request.GET.get(key)
+            if value:
+                params[key] = value
+        return f"{detail_url}?{urlencode(params)}"
 
     def _get_split_col_attrs(self, queryset=None):
         """Build col_attrs for the first column so clicking a tile loads detail in right panel.

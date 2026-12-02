@@ -42,7 +42,18 @@ SPLIT_VISIBILITY_URL_NAME = "split_view"
 logger = logging.getLogger(__name__)
 
 
-def _check_record_permission(user, obj, action: str) -> bool:
+def _view_access_parent(obj):
+    """The record ``obj`` can also be viewed through, or None (``view_access_parent``)."""
+    getter = getattr(obj, "view_access_parent", None)
+    if not callable(getter):
+        return None
+    try:
+        return getter()
+    except Exception:
+        return None
+
+
+def _check_record_permission(user, obj, action: str, include_grants=True) -> bool:
     """
     Return True if user has ``action`` permission on ``obj``.
 
@@ -71,11 +82,47 @@ def _check_record_permission(user, obj, action: str) -> bool:
                             return True
             except Exception:
                 pass
-        from .helpers.queryset_utils import user_has_granted_access
+    # A per-record grant (e.g. an Opportunity team member's access level) is an
+    # explicit permission of its own, so it works without the role-level
+    # ``{action}_own_{model}`` permission, the same as ``owner_method`` grants
+    # on row actions.
+    from .helpers.queryset_utils import user_has_granted_access
 
-        if user_has_granted_access(obj, user, action):
-            return True
+    if include_grants and user_has_granted_access(obj, user, action):
+        return True
+    if action == "view":
+        # A record may also be viewable through another record (an activity
+        # through the record it is listed on): ``view_access_parent()``. Either
+        # the record's own permission above or that record's view access is enough.
+        parent = _view_access_parent(obj)
+        if parent is not None:
+            return _check_record_permission(user, parent, "view")
     return False
+
+
+def check_child_delete_access(user, obj, strict_grants=False) -> bool:
+    """
+    Return True if the user may delete the items listed under ``obj`` (its
+    activities, notes, attachments, mails and related-list rows).
+
+    Items under a record are managed by whoever may change the record, so the
+    change permission is enough: the record's own delete permission is not
+    needed (that one is about deleting the record itself). Having delete access
+    to the record also works.
+
+    ``strict_grants`` makes a per-record grant count only at its delete level.
+    """
+    if strict_grants:
+        # A per-record grant (an Opportunity team member's access level) only
+        # lets the user delete what hangs under the record at the grant's own
+        # delete level (Owner); the Read/Write level changes but cannot delete.
+        # Permissions held through the user's role are unchanged.
+        return _check_record_permission(
+            user, obj, "change", include_grants=False
+        ) or check_record_delete_access(user, obj)
+    return check_record_change_access(user, obj) or check_record_delete_access(
+        user, obj
+    )
 
 
 def resolves_within_settings_shell(path: str) -> bool:
@@ -329,6 +376,15 @@ class HorillaDetailView(DetailView):
             is_owner and user.has_perm(own_view_perm)
         )
         if not allowed:
+            # A per-record grant (e.g. an opportunity team role) opens the page too.
+            from .helpers.queryset_utils import user_has_granted_access
+
+            allowed = user_has_granted_access(obj, user, "view")
+        if not allowed:
+            # Also viewable through the record it is listed on, when it names one.
+            view_parent = _view_access_parent(obj)
+            allowed = view_parent is not None and check_record_access(user, view_parent)
+        if not allowed:
             return render(request, "403.html")
         return super().dispatch(request, *args, **kwargs)
 
@@ -558,7 +614,15 @@ class HorillaDetailView(DetailView):
         model_name = self.model._meta.model_name
         app_label = self.model._meta.app_label
 
-        is_owner = HorillaDetailView._is_owner(self, current_obj, user)
+        # A per-record grant at change level (e.g. a Read/Write team role) is enough.
+        from .helpers.queryset_utils import user_has_granted_access
+
+        if user_has_granted_access(current_obj, user, "change"):
+            return True
+
+        # Changing the stage needs change-level access (a team role that only
+        # lets the user read the record does not count).
+        is_owner = HorillaDetailView._is_owner(self, current_obj, user, "change")
 
         # Check change_own permission if user is owner
         if is_owner:
@@ -669,7 +733,7 @@ class HorillaDetailView(DetailView):
                 queryset = queryset.filter(company=obj.company)
 
             if order_field:
-                queryset = queryset.order_by("order")
+                queryset = queryset.order_by("order", "pk")
 
             current_order = (
                 getattr(current_value, "order", None) if current_value else None
@@ -919,6 +983,23 @@ class HorillaDetailView(DetailView):
             return None
         return parsed.path + (f"?{parsed.query}" if parsed.query else "")
 
+    def _with_split_object_id(self, items, current_id):
+        """Add ``object_id`` to a split-view crumb so the list can reopen this record."""
+        if not items or current_id is None:
+            return items
+        updated = []
+        for label, bc_url in items:
+            if bc_url:
+                parsed = urlparse(bc_url)
+                query = parse_qs(parsed.query)
+                if query.get("layout", [None])[0] == "split_view":
+                    query["object_id"] = [str(current_id)]
+                    bc_url = urlunparse(
+                        parsed._replace(query=urlencode(query, doseq=True))
+                    )
+            updated.append((label, bc_url))
+        return updated
+
     def _get_model_list_breadcrumb(self):
         """Fallback crumb to the model's list/section view."""
         label = force_str(self.model._meta.verbose_name_plural)
@@ -994,6 +1075,7 @@ class HorillaDetailView(DetailView):
 
         if is_reload and stored_breadcrumbs:
             restored = self._restore_stored_breadcrumbs(stored_breadcrumbs, current_obj)
+            restored = self._with_split_object_id(restored, current_id)
             context["breadcrumbs"] = restored
             context["actions"] = detail_actions
             context["model_name"] = self.model._meta.model_name
@@ -1136,6 +1218,11 @@ class HorillaDetailView(DetailView):
                         pass
                 updated_breadcrumbs.append((label, bc_url))
             dynamic_breadcrumbs = updated_breadcrumbs
+
+        breadcrumbs = self._with_split_object_id(breadcrumbs, current_id)
+        dynamic_breadcrumbs = self._with_split_object_id(
+            dynamic_breadcrumbs, current_id
+        )
 
         self.request.session["detail_view_breadcrumbs"] = (
             self._serialize_breadcrumb_items(breadcrumbs)
@@ -1319,30 +1406,9 @@ class HorillaDetailView(DetailView):
             return HttpResponse(status=400)
 
         try:
-            # Permission check
-            user = request.user
-            model_name = self.model._meta.model_name
-            app_label = self.model._meta.app_label
-
-            # Check if user is the owner
-            is_owner = self._is_owner(self.object, user)
-
-            # Check permissions
-            has_permission = False
-
-            if user.is_superuser:
-                has_permission = True
-            elif is_owner:
-                # Check if user has change_own permission
-                change_own_perm = f"{app_label}.change_own_{model_name}"
-                if user.has_perm(change_own_perm):
-                    has_permission = True
-
-            # Check regular change permission if not owner or doesn't have change_own
-            if not has_permission:
-                change_perm = f"{app_label}.change_{model_name}"
-                if user.has_perm(change_perm):
-                    has_permission = True
+            # Permission check: the same rule that makes the pipeline bar clickable
+            # (a detail view may override it, e.g. an activity's status).
+            has_permission = self.check_update_permission()
 
             if not has_permission:
                 messages.error(

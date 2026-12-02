@@ -91,6 +91,7 @@ class ApprovalRule(HorillaCoreModel):
                 "toggle_url": reverse_lazy(
                     "approvals:approval_process_toggle_view", kwargs={"pk": self.pk}
                 ),
+                "change_permission": "approvals.change_approvalrule",
                 "confirm_message": confirm_message,
             },
         )
@@ -116,6 +117,7 @@ class ApprovalRule(HorillaCoreModel):
         return str(self.name)
 
 
+@permission_exempt_model
 class ApprovalProcessRule(HorillaCoreModel):
     """
     One rule inside an approval process.
@@ -182,6 +184,7 @@ class ApprovalProcessRule(HorillaCoreModel):
         )
 
 
+@permission_exempt_model
 class ApprovalStep(HorillaCoreModel):
     """
     One approval step (approver) within a process rule.
@@ -308,6 +311,7 @@ class ApprovalInstance(HorillaCoreModel):
         null=True,
         blank=True,
         related_name="requested_approvals",
+        verbose_name=_("Requested By"),
     )
 
     status = models.CharField(
@@ -380,6 +384,7 @@ class ApprovalInstance(HorillaCoreModel):
         )
 
 
+@permission_exempt_model
 class ApprovalDecision(HorillaCoreModel):
     """A single approve/reject decision on a step."""
 

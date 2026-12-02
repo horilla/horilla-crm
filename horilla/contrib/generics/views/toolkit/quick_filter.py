@@ -5,10 +5,12 @@ Use these functions from any view; no mixin inheritance required.
 
 # Standard library imports
 import logging
+from urllib.parse import urlparse
 
 from django.contrib import messages
 
 # Third-party imports (Django)
+from django.http import QueryDict
 from django.template.loader import render_to_string
 
 from horilla.contrib.core.models import QuickFilter
@@ -337,16 +339,31 @@ def handle_quick_filter_get(request, view):
         available_fields = [
             f for f in available_fields if f["name"] not in existing_field_names
         ]
-        search_params = request.GET.copy()
-        search_params.pop("show_add_quick_filter", None)
-        search_params.pop("page", None)
+        # Carry the filters/search currently applied in the browser. The nav link
+        # can be stale (the nav isn't re-rendered when a search is applied), so
+        # prefer the page URL htmx reports over the link's own query string.
+        current_url = request.headers.get("HX-Current-URL", "")
+        if current_url:
+            search_params = QueryDict(urlparse(current_url).query, mutable=True)
+        else:
+            search_params = request.GET.copy()
+        for key in (
+            "show_add_quick_filter",
+            "page",
+            "remove_filter",
+            "clear_all_filters",
+        ):
+            search_params.pop(key, None)
         context = {
             "available_fields": available_fields,
             "search_url": getattr(view, "search_url", None) or request.path,
             "view_id": getattr(view, "view_id", ""),
             "search_params": search_params.urlencode(),
         }
-        return render(request, "partials/add_quick_filter_form.html", context)
+        response = render(request, "partials/add_quick_filter_form.html", context)
+        # The form opens in a modal; it must never change the browser URL
+        response["HX-Push-Url"] = "false"
+        return response
     return None
 
 

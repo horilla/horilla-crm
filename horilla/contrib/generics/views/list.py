@@ -879,18 +879,38 @@ class HorillaListView(HorillaListViewMixin, ListView):
 
         return HttpResponse("Invalid request: Missing required fields", status=400)
 
+    def _store_ordered_ids(self, queryset):
+        """
+        Save the final list order in the session for the detail view's
+        next/previous. Runs after get_queryset() so filters added by
+        subclasses (for example a channel or type filter) are included.
+        """
+        if self.store_ordered_ids:
+            self.request.session[self.ordered_ids_key] = list(
+                queryset.values_list("pk", flat=True)
+            )
+
     def get(self, request, *args, **kwargs):
         """
         Handle GET requests and ensure an HttpResponse is returned.
         """
 
         self.object_list = self.get_queryset()
+        self._store_ordered_ids(self.object_list)
 
         # Suggestions for the search box (htmx): field choices with counts
         if request.headers.get("HX-Request") == "true" and (
             "search_suggest" in request.GET
         ):
             return self.render_search_suggest(request)
+
+        # The "Add Quick Filter" form opens in a modal. Answer it before any
+        # filter/search handling so leftover params (e.g. remove_filter) can't
+        # turn it into a list render.
+        if request.headers.get("HX-Request") == "true":
+            quick_filter_response = quick_filter.handle_quick_filter_get(request, self)
+            if quick_filter_response is not None:
+                return quick_filter_response
 
         context = self.get_context_data()
 

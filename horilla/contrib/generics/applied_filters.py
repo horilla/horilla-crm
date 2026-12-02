@@ -98,8 +98,8 @@ def _display_values(field, raw_value):
             }
             return [related.get(value, value) for value in values]
         if field_type in _BOOLEAN_TYPES:
-            yes_no = {"True": str(_("Yes")), "False": str(_("No"))}
-            return [yes_no.get(value, value) for value in values]
+            yes_no = {"true": str(_("True")), "false": str(_("False"))}
+            return [yes_no.get(value.lower(), value) for value in values]
     except Exception:  # pylint: disable=broad-exception-caught
         logger.debug("Could not resolve filter value %r", raw_value, exc_info=True)
     return [raw_value]

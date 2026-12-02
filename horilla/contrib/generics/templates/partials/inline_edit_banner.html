@@ -17,8 +17,14 @@ and the view's `form` / `can_change`.
                     type="button"
                     class="outline outline-1 outline-offset-[-1px] outline-primary-600 hover:bg-primary-300 transition duration-300 text-primary-600 flex items-center gap-1.5 bg-white rounded transition-colors text-sm px-3 py-1"
                     hx-get="{{ cancel_url }}"
-                    hx-target="{{ target }}"
-                    hx-swap="outerHTML"
+                    {% if cancel_reload %}
+                        hx-target="#mainContent"
+                        hx-select="#mainContent"
+                        hx-swap="outerHTML"
+                    {% else %}
+                        hx-target="{{ target }}"
+                        hx-swap="outerHTML"
+                    {% endif %}
                     hx-push-url="false"
                 >
                     {% trans "Cancel" %}

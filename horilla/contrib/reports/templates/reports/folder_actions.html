@@ -1,13 +1,15 @@
 <div class="flex rounded-md overflow-hidden [&>button:first-of-type]:rounded-l-md [&>button:last-of-type]:rounded-r-md [&>button:last-of-type]:border-r-0">
     {% has_perm "reports.change_reportfolder" as can_change_report_folder %}
-    {% if can_change_report_folder or instance.report_folder_owner == request.user %}
+    {% has_perm "reports.change_own_reportfolder" as can_change_own_report_folder %}
+    {% if can_change_report_folder or can_change_own_report_folder and instance.report_folder_owner == request.user %}
         <button
             type="button"
             class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
             title="{% trans 'Favourite' %}"
             aria-label="{% trans 'Favourite' %}"
             hx-post="{% url 'reports:mark_folder_favourite' instance.id %}?{{ request.GET.urlencode }}"
-            hx-swap="outerHTML"
+            hx-swap="none"
+            hx-on:htmx:after-request="if (event.detail.successful) this.querySelector('i').classList.toggle('text-primary-600')"
             hx-trigger="click"
         >
             <i class="fa-solid fa-star {% if instance.is_favourite %}text-primary-600{% endif %}"></i>
@@ -26,7 +28,8 @@
         </button>
     {% endif %}
     {% has_perm "reports.delete_reportfolder" as can_delete_report_folder %}
-    {% if can_delete_report_folder %}
+    {% has_perm "reports.delete_own_reportfolder" as can_delete_own_report_folder %}
+    {% if can_delete_report_folder or can_delete_own_report_folder and instance.report_folder_owner == request.user %}
         <button
             type="button"
             class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"

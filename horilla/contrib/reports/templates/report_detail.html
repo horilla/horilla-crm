@@ -68,12 +68,9 @@
                                 hx-swap="outerHTML"
                                 hx-select="#mainContent"
                                 class="bg-[#f3f4f6] w-6 h-6 md:w-8 md:h-8 flex items-center justify-center rounded transition duration-300 cursor-pointer"
+                                aria-label="{% trans 'Discard Changes' %}"
                             >
-                                <img
-                                    src="{% static 'assets/icons/close.svg' %}"
-                                    alt="{% trans 'Close' %}"
-                                    width="16"
-                                >
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                             </button>
                         </div>
                     {% else %}
@@ -311,6 +308,7 @@
                                             &times;
                                         </button>
                                     </span>
+                                    {% if can_add_to_dashboard %}
                                     <div class="relative dropdown-wrapper ms-auto">
                                         <button
                                             id="dropdownDetailButton"
@@ -335,6 +333,7 @@
                                             </ul>
                                         </div>
                                     </div>
+                                    {% endif %}
                                 </div>
                                 <div id="details-table" class="flex flex-col min-h-0">
                                     {% include 'list_view.html' %}
@@ -378,10 +377,12 @@
                                         </button>
                                         <div class="dropdown-content absolute z-10 bg-white border-primary-300 rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_8%)] min-w-[150px] py-2 end-0">
                                             <ul class="text-sm z-50 relative" aria-labelledby="dropdownLeftEndButton">
-                                                <li>
-                                                    {% url 'reports:change_chart_type' report.pk as change_chart_url %}
-                                                    {% hx_anchor _("Change Chart") variant="base" hx_get=change_chart_url|concat:"?total="|concat:total_groups_count hx_on_click="openModal();" hx_target="#modalBox" hx_swap="innerHTML" %}
-                                                </li>
+                                                {% if can_edit_report %}
+                                                    <li>
+                                                        {% url 'reports:change_chart_type' report.pk as change_chart_url %}
+                                                        {% hx_anchor _("Change Chart") variant="base" hx_get=change_chart_url|concat:"?total="|concat:total_groups_count hx_on_click="openModal();" hx_target="#modalBox" hx_swap="innerHTML" %}
+                                                    </li>
+                                                {% endif %}
                                                 {% with chart_id=report.pk|stringformat:"s" %}
                                                     <li>
                                                         {% hx_anchor _("Export as PDF") variant="base" href="#" hx_on_click="exportChartAsPDF('chart-"|concat:chart_id|concat:"', 'report_"|concat:chart_id|concat:"')" %}
@@ -390,7 +391,7 @@
                                                         {% hx_anchor _("Export as PNG") variant="base" href="#" hx_on_click="EChartsConfig.exportChart(window.reportChartInstance_"|concat:chart_id|concat:", 'report_"|concat:chart_id|concat:"', 'png')" %}
                                                     </li>
                                                 {% endwith %}
-                                                {% if total_groups_count > 0 %}
+                                                {% if total_groups_count > 0 and can_add_to_dashboard %}
                                                     <li>
                                                         {% url 'dashboard:report_to_dashboard' as report_to_dashboard_url %}
                                                         {% hx_anchor _("Add to Dashboard") variant="base" href="#" hx_get=report_to_dashboard_url|concat:"?report_id="|concat:report.pk hx_on_click="openModal();" hx_target="#modalBox" hx_swap="innerHTML" %}

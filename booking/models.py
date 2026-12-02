@@ -309,15 +309,21 @@ class Booking(HorillaCoreModel):
     def __str__(self):
         return f"{self.booker_name} — {self.start_datetime:%Y-%m-%d %H:%M}"
 
-    def get_status_url(self):
-        """Return the URL for checking the status of this booking."""
-
-        return reverse("booking:booking_status", kwargs={"pk": self.pk})
-
     def get_detail_url(self):
         """Return the URL for viewing this booking's detail modal."""
 
         return reverse("booking:booking_detail_modal", kwargs={"pk": self.pk})
+
+    def status_col(self):
+        """Return an inline status dropdown for the booking list views."""
+        return render_template(
+            path="partials/booking_status_col.html",
+            context={
+                "instance": self,
+                "status_choices": BOOKING_STATUS_CHOICES,
+                "read_only": False,
+            },
+        )
 
     def meeting_link_col(self):
         """Return a clickable Join link when this booking has a meeting URL."""

@@ -1,10 +1,12 @@
 """
-Booking list views — per-page booking list, My Bookings, status update, and detail modal.
+Booking list views — per-page booking list, My Bookings, inline status update, and detail modal.
 """
 
 # Standard library imports
 import logging
 from functools import cached_property
+
+from django.contrib import messages
 
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.generics.views import (
@@ -24,7 +26,7 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 
 # First party imports (Horilla)
-from horilla.web import ScriptResponse
+from horilla.web import HttpResponse, ScriptResponse
 
 # Local imports
 from ..filters import BookingFilter
@@ -106,13 +108,13 @@ class BookingListView(LoginRequiredMixin, HorillaListView):
     save_to_list_option = False
     bulk_select_option = False
     store_ordered_ids = True
-    exclude_columns_from_sorting = ["meeting_link_col"]
+    exclude_columns_from_sorting = ["meeting_link_col", "status_col"]
 
     columns = [
         "booker_name",
         "booker_email",
         "start_datetime",
-        "status",
+        ("status", "status_col"),
         ("meeting_url", "meeting_link_col"),
     ]
 
@@ -132,21 +134,6 @@ class BookingListView(LoginRequiredMixin, HorillaListView):
                 "class": "hover:text-primary-600",
             }
         return [{"booker_name": {**attrs}}]
-
-    actions = [
-        {
-            "action": _("Change Status"),
-            "src": "assets/icons/edit.svg",
-            "img_class": "w-4 h-4",
-            "permission": "booking.change_booking",
-            "attrs": """
-                hx-get="{get_status_url}"
-                hx-target="#modalBox"
-                hx-swap="innerHTML"
-                onclick="openModal()"
-            """,
-        },
-    ]
 
     def get_queryset(self):
         qs = super().get_queryset()
@@ -226,7 +213,7 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
     store_ordered_ids = True
     search_url = reverse_lazy("booking:my_bookings_list")
     main_url = reverse_lazy("booking:my_bookings")
-    exclude_columns_from_sorting = ["meeting_link_col"]
+    exclude_columns_from_sorting = ["meeting_link_col", "status_col"]
     # Rows are already scoped to host/participant in get_queryset; Booking has
     # no OWNER_FIELDS, so the generic view_own filter would hide every row.
     owner_filtration = False
@@ -236,7 +223,7 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
         "booker_name",
         "booker_email",
         "start_datetime",
-        "status",
+        ("status", "status_col"),
         ("meeting_url", "meeting_link_col"),
     ]
 
@@ -260,21 +247,6 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
             }
         return [{"booker_name": {**attrs}}]
 
-    actions = [
-        {
-            "action": _("Change Status"),
-            "src": "assets/icons/edit.svg",
-            "img_class": "w-4 h-4",
-            "permission": "booking.change_booking",
-            "attrs": """
-                hx-get="{get_status_url}"
-                hx-target="#modalBox"
-                hx-swap="innerHTML"
-                onclick="openModal()"
-            """,
-        },
-    ]
-
     def get_queryset(self):
         qs = super().get_queryset()
         return (
@@ -287,14 +259,7 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(permission_required("booking.change_booking"), name="dispatch")
 class BookingStatusUpdateView(LoginRequiredMixin, View):
-    """GET — show status change form. POST — update status."""
-
-    template_name = "settings/booking_status_form.html"
-
-    def get(self, request, pk):
-        """Render the status-change form for the given Booking."""
-        booking = get_object_or_404(Booking, pk=pk)
-        return render(request, self.template_name, {"booking": booking})
+    """Inline status update from the booking list status dropdown (POST)."""
 
     def post(self, request, pk):
         """Update the booking status and send a notification email if needed."""
@@ -302,20 +267,70 @@ class BookingStatusUpdateView(LoginRequiredMixin, View):
 
         booking = get_object_or_404(Booking, pk=pk)
         new_status = request.POST.get("status")
-        valid = [s for s, _ in booking._meta.get_field("status").choices]
-        if new_status in valid:
-            old_status = booking.status
-            booking.status = new_status
-            booking.save(update_fields=["status"])
-            if old_status != new_status and new_status in ("confirmed", "cancelled"):
-                import threading
+        valid = [s for s, _label in booking._meta.get_field("status").choices]
+        if new_status not in valid:
+            messages.error(request, _("Invalid status."))
+            return ScriptResponse(msgs=True, reload=True)
 
-                threading.Thread(
-                    target=send_status_change_email,
-                    args=(booking, new_status),
-                    daemon=True,
-                ).start()
-        return ScriptResponse(close=True, reload=True)
+        old_status = booking.status
+        is_reason_form = "reason" in request.POST
+        if (
+            new_status == "cancelled"
+            and old_status != "cancelled"
+            and not is_reason_form
+        ):
+            # Ask for a cancellation reason first; show it in the modal.
+            response = render(
+                request,
+                "partials/booking_cancel_reason_form.html",
+                {"booking": booking},
+            )
+            response["HX-Retarget"] = "#modalBox"
+            response["HX-Reswap"] = "innerHTML"
+            response.content += b"<script>openModal();</script>"
+            return response
+
+        booking.status = new_status
+        update_fields = ["status"]
+        if is_reason_form:
+            booking.cancellation_reason = request.POST.get("reason", "").strip()
+            update_fields.append("cancellation_reason")
+        booking.save(update_fields=update_fields)
+        if old_status != new_status and new_status in ("confirmed", "cancelled"):
+            import threading
+
+            threading.Thread(
+                target=send_status_change_email,
+                args=(booking, new_status),
+                daemon=True,
+            ).start()
+        labels = dict(booking._meta.get_field("status").choices)
+        messages.success(
+            request,
+            _("Status changed from %(old)s to %(new)s.")
+            % {
+                "old": labels.get(old_status, old_status),
+                "new": labels.get(new_status, new_status),
+            },
+        )
+        if is_reason_form:
+            detail_url = booking.get_detail_url()
+            return ScriptResponse(
+                close=True,
+                msgs=True,
+                reload=True,
+                extra=(
+                    "var d=document.getElementById('detailModalBox');"
+                    "if(d && d.innerHTML.trim()!==''){"
+                    f"htmx.ajax('GET','{detail_url}',"
+                    "{target:'#detailModalBox',swap:'innerHTML'});}"
+                ),
+            )
+        # Reload the list only when changed from the detail modal, so the row behind it stays in sync.
+        script = ScriptResponse(
+            msgs=True, reload=request.POST.get("in_detail") == "1"
+        ).content.decode()
+        return HttpResponse(f"{booking.status_col()}{script}")
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -346,23 +361,8 @@ class BookingDetailModalView(LoginRequiredMixin, HorillaModalDetailView):
         "booking_page",
         "start_datetime",
         "end_datetime",
-        "status",
+        (_("Status"), "status_col"),
         (_("Meeting URL"), "meeting_link_col"),
         "booker_timezone",
         "cancellation_reason",
-    ]
-    actions = [
-        {
-            "action": _("Change Status"),
-            "src": "assets/icons/change.svg",
-            "img_class": "w-3 h-3 filter brightness-0 invert",
-            "permission": "booking.change_booking",
-            "attrs": """
-                class="justify-center px-4 py-2 bg-primary-600 text-white rounded-md text-xs flex items-center gap-2 hover:bg-primary-800 transition duration-300 cursor-pointer"
-                hx-get="{get_status_url}"
-                hx-target="#modalBox"
-                hx-swap="innerHTML"
-                onclick="openModal()"
-            """,
-        },
     ]

@@ -1,0 +1,29 @@
+<div>
+    <div class="p-5 relative bg-white rounded-lg shadow-sm w-fit min-w-full">
+        {% modal_header _("Cancel Booking") %}
+
+        <form hx-post="{% url 'booking:booking_status' booking.pk %}" hx-target="#modalBox" hx-swap="innerHTML">
+            {% csrf_token %}
+            <input type="hidden" name="status" value="cancelled" />
+            <div class="mb-4">
+                <label class="block text-xs font-semibold text-color-600 mb-1">
+                    {% trans "Cancellation Reason" %}
+                </label>
+                <textarea
+                    name="reason"
+                    rows="4"
+                    class="w-full border border-dark-50 rounded-lg p-2 text-sm"
+                    placeholder="{% trans 'Why is this booking being cancelled?' %}"
+                >{{ booking.cancellation_reason }}</textarea>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button
+                    type="submit"
+                    class="px-5 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition-colors"
+                >
+                    {% trans "Cancel Booking" %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

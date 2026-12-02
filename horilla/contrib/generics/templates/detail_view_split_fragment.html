@@ -19,7 +19,7 @@
                     </div>
                 {% endif %}
             {% endif %}
-            <div class="detail-record-nav">
+            <div class="ms-2 flex gap-0 overflow-hidden [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)]">
                 <a
                     {% if has_previous %}
                         hx-get="{% url app_label|add:':'|add:url_name previous_id %}?layout=split&{{ request.GET.urlencode }}"
@@ -28,7 +28,7 @@
                         hx-indicator="#loading-indicator"
                     {% endif %}
                     title="{% trans 'Previous' %}"
-                    class="detail-record-nav-btn detail-record-nav-btn--prev w-10 h-7 bg-primary-300 flex justify-center text-primary-600 transition duration-300 items-center {% if not has_previous %}opacity-40 pointer-events-none{% endif %}"
+                    class="flex h-7 w-10 cursor-pointer items-center justify-center rounded-s border-e border-white bg-primary-300 text-primary-600 transition duration-300 {% if not has_previous %}pointer-events-none opacity-40{% endif %}"
                 >
                     <i
                         class="fa-solid {% if LANGUAGE_BIDI %}fa-chevron-right{% else %}fa-chevron-left{% endif %} text-color-600 text-sm"
@@ -42,7 +42,7 @@
                         hx-indicator="#loading-indicator"
                     {% endif %}
                     title="{% trans 'Next' %}"
-                    class="detail-record-nav-btn detail-record-nav-btn--next w-10 h-7 bg-primary-300 flex justify-center text-primary-600 transition duration-300 items-center {% if not has_next %}opacity-40 pointer-events-none{% endif %}"
+                    class="flex h-7 w-10 cursor-pointer items-center justify-center rounded-e bg-primary-300 text-primary-600 transition duration-300 {% if not has_next %}pointer-events-none opacity-40{% endif %}"
                 >
                     <i
                         class="fa-solid {% if LANGUAGE_BIDI %}fa-chevron-left{% else %}fa-chevron-right{% endif %} text-color-600 text-sm"

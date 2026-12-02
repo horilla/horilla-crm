@@ -1,0 +1,6 @@
+{% comment %}Mapping status pill in the Horilla theme. Pass `mapped` (true/false) and `message`.{% endcomment %}
+{% if mapped %}
+    <span class="bg-primary-100 border border-primary-600 text-primary-600 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full" style="display:inline-block;white-space:nowrap">{{ message }}</span>
+{% else %}
+    <span class="map-badge-open bg-primary-600 text-white text-xs font-medium me-2 px-2.5 py-0.5 rounded-full" style="display:inline-block;white-space:nowrap">{{ message }}</span>
+{% endif %}

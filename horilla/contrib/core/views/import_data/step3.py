@@ -15,8 +15,11 @@ from horilla.views.generic import View
 # Local imports
 from .base import (
     IMPORT_EXCLUDED_FIELDS,
+    count_importable_fields,
+    get_field_verbose_names,
     get_import_excluded_fields,
     get_model_verbose_name,
+    get_unused_columns,
 )
 
 # Third-party imports (Django)
@@ -128,6 +131,11 @@ class ImportStep3View(View):
                         "unmapped_count": unmapped_count,
                         "module": module,
                         "module_verbose_name": module_verbose_name,
+                        "match_field_labels": get_field_verbose_names(
+                            module, app_label, import_data.get("match_fields", [])
+                        ),
+                        "field_total": count_importable_fields(module, app_label),
+                        "unused_columns": get_unused_columns(import_data),
                         "app_label": app_label,
                         "single_import": single_import,
                     },

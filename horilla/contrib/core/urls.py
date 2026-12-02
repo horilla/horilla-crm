@@ -717,6 +717,11 @@ urlpatterns = [
         name="get_unique_values",
     ),
     path(
+        "discard-import/",
+        views.DiscardImportView.as_view(),
+        name="import_discard",
+    ),
+    path(
         "update-field-status/",
         views.UpdateFieldStatusView.as_view(),
         name="update_field_status",

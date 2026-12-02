@@ -3,86 +3,157 @@
 {% endif %}
 <div
     id="import-success"
-    class="text-center {% if not single_import %} py-8 pt-0 h-[550px] {% endif %} overflow-y-auto overflow-hidden custom-scroll"
+    class="overflow-hidden {% if not single_import %}p-4{% endif %}"
+    {% if not single_import %}data-fit{% endif %}
 >
-    <div class="bg-green-50 rounded-lg p-6 {% if not single_import %}mb-6{% endif %}">
-        <div class="flex items-center justify-center mb-4">
-            <div class="bg-green-100 rounded-full p-3">
-                <i class="fa-solid fa-check text-green-600 text-2xl"></i>
-            </div>
-        </div>
-        <h3 class="text-lg font-semibold text-green-800 mb-2">{% trans "Import Completed Successfully!" %}</h3>
-        <p class="text-green-600 mb-4">{% trans "Your data has been imported successfully." %}</p>
-
-        <div class="grid grid-cols-3 gap-4 text-sm">
-            <div class="bg-white rounded-lg p-3 border border-[#efefef]">
-                <div class="text-2xl font-bold text-green-600">{{ result.created_count }}</div>
-                <div class="text-gray-600">{% trans "Records Created" %}</div>
-            </div>
-            <div class="bg-white rounded-lg p-3 border border-[#efefef]">
-                <div class="text-2xl font-bold text-blue-600">{{ result.updated_count }}</div>
-                <div class="text-gray-600">{% trans "Records Updated" %}</div>
-            </div>
-            <div class="bg-white rounded-lg p-3 border border-[#efefef]">
-                <div class="text-2xl font-bold text-red-600">{{ result.error_count }}</div>
-                <div class="text-gray-600">{% trans "Errors" %}</div>
-            </div>
-        </div>
-
-        <!-- Summary Stats -->
-        <div class="mt-4 p-3 bg-blue-50 rounded-lg">
-            <div class="text-sm text-blue-800">
-                <strong>{% trans "Total Rows Processed:" %}</strong> {{ result.total_rows }}
-                {% if result.error_count > 0 %}
-                    | <strong>{% trans "Success Rate:" %}</strong> {{ result.successful_rows }}/{{ result.total_rows }}
-                    ({{ result.success_rate }}%)
+    <div class="w-full {% if not single_import %}h-full flex flex-col{% endif %} border border-[#efefef] rounded-lg overflow-hidden">
+        {# Header: says what actually happened #}
+        <div class="bg-primary-300 px-5 py-4 flex items-center gap-4 flex-shrink-0">
+            <div class="flex-shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border border-primary-600">
+                {% if result.error_count == 0 %}
+                    <i class="fa-solid fa-check text-primary-600 text-xl"></i>
                 {% else %}
-                    | <strong>{% trans "Success Rate:" %}</strong> 100%
+                    <i class="fa-solid fa-exclamation text-primary-600 text-xl"></i>
                 {% endif %}
             </div>
+            <div class="min-w-0">
+                <h3 class="text-lg font-semibold text-color-800">
+                    {% if result.error_count == 0 %}
+                        {% trans "Import completed successfully" %}
+                    {% elif result.successful_rows == 0 %}
+                        {% trans "No records were imported" %}
+                    {% else %}
+                        {% trans "Import completed with some errors" %}
+                    {% endif %}
+                </h3>
+                <p class="text-sm text-color-600">
+                    {% if result.error_count == 0 %}
+                        {% trans "All rows in your file were imported." %}
+                    {% elif result.successful_rows == 0 %}
+                        {% trans "Every row had a problem. Review the errors below, fix your file and try again." %}
+                    {% else %}
+                        {% trans "Some rows could not be imported. Review the errors below." %}
+                    {% endif %}
+                </p>
+            </div>
         </div>
 
-        {% if result.errors %}
-            <div class="mt-4 text-start">
-                <div class="flex items-center justify-between mb-2">
-                    <h4 class="font-semibold text-primary-600">{% trans "Errors encountered:" %}</h4>
-                    {% if result.error_file_path %}
-                        <a
-                            href="{% url 'core:download_error_file' %}?file_path={{ result.error_file_path|urlencode }}"
-                            class="inline-flex items-center px-3 py-1 bg-red-600 text-white text-xs rounded-md hover:bg-red-700 transition duration-300"
-                        >
-                            <i class="fa-solid fa-download me-1"></i>
-                            {% trans "Download Full Error Report" %}
-                        </a>
-                    {% endif %}
+        <div class="flex flex-col md:flex-row {% if not single_import %}flex-1 min-h-0{% endif %}">
+            {# Results #}
+            <div class="flex-1 min-w-0 p-5 overflow-y-auto custom-scroll">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="rounded-lg border border-[#efefef] p-3">
+                        <div class="text-2xl font-bold text-primary-600">{{ result.created_count }}</div>
+                        <div class="text-xs font-semibold text-color-600 mt-1">{% trans "Records Created" %}</div>
+                    </div>
+                    <div class="rounded-lg border border-[#efefef] p-3">
+                        <div class="text-2xl font-bold text-color-800">{{ result.updated_count }}</div>
+                        <div class="text-xs font-semibold text-color-600 mt-1">{% trans "Records Updated" %}</div>
+                    </div>
+                    <div class="rounded-lg border border-[#efefef] p-3">
+                        <div class="text-2xl font-bold {% if result.error_count %}text-red-500{% else %}text-color-800{% endif %}">{{ result.error_count }}</div>
+                        <div class="text-xs font-semibold text-color-600 mt-1">{% trans "Errors" %}</div>
+                    </div>
                 </div>
 
-                <div class="text-sm text-red-600 bg-red-50 p-3 rounded border max-h-60 overflow-y-auto">
-                    <ul class="list-disc list-inside space-y-1">
-                        {% for error in result.errors %}
-                            <li class="break-words">{{ error }}</li>
-                        {% endfor %}
-                    </ul>
-                    {% if result.has_more_errors %}
-                        <div class="mt-3 pt-3 border-t border-red-200 text-center">
-                            <span class="text-red-700 font-medium">
-                                {% trans "... and" %} {{ result.error_count|add:"-10" }} {% trans "more errors." %}
-                            </span>
-                            {% if result.error_file_path %}
-                                <span
-                                    class="text-red-600"
-                                >{% trans "Download the full report above to see all errors." %}</span>
-                            {% endif %}
-                        </div>
-                    {% endif %}
+                <div class="mt-4">
+                    <div class="flex items-center justify-between text-xs font-semibold text-color-600 mb-1">
+                        <span>{% trans "Rows imported" %}: {{ result.successful_rows }} / {{ result.total_rows }}</span>
+                        <span>{{ result.success_rate }}%</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-primary-300 overflow-hidden">
+                        <div class="h-full rounded-full bg-primary-600" style="width: {{ result.success_rate|stringformat:'s'|cut:',' }}%"></div>
+                    </div>
                 </div>
+
+                {% if result.errors %}
+                    <div class="mt-4">
+                        <h4 class="text-sm font-bold text-primary-600 mb-2">{% trans "Errors encountered" %}</h4>
+                        <ul class="rounded-md border border-[#efefef]">
+                            {% for error in result.errors %}
+                                <li class="flex gap-2 px-3 py-2 text-sm text-color-700 break-words {% if not forloop.last %}border-b border-[#efefef]{% endif %}">
+                                    <i class="fa-solid fa-circle-exclamation text-primary-600 mt-1 text-xs"></i>
+                                    <span class="min-w-0" title="{{ error }}" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ error }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        {% if result.has_more_errors %}
+                            <p class="text-xs text-color-600 mt-2">
+                                {% trans "and" %} {{ result.remaining_errors }} {% trans "more errors." %}
+                                {% if result.error_file_path %}{% trans "Download the full report to see all of them." %}{% endif %}
+                            </p>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    {# No errors: show a receipt of this import and a way to see the records #}
+                    <div class="mt-4">
+                        <h4 class="text-sm font-bold text-color-800 mb-1">{% trans "Import details" %}</h4>
+                        <dl class="text-sm">
+                            <div class="flex gap-3 py-2 border-t border-[#efefef]">
+                                <dt class="w-32 flex-shrink-0 text-color-600">{% trans "File" %}</dt>
+                                <dd class="min-w-0 break-words">{{ import_data.original_filename }}</dd>
+                            </div>
+                            <div class="flex gap-3 py-2 border-t border-[#efefef]">
+                                <dt class="w-32 flex-shrink-0 text-color-600">{% trans "Module" %}</dt>
+                                <dd class="min-w-0 break-words">{{ module_verbose_name|default:import_data.module }}</dd>
+                            </div>
+                            <div class="flex gap-3 py-2 border-t border-[#efefef]">
+                                <dt class="w-32 flex-shrink-0 text-color-600">{% trans "Import Action" %}</dt>
+                                <dd class="min-w-0 break-words">
+                                    {% if import_data.import_option == '1' %}{% trans "Create New" %}
+                                    {% elif import_data.import_option == '2' %}{% trans "Update Existing" %}
+                                    {% else %}{% trans "Create New and Update Existing" %}
+                                    {% endif %}
+                                </dd>
+                            </div>
+                            {% if import_history.created_by %}
+                                <div class="flex gap-3 py-2 border-t border-[#efefef]">
+                                    <dt class="w-32 flex-shrink-0 text-color-600">{% trans "Imported by" %}</dt>
+                                    <dd class="min-w-0 break-words">{{ import_history.created_by }}</dd>
+                                </div>
+                            {% endif %}
+                            {% if import_history.created_at %}
+                                <div class="flex gap-3 py-2 border-t border-[#efefef]">
+                                    <dt class="w-32 flex-shrink-0 text-color-600">{% trans "Finished" %}</dt>
+                                    <dd class="min-w-0 break-words">
+                                        {{ import_history.created_at|date:"d M Y, H:i" }}
+                                        {% if import_history.duration_seconds %}({{ import_history.duration_seconds|floatformat:1 }} {% trans "seconds" %}){% endif %}
+                                    </dd>
+                                </div>
+                            {% endif %}
+                        </dl>
+                    </div>
+                {% endif %}
             </div>
-        {% endif %}
-        {% if not single_import %}
-            <div class="mt-6 flex justify-center space-x-3">
-                {% url 'core:import_view' as btn_href_url %}
-                {% btn _("Import More Data") tag="a" sizing="px-6 py-2" extra_class="inline-block" href=btn_href_url %}
-            </div>
-        {% endif %}
+
+            {# What next #}
+            <aside class="md:w-72 flex-shrink-0 p-5 flex flex-col gap-3 border-t md:border-t-0 md:border-s border-[#efefef]">
+                <h4 class="text-sm font-bold text-color-800">{% trans "What next?" %}</h4>
+                <p class="text-xs text-color-600">
+                    {% if result.error_count %}
+                        {% trans "Fix the rows in the report, then import the file again." %}
+                    {% else %}
+                        {% trans "Your records are ready in the module you imported into." %}
+                    {% endif %}
+                </p>
+                {% if not single_import %}
+                    {% url 'core:import_view' as btn_href_url %}
+                    {% btn _("Import More Data") tag="a" sizing="text-sm px-4 py-2" extra_class="block text-center" href=btn_href_url %}
+                {% endif %}
+                {% if result.error_file_path %}
+                    {% url 'core:download_error_file' as error_report_url %}
+                    {% trans "Download Error Report" as error_report_label %}
+                    {% with encoded_path=result.error_file_path|urlencode %}
+                        {% btn body variant="outline" tag="a" sizing="text-sm px-4 py-2" extra_class="flex items-center justify-center gap-2 bg-white" href=error_report_url|add:"?file_path="|add:encoded_path %}
+                            <i class="fa-solid fa-download"></i>
+                            {{ error_report_label }}
+                        {% endbtn %}
+                    {% endwith %}
+                {% endif %}
+                {% if not single_import %}
+                    {% btn _("View Import History") variant="outline" type="button" extra_class="bg-white" onclick="var t = document.getElementById('tab-import-history-view'); if (t) t.click();" %}
+                {% endif %}
+            </aside>
+        </div>
     </div>
 </div>

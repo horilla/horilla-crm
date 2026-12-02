@@ -61,6 +61,38 @@ def get_model_verbose_name(module_name, app_label):
         return module_name
 
 
+def get_field_verbose_names(module_name, app_label, field_names):
+    """Return the readable names of the given model fields, falling back to the raw names."""
+    labels = []
+    try:
+        model = apps.get_model(app_label, module_name)
+    except (LookupError, AttributeError, ValueError):
+        return list(field_names or [])
+    for name in field_names or []:
+        try:
+            labels.append(str(model._meta.get_field(name).verbose_name))
+        except Exception:  # pylint: disable=broad-exception-caught
+            labels.append(name)
+    return labels
+
+
+def get_unused_columns(import_data):
+    """Columns of the uploaded file that no field is mapped to."""
+    used = set((import_data.get("field_mappings") or {}).values())
+    return [h for h in import_data.get("headers", []) if h not in used]
+
+
+def count_importable_fields(module_name, app_label):
+    """How many of the model's fields can be mapped on the import mapping step."""
+    # Local import: step2 imports this module
+    from .step2 import ImportStep2View
+
+    try:
+        return len(ImportStep2View().get_model_fields(module_name, app_label))
+    except Exception:  # pylint: disable=broad-exception-caught
+        return 0
+
+
 class ImportView(LoginRequiredMixin, TemplateView):
     """A generic class-based view for rendering the Horilla import data page."""
 

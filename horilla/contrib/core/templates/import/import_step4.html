@@ -6,49 +6,64 @@
     {% endif %}
     {% include "import/_stepper.html" with current_step=4 %}
 
-    <div class="grid {% if single_import %}grid-cols-1{% else %}grid-cols-2{% endif %} gap-4 mb-8">
-        <div class="text-sm flex">
-            <span class="text-dark-200 w-40">{% trans "Module" %}</span>
-            <span class="flex-1 min-w-0 break-words text-dark-200"><span class="pe-2"
-                >:</span>{{ module_verbose_name|default:import_data.module }}</span>
+    <div class="border border-[#efefef] rounded-lg overflow-hidden mb-6">
+        <div class="bg-primary-300 px-4 py-3">
+            <h3 class="text-sm font-bold text-color-800">{% trans "Review your import" %}</h3>
+            <p class="text-xs text-color-600">
+                {% trans "Module" %}: <span class="font-semibold">{{ module_verbose_name|default:import_data.module }}</span>.
+                {% trans "Use Edit to change a step." %}
+            </p>
         </div>
-        <div class="text-sm flex">
-            <span class="text-dark-200 w-40">{% trans "Import Action" %}</span>
-            <span class="flex-1 min-w-0 break-words text-dark-200">
-                <span class="pe-2">:</span>
-                {% if import_data.import_option == '1' %}{% trans "Create New" %}
-                {% elif import_data.import_option == '2' %}{% trans "Update Existing" %}
-                {% else %}{% trans "Create New and Update Existing" %}
+        <div class="flex items-center gap-4 px-4 py-3 border-t border-[#efefef]">
+            <span class="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-primary-600 text-primary-600 text-sm font-semibold">1</span>
+            <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-color-600">{% trans "Upload file" %}</div>
+                <div class="text-sm break-words">{{ import_data.original_filename }}</div>
+            </div>
+            {% url 'core:import_data' as edit_import_data %}
+            {% btn _("Edit") variant="outline" type="button" sizing="text-xs px-3 py-1.5" extra_class="flex-shrink-0 bg-white" hx_get=edit_import_data hx_target="#import-container" hx_swap="innerHTML" %}
+        </div>
+        <div class="flex items-center gap-4 px-4 py-3 border-t border-[#efefef]">
+            <span class="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-primary-600 text-primary-600 text-sm font-semibold">2</span>
+            <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-color-600">{% trans "Map fields" %}</div>
+                <div class="text-sm break-words">{{ mapped_count }}{% if field_total %} {% trans "of" %} {{ field_total }}{% endif %} {% trans "fields mapped" %}{% if unmapped_count %}<div class="text-xs text-color-600 mt-0.5">{{ unmapped_count }} {% trans "columns in your file are not used and will be ignored." %}</div>
+                    {% if unused_columns %}
+                        <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            {% for column in unused_columns %}<span class="text-xs font-normal px-2 py-0.5 rounded-full border border-[#efefef] bg-primary-50">{{ column }}</span>{% endfor %}
+                        </div>
+                    {% endif %}{% endif %}</div>
+            </div>
+            {% url 'core:import_step2' as edit_import_step2 %}
+            {% btn _("Edit") variant="outline" type="button" sizing="text-xs px-3 py-1.5" extra_class="flex-shrink-0 bg-white" hx_get=edit_import_step2 hx_target="#import-container" hx_swap="innerHTML" %}
+        </div>
+        <div class="flex items-center gap-4 px-4 py-3 border-t border-[#efefef]">
+            <span class="flex-shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-white border border-primary-600 text-primary-600 text-sm font-semibold">3</span>
+            <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-color-600">{% trans "Import action" %}</div>
+                <div class="text-sm break-words">{% if import_data.import_option == '1' %}{% trans "Create New" %}{% elif import_data.import_option == '2' %}{% trans "Update Existing" %}{% else %}{% trans "Create New and Update Existing" %}{% endif %}{% if import_data.import_option != '1' and match_field_labels %}<span> ({% trans "matched by" %} {{ match_field_labels|join:", " }})</span>{% endif %}</div>
+            </div>
+            {% url 'core:import_step3' as edit_import_step3 %}
+            {% btn _("Edit") variant="outline" type="button" sizing="text-xs px-3 py-1.5" extra_class="flex-shrink-0 bg-white" hx_get=edit_import_step3 hx_target="#import-container" hx_swap="innerHTML" %}
+        </div>
+        <div class="px-4 py-3 border-t border-[#efefef]">
+            <p class="text-xs text-color-600">
+                {% if import_data.import_option == '1' %}
+                    {% trans "Every row in your file will be added as a new record. Existing records are not changed." %}
+                {% elif import_data.import_option == '2' %}
+                    {% trans "Existing records that match a row will be updated. Rows with no matching record are skipped." %}
+                {% else %}
+                    {% trans "Matching records will be updated, and rows with no match will be created as new records." %}
                 {% endif %}
-            </span>
-        </div>
-        <div class="text-sm flex">
-            <span class="text-dark-200 w-40">{% trans "File" %}</span>
-            <span class="flex-1 min-w-0 break-words text-dark-200"><span class="pe-2">:</span>{{ import_data.original_filename }}</span>
-        </div>
-        <div class="text-sm flex">
-            <span class="text-dark-200 w-40">{% trans "Mapped" %}</span>
-            <span class="flex-1 min-w-0 break-words text-dark-200"><span class="pe-2">:</span>{{ mapped_count }} {% trans "Fields" %}</span>
-        </div>
-        <div class="text-sm flex">
-            <span class="text-dark-200 w-40">{% trans "Unmapped" %}</span>
-            <span class="flex-1 min-w-0 break-words text-dark-200"><span class="pe-2">:</span>{{ unmapped_count }}
-                {% trans "Fields" %}</span>
+            </p>
         </div>
     </div>
 
     <form hx-post="{% url 'core:import_step4' %}" hx-target="#import-container" hx-swap="innerHTML">
         {% csrf_token %}
         <div class="flex gap-2 justify-between">
-            <button
-                type="button"
-                hx-get="{% url 'core:import_step3' %}"
-                hx-target="#import-container"
-                hx-swap="innerHTML"
-                class="backBtn btn-with-icon flex gap-3 text-sm px-5 py-2 rounded-md text-primary-600 bg-primary-100 hover:bg-primary-600 hover:text-white transition duration-300 cursor-pointer"
-            >
-                {% trans "Previous" %}
-            </button>
+            {% url 'core:import_step3' as back_import_step3 %}
+            {% btn _("Previous") variant="outline" type="button" extra_class="backBtn btn-with-icon flex gap-3" hx_get=back_import_step3 hx_target="#import-container" hx_swap="innerHTML" %}
             {% btn _("Import") extra_class="nextBtn" type="submit" %}
         </div>
     </form>

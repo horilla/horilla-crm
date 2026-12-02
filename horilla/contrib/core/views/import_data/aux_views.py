@@ -138,6 +138,35 @@ class GetModelFieldsView(LoginRequiredMixin, View):
     permission_required_or_denied("core.can_view_horilla_import"),
     name="dispatch",
 )
+class DiscardImportView(LoginRequiredMixin, View):
+    """Throw away an unfinished import: delete its uploaded file and forget its session data."""
+
+    def post(self, request, *args, **kwargs):
+        """Delete the stored upload (unless a finished import still uses it) and clear the session."""
+        import_data = request.session.pop("import_data", None) or {}
+        request.session.modified = True
+        file_path = import_data.get("file_path")
+        # Only touch files this import flow created, and never one an import history points to.
+        if (
+            file_path
+            and file_path.startswith("imports/")
+            and ".." not in file_path
+            and not ImportHistory.objects.filter(imported_file_path=file_path).exists()
+        ):
+            try:
+                if default_storage.exists(file_path):
+                    default_storage.delete(file_path)
+            except Exception:  # pylint: disable=broad-exception-caught
+                logger.exception(
+                    "Could not delete unfinished import file %s", file_path
+                )
+        return HttpResponse(status=204)
+
+
+@method_decorator(
+    permission_required_or_denied("core.can_view_horilla_import"),
+    name="dispatch",
+)
 class UpdateFieldStatusView(LoginRequiredMixin, View):
     """HTMX view to update field mapping status"""
 
@@ -147,15 +176,21 @@ class UpdateFieldStatusView(LoginRequiredMixin, View):
         file_header = request.POST.get(f"file_header_{field_name}")
 
         if file_header:
+            # Choosing the same column the system would have guessed is still "Auto Mapped".
+            guess = request.session.get("import_data", {}).get("auto_mappings", {})
+            is_auto = guess.get(field_name) == file_header
             return render(
                 request,
-                "common/message_fragment.html",
-                {"message": _("Mapped"), "variant": "success_badge"},
+                "import/_map_badge.html",
+                {
+                    "message": _("Auto Mapped") if is_auto else _("Mapped"),
+                    "mapped": True,
+                },
             )
         return render(
             request,
-            "common/message_fragment.html",
-            {"message": _("Not Mapped"), "variant": "badge"},
+            "import/_map_badge.html",
+            {"message": _("Not Mapped"), "mapped": False},
         )
 
 
@@ -273,11 +308,23 @@ class UpdateValueMappingStatusView(LoginRequiredMixin, View):
             f"choice_mapping_{field_name}_{slug_value}"
         ) or request.POST.get(f"fk_mapping_{field_name}_{slug_value}")
 
-        if not all([field_name, slug_value, value]):
+        if not all([field_name, slug_value]):
             return render(
                 request,
                 "common/message_fragment.html",
                 {"message": _("Error: Missing parameters"), "variant": "badge"},
+            )
+
+        if not value:
+            # The user cleared the choice: forget any saved mapping and show it as unmapped.
+            for key in ("choice_mappings", "fk_mappings"):
+                import_data.get(key, {}).get(field_name, {}).pop(slug_value, None)
+            request.session["import_data"] = import_data
+            request.session.modified = True
+            return render(
+                request,
+                "import/_map_badge.html",
+                {"message": _("Not Mapped"), "mapped": False},
             )
 
         try:
@@ -318,8 +365,8 @@ class UpdateValueMappingStatusView(LoginRequiredMixin, View):
 
             return render(
                 request,
-                "common/message_fragment.html",
-                {"message": _("Mapped"), "variant": "success_badge"},
+                "import/_map_badge.html",
+                {"message": _("Mapped"), "mapped": True},
             )
         except Exception as e:
             tb = traceback.format_exc()

@@ -212,15 +212,25 @@ class ImportStep1View(View):
                             "model_fields": model_fields,
                             "module": module,
                             "app_label": app_label,
-                            "auto_mappings": existing_import_data.get(
-                                "auto_mappings", {}
+                            # Once step 2 was submitted, the saved mappings are the user's final
+                            # choice (a field they cleared is missing from them), so the automatic
+                            # guesses must not fill it again.
+                            "auto_mappings": (
+                                existing_import_data["field_mappings"]
+                                if "field_mappings" in existing_import_data
+                                else existing_import_data.get("auto_mappings", {})
                             ),
+                            "auto_guess": existing_import_data.get("auto_mappings", {}),
                             "auto_choice_mappings": existing_import_data.get(
                                 "auto_choice_mappings", {}
                             ),
                             "auto_fk_mappings": existing_import_data.get(
                                 "auto_fk_mappings", {}
                             ),
+                            "choice_mappings": existing_import_data.get(
+                                "choice_mappings", {}
+                            ),
+                            "fk_mappings": existing_import_data.get("fk_mappings", {}),
                             "replace_values": existing_import_data.get(
                                 "replace_values", {}
                             ),
@@ -273,6 +283,39 @@ class ImportStep1View(View):
             # Parse file
             headers = self.get_file_headers(file_path)
             sample_data = self.get_sample_data(file_path)
+            if not sample_data:
+                default_storage.delete(file_path)
+                request.session.pop("import_data", None)
+                if single_import:
+                    try:
+                        model = apps.get_model(
+                            restricted_app_label, restricted_model_name
+                        )
+                        modules = [
+                            {
+                                "name": model.__name__,
+                                "label": model._meta.verbose_name,
+                                "app_label": model._meta.app_label,
+                                "module": model.__module__,
+                            }
+                        ]
+                    except LookupError:
+                        modules = []
+                else:
+                    modules = self._get_permitted_modules(request)
+                return render(
+                    request,
+                    "import/import_data.html",
+                    {
+                        "modules": modules,
+                        "file_error": _(
+                            "The uploaded file has no data rows. Add at least one row below the header and upload it again."
+                        ),
+                        "single_import": single_import,
+                        "selected_module": module,
+                        "selected_import_name": import_name,
+                    },
+                )
             unique_values = self.get_unique_file_values(file_path, headers)
 
             # Store headers, sample data, and unique values in session

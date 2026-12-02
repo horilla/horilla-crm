@@ -7,6 +7,7 @@ files into Horilla models. Submodules:
 
 # First party imports (Horilla)
 from horilla.contrib.core.views.import_data.aux_views import (
+    DiscardImportView,
     DownloadErrorFileView,
     DownloadImportedFileView,
     DownloadTemplateModalView,
@@ -41,6 +42,7 @@ __all__ = [
     "ImportStep3View",
     "ImportStep4View",
     "GetModelFieldsView",
+    "DiscardImportView",
     "UpdateFieldStatusView",
     "GetUniqueValuesView",
     "UpdateValueMappingStatusView",

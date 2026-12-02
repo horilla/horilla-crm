@@ -8,7 +8,6 @@ import traceback
 from horilla.apps import apps
 from horilla.db.models import CharField, EmailField, ForeignKey, URLField
 from horilla.shortcuts import redirect, render
-from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.decorators import method_decorator, permission_required_or_denied
 from horilla.utils.text import slugify
 from horilla.utils.translation import gettext_lazy as _
@@ -68,9 +67,14 @@ class ImportStep2View(View):
         choice_mappings = import_data.get("choice_mappings", {})
         fk_mappings = import_data.get("fk_mappings", {})
 
-        # Merge auto mappings with manual mappings
-        current_mappings = auto_mappings.copy()
-        current_mappings.update(field_mappings)
+        # Once step 2 has been submitted, the saved mappings are the user's final choice:
+        # a field they cleared is simply missing from them, so the automatic guesses must
+        # not fill it again. Before that, start from the automatic guesses.
+        if "field_mappings" in import_data:
+            current_mappings = dict(field_mappings)
+        else:
+            current_mappings = auto_mappings.copy()
+            current_mappings.update(field_mappings)
 
         return render(
             request,
@@ -82,6 +86,9 @@ class ImportStep2View(View):
                 "module": module,
                 "app_label": app_label,
                 "auto_mappings": current_mappings,
+                # The original automatic guesses, to tell "Auto Mapped" from a column the
+                # user picked by hand.
+                "auto_guess": auto_mappings,
                 "auto_choice_mappings": auto_choice_mappings,
                 "auto_fk_mappings": auto_fk_mappings,
                 "replace_values": replace_values,
@@ -429,67 +436,6 @@ class ImportStep2View(View):
                             }
                         )
 
-                elif (
-                    field_type in TABLE_FALLBACK_FIELD_TYPES[:2]
-                ):  # [CharField, TextField]
-                    sample_values = [
-                        v for v in file_values[:10] if v and str(v).strip()
-                    ]
-
-                    date_count = sum(
-                        1 for val in sample_values if self.is_valid_date_format(val)
-                    )
-                    email_count = sum(
-                        1 for val in sample_values if self.is_valid_email(val)
-                    )
-                    number_count = sum(
-                        1
-                        for val in sample_values
-                        if self.is_valid_number(val, "FloatField")
-                    )
-
-                    total_samples = len(sample_values)
-                    if total_samples > 0:
-                        if date_count / total_samples >= 0.8:
-                            if field_name not in validation_errors:
-                                validation_errors[field_name] = []
-                            validation_errors[field_name].append(
-                                _(
-                                    "Error: '%(field)s' is a TEXT field, but file column '%(column)s' appears to contain DATES. Consider mapping to a DateField instead."
-                                )
-                                % {
-                                    "field": field["verbose_name"],
-                                    "column": file_header,
-                                }
-                            )
-
-                        # If 80% or more values look like emails
-                        elif email_count / total_samples >= 0.8:
-                            if field_name not in validation_errors:
-                                validation_errors[field_name] = []
-                            validation_errors[field_name].append(
-                                _(
-                                    "Error: '%(field)s' is a TEXT field, but file column '%(column)s' appears to contain EMAIL addresses. Consider mapping to an EmailField instead."
-                                )
-                                % {
-                                    "field": field["verbose_name"],
-                                    "column": file_header,
-                                }
-                            )
-
-                        elif number_count / total_samples >= 0.8:
-                            if field_name not in validation_errors:
-                                validation_errors[field_name] = []
-                            validation_errors[field_name].append(
-                                _(
-                                    "Error: '%(field)s' is a TEXT field, but file column '%(column)s' appears to contain NUMBERS. Consider mapping to a numeric field instead."
-                                )
-                                % {
-                                    "field": field["verbose_name"],
-                                    "column": file_header,
-                                }
-                            )
-
             # Validate required fields are mapped
             for field in model_fields:
                 if field["required"]:
@@ -511,7 +457,11 @@ class ImportStep2View(View):
                         )
                         continue
 
-            if validation_errors:
+            # "Skip errors" lets the user continue without fixing every value
+            # mapping; rows with unmapped values fail at import time and are
+            # listed in the import error file instead.
+            skip_errors = request.POST.get("skip_errors") == "1"
+            if validation_errors and not skip_errors:
                 return render(
                     request,
                     "import/import_step2.html",
@@ -522,6 +472,7 @@ class ImportStep2View(View):
                         "module": module,
                         "app_label": app_label,
                         "auto_mappings": field_mappings,
+                        "auto_guess": import_data.get("auto_mappings", {}),
                         "auto_choice_mappings": import_data.get(
                             "auto_choice_mappings", {}
                         ),
@@ -530,6 +481,16 @@ class ImportStep2View(View):
                         "choice_mappings": choice_mappings,
                         "fk_mappings": fk_mappings,
                         "validation_errors": validation_errors,
+                        # Open the first field with an error as the page is built, so the
+                        # card is there on first paint instead of popping in afterwards.
+                        "open_field": next(
+                            (
+                                f["name"]
+                                for f in model_fields
+                                if f["name"] in validation_errors
+                            ),
+                            "",
+                        ),
                         "single_import": single_import,
                         "selected_module": model_name,
                     },

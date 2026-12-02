@@ -48,6 +48,8 @@
     function getText(el) {
         if (!el || !el.getAttribute) return "";
         if (el.getAttribute("data-native-tooltip") === "true") return "";
+        // Rich text toolbar buttons already show Summernote's own tooltip
+        if (el.closest && el.closest(".note-editor")) return "";
         var t = (el.getAttribute("title") || "").trim();
         if (t) return t;
         return (el.getAttribute("aria-label") || "").trim() ||

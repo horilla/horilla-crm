@@ -1,0 +1,185 @@
+{% load i18n static %}
+{% if view_mode == "diagram" %}
+        <div id="flow-diagram-view" class="relative overflow-auto custom-scroll h-[calc(100vh_-_270px)]">
+            <div id="flow-diagram-canvas" class="relative">
+                <svg id="flow-diagram-arrows" class="absolute inset-0 pointer-events-none" style="width: 100%; height: 100%; overflow: visible;">
+                    <defs>
+                        <marker
+                            id="flow-diagram-arrowhead"
+                            viewBox="0 0 8 8"
+                            markerUnits="userSpaceOnUse"
+                            markerWidth="8"
+                            markerHeight="8"
+                            refX="7"
+                            refY="4"
+                            orient="auto"
+                        >
+                            <path d="M0,0 L8,4 L0,8 Z" class="flow-diagram-arrowhead-path" fill="#A8A8A8"></path>
+                        </marker>
+                    </defs>
+                </svg>
+                {% for node in nodes %}
+                    <div
+                        class="flow-diagram-node absolute bg-white rounded-lg [box-shadow:0px_0px_10px_0px_rgb(0_0_0_/_8%)] px-3 py-2 flex items-center gap-2"
+                        style="width: 190px;"
+                        data-node-pk="{{ node.pk }}"
+                        data-is-start="{{ node.is_start|yesno:'1,0' }}"
+                    >
+                        <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-primary-100">
+                            <i class="fa-solid {{ node.get_icon_class }} text-[.65rem] text-primary-600"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1">
+                                <span class="text-xs font-semibold text-color-600 truncate">{{ node.node_key }}</span>
+                                {% if node.is_start %}
+                                    <span class="text-[.55rem] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-primary-600 text-white shrink-0">{% trans "Start" %}</span>
+                                {% endif %}
+                            </div>
+                            <span class="text-[.65rem] text-color-400 truncate block">{{ node.get_node_type_display }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+
+{% else %}
+        <div id="flow-list-view" class="custom-scroll overflow-y-auto h-[calc(100vh_-_270px)] pr-1">
+            <div class="relative flex flex-col gap-2.5">
+                {% if nodes %}
+                    <div class="absolute left-[19px] top-4 bottom-4 w-px bg-dark-50 z-0"></div>
+                {% endif %}
+                {% for node in nodes %}
+                        <div id="flow-node-{{ node.pk }}" class="relative z-10 flex gap-3 rounded-lg transition-colors duration-500">
+                            <div class="w-10 flex justify-center shrink-0">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-primary-100 border-4 border-white">
+                                    <i class="fa-solid {{ node.get_icon_class }} text-xs text-primary-600"></i>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0 bg-white rounded-lg [box-shadow:0px_0px_10px_0px_rgb(0_0_0_/_5%)] hover:[box-shadow:0px_0px_14px_0px_rgb(0_0_0_/_9%)] transition duration-150 mb-1">
+                                <div class="flex items-center gap-3 px-4 py-3">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-[.65rem] font-semibold text-dark-100 shrink-0">{{ node.order }}</span>
+                                            <span class="text-sm font-semibold text-color-600 truncate">{{ node.node_key }}</span>
+                                            {% if node.is_start %}
+                                                <span class="text-[.6rem] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-primary-600 text-white shrink-0">{% trans "Start" %}</span>
+                                            {% elif not node.incoming_edges.all %}
+                                                <span class="flex items-center gap-1 text-[.6rem] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 shrink-0" title="{% trans 'No other node connects to this one' %}">
+                                                    <i class="fa-solid fa-triangle-exclamation"></i> {% trans "Unreachable" %}
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                        <span class="text-xs text-color-400">{{ node.get_node_type_display }}</span>
+                                        {% with summary=node.get_config_summary %}
+                                            {% if summary %}
+                                                <p class="text-xs text-color-600 mt-1 line-clamp-2" title="{{ summary }}">{{ summary }}</p>
+                                            {% endif %}
+                                        {% endwith %}
+                                    </div>
+                                    {% if can_change %}
+                                    <div class="flex gap-3 shrink-0">
+                                        <img
+                                            src="{% static 'assets/icons/edit.svg' %}"
+                                            alt="{% trans 'Edit' %}"
+                                            class="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 transition"
+                                            hx-get="{% url 'whatsapp:whatsapp_bot_rule_node_update_view' pk=node.pk %}"
+                                            hx-target="#modalBox"
+                                            hx-swap="innerHTML"
+                                            onclick="openModal()"
+                                        >
+                                        <img
+                                            src="{% static 'assets/icons/a4.svg' %}"
+                                            alt="{% trans 'Delete' %}"
+                                            class="w-4 h-4 cursor-pointer opacity-70 hover:opacity-100 transition"
+                                            hx-post="{% url 'whatsapp:whatsapp_bot_rule_node_delete_view' pk=node.pk %}"
+                                            hx-target="#modalBox"
+                                            hx-swap="innerHTML"
+                                            hx-vals='{"check_dependencies": "false"}'
+                                            onclick="openModal()"
+                                        >
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="ps-11 pe-4 pb-2.5 flex flex-col gap-1 border-t border-dark-25 pt-2">
+                                    {% for edge in node.incoming_edges.all %}
+                                        <div class="flex items-center gap-2 text-xs text-dark-100">
+                                            <i class="fa-solid fa-arrow-right-to-bracket text-[.65rem]"></i>
+                                            {% trans "from" %}
+                                            <button
+                                                type="button"
+                                                class="flow-goto-node font-medium text-color-600 hover:text-primary-600 hover:underline"
+                                                data-goto-node="flow-node-{{ edge.source_node.pk }}"
+                                            >
+                                                {{ edge.source_node.node_key }}
+                                            </button>
+                                            {% if edge.source_handle %}
+                                                <span class="font-medium px-1.5 py-0.5 rounded bg-dark-25 text-color-600 text-[.7rem]">{{ edge.source_handle }}</span>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                    {% for edge in node.outgoing_edges.all %}
+                                        <div class="flex items-center gap-2 text-xs group">
+                                            <i class="fa-solid fa-arrow-right-long text-dark-100 text-[.65rem]"></i>
+                                            {% if edge.source_handle %}
+                                                <span class="font-medium px-1.5 py-0.5 rounded bg-dark-25 text-color-600 text-[.7rem]">{{ edge.source_handle }}</span>
+                                            {% endif %}
+                                            <button
+                                                type="button"
+                                                class="flow-goto-node text-color-600 font-medium hover:text-primary-600 hover:underline"
+                                                data-goto-node="flow-node-{{ edge.target_node.pk }}"
+                                            >
+                                                {{ edge.target_node.node_key }}
+                                            </button>
+                                            <span class="flex-1"></span>
+                                            {% if can_change %}
+                                            <img
+                                                src="{% static 'assets/icons/edit.svg' %}"
+                                                alt="{% trans 'Edit' %}"
+                                                class="w-3 h-3 cursor-pointer opacity-0 group-hover:opacity-70 hover:!opacity-100 transition"
+                                                hx-get="{% url 'whatsapp:whatsapp_bot_rule_edge_update_view' pk=edge.pk %}"
+                                                hx-target="#modalBox"
+                                                hx-swap="innerHTML"
+                                                onclick="openModal()"
+                                            >
+                                            <img
+                                                src="{% static 'assets/icons/a4.svg' %}"
+                                                alt="{% trans 'Delete' %}"
+                                                class="w-3 h-3 cursor-pointer opacity-0 group-hover:opacity-70 hover:!opacity-100 transition"
+                                                hx-post="{% url 'whatsapp:whatsapp_bot_rule_edge_delete_view' pk=edge.pk %}"
+                                                hx-target="#modalBox"
+                                                hx-swap="innerHTML"
+                                                hx-vals='{"check_dependencies": "false"}'
+                                                onclick="openModal()"
+                                            >
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                    {% if can_change %}
+                                    <button
+                                        class="w-fit text-[.7rem] text-primary-600 hover:text-primary-800 flex items-center gap-1"
+                                        hx-get="{% url 'whatsapp:whatsapp_bot_rule_edge_create_view' %}?flow={{ flow.pk }}&source_node={{ node.pk }}"
+                                        hx-target="#modalBox"
+                                        hx-swap="innerHTML"
+                                        onclick="openModal()"
+                                    >
+                                        <i class="fa-solid fa-plus text-[.6rem]"></i> {% trans "Connect" %}
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                {% empty %}
+                    <div class="bg-white rounded-lg [box-shadow:0px_0px_10px_0px_rgb(0_0_0_/_5%)] px-4 py-10 text-center">
+                        <i class="fa-solid fa-diagram-project text-2xl text-dark-50 mb-2"></i>
+                        <p class="text-sm text-color-400">{% if can_change %}{% trans "No nodes yet. Add one to start building this rule." %}{% else %}{% trans "No nodes yet." %}{% endif %}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+{% endif %}
+        {{ diagram_data|json_script:"flow-diagram-data" }}
+
+        <script src="{% static 'whatsapp/assets/js/bot_rule_builder.js' %}"></script>

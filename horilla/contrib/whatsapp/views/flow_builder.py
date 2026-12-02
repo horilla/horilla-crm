@@ -164,9 +164,9 @@ class WhatsAppBotRuleListView(LoginRequiredMixin, HorillaListView):
 
     @cached_property
     def col_attrs(self):
-        """Make the name column open the flow builder."""
+        """Make the name column open the flow builder (read-only without change)."""
         attrs = {}
-        if self.request.user.has_perm("whatsapp.change_whatsappbotrule"):
+        if self.request.user.has_perm("whatsapp.view_whatsappbotrule"):
             attrs = {
                 "onclick": "window.location.href='{get_builder_url}'",
                 "style": "cursor:pointer",
@@ -186,8 +186,16 @@ class WhatsAppBotRuleFormView(LoginRequiredMixin, HorillaSingleFormView):
     full_width_fields = ["description"]
     hidden_fields = ["version"]
     modal_height = False
-    # After creating a rule, open its builder (the rule's detail screen).
-    detail_url_name = "whatsapp:whatsapp_bot_rule_builder_view"
+
+    @property
+    def detail_url_name(self):
+        """
+        After creating a rule, open its builder (the rule's detail screen), for
+        a user who may view rules.
+        """
+        if self.request.user.has_perm("whatsapp.view_whatsappbotrule"):
+            return "whatsapp:whatsapp_bot_rule_builder_view"
+        return None
 
     @cached_property
     def form_url(self):
@@ -226,20 +234,154 @@ class WhatsAppBotRuleDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 
 @method_decorator(
-    permission_required_or_denied(["whatsapp.change_whatsappbotrule"]),
+    permission_required_or_denied(["whatsapp.view_whatsappbotrule"]),
     name="dispatch",
 )
-class WhatsAppBotRuleBuilderView(LoginRequiredMixin, View):
+class WhatsAppBotRuleBuilderView(LoginRequiredMixin, HorillaView):
     """
-    Server-rendered node/edge editor for one Bot Rule: an ordered list of
-    nodes, each editable via a modal form, plus a simple edge editor
-    connecting nodes' outgoing branches to their next node.
+    Page shell for one Bot Rule's builder: the Horilla navbar (with the
+    List / Diagram layout switch) plus the node editor loaded below it.
     """
 
     template_name = "whatsapp_bot_rule/whatsapp_bot_rule_builder.html"
+    view_id = "whatsapp-bot-rule-builder"
+    default_layout = "nodes"
+
+    @cached_property
+    def _content_url(self):
+        return reverse_lazy(
+            "whatsapp:whatsapp_bot_rule_builder_content_view",
+            kwargs={"pk": self.kwargs["pk"]},
+        )
+
+    @property
+    def nav_url(self):
+        """Navbar URL for this rule."""
+        return reverse_lazy(
+            "whatsapp:whatsapp_bot_rule_builder_navbar_view",
+            kwargs={"pk": self.kwargs["pk"]},
+        )
+
+    @property
+    def custom_layouts(self):
+        """Nodes and Diagram layouts, both served by the same content view."""
+        return {
+            "nodes": {"url": self._content_url},
+            "diagram": {"url": self._content_url},
+        }
+
+
+@method_decorator(htmx_required, name="dispatch")
+@method_decorator(
+    permission_required_or_denied(["whatsapp.view_whatsappbotrule"]),
+    name="dispatch",
+)
+class WhatsAppBotRuleBuilderNavbar(LoginRequiredMixin, HorillaNavView):
+    """Navbar for the Bot Rule builder: back button, title, layout switch, Add Node."""
+
+    nav_width = False
+    all_view_types = False
+    filter_option = False
+    search_option = False
+    reload_option = False
+    border_enabled = False
+    navbar_indication = True
+    default_layout = "nodes"
+
+    @cached_property
+    def flow(self):
+        """The Bot Rule being built."""
+        return get_object_or_404(WhatsAppBotRule, pk=self.kwargs["pk"])
+
+    @property
+    def nav_title(self):
+        """Rule name as the title."""
+        return self.flow.name
+
+    @property
+    def nav_description(self):
+        """Subtitle under the title."""
+        return _("Bot Rule Builder")
+
+    @property
+    def main_url(self):
+        """The builder page, which the layout switch reloads."""
+        return reverse_lazy(
+            "whatsapp:whatsapp_bot_rule_builder_view", kwargs={"pk": self.flow.pk}
+        )
+
+    @property
+    def search_url(self):
+        """Not used (no search box); kept so the navbar has a target."""
+        return self.main_url
+
+    @property
+    def custom_layouts(self):
+        """Nodes and Diagram layouts (there is no plain table list)."""
+        return {
+            "nodes": {
+                "url": self.main_url,
+                "icon": "assets/icons/timeline.svg",
+                "icon_width": 18,
+                "label": _("Nodes"),
+            },
+            "diagram": {
+                "url": self.main_url,
+                "icon": "assets/icons/hierarchy.svg",
+                "label": _("Diagram"),
+            },
+        }
+
+    def get_all_layouts(self, context):
+        """Drop the built-in List: the node editor is not a table list."""
+        return [
+            layout
+            for layout in super().get_all_layouts(context)
+            if layout["key"] != "list"
+        ]
+
+    def get_navbar_indication_attrs(self):
+        """Back to the Bot Rules list."""
+        return {
+            "title": _("Back"),
+            "hx-get": reverse_lazy("whatsapp:whatsapp_bot_rule_view"),
+            "hx-target": "#mainContent",
+            "hx-swap": "outerHTML",
+            "hx-push-url": "true",
+            "hx-select": "#mainContent",
+        }
+
+    @cached_property
+    def new_button(self):
+        """Add Node button, for a user who may change the rule."""
+        if not self.request.user.has_perm("whatsapp.change_whatsappbotrule"):
+            return None
+        return {
+            "title": _("Add Node"),
+            # The navbar appends "?<current query>" to this URL, so it ends with
+            # "&" to keep the query string valid (flow=1&layout=nodes).
+            "url": f"{reverse_lazy('whatsapp:whatsapp_bot_rule_node_create_view')}?flow={self.flow.pk}&",
+            "target": "#modalBox",
+            "onclick": "openModal();",
+            "attrs": {"id": "whatsapp-bot-rule-node-create"},
+        }
+
+
+@method_decorator(htmx_required, name="dispatch")
+@method_decorator(
+    permission_required_or_denied(["whatsapp.view_whatsappbotrule"]),
+    name="dispatch",
+)
+class WhatsAppBotRuleBuilderContentView(LoginRequiredMixin, View):
+    """
+    The node editor for one Bot Rule, as a list of nodes or a diagram
+    (``?layout=diagram``).
+    """
+
+    template_name = "whatsapp_bot_rule/whatsapp_bot_rule_builder_content.html"
 
     def get(self, request, pk):
-        """The builder page for one bot rule."""
+        """The editor content for one bot rule."""
         flow = get_object_or_404(WhatsAppBotRule, pk=pk)
         nodes = flow.nodes.prefetch_related(
             models.Prefetch(
@@ -252,7 +394,7 @@ class WhatsAppBotRuleBuilderView(LoginRequiredMixin, View):
             ),
         )
         nodes = list(nodes)
-        view_mode = "diagram" if request.GET.get("view") == "diagram" else "list"
+        view_mode = "diagram" if request.GET.get("layout") == "diagram" else "nodes"
         return render(
             request,
             self.template_name,
@@ -261,6 +403,8 @@ class WhatsAppBotRuleBuilderView(LoginRequiredMixin, View):
                 "nodes": nodes,
                 "diagram_data": self._diagram_data(nodes),
                 "view_mode": view_mode,
+                # Viewing the builder needs view access; changing it needs change.
+                "can_change": request.user.has_perm("whatsapp.change_whatsappbotrule"),
             },
         )
 
@@ -288,6 +432,9 @@ class WhatsAppBotRuleBuilderView(LoginRequiredMixin, View):
 class WhatsAppBotRuleNodeFormView(LoginRequiredMixin, HorillaSingleFormView):
     """Create and update form view for a single Bot Rule node."""
 
+    # Nodes and edges are part of the rule: changing the rule is all it takes to
+    # add, edit or remove them, with no permission of their own.
+    permission_required = ["whatsapp.change_whatsappbotrule"]
     model = WhatsAppBotRuleNode
     form_class = WhatsAppBotRuleNodeForm
     form_title = _("Flow Node")
@@ -724,7 +871,9 @@ class WhatsAppFieldMappingOptionsView(LoginRequiredMixin, View):
 
     def _render_choice_widget(self, choices, builder, row_id, existing_value=""):
         name, field_id = self._value_widget_name_id(builder, row_id)
-        options_html = mark_safe('<option value="">---------</option>')
+        options_html = mark_safe(
+            '<option value="" data-hide-in-list>---------</option>'
+        )
         for value, label in choices:
             options_html += format_html(
                 '<option value="{}" {}>{}</option>',
@@ -734,9 +883,11 @@ class WhatsAppFieldMappingOptionsView(LoginRequiredMixin, View):
             )
         return format_html(
             '<select name="{}" id="{}" class="kv-value-live '
-            'js-example-basic-single headselect w-full text-sm">{}</select>',
+            'js-example-basic-single headselect w-full text-sm" '
+            'data-placeholder="{}">{}</select>',
             name,
             field_id,
+            _("Select Value"),
             options_html,
         )
 
@@ -971,6 +1122,8 @@ class WhatsAppRuleRemoveRowView(LoginRequiredMixin, View):
 class WhatsAppBotRuleNodeDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete view for a Bot Rule node."""
 
+    # The rule's change permission (checked above) is enough.
+    check_delete_permission = False
     model = WhatsAppBotRuleNode
 
     def get_post_delete_response(self):
@@ -986,6 +1139,9 @@ class WhatsAppBotRuleNodeDeleteView(LoginRequiredMixin, HorillaSingleDeleteView)
 class WhatsAppBotRuleEdgeFormView(LoginRequiredMixin, HorillaSingleFormView):
     """Create and update form view for a single Bot Rule edge."""
 
+    # Nodes and edges are part of the rule: changing the rule is all it takes to
+    # add, edit or remove them, with no permission of their own.
+    permission_required = ["whatsapp.change_whatsappbotrule"]
     model = WhatsAppBotRuleEdge
     form_class = WhatsAppBotRuleEdgeForm
     form_title = _("Flow Edge")
@@ -1038,6 +1194,8 @@ class WhatsAppBotRuleEdgeFormView(LoginRequiredMixin, HorillaSingleFormView):
 class WhatsAppBotRuleEdgeDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete view for a Bot Rule edge."""
 
+    # The rule's change permission (checked above) is enough.
+    check_delete_permission = False
     model = WhatsAppBotRuleEdge
 
     def get_post_delete_response(self):

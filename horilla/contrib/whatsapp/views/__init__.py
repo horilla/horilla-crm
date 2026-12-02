@@ -36,6 +36,8 @@ from .flow import (
     WhatsAppFlowView,
 )
 from .flow_builder import (
+    WhatsAppBotRuleBuilderContentView,
+    WhatsAppBotRuleBuilderNavbar,
     WhatsAppBotRuleBuilderView,
     WhatsAppBotRuleDeleteView,
     WhatsAppBotRuleEdgeDeleteView,
@@ -64,6 +66,8 @@ __all__ = [
     "WhatsAppAccountNavbar",
     "WhatsAppAccountTestConnectionView",
     "WhatsAppAccountView",
+    "WhatsAppBotRuleBuilderContentView",
+    "WhatsAppBotRuleBuilderNavbar",
     "WhatsAppBotRuleBuilderView",
     "WhatsAppBotRuleDeleteView",
     "WhatsAppBotRuleEdgeDeleteView",

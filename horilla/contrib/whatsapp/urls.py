@@ -188,6 +188,16 @@ urlpatterns = [
         name="whatsapp_bot_rule_builder_view",
     ),
     path(
+        "whatsapp-bot-rule-builder-navbar/<int:pk>/",
+        views.WhatsAppBotRuleBuilderNavbar.as_view(),
+        name="whatsapp_bot_rule_builder_navbar_view",
+    ),
+    path(
+        "whatsapp-bot-rule-builder-content/<int:pk>/",
+        views.WhatsAppBotRuleBuilderContentView.as_view(),
+        name="whatsapp_bot_rule_builder_content_view",
+    ),
+    path(
         "whatsapp-bot-rule-node-create/",
         views.WhatsAppBotRuleNodeFormView.as_view(),
         name="whatsapp_bot_rule_node_create_view",

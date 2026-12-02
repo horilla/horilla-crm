@@ -6,8 +6,8 @@
         width="400"
         class="max-w-full h-auto mx-auto"
     >
-    <h2 class="error-title">{% trans "Security Check Failed" %}</h2>
-    <p class="error-description pb-3">
+    <h2 class="text-2xl font-semibold">{% trans "Security Check Failed" %}</h2>
+    <p class="text-base text-gray-500 mb-5 max-w-xl">
         {% if message %}{{ message }}{% else %}
             {% trans "We could not verify this request. Refresh the page and submit again." %}
         {% endif %}

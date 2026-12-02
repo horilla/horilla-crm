@@ -4,6 +4,8 @@
 import json
 from functools import cached_property
 
+from django.utils.safestring import mark_safe
+
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 
@@ -129,7 +131,9 @@ class MatchingRuleFormView(LoginRequiredMixin, HorillaSingleFormView):
     full_width_fields = ["description"]
     condition_fields = ["field_name", "matching_method", "match_blank_fields"]
     condition_model = MatchingRuleCriteria
-    condition_field_title = _("Matching Criteria")
+    condition_field_title = mark_safe(
+        f'{_("Matching Criteria")} <span class="text-red-500">*</span>'
+    )
     condition_related_name = "criteria"
     condition_order_by = ["order", "created_at"]
     content_type_field = "content_type"  # Enable automatic model_name extraction
@@ -168,10 +172,12 @@ class MatchingRuleDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
+    # Only the Duplicate Rule form calls this (when its Module changes), so it is
+    # guarded by the duplicate rule permissions, not the matching rule ones.
     permission_required_or_denied(
         [
-            "duplicates.add_matchingrule",
-            "duplicates.change_matchingrule",
+            "duplicates.add_duplicaterule",
+            "duplicates.change_duplicaterule",
         ]
     ),
     name="dispatch",
@@ -188,14 +194,14 @@ class MatchingRuleCriteriaFieldChoicesView(LoginRequiredMixin, View):
 
         if not content_type_id:
             return HttpResponse(
-                '<select name="matching_rule" id="id_matching_rule" class="js-example-basic-single headselect w-full"><option value="">---------</option></select>'
+                '<select name="matching_rule" id="id_matching_rule" class="js-example-basic-single headselect w-full" data-placeholder="Select Matching Rule" required><option value="" data-hide-in-list="">---------</option></select>'
             )
 
         try:
             content_type = HorillaContentType.objects.get(pk=content_type_id)
             matching_rules = MatchingRule.objects.filter(content_type=content_type)
 
-            options = '<option value="">---------</option>'
+            options = '<option value="" data-hide-in-list="">---------</option>'
             for rule in matching_rules:
                 options += (
                     f'<option value="{escape(str(rule.pk))}">'
@@ -206,9 +212,10 @@ class MatchingRuleCriteriaFieldChoicesView(LoginRequiredMixin, View):
             select_html = (
                 '<select name="matching_rule" id="id_matching_rule" '
                 'class="js-example-basic-single headselect w-full" '
+                'data-placeholder="Select Matching Rule" required '
                 "hx-on::load=\"if(window.jQuery){var $el=jQuery(this);try{if($el.data('select2')){$el.select2('destroy');}}catch(e){} "
                 "var next=$el.next(); if(next && next.hasClass && next.hasClass('select2')){next.remove();} "
-                'if(jQuery.fn.select2){$el.select2();}}">'
+                'if(jQuery.fn.select2){$el.select2({placeholder:$el.attr(&quot;data-placeholder&quot;)});}}">'
                 f"{options}"
                 "</select>"
             )
@@ -263,7 +270,7 @@ class MatchingRuleCriteriaFieldChoicesView(LoginRequiredMixin, View):
                 next.remove();
                 }
                 if (jQuery.fn.select2) {
-                $el.select2();
+                $el.select2({ placeholder: $el.data('placeholder') || undefined });
                 }
             }
             rebuildSelect2('#id_matching_rule');
@@ -275,5 +282,5 @@ class MatchingRuleCriteriaFieldChoicesView(LoginRequiredMixin, View):
             return HttpResponse(select_html + oob_container + reinit_script)
         except HorillaContentType.DoesNotExist:
             return HttpResponse(
-                '<select name="matching_rule" id="id_matching_rule" class="js-example-basic-single headselect"><option value="">---------</option></select>'
+                '<select name="matching_rule" id="id_matching_rule" class="js-example-basic-single headselect w-full" data-placeholder="Select Matching Rule" required><option value="" data-hide-in-list="">---------</option></select>'
             )

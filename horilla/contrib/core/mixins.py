@@ -14,6 +14,9 @@ from calendar import monthcalendar
 # Standard library imports
 from datetime import datetime, timedelta
 
+# Third-party imports (Django)
+from django import forms
+
 # First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.utils.middlewares import get_active_company
@@ -421,6 +424,12 @@ class OwnerQuerysetMixin:
         if company:
             allowed_users = allowed_users.filter(company=company)
 
+        # Single-step forms set ``hidden_fields`` to a list of names; on other
+        # forms it is still Django's ``BaseForm.hidden_fields`` method.
+        hidden_field_names = getattr(self, "hidden_fields", None)
+        if not isinstance(hidden_field_names, (list, tuple, set, frozenset)):
+            hidden_field_names = []
+
         for field_name, field in self.fields.items():
             try:
                 model_field = self._meta.model._meta.get_field(field_name)
@@ -429,6 +438,10 @@ class OwnerQuerysetMixin:
 
             if model_field.is_relation and model_field.related_model == User:
                 field.queryset = allowed_users
+                if field_name in hidden_field_names:
+                    # A hidden user field (e.g. the owner) is filled in with the
+                    # current user, who may be outside the active company.
+                    field.queryset = field.queryset | User.objects.filter(pk=user.pk)
             elif model_field.is_relation and hasattr(
                 model_field.related_model, "company"
             ):
@@ -440,6 +453,21 @@ class OwnerQuerysetMixin:
                             company=company
                         )
                     field.queryset = queryset
+
+        # Prefill the owner field(s) with the current user when creating.
+        if not is_edit and not getattr(self, "is_bound", False):
+            for owner_name in getattr(model, "OWNER_FIELDS", None) or []:
+                field = self.fields.get(owner_name)
+                if field is None or not hasattr(field, "queryset"):
+                    continue
+                if self.initial.get(owner_name) or field.initial:
+                    continue
+                if field.queryset.filter(pk=user.pk).exists():
+                    # A multi-value owner field (several owners) takes a list; a
+                    # single id there breaks widgets that render a list of values,
+                    # such as the hidden input used when the field is not shown.
+                    is_multiple = isinstance(field, forms.ModelMultipleChoiceField)
+                    self.initial[owner_name] = [user.pk] if is_multiple else user.pk
 
 
 class OwnerFiltersetMixin:

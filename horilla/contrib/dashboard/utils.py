@@ -13,9 +13,10 @@ from django.core.paginator import Paginator
 from django.utils.encoding import force_str
 from django.utils.http import urlencode
 
+from horilla.contrib.generics.views.helpers.queryset_utils import get_viewable_queryset
 from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.contrib.utils.middlewares import _thread_local
-from horilla.db.models import Count, Q, Sum
+from horilla.db.models import Count, Sum
 
 # First party imports (Horilla)
 from horilla.utils import timezone
@@ -568,16 +569,11 @@ class DefaultDashboardGenerator:
             if hasattr(model_class, "company") and self.company:
                 queryset = queryset.filter(company=self.company)
 
-            if hasattr(model_class, "OWNER_FIELDS"):
-                owner_fields = model_class.OWNER_FIELDS
-                if owner_fields and len(owner_fields) > 0:
-                    q_objects = Q()
-                    for field_name in owner_fields:
-                        if hasattr(model_class, field_name):
-                            q_objects |= Q(**{field_name: self.user})
-
-                    if q_objects:
-                        queryset = queryset.filter(q_objects)
+            # Same rule as the list views: the user's own records, those of the
+            # users under them in the role hierarchy, and records shared with them.
+            queryset = queryset.filter(
+                pk__in=get_viewable_queryset(self.user, model_class).values("pk")
+            )
 
             queryset = self.apply_date_range_filter(queryset, model_class)
             return queryset
@@ -964,3 +960,63 @@ def annotate_component_virtual_fields(queryset, model, component):
             columns = []
     names.extend(columns or [])
     return annotate_virtual_fields(queryset, model, [name for name in names if name])
+
+
+def user_can_change_dashboard(user, dashboard):
+    """
+    Whether ``user`` may change ``dashboard`` and so its components: the
+    ``change_dashboard`` permission for any dashboard, ``change_own_dashboard`` for
+    dashboards they own. Components have no permissions of their own.
+    """
+    return user.has_perm("dashboard.change_dashboard") or (
+        user.has_perm("dashboard.change_own_dashboard")
+        and dashboard.dashboard_owner == user
+    )
+
+
+def user_can_add_component(user, dashboard):
+    """
+    Whether ``user`` may add a component to ``dashboard``: the ``add_dashboard``
+    permission for any dashboard, ``add_own_dashboard`` for dashboards they own.
+    """
+    return user.has_perm("dashboard.add_dashboard") or (
+        user.has_perm("dashboard.add_own_dashboard")
+        and dashboard.dashboard_owner == user
+    )
+
+
+def user_can_delete_dashboard(user, dashboard):
+    """
+    Whether ``user`` may delete ``dashboard`` or one of its components:
+    ``delete_dashboard`` for any dashboard, ``delete_own_dashboard`` for dashboards
+    they own.
+    """
+    return user.has_perm("dashboard.delete_dashboard") or (
+        user.has_perm("dashboard.delete_own_dashboard")
+        and dashboard.dashboard_owner == user
+    )
+
+
+# Any of these makes the row actions column of a list worth showing; each action is
+# still checked per row in the actions templates.
+DASHBOARD_ACTION_PERMS = [
+    "dashboard.change_dashboard",
+    "dashboard.change_own_dashboard",
+    "dashboard.delete_dashboard",
+    "dashboard.delete_own_dashboard",
+]
+DASHBOARD_FOLDER_ACTION_PERMS = [
+    "dashboard.change_dashboardfolder",
+    "dashboard.change_own_dashboardfolder",
+    "dashboard.delete_dashboardfolder",
+    "dashboard.delete_own_dashboardfolder",
+]
+
+# The component form (add and edit) loads its field choices and preview from helper
+# views; they are open to whoever may add to or change a dashboard.
+DASHBOARD_COMPONENT_FORM_PERMS = [
+    "dashboard.add_dashboard",
+    "dashboard.add_own_dashboard",
+    "dashboard.change_dashboard",
+    "dashboard.change_own_dashboard",
+]

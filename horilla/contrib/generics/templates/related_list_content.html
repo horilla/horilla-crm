@@ -19,10 +19,10 @@
                     hx-target="#{{ related_list.name|sanitize_id }}-content"
                     hx-swap="outerHTML"
                     hx-select="#{{ related_list.name|sanitize_id }}-content"
-                    title="{% trans 'Reload' %}"
+                    title="{% trans 'Refresh' %}"
                     class="bg-[#f3f4f6] w-7 h-7 flex items-center justify-center rounded transition duration-300 cursor-pointer"
                 >
-                    <img src="{% static 'assets/icons/l5.svg' %}" alt="{% trans 'Reload' %}" width="17">
+                    <img src="{% static 'assets/icons/l5.svg' %}" alt="{% trans 'Refresh' %}" width="17">
                 </button>
 
                 {% if can_add_column or related_list.dropdown_actions %}

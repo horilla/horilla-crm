@@ -2,6 +2,7 @@ body.dark {
   color: white;
   background-color: black;
 }
+
 body.dark .bg-\[\#fff\],
 body.dark .dropdown-content a:hover,
 body.dark .probar li .bg-\[\#F0F0F0\],
@@ -11,29 +12,40 @@ body.dark .bg-blue-50,
 body.dark .bg-gray-200,
 body.dark .bg-dark-50,
 body.dark .bg-\[\#f8f8f9\],
-body.dark .module-icon,
 body.dark .bg-\[white\],
 body.dark .tabloading,
-body.dark .bg-\[\#f8fafc\]{
+body.dark .bg-\[\#f8fafc\] {
   background-color: black !important;
 }
+
 body.dark .bg-white {
   background-color: rgb(42 42 42) !important;
 }
-body.dark input:checked ~ .peer.bg-gray-200 {
+
+body.dark input:checked~.peer.bg-gray-200 {
   background-color: #E54F38 !important;
 }
+
 body.dark input,
 body.dark textarea,
 body.dark .select2-container--default .select2-selection--single,
 body.dark .select2-container--default .select2-selection--multiple,
 body.dark .note-toolbar,
-body.dark .note-btn:not(.note-color-btn):not(.note-current-color-button){
+body.dark .note-btn:not(.note-color-btn):not(.note-current-color-button) {
   background-color: black !important;
 }
+
+/* Black glyph icons vanish on dark surfaces; render them white */
+body.dark img[src*="assets/icons/search.svg"],
+body.dark img[src*="assets/icons/attachment.svg"],
+body.dark .notes-composer img[src*="assets/icons/pin.svg"] {
+  filter: brightness(0) invert(1);
+}
+
 body.dark .nav-link .nav-link-icon {
   background-color: white !important;
 }
+
 /* Let the icon follow the link's hover color instead of staying pinned to
    white, so it turns orange in sync with the label text. Must set `color`
    explicitly (not just background-color: currentColor) because the icon is
@@ -42,16 +54,19 @@ body.dark .nav-link:hover:not(.active):not(.bg-primary-600) .nav-link-icon {
   color: var(--menu-arrow-fg, #E54F38) !important;
   background-color: currentColor !important;
 }
+
 /* Same fix for the sub-sidebar's icon span */
 body.dark .sidebar-link:hover:not(.bg-primary-600) .sidebar-link-icon {
   color: var(--menu-arrow-fg, #E54F38) !important;
   background-color: currentColor !important;
 }
+
 /* Label text is also a span, so body.dark span (below) pins it to 80% white
    and blocks the hover color inherited from .nav-link */
 body.dark .nav-link:hover:not(.active):not(.bg-primary-600) .nav-link-label {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark .bg-primary-50,
 body.dark .bg-primary-100,
 body.dark .select2-dropdown,
@@ -64,9 +79,7 @@ body.dark .bg-\[\#e9edf0\],
 body.dark .hover\:bg-primary-100:hover,
 body.dark .has-\[\:checked\]\:bg-primary-100:has(:checked),
 body.dark .bg-blue-100,
-body.dark .panel-default>.panel-heading,
-body.dark .module-card
-{
+body.dark .panel-default>.panel-heading {
   background-color: #2f2f2f !important;
 }
 
@@ -76,59 +89,81 @@ body.dark .select2-container--default .select2-results__option--selected.select2
   background-color: color-mix(in srgb, var(--menu-arrow-fg, #E54F38) 18%, #2f2f2f) !important;
   color: rgb(255 255 255 / 95%) !important;
 }
-body.dark .header{
+
+body.dark .header {
   background: transparent;
 }
+
 body.dark .text-color-600,
-body.dark .text-gray-700{
+body.dark .text-gray-700 {
   color: #ebebeb;
 }
+
 body.dark .nav-link:hover,
 body.dark .hover\:bg-\[\#f3f4f6\]:hover,
 body.dark #tab-campaigns button:hover,
 body.dark .progress li .sec::before,
 body.dark input[type="checkbox"],
 body.dark .swal2-popup.swal2-toast.custom-toast,
-body.dark .panel-default>.panel-heading{
+body.dark .panel-default>.panel-heading {
   background-color: var(--progress-track-bg, #5d5d5d) !important;
 }
+
 /* Editable area uses a plain neutral grey, not the theme-tinted progress
    track variable above — that variable mixes in the tenant's primary
    brand color, which reads as a jarring colored tint when the theme's
    primary isn't a muted orange (e.g. a saturated pink/magenta brand). */
-body.dark .note-editor.note-frame .note-editing-area .note-editable{
+body.dark .note-editor.note-frame .note-editing-area .note-editable {
   background-color: #3f3f3f !important;
 }
-body.dark .note-editor.note-frame.fullscreen{
+
+/* "Aa Format" / "Hide format" while the toolbar is open, and Pin when checked:
+   red outline, not white */
+body.dark #notesFormatBtn[aria-pressed="true"],
+body.dark .notes-composer label input:checked+span {
+  background-color: transparent !important;
+  border-color: #E54F38 !important;
+  color: #E54F38 !important;
+}
+
+body.dark #notesFormatBtn[aria-pressed="true"] span {
+  color: inherit !important;
+}
+
+body.dark .note-editor.note-frame.fullscreen {
   background-color: #3f3f3f;
 }
+
 /* Dropdown item hover (layout + actions) – match detail view: black in dark */
 body.dark .hover\:bg-gray-50:hover {
   background-color: black !important;
 }
+
 body.dark h1,
 body.dark .member-header,
 body.dark .probar li div,
 body.dark .list-disc,
 body.dark .border-\[\#dddddd\],
 body.dark .swal2-popup.swal2-toast.custom-toast .swal2-title,
-body.dark .module-description ,
-body.dark .module-name,
+body.dark .version-info-card .text-gray-500,
 body.dark .text-\[\#756f6fd1\],
-body.dark .text-gray-900{
+body.dark .text-gray-900 {
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark h3,
 body.dark .text-\[\#3d3d3d\] {
   color: rgb(255 255 255 / 90%) !important;
 }
+
 body.dark p,
 body.dark .swal2-html-container,
 body.dark .member-footer div.name,
 body.dark .text-dark-200,
 body.dark .bg-primary-200 {
-  color: rgb(255 255 255 / 80%) !important;
+  color: rgb(255 255 255 / 80%);
 }
+
 body.dark .border-r,
 body.dark .border-b,
 body.dark .border-t,
@@ -137,10 +172,7 @@ body.dark .dropdown-content,
 body.dark .select2-container--default .select2-selection--single,
 body.dark .border-\[\#efefef\],
 body.dark .select2-dropdown,
-body.dark
-  .select2-container--default
-  .select2-search--dropdown
-  .select2-search__field,
+body.dark .select2-container--default .select2-search--dropdown .select2-search__field,
 body.dark .border-\[2px\],
 body.dark .border-primary-400,
 body.dark .select2-container--default .select2-selection--multiple,
@@ -153,34 +185,39 @@ body.dark .border-\[\#dddddd\],
 body.dark button,
 body.dark .note-toolbar,
 body.dark .border-\[\#e9e9e9\],
-body.dark .panel-default>.panel-heading,
-body.dark .module-card{
+body.dark .panel-default>.panel-heading {
   border-color: #565656 !important;
 }
+
 body.dark .border::placeholder {
   color: #b5b5b5 !important;
 }
+
 body.dark {
   --list-border-color: #565656;
   --list-border-color-strong: #565656;
 }
+
 body.dark #settings-sidebar a,
 body.dark span,
 body.dark button,
 body.dark .dropdown-content a,
 body.dark label {
-  color: rgb(255 255 255 / 80%) !important;
+  color: rgb(255 255 255 / 80%);
 }
+
 body.dark #settings-sidebar a:hover,
 body.dark .dropdown-content a:hover {
   color: var(--split-view-active-border, #E54F38) !important;
 }
+
 /* Settings sidebar active item: is_active adds text-primary-600 directly on
    the <a>, but the blanket #settings-sidebar a color rule above (!important)
    stomps it, leaving the active and inactive items visually identical */
 body.dark #settings-sidebar a.text-primary-600 {
   color: var(--split-view-active-border, #E54F38) !important;
 }
+
 /* List view column header sort icon: sits in a <span>, so the blanket
    body.dark span color rule above (!important) overrides the orange it
    would otherwise inherit from the header <th>/<a>, leaving the icon
@@ -188,6 +225,7 @@ body.dark #settings-sidebar a.text-primary-600 {
 body.dark th .sort-icon {
   color: var(--split-view-active-border, #E54F38) !important;
 }
+
 /* Detail-view tab strip: Flowbite applies text-primary-600/border-primary-600
    directly to the active tab <button>, but the blanket body.dark button
    color/border-color rules above (both !important) stomp them, leaving
@@ -196,12 +234,14 @@ body.dark button[role="tab"].text-primary-600 {
   color: var(--menu-arrow-fg, #E54F38) !important;
   border-color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 /* Table cell hover text color: cell text lives in a child span, whose color
    is forced above with !important, which otherwise beats the td's own
    hover:text-primary-600 utility and silently kills the hover feedback */
 body.dark td.hover\:text-primary-600:hover span {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 /* Report builder R/C/aggregate toggle buttons: active state adds
    text-primary-600 directly on the <button>, but the blanket body.dark
    button color rule above (!important) stomps it, leaving active and
@@ -209,6 +249,7 @@ body.dark td.hover\:text-primary-600:hover span {
 body.dark #available-grouping-list button.text-primary-600 {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 /* Outline buttons ({% btn variant="outline" %}) and form helper buttons
    (+ Add, Filter, user picker): the blanket body.dark button color rule
    (!important) stomps text-primary-600, and hover:bg-primary-300 is never
@@ -219,54 +260,70 @@ body.dark button.text-primary-600:hover,
 body.dark a.text-primary-600.outline:hover {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark button.hover\:bg-primary-300:hover,
 body.dark a.hover\:bg-primary-300:hover,
 body.dark button.text-primary-600.bg-primary-300:hover {
   background-color: #3f3f3f !important;
 }
+
 /* {% btn %} with loading_id wraps the label in a span, which the blanket
    body.dark span color rule pins to white; inherit the button colour instead */
-body.dark button.text-primary-600 > span,
-body.dark a.text-primary-600.outline > span {
+body.dark button.text-primary-600>span,
+body.dark a.text-primary-600.outline>span {
   color: inherit !important;
 }
+
 /* Business hour card badges: the shared dark #2f2f2f fill is almost the same
    as the card's own dark background, so the pills read as plain text */
 body.dark #business-hour-card-inner span.bg-primary-300 {
   background-color: #3f3f3f !important;
 }
+
 /* Import stepper: current/completed step label is a <span class="text-primary-600">,
    but the blanket body.dark span color rule above (!important) stomps it,
    collapsing it visually with the not-yet-reached step labels */
 body.dark .import-stepper span.text-primary-600 {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark button.text-gray-500 img,
 body.dark #profile-edit-btn img,
 body.dark #navBar img,
 body.dark .bg-dark-25 img,
+body.dark .notes-section>.flex>img,
 body.dark #dropdownLeftEndButton img,
 /* Chart view actions (same down.svg as report chart; invisible on dark bg without invert) */
 body.dark #chartViewActionsButton img,
-body.dark
-  .after\:bg-\[url\(\/static\/assets\/icons\/right-arrow\.svg\)\]::after,
+body.dark .after\:bg-\[url\(\/static\/assets\/icons\/right-arrow\.svg\)\]::after,
 body.dark #tab-campaigns button img,
 body.dark #related-tab-contents button img,
 body.dark #modalCloseButton,
 body.dark .drag-handle img,
 body.dark #exportDropdownButton img,
-body.dark #toggleBtn img ,
+body.dark #toggleBtn img,
 body.dark #nav-actions img,
 body.dark button.absolute img,
 body.dark .dropdown-wrapper .text-gray-600 img,
 body.dark .cursor-pointer img {
   filter: brightness(0) invert(1);
 }
+
+/* Photos are not glyph icons: the blanket invert above (#navBar img,
+   .cursor-pointer img) turns a user's profile photo into a white disc, in the
+   page navbar avatar and in the profile-image upload preview. */
+body.dark #navBar img.rounded-full,
+body.dark .cursor-pointer img.rounded-full,
+body.dark .cursor-pointer img[id$="-preview"] {
+  filter: none;
+}
+
 body.dark .svg-themed,
 body.dark button .svg-themed,
 body.dark button.cursor-pointer .svg-themed {
   filter: none !important;
 }
+
 /* Edit icon inside the notes/attachments detail modal explicitly forces
    white via inline style so it stays visible on the solid primary-600
    button; the blanket ".svg-themed { filter: none }" above would otherwise
@@ -281,33 +338,42 @@ body.dark #history-main .border-\[\#e9e9e9\],
 body.dark #history-main .border-\[\#f5f5f5\] {
   border-color: #565656 !important;
 }
+
 body.dark #history-main .text-black {
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark #history-main .text-gray-400 {
   color: rgb(255 255 255 / 45%) !important;
 }
+
 body.dark #history-main .text-gray-500 {
   color: rgb(255 255 255 / 60%) !important;
 }
+
 body.dark #history-main .text-gray-600 {
   color: rgb(255 255 255 / 70%) !important;
 }
+
 body.dark #history-main .text-gray-800 {
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark #history-main .history-diff-chip {
   background-color: color-mix(in srgb, var(--menu-arrow-fg, #E54F38) 25%, #2f2f2f) !important;
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark #history-main .history-diff-chip-added {
   background-color: color-mix(in srgb, #1f9254 25%, #2f2f2f) !important;
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark #history-main .history-diff-chip-removed {
   background-color: color-mix(in srgb, #e54f38 25%, #2f2f2f) !important;
   color: rgb(255 255 255 / 95%) !important;
 }
+
 /* Keep real profile/sidebar avatar colors in dark mode */
 body.dark img.header-profile-avatar,
 body.dark img.settings-sidebar-avatar,
@@ -315,14 +381,22 @@ body.dark .cursor-pointer img.header-profile-avatar,
 body.dark .cursor-pointer img.settings-sidebar-avatar {
   filter: none !important;
 }
+
 body.dark #settings-sidebar .border-t:first-child {
   border-color: transparent !important;
 }
+
 body.dark .custom-scroll {
   scrollbar-width: thin;
   scrollbar-color: #7f7f7f #424242;
 }
+
 body.dark .bg-primary-300 {
+  background-color: #3f3f3f !important;
+}
+
+/* Clickable list rows: row hover highlight in dark theme (matches split view tile hover) */
+body.dark tr.row-open:hover > td {
   background-color: #3f3f3f !important;
 }
 
@@ -330,109 +404,118 @@ body.dark .bg-primary-300 {
 body.dark #split-view-tiles .split-view-tile:hover {
   background-color: #3f3f3f !important;
 }
+
 /* Split view: keep active tile colors from theme variables in dark mode */
 body.dark #split-view-tiles .split-view-tile.split-view-tile-active {
   background-color: var(--split-view-active-bg, #3f3f3f) !important;
   border-left-color: var(--split-view-active-border, #E54F38) !important;
 }
+
 body.dark #split-view-tiles .split-view-tile.split-view-tile-active .split-view-tile-name {
   color: var(--split-view-active-border, #E54F38) !important;
 }
+
 body.dark .canvas-wrap {
   background: #6a6a6a;
 }
+
 body.dark .member-view-box {
   background-color: #252525;
 }
-/* Role tree action buttons (add user/sub-role, view, delete): replace light pastel backgrounds in dark mode */
+
+/* Role tree action buttons: gray border and light icon. Backgrounds come from the button utilities. */
 body.dark .member-footer div.downline button {
   border-color: #565656 !important;
 }
+
 body.dark .member-footer div.downline button svg {
   color: rgba(255, 255, 255, 0.85);
 }
-body.dark .downline button:nth-child(1),
-body.dark .downline button:nth-child(2),
-body.dark .downline button:nth-child(3),
-body.dark .downline button:nth-child(4),
-body.dark .downline button:nth-child(5) {
-  background-color: #3f3f3f !important;
-}
-body.dark .member-footer div.downline button:hover,
-body.dark .downline button:nth-child(1):hover,
-body.dark .downline button:nth-child(2):hover,
-body.dark .downline button:nth-child(3):hover,
-body.dark .downline button:nth-child(4):hover,
-body.dark .downline button:nth-child(5):hover {
-  background-color: var(--split-view-active-border, #e54f38) !important;
-  border-color: var(--split-view-active-border, #e54f38) !important;
-}
+
 body.dark .member-footer div.downline button:hover svg {
   color: white;
 }
+
 body.dark .fc .fc-daygrid-day.fc-day-today {
   background-color: var(--calendar-today-bg, rgb(96 96 96)) !important;
   color: var(--calendar-today-fg, #ffffff) !important;
 }
+
 body.dark .bg-\[\#ffefed\],
 body.dark .bg-\[\#f3f4f6\] {
   background-color: rgb(82 82 82) !important;
 }
+
 body.dark .probar li .bg-primary-400 {
   /* Use current theme primary accent instead of hard-coded coral */
   background-color: color-mix(in srgb, var(--split-view-active-border, #E54F38) 30%, transparent) !important;
 }
+
 body.dark .probar li .hover\:bg-primary-600:hover {
   /* Keep hover accent aligned with current theme */
   background-color: var(--split-view-active-border, #E54F38) !important;
 }
+
 /* Header action icons (theme toggle, settings, history, language, switch company):
    .bg-primary-100 is forced to dark grey with !important above, which otherwise
    beats Tailwind's un-important hover:bg-primary-600 rule and kills the hover state */
 body.dark .hover\:bg-primary-600:hover {
   background-color: var(--split-view-active-border, #E54F38) !important;
 }
+
 /* Calendar navbar buttons: body.dark button forces 80%-opacity white text
    even on hover, dulling the intended full-white hover:text-white utility
    against the orange hover background */
 body.dark .hover\:text-white:hover {
   color: #ffffff !important;
 }
+
 body.dark .probar li .hover\:bg-\[\#838181\]:hover {
   background-color: #5d5d5d !important;
 }
+
 body.dark .htmx-indicator {
   background-color: black;
 }
+
 body.dark #settings-loading-indicator,
 body.dark #my-settings-loading-indicator {
   background-color: rgb(42 42 42);
 }
-body.dark .black{
+
+body.dark .black {
   background-color: black !important;
 }
-body.dark .text-red-500{
+
+body.dark .text-red-500 {
   color: red !important;
 }
+
 /* Status pills (e.g., Opportunity Won/Lost) should remain visible in dark mode */
 body.dark .bg-green-100 {
   background-color: #14532d !important;
 }
+
 body.dark .text-green-800 {
   color: #86efac !important;
 }
+
 body.dark .bg-red-100 {
   background-color: #7f1d1d !important;
 }
+
 body.dark .text-red-800 {
   color: #fca5a5 !important;
 }
+
 body.dark .bg-yellow-100 {
   background-color: #713f12 !important;
 }
+
 body.dark .text-yellow-800 {
   color: #fde68a !important;
 }
+
 body.dark .text-dark-400 {
   color: #ffffff !important;
 }
@@ -445,22 +528,24 @@ body.dark .checkbox-grid-option {
   border-color: #565656 !important;
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark .checkbox-grid-option .checkbox-grid-option-label,
 body.dark .checkbox-grid-option span {
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark .checkbox-grid-option:has(:checked) {
-  background-color: color-mix(
-    in srgb,
-    var(--menu-arrow-fg, #E54F38) 22%,
-    #2f2f2f
-  ) !important;
+  background-color: color-mix(in srgb,
+      var(--menu-arrow-fg, #E54F38) 22%,
+      #2f2f2f) !important;
   border-color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark .checkbox-grid-option:has(:checked) .checkbox-grid-option-label,
 body.dark .checkbox-grid-option:has(:checked) span {
   color: rgb(255 255 255 / 95%) !important;
 }
+
 /* User chip name label (record detail views) is near-black by default,
    invisible on the dark chip background; restore visibility so the
    existing group-hover:text-primary-600 accent hover reads as a change,
@@ -469,12 +554,15 @@ body.dark .checkbox-grid-option:has(:checked) span {
 body.dark .text-dark-500 {
   color: rgb(255 255 255 / 85%) !important;
 }
+
 body.dark .group:hover .text-dark-500.group-hover\:text-primary-600 {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark .bg-\[\#efefef96\] {
   background-color: #5c5c5c96;
 }
+
 /* Forecast table: keep user rows readable in dark mode */
 body.dark #forecast-table .user-details-row td,
 body.dark #forecast-table .user-details-row td.bg-gray-50 {
@@ -482,20 +570,26 @@ body.dark #forecast-table .user-details-row td.bg-gray-50 {
   color: rgba(255, 255, 255, 0.92) !important;
   border-color: #565656 !important;
 }
+
 body.dark #forecast-table .user-details-row td.sticky {
   background-color: #383838 !important;
 }
+
 /* User-row achievement bar track must be visible in dark mode */
 body.dark #forecast-table .user-details-row .bg-gray-200 {
   background-color: #565656 !important;
 }
-body.dark #calendarPreviewModal .text-primary-600{
+
+body.dark #calendarPreviewModal .text-primary-600 {
   background-color: black !important;
 }
-body.dark .bg-\[\#e6fff5\]{
+
+body.dark .bg-\[\#e6fff5\] {
   background-color: #525252;
 }
-body.dark .bg-\[\#e6fff5\]:hover, body.dark .bg-\[\#ffefed\]:hover{
+
+body.dark .bg-\[\#e6fff5\]:hover,
+body.dark .bg-\[\#ffefed\]:hover {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
 
@@ -509,9 +603,11 @@ body.dark .timeline-bar {
   background-color: var(--timeline-pill-bg, #2f2f2f) !important;
   color: var(--timeline-pill-fg, #E54F38) !important;
 }
+
 body.dark .js-timeline-left-group.text-primary-600 {
   color: var(--timeline-pill-fg, #E54F38) !important;
 }
+
 body.dark .js-timeline-left-group.text-primary-600 span {
   /* Override global `body.dark span { color: ... !important; }` */
   color: var(--timeline-pill-fg, #E54F38) !important;
@@ -525,9 +621,11 @@ body.dark .fc .fc-scrollgrid {
   --fc-neutral-text-color: rgba(255, 255, 255, 0.9);
   --fc-border-color: #565656;
 }
+
 body.dark .fc .fc-multimonth-daygrid {
   background: #2a2a2a !important;
 }
+
 /* Calendar year view: ensure date numbers are visible in dark theme */
 body.dark .fc .fc-daygrid-day-number,
 body.dark .fc .fc-multimonth .fc-daygrid-day-number {
@@ -549,6 +647,7 @@ body.dark .note-popover.popover .popover-content {
   border-color: #565656 !important;
   color: rgb(255 255 255 / 85%) !important;
 }
+
 /* "More Color" custom picker: the full color grid + Select + Reset to
    default rows can be taller than the viewport with no scroll container
    in the vendor CSS, clipping the bottom rows/controls */
@@ -556,6 +655,7 @@ body.dark .note-popover.popover .popover-content {
   max-height: 80vh;
   overflow-y: auto;
 }
+
 body.dark .note-dropdown-item,
 body.dark a.note-dropdown-item,
 body.dark .note-modal-title,
@@ -564,47 +664,57 @@ body.dark .note-current-fontname,
 body.dark .note-current-fontsize {
   color: rgb(255 255 255 / 85%) !important;
 }
+
 body.dark .note-dropdown-item:hover,
 body.dark a.note-dropdown-item:hover {
   background-color: color-mix(in srgb, var(--menu-arrow-fg, #E54F38) 18%, #2f2f2f) !important;
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark .note-modal-header,
 body.dark .note-modal-footer {
   background-color: #2f2f2f !important;
   border-color: #565656 !important;
 }
+
 body.dark .note-modal-footer .note-btn {
   background-color: #3f3f3f !important;
   color: rgb(255 255 255 / 85%) !important;
   border-color: #565656 !important;
 }
+
 /* Color picker palette */
 body.dark .note-palette-title,
 body.dark .note-color-palette div .note-color-btn {
   border-color: #565656 !important;
 }
+
 body.dark .note-color-reset,
 body.dark .note-color-select {
   color: rgb(255 255 255 / 85%) !important;
 }
+
 body.dark .note-color-reset:hover,
 body.dark .note-color-select:hover {
   background-color: color-mix(in srgb, var(--menu-arrow-fg, #E54F38) 18%, #2f2f2f) !important;
 }
+
 /* Tooltips already render dark in light mode; keep them consistent */
 body.dark .note-tooltip-content {
   background-color: #000 !important;
   color: rgb(255 255 255 / 90%) !important;
 }
+
 body.dark .note-icon-caret,
 body.dark .note-btn .note-icon-caret {
   color: rgb(255 255 255 / 85%) !important;
 }
+
 /* Current-color toggle button ("A" glyph + color underline bar) */
 body.dark .note-current-color-button {
   background-color: black !important;
 }
+
 body.dark .note-current-color-button .note-icon-font {
   color: rgb(255 255 255 / 85%) !important;
 }
@@ -615,23 +725,28 @@ body.dark #calendarPopup {
   border-color: #565656 !important;
   color: rgba(255, 255, 255, 0.92) !important;
 }
+
 /* Only value cells (not labels): light text for readability */
-body.dark #popupContent .grid > div:not(.text-primary-600) {
+body.dark #popupContent .grid>div:not(.text-primary-600) {
   color: rgba(255, 255, 255, 0.92) !important;
 }
+
 /* Labels: keep primary-600 color in dark theme (same as white theme) */
 body.dark #popupContent .text-primary-600 {
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark #popupContent h5.bg-primary-300 {
   background-color: #3f3f3f !important;
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark #popupContent button.bg-primary-100 {
   background-color: #3f3f3f !important;
   border-color: #565656 !important;
   color: var(--menu-arrow-fg, #E54F38) !important;
 }
+
 body.dark #popupContent button.bg-primary-100:hover {
   background-color: #4a3f3f !important;
   color: var(--menu-arrow-fg, #E54F38) !important;
@@ -640,21 +755,22 @@ body.dark #popupContent button.bg-primary-100:hover {
 /* Notes/attachments detail modal (generics/notes_attachments_detail.html) */
 body.dark .detail-card,
 body.dark .notes-section,
-body.dark .file-preview,
 body.dark .file-icon,
 body.dark .preview-placeholder {
   background-color: #2f2f2f !important;
   border-color: #565656 !important;
 }
+
 body.dark .detail-value,
-body.dark .notes-header,
 body.dark .file-name {
   color: rgb(255 255 255 / 95%) !important;
 }
+
 body.dark .detail-label,
 body.dark .preview-placeholder {
   color: rgb(255 255 255 / 60%) !important;
 }
+
 /* Outline-style Delete button (bg-[white] + primary border/text) shouldn't
    flatten to solid black via the generic .bg-[white] rule above — keep it
    looking like an outline button against the dark surface. */
@@ -668,13 +784,56 @@ body.dark .dropdown-content a.recently-viewed-item:hover {
   color: rgb(255 255 255 / 80%) !important;
 }
 
-body.dark .member-footer div.downline button[class*="role-action-"] {
-  background-color: #3f3f3f !important;
-}
-body.dark .member-footer div.downline button[class*="role-action-"]:hover {
-  background-color: var(--split-view-active-border, #e54f38) !important;
-  border-color: var(--split-view-active-border, #e54f38) !important;
+body.dark .bool-seg {
+  background: transparent;
+  border-color: #4a423e;
 }
 
-body.dark .bool-seg { background: transparent; border-color: #4a423e; }
-body.dark input[type="checkbox"]:not(:checked) + .bool-seg > span:first-child { background: #3a3a3a; color: #d4d4d4; }
+body.dark input[type="checkbox"]:not(:checked)+.bool-seg>span:first-child {
+  background: #3a3a3a;
+  color: #d4d4d4;
+}
+
+/* Product tour popover: the template pins it to white (!bg-white), which hides the
+   white dark-mode text. Give it the same surface as other dark cards, and recolor
+   the driver.js arrow (a CSS border triangle) to match. */
+body.dark .driver-popover {
+  background-color: rgb(42 42 42) !important;
+}
+
+body.dark .driver-popover-arrow-side-left {
+  border-left-color: rgb(42 42 42);
+}
+
+body.dark .driver-popover-arrow-side-right {
+  border-right-color: rgb(42 42 42);
+}
+
+body.dark .driver-popover-arrow-side-top {
+  border-top-color: rgb(42 42 42);
+}
+
+body.dark .driver-popover-arrow-side-bottom {
+  border-bottom-color: rgb(42 42 42);
+}
+
+/* Import wizard: disabled "Download Template" stays readable in the dark theme */
+body.dark #downloadTemplateBtn:disabled {
+  background-color: var(--split-view-active-border, #e54f38) !important;
+  color: #fff !important;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Import wizard: hovered field row stays dark so its text remains readable.
+   Set on the row itself (not its cells) so the row's .3s background transition fades
+   dark -> transparent instead of flashing the light hover:bg-primary-50 colour. */
+body.dark #import-field-list .import-field-row:hover {
+  background-color: #3f3f3f !important;
+}
+
+/* Import wizard step 3: selected action card keeps readable text in the dark theme */
+body.dark #step3 label:has(input[name="import_option"]:checked) {
+  background-color: color-mix(in srgb, var(--split-view-active-border, #E54F38) 18%, transparent) !important;
+  border-color: var(--split-view-active-border, #E54F38) !important;
+}

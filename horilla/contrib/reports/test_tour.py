@@ -61,7 +61,7 @@ class ReportsTourTests(SimpleTestCase):
             [
                 "Your Report",
                 "Back",
-                "Reload",
+                "Refresh",
                 "Edit",
                 "Download",
                 "Total Count",

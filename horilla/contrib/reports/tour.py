@@ -147,8 +147,8 @@ class ReportsDetailTour(Tour):
             side="bottom",
         ),
         Step(
-            title=_("Reload"),
-            body=_("Reload the report with the latest data."),
+            title=_("Refresh"),
+            body=_("Refresh the report with the latest data."),
             target='#nav-actions button[onclick*="reloadButton"]',
             side="bottom",
             align="end",
@@ -199,7 +199,7 @@ class ReportsDetailTour(Tour):
             title=_("No Data Yet"),
             body=_(
                 "This report has no records yet. It fills in when there is "
-                "data to show; use Reload to refresh it."
+                "data to show; use Refresh to update it."
             ),
             # Only a report with no data has this box instead of the tables.
             target=EMPTY_REPORT,

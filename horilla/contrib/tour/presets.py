@@ -119,9 +119,9 @@ def list_page_steps(view_id, create_id, record_plural, intro=None, create_body=N
             target="#searchInput",
         ),
         Step(
-            title=_("Reload"),
+            title=_("Refresh"),
             body=_(
-                "Reload the list to pick up the latest changes, without "
+                "Refresh the list to pick up the latest changes, without "
                 "refreshing the whole page."
             ),
             target='#navBar button[onclick*="reloadButton"]',

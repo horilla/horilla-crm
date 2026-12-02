@@ -104,6 +104,8 @@ class AccountDetailsTab(LoginRequiredMixin, HorillaDetailSectionView):
     """
 
     model = Account
+    # Computed from the scoring rules on save, so it is shown but never edited.
+    non_editable_fields = ["account_score"]
 
 
 @method_decorator(
@@ -185,7 +187,14 @@ class AccountRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
                 }
             )
 
-        if self._can_add_to_related():
+        # New Contact opens the standard contact form, which needs the contact add
+        # permission itself (a contact is a record of its own), on top of change
+        # access to this account, so offer it only to users who hold both.
+        user = self.request.user
+        if self._can_add_to_related() and (
+            user.has_perm("contacts.add_contact")
+            or user.has_perm("contacts.add_own_contact")
+        ):
             contact_custom_buttons.append(
                 {
                     "label": _("New Contact"),
@@ -434,7 +443,14 @@ class AccountRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
             },
             "opportunity_account": {
                 "title": _("Opportunities"),
-                "can_add": self._can_add_to_related(),
+                # The button opens the standard new-opportunity form, which needs
+                # the opportunity add permission itself (an opportunity is a
+                # record of its own), so offer it only to users who hold it.
+                "can_add": self._can_add_to_related()
+                and (
+                    self.request.user.has_perm("opportunities.add_opportunity")
+                    or self.request.user.has_perm("opportunities.add_own_opportunity")
+                ),
                 "add_url": reverse_lazy("opportunities:opportunity_single_create"),
                 "columns": [
                     (
@@ -475,7 +491,8 @@ class AccountRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
                             "img_class": "w-4 h-4",
                             "permission": "opportunities.change_opportunity",
                             "own_permission": "opportunities.change_own_opportunity",
-                            "owner_field": "owner",
+                            "owner_method": "is_change_granted",
+                            "own_record_permissions": True,
                             "attrs": """
                                 hx-get="{get_edit_url}?new=true"
                                 hx-target="#modalBox"
@@ -490,6 +507,9 @@ class AccountRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
                             "src": "assets/icons/a4.svg",
                             "img_class": "w-4 h-4",
                             "permission": "opportunities.delete_opportunity",
+                            "own_permission": "opportunities.delete_own_opportunity",
+                            "owner_method": "is_delete_granted",
+                            "own_record_permissions": True,
                             "attrs": """
                                     hx-post="{get_delete_url}"
                                     hx-target="#deleteModeBox"

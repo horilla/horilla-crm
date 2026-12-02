@@ -182,7 +182,8 @@ def build_whole_role_context(request, data):
 
     By default the total is divided among the users of the chosen role. With
     "Include Roles Below" it is divided by role across the role and every role under
-    it: equal per user to start with, so a role with more users gets a larger share.
+    it: the target is divided among the lowest roles; a role above them has no
+    target of its own, its figure is the sum of the roles below.
     """
     role_id = data.get("role") or None
     total = _to_decimal(data.get("wr_amount"))
@@ -200,8 +201,18 @@ def build_whole_role_context(request, data):
     if include_below_requested(data):
         nodes = role_split_nodes(request, role_id)
         all_users = [user for node in nodes for user in node["users"]]
-        per_user = dict(
-            zip((u.pk for u in all_users), equal_shares(total, len(all_users)))
+        # A role that has roles below it has no target of its own: its figure is the
+        # sum of the roles under it. The target is therefore divided among the users of
+        # the lowest roles (the ones with nothing below them).
+        for index, node in enumerate(nodes):
+            following = nodes[index + 1] if index + 1 < len(nodes) else None
+            node["is_leaf"] = not (following and following["depth"] > node["depth"])
+        leaf_users = [
+            user for node in nodes if node["is_leaf"] for user in node["users"]
+        ]
+        per_user = {user.pk: Decimal("0.00") for user in all_users}
+        per_user.update(
+            zip((u.pk for u in leaf_users), equal_shares(total, len(leaf_users)))
         )
 
         # What each user gets. Equal per user to start with. After an edit the browser
@@ -223,7 +234,6 @@ def build_whole_role_context(request, data):
                         node["users"], equal_shares(role_share, len(node["users"]))
                     ):
                         shares[user.pk] = amount
-
         role_rows = []
         for node in nodes:
             user_rows = [
@@ -235,6 +245,7 @@ def build_whole_role_context(request, data):
                     "role_id": node["role_id"],
                     "name": node["name"],
                     "depth": node["depth"],
+                    "is_leaf": node["is_leaf"],
                     "users": node["users"],
                     "user_rows": user_rows,
                     "user_count": len(user_rows),
@@ -483,7 +494,11 @@ class ForecastTargetNavbar(LoginRequiredMixin, HorillaNavView):
         ):
             return {
                 "url": f"""{reverse_lazy("forecast:forecast_target_form_view")}""",
-                "attrs": {"id": "target-create"},
+                "attrs": {
+                    "id": "target-create",
+                    # open the form on the period and type picked on this page
+                    "hx-include": "[name='forecast_type'],[name='period']",
+                },
                 "title": "Set Target",
             }
         return None
@@ -680,41 +695,20 @@ class ForecastTargetFormView(
     form_class = ForecastTargetForm
     template_name = "forecast_target/forecast_target_form.html"
     form_url = reverse_lazy("forecast:forecast_target_form_view")
-    condition_fields = ["assigned_to", "period", "forcasts_type", "target_amount"]
+    # Period and forecast type are chosen once above the rows; each row is a user and a target.
+    condition_fields = ["assigned_to", "target_amount"]
     condition_field_title = _("Select User")
     save_and_new = False
 
-    def _calculate_dynamic_condition_fields(self, request_or_data):
-        """
-        Calculate condition_fields based on checkbox values.
-
-        The first time the form opens nothing is posted yet; a new target then starts
-        with one period and one forecast type for all users and a target per user.
-        """
-        first_open = (
-            self.request.method == "GET" and "is_period_same" not in request_or_data
-        )
-        default = "on" if first_open else "off"
-        is_period_same = request_or_data.get("is_period_same", default) == "on"
-        is_target_same = request_or_data.get("is_target_same", "off") == "on"
-        is_forecast_type_same = (
-            request_or_data.get("is_forecast_type_same", default) == "on"
-        )
-        fields = ["assigned_to"]
-        if not is_period_same:
-            fields.append("period")
-        if not is_forecast_type_same:
-            fields.append("forcasts_type")
-        if not is_target_same:
-            fields.append("target_amount")
-        return fields
-
-    def get_form_kwargs(self):
-        """Dynamically set condition_fields based on checkboxes"""
-        kwargs = super().get_form_kwargs()
-        data = self.request.POST if self.request.method == "POST" else self.request.GET
-        kwargs["condition_fields"] = self._calculate_dynamic_condition_fields(data)
-        return kwargs
+    def dispatch(self, request, *args, **kwargs):
+        """Build "Add More" rows here, with the custom row context."""
+        if (
+            request.headers.get("HX-Request")
+            and "add_condition_row" in request.GET
+            and self.has_permission()
+        ):
+            return self.add_condition_row(request)
+        return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         """Add custom context data"""
@@ -734,17 +728,7 @@ class ForecastTargetFormView(
             users = User.objects.all()
         context["users"] = scope_target_users(self.request, users)
 
-        if self.request.method == "POST":
-            context["condition_fields"] = self._calculate_dynamic_condition_fields(
-                self.request.POST
-            )
-            context["form_submitted"] = True
-        else:
-            # first open: period and forecast type are chosen once above the rows
-            context["condition_fields"] = self._calculate_dynamic_condition_fields(
-                self.request.GET
-            )
-            context["form_submitted"] = False
+        context["form_submitted"] = self.request.method == "POST"
 
         context["roles"] = scope_target_roles(self.request)
         context["is_role_based"] = bool(context["form"]["is_role_based"].value())
@@ -754,6 +738,11 @@ class ForecastTargetFormView(
         context["forecast_type_choices"] = [
             (f.id, f.name) for f in ForecastType.objects.all()
         ]
+        # The period and type picked on the page behind the form, to preselect
+        context["default_period_id"] = self.request.GET.get("period") or ""
+        context["default_forecast_type_id"] = (
+            self.request.GET.get("forecast_type") or ""
+        )
         return context
 
     def form_valid(self, form):
@@ -810,7 +799,12 @@ class ForecastTargetFormView(
         targets = []
         if by_role:
             for row in context["wr_role_rows"]:
-                targets.extend((r["user"], r["share"]) for r in row["user_rows"])
+                # a role above others only gets targets if it was given a share of its own
+                targets.extend(
+                    (r["user"], r["share"])
+                    for r in row["user_rows"]
+                    if row["is_leaf"] or r["share"] > 0
+                )
         else:
             targets = [(row["user"], row["share"]) for row in context["wr_rows"]]
 
@@ -890,9 +884,8 @@ class ForecastTargetFormView(
         return self.show_saved(forecast_type.pk, period.pk)
 
     def add_condition_row(self, request):
-        """Override to handle dynamic condition_fields and custom context"""
-        original_fields = self.condition_fields
-        self.condition_fields = self._calculate_dynamic_condition_fields(request.GET)
+        """Render one more user/target row with the custom context."""
+        original_request = self.request
         try:
             # Calculate new_row_id
             row_id = request.GET.get("row_id", "0")
@@ -908,7 +901,6 @@ class ForecastTargetFormView(
                     new_row_id = "1"
 
             # Temporarily set request for get_form_kwargs
-            original_request = self.request
             self.request = request
             form_kwargs = self.get_form_kwargs()
             form_kwargs["row_id"] = new_row_id
@@ -921,7 +913,6 @@ class ForecastTargetFormView(
                 except self.model.DoesNotExist:
                     pass
             form = self.get_form_class()(**form_kwargs)
-            self.request = original_request
 
             # Filter users
             is_role_based = request.GET.get("is_role_based", "off") == "on"
@@ -948,10 +939,10 @@ class ForecastTargetFormView(
             }
             return render(request, "forecast_target/condition_row.html", context)
         finally:
-            self.condition_fields = original_fields
+            self.request = original_request
 
     def process_row_data_before_create(self, row_data, row_id, form):
-        """Process row_data to handle 'same' checkbox logic"""
+        """Check the row and add the shared period and forecast type to it."""
         if not row_data.get("assigned_to"):
             form.add_error(None, f"User assignment is required for row {row_id}.")
             return False
@@ -970,58 +961,21 @@ class ForecastTargetFormView(
                 )
                 return False
 
+        # Period and forecast type are shared by every row
         cleaned = form.cleaned_data
-        is_period_same = cleaned.get("is_period_same", False)
-        is_target_same = cleaned.get("is_target_same", False)
-        is_forecast_type_same = cleaned.get("is_forecast_type_same", False)
-
-        # Handle period
-        if is_period_same:
-            if not cleaned.get("period"):
-                form.add_error(
-                    "period",
-                    "Period is required when 'Same Period for All' is selected.",
-                )
-                return False
-            row_data["period"] = str(cleaned.get("period").id)
-        elif not row_data.get("period"):
+        if not cleaned.get("period"):
+            form.add_error("period", _("Period is required."))
+            return False
+        if not cleaned.get("forcasts_type"):
+            form.add_error("forcasts_type", _("Forecast type is required."))
+            return False
+        if not row_data.get("target_amount"):
             form.add_error(
-                None,
-                f"Period is required for row {row_id} when 'Same Period for All' is not selected.",
+                None, _("Target amount is required for row %(row)s.") % {"row": row_id}
             )
             return False
-
-        # Handle target_amount
-        if is_target_same:
-            if cleaned.get("target_amount") is None:
-                form.add_error(
-                    "target_amount",
-                    "Target amount is required when 'Same Target for All' is selected.",
-                )
-                return False
-            row_data["target_amount"] = str(cleaned.get("target_amount"))
-        elif not row_data.get("target_amount"):
-            form.add_error(
-                None,
-                f"Target amount is required for row {row_id} when 'Same Target for All' is not selected.",
-            )
-            return False
-
-        # Handle forcasts_type
-        if is_forecast_type_same:
-            if not cleaned.get("forcasts_type"):
-                form.add_error(
-                    "forcasts_type",
-                    "Forecast type is required when 'Same Forecast Type for All' is selected.",
-                )
-                return False
-            row_data["forcasts_type"] = str(cleaned.get("forcasts_type").id)
-        elif not row_data.get("forcasts_type"):
-            form.add_error(
-                None,
-                f"Forecast type is required for row {row_id} when 'Same Forecast Type for All' is not selected.",
-            )
-            return False
+        row_data["period"] = str(cleaned["period"].id)
+        row_data["forcasts_type"] = str(cleaned["forcasts_type"].id)
 
         return row_data  # Return processed row_data
 
@@ -1084,9 +1038,6 @@ class ToggleRoleBasedView(View):
         """
         is_role_based = request.POST.get("is_role_based", "off") == "on"
         role_id = request.POST.get("role")
-        is_period_same = request.POST.get("is_period_same", "off") == "on"
-        is_target_same = request.POST.get("is_target_same", "off") == "on"
-        is_forecast_type_same = request.POST.get("is_forecast_type_same", "off") == "on"
         users = User.objects.all()
         if is_role_based:
             if role_id:
@@ -1101,17 +1052,9 @@ class ToggleRoleBasedView(View):
             else {}
         )
 
-        condition_fields = ["assigned_to"]
-        if not is_period_same:
-            condition_fields.append("period")
-        if not is_forecast_type_same:
-            condition_fields.append("forcasts_type")
-        if not is_target_same:
-            condition_fields.append("target_amount")
-
         context = {
             "form": form,
-            "condition_fields": condition_fields,
+            "condition_fields": ForecastTargetFormView.condition_fields,
             "users": users,
             "roles": scope_target_roles(request),
             "period_choices": [(p.id, p.name) for p in Period.objects.all()],
@@ -1133,12 +1076,7 @@ class ToggleRoleBasedView(View):
     def get_condition_data(self, request):
         """Extract and return condition row data from POST request."""
 
-        possible_condition_fields = [
-            "assigned_to",
-            "period",
-            "target_amount",
-            "forcasts_type",
-        ]
+        possible_condition_fields = ForecastTargetFormView.condition_fields
         condition_data = {}
         for key, value in request.POST.items():
             for field_name in possible_condition_fields:
@@ -1151,83 +1089,6 @@ class ToggleRoleBasedView(View):
                     except Exception:
                         continue
         return condition_data
-
-
-@method_decorator(
-    permission_required_or_denied("forecast.change_forecasttarget"), name="dispatch"
-)
-class ToggleConditionFieldsView(View):
-    """View to dynamically toggle visibility of forecast target condition fields."""
-
-    def post(self, request, *_args, **_kwargs):
-        """
-        Handle POST request to update visible condition fields based on user selections.
-        """
-        if whole_role_requested(request.POST):
-            # A whole-role split has no per-row fields to toggle
-            return HttpResponse(status=204)
-        is_period_same = request.POST.get("is_period_same", "off") == "on"
-        is_target_same = request.POST.get("is_target_same", "off") == "on"
-        is_forecast_type_same = request.POST.get("is_forecast_type_same", "off") == "on"
-        is_role_based = request.POST.get("is_role_based", "off") == "on"
-        role_id = request.POST.get("role")
-        form = ForecastTargetForm(request.POST)
-
-        condition_fields = ["assigned_to"]
-        if not is_period_same:
-            condition_fields.append("period")
-        if not is_forecast_type_same:
-            condition_fields.append("forcasts_type")
-        if not is_target_same:
-            condition_fields.append("target_amount")
-
-        users = User.objects.all()
-        if is_role_based:
-            if role_id:
-                users = users.filter(role_id=role_id)
-            else:
-                users = User.objects.none()
-        users = scope_target_users(request, users)
-
-        # Extract condition data
-        possible_condition_fields = [
-            "assigned_to",
-            "period",
-            "target_amount",
-            "forcasts_type",
-        ]
-        condition_data = {}
-        for key, value in request.POST.items():
-            for field_name in possible_condition_fields:
-                if key.startswith(f"{field_name}_") and key != field_name:
-                    try:
-                        row_id = key.replace(f"{field_name}_", "")
-                        if row_id not in condition_data:
-                            condition_data[row_id] = {}
-                        condition_data[row_id][field_name] = value
-                    except Exception:
-                        continue
-
-        context = {
-            "form": form,
-            "condition_fields": condition_fields,
-            "users": users,
-            "period_choices": [(p.id, p.name) for p in Period.objects.all()],
-            "forecast_type_choices": [
-                (f.id, f.name) for f in ForecastType.objects.all()
-            ],
-            "submitted_condition_data": condition_data,
-            "condition_row_count": request.session.get("condition_row_count", 0),
-            "is_period_same": is_period_same,
-            "is_target_same": is_target_same,
-            "is_forecast_type_same": is_forecast_type_same,
-            "form_submitted": False,
-        }
-        return render(
-            request,
-            "forecast_target/toggle_condition_fields_response.html",
-            context,
-        )
 
 
 @method_decorator(

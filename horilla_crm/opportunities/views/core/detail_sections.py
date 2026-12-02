@@ -14,8 +14,8 @@ from horilla.contrib.generics.views import (
     HorillaSingleFormView,
 )
 from horilla.contrib.generics.views.details import (
+    check_child_delete_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.shortcuts import get_object_or_404, render
@@ -29,8 +29,6 @@ from horilla.utils.functional import cached_property  # type: ignore
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 from horilla.web import HxTriggerResponse, ScriptResponse
-
-# Local imports
 from horilla_crm.contacts.models import ContactAccountRelationship
 from horilla_crm.opportunities.models import (
     Opportunity,
@@ -40,13 +38,11 @@ from horilla_crm.opportunities.models import (
 )
 from horilla_crm.opportunities.views.opportunity_split.manage import can_manage_splits
 
+# Local imports
+from .access import opportunity_view_required
 
-@method_decorator(
-    permission_required_or_denied(
-        ["opportunities.view_opportunity", "opportunities.view_own_opportunity"]
-    ),
-    name="dispatch",
-)
+
+@method_decorator(opportunity_view_required, name="dispatch")
 class OpportunityRelatedLists(LoginRequiredMixin, HorillaRelatedListSectionView):
     """Related lists section view for opportunities."""
 
@@ -297,7 +293,13 @@ class OpportunityRelatedLists(LoginRequiredMixin, HorillaRelatedListSectionView)
                     "can_add": False,
                     "custom_buttons": splits_custom_buttons,
                 }
-                if self.request.user.has_perm("opportunities.delete_opportunitysplit"):
+                # Same rule as the other related lists: the row action follows
+                # delete access to the parent opportunity, not just the model
+                # permission.
+                parent = self._get_related_parent()
+                if parent is not None and check_child_delete_access(
+                    self.request.user, parent
+                ):
                     config["splits"]["action_method"] = "actions"
 
         return config
@@ -332,8 +334,8 @@ class OpportunityContactRoleFormview(LoginRequiredMixin, HorillaSingleFormView):
     """Form view for creating and editing opportunity contact roles."""
 
     model = OpportunityContactRole
-    fields = ["is_primary", "role", "contact", "opportunity"]
-    full_width_fields = ["is_primary", "role", "contact"]
+    fields = ["contact", "is_primary", "role", "opportunity"]
+    full_width_fields = ["role"]
     modal_height = False
     form_title = _("Add Contact Role")
     hidden_fields = ["opportunity"]
@@ -393,15 +395,26 @@ class OpportunityContactRoleFormview(LoginRequiredMixin, HorillaSingleFormView):
         user = self.request.user
         if user.is_superuser:
             return True
+        pk = self.kwargs.get("pk")
+        if pk:
+            # Editing a role: it is listed on the opportunity's Contact Roles tab
+            # and on the contact's Opportunities tab, so access to either end
+            # of the link is enough.
+            role = OpportunityContactRole.objects.filter(pk=pk).first()
+            return role is not None and any(
+                check_record_change_access(user, side)
+                for side in (role.opportunity, role.contact)
+                if side is not None
+            )
         opportunity = self._get_opportunity()
         if opportunity:
             return check_record_change_access(user, opportunity)
         return False
 
     def get_form(self, form_class=None):
-        """Allow unrestricted contact and opportunity fields on the form."""
+        """Only the (hidden) opportunity is unrestricted; contacts stay scoped to what the user may view."""
         form = super().get_form(form_class)
-        unrestricted = {"contact", "opportunity"}
+        unrestricted = {"opportunity"}
         for field_name in unrestricted:
             if field_name in form.fields:
                 form._unrestricted_fields = getattr(
@@ -420,11 +433,21 @@ class OpportunityContactRoleDeleteView(LoginRequiredMixin, HorillaSingleDeleteVi
     """
 
     model = OpportunityContactRole
+    # Access is decided in dispatch() from the parent record, not from the
+    # child model's own delete permission.
+    check_delete_permission = False
 
     def dispatch(self, request, *args, **kwargs):
-        """Require delete access on the related opportunity before proceeding."""
+        """
+        Require delete access on either end of the link: the role is listed on
+        the opportunity's Contact Roles tab and on the contact's Opportunities tab.
+        """
         role = get_object_or_404(OpportunityContactRole, pk=self.kwargs.get("pk"))
-        if not check_record_delete_access(request.user, role.opportunity):
+        if not any(
+            check_child_delete_access(request.user, side)
+            for side in (role.opportunity, role.contact)
+            if side is not None
+        ):
             return render(request, "403.html", {"modal": True})
         return super().dispatch(request, *args, **kwargs)
 

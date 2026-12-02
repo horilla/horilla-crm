@@ -10,13 +10,9 @@
             <label
                 for="{{ field.id_for_label }}"
                 class="text-xs font-semibold text-color-600 flex-1 min-w-0"
-            >{{ field.label }}</label>
+            >{{ field.label }}<span class="text-red-500"> *</span></label>
         </div>
         {{ field }}
+        {% if form_submitted %}{% error_box field.errors extra_attr="data-field-error" %}{% endif %}
     </div>
-    {% if help %}
-        <div id="target_amount_help_text" class="text-xs text-gray-500 mt-1">
-            {{ field.help_text }}
-        </div>
-    {% endif %}
 {% endif %}

@@ -103,7 +103,7 @@ class ForecastTypeListView(LoginRequiredMixin, HorillaListView):
             }
         return None
 
-    columns = ["name", "forecast_type", "is_active"]
+    columns = ["name", "forecast_type", "description", "is_active"]
 
     actions = [
         {
@@ -134,16 +134,13 @@ class ForecastTypeListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("forecast.add_forecasttype"), name="dispatch"
-)
 class ForecastTypeFormView(LoginRequiredMixin, HorillaSingleFormView):
     """Form view to create or update ForecastType records with conditions."""
 
     model = ForecastType
     form_class = ForecastTypeForm
-    fields = ["name", "forecast_type", "description"]
-    full_width_fields = ["description"]
+    fields = ["name", "is_active", "forecast_type", "description"]
+    full_width_fields = ["forecast_type", "description"]
     condition_fields = ["field", "operator", "value", "logical_operator"]
     condition_model = ForecastCondition
     condition_related_name = "conditions"

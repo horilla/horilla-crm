@@ -7,15 +7,16 @@
 {% endcomment %}
 {% block form_fields %}
     {% comment %}
-        One choice decides what the target is for. The role and "Same ... for All" switches
-        still exist as hidden state, because the rest of the form (and the server) read
-        them, but nobody has to see or understand them.
+        One choice decides what the target is for. The role switches still exist as hidden
+        state, because the rest of the form (and the server) read them, but nobody has to
+        see or understand them. Period and forecast type are always chosen once, above the
+        rows.
     {% endcomment %}
     {% trans "User: set a target for one or more users. Role: enter one total and divide it among the users in that role. Role Hierarchy: divide the total across the role and every role under it." as set_for_help %}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mb-3">
         <div class="flex flex-col md:col-span-2">
             <div class="flex justify-between items-center mb-1">
-                <label for="id_set_for" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Set Target For" %}</label>
+                <label for="id_set_for" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Set Target For" %}<span class="text-red-500"> *</span></label>
                 {% include "forecast_target/_help_icon.html" with text=set_for_help %}
             </div>
             <select id="id_set_for" data-mode="{% if form.include_below.value and form.is_whole_role.value %}below{% elif form.is_whole_role.value %}role{% else %}user{% endif %}" name="set_for" class="js-example-basic-single headselect w-full" onchange="forecastSetFor(this)">
@@ -29,9 +30,6 @@
             {{ form.is_role_based }}
             {{ form.is_whole_role }}
             {{ form.include_below }}
-            {{ form.is_period_same }}
-            {{ form.is_target_same }}
-            {{ form.is_forecast_type_same }}
         </div>
 
         <!-- role_container -->
@@ -46,19 +44,68 @@
 
         <!-- period_container -->
         <div id="period_container" data-same-toggle class="[&:not(:has(*))]:hidden {% if is_whole_role %}hidden{% endif %}">
-            {% include "forecast_target/_field_block.html" with field=form.period show=form.is_period_same.value %}
+            {% include "forecast_target/_field_block.html" with field=form.period show=True %}
         </div>
 
         <!-- forecast_type_container -->
         <div id="forecast_type_container" data-same-toggle class="[&:not(:has(*))]:hidden {% if is_whole_role %}hidden{% endif %}">
-            {% include "forecast_target/_field_block.html" with field=form.forcasts_type show=form.is_forecast_type_same.value %}
-        </div>
-
-        <!-- target_container (only when one target is shared by every user) -->
-        <div id="target_container" data-same-toggle class="[&:not(:has(*))]:hidden {% if is_whole_role %}hidden{% endif %}">
-            {% include "forecast_target/_field_block.html" with field=form.target_amount show=form.is_target_same.value help=True %}
+            {% include "forecast_target/_field_block.html" with field=form.forcasts_type show=True %}
         </div>
     </div>
+    <div id="forecast-defaults" class="hidden" data-period="{{ default_period_id }}" data-type="{{ default_forecast_type_id }}"></div>
+    <script>
+        // Preselect the period and forecast type picked on the page behind this form.
+        // Every select is filled once, when it first appears, and is left alone after
+        // that so a change sticks.
+        (function () {
+            function prefill() {
+                var holder = document.getElementById('forecast-defaults');
+                if (!holder) return;
+                var groups = [
+                    [holder.dataset.period, '[name="period"],[name="wr_period"]'],
+                    [holder.dataset.type, '[name="forcasts_type"],[name="wr_type"]']
+                ];
+                groups.forEach(function (group) {
+                    if (!group[0]) return;
+                    document.querySelectorAll(group[1]).forEach(function (select) {
+                        if (select.tagName !== 'SELECT' || select.dataset.prefilled) return;
+                        select.dataset.prefilled = '1';
+                        if (select.value) return;
+                        if (!select.querySelector('option[value="' + group[0] + '"]')) return;
+                        select.value = group[0];
+                        if (window.jQuery) { window.jQuery(select).trigger('change'); }
+                        else { select.dispatchEvent(new Event('change', {bubbles: true})); }
+                    });
+                });
+            }
+            window.forecastPrefill = prefill;
+            document.addEventListener('htmx:afterSettle', function () { setTimeout(prefill, 0); });
+            setTimeout(prefill, 50);
+        })();
+    </script>
+    <script>
+        // Period, forecast type and role are only needed while they are on screen
+        // (role mode and the per-row layout hide or replace them), so the browser's
+        // "required" check follows their visibility instead of being always on.
+        (function () {
+            var boxes = ['#role_container', '#period_container', '#forecast_type_container'];
+            function syncRequired() {
+                boxes.forEach(function (selector) {
+                    var box = document.querySelector(selector);
+                    if (!box) return;
+                    var visible = box.getClientRects().length > 0;
+                    box.querySelectorAll('select, input:not([type="hidden"])').forEach(function (el) {
+                        el.required = visible;
+                    });
+                });
+            }
+            window.forecastSyncRequired = syncRequired;
+            document.addEventListener('htmx:afterSettle', function () { setTimeout(syncRequired, 0); });
+            document.addEventListener('change', function () { setTimeout(syncRequired, 0); });
+            document.addEventListener('submit', syncRequired, true);
+            setTimeout(syncRequired, 50);
+        })();
+    </script>
     <script>
         // Turn the one choice into the switches the rest of the form works with, then let
         // the form redraw itself the way it does when one of those switches is flipped.
@@ -73,9 +120,6 @@
             set('is_role_based', mode !== 'user');
             set('is_whole_role', mode !== 'user');
             set('include_below', mode === 'below');
-            set('is_period_same', true);
-            set('is_forecast_type_same', true);
-            set('is_target_same', false);
             var trigger = document.querySelector('input[type="checkbox"][name="is_whole_role"]');
             if (trigger) trigger.dispatchEvent(new Event('change', {bubbles: true}));
         };
@@ -88,7 +132,7 @@
                 {{ condition_fields_tiltle }}
             {% else %}
                 {% trans "Conditions" %}
-            {% endif %}</label>
+            {% endif %}<span class="text-red-500"> *</span></label>
         <div id="condition-fields-container">
             {% if is_whole_role %}
                 {% include "forecast_target/whole_role_section.html" %}
@@ -103,7 +147,7 @@
                 id="add-condition-row-btn"
                 class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors {% if is_whole_role %}hidden{% endif %}"
                 hx-get="{{ add_condition_url }}&row_id=next"
-                hx-include="[name='role'], [name='is_role_based'], [name='is_period_same'], [name='is_target_same'], [name='is_forecast_type_same']"
+                hx-include="[name='role'], [name='is_role_based']"
                 hx-target="#condition-fields-container"
                 hx-swap="beforeend"
             >

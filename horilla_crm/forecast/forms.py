@@ -36,9 +36,6 @@ class ForecastTargetForm(HorillaModelForm):
         "is_role_based",
         "is_whole_role",
         "include_below",
-        "is_period_same",
-        "is_target_same",
-        "is_forecast_type_same",
     ]
 
     is_role_based = forms.BooleanField(
@@ -51,7 +48,7 @@ class ForecastTargetForm(HorillaModelForm):
                 "hx-post": reverse_lazy("forecast:toggle_role_based"),
                 "hx-target": "#condition-fields-container",
                 "hx-swap": "innerHTML",
-                "hx-include": '[name="role"],[name="is_role_based"],[name="is_period_same"],[name="is_target_same"],[name="is_forecast_type_same"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="is_whole_role"],[name="include_below"]',
+                "hx-include": '[name="role"],[name="is_role_based"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="is_whole_role"],[name="include_below"]',
                 "hx-trigger": "change",
             }
         ),
@@ -67,7 +64,7 @@ class ForecastTargetForm(HorillaModelForm):
                 "hx-post": reverse_lazy("forecast:toggle_role_based"),
                 "hx-target": "#condition-fields-container",
                 "hx-swap": "innerHTML",
-                "hx-include": '[name="role"],[name="is_role_based"],[name="is_whole_role"],[name="include_below"],[name="is_period_same"],[name="is_target_same"],[name="is_forecast_type_same"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="wr_amount"],[name="wr_period"],[name="wr_type"]',
+                "hx-include": '[name="role"],[name="is_role_based"],[name="is_whole_role"],[name="include_below"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="wr_amount"],[name="wr_period"],[name="wr_type"]',
                 "hx-trigger": "change",
             }
         ),
@@ -86,54 +83,6 @@ class ForecastTargetForm(HorillaModelForm):
                 "hx-target": "#condition-fields-container",
                 "hx-swap": "innerHTML",
                 "hx-include": '[name="role"],[name="is_role_based"],[name="is_whole_role"],[name="include_below"],[name="wr_amount"],[name="wr_period"],[name="wr_type"]',
-                "hx-trigger": "change",
-            }
-        ),
-    )
-
-    is_period_same = forms.BooleanField(
-        required=False,
-        label=_("Same Period for All"),
-        help_text=_("Apply the same period for all users"),
-        widget=forms.CheckboxInput(
-            attrs={
-                "class": "sr-only peer",
-                "hx-post": reverse_lazy("forecast:toggle_condition_fields"),
-                "hx-target": "#condition-fields-container",
-                "hx-swap": "innerHTML",
-                "hx-include": '[name="is_period_same"],[name="is_target_same"],[name="is_forecast_type_same"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="role"],[name="is_role_based"],[name="is_whole_role"],[name="include_below"]',
-                "hx-trigger": "change",
-            }
-        ),
-    )
-
-    is_target_same = forms.BooleanField(
-        required=False,
-        label=_("Same Target for All"),
-        help_text=_("Apply the same target amount for all users"),
-        widget=forms.CheckboxInput(
-            attrs={
-                "class": "sr-only peer",
-                "hx-post": reverse_lazy("forecast:toggle_condition_fields"),
-                "hx-target": "#condition-fields-container",
-                "hx-swap": "innerHTML",
-                "hx-include": '[name="is_period_same"],[name="is_target_same"],[name="is_forecast_type_same"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="role"],[name="is_role_based"],[name="is_whole_role"],[name="include_below"]',
-                "hx-trigger": "change",
-            }
-        ),
-    )
-
-    is_forecast_type_same = forms.BooleanField(
-        required=False,
-        label=_("Same Forecast Type for All"),
-        help_text=_("Apply the same forecast type for all users"),
-        widget=forms.CheckboxInput(
-            attrs={
-                "class": "sr-only peer",
-                "hx-post": reverse_lazy("forecast:toggle_condition_fields"),
-                "hx-target": "#condition-fields-container",
-                "hx-swap": "innerHTML",
-                "hx-include": '[name="is_period_same"],[name="is_target_same"],[name="is_forecast_type_same"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="role"],[name="is_role_based"],[name="is_whole_role"],[name="include_below"]',
                 "hx-trigger": "change",
             }
         ),
@@ -159,13 +108,6 @@ class ForecastTargetForm(HorillaModelForm):
         if self.instance and self.instance.role:
             self.fields["is_role_based"].initial = True
 
-        # A new target is set for users, with one period and one forecast type chosen
-        # once for all of them (each user keeps their own target). The "Same ... for All"
-        # and role switches are kept as hidden state behind the "Set Target For" choice.
-        if not self.instance.pk:
-            self.fields["is_period_same"].initial = True
-            self.fields["is_forecast_type_same"].initial = True
-
         # Set main form fields (not condition fields) to not required
         # Condition fields are automatically set to required=False by base class
         condition_fields = getattr(self, "condition_fields", [])
@@ -173,17 +115,11 @@ class ForecastTargetForm(HorillaModelForm):
             if field_name in self.fields and field_name not in condition_fields:
                 self.fields[field_name].required = False
 
-        # Add HTMX attributes for forcasts_type on main form only
-        if "forcasts_type" in self.fields and not self.row_id:
-            self.fields["forcasts_type"].widget.attrs.update(
-                {
-                    "hx-post": reverse_lazy("forecast:update_target_help_text"),
-                    "hx-target": "#target_amount_help_text",
-                    "hx-swap": "innerHTML",
-                    "hx-include": '[name="forcasts_type"]',
-                    "hx-trigger": "change",
-                }
-            )
+        # These are checked by the view, not the browser, so Django does not mark them
+        # required. They are still required, so do not offer the "x" to clear them.
+        for field_name in ["role", "period", "forcasts_type"]:
+            if field_name in self.fields:
+                self.fields[field_name].widget.attrs["data-allow-clear"] = "false"
 
         if "role" in self.fields:
             self.fields["role"].widget.attrs.update(
@@ -191,7 +127,7 @@ class ForecastTargetForm(HorillaModelForm):
                     "hx-post": reverse_lazy("forecast:toggle_role_based"),
                     "hx-target": "#condition-fields-container",
                     "hx-swap": "innerHTML",
-                    "hx-include": '[name="role"],[name="is_role_based"],[name="is_period_same"],[name="is_target_same"],[name="is_forecast_type_same"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="is_whole_role"],[name="include_below"]',
+                    "hx-include": '[name="role"],[name="is_role_based"],[name="period"],[name="target_amount"],[name="forcasts_type"],[name="is_whole_role"],[name="include_below"]',
                     "hx-trigger": "change",
                 }
             )
@@ -277,7 +213,7 @@ class ForecastTargetAmountForm(HorillaModelForm):
 class ForecastTypeForm(HorillaModelForm):
     """Form to create or update forecast types with condition rows."""
 
-    field_order = ["name", "forecast_type", "description"]
+    field_order = ["name", "is_active", "forecast_type", "description"]
 
     def __init__(self, *args, **kwargs):
         kwargs["condition_model"] = ForecastCondition
@@ -315,10 +251,5 @@ class ForecastTypeForm(HorillaModelForm):
         """Meta settings for ForecastTypeForm."""
 
         model = ForecastType
-        fields = "__all__"
-        exclude = [
-            "include_pipeline",
-            "include_best_case",
-            "include_closed",
-            "include_commit",
-        ]
+        fields = ["name", "is_active", "forecast_type", "description"]
+        keep_on_form = ["is_active"]

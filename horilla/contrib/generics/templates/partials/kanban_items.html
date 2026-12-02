@@ -11,7 +11,21 @@
         ondragstart="drag(event)"
         class="transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg"
     >
-        <div class="p-[20px] rounded-[5px] text-sm relative overflow-visible bg-white mb-2">
+        {% if kanban_attrs.permission or kanban_attrs.own_permission %}
+            {% filter_actions_by_permission kanban_attrs|wrap_in_list item as row_allowed_attrs %}
+        {% endif %}
+        <div
+            class="p-[20px] rounded-[5px] text-sm relative overflow-visible bg-white mb-2 {% if kanban_attrs.row_click != False and kanban_attrs|get_item:'hx-get' and row_allowed_attrs or kanban_attrs.row_click != False and kanban_attrs|get_item:'hx-get' and not kanban_attrs.permission and not kanban_attrs.own_permission %}cursor-pointer{% endif %}"
+            {% if kanban_attrs.row_click != False and kanban_attrs|get_item:'hx-get' and row_allowed_attrs or kanban_attrs.row_click != False and kanban_attrs|get_item:'hx-get' and not kanban_attrs.permission and not kanban_attrs.own_permission %}
+                data-row-open
+                {% for attr_name, attr_value in kanban_attrs.items %}
+                    {% if attr_name not in 'class style permission own_permission owner_field owner_method hx-trigger row_click' %}
+                        {{ attr_name }}="{{ attr_value|format:item|safe }}"
+                    {% endif %}
+                {% endfor %}
+                hx-trigger="click[!event.target.closest('a,button,input,select,textarea,label,.select2-container,[contenteditable],[data-no-row-click],.card-open-title')]"
+            {% endif %}
+        >
             {% if allowed_actions %}
                 <button
                     class="card-item-menu-btn p-1.5 text-gray-400 hover:text-primary-600"
@@ -34,6 +48,9 @@
 
             <div
                 id="kann-{{ item.pk }}"
+                data-no-row-click
+                onclick="event.stopPropagation()"
+                hx-disinherit="hx-target hx-swap hx-select hx-push-url"
                 class="card-item-menu hidden bg-white rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-[100px]"
             >
                 <ul class="py-2 text-sm" aria-labelledby="kanb-{{ item.pk }}">
@@ -67,10 +84,10 @@
 
                             {% if allowed_kanban_attrs %}
                                 <p
-                                    class="mb-1 hover:text-primary-600 cursor-pointer truncate"
+                                    class="card-open-title mb-1 cursor-pointer truncate hover:!text-primary-600"
                                     title="{{ item.display_columns.0.value|default:'–'|escape }}"
                                     {% for attr_name, attr_value in kanban_attrs.items %}
-                                        {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' %}
+                                        {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' %}
                                             {{ attr_name }}="{{ attr_value|format:item|safe }}"
                                         {% endif %}
                                     {% endfor %}
@@ -88,11 +105,11 @@
                         {% else %}
                             {# No permission check - render normally (string attrs) #}
                             <p
-                                class="mb-1 truncate {% if kanban_attrs %} hover:text-primary-600 cursor-pointer{% endif %}"
+                                class="card-open-title mb-1 truncate {% if kanban_attrs %} cursor-pointer hover:!text-primary-600{% endif %}"
                                 title="{{ item.display_columns.0.value|default:'–'|escape }}"
                                 {% if kanban_attrs %}
                                     {% for attr_name, attr_value in kanban_attrs.items %}
-                                        {% if attr_name not in 'class style permission own_permission owner_field owner_method' %}
+                                        {% if attr_name not in 'class style permission own_permission owner_field owner_method row_click' %}
                                             {{ attr_name }}="{{ attr_value|format:item|safe }}"
                                         {% endif %}
                                     {% endfor %}

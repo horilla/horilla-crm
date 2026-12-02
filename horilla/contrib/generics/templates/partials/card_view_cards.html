@@ -8,7 +8,24 @@
             {% endwith %}
         {% endif %}
     {% endwith %}
-    <div class="card-item p-[20px] rounded-[5px] text-sm relative bg-white mb-2 [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+    {% with row_attrs=col_attrs|lookup:columns.0.1 %}
+    {% if row_attrs|get_item:'hx-get' %}
+        {% col_attr_has_permission row_attrs data as row_attr_allowed %}
+    {% else %}
+        {% col_attr_has_permission None data as row_attr_allowed %}
+    {% endif %}
+    <div
+        class="card-item p-[20px] rounded-[5px] text-sm relative bg-white mb-2 [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg {% if row_attr_allowed and row_attrs|get_item:'hx-get' and row_attrs.row_click != False %}cursor-pointer{% endif %}"
+        {% if row_attr_allowed and row_attrs|get_item:'hx-get' and row_attrs.row_click != False %}
+            data-row-open
+            {% for attr_name, attr_value in row_attrs.items %}
+                {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' and attr_name != 'hx-trigger' %}
+                    {{ attr_name }}="{{ attr_value|format:data|safe }}"
+                {% endif %}
+            {% endfor %}
+            hx-trigger="click[!event.target.closest('a,button,input,select,textarea,label,.select2-container,[contenteditable],[data-no-row-click],.card-open-title')]"
+        {% endif %}
+    >
         {% if visible_actions %}
             {% filter_actions_by_permission visible_actions data as allowed_actions %}
             {% if allowed_actions %}
@@ -30,6 +47,9 @@
                 </button>
                 <div
                     id="card-menu-{{ data.id }}"
+                    data-no-row-click
+                    onclick="event.stopPropagation()"
+                    hx-disinherit="hx-target hx-swap hx-select hx-push-url"
                     class="card-item-menu hidden bg-white rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-[100px]"
                 >
                     <ul class="py-2 text-sm" aria-labelledby="card-menu-{{ data.id }}">
@@ -65,16 +85,16 @@
                                     {% filter_actions_by_permission col_attrs_for_field|wrap_in_list data as allowed_col_attrs %}
                                     {% if allowed_col_attrs %}
                                         <p
-                                            class="mb-0 font-medium text-color-700 cursor-pointer hover:text-primary-600 overflow-visible"
+                                            class="card-open-title group mb-0 cursor-pointer overflow-visible font-medium text-color-700 hover:!text-primary-600"
                                             {% for attr_name, attr_value in col_attrs_for_field.items %}
-                                                {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' %}
+                                                {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' %}
                                                     {{ attr_name }}="{{ attr_value|format:data }}"
                                                 {% endif %}
                                             {% endfor %}
                                         >
                                             {% if data|get_field:first_cell.1|length > 20 %}
                                                 <span
-                                                    class="truncate block max-w-full"
+                                                    class="block max-w-full truncate group-hover:!text-primary-600"
                                                     title="{{ data|get_field:first_cell.1|default:'N/A'|escape }}"
                                                 >{{ data|get_field:first_cell.1|truncatechars:20|escape }}</span>
                                             {% else %}
@@ -88,16 +108,16 @@
                                     {% endif %}
                                 {% else %}
                                     <p
-                                        class="mb-0 font-medium text-color-700 cursor-pointer hover:text-primary-600 overflow-visible"
+                                        class="card-open-title group mb-0 cursor-pointer overflow-visible font-medium text-color-700 hover:!text-primary-600"
                                         {% for attr_name, attr_value in col_attrs_for_field.items %}
-                                            {% if attr_name != 'class' and attr_name != 'style' %}
+                                            {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' %}
                                                 {{ attr_name }}="{{ attr_value|format:data }}"
                                             {% endif %}
                                         {% endfor %}
                                     >
                                         {% if data|get_field:first_cell.1|length > 20 %}
                                             <span
-                                                class="truncate block max-w-full"
+                                                class="block max-w-full truncate group-hover:!text-primary-600"
                                                 title="{{ data|get_field:first_cell.1|default:'N/A'|escape }}"
                                             >{{ data|get_field:first_cell.1|truncatechars:20|escape }}</span>
                                         {% else %}
@@ -154,6 +174,7 @@
             {% endfor %}
         {% endwith %}
     </div>
+    {% endwith %}
 {% endfor %}
 {% if has_next %}
     <div

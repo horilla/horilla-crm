@@ -24,6 +24,7 @@ from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.field_management.models import (
     CustomFieldValue,
     parse_choice_values,
+    to_boolean_value,
     to_date_value,
     to_datetime_value,
 )
@@ -36,6 +37,7 @@ from horilla.contrib.field_management.utils.custom_fields import (
     safe_custom_field_label,
 )
 from horilla.db.models import Q
+from horilla.utils.translation import gettext as _
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +49,7 @@ FILTER_TYPE_MAP = {
     "single_choice": "choice",
     "date": "date",
     "datetime": "datetime",
+    "boolean": "choice",
 }
 
 
@@ -64,6 +67,11 @@ def custom_field_filter_dicts(model, filterset_class=None):
         choices = []
         if defn.field_type in ("choice", "single_choice"):
             choices = [{"value": c, "label": c} for c in defn.get_choices_list()]
+        elif defn.field_type == "boolean":
+            choices = [
+                {"value": "true", "label": str(_("True"))},
+                {"value": "false", "label": str(_("False"))},
+            ]
         field_dicts.append(
             {
                 "name": custom_field_form_name(defn),
@@ -138,6 +146,8 @@ def matching_object_ids(model, defn, operator, value, start_value, end_value):
         return _matching_date_object_ids(
             base, defn.field_type, operator, value, start_value, end_value
         )
+    if defn.field_type == "boolean":
+        return _matching_boolean_object_ids(base, operator, value)
     numeric = defn.field_type == "number"
     choice = defn.field_type in ("choice", "single_choice")
     value_key = "value_number" if numeric else "value_text"
@@ -229,6 +239,24 @@ def matching_object_ids(model, defn, operator, value, start_value, end_value):
         **{f"{value_key}__{lookup_suffix}": filter_value}
     )
     return (True, qs.values_list("object_id", flat=True))
+
+
+def _matching_boolean_object_ids(base, operator, value):
+    """``(include, object_ids)`` for a boolean custom-field filter."""
+    filled = base.exclude(value_text="")
+    if operator == "isnull":
+        return (False, filled.values_list("object_id", flat=True))
+    if operator == "isnotnull":
+        return (True, filled.values_list("object_id", flat=True))
+    if operator not in ("exact", "ne"):
+        return None
+    flag = to_boolean_value(value)
+    if flag is None:
+        return None
+    ids = filled.filter(value_text="true" if flag else "false").values_list(
+        "object_id", flat=True
+    )
+    return (operator == "exact", ids)
 
 
 def _matching_date_object_ids(
@@ -358,4 +386,10 @@ def relabel_applied_filter_slot_rows(request, model, context):
         row["operator_display"] = get_operator_label(
             FILTER_TYPE_MAP.get(defn.field_type, "text"), operators[row_id]
         )
+        if defn.field_type == "boolean":
+            labels = {"true": str(_("True")), "false": str(_("False"))}
+            parts = [part for part in str(row.get("value") or "").split(",") if part]
+            shown = [labels.get(part.strip().lower(), part) for part in parts]
+            row["value_list"] = shown
+            row["value"] = ", ".join(shown)
     return context

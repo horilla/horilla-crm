@@ -51,6 +51,9 @@ def get_field_requirements_for_model(model):
     ).values_list("field_name", "is_required")
 
     for field_name, is_required in rows:
+        if str(field_name).startswith("cf_"):
+            # A custom field's requirement lives on its own definition.
+            continue
         if is_required:
             requirements[field_name] = True
             continue

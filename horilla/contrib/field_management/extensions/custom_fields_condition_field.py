@@ -32,6 +32,7 @@ from horilla.contrib.field_management.utils.custom_fields import (
 )
 from horilla.extension.view import ViewExtension
 from horilla.utils import timezone
+from horilla.utils.translation import gettext as _
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +48,7 @@ _WIDGET_BY_FIELD_TYPE = {
     "choice": "multiselect",
     "date": "date",
     "datetime": "datetime",
+    "boolean": "select",
 }
 _OPERATOR_TYPE_BY_FIELD_TYPE = {
     "small_text": "text",
@@ -56,6 +58,7 @@ _OPERATOR_TYPE_BY_FIELD_TYPE = {
     "choice": "choice",
     "date": "date",
     "datetime": "datetime",
+    "boolean": "choice",
 }
 
 
@@ -98,6 +101,8 @@ class CustomFieldConditionExtension:
         }
         if definition.field_type in ("single_choice", "choice"):
             info["choices"] = [(c, c) for c in definition.get_choices_list()]
+        elif definition.field_type == "boolean":
+            info["choices"] = [("true", _("True")), ("false", _("False"))]
         return info
 
     def get_value(self, field_name, instance):
@@ -126,6 +131,8 @@ class CustomFieldConditionExtension:
         value = cfv.get_value()
         if isinstance(value, list):
             return ",".join(str(item) for item in value)
+        if isinstance(value, bool):
+            return "true" if value else "false"
         if isinstance(value, (date, datetime)):
             return value.isoformat()
         return "" if value is None else str(value)

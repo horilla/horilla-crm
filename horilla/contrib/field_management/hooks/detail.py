@@ -29,6 +29,7 @@ from django.utils.translation import gettext_lazy as _
 from horilla.apps import apps
 from horilla.contrib.field_management.models import (
     CustomFieldDefinition,
+    to_boolean_value,
     to_date_value,
     to_datetime_value,
 )
@@ -253,6 +254,13 @@ def build_custom_field_info(definition, obj):
             {"value": choice, "label": choice}
             for choice in definition.get_choices_list()
         ]
+    if definition.field_type == "boolean":
+        flag = to_boolean_value(value)
+        info["value"] = "" if flag is None else ("true" if flag else "false")
+        info["choices"] = [
+            {"value": "true", "label": str(_("Yes"))},
+            {"value": "false", "label": str(_("No"))},
+        ]
     if definition.field_type == "number":
         info["step"] = "0.0001"
     if definition.field_type in DATE_FIELD_TYPES:
@@ -309,6 +317,13 @@ def _validate_inline_value(definition, raw_value):
         if definition.is_required and not value:
             return str(_("This field is required."))
         if value and value not in set(definition.get_choices_list()):
+            return str(_("Select a valid choice."))
+        return None
+    if definition.field_type == "boolean":
+        value = str(raw_value or "").strip()
+        if definition.is_required and not value:
+            return str(_("This field is required."))
+        if value and to_boolean_value(value) is None:
             return str(_("Select a valid choice."))
         return None
     if definition.is_required and str(raw_value).strip() == "":

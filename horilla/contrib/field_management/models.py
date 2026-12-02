@@ -105,6 +105,16 @@ class FieldRequirement(HorillaCoreModel):
         return ""
 
     @property
+    def custom_field_definition(self):
+        """The custom field this row targets (``cf_<id>``), else None."""
+        from .utils.custom_fields import get_definition_by_form_name
+
+        model = self.model_class
+        if model is None or not str(self.field_name).startswith("cf_"):
+            return None
+        return get_definition_by_form_name(model, self.field_name)
+
+    @property
     def model_field(self):
         """Return the target model field, or None when it no longer exists."""
         model = self.model_class
@@ -118,6 +128,9 @@ class FieldRequirement(HorillaCoreModel):
     @property
     def field_label(self):
         """Return the target field's human-readable name."""
+        definition = self.custom_field_definition
+        if definition is not None:
+            return str(definition.name)
         field = self.model_field
         if field is None:
             return self.field_name
@@ -142,6 +155,14 @@ class FieldRequirement(HorillaCoreModel):
             kwargs={"pk": self.pk},
         )
 
+    def save(self, *args, **kwargs):
+        """Keep a custom field's own Required setting in step with this row."""
+        super().save(*args, **kwargs)
+        definition = self.custom_field_definition
+        if definition is not None and definition.is_required != self.is_required:
+            definition.is_required = self.is_required
+            definition.save(update_fields=["is_required"])
+
     def clean(self):
         """Reject overrides that target unknown fields or would break saves."""
         super().clean()
@@ -159,6 +180,9 @@ class FieldRequirement(HorillaCoreModel):
                     % {"model": model._meta.verbose_name}
                 }
             )
+
+        if self.custom_field_definition is not None:
+            return
 
         field = self.model_field
         if field is None:
@@ -349,6 +373,26 @@ def to_datetime_value(val):
     return parsed
 
 
+def to_boolean_value(val):
+    """Return True/False for a stored or submitted boolean, None when unset."""
+    if isinstance(val, bool):
+        return val
+    text = str(val).strip().lower() if val is not None else ""
+    if text in ("true", "1", "yes", "on"):
+        return True
+    if text in ("false", "0", "no", "off"):
+        return False
+    return None
+
+
+def boolean_display(val):
+    """Yes / No for a boolean value, empty when unset."""
+    flag = to_boolean_value(val)
+    if flag is None:
+        return ""
+    return str(_("Yes") if flag else _("No"))
+
+
 class CustomFieldDefinition(HorillaCoreModel):
     """
     Defines a user-created custom field attached to a specific model
@@ -363,6 +407,7 @@ class CustomFieldDefinition(HorillaCoreModel):
         ("single_choice", _("Single Choice")),
         ("date", _("Date")),
         ("datetime", _("Date and Time")),
+        ("boolean", _("Boolean")),
     ]
 
     content_type = models.ForeignKey(
@@ -467,6 +512,8 @@ class CustomFieldValue(HorillaCoreModel):
             return self.value_date
         if field_type == "datetime":
             return self.value_datetime
+        if field_type == "boolean":
+            return to_boolean_value(self.value_text)
         if field_type == "choice":
             return parse_choice_values(self.value_text)
         if field_type == "single_choice":
@@ -476,6 +523,8 @@ class CustomFieldValue(HorillaCoreModel):
 
     def get_display_value(self):
         """Return a user-facing string for list/detail display."""
+        if self.field_definition.field_type == "boolean":
+            return boolean_display(self.get_value())
         if self.field_definition.field_type in ("choice", "single_choice"):
             return format_choice_display(self.value_text)
         value = self.get_value()
@@ -503,6 +552,9 @@ class CustomFieldValue(HorillaCoreModel):
             self.value_datetime = to_datetime_value(val)
         elif field_type in ("choice", "single_choice"):
             self.value_text = serialize_choice_values(val)
+        elif field_type == "boolean":
+            flag = to_boolean_value(val)
+            self.value_text = "" if flag is None else ("true" if flag else "false")
         else:
             self.value_text = str(val) if val is not None else ""
 

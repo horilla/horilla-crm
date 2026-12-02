@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta
 
 # Django imports
 # Third-party imports (Django)
+from django.apps import apps
 from django.conf import settings
 
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
@@ -62,8 +63,13 @@ class RecycleBin(models.Model):
 
     def get_model_display_name(self):
         """
-        Returns just the model name in a human-readable format
+        Returns the verbose name of the deleted record's model, falling back
+        to a title-cased model name if the model can no longer be resolved
         """
+        try:
+            return str(apps.get_model(self.model_name)._meta.verbose_name).title()
+        except (LookupError, ValueError):
+            pass
         model_part = self.model_name.split(".")[-1]
 
         return "".join(word.title() for word in model_part.split("_"))

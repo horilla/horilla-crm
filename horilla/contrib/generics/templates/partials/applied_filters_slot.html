@@ -32,7 +32,7 @@
     role="group"
 >
     <div
-        class="flex items-center gap-2 h-8 ps-1 {% if applied_filter_slot_has_filters %}pe-3{% else %}pe-1.5{% endif %} rounded-full border border-primary-500 bg-primary-300 text-xs"
+        class="flex items-center gap-2 h-8 ps-1 pe-1.5 rounded-full border border-primary-500 bg-primary-300 text-xs"
         tabindex="0"
     >
         <span class="sr-only">{% trans "Applied Filters" %}</span>
@@ -81,6 +81,31 @@
                 hx-push-url="{{ filter_push_url }}"
                 hx-trigger="click"
                 hx-on:click="$('#searchInput').val('')"
+            >
+                <svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>
+            </button>
+        {% else %}
+            {# Filters applied: the tag's close clears them all (the card keeps the per-filter removes) #}
+            <button
+                type="button"
+                class="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-primary-600 hover:bg-white cursor-pointer"
+                aria-label="{% trans 'Clear All' %}"
+                title="{% trans 'Clear All' %}"
+                hx-get="{{ main_url }}?clear_all_filters=true{% for key, values in query_params.items %}{% if key not in 'field,operator,value,start_value,end_value,apply_filter,clear_all_filters,page,search,hx_trigger' %}{% for value in values %}&{{ key }}={{ value|urlencode }}{% endfor %}{% endif %}{% endfor %}"
+                hx-target="#{{ main_session_id|default:'mainSession' }}"
+                hx-select="#{{ main_session_id|default:'mainSession' }}"
+                hx-select-oob="#navBar"
+                hx-swap="outerHTML"
+                hx-preserve="true"
+                hx-push-url="{{ filter_push_url }}"
+                hx-trigger="click"
+                hx-on:click="
+                    $('#searchInput').val('');
+                    try {
+                        const storageKey = 'filterPanelVisible:' + window.location.pathname;
+                        localStorage.removeItem(storageKey);
+                    } catch (e) {}
+                "
             >
                 <svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>
             </button>
@@ -153,27 +178,6 @@
                 {% endfor %}
             </ul>
             <div class="flex items-center justify-end gap-2 border-t border-[#0000001a] px-2.5 py-2">
-                <button
-                    type="button"
-                    class="outline outline-1 outline-offset-[-1px] outline-primary-600 rounded-md hover:bg-primary-300 transition duration-300 text-primary-600 whitespace-nowrap cursor-pointer text-xs px-3 py-1"
-                    hx-get="{{ main_url }}?clear_all_filters=true{% for key, values in query_params.items %}{% if key not in 'field,operator,value,start_value,end_value,apply_filter,clear_all_filters,page,search,hx_trigger' %}{% for value in values %}&{{ key }}={{ value|urlencode }}{% endfor %}{% endif %}{% endfor %}"
-                    hx-target="#{{ main_session_id|default:'mainSession' }}"
-                    hx-select="#{{ main_session_id|default:'mainSession' }}"
-                    hx-select-oob="#navBar"
-                    hx-swap="outerHTML"
-                    hx-preserve="true"
-                    hx-push-url="{{ filter_push_url }}"
-                    hx-trigger="click"
-                    hx-on:click="
-                        $('#searchInput').val('');
-                        try {
-                            const storageKey = 'filterPanelVisible:' + window.location.pathname;
-                            localStorage.removeItem(storageKey);
-                        } catch (e) {}
-                    "
-                >
-                    {% trans "Clear All" %}
-                </button>
                 {% if save_to_list_option and applied_filter_slot_has_filters %}
                     <button
                         type="button"

@@ -8,13 +8,7 @@
     <div id="sec1" class="sec1">
         <div class="p-5">
             {% modal_header _('Lead Conversion') on_close="closeContentModal()" %}
-            {% if form.non_field_errors %}
-                <div class="bg-red-50 text-red-500 rounded px-4 py-3 text-sm mb-4">
-                    {% for error in form.non_field_errors %}
-                        {{ error }}<br>
-                    {% endfor %}
-                </div>
-            {% endif %}
+            {% error_box form.non_field_errors size="sm" %}
             <h3 class="text-sm text-color-600 mb-2 font-semibold">{% trans "Account" %}</h3>
             <div class="radio-group flex gap-6 mb-3">
                 <label class="flex items-center gap-2">
@@ -152,11 +146,7 @@
                         </option>
                     {% endfor %}
                 </select>
-                {% if form.owner.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-sm mb-4 mt-2">
-                        {{ form.owner.errors.0 }}
-                    </div>
-                {% endif %}
+                {% error_box form.owner.errors size="sm" %}
             </div>
             <div class="flex justify-end p-5 pe-0">
                 {% btn _("Convert") type="submit" %}

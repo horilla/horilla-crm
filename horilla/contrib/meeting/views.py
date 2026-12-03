@@ -597,7 +597,7 @@ class MeetingUserSettingsView(LoginRequiredMixin, View):
             )
             cfg.client_id = request.POST.get("client_id", "").strip()
             cfg.client_secret = request.POST.get("client_secret", "").strip()
-            cfg.tenant_id = request.POST.get("tenant_id", "common").strip()
+            cfg.tenant_id = request.POST.get("tenant_id", "").strip()
             cfg.company = company
             cfg.save(
                 update_fields=["client_id", "client_secret", "tenant_id", "company"]

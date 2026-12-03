@@ -453,7 +453,7 @@
                                                     <input
                                                         type="text"
                                                         name="tenant_id"
-                                                        value="{{ card.tenant_id|default:'common' }}"
+                                                        value="{{ card.tenant_id|default:'' }}"
                                                         class="w-full border border-dark-50 rounded-md px-3 py-1.5 text-sm mt-1 focus:outline-none focus:border-primary-500"
                                                         required
                                                     >
@@ -594,7 +594,7 @@
                                             <input
                                                 type="text"
                                                 name="tenant_id"
-                                                value="{{ card.tenant_id|default:'common' }}"
+                                                value="{{ card.tenant_id|default:'' }}"
                                                 placeholder="{% trans 'Directory (tenant) ID' %}"
                                                 class="w-full border border-dark-50 rounded-md px-3 py-1.5 text-sm mt-1 focus:outline-none focus:border-primary-500"
                                                 required

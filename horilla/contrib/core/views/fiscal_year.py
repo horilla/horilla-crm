@@ -560,7 +560,10 @@ class FiscalYearCalendarPreviewView(LoginRequiredMixin, View, FiscalYearCalendar
             ),
         }
         start_date_month = request.GET.get("start_date_month", "january")
-        start_date_day = int(request.GET.get("start_date_day", 1))
+        try:
+            start_date_day = int(request.GET.get("start_date_day") or 1)
+        except (TypeError, ValueError):
+            start_date_day = 1
         week_start_day = request.GET.get("week_start_day", "monday")
 
         context = self.get_calendar_data(

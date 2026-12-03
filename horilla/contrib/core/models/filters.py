@@ -88,6 +88,11 @@ class KanbanGroupBy(models.Model):
                 if include_fields is not None and field.name not in include_fields:
                     continue
 
+                # Fields that cannot be edited (editable=False) are not offered
+                # for grouping.
+                if not getattr(field, "editable", True):
+                    continue
+
                 if isinstance(field, models.CharField) and field.choices:
                     choices.append((field.name, field.verbose_name or field.name))
                 elif isinstance(field, models.ForeignKey):

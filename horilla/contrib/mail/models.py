@@ -11,11 +11,7 @@ from django.conf import settings
 from django.template import engines
 
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
-from horilla.contrib.utils.methods import (
-    render_template,
-    sanitize_html,
-    sanitize_plain_text,
-)
+from horilla.contrib.utils.methods import sanitize_html, sanitize_plain_text
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 from horilla.core.exceptions import ValidationError
 
@@ -221,10 +217,6 @@ class HorillaMailConfiguration(HorillaCoreModel):
         super().__init__(*args, **kwargs)
         self._saving = False
 
-    def custom_actions(self):
-        """Return custom action buttons for the admin interface."""
-        return render_template(path="mail_actions.html", context={"instance": self})
-
     def get_detail_url(self):
         """Return the detail modal URL for this mail configuration."""
         return reverse_lazy("mail:mail_config_detail_view", kwargs={"pk": self.pk})
@@ -244,6 +236,18 @@ class HorillaMailConfiguration(HorillaCoreModel):
     def get_delete_url(self):
         """Return the delete URL for this mail configuration."""
         return reverse_lazy("mail:mail_server_delete_view", kwargs={"pk": self.pk})
+
+    def get_test_email_url(self):
+        """Return the "send a test mail" form URL for this mail configuration."""
+        return f"{reverse_lazy('mail:send_test_email_view')}?instance_id={self.pk}"
+
+    def get_outlook_refresh_url(self):
+        """Return the Outlook token refresh URL for this mail configuration."""
+        return reverse_lazy("mail:outlook_refresh_token", kwargs={"pk": self.pk})
+
+    def get_outlook_login_url(self):
+        """Return the Outlook OAuth login URL for this mail configuration."""
+        return reverse_lazy("mail:outlook_mail_server_login", kwargs={"pk": self.pk})
 
     def clean(self):
         """Validate that company is set when the configuration is not primary."""
@@ -805,6 +809,15 @@ class HorillaMailTemplate(HorillaCoreModel):
             self.subject = sanitize_plain_text(self.subject)
         if self.body:
             self.body = sanitize_html(self.body)
+
+    def unique_error_message(self, model_class, unique_check):
+        """Title is unique per company. Company is assigned on save, not on the form."""
+        if set(unique_check) == {"title", "company"}:
+            return ValidationError(
+                _("A mail template with this title already exists in this company."),
+                code="unique_together",
+            )
+        return super().unique_error_message(model_class, unique_check)
 
     def save(self, *args, **kwargs):
         """Override save to ensure clean() is called for validation."""

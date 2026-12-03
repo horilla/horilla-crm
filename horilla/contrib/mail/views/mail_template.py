@@ -32,7 +32,6 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import DetailView, FormView, TemplateView, View
 from horilla.web import HttpNotFound, JsonResponse, RefreshResponse, ScriptResponse
 
-# Local imports
 from ..filters import HorillaMailTemplateFilter
 from ..forms import (
     HorillaMailTemplateForm,
@@ -40,6 +39,9 @@ from ..forms import (
     SaveAsMailTemplateForm,
 )
 from ..models import HorillaMailTemplate
+
+# Local imports
+from .core.access import record_or_mail_permission_required
 
 
 @method_decorator(
@@ -177,7 +179,12 @@ class MailTemplateListView(LoginRequiredMixin, HorillaListView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["mail.add_horillamailtemplate"]),
+    permission_required_or_denied(
+        [
+            "mail.add_horillamailtemplate",
+            "mail.change_horillamailtemplate",
+        ]
+    ),
     name="dispatch",
 )
 class MailTemplateCreateUpdateView(LoginRequiredMixin, FormView):
@@ -194,8 +201,16 @@ class MailTemplateCreateUpdateView(LoginRequiredMixin, FormView):
         self.object = None
 
     def dispatch(self, request, *args, **kwargs):
-        """Resolve template by pk from kwargs and delegate to parent dispatch."""
+        """Check add/change permission, resolve template by pk and delegate to parent."""
         self.template_id = kwargs.get("pk")
+        # Creating needs add; editing needs change (the decorator lets either in).
+        required_perm = (
+            "mail.change_horillamailtemplate"
+            if self.template_id
+            else "mail.add_horillamailtemplate"
+        )
+        if not request.user.has_perm(required_perm):
+            return render(request, "403.html", {"modal": True})
         if self.template_id:
             try:
                 self.object = get_object_or_404(
@@ -277,7 +292,11 @@ class MailTemplateCreateUpdateView(LoginRequiredMixin, FormView):
             return ScriptResponse(reload=True, extra="closehorillaModal();")
 
         except ValidationError as e:
-            messages.error(self.request, str(e))
+            if hasattr(e, "error_dict"):
+                for field, errors in e.error_dict.items():
+                    form.add_error(field if field in form.fields else None, errors)
+            else:
+                form.add_error(None, e)
             return self.form_invalid(form)
         except Exception as e:
             messages.error(self.request, f"An error occurred: {str(e)}")
@@ -286,7 +305,7 @@ class MailTemplateCreateUpdateView(LoginRequiredMixin, FormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["mail.view_horillamailtemplate"]),
+    record_or_mail_permission_required(["mail.view_horillamailtemplate"]),
     name="dispatch",
 )
 class MailTemplatePreviewView(LoginRequiredMixin, TemplateView):
@@ -316,7 +335,7 @@ class MailTemplatePreviewView(LoginRequiredMixin, TemplateView):
 
 
 @method_decorator(
-    permission_required_or_denied(["mail.view_horillamailtemplate"]),
+    record_or_mail_permission_required(["mail.view_horillamailtemplate"]),
     name="dispatch",
 )
 class TemplateContentView(LoginRequiredMixin, View):
@@ -352,7 +371,7 @@ class TemplateContentView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["mail.view_horillamailtemplate"]),
+    record_or_mail_permission_required(["mail.view_horillamailtemplate"]),
     name="dispatch",
 )
 class MailTemplateSelectView(LoginRequiredMixin, View):
@@ -370,12 +389,13 @@ class MailTemplateSelectView(LoginRequiredMixin, View):
             {
                 "form": form,
                 "model_name": model_name,
+                "object_id": request.GET.get("object_id", ""),
             },
         )
 
 
 @method_decorator(
-    permission_required_or_denied(["mail.view_horillamailtemplate"]),
+    record_or_mail_permission_required(["mail.view_horillamailtemplate"]),
     name="dispatch",
 )
 class SaveAsMailTemplateView(LoginRequiredMixin, View):
@@ -406,6 +426,8 @@ class SaveAsMailTemplateView(LoginRequiredMixin, View):
             context = {
                 "form": form,
                 "model_name": model_name,
+                "object_id": request.GET.get("object_id", "")
+                or request.POST.get("object_id", ""),
                 "message_content": message_content,
                 "errors": form.errors,
                 "empty_body_error": empty_body_error,
@@ -458,6 +480,7 @@ class SaveAsMailTemplateView(LoginRequiredMixin, View):
         context = {
             "form": form,
             "model_name": request.POST.get("model_name", ""),
+            "object_id": request.POST.get("object_id", ""),
             "message_content": message_content,
             "errors": form.errors,
             "empty_body_error": empty_body_error,

@@ -13,26 +13,29 @@
                     name="start_date_month"
                     id="{{ form.start_date_month.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.start_date_month.label|select_ph }}"
+                    {% if not form.start_date_month.field.required %}data-allow-clear="true"{% endif %}
                     {% if form.start_date_month.field.required %}
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.start_date_month.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.start_date_month.label %}Select {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.start_date_month.field.choices %}
                         {% if value %}
-                        <option value="{{ value }}" {% if form.start_date_month.value == value %}selected{% endif %}>
-                            {{ label }}
-                        </option>
+                            <option
+                                value="{{ value }}"
+                                {% if form.start_date_month.value == value %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
-                {% if form.start_date_month.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.start_date_month.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.start_date_month.errors %}
             </div>
             <div class="{% if 'display_year_based_on' in full_width_fields %}col-span-2{% else %}col-span-1{% endif %} flex flex-col">
                 <label
@@ -48,31 +51,30 @@
                     name="display_year_based_on"
                     id="{{ form.display_year_based_on.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.display_year_based_on.label|select_ph }}"
+                    {% if not form.display_year_based_on.field.required %}data-allow-clear="true"{% endif %}
                     {% if form.display_year_based_on.field.required %}
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.display_year_based_on.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.display_year_based_on.label %}Select
+                            {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.display_year_based_on.field.choices %}
                         {% if value %}
-                        <option
-                            value="{{ value }}"
-                            {% if form.display_year_based_on.value == value %}
-                                selected
-                            {% endif %}
-                        >
-                            {{ label }}
-                        </option>
+                            <option
+                                value="{{ value }}"
+                                {% if form.display_year_based_on.value == value %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
-                {% if form.display_year_based_on.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.display_year_based_on.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.display_year_based_on.errors %}
             </div>
         {% elif fiscal_year_type == 'custom' %}
             <!-- Custom Fiscal Year Fields -->
@@ -87,6 +89,8 @@
                     name="format_type"
                     id="{{ form.format_type.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.format_type.label|select_ph }}"
+                    {% if not form.format_type.field.required %}data-allow-clear="true"{% endif %}
                     hx-get="{% url 'core:fiscal_year_fields' %}"
                     hx-target="#dynamic-fields"
                     hx-swap="innerHTML"
@@ -96,22 +100,18 @@
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.format_type.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.format_type.label %}Select {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.format_type.field.choices %}
                         {% if value %}
-                        <option value="{{ value }}" {% if form.format_type.value == value %}selected{% endif %}>
-                            {{ label }}
-                        </option>
+                            <option value="{{ value }}" {% if form.format_type.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
-                {% if form.format_type.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.format_type.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.format_type.errors %}
             </div>
 
             {% if show_year_based_format %}
@@ -129,6 +129,8 @@
                         name="year_based_format"
                         id="{{ form.year_based_format.id_for_label }}"
                         class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.year_based_format.label|select_ph }}"
+                    {% if not form.year_based_format.field.required %}data-allow-clear="true"{% endif %}
                         hx-get="{% url 'core:fiscal_year_fields' %}"
                         hx-target="#dynamic-fields"
                         hx-swap="innerHTML"
@@ -138,27 +140,24 @@
                             required
                         {% endif %}
                     >
-                        <option value="" data-hide-in-list>{% blocktrans with label=form.year_based_format.label %}Select {{ label }}{% endblocktrans %}</option>
+                        <option value="" data-hide-in-list>
+                            {% blocktrans with label=form.year_based_format.label %}Select
+                                {{ label }}{% endblocktrans %}
+                        </option>
                         {% for value, label in form.year_based_format.field.choices %}
                             {% if value %}
-                            <option
-                                value="{{ value }}"
-                                {% if form.year_based_format.value == value %}
-                                    selected
-                                {% endif %}
-                            >
-                                {{ label }}
-                            </option>
+                                <option
+                                    value="{{ value }}"
+                                    {% if form.year_based_format.value == value %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ label }}
+                                </option>
                             {% endif %}
                         {% endfor %}
                     </select>
-                    {% if form.year_based_format.errors %}
-                        <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                            {% for error in form.year_based_format.errors %}
-                                {{ error }}
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+                    {% error_box form.year_based_format.errors %}
                 </div>
                 <div class="col-span-2 mt-4 p-4 bg-gray-50 rounded-lg">
                     <h3 class="text-sm font-semibold text-gray-700 mb-2">{% trans "Configuration Preview" %}</h3>
@@ -189,6 +188,8 @@
                         name="quarter_based_format"
                         id="{{ form.quarter_based_format.id_for_label }}"
                         class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.quarter_based_format.label|select_ph }}"
+                    {% if not form.quarter_based_format.field.required %}data-allow-clear="true"{% endif %}
                         hx-get="{% url 'core:fiscal_year_fields' %}"
                         hx-target="#dynamic-fields"
                         hx-swap="innerHTML"
@@ -198,27 +199,24 @@
                             required
                         {% endif %}
                     >
-                        <option value="" data-hide-in-list>{% blocktrans with label=form.quarter_based_format.label %}Select {{ label }}{% endblocktrans %}</option>
+                        <option value="" data-hide-in-list>
+                            {% blocktrans with label=form.quarter_based_format.label %}Select
+                                {{ label }}{% endblocktrans %}
+                        </option>
                         {% for value, label in form.quarter_based_format.field.choices %}
                             {% if value %}
-                            <option
-                                value="{{ value }}"
-                                {% if form.quarter_based_format.value == value %}
-                                    selected
-                                {% endif %}
-                            >
-                                {{ label }}
-                            </option>
+                                <option
+                                    value="{{ value }}"
+                                    {% if form.quarter_based_format.value == value %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ label }}
+                                </option>
                             {% endif %}
                         {% endfor %}
                     </select>
-                    {% if form.quarter_based_format.errors %}
-                        <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                            {% for error in form.quarter_based_format.errors %}
-                                {{ error }}
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+                    {% error_box form.quarter_based_format.errors %}
                 </div>
                 {% if preview_data %}
                     <div class="col-span-2 mt-4 p-4 bg-gray-50 rounded-lg">
@@ -248,26 +246,29 @@
                     name="start_date_month"
                     id="{{ form.start_date_month.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.start_date_month.label|select_ph }}"
+                    {% if not form.start_date_month.field.required %}data-allow-clear="true"{% endif %}
                     {% if form.start_date_month.field.required %}
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.start_date_month.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.start_date_month.label %}Select {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.start_date_month.field.choices %}
                         {% if value %}
-                        <option value="{{ value }}" {% if form.start_date_month.value == value %}selected{% endif %}>
-                            {{ label }}
-                        </option>
+                            <option
+                                value="{{ value }}"
+                                {% if form.start_date_month.value == value %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
-                {% if form.start_date_month.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.start_date_month.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.start_date_month.errors %}
             </div>
 
             {% include "settings/start_date_day_input.html" %}
@@ -286,6 +287,8 @@
                     name="week_start_day"
                     id="{{ form.week_start_day.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.week_start_day.label|select_ph }}"
+                    {% if not form.week_start_day.field.required %}data-allow-clear="true"{% endif %}
                     hx-get="{% url 'core:calculate_start_date_day' %}"
                     hx-target="#start_date_day_container"
                     hx-swap="outerHTML"
@@ -295,22 +298,18 @@
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.week_start_day.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.week_start_day.label %}Select {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.week_start_day.field.choices %}
                         {% if value %}
-                        <option value="{{ value }}" {% if form.week_start_day.value == value %}selected{% endif %}>
-                            {{ label }}
-                        </option>
+                            <option value="{{ value }}" {% if form.week_start_day.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
-                {% if form.week_start_day.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.week_start_day.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.week_start_day.errors %}
             </div>
 
             <div class="{% if 'display_year_based_on' in full_width_fields %}col-span-2{% else %}col-span-1{% endif %} flex flex-col">
@@ -327,31 +326,30 @@
                     name="display_year_based_on"
                     id="{{ form.display_year_based_on.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.display_year_based_on.label|select_ph }}"
+                    {% if not form.display_year_based_on.field.required %}data-allow-clear="true"{% endif %}
                     {% if form.display_year_based_on.field.required %}
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.display_year_based_on.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.display_year_based_on.label %}Select
+                            {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.display_year_based_on.field.choices %}
                         {% if value %}
-                        <option
-                            value="{{ value }}"
-                            {% if form.display_year_based_on.value == value %}
-                                selected
-                            {% endif %}
-                        >
-                            {{ label }}
-                        </option>
+                            <option
+                                value="{{ value }}"
+                                {% if form.display_year_based_on.value == value %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
-                {% if form.display_year_based_on.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.display_year_based_on.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.display_year_based_on.errors %}
             </div>
 
             <div class="{% if 'number_weeks_by' in full_width_fields %}col-span-2{% else %}col-span-1{% endif %} flex flex-col">
@@ -365,26 +363,24 @@
                     name="number_weeks_by"
                     id="{{ form.number_weeks_by.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.number_weeks_by.label|select_ph }}"
+                    {% if not form.number_weeks_by.field.required %}data-allow-clear="true"{% endif %}
                     {% if form.number_weeks_by.field.required %}
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.number_weeks_by.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.number_weeks_by.label %}Select {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.number_weeks_by.field.choices %}
                         {% if value %}
-                        <option value="{{ value }}" {% if form.number_weeks_by.value == value %}selected{% endif %}>
-                            {{ label }}
-                        </option>
+                            <option value="{{ value }}" {% if form.number_weeks_by.value == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
-                {% if form.number_weeks_by.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.number_weeks_by.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.number_weeks_by.errors %}
             </div>
 
             <div class="{% if 'period_display_option' in full_width_fields %}col-span-2{% else %}col-span-1{% endif %} flex flex-col">
@@ -401,6 +397,8 @@
                     name="period_display_option"
                     id="{{ form.period_display_option.id_for_label }}"
                     class="js-example-basic-single w-full text-sm"
+                    data-placeholder="{{ form.period_display_option.label|select_ph }}"
+                    {% if not form.period_display_option.field.required %}data-allow-clear="true"{% endif %}
                     hx-get="{% url 'core:fiscal_year_fields' %}"
                     hx-target="#dynamic-fields"
                     hx-swap="innerHTML"
@@ -410,17 +408,20 @@
                         required
                     {% endif %}
                 >
-                    <option value="" data-hide-in-list>{% blocktrans with label=form.period_display_option.label %}Select {{ label }}{% endblocktrans %}</option>
+                    <option value="" data-hide-in-list>
+                        {% blocktrans with label=form.period_display_option.label %}Select
+                            {{ label }}{% endblocktrans %}
+                    </option>
                     {% for value, label in form.period_display_option.field.choices %}
                         {% if value %}
-                        <option
-                            value="{{ value }}"
-                            {% if form.period_display_option.value == value %}
-                                selected
-                            {% endif %}
-                        >
-                            {{ label }}
-                        </option>
+                            <option
+                                value="{{ value }}"
+                                {% if form.period_display_option.value == value %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ label }}
+                            </option>
                         {% endif %}
                     {% endfor %}
                 </select>
@@ -429,13 +430,7 @@
                         {% trans "Period Display:" %} {{ preview_data.period_display }}
                     </p>
                 {% endif %}
-                {% if form.period_display_option.errors %}
-                    <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                        {% for error in form.period_display_option.errors %}
-                            {{ error }}
-                        {% endfor %}
-                    </div>
-                {% endif %}
+                {% error_box form.period_display_option.errors %}
             </div>
         {% endif %}
     </div>

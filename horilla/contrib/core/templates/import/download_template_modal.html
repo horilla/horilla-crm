@@ -2,9 +2,7 @@
     {% modal_header _("Select Fields for Template") on_close="closeContentModal()" %}
 
     {% if error %}
-        <div class="bg-red-50 text-red-500 rounded px-4 py-3 text-sm">
-            {{ error }}
-        </div>
+        {% error_box error size="sm" %}
     {% else %}
         <form
             id="templateDownloadForm"
@@ -67,8 +65,8 @@
 
             <div class="flex justify-end gap-2">
                 {% btn body type="submit" %}
-                    <i class="fa-solid fa-download me-2"></i>
-                    {% trans "Download Template" %}
+                <i class="fa-solid fa-download me-2"></i>
+                {% trans "Download Template" %}
                 {% endbtn %}
             </div>
         </form>

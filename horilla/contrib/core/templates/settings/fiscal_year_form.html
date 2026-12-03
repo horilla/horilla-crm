@@ -15,13 +15,7 @@
         {% endfor %}
         <div class="p-5">
             {% modal_header form_title %}
-            {% if form.non_field_errors %}
-                <div class="bg-red-50 text-red-500 rounded px-4 py-3 text-sm mb-4">
-                    {% for error in form.non_field_errors %}
-                        {{ error }}<br>
-                    {% endfor %}
-                </div>
-            {% endif %}
+            {% error_box form.non_field_errors size="sm" %}
             <div
                 id="form-content"
                 class="{% if modal_height %}max-h-[500px]{% endif %} overflow-hidden overflow-y-auto pe-2"
@@ -50,24 +44,18 @@
                         >
                             {% for value, label in form.fiscal_year_type.field.choices %}
                                 {% if value %}
-                                <option
-                                    value="{{ value }}"
-                                    {% if form.fiscal_year_type.value == value %}
-                                        selected
-                                    {% endif %}
-                                >
-                                    {{ label }}
-                                </option>
+                                    <option
+                                        value="{{ value }}"
+                                        {% if form.fiscal_year_type.value == value %}
+                                            selected
+                                        {% endif %}
+                                    >
+                                        {{ label }}
+                                    </option>
                                 {% endif %}
                             {% endfor %}
                         </select>
-                        {% if form.fiscal_year_type.errors %}
-                            <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                                {% for error in form.fiscal_year_type.errors %}
-                                    {{ error }}
-                                {% endfor %}
-                            </div>
-                        {% endif %}
+                        {% error_box form.fiscal_year_type.errors %}
                     </div>
                     <!-- Dynamic Fields Container -->
                     <div id="dynamic-fields" class="col-span-2">
@@ -83,19 +71,20 @@
                 hx-get="{% url 'core:fiscal_year_calendar_preview' %}"
                 hx-target="#calendarPreviewModal"
                 hx-swap="innerHTML"
-                hx-on:click="openCalendarPreviewModal()"
+                hx-trigger="click[document.getElementById('{{view_id|safe}}').checkValidity()]"
+                hx-on:click="var f=document.getElementById('{{view_id|safe}}'); if(f.checkValidity()){openCalendarPreviewModal();}else{f.reportValidity();}"
                 hx-include="#{{view_id|safe}}"
                 id="preview-calendar-btn"
             >
                 {% trans "Preview Calendar" %}
             </button>
             {% btn body type="submit" %}
-                <span class="flex item-center gap-2">
-                    {% trans "Save" %}
-                    <span id="fiscal-spinner" class="htmx-indicator">
-                        <img src="{% static 'assets/icons/spinner.svg' %}" alt="{% trans 'Loading...' %}" width="25">
-                    </span>
+            <span class="flex item-center gap-2">
+                {% trans "Save" %}
+                <span id="fiscal-spinner" class="htmx-indicator">
+                    <img src="{% static 'assets/icons/spinner.svg' %}" alt="{% trans 'Loading...' %}" width="25">
                 </span>
+            </span>
             {% endbtn %}
         </div>
     </form>

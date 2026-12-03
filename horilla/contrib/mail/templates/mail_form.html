@@ -1,257 +1,240 @@
 {% firstof model_name "" as mq_model %}{% firstof object_id "" as mq_obj %}{% firstof pk "" as mq_pk %}{% with tool_query="?model_name="|add:mq_model|add:"&object_id="|add:mq_obj preview_query="?model_name="|add:mq_model|add:"&object_id="|add:mq_obj|add:"&pk="|add:mq_pk %}
-<div id="send-mail-container">
-    <style>
-        .note-modal-backdrop {
-            z-index: 39 !important;
-        }
-    </style>
-    <div class="flex justify-between p-5 pb-0">
-        <h2 class="text-lg font-semibold">{% trans "Send Mail" %}</h2>
-        <button
-            id="close-mail-btn"
-            hx-post="{% url 'mail:check_draft_changes' %}?model_name={{ model_name }}&object_id={{ object_id }}&pk={{pk}}"
-            hx-include="[name='from_mail'], [name='to_email'], [name='cc_email'], [name='bcc_email'], [name='subject'],#fileInput, #message_content"
-            hx-target="#deleteModeBox"
-            hx-encoding="multipart/form-data"
-            hx-on:click="openDeleteModeModal();"
-            hx-on--before-request="syncEditorContent();"
-            class="text-gray-500 hover:text-red-500 text-xl cursor-pointer"
-        >
-            <img src="{% static 'assets/icons/close.svg' %}" alt="{% trans 'Close' %}">
-        </button>
-    </div>
-    <div class="p-5">
-        <div class="overflow-hidden overflow-y-auto h-[600px] pe-2">
-            <label for="" class="text-xs font-semibold text-color-600">{% trans "From" %}</label>
-            <div>
-                <select name="from_mail" class="js-example-basic-single">
-                    {% for mail_config in all_mail_configs %}
-                        <option value="{{ mail_config.id }}" {% if mail_config.is_primary %}selected{% endif %}>
-                            {{ mail_config.display_name|default:mail_config.username }}
-                            &lt;{{ mail_config.from_email }}&gt;
-                        </option>
-                    {% empty %}
-                        <option>{% trans "No mail server configured" %}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            {% if validation_errors.from_mail %}
-                <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                    {{ validation_errors.from_mail }}
-                </div>
-            {% endif %}
-
-            <label for="" class="text-xs font-semibold text-color-600">{% trans "To" %}</label>
-            <div class="relative">
-                {% include 'email_pills_field.html' with field_type='to' email_list=to_pills.email_list email_string=to_pills.email_string current_search=to_pills.current_search %}
-                <div id="email-suggestions-to" class="relative"></div>
-            </div>
-            {% if validation_errors.to_email %}
-                <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                    {{ validation_errors.to_email }}
-                </div>
-            {% endif %}
-
-            <label for="" class="text-xs font-semibold text-color-600">{% trans "Cc" %}</label>
-            <div class="relative">
-                {% include 'email_pills_field.html' with field_type='cc' email_list=cc_pills.email_list email_string=cc_pills.email_string current_search=cc_pills.current_search %}
-                <div id="email-suggestions-cc" class="relative"></div>
-            </div>
-
-            <label for="" class="text-xs font-semibold text-color-600">{% trans "Bcc" %}</label>
-            <div class="relative">
-                {% include 'email_pills_field.html' with field_type='bcc' email_list=bcc_pills.email_list email_string=bcc_pills.email_string current_search=bcc_pills.current_search %}
-                <div id="email-suggestions-bcc" class="relative"></div>
-            </div>
-
-            <label for="" class="text-xs font-semibold text-color-600">{% trans "Subject" %}</label>
-            <input
-                type="text"
-                name="subject"
-                placeholder="{% trans 'Enter Subject' %}"
-                value="{{subject}}"
-                class="mb-2 text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
+    <div id="send-mail-container">
+        <style>
+            .note-modal-backdrop {
+                z-index: 39 !important;
+            }
+        </style>
+        <div class="flex justify-between p-5 pb-0">
+            <h2 class="text-lg font-semibold">{% trans "Send Mail" %}</h2>
+            <button
+                id="close-mail-btn"
+                hx-post="{% url 'mail:check_draft_changes' %}?model_name={{ model_name }}&object_id={{ object_id }}&pk={{pk}}"
+                hx-include="[name='from_mail'], [name='to_email'], [name='cc_email'], [name='bcc_email'], [name='subject'],#fileInput, #message_content"
+                hx-target="#deleteModeBox"
+                hx-encoding="multipart/form-data"
+                hx-on:click="openDeleteModeModal();"
+                hx-on--before-request="syncEditorContent();"
+                class="text-gray-500 hover:text-red-500 text-xl cursor-pointer"
             >
-            {% if validation_errors.subject %}
-                <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                    {{ validation_errors.subject }}
+                <img src="{% static 'assets/icons/close.svg' %}" alt="{% trans 'Close' %}">
+            </button>
+        </div>
+        <div class="p-5">
+            <div class="overflow-hidden overflow-y-auto h-[600px] pe-2">
+                <label for="" class="text-xs font-semibold text-color-600">{% trans "From" %}</label>
+                <div>
+                    <select name="from_mail" class="js-example-basic-single">
+                        {% for mail_config in all_mail_configs %}
+                            <option value="{{ mail_config.id }}" {% if mail_config.is_primary %}selected{% endif %}>
+                                {{ mail_config.display_name|default:mail_config.username }}
+                                &lt;{{ mail_config.from_email }}&gt;
+                            </option>
+                        {% empty %}
+                            <option>{% trans "No mail server configured" %}</option>
+                        {% endfor %}
+                    </select>
                 </div>
-            {% endif %}
+                {% error_box validation_errors.from_mail %}
 
-            {% if related_object %}
-                <div class="mb-3 p-2 bg-blue-50 rounded">
-                    <label class="text-xs text-blue-600">{% trans "Related to" %}</label>
-                    <p class="text-sm font-medium text-blue-800">{{ model_name }} - {{ related_object }}</p>
+                <label for="" class="text-xs font-semibold text-color-600">{% trans "To" %}</label>
+                <div class="relative">
+                    {% include 'email_pills_field.html' with field_type='to' email_list=to_pills.email_list email_string=to_pills.email_string current_search=to_pills.current_search %}
+                    <div id="email-suggestions-to" class="relative"></div>
                 </div>
-            {% endif %}
+                {% error_box validation_errors.to_email %}
 
-            <div class="flex justify-between items-center mb-1">
-                <label for="" class="text-xs font-semibold text-color-600">{% trans "Message" %}</label>
+                <label for="" class="text-xs font-semibold text-color-600">{% trans "Cc" %}</label>
+                <div class="relative">
+                    {% include 'email_pills_field.html' with field_type='cc' email_list=cc_pills.email_list email_string=cc_pills.email_string current_search=cc_pills.current_search %}
+                    <div id="email-suggestions-cc" class="relative"></div>
+                </div>
 
-                <div class="flex gap-1">
-                    <input type="file" name="attachments" id="fileInput" multiple value="" hidden>
-                    <button
-                        class="w-7 h-7 hover:bg-primary-600 hover:text-white transition-all p-[5px] border border-[#a8a8a8] hover:border-primary-600 flex items-center justify-center rounded-md"
-                        onclick="document.getElementById('fileInput').click()"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                            <path
-                                fill="currentColor"
-                                d="M19.463 5.576c-.688-.75-1.929-.796-2.756.031l-8.1 8.1c-.21.21-.21.476 0 .686s.476.21.686 0l6.7-6.7a1 1 0 0 1 1.414 1.414l-6.7 6.7a2.45 2.45 0 0 1-3.514 0a2.45 2.45 0 0 1 0-3.514l8.1-8.1c1.567-1.568 4.115-1.619 5.63.015c1.552 1.569 1.597 4.104-.03 5.613l-9.486 9.486c-2.19 2.19-5.624 2.19-7.814 0s-2.19-5.624 0-7.814l8.1-8.1a1 1 0 0 1 1.414 1.414l-8.1 8.1c-1.41 1.41-1.41 3.576 0 4.986s3.576 1.41 4.986 0l9.5-9.5l.031-.03c.75-.687.796-1.929-.031-2.756z"
-                            />
-                        </svg>
-                    </button>
-                    {% include "components/field_tools/insert_field.html" with query=tool_query %}
-                    <button
-                        title="{% trans 'Add mail template' %}"
-                        hx-get="{% url 'mail:select_mail_template' %}?model_name={{ model_name }}"
-                        hx-target="#modalBox"
-                        hx-on:click="openModal()"
-                        class="w-7 h-7 hover:bg-primary-600 hover:text-white transition-all p-[5px] border border-[#a8a8a8] hover:border-primary-600 flex items-center justify-center rounded-md"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                            <g fill="currentColor">
-                                <path d="M10 18v-2H8v-2h2v-2h2v2h2v2h-2v2z" />
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M6 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V9a7 7 0 0 0-7-7zm0 2h7v5h6v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m9 .1A5.01 5.01 0 0 1 18.584 7H15z"
-                                    clip-rule="evenodd"
-                                />
-                            </g>
-                        </svg>
-                    </button>
-                    <button
-                        title="{% trans 'Save as template' %}"
-                        hx-post="{% url 'mail:save_as_mail_template' %}?model_name={{ model_name }}"
-                        hx-include="#message_content"
-                        hx-target="#modalBox"
-                        hx-on:click="openModal()"
-                        hx-on--before-request="syncEditorContent()"
-                        class="w-7 h-7 hover:bg-primary-600 hover:text-white transition-all p-[5px] border border-[#a8a8a8] hover:border-green-600 flex items-center justify-center rounded-md"
-                        onclick="showSaveTemplateModal()"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                            <g
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                            >
-                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-                                <polyline points="17,21 17,13 7,13 7,21" />
-                                <polyline points="7,3 7,8 15,8" />
-                            </g>
-                        </svg>
-                    </button>
-                    {% url 'mail:preview_mail' as preview_url %}
-                    {% include "components/field_tools/preview.html" with url=preview_url query=preview_query include="[name='from_mail'], [name='to_email'], [name='cc_email'], [name='bcc_email'], [name='subject'], #fileInput, #message_content" multipart=True before_request="syncEditorContent()" %}
+                <label for="" class="text-xs font-semibold text-color-600">{% trans "Bcc" %}</label>
+                <div class="relative">
+                    {% include 'email_pills_field.html' with field_type='bcc' email_list=bcc_pills.email_list email_string=bcc_pills.email_string current_search=bcc_pills.current_search %}
+                    <div id="email-suggestions-bcc" class="relative"></div>
                 </div>
-            </div>
-            {% rich_text_editor "message_content" message_content "full" "message_content" "350px" True %}
-            {% if validation_errors.body %}
-                <div class="bg-red-50 text-red-500 rounded px-3 py-2 text-xs mt-1">
-                    {{ validation_errors.body }}
-                </div>
-            {% endif %}
-            <div id="attachment-grid" class="mt-3">
-                {% for attachment in existing_attachments %}
-                    <div
-                        class="flex gap-3 items-center justify-between bg-[#f6f6f6] p-2 mb-2 rounded-md w-max"
-                        data-attachment-id="{{ attachment.id }}"
-                    >
-                        <div class="flex items-center gap-2">
-                            <span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24">
-                                    <path
-                                        fill="currentColor"
-                                        d="M13 9V3.5L18.5 9M6 2c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"
-                                    />
-                                </svg>
-                            </span>
-                            <span class="text-sm">{{ attachment.file_name }}</span>
-                        </div>
-                        <button class="remove-btn" data-filename="{{ attachment.file_name }}">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+
+                <label for="" class="text-xs font-semibold text-color-600">{% trans "Subject" %}</label>
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="{% trans 'Enter Subject' %}"
+                    value="{{subject}}"
+                    class="mb-2 text-color-600 p-2 placeholder:text-xs pe-[40px] w-full border border-dark-50 rounded-md mt-1 focus-visible:outline-0 placeholder:text-dark-100 text-sm [transition:.3s] focus:border-primary-600"
+                >
+                {% error_box validation_errors.subject %}
+
+                {% if related_object %}
+                    <div class="mb-3 p-2 bg-blue-50 rounded">
+                        <label class="text-xs text-blue-600">{% trans "Related to" %}</label>
+                        <p class="text-sm font-medium text-blue-800">{{ model_name }} - {{ related_object }}</p>
+                    </div>
+                {% endif %}
+
+                <div class="flex justify-between items-center mb-1">
+                    <label for="" class="text-xs font-semibold text-color-600">{% trans "Message" %}</label>
+
+                    <div class="flex gap-1">
+                        <input type="file" name="attachments" id="fileInput" multiple value="" hidden>
+                        <button
+                            class="w-7 h-7 hover:bg-primary-600 hover:text-white transition-all p-[5px] border border-[#a8a8a8] hover:border-primary-600 flex items-center justify-center rounded-md"
+                            onclick="document.getElementById('fileInput').click()"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
                                 <path
                                     fill="currentColor"
-                                    d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"
+                                    d="M19.463 5.576c-.688-.75-1.929-.796-2.756.031l-8.1 8.1c-.21.21-.21.476 0 .686s.476.21.686 0l6.7-6.7a1 1 0 0 1 1.414 1.414l-6.7 6.7a2.45 2.45 0 0 1-3.514 0a2.45 2.45 0 0 1 0-3.514l8.1-8.1c1.567-1.568 4.115-1.619 5.63.015c1.552 1.569 1.597 4.104-.03 5.613l-9.486 9.486c-2.19 2.19-5.624 2.19-7.814 0s-2.19-5.624 0-7.814l8.1-8.1a1 1 0 0 1 1.414 1.414l-8.1 8.1c-1.41 1.41-1.41 3.576 0 4.986s3.576 1.41 4.986 0l9.5-9.5l.031-.03c.75-.687.796-1.929-.031-2.756z"
                                 />
                             </svg>
                         </button>
+                        {% include "components/field_tools/insert_field.html" with query=tool_query %}
+                        <button
+                            title="{% trans 'Add mail template' %}"
+                            hx-get="{% url 'mail:select_mail_template' %}?model_name={{ model_name }}&object_id={{ object_id }}"
+                            hx-target="#modalBox"
+                            hx-on:click="openModal()"
+                            class="w-7 h-7 hover:bg-primary-600 hover:text-white transition-all p-[5px] border border-[#a8a8a8] hover:border-primary-600 flex items-center justify-center rounded-md"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                <g fill="currentColor">
+                                    <path d="M10 18v-2H8v-2h2v-2h2v2h2v2h-2v2z" />
+                                    <path
+                                        fill-rule="evenodd"
+                                        d="M6 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V9a7 7 0 0 0-7-7zm0 2h7v5h6v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m9 .1A5.01 5.01 0 0 1 18.584 7H15z"
+                                        clip-rule="evenodd"
+                                    />
+                                </g>
+                            </svg>
+                        </button>
+                        <button
+                            title="{% trans 'Save as template' %}"
+                            hx-post="{% url 'mail:save_as_mail_template' %}?model_name={{ model_name }}&object_id={{ object_id }}"
+                            hx-include="#message_content"
+                            hx-target="#modalBox"
+                            hx-on:click="openModal()"
+                            hx-on--before-request="syncEditorContent()"
+                            class="w-7 h-7 hover:bg-primary-600 hover:text-white transition-all p-[5px] border border-[#a8a8a8] hover:border-green-600 flex items-center justify-center rounded-md"
+                            onclick="showSaveTemplateModal()"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                <g
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                >
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                    <polyline points="17,21 17,13 7,13 7,21" />
+                                    <polyline points="7,3 7,8 15,8" />
+                                </g>
+                            </svg>
+                        </button>
+                        {% url 'mail:preview_mail' as preview_url %}
+                        {% include "components/field_tools/preview.html" with url=preview_url query=preview_query include="[name='from_mail'], [name='to_email'], [name='cc_email'], [name='bcc_email'], [name='subject'], #fileInput, #message_content" multipart=True before_request="syncEditorContent()" %}
                     </div>
-                {% endfor %}
+                </div>
+                {% rich_text_editor "message_content" message_content "full" "message_content" "350px" True %}
+                {% error_box validation_errors.body %}
+                <div id="attachment-grid" class="mt-3">
+                    {% for attachment in existing_attachments %}
+                        <div
+                            class="flex gap-3 items-center justify-between bg-[#f6f6f6] p-2 mb-2 rounded-md w-max"
+                            data-attachment-id="{{ attachment.id }}"
+                        >
+                            <div class="flex items-center gap-2">
+                                <span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24">
+                                        <path
+                                            fill="currentColor"
+                                            d="M13 9V3.5L18.5 9M6 2c-1.11 0-2 .89-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"
+                                        />
+                                    </svg>
+                                </span>
+                                <span class="text-sm">{{ attachment.file_name }}</span>
+                            </div>
+                            <button class="remove-btn" data-filename="{{ attachment.file_name }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+                                    <path
+                                        fill="currentColor"
+                                        d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
             </div>
-
         </div>
-    </div>
 
-    <div class="flex justify-end p-5">
-        <button
-            id="send-mail-btn"
-            hx-post="{% url 'mail:send_mail_view' %}?model_name={{ model_name }}&object_id={{ object_id }}&pk={{pk}}"
-            hx-indicator="#mail-spinner"
-            hx-include="[name='from_mail'], [name='to_email'], [name='cc_email'], [name='bcc_email'], [name='subject'],#fileInput, #message_content"
-            hx-on:click="syncEditorContent();"
-            hx-encoding="multipart/form-data"
-            hx-swap="innerHTML"
-            hx-target="#horillaModalBox"
-            class="bg-primary-600 rounded-md hover:bg-primary-800 transition duration-300 text-white text-sm px-4 py-2 rounded-ss-[5px] rounded-ee-[0] rounded-se-[0] rounded-es-[5px] border-e-[1px] border-[#dad8d8]"
-        >
-            <span class="flex items-center gap-2">
-                <span id="mail-spinner" class="htmx-indicator">
-                    <img src="{% static 'assets/icons/spinner.svg' %}" alt="{% trans 'Loading...' %}" width="25">
+        <div class="flex justify-end p-5">
+            <button
+                id="send-mail-btn"
+                hx-post="{% url 'mail:send_mail_view' %}?model_name={{ model_name }}&object_id={{ object_id }}&pk={{pk}}"
+                hx-indicator="#mail-spinner"
+                hx-include="[name='from_mail'], [name='to_email'], [name='cc_email'], [name='bcc_email'], [name='subject'],#fileInput, #message_content"
+                hx-on:click="syncEditorContent();"
+                hx-encoding="multipart/form-data"
+                hx-swap="innerHTML"
+                hx-target="#horillaModalBox"
+                class="bg-primary-600 rounded-md hover:bg-primary-800 transition duration-300 text-white text-sm px-4 py-2 rounded-ss-[5px] rounded-ee-[0] rounded-se-[0] rounded-es-[5px] border-e-[1px] border-[#dad8d8]"
+            >
+                <span class="flex items-center gap-2">
+                    <span id="mail-spinner" class="htmx-indicator">
+                        <img src="{% static 'assets/icons/spinner.svg' %}" alt="{% trans 'Loading...' %}" width="25">
+                    </span>
+                    {% trans "Send Mail" %}
                 </span>
-                {% trans "Send Mail" %}
-            </span>
-        </button>
-        <button
-            hx-get="{% url 'mail:schedule_mail_form' %}?model_name={{ model_name }}&object_id={{ object_id }}&pk={{pk}}"
-            hx-target="#modalBox"
-            hx-on:click="openModal()"
-            class="text-sm px-2 py-2 bg-white rounded-md transition duration-300 text-primary-600 rounded-ss-[0] rounded-ee-[5px] rounded-se-[5px] rounded-es-[0] border border-s-0 border-primary-600"
-        >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                    fill="currentColor"
-                    d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2m0 18a8 8 0 1 1 8-8a8.009 8.009 0 0 1-8 8"
-                />
-                <path fill="currentColor" d="M12.5 7h-1v6l5.25 3.15l.5-.85l-4.75-2.8z" />
-            </svg>
-        </button>
-        <script>
-            // Use var instead of let to allow redeclaration when form is reloaded via HTMX
-            var allFiles = [];
+            </button>
+            <button
+                hx-get="{% url 'mail:schedule_mail_form' %}?model_name={{ model_name }}&object_id={{ object_id }}&pk={{pk}}"
+                hx-target="#modalBox"
+                hx-on:click="openModal()"
+                class="text-sm px-2 py-2 bg-white rounded-md transition duration-300 text-primary-600 rounded-ss-[0] rounded-ee-[5px] rounded-se-[5px] rounded-es-[0] border border-s-0 border-primary-600"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        fill="currentColor"
+                        d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2m0 18a8 8 0 1 1 8-8a8.009 8.009 0 0 1-8 8"
+                    />
+                    <path fill="currentColor" d="M12.5 7h-1v6l5.25 3.15l.5-.85l-4.75-2.8z" />
+                </svg>
+            </button>
+            <script>
+                // Use var instead of let to allow redeclaration when form is reloaded via HTMX
+                var allFiles = [];
 
-            // The editor is the shared Summernote widget; these hooks connect it to the form
-            function syncEditorContent() {
-                HorillaRichText.sync($('#send-mail-container'));
-            }
-
-            // Insert text (from the Insert Field modal) at the saved cursor position
-            function insertTextAtCursor(text) {
-                HorillaRichText.insertText($('#send-mail-container textarea[data-richtext]'), text);
-            }
-
-            function syncFileInput() {
-                const dataTransfer = new DataTransfer();
-                allFiles.forEach(file => dataTransfer.items.add(file));
-                const fileInput = document.getElementById("fileInput");
-                if (fileInput) {
-                    fileInput.files = dataTransfer.files;
+                // The editor is the shared Summernote widget; these hooks connect it to the form
+                function syncEditorContent() {
+                    HorillaRichText.sync($('#send-mail-container'));
                 }
-            }
 
-            $(document).on("click", "#send-mail-btn, #close-mail-btn, button[title='Preview']", syncEditorContent);
+                // Insert text (from the Insert Field modal) at the saved cursor position
+                function insertTextAtCursor(text) {
+                    HorillaRichText.insertText($('#send-mail-container textarea[data-richtext]'), text);
+                }
 
-            $(document).on("change", "#fileInput", function() {
-                const newFiles = Array.from(this.files);
+                function syncFileInput() {
+                    const dataTransfer = new DataTransfer();
+                    allFiles.forEach(file => dataTransfer.items.add(file));
+                    const fileInput = document.getElementById("fileInput");
+                    if (fileInput) {
+                        fileInput.files = dataTransfer.files;
+                    }
+                }
 
-                newFiles.forEach(file => {
-                    if (!allFiles.some(f => f.name === file.name && f.size === file.size)) {
-                        allFiles.push(file);
+                $(document).on("click", "#send-mail-btn, #close-mail-btn, button[title='Preview']", syncEditorContent);
 
-                        const fileCard = $(`
+                $(document).on("change", "#fileInput", function() {
+                    const newFiles = Array.from(this.files);
+
+                    newFiles.forEach(file => {
+                        if (!allFiles.some(f => f.name === file.name && f.size === file.size)) {
+                            allFiles.push(file);
+
+                            const fileCard = $(`
                             <div class="flex gap-3 items-center justify-between bg-[#f6f6f6] p-2 mb-2 rounded-md w-max mt-3">
                                 <div class="flex items-center gap-2">
                                     <span>
@@ -269,73 +252,73 @@
                             </div>
                         `);
 
-                        fileCard.find(".remove-btn").on("click", function() {
-                            allFiles = allFiles.filter(f => f !== file);
-                            fileCard.remove();
-                            syncFileInput();
-                        });
+                            fileCard.find(".remove-btn").on("click", function() {
+                                allFiles = allFiles.filter(f => f !== file);
+                                fileCard.remove();
+                                syncFileInput();
+                            });
 
-                        $("#attachment-grid").append(fileCard);
-                    }
-                });
-
-                syncFileInput();
-            });
-
-            $(document).on("click", function(event) {
-                const suggestionsContainers = ['email-suggestions-to', 'email-suggestions-cc', 'email-suggestions-bcc'];
-
-                $.each(suggestionsContainers, function(index, containerId) {
-                    const $container = $('#' + containerId);
-                    if ($container.length) {
-                        const $inputContainer = $container.prev();
-                        const $input = $inputContainer.find('input');
-
-                        if (!$container.is(event.target) &&
-                            !$container.has(event.target).length &&
-                            !$input.is(event.target)) {
-                            $container.empty();
+                            $("#attachment-grid").append(fileCard);
                         }
+                    });
+
+                    syncFileInput();
+                });
+
+                $(document).on("click", function(event) {
+                    const suggestionsContainers = ['email-suggestions-to', 'email-suggestions-cc', 'email-suggestions-bcc'];
+
+                    $.each(suggestionsContainers, function(index, containerId) {
+                        const $container = $('#' + containerId);
+                        if ($container.length) {
+                            const $inputContainer = $container.prev();
+                            const $input = $inputContainer.find('input');
+
+                            if (!$container.is(event.target) &&
+                                !$container.has(event.target).length &&
+                                !$input.is(event.target)) {
+                                $container.empty();
+                            }
+                        }
+                    });
+                });
+
+                // Don't cleanup editor on close button click - let the confirmation dialog show first
+                // Cleanup will happen when modal actually closes via htmx:beforeSwap handler
+
+
+                $(document).on("htmx:afterSwap", function(evt) {
+                    if ($(evt.target).is('#horillaModalBox') || $(evt.detail.elt).is('#horillaModalBox')) {
+                        allFiles = [];
                     }
                 });
-            });
 
-            // Don't cleanup editor on close button click - let the confirmation dialog show first
-            // Cleanup will happen when modal actually closes via htmx:beforeSwap handler
-
-
-            $(document).on("htmx:afterSwap", function(evt) {
-                if ($(evt.target).is('#horillaModalBox') || $(evt.detail.elt).is('#horillaModalBox')) {
-                    allFiles = [];
-                }
-            });
-
-            function handleMailModalEsc(e) {
-                if (e.key === "Escape" || e.keyCode === 27) {
-                    const mailContainer = $('#send-mail-container');
-                    if (mailContainer.length && mailContainer.is(':visible')) {
-                        if (typeof ModalManager !== 'undefined' && ModalManager.stack.length > 0) {
-                            const topModal = ModalManager.stack[ModalManager.stack.length - 1];
-                            if (topModal.id === 'horillaModal' && $('#horillaModalBox').find('#send-mail-container').length) {
-                                e.preventDefault();
-                                e.stopImmediatePropagation();
-                                const closeBtn = $('#close-mail-btn');
-                                if (closeBtn.length) {
-                                    closeBtn.trigger('click');
+                function handleMailModalEsc(e) {
+                    if (e.key === "Escape" || e.keyCode === 27) {
+                        const mailContainer = $('#send-mail-container');
+                        if (mailContainer.length && mailContainer.is(':visible')) {
+                            if (typeof ModalManager !== 'undefined' && ModalManager.stack.length > 0) {
+                                const topModal = ModalManager.stack[ModalManager.stack.length - 1];
+                                if (topModal.id === 'horillaModal' && $('#horillaModalBox').find('#send-mail-container').length) {
+                                    e.preventDefault();
+                                    e.stopImmediatePropagation();
+                                    const closeBtn = $('#close-mail-btn');
+                                    if (closeBtn.length) {
+                                        closeBtn.trigger('click');
+                                    }
+                                    return false;
                                 }
-                                return false;
                             }
                         }
                     }
                 }
-            }
 
-            document.removeEventListener('keydown', handleMailModalEsc, true);
-            document.addEventListener('keydown', handleMailModalEsc, true); // Use capture phase (true) to run before other handlers
+                document.removeEventListener('keydown', handleMailModalEsc, true);
+                document.addEventListener('keydown', handleMailModalEsc, true); // Use capture phase (true) to run before other handlers
 
-            // Make insertTextAtCursor globally available
-            window.insertTextAtCursor = insertTextAtCursor;
-        </script>
+                // Make insertTextAtCursor globally available
+                window.insertTextAtCursor = insertTextAtCursor;
+            </script>
+        </div>
     </div>
-</div>
 {% endwith %}

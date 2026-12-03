@@ -8,9 +8,11 @@ import logging
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.contrib.messages import get_messages
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db import IntegrityError
 from django.template.loader import render_to_string
+from django.utils.html import escape
 
 from horilla.apps import apps
 
@@ -18,6 +20,7 @@ from horilla.apps import apps
 from horilla.auth.mixins import login_redirect
 from horilla.contrib.core.models import KanbanGroupBy
 from horilla.contrib.core.utils import get_user_field_permission
+from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import FieldDoesNotExist, FieldError, ImproperlyConfigured
 from horilla.db import transaction
 from horilla.db.models import ForeignKey, Max
@@ -39,6 +42,9 @@ class HorillaKanbanView(HorillaListView):
     template_name = "kanban_view.html"
     supports_quick_filters = False
     group_by_field = None
+    MAX_EMPTY_COLUMNS_RELATED = 100
+    # FK field names (e.g. stage/status) that always show every column.
+    group_expand_fields = ()
     paginate_by = 30
     filterset_module = "filters"
     kanban_attrs: str = None
@@ -191,9 +197,10 @@ class HorillaKanbanView(HorillaListView):
                     messages.error(
                         request, "You don't have permission to modify this item"
                     )
-                    return ScriptResponse(reload=True)
+                    return view._kanban_rejected_response(request)
 
                 field = view.get_group_field(group_by)
+                old_value = getattr(item, group_by, None)
 
                 if hasattr(field, "choices") and field.choices:
                     valid_choices = dict(field.choices)
@@ -228,7 +235,7 @@ class HorillaKanbanView(HorillaListView):
                                     "This item belongs to a different company than "
                                     "the selected column, so it cannot be moved there.",
                                 )
-                                return ScriptResponse(reload=True)
+                                return view._kanban_rejected_response(request)
                             setattr(item, group_by, related_obj)
                         except related_model.DoesNotExist:
                             return HttpResponse(
@@ -243,43 +250,35 @@ class HorillaKanbanView(HorillaListView):
                 messages.error(request, "Item Not found")
                 return ScriptResponse(reload=True)
 
-            # Reconstruct query parameters
-            query_params = QueryDict(mutable=True)
-            for key, values in request.POST.lists():
-                if key not in [
-                    "item_id",
-                    "new_column",
-                    "app_label",
-                    "model_name",
-                    "class_name",
-                    "csrfmiddlewaretoken",
-                ]:
-                    for value in values:
-                        query_params.appendlist(key, value)
-
-            # FIXED: Use the complete get_queryset logic instead of basic filtering
-            view.request.GET = query_params
-
-            # Apply the full queryset logic from HorillaListView
-            view.object_list = view.get_queryset()
-
-            # Get context
-            context = view.get_context_data()
-            context["app_label"] = app_label
-            context["model_name"] = model_name
-            context["class_name"] = class_name
-
-            rendered_content = render_to_string(
-                "partials/kanban_blocks.html", context, request=request
+            # The card was already moved in the browser and the column counts are
+            # updated there, so the board is not re-rendered. Only the success
+            # message is returned: it is swapped into the page's hidden
+            # #messages-container and the global afterSwap handler shows the toast
+            # (a script in a response that is not swapped would never run).
+            if hasattr(field, "choices") and field.choices:
+                choice_map = dict(field.choices)
+                old_label = choice_map.get(old_value, old_value)
+                new_label = choice_map.get(
+                    getattr(item, group_by), getattr(item, group_by)
+                )
+            else:
+                old_label = old_value if old_value is not None else _("None")
+                new_value = getattr(item, group_by, None)
+                new_label = new_value if new_value is not None else _("None")
+            field_label = str(getattr(field, "verbose_name", group_by)).capitalize()
+            messages.success(
+                request,
+                _("%(field)s changed from %(old)s to %(new)s.")
+                % {"field": field_label, "old": old_label, "new": new_label},
             )
-
-            main_url = getattr(
-                view, "main_url", f"/generics/kanban/{app_label}/{model_name}/"
+            message_items = "".join(
+                f'<div class="message" data-level="{message.tags}" '
+                f'data-message="{escape(str(message))}"></div>'
+                for message in get_messages(request)
             )
-            response = HttpResponse(rendered_content)
-            new_query_string = query_params.urlencode()
-            url = main_url + (f"?{new_query_string}" if new_query_string else "")
-            response["HX-Push-Url"] = url
+            response = HttpResponse(message_items, status=200)
+            response["HX-Retarget"] = "#messages-container"
+            response["HX-Reswap"] = "innerHTML"
             return response
 
         except Exception as e:
@@ -290,6 +289,22 @@ class HorillaKanbanView(HorillaListView):
                 e,
             )
             return HttpResponse(status=500, content=f"Error: {str(e)}")
+
+    def _kanban_rejected_response(self, request):
+        """Toast the queued error and tell the browser to put the card back.
+
+        Used instead of a page reload so a refused move keeps the board as is.
+        """
+        message_items = "".join(
+            f'<div class="message" data-level="{message.tags}" '
+            f'data-message="{escape(str(message))}"></div>'
+            for message in get_messages(request)
+        )
+        response = HttpResponse(message_items, status=200)
+        response["HX-Retarget"] = "#messages-container"
+        response["HX-Reswap"] = "innerHTML"
+        response["HX-Trigger"] = "kanbanMoveRejected"
+        return response
 
     def update_kanban_column_order(self, request):
         """Update stored Kanban column ordering for a model and return updated view."""
@@ -331,6 +346,17 @@ class HorillaKanbanView(HorillaListView):
                         status=400,
                         content=f"Related model {related_model.__name__} does not support ordering",
                     )
+
+                change_perm = (
+                    f"{related_model._meta.app_label}.change_"
+                    f"{related_model._meta.model_name}"
+                )
+                if not request.user.has_perm(change_perm):
+                    messages.error(
+                        request,
+                        _("You don't have permission to change the order."),
+                    )
+                    return ScriptResponse(reload=True)
             except Exception as e:
                 logger.error("Error fetching group_by field: %s", str(e))
                 return HttpResponse(
@@ -363,7 +389,7 @@ class HorillaKanbanView(HorillaListView):
                         except related_model.DoesNotExist:
                             continue
 
-                    for index, column_key in enumerate(valid_pks):
+                    for index, column_key in enumerate(valid_pks, start=1):
                         related_obj = related_model.objects.get(pk=column_key)
                         related_obj.order = index
                         related_obj.save()
@@ -376,41 +402,18 @@ class HorillaKanbanView(HorillaListView):
             except Exception as e:
                 return HttpResponse(status=500, content=f"Error: {str(e)}")
 
-            # Reconstruct query parameters
-            query_params = QueryDict(mutable=True)
-            for key, values in request.POST.lists():
-                if key not in [
-                    "column_order",
-                    "app_label",
-                    "model_name",
-                    "class_name",
-                    "csrfmiddlewaretoken",
-                ]:
-                    for value in values:
-                        query_params.appendlist(key, value)
-
-            view.request.GET = query_params
-            view.object_list = view.get_queryset()
-
-            context = view.get_context_data()
-            context["app_label"] = app_label
-            context["apps_label"] = app_label.split(".")[-1] if app_label else ""
-            context["model_name"] = model_name
-            context["class_name"] = class_name
-
-            # Render response
-            rendered_content = render_to_string(
-                "partials/kanban_blocks.html", context, request=request
+            # The columns were already moved in the browser, so the board is not
+            # re-rendered (same as moving a card). Only the success message is
+            # returned, swapped into the hidden #messages-container.
+            messages.success(request, _("Stage order updated successfully."))
+            message_items = "".join(
+                f'<div class="message" data-level="{message.tags}" '
+                f'data-message="{escape(str(message))}"></div>'
+                for message in get_messages(request)
             )
-            if not rendered_content.strip():
-                return HttpResponse(
-                    status=500, content="Error: Empty template response"
-                )
-
-            response = HttpResponse(rendered_content)
-            new_query_string = query_params.urlencode()
-            url = main_url + (f"?{new_query_string}" if new_query_string else "")
-            response["HX-Push-Url"] = url
+            response = HttpResponse(message_items, status=200)
+            response["HX-Retarget"] = "#messages-container"
+            response["HX-Reswap"] = "innerHTML"
             return response
 
         except Exception as e:
@@ -536,7 +539,14 @@ class HorillaKanbanView(HorillaListView):
             if isinstance(field, ForeignKey):
                 related_model = field.related_model
                 related_fields = [f.name for f in related_model._meta.fields]
-                allow_column_reorder = "order" in related_fields
+                # Reordering rewrites the stage model, so it needs that model's
+                # change permission (the same one the endpoint enforces).
+                allow_column_reorder = "order" in related_fields and (
+                    self.request.user.has_perm(
+                        f"{related_model._meta.app_label}.change_"
+                        f"{related_model._meta.model_name}"
+                    )
+                )
                 has_colour_field = "color" in related_fields
 
             context["group_by_field"] = group_by
@@ -592,10 +602,29 @@ class HorillaKanbanView(HorillaListView):
 
             elif isinstance(field, ForeignKey):
                 related_model = field.related_model
-                related_items = list(
-                    related_model.objects.all().order_by(
-                        *group_order_by(self.request, related_model)
+                related_qs = related_model.objects.all()
+                active_company = get_active_company(self.request)
+                if (
+                    active_company is not None
+                    and not self.request.session.get("show_all_companies", False)
+                    and any(f.name == "company" for f in related_model._meta.fields)
+                ):
+                    related_qs = related_qs.filter(company=active_company)
+                # Small sets (stages, owners) keep every column so cards can be
+                # dropped into empty ones. A huge set (e.g. every contact) would
+                # build thousands of columns, so show only those with cards.
+                if (
+                    group_by not in self.group_expand_fields
+                    and related_qs.count() > self.MAX_EMPTY_COLUMNS_RELATED
+                ):
+                    related_qs = related_qs.filter(
+                        pk__in=queryset.filter(**{f"{group_by}__isnull": False})
+                        .order_by()
+                        .values(f"{group_by}__pk")
+                        .distinct()
                     )
+                related_items = list(
+                    related_qs.order_by(*group_order_by(self.request, related_model))
                 )
 
                 # Fetch all counts in one query. Use a subquery-based count to avoid

@@ -7,7 +7,7 @@
     }
 </style>
 <div class="bg-white w-full max-w-md rounded-lg shadow-lg p-0 transition-all duration-300 md:min-w-[650px] opacity-100 scale-100">
-    <div class="relative p-4 w-full max-w-2xl max-h-full">
+    <div class="relative p-2 w-full max-w-2xl max-h-full">
         <!-- Modal content -->
         <div class="relative bg-white rounded-lg shadow-sm">
             <form
@@ -16,11 +16,11 @@
                 hx-post="{% url 'generics:column_selector' %}"
                 hx-target="#fieldSelectorForm"
                 hx-swap="outerHTML"
-                data-available-link-class="field-list-move hover:border-primary-600 transition duration-300 hover:text-primary-600 relative after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:end-[8px] after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[10px] after:h-[10px] px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 text-start"
-                data-visible-link-class="field-list-move ps-8 pe-16 bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:start-[8px] after:-rotate-180 after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[10px] after:h-[10px] px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem]"
+                data-available-link-class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 items-center gap-2 cursor-move"
+                data-visible-link-class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] items-center gap-2 cursor-move"
             >
                 {% csrf_token %}
-                <div class="p-5">
+                <div class="p-3 pb-2">
                     <!-- Display form errors -->
                     {% if form.errors %}
                         <div class="text-red-500 text-sm mb-4">
@@ -58,14 +58,7 @@
                                             data-field-name="{{ field_name }}"
                                             data-verbose-name="{% trans verbose_name %}"
                                         >
-                                            <a
-                                                href="#"
-                                                role="button"
-                                                data-action="add"
-                                                class="field-list-move hover:border-primary-600 transition duration-300 hover:text-primary-600 relative after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:end-[8px] after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[10px] after:h-[10px] px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 text-start"
-                                            >
-                                                {% trans verbose_name %}
-                                            </a>
+                                            <div class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
                                         </li>
                                     {% endfor %}
                                 </ul>
@@ -90,32 +83,7 @@
                                             data-field-name="{{ field_name }}"
                                             data-verbose-name="{% trans verbose_name %}"
                                         >
-                                            <div class="flex justify-between items-center relative">
-                                                <a
-                                                    href="#"
-                                                    role="button"
-                                                    data-action="remove"
-                                                    class="field-list-move ps-8 pe-16 bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:start-[8px] after:-rotate-180 after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[10px] after:h-[10px] px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem]"
-                                                >
-                                                    {% trans verbose_name %}
-                                                </a>
-                                                <div class="flex absolute end-0 h-full">
-                                                    <button
-                                                        type="button"
-                                                        data-action="move_up"
-                                                        class="field-list-move border-[1px] border-e-[0px] border-[solid] w-8 text-primary-600 text-xs transition duration-300"
-                                                    >
-                                                        <i class="fa-solid fa-angle-up"></i>
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        data-action="move_down"
-                                                        class="field-list-move border-[1px] border-[solid] w-8 text-primary-600 text-xs transition duration-300 rounded-e-[5px]"
-                                                    >
-                                                        <i class="fa-solid fa-angle-down"></i>
-                                                    </button>
-                                                </div>
-                                            </div>
+                                            <div class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
                                         </li>
                                     {% endfor %}
                                 </ul>
@@ -131,7 +99,7 @@
                         <option value="{{ field_name }}" selected>{{ verbose_name }}</option>
                     {% endfor %}
                 </select>
-                <div class="flex justify-end gap-2 p-5">
+                <div class="flex justify-end gap-2 px-3 py-2 sm:px-4 sm:py-3">
                     {% if has_custom_visibility %}
                         <button
                             type="button"

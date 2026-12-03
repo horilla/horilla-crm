@@ -1,7 +1,24 @@
+{% if visible_actions %}
+    {% has_any_actions_for_queryset visible_actions queryset as rows_show_actions_col %}
+    {% if use_dropdown and not rows_show_actions_col %}
+        {% has_any_actions_for_queryset dropdown_actions queryset as rows_show_actions_col %}
+    {% endif %}
+{% endif %}
 {% for data in queryset %}
-    <tr>
+    {% with row_attrs=col_attrs|lookup:columns.0.1 %}
+        {% if row_attrs|get_item:'hx-get' and not row_attrs.is_draggable and not row_attrs.sort_url and not raw_attrs and row_attrs.row_click != False %}
+            {% col_attr_has_permission row_attrs data as row_attr_allowed %}
+        {% else %}
+            {% col_attr_has_permission None data as row_attr_allowed %}
+        {% endif %}
+    <tr{% if row_attr_allowed and row_attrs|get_item:'hx-get' and not row_attrs.is_draggable and not row_attrs.sort_url and not raw_attrs and row_attrs.row_click != False %} class="row-open"{% endif %}>
+        {% comment %}
+            Row-level click: the <tr> gets class "row-open" when the first column opens a detail view.
+            A delegated handler in global.js (horillaRowOpen) forwards a click on any other part of
+            the row to the first cell, so all of its attributes and handlers run exactly once.
+        {% endcomment %}
         {% if bulk_select_option %}
-            <td class="sticky start-0 bg-white z-40 text-sm list-cell-border-l-strong text-start p-3">
+            <td data-no-row-click class="sticky start-0 bg-white z-40 text-sm list-cell-border-l-strong text-start p-3">
                 <div class="flex items-center justify-center">
                     <input
                         type="checkbox"
@@ -25,14 +42,14 @@
                     {% if col_attrs_for_field.permission or col_attrs_for_field.own_permission %}
                         {% if col_attr_allowed %}
                             {% for attr_name, attr_value in col_attrs_for_field.items %}
-                                {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' and attr_name != 'sort_url' and attr_name != 'is_draggable' %}
+                                {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' and attr_name != 'sort_url' and attr_name != 'is_draggable' %}
                                     {{ attr_name }}="{{ attr_value|format:data|safe }}"
                                 {% endif %}
                             {% endfor %}
                         {% endif %}
                     {% else %}
                         {% for attr_name, attr_value in col_attrs_for_field.items %}
-                            {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'sort_url' and attr_name != 'is_draggable' %}
+                            {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' and attr_name != 'sort_url' and attr_name != 'is_draggable' %}
                                 {{ attr_name }}="{{ attr_value|format:data|safe }}"
                             {% endif %}
                         {% endfor %}
@@ -43,6 +60,7 @@
                         {% endif %}
                     {% endfor %}
                     class="
+                        {% if forloop.first and row_attr_allowed and row_attrs|get_item:'hx-get' and not row_attrs.is_draggable and not row_attrs.sort_url and not raw_attrs and row_attrs.row_click != False %}row-open-first{% endif %}
                         {% if forloop.first %}
                         sticky bg-white z-40 {% if bulk_select_option %}start-[50px]{% else %}start-0{% endif %}
                         {% else %}
@@ -109,8 +127,9 @@
                     {% filter_actions_by_permission dropdown_actions data as allowed_dropdown_actions %}
                 {% endif %}
 
-                {% if allowed_actions or allowed_dropdown_actions %}
-                    <td class="sticky end-0 bg-white has-[.dropdown-wrapper.active]:z-[45] {% if table_class %}text-sm list-cell-border-r-strong text-start p-3{% else %}text-[.8rem] list-cell-border-r text-start p-2{% endif %} {% if forloop.last %}rounded-ee-md{% endif %}">
+                {# Every row gets the cell when the column is shown (empty when it has no action) so the cells line up with the header. #}
+                {% if rows_show_actions_col %}
+                    <td data-no-row-click class="sticky end-0 bg-white has-[.dropdown-wrapper.active]:z-[45] {% if table_class %}text-sm list-cell-border-r-strong text-start p-3{% else %}text-[.8rem] list-cell-border-r text-start p-2{% endif %} {% if forloop.last %}rounded-ee-md{% endif %}">
                         <div class="flex tablebtn">
                             {% if use_dropdown and allowed_dropdown_actions %}
                                 <div class="relative dropdown-wrapper">
@@ -167,12 +186,13 @@
                     </td>
                 {% endif %}
             {% else %}
-                <td class="sticky end-0 bg-white has-[.dropdown-wrapper.active]:z-[45] {% if table_class %}text-sm list-cell-border-r-strong text-start p-3{% else %}text-[.8rem] list-cell-border-r text-start p-2{% endif %} {% if forloop.last %}rounded-ee-md{% endif %}">
+                <td data-no-row-click class="sticky end-0 bg-white has-[.dropdown-wrapper.active]:z-[45] {% if table_class %}text-sm list-cell-border-r-strong text-start p-3{% else %}text-[.8rem] list-cell-border-r text-start p-2{% endif %} {% if forloop.last %}rounded-ee-md{% endif %}">
                     {{ data|get_field:action_method|safe }}
                 </td>
             {% endif %}
         {% endif %}
     </tr>
+    {% endwith %}
 {% endfor %}
 
 {% if has_next %}

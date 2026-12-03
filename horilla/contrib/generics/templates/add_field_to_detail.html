@@ -70,8 +70,8 @@
     hx-target="body"
     hx-swap="beforeend"
     class="bg-white w-full max-w-[90vw] md:min-w-[900px] lg:min-w-[1100px] rounded-lg shadow-lg p-0 transition-all duration-300 opacity-100 scale-100 overflow-hidden flex flex-col max-h-[90vh]"
-    data-available-link-class="detail-field-list-move hover:border-primary-600 transition duration-300 hover:text-primary-600 relative after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:end-[8px] after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[10px] after:h-[10px] px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 text-start"
-    data-visible-link-class="detail-field-list-move ps-8 pe-16 bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:start-[8px] after:-rotate-180 after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[10px] after:h-[10px] px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem]"
+    data-available-link-class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] mb-1 leading-tight items-center gap-2 cursor-move"
+    data-visible-link-class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] leading-tight items-center gap-2 cursor-move"
 >
     {% csrf_token %}
     <input type="hidden" name="app_label" value="{{ app_label }}">
@@ -90,9 +90,9 @@
     </div>
 
     <!-- Scrollable body -->
-    <div class="relative p-3 sm:p-4 w-full overflow-y-auto flex-1 min-h-0">
+    <div class="relative p-2 sm:p-3 w-full overflow-y-auto flex-1 min-h-0">
         <div class="relative bg-white rounded-lg shadow-sm">
-            <div class="p-4 sm:p-5 pt-3">
+            <div class="p-3 sm:p-4 pt-2 sm:pt-3 pb-2">
                 <!-- Modal header -->
                 {% modal_header _('Change Detail View Fields') on_close="closeContentModal()" %}
 
@@ -130,14 +130,7 @@
                                                 data-verbose-name="{% trans verbose_name %}"
                                                 data-section="header"
                                             >
-                                                <a
-                                                    href="#"
-                                                    role="button"
-                                                    data-action="add"
-                                                    class="detail-field-list-move hover:border-primary-600 transition duration-300 hover:text-primary-600 relative after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:end-[6px] after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[8px] after:h-[8px] px-[8px] pe-[22px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] mb-1 text-start leading-tight"
-                                                >
-                                                    {% trans verbose_name %}
-                                                </a>
+                                                <div class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] mb-1 leading-tight items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
                                             </li>
                                         {% empty %}
                                             <li class="text-[.75rem] text-[#999] px-[8px] py-[6px]">
@@ -173,32 +166,7 @@
                                                 data-verbose-name="{% trans verbose_name %}"
                                                 data-section="header"
                                             >
-                                                <div class="flex justify-between items-center relative">
-                                                    <a
-                                                        href="#"
-                                                        role="button"
-                                                        data-action="remove"
-                                                        class="detail-field-list-move ps-6 sm:ps-8 pe-12 sm:pe-16 bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:start-[6px] after:-rotate-180 after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[8px] after:h-[8px] px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] leading-tight"
-                                                    >
-                                                        {% trans verbose_name %}
-                                                    </a>
-                                                    <div class="flex absolute end-0 h-full">
-                                                        <button
-                                                            type="button"
-                                                            data-action="move_up"
-                                                            class="detail-field-list-move border border-e-0 border-[solid] w-6 sm:w-8 text-primary-600 text-xs transition duration-300"
-                                                        >
-                                                            <i class="fa-solid fa-angle-up"></i>
-                                                        </button>
-                                                        <button
-                                                            type="button"
-                                                            data-action="move_down"
-                                                            class="detail-field-list-move border border-[solid] w-6 sm:w-8 text-primary-600 text-xs transition duration-300 rounded-e-[5px]"
-                                                        >
-                                                            <i class="fa-solid fa-angle-down"></i>
-                                                        </button>
-                                                    </div>
-                                                </div>
+                                                <div class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] leading-tight items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
                                             </li>
                                         {% empty %}
                                             <li class="text-[.75rem] text-[#999] px-[8px] py-[6px]">
@@ -243,14 +211,7 @@
                                                 data-verbose-name="{% trans verbose_name %}"
                                                 data-section="details"
                                             >
-                                                <a
-                                                    href="#"
-                                                    role="button"
-                                                    data-action="add"
-                                                    class="detail-field-list-move hover:border-primary-600 transition duration-300 hover:text-primary-600 relative after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:end-[6px] after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[8px] after:h-[8px] px-[8px] pe-[22px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] mb-1 text-start leading-tight"
-                                                >
-                                                    {% trans verbose_name %}
-                                                </a>
+                                                <div class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] mb-1 leading-tight items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
                                             </li>
                                         {% empty %}
                                             <li class="text-[.75rem] text-[#999] px-[8px] py-[6px]">
@@ -286,32 +247,7 @@
                                                 data-verbose-name="{% trans verbose_name %}"
                                                 data-section="details"
                                             >
-                                                <div class="flex justify-between items-center relative">
-                                                    <a
-                                                        href="#"
-                                                        role="button"
-                                                        data-action="remove"
-                                                        class="detail-field-list-move ps-6 sm:ps-8 pe-12 sm:pe-16 bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 after:[content:''] after:absolute after:bg-[url({% static 'assets/icons/right-arrow.svg' %})] after:start-[6px] after:-rotate-180 after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[8px] after:h-[8px] px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] leading-tight"
-                                                    >
-                                                        {% trans verbose_name %}
-                                                    </a>
-                                                    <div class="flex absolute end-0 h-full">
-                                                        <button
-                                                            type="button"
-                                                            data-action="move_up"
-                                                            class="detail-field-list-move border border-e-0 border-[solid] w-6 sm:w-8 text-primary-600 text-xs transition duration-300"
-                                                        >
-                                                            <i class="fa-solid fa-angle-up"></i>
-                                                        </button>
-                                                        <button
-                                                            type="button"
-                                                            data-action="move_down"
-                                                            class="detail-field-list-move border border-[solid] w-6 sm:w-8 text-primary-600 text-xs transition duration-300 rounded-e-[5px]"
-                                                        >
-                                                            <i class="fa-solid fa-angle-down"></i>
-                                                        </button>
-                                                    </div>
-                                                </div>
+                                                <div class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[8px] py-[6px] w-full flex text-[#333] border border-[#dddddd] rounded-[5px] text-[.75rem] leading-tight items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
                                             </li>
                                         {% empty %}
                                             <li class="text-[.75rem] text-[#999] px-[8px] py-[6px]">
@@ -327,7 +263,7 @@
             </div>
 
             <!-- Footer actions -->
-            <div class="flex flex-wrap justify-end gap-2 p-3 sm:p-5 border-t border-[#e5e5e5]">
+            <div class="flex flex-wrap justify-end gap-2 px-3 py-2 sm:px-4 sm:py-3 border-t border-[#e5e5e5]">
                 {% if has_custom_visibility %}
                     <button
                         type="button"

@@ -52,11 +52,15 @@ class HorillaSingleFormView(FormViewCommonMixin, FormView):
     modal_height = True
     form_title = None
     hidden_fields = []
+    # Related-record fields whose dropdown must not be limited to what the user
+    # may view (e.g. a lead owner choosing any campaign to join).
+    unrestricted_fields = []
     view_id = ""
     condition_fields = None
     condition_model = None
     condition_field_choices = None
     condition_field_title = None
+    condition_fields_required = False
     condition_hx_include = None
     condition_related_name = None
     condition_related_name_candidates = []
@@ -170,6 +174,8 @@ class HorillaSingleFormView(FormViewCommonMixin, FormView):
                 ["conditions", "criteria", "team_members"],
             )
         kwargs["hidden_fields"] = getattr(self, "hidden_fields", [])
+        if self.unrestricted_fields:
+            kwargs["unrestricted_fields"] = list(self.unrestricted_fields)
         kwargs["condition_hx_include"] = self.condition_hx_include
 
         # Auto-add request if form accepts it
@@ -401,6 +407,7 @@ class HorillaSingleFormView(FormViewCommonMixin, FormView):
         context["full_width_fields"] = self.full_width_fields or []
         context["condition_fields"] = self.condition_fields or []
         context["condition_fields_tiltle"] = self.condition_field_title
+        context["condition_fields_required"] = self.condition_fields_required
         context["condition_model_str"] = ""
         if getattr(self, "condition_model", None):
             context["condition_model_str"] = (

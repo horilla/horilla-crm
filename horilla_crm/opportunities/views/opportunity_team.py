@@ -29,7 +29,6 @@ from horilla.contrib.generics.views import (
     HorillaView,
 )
 from horilla.contrib.generics.views.details import check_record_change_access
-from horilla.contrib.meeting.forms import MeetingAccessRolesForm, MeetingAccessUsersForm
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 from horilla.core.exceptions import PermissionDenied
 from horilla.shortcuts import get_object_or_404, render
@@ -62,6 +61,8 @@ from horilla_crm.opportunities.forms import (
     OpportunityMemberForm,
     OpportunityTeamForm,
     OpportunityTeamMemberForm,
+    TeamSellingAccessRolesForm,
+    TeamSellingAccessUsersForm,
 )
 from horilla_crm.opportunities.models import (
     DefaultOpportunityMember,
@@ -231,6 +232,7 @@ class OpportunityTeamFormView(
     condition_fields = ["user", "team_role", "opportunity_access_level"]
     modal_height = False
     condition_field_title = _("Add Members")
+    condition_fields_required = True
     save_and_new = False
 
     def has_permission(self):
@@ -508,6 +510,7 @@ class OpportunityTeamMemberCreateView(
     modal_height = False
     hidden_fields = ["team"]
     condition_field_title = _("Add Members")
+    condition_fields_required = True
     save_and_new = False
 
     def has_permission(self):
@@ -1007,6 +1010,7 @@ class AddOpportunityMemberView(
     form_title = _("Add Opportunity Members")
     hidden_fields = ["opportunity"]
     condition_field_title = _("Add Members")
+    condition_fields_required = True
     save_and_new = False
 
     def has_permission(self):
@@ -1259,6 +1263,9 @@ class _TeamSellingAccessFormView(LoginRequiredMixin, HorillaSingleFormView):
     model = OpportunitySettings
     modal_height = False
     save_and_new = False
+    # The settings record already exists and is only updated here, so the form is
+    # gated by the settings permission, not the create-time add permission.
+    permission_required = "opportunities.change_opportunitysettings"
     access_type = ""
     field_name = ""
     success_message = ""
@@ -1301,7 +1308,7 @@ class _TeamSellingAccessFormView(LoginRequiredMixin, HorillaSingleFormView):
 class TeamSellingAccessRolesView(_TeamSellingAccessFormView):
     """Modal form: select which roles can use team selling."""
 
-    form_class = MeetingAccessRolesForm
+    form_class = TeamSellingAccessRolesForm
     form_title = _("Select Roles")
     form_url = reverse_lazy("opportunities:team_selling_access_roles")
     full_width_fields = ["allowed_roles"]
@@ -1331,7 +1338,7 @@ class TeamSellingAccessRolesView(_TeamSellingAccessFormView):
 class TeamSellingAccessUsersView(_TeamSellingAccessFormView):
     """Modal form: select which users can use team selling."""
 
-    form_class = MeetingAccessUsersForm
+    form_class = TeamSellingAccessUsersForm
     form_title = _("Select Users")
     form_url = reverse_lazy("opportunities:team_selling_access_users")
     full_width_fields = ["allowed_users"]

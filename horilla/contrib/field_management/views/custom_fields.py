@@ -18,6 +18,7 @@ from horilla.utils.decorators import (
 )
 from horilla.utils.functional import cached_property
 from horilla.utils.translation import gettext_lazy as _
+from horilla.web import ScriptResponse
 
 # Local imports (Horilla)
 from ..filters import CustomFieldDefinitionFilter
@@ -168,3 +169,7 @@ class CustomFieldDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete view for custom field definitions."""
 
     model = CustomFieldDefinition
+
+    def get_post_delete_response(self):
+        """Reload the list and show the success message after delete."""
+        return ScriptResponse(reload=True, msgs=True, extra="closeDeleteModeModal();")

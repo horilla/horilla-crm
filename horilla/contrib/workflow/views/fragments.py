@@ -261,9 +261,30 @@ def _posted_current_values(request):
     return {name: request.POST.get(name, "") for name in _ACTION_CONFIG_FIELD_NAMES}
 
 
+class WorkflowAddOrChangePermissionMixin:
+    """
+    Adding an action/trigger to a rule needs add on workflow rules; editing one
+    needs change. The decorator on each view lets either permission in, and this
+    enforces the right one for the mode (a ``pk`` in the URL means edit).
+    """
+
+    def dispatch(self, request, *args, **kwargs):
+        """Require change when editing (pk in URL) and add when creating."""
+        required_perm = (
+            "workflow.change_workflowrule"
+            if kwargs.get("pk")
+            else "workflow.add_workflowrule"
+        )
+        if not request.user.has_perm(required_perm):
+            return render(request, "403.html", {"modal": True})
+        return super().dispatch(request, *args, **kwargs)
+
+
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("workflow.change_workflowrule"),
+    permission_required_or_denied(
+        ["workflow.add_workflowrule", "workflow.change_workflowrule"]
+    ),
     name="dispatch",
 )
 class WorkflowActionFieldsView(LoginRequiredMixin, View):
@@ -289,7 +310,9 @@ class WorkflowActionFieldsView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("workflow.change_workflowrule"),
+    permission_required_or_denied(
+        ["workflow.add_workflowrule", "workflow.change_workflowrule"]
+    ),
     name="dispatch",
 )
 class WorkflowActionValueWidgetView(LoginRequiredMixin, View):
@@ -373,10 +396,14 @@ class WorkflowActionValueWidgetView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("workflow.change_workflowrule"),
+    permission_required_or_denied(
+        ["workflow.add_workflowrule", "workflow.change_workflowrule"]
+    ),
     name="dispatch",
 )
-class WorkflowActionSaveView(LoginRequiredMixin, View):
+class WorkflowActionSaveView(
+    WorkflowAddOrChangePermissionMixin, LoginRequiredMixin, View
+):
     """HTMX view: GET returns action selector modal; POST saves the WorkflowAction."""
 
     def _get_rule(self, rule_pk):
@@ -397,7 +424,8 @@ class WorkflowActionSaveView(LoginRequiredMixin, View):
         if rule_pk and not rule:
             rule = self._get_rule(rule_pk)
         if not rule:
-            return HttpResponse(_("Workflow rule not found."), status=404)
+            messages.error(request, _("Workflow rule not found."))
+            return ScriptResponse(close=True, reload=True)
 
         next_order = rule.actions.count() + 1
         form = WorkflowActionForm(instance=instance)
@@ -466,10 +494,14 @@ class WorkflowActionSaveView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("workflow.change_workflowrule"),
+    permission_required_or_denied(
+        ["workflow.add_workflowrule", "workflow.change_workflowrule"]
+    ),
     name="dispatch",
 )
-class WorkflowTimeTriggerSaveView(LoginRequiredMixin, View):
+class WorkflowTimeTriggerSaveView(
+    WorkflowAddOrChangePermissionMixin, LoginRequiredMixin, View
+):
     """GET: render the time-trigger form modal. POST: save the time-trigger action."""
 
     def _get_rule(self, rule_pk):

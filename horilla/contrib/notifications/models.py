@@ -136,6 +136,17 @@ class NotificationTemplate(HorillaCoreModel):
         if self.message:
             self.message = sanitize_html(self.message)
 
+    def unique_error_message(self, model_class, unique_check):
+        """Title is unique per company. Company is assigned on save, not on the form."""
+        if set(unique_check) == {"title", "company"}:
+            return ValidationError(
+                _(
+                    "A notification template with this title already exists in this company."
+                ),
+                code="unique_together",
+            )
+        return super().unique_error_message(model_class, unique_check)
+
     def save(self, *args, **kwargs):
         """Enforce clean() on every save path (admin, API, shell, curl)."""
         self.full_clean()

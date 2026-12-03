@@ -24,6 +24,7 @@ from horilla.views.generic import View
 from horilla.web import HttpResponse, ScriptResponse
 
 from ...filters import ActivityFilter
+from ...methods import hide_unless_can_change_activity, hide_unless_can_delete_activity
 
 # Local imports (Horilla)
 from ...models import Activity
@@ -93,9 +94,8 @@ class AllActivityListView(LoginRequiredMixin, HorillaListView):
             "action": "Edit",
             "src": "assets/icons/edit.svg",
             "img_class": "w-4 h-4",
-            "permission": "activity.change_activity",
-            "own_permission": "activity.change_own_activity",
-            "owner_field": ["owner", "assigned_to"],
+            # The activity's own permission, or the record it is listed on.
+            "disabled_if": hide_unless_can_change_activity,
             "attrs": """
                         hx-get="{get_activity_edit_url}?new=true"
                         hx-target="#modalBox"
@@ -119,7 +119,7 @@ class AllActivityListView(LoginRequiredMixin, HorillaListView):
             "action": "Delete",
             "src": "assets/icons/a4.svg",
             "img_class": "w-4 h-4",
-            "permission": "activity.delete_activity",
+            "disabled_if": hide_unless_can_delete_activity,
             "attrs": """
                         hx-post="{get_delete_url}"
                         hx-target="#deleteModeBox"
@@ -133,12 +133,6 @@ class AllActivityListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.change_activity", "activity.change_own_activity"]
-    ),
-    name="dispatch",
-)
 class ActivityStatusUpdateView(LoginRequiredMixin, View):
     """
     Inline status update view for activities.
@@ -161,28 +155,32 @@ class ActivityStatusUpdateView(LoginRequiredMixin, View):
 
         from horilla.contrib.generics.history import is_record_locked
 
+        from ...methods import can_change_activity
+
+        if not can_change_activity(request.user, activity):
+            # Hand back the cell as it is (read-only for this user) so the
+            # dropdown snaps back instead of staying on the refused value.
+            messages.error(
+                request, _("You don't have permission to change this activity.")
+            )
+            script = ScriptResponse(msgs=True).content.decode()
+            return HttpResponse(f"{activity.status_col()}{script}")
+
         if is_record_locked(activity.related_object):
             messages.error(request, _("This record is read-only."))
             return HttpResponse(status=403)
 
+        labels = dict(Activity.STATUS_CHOICES)
+        old_label = labels.get(activity.status, activity.status)
         activity.status = status
         activity.save(update_fields=["status"])
-        messages.success(request, _("Status Updated."))
+        messages.success(
+            request,
+            _("Status changed from %(old)s to %(new)s.")
+            % {"old": old_label, "new": labels.get(status, status)},
+        )
 
-        tab_map = {
-            "task": "tab-tasks",
-            "meeting": "tab-meetings",
-            "log_call": "tab-calls",
-            "event": "tab-events",
-        }
-        sub_tab = "completed" if status == "completed" else "pending"
-        tab_id = tab_map.get(activity.activity_type, "")
-        if tab_id:
-            return HttpResponse(
-                f"<script>"
-                f"localStorage.setItem('horilla_active_activity_tab','{tab_id}');"
-                f"localStorage.setItem('horilla_active_activity_subtab','{sub_tab}');"
-                f"$('#reloadButton').click();"
-                f"</script>"
-            )
-        return ScriptResponse(reload=True)
+        # Return only the refreshed status cell (the form swaps itself via
+        # outerHTML) plus a script that shows the message; no table reload.
+        script = ScriptResponse(msgs=True).content.decode()
+        return HttpResponse(f"{activity.status_col()}{script}")

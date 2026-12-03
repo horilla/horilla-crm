@@ -147,8 +147,8 @@ class WhatsAppAccount(HorillaCoreModel):
     class Meta:
         """Meta options for WhatsAppAccount."""
 
-        verbose_name = _("Account")
-        verbose_name_plural = _("Accounts")
+        verbose_name = _("WhatsApp Account")
+        verbose_name_plural = _("WhatsApp Accounts")
 
     def __str__(self):
         return self.display_name or self.display_phone_number or self.phone_number_id
@@ -300,8 +300,8 @@ class WhatsAppConversation(HorillaCoreModel):
     class Meta:
         """Meta options for WhatsAppConversation."""
 
-        verbose_name = _("Conversation")
-        verbose_name_plural = _("Conversations")
+        verbose_name = _("WhatsApp Conversation")
+        verbose_name_plural = _("WhatsApp Conversations")
         unique_together = (("account", "contact_number"),)
 
     def __str__(self):
@@ -405,8 +405,8 @@ class WhatsAppTemplate(HorillaCoreModel):
     class Meta:
         """Meta options for WhatsAppTemplate."""
 
-        verbose_name = _("Template")
-        verbose_name_plural = _("Templates")
+        verbose_name = _("WhatsApp Template")
+        verbose_name_plural = _("WhatsApp Templates")
         unique_together = (("name", "language", "company", "account"),)
 
     def __str__(self):
@@ -564,8 +564,8 @@ class WhatsAppFlow(HorillaCoreModel):
     class Meta:
         """Meta options for WhatsAppFlow."""
 
-        verbose_name = _("Flow")
-        verbose_name_plural = _("Flows")
+        verbose_name = _("WhatsApp Flow")
+        verbose_name_plural = _("WhatsApp Flows")
         unique_together = (("flow_id", "company"),)
 
     def __str__(self):
@@ -639,8 +639,8 @@ class WhatsAppMessage(HorillaCoreModel):
     class Meta:
         """Meta options for WhatsAppMessage."""
 
-        verbose_name = _("Message")
-        verbose_name_plural = _("Messages")
+        verbose_name = _("WhatsApp Message")
+        verbose_name_plural = _("WhatsApp Messages")
         ordering = ["created_at"]
 
     def __str__(self):
@@ -712,8 +712,8 @@ class WhatsAppAttachment(HorillaCoreModel):
     class Meta:
         """Meta options for WhatsAppAttachment."""
 
-        verbose_name = _("Attachment")
-        verbose_name_plural = _("Attachments")
+        verbose_name = _("WhatsApp  Attachment")
+        verbose_name_plural = _("WhatsApp Attachments")
 
     def __str__(self):
         return self.file.name if self.file else str(self.pk)
@@ -837,8 +837,8 @@ class WhatsAppBotRule(HorillaCoreModel):
     class Meta:
         """Meta options for WhatsAppBotRule."""
 
-        verbose_name = _("Bot Rule")
-        verbose_name_plural = _("Bot Rules")
+        verbose_name = _("WhatsApp Bot Rule")
+        verbose_name_plural = _("WhatsApp Bot Rules")
         ordering = ["name"]
 
     def __str__(self):

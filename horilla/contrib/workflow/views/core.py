@@ -129,7 +129,7 @@ class WorkflowRuleListView(LoginRequiredMixin, HorillaListView):
             "action": _("Delete"),
             "src": "assets/icons/a4.svg",
             "img_class": "w-4 h-4",
-            "permission": "approvals.delete_approvalrule",
+            "permission": "workflow.delete_workflowrule",
             "attrs": """
                         hx-post="{get_delete_url}"
                         hx-target="#deleteModeBox"
@@ -165,7 +165,7 @@ class WorkflowRuleListView(LoginRequiredMixin, HorillaListView):
 
     def no_record_add_button(self):
         """Return the add-button config shown on the empty-state screen."""
-        if self.request.user.has_perm("approvals.add_approvalrule"):
+        if self.request.user.has_perm("workflow.add_workflowrule"):
             return {
                 "url": f"{reverse_lazy('workflow:workflow_rule_create_view')}?new=true",
                 "attrs": 'id="approval-process-create"',
@@ -188,7 +188,7 @@ class WorkflowRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
     all_view_types = False
     filter_option = False
     model_name = "WorkflowRule"
-    model_app_label = "Workflow"
+    model_app_label = "workflow"
     nav_width = False
     url_name = "workflow_rule_list_view"
     search_option = False

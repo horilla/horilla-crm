@@ -3,6 +3,7 @@
 # Standard library imports
 import json
 import logging
+import re
 from decimal import Decimal
 
 # Third-party imports
@@ -32,6 +33,9 @@ def sanitize_export_value(value):
     if not isinstance(value, str):
         return value
     if value and value[0] in ("=", "+", "-", "@", "\t", "\r"):
+        # Plain signed numbers (e.g. -5, +3.5, -1,200.50) cannot be formulas
+        if re.fullmatch(r"[+-]?\d+(,\d{3})*(\.\d+)?", value):
+            return value
         return "'" + value
     return value
 

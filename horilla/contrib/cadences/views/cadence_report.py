@@ -3,13 +3,15 @@ View for Cadence Report
 """
 
 # Standard library imports
-from functools import cached_property
+from functools import cached_property, reduce
+from operator import or_
 
 # Third-party imports (Django)
 from django.db.models.functions import Concat
 
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.activity.models import Activity
+from horilla.contrib.core.utils import get_allowed_user_ids
 from horilla.contrib.generics.views import HorillaListView
 from horilla.contrib.generics.views.core import HorillaTabView
 from horilla.contrib.mail.models import HorillaMail
@@ -31,8 +33,30 @@ from horilla.views.generic import TemplateView
 from ..models import Cadence, CadenceFollowUp
 
 
-def get_cadence_activity_queryset(cadence, activity_type):
-    """Return activities of the given type tied to the cadence's current followups."""
+def get_report_queryset(user, model):
+    """
+    The records of ``model`` the cadence report counts for ``user``.
+
+    Anyone who can open the report needs only ``view_cadence``. A user with the
+    model's global view permission (``view_activity`` / ``view_horillamail``)
+    is counted everything; anyone else is counted only the records owned by them
+    or by someone in a subordinate role (``OWNER_FIELDS``; ``created_by`` for
+    models without owner fields, such as mails).
+    """
+    meta = model._meta
+    if user.is_superuser or user.has_perm(f"{meta.app_label}.view_{meta.model_name}"):
+        return model.objects.all()
+    allowed_user_ids = list(get_allowed_user_ids(user))
+    owner_fields = getattr(model, "OWNER_FIELDS", None) or ["created_by"]
+    owned = reduce(
+        or_, (Q(**{f"{field}__in": allowed_user_ids}) for field in owner_fields)
+    )
+    return model.objects.filter(pk__in=model.objects.filter(owned).values("pk"))
+
+
+def get_cadence_activity_queryset(cadence, activity_type, user):
+    """Return the activities of the given type tied to the cadence's current followups
+    that the report counts for ``user`` (see ``get_report_queryset``)."""
     if not cadence:
         return Activity.objects.none()
 
@@ -40,25 +64,25 @@ def get_cadence_activity_queryset(cadence, activity_type):
     if not current_followup_ids:
         return Activity.objects.none()
 
-    return Activity.objects.filter(
+    return get_report_queryset(user, Activity).filter(
         activity_type=activity_type,
         additional_info__cadence_runtime__cadence_id=cadence.pk,
         additional_info__cadence_runtime__followup_id__in=current_followup_ids,
     )
 
 
-def get_cadence_task_queryset(cadence):
-    """Return task activities tied to the cadence's current followups."""
-    return get_cadence_activity_queryset(cadence, "task")
+def get_cadence_task_queryset(cadence, user):
+    """Return the task activities of the cadence's current followups counted for ``user``."""
+    return get_cadence_activity_queryset(cadence, "task", user)
 
 
-def get_cadence_call_queryset(cadence):
-    """Return call activities tied to the cadence's current followups."""
-    return get_cadence_activity_queryset(cadence, "log_call")
+def get_cadence_call_queryset(cadence, user):
+    """Return the call activities of the cadence's current followups counted for ``user``."""
+    return get_cadence_activity_queryset(cadence, "log_call", user)
 
 
-def get_cadence_email_queryset(cadence):
-    """Return HorillaMail objects tied to the cadence's current followups."""
+def get_cadence_email_queryset(cadence, user):
+    """Return the cadence's current followup mails that the report counts for ``user``."""
     if not cadence:
         return HorillaMail.objects.none()
 
@@ -66,7 +90,7 @@ def get_cadence_email_queryset(cadence):
     if not current_followup_ids:
         return HorillaMail.objects.none()
 
-    return HorillaMail.objects.filter(
+    return get_report_queryset(user, HorillaMail).filter(
         additional_info__cadence_runtime__cadence_id=cadence.pk,
         additional_info__cadence_runtime__followup_id__in=current_followup_ids,
     )
@@ -120,38 +144,29 @@ class CadenceReportTabView(LoginRequiredMixin, HorillaTabView):
         """
         Get the list of tabs for the cadence report view.
         """
-        tabs = []
-
-        if self.request.user.has_perm("activity.view_activity"):
+        tabs = [
             # Activity Task Tab
-            tabs.append(
-                {
-                    "title": _("Task"),
-                    "url": reverse_lazy("cadences:cadence_task_tab_view"),
-                    "target": "task-view-content",
-                    "id": "cadence-task-tab-view",
-                }
-            )
-
+            {
+                "title": _("Task"),
+                "url": reverse_lazy("cadences:cadence_task_tab_view"),
+                "target": "task-view-content",
+                "id": "cadence-task-tab-view",
+            },
             # Activity Call Tab
-            tabs.append(
-                {
-                    "title": _("Call"),
-                    "url": reverse_lazy("cadences:cadence_call_tab_view"),
-                    "target": "call-view-content",
-                    "id": "cadence-call-tab-view",
-                }
-            )
-
+            {
+                "title": _("Call"),
+                "url": reverse_lazy("cadences:cadence_call_tab_view"),
+                "target": "call-view-content",
+                "id": "cadence-call-tab-view",
+            },
             # Activity Email Tab
-            tabs.append(
-                {
-                    "title": _("Email"),
-                    "url": reverse_lazy("cadences:cadence_email_tab_view"),
-                    "target": "email-view-content",
-                    "id": "cadence-email-tab-view",
-                }
-            )
+            {
+                "title": _("Email"),
+                "url": reverse_lazy("cadences:cadence_email_tab_view"),
+                "target": "email-view-content",
+                "id": "cadence-email-tab-view",
+            },
+        ]
 
         return tabs
 
@@ -182,7 +197,7 @@ class CadenceTaskTabView(LoginRequiredMixin, TemplateView):
             "unresolved_pct": 0,
         }
         if cadence:
-            task_activities = get_cadence_task_queryset(cadence)
+            task_activities = get_cadence_task_queryset(cadence, self.request.user)
             task_stats = task_activities.aggregate(
                 triggered_count=Count("id"),
                 completed_count=Count("id", filter=Q(status="completed")),
@@ -242,7 +257,7 @@ class CadenceTaskListView(LoginRequiredMixin, HorillaListView):
         if not cadence:
             return CadenceFollowUp.objects.none()
         triggered_followup_ids = list(
-            get_cadence_task_queryset(cadence)
+            get_cadence_task_queryset(cadence, self.request.user)
             .values_list("additional_info__cadence_runtime__followup_id", flat=True)
             .distinct()
         )
@@ -268,7 +283,8 @@ class CadenceTaskListView(LoginRequiredMixin, HorillaListView):
         stats_map = {}
         if followup_ids:
             followup_stats = (
-                Activity.objects.filter(
+                get_report_queryset(self.request.user, Activity)
+                .filter(
                     activity_type="task",
                     additional_info__cadence_runtime__followup_id__in=followup_ids,
                 )
@@ -317,7 +333,7 @@ class CadenceCallTabView(LoginRequiredMixin, TemplateView):
             "completed_pct": 0,
         }
         if cadence:
-            call_activities = get_cadence_call_queryset(cadence)
+            call_activities = get_cadence_call_queryset(cadence, self.request.user)
             call_stats = call_activities.aggregate(
                 triggered_count=Count("id"),
                 completed_count=Count("id", filter=Q(status="completed")),
@@ -372,7 +388,7 @@ class CadenceCallListView(LoginRequiredMixin, HorillaListView):
         if not cadence:
             return CadenceFollowUp.objects.none()
         triggered_followup_ids = list(
-            get_cadence_call_queryset(cadence)
+            get_cadence_call_queryset(cadence, self.request.user)
             .values_list("additional_info__cadence_runtime__followup_id", flat=True)
             .distinct()
         )
@@ -399,7 +415,8 @@ class CadenceCallListView(LoginRequiredMixin, HorillaListView):
         if followup_ids:
             now = timezone.now()
             followup_stats = (
-                Activity.objects.filter(
+                get_report_queryset(self.request.user, Activity)
+                .filter(
                     activity_type="log_call",
                     additional_info__cadence_runtime__followup_id__in=followup_ids,
                 )
@@ -455,7 +472,7 @@ class CadenceEmailTabView(LoginRequiredMixin, TemplateView):
             "failed_pct": 0,
         }
         if cadence:
-            email_mails = get_cadence_email_queryset(cadence)
+            email_mails = get_cadence_email_queryset(cadence, self.request.user)
             email_stats = email_mails.aggregate(
                 triggered_count=Count("id"),
                 delivered_count=Count(
@@ -520,7 +537,7 @@ class CadenceEmailListView(LoginRequiredMixin, HorillaListView):
         if not cadence:
             return CadenceFollowUp.objects.none()
         triggered_followup_ids = list(
-            get_cadence_email_queryset(cadence)
+            get_cadence_email_queryset(cadence, self.request.user)
             .values_list("additional_info__cadence_runtime__followup_id", flat=True)
             .distinct()
         )
@@ -546,7 +563,8 @@ class CadenceEmailListView(LoginRequiredMixin, HorillaListView):
         stats_map = {}
         if followup_ids:
             followup_stats = (
-                HorillaMail.objects.filter(
+                get_report_queryset(self.request.user, HorillaMail)
+                .filter(
                     additional_info__cadence_runtime__followup_id__in=followup_ids,
                 )
                 .values("additional_info__cadence_runtime__followup_id")

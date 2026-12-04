@@ -1,6 +1,3 @@
-{% has_perm "activity.view_activity" as can_view_activity %}
-
-{% if can_view_activity %}
     <div class="overflow-hidden">
         <div id="styled-task" role="tabpanel" aria-labelledby="activity-tab">
             <ul class="grid grid-cols-4 gap-4 mb-8 mt-4">
@@ -45,6 +42,3 @@
             </div>
         </div>
     </div>
-{% else %}
-    {% include "403.html" with embed=True %}
-{% endif %}

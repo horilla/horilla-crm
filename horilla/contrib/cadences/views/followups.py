@@ -31,9 +31,6 @@ from ..models import Cadence, CadenceFollowUp
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(["cadences.add_cadence"]), name="dispatch"
-)
 class CadenceFollowUpCreateView(LoginRequiredMixin, HorillaSingleFormView):
     """Create follow-up item for a cadence."""
 
@@ -43,6 +40,17 @@ class CadenceFollowUpCreateView(LoginRequiredMixin, HorillaSingleFormView):
     save_and_new = False
     view_id = "cadence-followup-form"
     hidden_fields = ["followup_number", "branch_from"]
+
+    @property
+    def permission_required(self):
+        """
+        CadenceFollowUp is permission-exempt, so the generic form's own check would
+        look for a follow-up permission that doesn't exist. Follow-ups follow the
+        cadence: adding one needs add, editing one needs change.
+        """
+        if self.kwargs.get("pk"):
+            return ["cadences.change_cadence"]
+        return ["cadences.add_cadence"]
 
     def dispatch(self, request, *args, **kwargs):
         cadence_pk = kwargs.get("cadence_pk")
@@ -148,11 +156,7 @@ class CadenceFollowUpCreateView(LoginRequiredMixin, HorillaSingleFormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
-        [
-            "cadences.delete_cadencefollowup",
-        ]
-    ),
+    permission_required_or_denied(["cadences.delete_cadence"]),
     name="dispatch",
 )
 class CadenceFollowUpDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):

@@ -131,7 +131,7 @@ class CadenceListView(LoginRequiredMixin, HorillaListView):
             "action": _("Edit"),
             "src": "assets/icons/edit.svg",
             "img_class": "w-4 h-4",
-            "permission": "reviews.change_reviewprocess",
+            "permission": "cadences.change_cadence",
             "attrs": """
                         hx-get="{get_edit_url}"
                         hx-target="#modalBox"
@@ -143,7 +143,7 @@ class CadenceListView(LoginRequiredMixin, HorillaListView):
             "action": _("Delete"),
             "src": "assets/icons/a4.svg",
             "img_class": "w-4 h-4",
-            "permission": "reviews.delete_reviewprocess",
+            "permission": "cadences.delete_cadence",
             "attrs": """
                         hx-get="{get_delete_url}"
                         hx-target="#modalBox"
@@ -164,9 +164,6 @@ class CadenceListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(["cadences.add_cadence"]), name="dispatch"
-)
 class CadenceFormView(LoginRequiredMixin, HorillaSingleFormView):
     """Create/update view for cadence."""
 
@@ -219,7 +216,7 @@ class CadenceToggleView(LoginRequiredMixin, View):
                 messages.success(request, f"{cadence.name} {status} successfully")
                 cadence.save()
                 return ScriptResponse(reload=True)
-            return None
+            return ScriptResponse(reload=True)
         except Exception as exc:
             messages.error(request, exc)
             return ScriptResponse(reload=True)

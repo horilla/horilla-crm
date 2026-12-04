@@ -149,6 +149,7 @@ class HorillaDetailSectionView(DetailView):
     context_object_name = "obj"
     body = []
     edit_field = True
+    # Static names. Readers and extensions use get_non_editable_fields().
     non_editable_fields = []
     # Optional model form: Edit Details reuses its ``hx-*`` widget wiring
     # (e.g. stage change refreshing a read-only field) on the inline fields.
@@ -156,6 +157,22 @@ class HorillaDetailSectionView(DetailView):
     base_excluded_fields = HorillaDetailView.base_excluded_fields
     excluded_fields = []
     include_fields = []
+
+    def get_non_editable_fields(self):
+        """
+        Field names that never show the edit control.
+
+        ``non_editable_fields`` is the static list on the class. Override this
+        and call ``super()`` to add a name, including one that depends on the
+        user or the record. Assigning ``self.non_editable_fields`` is unsupported.
+        """
+        for cls in type(self).__mro__:
+            if "non_editable_fields" not in cls.__dict__:
+                continue
+            value = cls.__dict__["non_editable_fields"]
+            if isinstance(value, (list, tuple)):
+                return list(value)
+        return []
 
     _view_registry = {}
 
@@ -236,43 +253,10 @@ class HorillaDetailSectionView(DetailView):
 
         Returns True if permission granted, False otherwise.
         """
-        user = request.user
-
-        # Automatically generate permissions from model meta
-        app_label = self.model._meta.app_label
-        model_name = self.model._meta.model_name
-        view_permission = f"{app_label}.view_{model_name}"
-        view_own_permission = f"{app_label}.view_own_{model_name}"
-
-        has_view_permission = user.has_perm(view_permission)
-        if has_view_permission:
-            return True
-
-        # Check if user is the owner (including subordinate role members)
-        owner_fields = getattr(self.model, "OWNER_FIELDS", [])
-
-        if user.has_perm(view_own_permission):
-            from horilla.contrib.core.utils import get_allowed_user_ids
-
-            allowed_ids = get_allowed_user_ids(user)
-            for owner_field in owner_fields:
-                owner = getattr(obj, owner_field, None)
-                if owner is not None:
-                    if hasattr(owner, "all"):
-                        if any(m.pk in allowed_ids for m in owner.all()):
-                            return True
-                    elif hasattr(owner, "pk"):
-                        if owner.pk in allowed_ids:
-                            return True
-                    elif owner in allowed_ids:
-                        return True
-
-            from .helpers.queryset_utils import user_has_granted_access
-
-            if user_has_granted_access(obj, user, "view"):
-                return True
-
-        return False
+        # Same rule as every other tab of the record: global view permission,
+        # or view_own on a record the user (or a subordinate) owns, or a
+        # per-record grant such as an opportunity team role.
+        return check_record_access(request.user, obj)
 
     def get(self, request, *args, **kwargs):
         """
@@ -362,7 +346,7 @@ class HorillaDetailSectionView(DetailView):
         context["model_name"] = self.model._meta.model_name
         context["app_label"] = self.model._meta.app_label
         context["edit_field"] = self.edit_field
-        context["non_editable_fields"] = self.non_editable_fields
+        context["non_editable_fields"] = self.get_non_editable_fields()
 
         # field permissions context
         field_permissions = get_field_permissions_for_model(

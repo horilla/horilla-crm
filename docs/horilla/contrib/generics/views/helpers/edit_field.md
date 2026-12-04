@@ -78,6 +78,7 @@ override:
   `ExtraFieldsProvider`
 - Optional query: `pipeline_field`, `return_url` (validated with
   `url_has_allowed_host_and_scheme`)
+- **Cancel** needs a URL it can `hx-get`, so `build_edit_all_fields_context` falls back to the record page when the caller gives no `cancel_url`: `detail_url_name` is tried with the app label prefix first (`<app_label>:<name>`), then as given, so a name passed without its namespace resolves. This fallback sets `cancel_reload`, and the Cancel button then reloads `#mainContent` instead of only the details tab (`partials/inline_edit_banner.html`). A `cancel_url` given by the caller keeps the old behaviour (swap the details tab).
 
 ```python
 from horilla.contrib.generics.views.helpers.edit_field import get_edit_all_fields_view
@@ -100,8 +101,10 @@ view = get_edit_all_fields_view()
   bulk-edit form comes back open with what was typed (`keep_posted_value`),
   each error under its field and a message per field by its label, shown at
   once (the form includes `messages.html`)
+- **Model `clean()`:** when something changed and no field failed, `save_all_fields` calls `obj.clean()` so rules that involve several fields run as they do for a model form. An error on a field of the body is shown under that field; any other error becomes `save_error`, shown above the form
 - **No-op skip:** if `changed_fields` is empty (and no field errors), skips
   `check_before_save` and `obj.save()` and just re-renders the details tab
+- **Header refresh:** a successful save also appends a script that re-fetches `#detailHeaderCard` from the page URL htmx sends (`HX-Current-URL`), so the header card above the tabs shows the new values. The URL is used only when it passes `url_has_allowed_host_and_scheme` for the request host
 - M2M-only changes still bump audit via `force=True` when needed
 
 ### Extension seams
@@ -133,7 +136,7 @@ itself, or `get_update_all_fields_view()` (with its `_inherit_view`
 extensions) elsewhere.
 
 1. Every field of `section_view.get_effective_body()` that was posted, that
-   the user may `readwrite` and that isn't in `non_editable_fields` is
+   the user may `readwrite` and that isn't in `get_non_editable_fields()` is
    applied with `apply_field_value(..., save=False)`; many-to-many values are
    written at once.
 2. Any other posted name goes to `ExtraFieldsProvider.apply_extra_field`

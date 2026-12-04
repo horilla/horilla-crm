@@ -206,7 +206,7 @@ class MyCellExtension(MixinExtension):
 
 The overriding method's name must exactly match the target function's name — that is the only name `apply_mixin_function_extensions` looks for in the spec.
 
-**Caveat:** only call sites that read the name fresh off the module (`export_data_mod.get_export_cell_value(...)`, or call it from inside the same module) see the extended version. A caller that did `from ... import get_export_cell_value` and kept that reference before the extension applied keeps the original. Horilla's own call site (`iter_export_rows`) calls the module-qualified name, so this is not an issue there.
+**Caveat:** only call sites that read the name fresh off the module (`export_data_mod.get_export_cell_value(...)`, or call it from inside the same module) see the extended version. A caller that did `from ... import get_export_cell_value` and kept that reference before the extension applied keeps the original. Horilla's own call site (`iter_export_rows`) calls the module-qualified name, so this is not an issue there. `LeadConversionView.get_missing_convert_targets()` reads `horilla_crm.leads.views.core.missing_convert_targets` the same way, so a mixin patch of that function reaches the convert view.
 
 ---
 

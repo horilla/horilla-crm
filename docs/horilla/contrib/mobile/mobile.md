@@ -391,8 +391,8 @@ the "unavailable" page.
 **Fields:** those of the desktop Details tab (`get_effective_body()`: the
 user's own choice on the desktop detail page, or the tab's defaults, run
 through `DesktopLayout` like All fields), without the stage bar's field, the
-fields whose field permission isn't `readwrite` and the tab's
-`non_editable_fields`; then the custom fields the user may change
+fields whose field permission isn't `readwrite` and the names from the
+tab's `get_non_editable_fields()`; then the custom fields the user may change
 (`ExtraFieldsProvider`). Each input is built from the desktop's
 `FieldInfoResolver.get_field_info()` and posts what the desktop form posts:
 
@@ -474,7 +474,9 @@ desktop modal's GET checks are skipped; the phone views check access first.
 **Note** uses the desktop `HorillaAttachmentForm` in `MobileNoteView`, saved
 like `HorillaNotesAttachmentCreateView` (record, company, `created_by`): a
 title and a plain text box (the desktop rich-text editor isn't loaded on the
-phone). File uploads come later.
+phone). The form drops the file field (uploads come later) and the **Is
+Pinned** switch, which only the desktop notes stream draws (`note_form()`,
+shared with the note edit page).
 
 ---
 

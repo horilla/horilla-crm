@@ -330,21 +330,74 @@ class OwnerReassignmentTests(AssignmentFixtureMixin, TestCase):
     def test_edit_details_does_not_offer_the_owner_to_a_locked_user(self):
         """Edit Details shows the owner as plain text for a locked user."""
         self.set_option(False)
-        self.assertIn(OWNER_FIELD, self.section_view(self.own).non_editable_fields)
-        self.assertIn(OWNER_FIELD, self.section_view(self.manager).non_editable_fields)
+        self.assertIn(
+            OWNER_FIELD, self.section_view(self.own).get_non_editable_fields()
+        )
+        self.assertIn(
+            OWNER_FIELD, self.section_view(self.manager).get_non_editable_fields()
+        )
 
     def test_edit_details_is_not_touched_for_everybody_else(self):
         """Option on, a privileged user, or a plain lead: the owner is editable."""
-        self.assertEqual(self.section_view(self.own).non_editable_fields, [])
-        self.assertEqual(self.section_view(self.manager).non_editable_fields, [])
+        self.assertEqual(self.section_view(self.own).get_non_editable_fields(), [])
+        self.assertEqual(self.section_view(self.manager).get_non_editable_fields(), [])
         self.assertEqual(
-            self.section_view(self.stranger, self.plain_lead).non_editable_fields, []
+            self.section_view(self.stranger, self.plain_lead).get_non_editable_fields(),
+            [],
         )
         self.set_option(False)
-        self.assertEqual(self.section_view(self.full).non_editable_fields, [])
-        self.assertEqual(self.section_view(self.admin).non_editable_fields, [])
+        self.assertEqual(self.section_view(self.full).get_non_editable_fields(), [])
+        self.assertEqual(self.section_view(self.admin).get_non_editable_fields(), [])
         self.assertEqual(
-            self.section_view(self.own, self.plain_lead).non_editable_fields, []
+            self.section_view(self.own, self.plain_lead).get_non_editable_fields(),
+            [],
+        )
+
+    def test_a_class_list_is_returned_unchanged(self):
+        """A section that sets the class list keeps those names."""
+        from horilla.contrib.generics.views.detail_tabs import HorillaDetailSectionView
+
+        class ScoreSection(HorillaDetailSectionView):
+            non_editable_fields = ["contact_score"]
+
+        self.assertEqual(ScoreSection().get_non_editable_fields(), ["contact_score"])
+
+    def test_an_extension_appends_a_name_beside_the_owner_lock(self):
+        """A composed Details tab adds its field without dropping the lock."""
+        from horilla.extension.detail_section.metaclass import DetailSectionExtension
+        from horilla.extension.detail_section.registry import (
+            DETAIL_SECTION_EXTENSION_REGISTRY,
+        )
+        from horilla.extension.detail_section.resolve import (
+            clear_detail_section_extension_cache,
+        )
+
+        path = "horilla_crm.leads.views.detail_tabs.LeadsDetailTab"
+
+        class ExtraLockedField(DetailSectionExtension):
+            _inherit_detail_section = path
+
+            def get_non_editable_fields(self):
+                fields = super().get_non_editable_fields()
+                fields.append("my_field")
+                return fields
+
+        def cleanup():
+            specs = DETAIL_SECTION_EXTENSION_REGISTRY.get(path, [])
+            DETAIL_SECTION_EXTENSION_REGISTRY[path] = [
+                spec for spec in specs if spec.class_name != "ExtraLockedField"
+            ]
+            clear_detail_section_extension_cache()
+
+        self.addCleanup(cleanup)
+        self.set_option(False)
+        self.assertEqual(
+            self.section_view(self.own).get_non_editable_fields(),
+            [OWNER_FIELD, "my_field"],
+        )
+        self.set_option(True)
+        self.assertEqual(
+            self.section_view(self.own).get_non_editable_fields(), ["my_field"]
         )
 
     # ------------------------------------------------------- the save guard

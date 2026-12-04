@@ -46,7 +46,7 @@ Only keys **present** in `urls` get a tab. Supported keys:
 | `details` | Details | `tab-details-content` | URL includes optional query: `pipeline_field`, `detail_url_name`. |
 | `activity` | Activity | `tab-activity-content` | `reverse_lazy` with `pk=object_id`. |
 | `related_lists` | Related Lists | `tab-related-lists-content` | |
-| `notes_attachments` | Notes & Attachments | `tab-notes-attachments-content` | Only if user has `horilla_core.view_horillaattachment` **or** `horilla_core.view_own_horillaattachment`. |
+| `notes_attachments` | Notes & Attachments | `tab-notes-attachments-content` | Only if the user may view the record (`check_record_access`); no attachment model permission is needed. |
 | `history` | History | `tab-history-content` | |
 
 ### Extension tabs (added by other contrib apps)
@@ -108,10 +108,14 @@ toggle in the template. Shorter values stay fully visible.
 | `context_object_name` | `"obj"` | Main model instance. |
 | `body` | `[]` | If non-empty, used as list of `(verbose_name, field_name)` tuples; else from `get_default_body()`. |
 | `edit_field` | `True` | Show inline edit when permissions allow. |
-| `non_editable_fields` | `[]` | Field names that never show the edit control. |
+| `non_editable_fields` | `[]` | Static field names that never show the edit control. Readers use `get_non_editable_fields()`. |
 | `base_excluded_fields` | `HorillaDetailView.base_excluded_fields` | Starting exclude list for auto body. |
 | `excluded_fields` | `[]` | Extra fields excluded from the default body (merged in `get_excluded_fields()`). |
 | `include_fields` | `[]` | If set, only these field **names** are shown (still respecting excludes and `pipeline_field` exclude). |
+
+### `get_non_editable_fields()`
+
+Returns a copy of the first `non_editable_fields` list on the class. The Details tab, the inline edit, and the phone form call this method. An extension overrides it and calls `super()` to add a name, including one that depends on the user or the record. `LeadsDetailTab` does that for `lead_owner` when the assignment lock is on. Assigning `self.non_editable_fields` is unsupported.
 
 ### `get_excluded_fields()`
 
@@ -119,12 +123,12 @@ Returns **`base_excluded_fields` + `excluded_fields`** (no duplicate base entrie
 
 ### `check_object_permission(request, obj)`
 
-Default behavior:
+Default behavior: returns `check_record_access(request.user, obj)` from `details.py`, the same rule every tab of the record uses (the History tab and the notes, attachments and related-list tabs included):
 
 - **`view_{model_name}`** on `app_label` → allow.
-- Else, if model defines **`OWNER_FIELDS`**, check whether `obj` is “owned” by `request.user` via those FKs.
-- If owner → require **`view_own_{model_name}`**.
-- Else, if `request.user` has **`view_own_{model_name}`**, fall back to the per-instance **granted access** hook: **`user_has_granted_access(obj, user, "view")`** (see [list.md — Granted access](list.md#granted-access-per-model-opt-in-beyond-owner_fields)) → allow when the model grants access some other way (e.g. `Opportunity` team membership).
+- Else **`view_own_{model_name}`** and `obj` is owned by the user or a subordinate via `OWNER_FIELDS` → allow.
+- Else the per-instance **granted access** hook **`user_has_granted_access(obj, user, "view")`** (see [list.md — Granted access](list.md#granted-access-per-model-opt-in-beyond-owner_fields)), which works without the own permission (e.g. `Opportunity` team membership) → allow.
+- Else the record's `view_access_parent()`, when it names one and the user may view that record → allow.
 - Otherwise → deny.
 
 Override for stricter or custom rules.
@@ -151,7 +155,8 @@ Adds:
 |-----|--------|
 | `body` | `self.body` or `get_default_body()`, optionally **replaced** by `DetailFieldVisibility` (see below). |
 | `model_name`, `app_label` | Model `_meta`. |
-| `edit_field`, `non_editable_fields` | Class attrs. |
+| `edit_field` | Class attr. |
+| `non_editable_fields` | `get_non_editable_fields()`. |
 | `field_permissions` | `get_field_permissions_for_model(user, self.model)`. |
 | `can_update` | `HorillaDetailView.check_update_permission(self)`. |
 | `pipeline_field` | From GET if present. |

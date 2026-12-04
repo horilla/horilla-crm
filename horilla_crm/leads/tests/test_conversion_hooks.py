@@ -59,6 +59,7 @@ class LeadConversionHookTests(TestCase):
         self.url = reverse("leads:convert_lead", kwargs={"pk": self.lead.pk})
 
     def convert(self):
+        """POST a create-new Account/Contact/Opportunity conversion for the lead."""
         return self.client.post(
             self.url,
             {
@@ -75,6 +76,7 @@ class LeadConversionHookTests(TestCase):
         )
 
     def test_each_step_is_a_public_method(self):
+        """Conversion calls each public process_* step and the permission check once."""
         steps = ("process_account", "process_contact", "process_opportunity")
         patches = {
             name: mock.patch.object(
@@ -95,8 +97,20 @@ class LeadConversionHookTests(TestCase):
                 called.assert_called_once()
 
     def test_missing_targets_come_from_the_view(self):
+        """The no-permission page uses the view's get_missing_convert_targets()."""
         with mock.patch.object(
             LeadConversionView, "get_missing_convert_targets", return_value=["X"]
         ):
             response = self.client.get(self.url, **HTMX)
         self.assertTemplateUsed(response, "lead_convert_no_permission.html")
+
+    def test_missing_targets_follow_a_module_patch(self):
+        """A patch of core.missing_convert_targets reaches the convert view."""
+        view = LeadConversionView()
+        view.request = mock.Mock(user=self.user)
+        with mock.patch(
+            "horilla_crm.leads.views.core.missing_convert_targets",
+            return_value=["Accounts"],
+        ) as patched:
+            self.assertEqual(view.get_missing_convert_targets(), ["Accounts"])
+        patched.assert_called_once_with(self.user)

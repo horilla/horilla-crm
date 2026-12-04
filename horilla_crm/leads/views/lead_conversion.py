@@ -105,7 +105,7 @@ class LeadConversionView(LoginRequiredMixin, FormView):
             ):
                 return render(request, "403.html")
 
-            missing_targets = missing_convert_targets(request.user)
+            missing_targets = self.get_missing_convert_targets()
             if missing_targets:
                 return render(
                     request,
@@ -140,7 +140,17 @@ class LeadConversionView(LoginRequiredMixin, FormView):
             return user.has_perm(own_perm)
         return False
 
-    def _check_conversion_permissions(self, form):
+    def get_missing_convert_targets(self):
+        """
+        Labels of the records (Accounts, Contacts, Opportunities) the user
+        cannot create, which stop the conversion before the form opens.
+
+        Extensions (``_inherit_view``) may narrow it, e.g. a deployment whose
+        conversion does not always create an Account.
+        """
+        return missing_convert_targets(self.request.user)
+
+    def check_conversion_permissions(self, form):
         """
         Verify the user can create/update the Account, Contact, and
         Opportunity this conversion would touch. Returns a list of
@@ -203,8 +213,8 @@ class LeadConversionView(LoginRequiredMixin, FormView):
         """Convert lead entities in a transaction and return success response."""
         missing = [
             _("create %(model)s") % {"model": label}
-            for label in missing_convert_targets(self.request.user)
-        ] or self._check_conversion_permissions(form)
+            for label in self.get_missing_convert_targets()
+        ] or self.check_conversion_permissions(form)
         if missing:
             messages.error(
                 self.request,
@@ -217,9 +227,9 @@ class LeadConversionView(LoginRequiredMixin, FormView):
             try:
                 lead_status = LeadStatus.objects.filter(is_final=True).first()
                 company = get_active_company(self.request)
-                account = self._process_account(form, company)
-                contact = self._process_contact(form, account, company)
-                opportunity = self._process_opportunity(form, account, contact, company)
+                account = self.process_account(form, company)
+                contact = self.process_contact(form, account, company)
+                opportunity = self.process_opportunity(form, account, contact, company)
 
                 # Update only the Lead's conversion status. This view already
                 # created the Account/Contact/Opportunity above, so tell the
@@ -278,7 +288,13 @@ class LeadConversionView(LoginRequiredMixin, FormView):
         }
         return render(self.request, "lead_convert_success_modal.html", context)
 
-    def _process_account(self, form, company):
+    def process_account(self, form, company):
+        """
+        Return the Account the lead converts into: a new one or the chosen one.
+
+        One of the conversion steps ``form_valid`` runs in one transaction;
+        extensions (``_inherit_view``) may override any of them.
+        """
         if form.cleaned_data["account_action"] == "create_new":
             return Account.objects.create(
                 name=form.cleaned_data["account_name"],
@@ -293,7 +309,8 @@ class LeadConversionView(LoginRequiredMixin, FormView):
             )
         return form.cleaned_data["existing_account"]
 
-    def _process_contact(self, form, account, company):
+    def process_contact(self, form, account, company):
+        """Return the Contact the lead converts into, linked to ``account``."""
         if form.cleaned_data["contact_action"] == "create_new":
             contact = Contact.objects.create(
                 first_name=form.cleaned_data["first_name"],
@@ -316,7 +333,8 @@ class LeadConversionView(LoginRequiredMixin, FormView):
             relationship.save()
         return contact
 
-    def _process_opportunity(self, form, account, contact, company):
+    def process_opportunity(self, form, account, contact, company):
+        """Return the Opportunity the lead converts into, with ``contact`` as primary."""
         if form.cleaned_data["opportunity_action"] == "create_new":
             first_stage = OpportunityStage.objects.filter(order=1).first()
             campaign_member = self.lead.lead_campaign_members.first()

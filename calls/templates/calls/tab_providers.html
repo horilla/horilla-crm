@@ -18,16 +18,19 @@
             </svg>
             {% trans "Setup Guide" %}
         {% endbtn %}
-        <button
-            hx-get="{% url 'calls:integration_settings' %}?check=1"
-            hx-target="#call-integration-settings-view"
-            hx-select="#call-integration-settings-view"
-            hx-swap="outerHTML"
-            hx-on::after-request="if (event.detail.xhr.status === 204) { htmx.ajax('GET', '{% url 'calls:provider_create' %}', {target: '#modalBox', swap: 'innerHTML'}).then(openModal) }"
-            class="bg-primary-600 rounded-md hover:bg-primary-800 transition duration-300 text-white text-xs px-4 py-2"
-        >
-            {% trans "Add" %}
-        </button>
+        {% has_perm "calls.add_callprovider" as can_add_provider %}
+        {% if can_add_provider %}
+            <button
+                hx-get="{% url 'calls:integration_settings' %}?check=1"
+                hx-target="#call-integration-settings-view"
+                hx-select="#call-integration-settings-view"
+                hx-swap="outerHTML"
+                hx-on::after-request="if (event.detail.xhr.status === 204) { htmx.ajax('GET', '{% url 'calls:provider_create' %}', {target: '#modalBox', swap: 'innerHTML'}).then(openModal) }"
+                class="bg-primary-600 rounded-md hover:bg-primary-800 transition duration-300 text-white text-xs px-4 py-2"
+            >
+                {% trans "Add" %}
+            </button>
+        {% endif %}
     </div>
 
     {# ── Peer checkbox ── #}

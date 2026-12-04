@@ -60,7 +60,7 @@ class CallProviderListView(LoginRequiredMixin, HorillaListView):
         {
             "action": "Test Connection",
             "icon": "fa-solid fa-phone",
-            "permissions": "calls.view_callprovider",
+            "permission": "calls.view_callprovider",
             "attrs": """
                     hx-post="{get_test_url}"
                     hx-swap="innerHTML"
@@ -70,7 +70,7 @@ class CallProviderListView(LoginRequiredMixin, HorillaListView):
             "action": "Edit",
             "src": "assets/icons/edit.svg",
             "img_class": "w-4 h-4",
-            "permissions": "call.change_callprovider",
+            "permission": "calls.change_callprovider",
             "attrs": """
                     hx-get="{get_edit_url}?new=true"
                     hx-target="#modalBox"
@@ -82,7 +82,7 @@ class CallProviderListView(LoginRequiredMixin, HorillaListView):
             "action": "Delete",
             "src": "assets/icons/a4.svg",
             "img_class": "w-4 h-4",
-            "permissions": "call.delete_callprovider",
+            "permission": "calls.delete_callprovider",
             "attrs": """
                     hx-post="{get_delete_url}"
                     hx-target="#deleteModeBox"

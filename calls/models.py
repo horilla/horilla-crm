@@ -10,6 +10,7 @@ from horilla.contrib.mail.fields import EncryptedCharField
 from horilla.contrib.utils.methods import render_template
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.db import models
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
 
@@ -331,10 +332,12 @@ class CallProvider(HorillaCoreModel):
             context={
                 "instance": self,
                 "status_choices": self.STATUS_CHOICES,
+                "change_permission": "calls.change_callprovider",
             },
         )
 
 
+@permission_exempt_model
 class AgentMapping(HorillaCoreModel):
     """Maps a CRM user to their telephony agent credentials for a given provider."""
 

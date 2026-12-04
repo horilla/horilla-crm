@@ -37,6 +37,7 @@ from horilla.web import HttpNotFound, HttpResponse, HttpResponseRedirect, Script
 # Local imports
 from ..models import ApprovalDecision, ApprovalInstance
 from ..utils import (
+    can_view_approval_instance,
     get_cycle_started_at,
     get_next_user_step,
     get_pending_user_steps,
@@ -46,6 +47,7 @@ from ..utils import (
     is_user_pending_approver,
     notify_current_approvers,
     safe_content_object,
+    user_has_approval_model_perm,
 )
 
 
@@ -257,11 +259,18 @@ class ApprovalJobReviewView(LoginRequiredMixin, TemplateView):
             pk=self.kwargs["pk"],
             status="pending",
         )
-        if not is_user_pending_approver(job, self.request.user):
-            raise HttpNotFound(_("You are not an approver for this job."))
+        if not can_view_approval_instance(self.request.user, job):
+            raise HttpNotFound(_("You do not have access to this approval job."))
+        can_respond = is_user_pending_approver(job, self.request.user)
         policy = get_waiting_policy(job)
         record = safe_content_object(job)
-        editable_fields = self._editable_fields_for_job(job)
+        # Approvers and users with the change permission may edit; others see it read-only.
+        editable_fields = (
+            self._editable_fields_for_job(job)
+            if can_respond
+            or user_has_approval_model_perm(self.request.user, change=True)
+            else set()
+        )
         process_rule = getattr(job.current_step, "approval_process_rule", None)
         total_steps = 0
         completed_steps = 0
@@ -311,6 +320,7 @@ class ApprovalJobReviewView(LoginRequiredMixin, TemplateView):
             if job.status == "approved":
                 completed_steps = total_steps
         context["job"] = job
+        context["can_respond"] = can_respond
         context["record"] = record
         context["record_details"] = self._build_record_details(
             record,

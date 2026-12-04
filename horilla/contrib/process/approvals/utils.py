@@ -543,6 +543,54 @@ def is_user_pending_approver(instance, user):
     return bool(get_user_pending_step(instance, user))
 
 
+VIEW_APPROVAL_PERM = "approvals.view_approvalinstance"
+CHANGE_APPROVAL_PERM = "approvals.change_approvalinstance"
+
+
+def user_has_approval_model_perm(user, *, change=False):
+    """
+    Model-level access to approval instances.
+
+    ``change`` implies ``view``: a user who may change approvals can also see them.
+    """
+    if not getattr(user, "is_authenticated", False):
+        return False
+    if user.has_perm(CHANGE_APPROVAL_PERM):
+        return True
+    return False if change else user.has_perm(VIEW_APPROVAL_PERM)
+
+
+def is_instance_approver(instance, user):
+    """
+    True when user is one of the approvers of this instance.
+
+    Covers whoever can act now (any parallel/role approver or delegate), the
+    approver of the current step, and anyone who already decided on it.
+    """
+    if not getattr(user, "is_authenticated", False):
+        return False
+    if is_user_pending_approver(instance, user):
+        return True
+    if instance.delegated_approver_id and instance.delegated_approver_id == user.id:
+        return True
+    step = instance.current_step
+    if step and user_matches_approver_step(user, step, instance=instance):
+        return True
+    return instance.decisions.filter(decided_by=user).exists()
+
+
+def can_view_approval_instance(user, instance):
+    """Model ``view``/``change`` permission, or being one of the approvers."""
+    return user_has_approval_model_perm(user) or is_instance_approver(instance, user)
+
+
+def can_change_approval_instance(user, instance):
+    """Model ``change`` permission, or being one of the approvers."""
+    return user_has_approval_model_perm(user, change=True) or is_instance_approver(
+        instance, user
+    )
+
+
 def get_first_user_step(process_rule):
     """Return first valid approver step (user or role) in a process rule."""
     if not process_rule:

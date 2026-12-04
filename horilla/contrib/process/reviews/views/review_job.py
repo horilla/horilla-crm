@@ -26,6 +26,9 @@ from ..views.helper import (
     _get_record_owner_users,
     _get_sibling_jobs,
     _is_record_owned_by_user,
+    can_change_review_job,
+    can_view_review_job,
+    user_has_review_job_perm,
 )
 
 
@@ -68,14 +71,16 @@ class ReviewJobListView(LoginRequiredMixin, HorillaListView):
     columns = ["reviews", "record", "status", "approvers"]
 
     def get_queryset(self):
-        queryset = (
-            ReviewJob.all_objects.filter(
-                is_active=True,
-                status=ReviewJob.STATUS_PENDING,
-                assigned_to=self.request.user,
-            )
-            .select_related("reviews", "content_type")
-            .order_by("-created_at", "-id")
+        user = self.request.user
+        can_see_all = user_has_review_job_perm(user)
+        # Users with the Review Job view/change permission see every pending job
+        # of the active company; everyone else only sees the jobs assigned to them.
+        manager = ReviewJob.objects if can_see_all else ReviewJob.all_objects
+        queryset = manager.filter(is_active=True, status=ReviewJob.STATUS_PENDING)
+        if not can_see_all:
+            queryset = queryset.filter(assigned_to=user)
+        queryset = queryset.select_related("reviews", "content_type").order_by(
+            "-created_at", "-id"
         )
         if self.filterset_class:
             self.filterset = self.filterset_class(
@@ -132,7 +137,7 @@ class ReviewJobDetailView(LoginRequiredMixin, TemplateView):
         user_id = getattr(self.request.user, "id", None)
         if not user_id:
             return False
-        if job.assigned_to_id == user_id:
+        if can_view_review_job(self.request.user, job):
             return True
         record = getattr(job, "content_object", None)
         return _is_record_owned_by_user(record, self.request.user)
@@ -216,7 +221,9 @@ class ReviewJobDetailView(LoginRequiredMixin, TemplateView):
         and only shown when the aggregate status is "rejected".
         """
         snapshot = job.review_fields_snapshot or {}
-        is_owner = _is_record_owned_by_user(record, self.request.user)
+        is_owner = _is_record_owned_by_user(
+            record, self.request.user
+        ) or can_change_review_job(self.request.user, job)
         rows = []
         for field_name, field_value in snapshot.items():
             label = self._field_label(record, field_name)
@@ -243,9 +250,9 @@ class ReviewJobDetailView(LoginRequiredMixin, TemplateView):
         sibling_jobs = _get_sibling_jobs(job)
         snapshot = job.review_fields_snapshot or {}
 
-        # When the current user is an approver, show their own job's can_decide.
-        # When they are the record owner viewing the modal, can_decide=False.
-        can_decide = job.assigned_to_id == getattr(self.request.user, "id", None)
+        # Approvers and users with the Review Job change permission can decide.
+        # A record owner (or view-only user) opening the modal cannot.
+        can_decide = can_change_review_job(self.request.user, job)
 
         # For the approver's modal, also surface how many parallel approvers exist.
         # "done" means this approver has personally approved ALL their assigned fields,
@@ -312,7 +319,10 @@ class ReviewJobDetailView(LoginRequiredMixin, TemplateView):
 
         action = (request.POST.get("action") or "").strip().lower()
         if action == "edit_rejected_field":
-            if not _is_record_owned_by_user(record, request.user):
+            if not (
+                _is_record_owned_by_user(record, request.user)
+                or can_change_review_job(request.user, job)
+            ):
                 return render(request, "403.html", {"modal": True})
             field_key = (request.POST.get("field_key") or "").strip()
             new_value = request.POST.get("field_value", "")
@@ -396,7 +406,7 @@ class ReviewJobDetailView(LoginRequiredMixin, TemplateView):
                 )
             return render(request, self.template_name, self._build_modal_context(job))
 
-        if job.assigned_to_id != getattr(request.user, "id", None):
+        if not can_change_review_job(request.user, job):
             return render(request, "403.html", {"modal": True})
         return render(request, self.template_name, self._build_modal_context(job))
 
@@ -466,7 +476,7 @@ class ReviewJobFieldReviewView(LoginRequiredMixin, TemplateView):
         """
         context = super().get_context_data(**kwargs)
         job = self._get_job()
-        if job.assigned_to_id != getattr(self.request.user, "id", None):
+        if not can_change_review_job(self.request.user, job):
             raise Http404
         field_key = (self.request.GET.get("field") or "").strip()
         context.update(self._build_field_context(job, field_key))
@@ -475,7 +485,7 @@ class ReviewJobFieldReviewView(LoginRequiredMixin, TemplateView):
     def post(self, request, *args, **kwargs):
         """Handle approve/reject decision for a single field in this review job."""
         job = self._get_job()
-        if job.assigned_to_id != getattr(request.user, "id", None):
+        if not can_change_review_job(request.user, job):
             return render(request, "403.html", {"modal": True})
         field_key = (request.POST.get("field_key") or "").strip()
         decision = (request.POST.get("field_decision") or "").strip().lower()

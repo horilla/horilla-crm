@@ -16,16 +16,19 @@ from horilla.urls import reverse_lazy
 from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import TemplateView, View
-from horilla.web import ScriptResponse
+from horilla.web import HttpNotFound, ScriptResponse
 
 # Local imports
 from ..models import ApprovalDecision, ApprovalInstance
 from ..utils import (
+    can_change_approval_instance,
+    can_view_approval_instance,
     get_cycle_started_at,
     get_rejected_policy,
     get_waiting_policy,
     is_user_pending_approver,
     safe_content_object,
+    user_has_approval_model_perm,
 )
 from ..views.jobs_detail import ApprovalJobReviewView
 
@@ -51,29 +54,32 @@ class ApprovalJobFieldUpdateView(LoginRequiredMixin, View):
             status__in=("pending", "rejected", "approved"),
         )
         if job.status == "pending":
-            if not is_user_pending_approver(job, request.user):
+            if not (
+                is_user_pending_approver(job, request.user)
+                or user_has_approval_model_perm(request.user, change=True)
+            ):
                 messages.error(
                     request, _("You are not the approver for this pending job.")
                 )
                 return self._reload_response(pk)
         elif job.status == "rejected":
             if not (
-                request.user.is_superuser
-                or (job.requested_by_id and job.requested_by_id == request.user.id)
+                (job.requested_by_id and job.requested_by_id == request.user.id)
+                or can_change_approval_instance(request.user, job)
             ):
                 messages.error(
                     request,
-                    _("Only the original requester can edit this rejected record."),
+                    _("You do not have permission to edit this rejected record."),
                 )
                 return self._reload_response(pk)
         elif job.status == "approved":
             if not (
-                request.user.is_superuser
-                or (job.requested_by_id and job.requested_by_id == request.user.id)
+                (job.requested_by_id and job.requested_by_id == request.user.id)
+                or can_change_approval_instance(request.user, job)
             ):
                 messages.error(
                     request,
-                    _("Only the original requester can edit this approved record."),
+                    _("You do not have permission to edit this approved record."),
                 )
                 return self._reload_response(pk)
         else:
@@ -193,12 +199,21 @@ class ApprovalJobDetailDetailsTabView(LoginRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         pk = self.request.GET.get("pk")
         job = get_object_or_404(ApprovalInstance, pk=pk)
+        user = self.request.user
+        if not (
+            can_view_approval_instance(user, job)
+            or (job.requested_by_id and job.requested_by_id == user.id)
+        ):
+            raise HttpNotFound(_("You do not have access to this approval job."))
         record = safe_content_object(job)
         policy = get_waiting_policy(job)
         editable_fields = ApprovalJobReviewView._editable_fields_for_job(job)
         body = ApprovalJobReviewView._detail_tab_body(record)
         field_permissions = {}
-        editable_now = job.status == "pending"
+        editable_now = job.status == "pending" and (
+            is_user_pending_approver(job, user)
+            or user_has_approval_model_perm(user, change=True)
+        )
         for _label, field_name in body:
             if not editable_now:
                 field_permissions[field_name] = "readonly"
@@ -258,11 +273,8 @@ class ApprovalJobDetailTimelineTabView(LoginRequiredMixin, HorillaListView):
         pk = self.request.GET.get("pk")
         job = get_object_or_404(ApprovalInstance, pk=pk)
         user = self.request.user
-        allowed = (
-            user.is_superuser
-            or is_user_pending_approver(job, user)
-            or (job.requested_by_id and job.requested_by_id == user.id)
-            or ApprovalDecision.objects.filter(instance=job, decided_by=user).exists()
+        allowed = can_view_approval_instance(user, job) or (
+            job.requested_by_id and job.requested_by_id == user.id
         )
         if not allowed:
             return ApprovalDecision.objects.none()
@@ -331,7 +343,13 @@ class ApprovalJobDetailTasksTabView(LoginRequiredMixin, HorillaListView):
         if not hasattr(self, "_tasks_cache"):
             pk = self.request.GET.get("pk")
             job = get_object_or_404(ApprovalInstance, pk=pk)
-            tasks = list(ApprovalJobReviewView._related_tasks(job))
+            user = self.request.user
+            if can_view_approval_instance(user, job) or (
+                job.requested_by_id and job.requested_by_id == user.id
+            ):
+                tasks = list(ApprovalJobReviewView._related_tasks(job))
+            else:
+                tasks = []
 
             class _ListQuerysetProxy(list):
                 """Thin list proxy that satisfies HorillaListView's queryset API."""

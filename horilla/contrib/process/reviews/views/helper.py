@@ -205,3 +205,40 @@ def _check_and_complete_all_jobs(job, acting_user, request=None):
             pass
 
     return True
+
+
+VIEW_REVIEW_JOB_PERM = "reviews.view_reviewjob"
+CHANGE_REVIEW_JOB_PERM = "reviews.change_reviewjob"
+
+
+def user_has_review_job_perm(user, *, change=False):
+    """
+    Model-level access to review jobs.
+
+    ``change`` implies ``view``: a user who may change review jobs can also see them.
+    """
+    if not getattr(user, "is_authenticated", False):
+        return False
+    if user.has_perm(CHANGE_REVIEW_JOB_PERM):
+        return True
+    return False if change else user.has_perm(VIEW_REVIEW_JOB_PERM)
+
+
+def is_review_job_approver(job, user):
+    """True when ``user`` is one of the approvers of this review assignment."""
+    user_id = getattr(user, "id", None)
+    if not user_id:
+        return False
+    return any(s.assigned_to_id == user_id for s in _get_sibling_jobs(job))
+
+
+def can_view_review_job(user, job):
+    """Model ``view``/``change`` permission, or being one of the approvers."""
+    return user_has_review_job_perm(user) or is_review_job_approver(job, user)
+
+
+def can_change_review_job(user, job):
+    """Model ``change`` permission, or being the approver this job is assigned to."""
+    return user_has_review_job_perm(user, change=True) or (
+        job.assigned_to_id == getattr(user, "id", None)
+    )

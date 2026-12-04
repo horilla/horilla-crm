@@ -16,7 +16,7 @@
             <li class="relative text-primary-600 font-semibold">{{ record|default:job.rule }}</li>
         </ul>
 
-        {% if job.status == "pending" %}
+        {% if job.status == "pending" and can_respond %}
             <button
                 type="button"
                 class="flex items-center gap-1.5 px-3 py-1 bg-primary-600 text-white text-sm rounded hover:opacity-90 transition-colors"

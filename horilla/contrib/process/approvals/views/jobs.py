@@ -8,14 +8,15 @@ from urllib.parse import urlencode
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
-
-# First party imports (Horilla)
 from horilla.contrib.generics.views import (
     HorillaListView,
     HorillaNavView,
     HorillaTabView,
     HorillaView,
 )
+
+# First party imports (Horilla)
+from horilla.contrib.utils.middlewares import get_current_request
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext_lazy as _
@@ -23,7 +24,7 @@ from horilla.utils.translation import gettext_lazy as _
 # Local imports
 from ..filters import ApprovalInstanceFilter
 from ..models import ApprovalInstance
-from ..utils import is_user_pending_approver
+from ..utils import is_user_pending_approver, user_has_approval_model_perm
 
 
 class ApprovalJobView(LoginRequiredMixin, HorillaView):
@@ -77,7 +78,12 @@ class ApprovalJobsTabView(LoginRequiredMixin, HorillaTabView):
 
 @method_decorator(htmx_required, name="dispatch")
 class ApprovalJobListView(LoginRequiredMixin, HorillaListView):
-    """List of pending approval jobs for current user."""
+    """
+    Pending approval jobs.
+
+    Users with the Approval Instance view/change permission see every pending
+    job; everyone else only sees the jobs they are an approver of.
+    """
 
     model = ApprovalInstance
     filterset_class = ApprovalInstanceFilter
@@ -99,6 +105,8 @@ class ApprovalJobListView(LoginRequiredMixin, HorillaListView):
             .select_related("rule", "current_step", "content_type")
             .prefetch_related("decisions")
         )
+        if user_has_approval_model_perm(self.request.user):
+            return qs
         allowed_ids = [
             instance.id
             for instance in qs
@@ -138,6 +146,11 @@ class ApprovalJobListView(LoginRequiredMixin, HorillaListView):
             "action": _("Respond"),
             "src": "assets/icons/respond.svg",
             "img_class": "w-4 h-4",
+            # Only a pending approver can respond; a user who sees the job through
+            # the Approval Instance permission gets no Respond button on that row.
+            "hidden_if": lambda job: not is_user_pending_approver(
+                job, getattr(get_current_request(), "user", None)
+            ),
             "attrs": """
                         hx-get="{get_respond_modal_url}"
                         hx-target="#modalBox"

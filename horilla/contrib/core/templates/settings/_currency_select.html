@@ -3,7 +3,7 @@
     <select
         name="value"
         class="js-example-basic-single headselect w-full"
-        {% if sel.disabled or not change_company %}disabled{% endif %}
+        {% if sel.disabled or not change_currency %}disabled{% endif %}
         hx-post="{% url 'core:multiple_currency' %}"
         hx-vals='{"field": "{{ sel.field }}"}'
         hx-trigger="change"

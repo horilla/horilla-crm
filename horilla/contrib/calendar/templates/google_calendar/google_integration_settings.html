@@ -26,6 +26,7 @@
                             {# Visual-only checkbox — does NOT submit; confirm dialog triggers the hidden buttons below #}
                             <input
                                 type="checkbox"
+                                autocomplete="off"
                                 class="sr-only peer"
                                 {% if integration_setting.is_google_calendar_enabled %}
                                     checked

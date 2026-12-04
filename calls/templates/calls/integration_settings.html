@@ -27,6 +27,7 @@
                             {% csrf_token %}
                             <input
                                 type="checkbox"
+                                autocomplete="off"
                                 class="sr-only peer"
                                 {% if setting.is_enabled %}
                                     checked

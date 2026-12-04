@@ -1,20 +1,37 @@
-<label class="inline-flex items-center cursor-pointer">
-    <input
-        type="checkbox"
-        class="sr-only peer"
-        {% if instance.is_active %}
-            checked
-        {% endif %}
-        hx-post="{{ toggle_url }}?{{ request.GET.urlencode }}"
-        value="{{ instance.is_active }}"
-        hx-swap="innerHTML"
-        {% if confirm_message %}
-            hx-trigger="confirmed"
-            hx-on:click="hxConfirm(this, '{{ confirm_message }}')"
-        {% else %}
-            hx-trigger="change"
-        {% endif %}
-    >
-    <div class="relative w-11 h-5 bg-gray-200 rounded-full peer peer-checked:bg-primary-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-6">
-    </div>
-</label>
+{# Pass change_permission to grey the switch out for users who lack it. #}
+{% has_perm change_permission as can_toggle %}
+{% if can_toggle %}
+    <label class="inline-flex items-center cursor-pointer">
+        <input
+            type="checkbox"
+            class="sr-only peer"
+            {% if instance.is_active %}
+                checked
+            {% endif %}
+            hx-post="{{ toggle_url }}?{{ request.GET.urlencode }}"
+            value="{{ instance.is_active }}"
+            hx-swap="innerHTML"
+            {% if confirm_message %}
+                hx-trigger="confirmed"
+                hx-on:click="hxConfirm(this, '{{ confirm_message }}')"
+            {% else %}
+                hx-trigger="change"
+            {% endif %}
+        >
+        <div class="relative w-11 h-5 bg-gray-200 rounded-full peer peer-checked:bg-primary-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-6">
+        </div>
+    </label>
+{% else %}
+    <label class="inline-flex items-center cursor-not-allowed opacity-50" title="{% trans 'Read-only' %}">
+        <input
+            type="checkbox"
+            class="sr-only peer"
+            {% if instance.is_active %}
+                checked
+            {% endif %}
+            disabled
+        >
+        <div class="relative w-11 h-5 bg-gray-200 rounded-full peer peer-checked:bg-primary-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-6">
+        </div>
+    </label>
+{% endif %}

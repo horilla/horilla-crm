@@ -145,6 +145,7 @@ class ReviewProcess(HorillaCoreModel):
                 "toggle_url": reverse_lazy(
                     "reviews:reviews_toggle_active", kwargs={"pk": self.pk}
                 ),
+                "change_permission": "reviews.change_reviewprocess",
             },
         )
 

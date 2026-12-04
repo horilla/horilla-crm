@@ -30,7 +30,9 @@ from ..models import ApprovalCondition, ApprovalProcessRule, ApprovalRule
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["approvals.change_approvalrule"]),
+    permission_required_or_denied(
+        ["approvals.add_approvalrule", "approvals.change_approvalrule"]
+    ),
     name="dispatch",
 )
 class ApprovalProcessRuleActionFormView(LoginRequiredMixin, View):
@@ -270,7 +272,9 @@ class ApprovalProcessRuleActionFormView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["approvals.change_approvalrule"]),
+    permission_required_or_denied(
+        ["approvals.add_approvalrule", "approvals.change_approvalrule"]
+    ),
     name="dispatch",
 )
 class ApprovalProcessRuleComposeDynamicView(LoginRequiredMixin, View):

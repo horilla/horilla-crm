@@ -18,14 +18,14 @@
         <button
             type="button"
             id="options-add-row"
-            class="text-xs text-primary-600 hover:underline"
+            class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors"
             hx-get="{% url 'whatsapp:whatsapp_options_add_row_view' %}"
             hx-include="[name^='options_id_']"
             hx-target="#options-rows"
             hx-swap="beforeend"
             hx-indicator="this"
         >
-            + {% trans "Add option" %}
+            + {% trans "Add More" %}
         </button>
     </div>
 
@@ -40,7 +40,7 @@
         <button
             type="button"
             id="field_mapping-add-row"
-            class="text-xs text-primary-600 hover:underline"
+            class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors"
             hx-get="{% url 'whatsapp:whatsapp_kv_add_row_view' %}"
             hx-vals='{"builder": "field_mapping"}'
             hx-include="[name='content_type'],[name^='field_mapping_key_']"
@@ -48,7 +48,7 @@
             hx-swap="beforeend"
             hx-indicator="this"
         >
-            + {% trans "Add field" %}
+            + {% trans "Add More" %}
         </button>
     </div>
 
@@ -63,7 +63,7 @@
         <button
             type="button"
             id="filters-add-row"
-            class="text-xs text-primary-600 hover:underline"
+            class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors"
             hx-get="{% url 'whatsapp:whatsapp_kv_add_row_view' %}"
             hx-vals='{"builder": "filters"}'
             hx-include="[name='content_type'],[name^='filters_key_']"
@@ -71,7 +71,7 @@
             hx-swap="beforeend"
             hx-indicator="this"
         >
-            + {% trans "Add filter" %}
+            + {% trans "Add More" %}
         </button>
     </div>
 
@@ -86,14 +86,14 @@
         <button
             type="button"
             id="branches-add-branch"
-            class="text-xs text-primary-600 hover:underline"
+            class="text-primary-600 hover:text-primary-800 text-xs font-semibold px-2 py-1 bg-primary-300 rounded border border-primary-200 transition-colors"
             hx-get="{% url 'whatsapp:whatsapp_branch_add_row_view' %}"
             hx-include="[name^='branches_handle_']"
             hx-target="#branches-list"
             hx-swap="beforeend"
             hx-indicator="this"
         >
-            + {% trans "Add branch" %}
+            + {% trans "Add More" %}
         </button>
     </div>
 

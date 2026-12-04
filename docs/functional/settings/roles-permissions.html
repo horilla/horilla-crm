@@ -35,7 +35,9 @@
                         Go to <strong>Settings &rarr; Roles and Permissions</strong>. The page title is <strong>Roles
                             and Permissions</strong>. The description is <q>Control what each role can view, create,
                             edit, or delete.</q> The note on the page reads <q>To manage field-level permissions, simply
-                            click the name of a model.</q>
+                            click the name of a model.</q> The <strong>Roles and Permissions</strong> item shows in Settings
+                        only to users who hold at least one of the view or change permissions for permissions or
+                        roles.
                     </p>
                     <p>
                         Three tabs divide the page: <strong>Roles</strong>, <strong>Permissions</strong> and <strong
@@ -60,7 +62,9 @@
                         </li>
                         <li>
                             <strong>Select All</strong> checks every permission for that role. <strong>Search
-                                Models...</strong> filters the model list.
+                                Models...</strong> filters the model list. The checkbox beside a model and
+                            <strong>Select All</strong> stay in step with the permissions: unticking a single
+                            permission also unticks its model checkbox and <strong>Select All</strong>.
                         </li>
                         <li>
                             A standard model has two rows: <strong>Create</strong>, <strong>Change</strong>, <strong
@@ -94,7 +98,11 @@
                         >Members</strong>.
                     </p>
                     <ul>
-                        <li><strong>+ Add Member</strong> opens <strong>Add User to Role</strong>.</li>
+                        <li>
+                            <strong>+ Add Member</strong> opens <strong>Add User to Role</strong>. The dropdown shows
+                            each user's current role next to the name, for example “Jane Doe (Sales Manager)”, or
+                            “(No role)”, because adding a user moves them from their old role.
+                        </li>
                         <li>
                             The table columns are <strong>Employee</strong>, <strong>Email</strong> and <strong
                             >Actions</strong>.

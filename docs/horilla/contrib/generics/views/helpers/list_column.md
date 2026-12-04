@@ -196,6 +196,8 @@ This prevents collisions where the same model appears in different screens (or o
 
 So after save/reset, triggering `#reloadButton` causes list view to re-render using updated column visibility/order.
 
+The selector modals (`add_column_to_list.html`, and `add_column_to_split.html` for the split view) render each item as a plain row with a grip icon. Items are dragged between the Available and Visible lists and reordered in the Visible list with SortableJS (`initColumnSelectorSortable()` in `static/assets/js/global.js`, initialised again after htmx swaps); the hidden select that is posted is kept in sync. There are no add, remove, or move up/down buttons.
+
 ---
 
 ## Example 1: Open column selector modal

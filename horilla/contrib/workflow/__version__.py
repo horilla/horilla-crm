@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.11"
+__version__ = "1.11.12"
 __module_name__ = _("Workflow")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,15 @@ __description__ = _(
     "scheduled relative to record or rule dates."
 )
 __icon__ = "assets/icons/automation.svg"
+
+__1_11_12__ = _(
+    "Actions and time triggers follow the add, change and delete "
+    "permissions of the workflow rule. A workflow action requires what it "
+    "needs to run, its errors show under each field, and the labels have "
+    "help icons. The field is labelled Action Type, the rule navbar uses "
+    "the lowercase app label, forms use the shared error box, and the "
+    "action modal closes when the rule is missing."
+)
 
 __1_11_11__ = _(
     "A time trigger can repeat while the record still meets the rule, and "

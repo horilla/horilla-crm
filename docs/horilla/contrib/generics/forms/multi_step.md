@@ -231,7 +231,7 @@ Then:
 - loads selected option label if object exists
 - handles deleted/invalid initial IDs gracefully
 - builds attrs via `_build_select2_fk_attrs(...)`
-- sets select widget with `_pagination_configured=True`.
+- sets a `HorillaSelect` widget (see `widgets.md`) with `_pagination_configured=True`.
 
 ---
 

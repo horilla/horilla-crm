@@ -133,7 +133,7 @@ Iterates `settings_registry` (pre-sorted by `order`), instantiates each class, a
 - Surviving items are **sorted by their own `order`** key.
 
 **Step 4 — Group permission check:**
-- `perm` values are collected from all surviving items.
+- `perm` values are collected from all surviving items. A `perm` that is a list or tuple (any-of) contributes each of its strings to the list.
 - The group is included only if `request.user.has_any_perms(perm_list)` is `True` — the user needs **at least one** permission, not all.
 - Unauthenticated users are always excluded.
 
@@ -159,7 +159,7 @@ Iterates `settings_registry` (pre-sorted by `order`), instantiates each class, a
 |-----|------|-------------|
 | `label` | `str` | Visible link text |
 | `url` | `str` | HTMX GET target URL |
-| `perm` | `str` | Django permission string — used for group-level `has_any_perms` check and template `has_perm` tag |
+| `perm` | `str` or `list`/`tuple` | Django permission string, or an any-of list (the item shows when the user holds one of them) — used for group-level `has_any_perms` check and template `has_perm` tag. Empty means no permission is required |
 | `order` | `int` | Controls order within the group |
 | `condition` | `bool` or `callable` | Item-level visibility (optional) |
 | *(any HTMX key)* | `str` | Rendered verbatim as HTML attributes on the `<a>` element |
@@ -358,7 +358,7 @@ This executes the `@settings_menu.register` decorator, appending `AutomationSett
 |-----|------|----------|-------------|
 | `label` | `str` or lazy string | ✅ | Visible link text in the sidebar |
 | `url` | `str` or `reverse_lazy(...)` | ✅ | HTMX GET endpoint |
-| `perm` | `str` | ✅ | Django permission string — used for both group inclusion and template `{% has_perm %}` |
+| `perm` | `str` or `list`/`tuple` | ✅ | Django permission string, or an any-of list (for example Roles and Permissions uses `auth.view_permission`, `auth.view_group`, `auth.change_permission`, `auth.change_group`) — used for both group inclusion and template `{% has_perm %}` (which returns true when any listed permission is held) |
 | `order` | `int` | ❌ | Controls order within the group |
 | `condition` | `bool` or `callable` | ❌ | Item-level visibility |
 | `hx-target` | `str` | ❌ | CSS selector for HTMX swap target |

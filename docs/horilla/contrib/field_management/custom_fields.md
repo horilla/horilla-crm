@@ -2,7 +2,7 @@
 
 Lets an administrator define extra fields (`cf_1`, `cf_2`, …) on any
 **opted-in** model — small text, large text, number, single choice, multiple
-choice, date, or date and time — and surface them wherever that model's data
+choice, date, date and time, or Boolean — and surface them wherever that model's data
 appears. Values are stored in `CustomFieldValue` rows, **not** as model
 columns, so a field can be created, renamed or deleted at runtime without a
 migration.
@@ -63,7 +63,7 @@ Both extend `HorillaCoreModel` (company-scoped).
 |-------|------|
 | `content_type` | Target model (`HorillaContentType`) |
 | `name` | Admin-facing label |
-| `field_type` | `small_text`, `large_text`, `number`, `choice` (multi), `single_choice`, `date`, `datetime` |
+| `field_type` | `small_text`, `large_text`, `number`, `choice` (multi), `single_choice`, `date`, `datetime`, `boolean` |
 | `is_required` | Form required flag |
 | `choices` | Comma-separated options (choice types) |
 | `order` | Display order |
@@ -74,9 +74,9 @@ Synthetic form and list keys are `cf_<pk>` (`utils/custom_fields.py`).
 ### `CustomFieldValue`
 
 One row per `(definition, object)`. Each type has its own typed column:
-`value_text` (text and choices), `value_number`, `value_date`, and
+`value_text` (text, choices and Boolean), `value_number`, `value_date`, and
 `value_datetime` (timezone-aware, stored in UTC). Multiple Choice values are a
-JSON list. Date inputs submit Gregorian ISO; with Jalali selected the picker
+JSON list. A Boolean is stored in `value_text` as `"true"` or `"false"` and shown as Yes / No; an empty value means unset (`to_boolean_value`, `boolean_display` in `models.py`). Date inputs submit Gregorian ISO; with Jalali selected the picker
 converts Shamsi selections before submit.
 
 ## Surfaces
@@ -96,6 +96,10 @@ converts Shamsi selections before submit.
 | Condition dropdowns and checks | `custom_fields_conditions.py`, `custom_fields_condition_field.py` |
 | Mail / notification "Insert Fields" | `custom_fields_view.py` (`{{ instance\|extension_field:"cf_1" }}`) |
 | Field permissions modal | `custom_fields_view.py` (`get_extra_permission_fields`) |
+
+A Boolean custom field is a toggle on create and edit forms. Inline edit on the detail page is a Yes / No select that validates the choice and the required setting. Filters (`hooks/filter.py`) and condition rules (`custom_fields_condition_field.py`) offer True / False choices with the equals, not equals, is empty and is not empty operators, and applied filter rows show the True / False label.
+
+Deleting a custom field (`CustomFieldDeleteView.get_post_delete_response`) reloads the list, shows the success message and closes the delete modal.
 
 Field permissions apply by `cf_<id>`: **hidden** drops the definition for that
 user; **readonly** disables the form field and refuses inline edit.

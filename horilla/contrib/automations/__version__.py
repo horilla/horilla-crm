@@ -3,13 +3,19 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.11"
+__version__ = "1.11.12"
 __module_name__ = "Automations"
 __release_date__ = ""
 __description__ = _(
     "Module for automating mail and notifications based on model events and conditions."
 )
 __icon__ = "assets/icons/automation.svg"
+
+__1_11_12__ = _(
+    "The automation form keeps the picked mail server and templates when it"
+    " reloads, marks the scheduled fields as required, and scrolls. The "
+    "detail view is tidied, and the dropdowns use the shared select."
+)
 
 __1_11_11__ = _(
     "Rename the settings entry to Message Automations. The recipient picker "

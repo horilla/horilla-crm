@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.17"
+__version__ = "1.11.18"
 __module_name__ = _("Calls Integration")
 __release_date__ = ""
 __description__ = _(
@@ -12,6 +12,17 @@ __description__ = _(
     "mapping, and company-level access control."
 )
 __icon__ = "assets/fontawesome/svgs/solid/phone.svg"
+
+__1_11_18__ = _(
+    "Caller ID is required in My Settings, and each provider card shows its"
+    " form and status. A new provider needs an auth token, and the access "
+    "lists need a role or a user. The integration settings check the right "
+    "permissions and hide the provider controls a user cannot use, and the "
+    "browser no longer restores the switches to an old state. A user who "
+    "can change a record can call from it without call-log permissions, and"
+    " one who can view it sees its calls. Call forms use the shared error "
+    "box."
+)
 
 __1_11_17__ = _(
     "Restyle the access control cards to match the other settings cards. "

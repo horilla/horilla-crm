@@ -167,7 +167,7 @@ Both dynamic partials are loaded with **`hx-get`** from `settings/fiscal_year_fo
 
 **Why not `FormView`?** Both views previously subclassed `FormView` without `form_class`. A POST then called `FormView.post()` → `get_form()` → `None()`, causing `TypeError: 'NoneType' object is not callable` (HTTP 500). They now subclass `View` and reject POST cleanly.
 
-Saving a fiscal year configuration rebuilds the stored years, quarters and periods only when the row is new, `structure_changed()` is true, or no year instances exist yet. `STRUCTURE_FIELDS` is the type, format, start month and start day, and how the year is displayed. Week start, week numbering and the period display option change the preview only, which is computed when the preview is opened. A failed rebuild rolls back, so the previous years stay. The Preview Calendar buttons target `#calendarPreviewModal`, the full-page overlay.
+Saving a fiscal year configuration rebuilds the stored years, quarters and periods only when the row is new, `structure_changed()` is true, or no year instances exist yet. `STRUCTURE_FIELDS` is the type, format, start month and start day, and how the year is displayed. Week start, week numbering and the period display option change the preview only, which is computed when the preview is opened. A failed rebuild rolls back, so the previous years stay. The Preview Calendar buttons target `#calendarPreviewModal`, the full-page overlay. The button sends the request only when the form is valid, otherwise the browser shows its validation messages. The preview falls back to day 1 when `start_date_day` is empty or invalid. The selects use the select2 placeholder (`data-placeholder`, clearable when not required), and the form shows errors through the shared error box tag.
 
 ---
 
@@ -180,11 +180,17 @@ Ten class-based views manage business hour configuration per company.
 | `BusinessHourView` | `View` | Shell template; guarded by `@permission_required` |
 | `BusinessHourCardView` | `View` | Single company card summary partial |
 | `BusinessHourFormView` | `HorillaSingleFormView` | Create/update business hours; blocks duplicate per company |
-| `BusinessHourHolidayListView` | `HorillaListView` | Filtered list of holidays for a business hour config |
-| `BusinessHourHolidayModalView` | `View` | Modal listing all holidays for selection |
-| `BusinessHourAddHolidayView` | `HorillaSingleFormView` | Modal form to create a new holiday entry |
+| `BusinessHourHolidayListView` | `HorillaListView` | Filtered list of holidays for a business hour config; needs `core.view_businesshour` and `core.view_holiday` |
+| `BusinessHourHolidayModalView` | `TemplateView` | Modal that renders the holiday list in `#contentModalBox`; needs `core.view_businesshour` and `core.view_holiday` |
+| `BusinessHourAddHolidayView` | `HorillaSingleFormView` | Modal form that links existing all-users holidays that are not yet linked to a business hour; needs `core.change_businesshour` and `core.view_holiday` |
 | `BusinessHourHolidayReadonlyDetailView` | `HolidayDetailView` | Read-only holiday detail opened from the business-hour holiday list (`core:business_hour_holiday_readonly_detail`); `actions = []` |
 | `BusinessHourHolidayRemoveView` | `View` | Remove one holiday from a business hour config |
+
+**Holiday gating** — the card (`business_hour_card.html`) and the holiday modal get `can_view_holiday`; the Add Holiday button and the holiday count row show only when it is true.
+
+**Form validation** — `BusinessHourForm.clean()` rejects an end time at or before the start time, for the same hours every day and for each day when hours differ (24-hour time is explained in the message). With the same hours every day it also requires a start time, an end time and at least one weekday. The form clears every field's help text, and `timing_type` is no longer a full-width field on the business hour and shift hour forms.
+
+**Time display** — `_format_user_time()` (`models/business_hours.py`) formats times on the business hour card and in the shift hour days-and-hours summary and break lines with the request user's time format (company's as fallback, then `P`).
 
 **Duplicate prevention** — `BusinessHourFormView.get()` checks for an existing `BusinessHour` for the active company before rendering; redirects if one exists rather than allowing creation of a second row.
 
@@ -195,6 +201,12 @@ Ten class-based views manage business hour configuration per company.
 ---
 
 ## Roles list and the permission grid
+
+`RoleListView` requires `core.view_role` (it used to require `core.view_teamrole`). The customer, partner and team role forms (`CustomerRoleFormView`, `PartnerRoleFormView`, `TeamRoleFormView`) carry no add-permission decorator: `HorillaSingleFormView.has_permission` decides by mode, so creating needs the add (or add-own) permission and editing needs the change (or change-own) permission.
+
+The Add User to Role dropdown (`AddUsersToRoleForm`) labels each user with their current role, for example `Jane Doe (Sales Manager)`, or `(No role)`. It does this through an optional `get_select2_label(obj, field_name)` classmethod that `HorillaSelect2DataView` uses for the option text, with `data-form-class` on the widget so the request resolves the form. A member opened from the role hierarchy modal replaces `#role-view`, so the Roles navbar is replaced too.
+
+The role, user and bulk-assign permission pages load one shared script, `static/core/assets/js/permissions.js`. A model's checkbox is ticked only when every permission under it is ticked, and **Select All** only when every model checkbox is ticked; the handlers are delegated, so rows swapped in by a search are covered (bulk rows use the `bulk-` class prefix).
 
 The roles list **View Users** action uses `static/assets/icons/view-users.svg`. The permission checkbox grid wraps long permission names instead of overflowing the cell.
 
@@ -234,11 +246,23 @@ class UserLoginHistoryView(View): ...
 
 The corresponding `LoginHistorySettings` My Settings menu entry declares `perm = ["login_history.view_loginhistory", "login_history.view_own_loginhistory"]` so the sidebar link is hidden for users who lack both permissions.
 
+`LoginHistoryDisplayExtension.formatted_datetime()` shows the sign-in time through `format_datetime_value` with the request user, their company and time zone conversion on, so it follows the user's own date-time format and time zone. It falls back to `%d %b %Y, %I:%M %p` when the helper returns nothing.
+
 The user detail page also has a **Login History** tab (`UserLoginHistoryTab`) that loads that user's sign-ins into the tab.
 
 ### User API (`api/views.py` — `HorillaUserViewSet`)
 
 The user API follows the company scoping of the other core API endpoints. `IsCompanyMember` is required. The queryset is the active company, or the requester's own company when there is no active company, and it is empty when neither is set. Writes force `company` to the requester's company. A superuser can still see every user and choose the company.
+
+### Settings page permissions
+
+| Page | Permission |
+|------|------------|
+| Roles and Permissions menu item (`GeneralSettings`) | any of `auth.view_permission`, `auth.view_group`, `auth.change_permission`, `auth.change_group` (the same any-of list the role and permission views use). The `has_perm` template tag and `get_settings_menu` accept a list or tuple, see [settings_menu.md](../../menu/settings_menu.md) |
+| About System (`VersionInfotemplateView`, menu item `AboutSystemSettings`) | `core.can_view_horilla_about_system` ("Can View About System", on `HorillaAboutSystem`). It used to show for `core.view_recyclebin`, and the view had no check |
+| Multiple currency settings (`CompanyMultipleCurrency.post`, Change Default Currency navbar action, and the views that change currencies and rates) | `core.change_multiplecurrency` only. `core.change_company` is no longer needed. The page no longer hides content from view-only users: the enable switch (`_currency_toggle.html`) and default currency select (`_currency_select.html`) show disabled when the user lacks `core.change_multiplecurrency` |
+| Shift hours | follow the business hour permissions: the list needs `core.view_businesshour`, the delete view `core.delete_businesshour`. `ShiftHourListView.owner_filtration = False` and `ShiftHourDeleteView.check_delete_permission = False` so the shift hour model's own permissions are not also required |
+| Recycle bin policy page | the "no expiry" label is greyed out with a Read-only title when the user cannot change the policy (`can_change_recyclebinpolicy`) |
 
 ### Holidays (`views/user_holidays.py` + `menu.py`)
 
@@ -291,6 +315,11 @@ After the permission-level queryset is built, `OwnerQuerysetMixin` applies a com
 If a company is resolved, `allowed_users = allowed_users.filter(company=company)` is applied, ensuring user-choice dropdowns never cross company boundaries regardless of the user's permission level.
 
 Non-User relation fields whose related model has a `company` field are also filtered by the same resolved company.
+
+### Hidden user fields and owner prefill
+
+- A user field listed in the form's `hidden_fields` (the view hides it and fills it in, for example the owner of a new record) also accepts the current user, who may be outside the active company. `hidden_fields` is read only when it is a list, tuple, set or frozenset; on forms where it is still Django's `BaseForm.hidden_fields` method it is treated as empty. A user field that is shown is unchanged.
+- When creating (not editing, form not bound), each field named in the model's `OWNER_FIELDS` is preselected with the current user if the field has no initial value and the user is in its queryset. A multiple-choice owner field gets a list.
 
 ---
 
@@ -410,11 +439,35 @@ Display of those preferences still goes through `DateTimeFormatter` ([`_inherit_
 
 A company chooses the languages it offers. `limit_language_choices` keeps a user language field to that company's languages (or `settings.ALLOWED_LANGUAGES` when no company is passed). A language already saved on the record stays selectable, so re-saving does not clear it.
 
-A user's preferred currency is limited to currencies of their company.
+A user's preferred currency is limited to currencies of their company. `RegionalFormattingForm` clears the help text of every field.
 
 ### Currency management
 
 **Settings → Currency** uses pluggable rate sources (`services/exchange_providers.py`, `services/exchange_rates.py`). A refresh can be scheduled. Each non-default currency keeps a dated rate history (`DatedConversionRate`), starting from its current rate. Admins are notified when a rate moves past the configured threshold. Currency management fields are not on the company create and edit forms.
+
+- `MultipleCurrency.clean` rejects a currency the company already has ("This currency has already been added."), using the active company when the form does not set one. The model declares `IMPORT_UNIQUE_FIELDS = ("company_id", "currency")`, so import skips such rows too (see Import wizard).
+- The **Dated Exchange Rates** tab and panel render only when the company has more than one currency.
+- `CompanyMultipleCurrency` picks the open tab on the server from the `X-Currency-Panel` request header, falling back to the `currencyPanel` cookie and then `settings`, and falls back to the currency list when Dated is not available. Edit, delete and refresh responses click `#tab-currency-view`; opening, editing or deleting a record that was already deleted shows "<Model> matching query does not exist.", closes the modal and refreshes the section.
+
+---
+
+## Import wizard (`views/import_data/`)
+
+Settings → Import Data (`ImportView`, `ImportNavbar`, `ImportTabView`, `ImportDataView`) runs four steps: `ImportStep1View` (upload), `ImportStep2View` (field mapping), `ImportStep3View` (action and review), `ImportStep4View` (run and result). Helper views live in `aux_views.py`. The step views and most helper views need `core.can_view_horilla_import`. The wizard script is `static/core/assets/js/import_wizard.js`; it sets up each step after every HTMX swap and reads its text and URLs from data attributes.
+
+| Piece | Behaviour |
+|-------|-----------|
+| Upload | A file with no data rows is rejected and the form is re-rendered with `file_error` under the file field; the saved file is removed |
+| Mapping | Each field is listed with its file column and match status (`_map_badge.html`: Auto Mapped, Mapped, Not Mapped). Once step 2 has been submitted the saved mappings are final, so a cleared field is not refilled from the automatic guesses (kept as `auto_guess`). Text fields (`CharField`, `TextField`) are not checked for numbers, dates or emails; number, date, email, URL, boolean, foreign key and required checks stay |
+| Skip errors | After validation fails, **Skip errors & continue** posts `skip_errors=1`; rows with those errors are skipped at import time and listed in the error report |
+| Action step | Create, update, or create and update; the matching fields choice shows only when existing records can be updated |
+| Review | Module name, readable matching field names, mapped fields out of those that can be mapped, and unused file columns (`get_field_verbose_names`, `get_unused_columns`, `count_importable_fields` in `base.py`) |
+| Run | Integer and Decimal values that cannot be converted use the fallback value; the row fails only when there is no numeric fallback. If the bulk insert or update fails, rows are saved one by one in their own savepoints and only the failing rows are skipped ("Database error"). An import that reads zero rows is recorded as `failed` |
+| Unique keys | For create-only and create-or-update, a model that defines `IMPORT_UNIQUE_FIELDS` has duplicate rows skipped, against existing records and earlier rows of the same file ("Record already exists (duplicate entry). Skipped.") |
+| Result | Status title and message, created, updated and error counts, rows imported out of the total, the first 3 errors (each cut to 2 lines; the error report keeps the full text), import details and a What next section |
+| Discard | `DiscardImportView` (`core:import_discard`, POST, 204) deletes the stored upload and clears `import_data` from the session when the user leaves the wizard. It only deletes files under `imports/` that no import history points to |
+
+`sanitize_export_value` (`utils.py`) no longer prefixes plain signed numbers (`-5`, `+3`, `-1,200.50`) with the formula guard quote; anything that could be a formula is still prefixed.
 
 ---
 
@@ -432,7 +485,15 @@ Company, branch, user and My Profile details use [inline Edit Details](../generi
 
 ### User detail and My Profile
 
-`UserDetailView` loads `UserDetailNavbar` and `UserDetailTabView` (Details and Login History). `UserDetailsTab` uses `UserDetailsInlineForm` (Personal Information, Address, Work Info, Localization). Company is read-only in Work Info, and the last login time sits above the sections. `MyProfileView` uses the same form and mixins and always edits the signed-in user. Both keep `can_view_profile` and `can_change_profile`.
+`UserDetailView` loads `UserDetailNavbar` and `UserDetailTabView` (Details and Login History). `UserDetailsTab` uses `UserDetailsInlineForm` (Personal Information, Address, Work Info, Localization). Company is read-only in Work Info, and the last login time sits above the sections. `MyProfileView` uses the same form and mixins and always edits the signed-in user. Both keep `can_view_profile` and `can_change_profile`. Inline edit forms mark required field labels with the red asterisk, and saving a branch (`BranchDetailContent.on_saved`) returns `ScriptResponse(reload=True, msgs=True)` so the success toast shows; the Branches page includes `messages.html`.
+
+---
+
+## Smaller behaviours
+
+- `RecycleBin.get_model_display_name()` returns the title-cased `verbose_name` of the deleted record's model (`apps.get_model(self.model_name)`), and keeps the older class-name based result when the model cannot be found (`LookupError`, `ValueError`).
+- The kanban group-by choices built in `models/filters.py` skip fields with `editable=False`.
+- The change password form lists form and field errors as bullets. Core forms and settings templates (import, permissions, password, dated rates, fiscal year, change company) use the shared error box tag, and the Dated Conversion Rates form marks Start Date and each currency rate as required.
 
 ---
 

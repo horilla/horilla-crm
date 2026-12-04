@@ -441,7 +441,10 @@
                         management stays on this tab. It is not part of the company create or edit form.
                     </p>
                     <p>
-                        The tab has three panels once multiple currencies are on: <strong>Rates &amp;
+                        The currency settings (the enable switch, the default currency, the exchange rate options and
+                        <strong>Refresh Now</strong>) are controlled by the change permission on multiple currencies
+                        only. Users who can only view see the switch and the selects greyed out, and no
+                        <strong>Refresh Now</strong> button. The tab has three panels once multiple currencies are on: <strong>Rates &amp;
                             Formatting</strong>, <strong>Currencies</strong> and <strong>Dated Exchange Rates</strong>.
                     </p>
                     <h4 id="rates-and-formatting">Rates &amp; Formatting</h4>
@@ -525,13 +528,18 @@
                     <h4 id="currency-features">Additional currency features</h4>
                     <ul>
                         <li>
+                            <strong>Duplicate currencies:</strong> a currency the company already has cannot be added
+                            again, from the form or by import. The message is “This currency has already been added.”
+                        </li>
+                        <li>
                             <strong>Change Default Currency:</strong> done from the default-currency control; the system
                             recalculates rates automatically.
                         </li>
                         <li>
                             <strong>Dated Exchange Rates:</strong> set a different conversion rate for a date range.
                             Pick the range, or use <strong>New Exchange Rates</strong>. A dated rate can be edited or
-                            deleted.
+                            deleted. The <strong>Dated Exchange Rates</strong> panel shows only when the company has
+                            more than one currency.
                         </li>
                     </ul>
                     <figure>

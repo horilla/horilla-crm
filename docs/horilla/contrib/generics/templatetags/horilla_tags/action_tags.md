@@ -115,6 +115,7 @@ Purpose:
   would be allowed to use it — so the action column doesn't shift per row.
 Behavior:
 1. for each action: skip if `hidden_if(data)` is true.
+1b. skip the action when its `disabled_if` is true for every object in the page `queryset` (`_disabled_on_every_row`, cached on the request as `request._disabled_on_every_row_cache`), since nobody can use it there. An action with `keep_disabled: True` is exempt and stays drawn greyed-out.
 2. if `has_action_permission` passes for this row, keep the action as-is.
 3. otherwise, call `_any_row_allows(action, user, queryset, request)`; if no row on
    the page allows it, drop the action entirely; if at least one does, keep it with
@@ -130,7 +131,7 @@ Caching:
 Signature:
 - `has_any_actions_for_queryset(context, actions, queryset)`
 Purpose:
-- determines if at least one row has at least one visible action,
+- determines if at least one row has at least one visible action (an action whose `hidden_if` or `disabled_if` is true for every row does not count),
 - used to decide whether to render Actions column in table header.
 Optimization strategy:
 1. if user missing or actions empty -> `False`

@@ -30,6 +30,19 @@ can edit the record, `_without_edit_action` drops the header **Edit** action
 
 Long titles in the detail header, breadcrumbs and list cells are truncated.
 
+### Record access helpers
+
+`details.py` also defines the shared rules the record's tabs use:
+
+| Helper | Rule |
+|--------|------|
+| `check_record_access(user, obj)` | May view the record: `view_<model>`, or `view_own_<model>` and owner (via `OWNER_FIELDS`), or a per-record grant, or access to the record's `view_access_parent()`. |
+| `check_record_change_access(user, obj)` | Same rule for `change`; `False` when the record `is_record_locked`. |
+| `check_record_delete_access(user, obj)` | Same rule for `delete`. |
+| `check_child_delete_access(user, obj, strict_grants=False)` | May delete the items listed under the record (activities, notes, attachments, mails, related-list rows): change or delete access to the record is enough. With `strict_grants=True` a per-record grant counts only at its delete level, so a Read/Write team role can change but not delete. |
+
+The History tab, the Details tab, notes, attachments and related lists all use these rules, so a tab follows the record's own permissions (not who created each row). Related-list rows marked `own_record_permissions` keep their own permissions. `HorillaSingleDeleteView` and the edit form mixin also accept a per-record delete or change grant without the `*_own_*` permission; a duplicate is a new record and still needs add rights.
+
 ### Edit Details (one record)
 
 `HorillaInlineEditMixin` and `HorillaInlineEditNavMixin`
@@ -49,6 +62,8 @@ Core uses this for the company Details tab, the branch detail page, the user
 detail Details tab and My Profile. Those pages reload after a save so the
 navbar name and avatar refresh. This is separate from the bulk Edit Details
 flow above.
+
+When the form fails validation, the page is re-rendered with the single form view's markup and red error box. A valid file picked before the failed save (the profile image) is kept: each valid upload is stored under `inline_edit_tmp/` in the default storage, the preview shows its URL (through the `file_url` filter, so a record with no image no longer crashes), and a hidden `_pending_<field>` input holds the stored path. On the next submit a file the user did not pick again is read back from that path (only paths that start with `inline_edit_tmp/` and contain no `..`), a new pick or "Remove photo" takes precedence, and the stored file is deleted after a successful save. Files from a failed save that is then cancelled are not removed.
 
 ### Automatic registration (`__init_subclass__`)
 
@@ -78,7 +93,7 @@ Subclasses that set **`model`** are stored in **`HorillaDetailView._view_registr
 1. Unauthenticated → **`login_redirect(request)`** (`horilla.auth.mixins`; 302, or 204 + `HX-Redirect` for HTMX).
 2. Optionally **`model`** from **`GET`/`POST`** `app_label` + `model_name` via **`apps.get_model`**.
 3. **`get_object()`** — failures: HTMX → **`RefreshResponse`** + message; else **`HttpNotFound`** (both from **`horilla.web`**).
-4. Permission: **`view_{model}`** **or** (**owner** per **`OWNER_FIELDS`** and **`view_own_{model}`**) **or** granted access. Owner detection supports **FK** (`== user`) and **M2M** (`user in field.all()`). Granted access is a per-model opt-in beyond `OWNER_FIELDS`: if the model defines an instance method `has_granted_access(user, action)`, `user_has_granted_access(obj, user, action)` (in `helpers/queryset_utils.py`) calls it and grants access on a truthy result — used e.g. for `Opportunity` team members (`OpportunityTeamMember`) who aren't the record owner but should still see/act on it. The same hook (as a classmethod `granted_access_filter(cls, user, action)` returning a `Q`) is used at the queryset level by list/kanban/global-search views.
+4. Permission: **`view_{model}`** **or** (**owner** per **`OWNER_FIELDS`** and **`view_own_{model}`**) **or** granted access. Owner detection supports **FK** (`== user`) and **M2M** (`user in field.all()`). Granted access is a per-model opt-in beyond `OWNER_FIELDS`: if the model defines an instance method `has_granted_access(user, action)`, `user_has_granted_access(obj, user, action)` (in `helpers/queryset_utils.py`) calls it and grants access on a truthy result — used e.g. for `Opportunity` team members (`OpportunityTeamMember`) who aren't the record owner but should still see/act on it. The same hook (as a classmethod `granted_access_filter(cls, user, action)` returning a `Q`) is used at the queryset level by list/kanban/global-search views. A per-record grant works without the role-level `<action>_own_<model>` permission. A model may also define `view_access_parent()` returning another record it can be viewed through (an activity through the record it is listed on); access to that record's detail page is then enough to open this one.
 5. Denied → **`403.html`**.
 
 ### `get` / templates
@@ -102,22 +117,22 @@ Subclasses that set **`model`** are stored in **`HorillaDetailView._view_registr
 | Method | Role |
 |--------|------|
 | `_get_effective_pipeline_field()` | Returns `pipeline_field` only if not filtered out as hidden for user (**`filter_hidden_fields`**). |
-| `_make_pipeline_choice(...)` | Builds one **dict** pill: `label`, `value`, `is_completed`, `is_current`, `related_obj`, `use_custom_colors`. Domain-only keys (e.g. `is_final`) are **not** set here. |
-| `get_pipeline_choices()` | List of those dicts for **choices** or **FK** (orders by related `order` if present; can filter related queryset by **`company`** when both sides have it). For FK stages, **`related_obj`** is the loaded related instance so subclasses can read attrs without re-querying. |
-| `check_update_permission()` | **`change_{model}`** or (**owner** + **`change_own_{model}`**), with M2M/FK owner logic. |
+| `_make_pipeline_choice(...)` | Builds one **dict** pill: `label`, `value`, `is_completed`, `is_current`, `related_obj`, `use_custom_colors`. Domain-only keys (e.g. the pill's `is_final` flag) are **not** set here. |
+| `get_pipeline_choices()` | List of those dicts for **choices** or **FK** (orders by related `order` then `pk` if present; can filter related queryset by **`company`** when both sides have it). For FK stages, **`related_obj`** is the loaded related instance so subclasses can read attrs without re-querying. |
+| `check_update_permission()` | `False` when the record is locked; **true** for a per-record grant at change level; else **`change_{model}`** or (**owner** + **`change_own_{model}`**), with M2M/FK owner logic (the owner check is made at change level, so a team role that only reads the record does not count). The clickable stage bar and `update_pipeline` both use it, and a detail view may override it (an activity's status does). |
 
-#### `related_obj` vs domain `is_final`
+#### `related_obj` vs the pill's `is_final` flag
 
 Same pattern as [kanban](kanban.md#related_obj-generic-contract):
 
 - **`HorillaDetailView`** only attaches **`related_obj`** (or `None` for choice fields).
-- **`is_final`**, convert/closed actions, and similar CRM rules live on **Lead** / **Opportunity** detail subclasses (and their stage models).
-- Template `partials/pipeline_choices.html` uses named keys (`choice.label`, `choice.value`, `choice.is_final`, …). `choice.is_final` is only present when a CRM subclass annotates it; otherwise the check is falsy.
+- The pill's **`is_final`** flag, convert/closed actions, and similar CRM rules live on **Lead** / **Opportunity** detail subclasses. Lead and opportunity stages carry a `stage_type` (`open`, `won`, `lost`); on the stage models `is_final` is only a property that is true for the `won` stage (it has a setter on `LeadStatus` and `OpportunityStage` that maps to `stage_type`), so the subclasses read `stage_type`.
+- Template `partials/pipeline_choices.html` uses named keys (`choice.label`, `choice.value`, `choice.is_final`, …). `choice.is_final` is only present when a CRM subclass sets it; otherwise the check is falsy.
 
 | Subclass | How `is_final` is set |
 |----------|------------------------|
-| `LeadDetailView` | After `super().get_pipeline_choices()`, from `related_obj.is_final` on `LeadStatus` |
-| `OpportunityDetailView` | Local `_pipeline_choice(..., is_final=...)` — synthetic **Closed** / closed won-lost need an explicit flag because Closed Lost may not have `model.is_final=True` |
+| `LeadDetailView` | After `super().get_pipeline_choices()`: the `open` stages are kept in order with `is_final = False`, and the `won` and `lost` stages are replaced by one synthetic **Closed** pill with `is_final = True` (or, when the lead is Lost, the current Lost stage as a red `is_final` pill) |
+| `OpportunityDetailView` | Local `_pipeline_choice(..., is_final=...)` — the synthetic **Closed** pill and the closed won/lost pills carry an explicit flag, chosen from the stage's `stage_type` |
 
 `final_stage_action` (class attr / `cached_property`) still drives HTMX for those final pills when `choice.is_final` is true.
 
@@ -139,7 +154,7 @@ Always adds (among others): **`header_fields`**, **`body`** (from `get_body()` o
 
 **Field selector**: If **`tab_url`**, sets **`change_fields_url`** to **`horilla_generics:detail_field_selector`** with query params; may append **`details_section_url`** from `_get_details_section_url_for_fields`.
 
-**Breadcrumbs**: Combines **HX-Current-URL**, **HTTP_REFERER**, session keys per object, **`referrer_*`** GET params, **`session_url`** preservation, and stores **`detail_view_breadcrumbs_{model}_{id}`**. Early return when **HX reload** path matches current path restores **stored breadcrumbs**.
+**Breadcrumbs**: Combines **HX-Current-URL**, **HTTP_REFERER**, session keys per object, **`referrer_*`** GET params, **`session_url`** preservation, and stores **`detail_view_breadcrumbs_{model}_{id}`**. Early return when **HX reload** path matches current path restores **stored breadcrumbs**. Breadcrumbs that point to a split view get `object_id=<current record>` (`_with_split_object_id`), so the split view reopens that record.
 
 **Pipeline in context**: **`pipeline_field`** / **`pipeline_field_verbose_name`** when effective pipeline field exists.
 
@@ -173,6 +188,10 @@ For **modal** or **lightweight** detail pages using **`template_name = "single_d
 
 - **`ordered_ids_{modelname_lower}`** — list of PKs for ordering and filter (set from GET **`ids_key`** in **`get`** when needed).
 - **`get_queryset()`** filters to **`pk__in`** session list when present.
+
+### Actions on the page
+
+`single_detail_view.html` passes `actions` through `filter_actions_by_permission` for the current record, the same as the detail view, kanban cards and list rows. An action is dropped when the user lacks its permission or its `hidden_if` callable returns true for the record. The action area is left out when the user may use none of them and no `action_method` is set.
 
 ### Flow
 
@@ -255,16 +274,18 @@ class LeadDetailView(LoginRequiredMixin, HorillaDetailView):
     tab_url = reverse_lazy("leads:lead_detail_view_tabs")
 
     def get_pipeline_choices(self):
-        """Annotate is_final from LeadStatus (CRM-only; not in HorillaDetailView)."""
+        """Open stages, then one Closed pill (CRM-only; not in HorillaDetailView)."""
         pipeline = super().get_pipeline_choices()
         if not isinstance(pipeline, list):
             return pipeline
+        choices = []
         for choice in pipeline:
             related = choice.get("related_obj")
-            choice["is_final"] = bool(
-                related is not None and getattr(related, "is_final", False)
-            )
-        return pipeline
+            if getattr(related, "stage_type", "open") == "open":
+                choice["is_final"] = False
+                choices.append(choice)
+        # ...then a single "Closed" pill with is_final=True (see leads/views/core.py)
+        return choices
 ```
 
 See [lead stages — kanban & detail](../../../../horilla_crm/leads/lead_stages.md#kanban--detail-pipeline).
@@ -392,7 +413,7 @@ Template loops `detail_fields` and uses **`{% display_field_value obj field %}`*
 | Tab strip (`HorillaDetailTabView`) | `detail_tabs.md` |
 | Core tab / history | `core.md` |
 | Kanban `related_obj` / bulk column counts | `kanban.md` |
-| Lead `is_final` on kanban & detail | [lead_stages.md](../../../../horilla_crm/leads/lead_stages.md#kanban--detail-pipeline) |
+| Lead stage types on kanban & detail | [lead_stages.md](../../../../horilla_crm/leads/lead_stages.md#kanban--detail-pipeline) |
 | Opportunity closed pipeline pills | [opportunity_stages.md](../../../../horilla_crm/opportunities/opportunity_stages.md#detail-pipeline) |
 
 ---

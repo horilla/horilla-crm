@@ -110,6 +110,16 @@ Returns one list block payload, handling both:
 - standard fields via `build_related_list_data`
 - custom fields via `build_custom_related_list_data`
 
+### Row actions follow the parent (`_rewrite_actions_for_parent_permissions`)
+
+Edit and delete row actions are gated on the parent record only, whoever created the row:
+
+- edit (`edit`, `change`, `update` in the action name) is kept when the user may change the parent (model-level change permission, `check_record_change_access`, or a per-record grant); the action's own child-model permission keys are stripped,
+- delete (`delete`, `remove`) is kept when `check_child_delete_access(user, parent)` is true (change or delete access to the parent),
+- otherwise the action is removed.
+
+An action with `own_record_permissions` is a record in its own right (an opportunity listed on an account or contact). It keeps its own permission keys and follows that record's permissions, whatever the user may do with the parent.
+
 Used by `HorillaRelatedListContentView` for lazy loading.
 
 ---

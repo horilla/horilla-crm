@@ -135,6 +135,10 @@ The mixin resolves export columns from two sources:
 - explicit `columns` argument (user-selected fields)
 - fallback table columns from `self._get_columns()`
 
+### Export dialog column lists
+
+The export dialog (`list_view.html`, and `partials/group_by_bulk_actions.html` for the grouped list) shows two groups of column checkboxes: the list's columns and the additional fields. Each group has a **Select all** box (`data-export-select-all="available"` and `"additional"`; the column grids carry `data-export-columns`). The list-columns box starts ticked, the additional-fields box starts empty and is shown only when the list has additional fields. Ticking or clearing a box sets every column of its group, and changing one column updates the box (partial state when only some are selected). This is front-end only (`syncExportSelectAll()` in `static/assets/js/global.js`, for forms whose id starts with `exportForm-`); the posted `columns` are unchanged.
+
 ### Common exclusion rule
 
 Always excludes:

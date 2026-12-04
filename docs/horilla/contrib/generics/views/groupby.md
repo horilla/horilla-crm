@@ -34,6 +34,8 @@ Decorators and base:
 | `table_class` | `True` | Uses styled table header classes in template. |
 | `table_height_as_class` | `h-[calc(_100vh_-_320px_)]` | Scroll height for each group table body. |
 | `paginate_by` | `20` | Rows per group page. |
+| `group_expand_fields` | `()` | Foreign-key group fields (for example `lead_status`, `stage`) that always list every related record as a group, even empty ones and even above `MAX_EMPTY_GROUPS_RELATED`. |
+| `MAX_EMPTY_GROUPS_RELATED` | `100` | Above this many related records, only records that have rows in the queryset get a group (unless the field is in `group_expand_fields`). |
 
 ### Registry for load-more routing
 
@@ -103,7 +105,9 @@ High-level behavior:
 - Prefetches FK field.
 - Builds groups from related model rows:
   - order by `order` when that field exists on the related model,
-  - else order by `pk`.
+  - else order by `pk`,
+  - limited to the active company when "all companies" is off and the related model has a `company` field,
+  - a related model with more than `MAX_EMPTY_GROUPS_RELATED` records (every contact, say) lists only the records that have rows, so the page does not build thousands of groups; small sets (stages, owners) keep empty groups.
 - Adds `None` group when FK is nullable and null rows exist.
 - Per-group pagination metadata is built the same as choice mode.
 
@@ -176,18 +180,18 @@ class LeadGroupByView(LoginRequiredMixin, HorillaGroupByView):
     filterset_class = LeadFilter
     search_url = reverse_lazy("leads:leads_list")
     main_url = reverse_lazy("leads:leads_view")
+    group_expand_fields = ("lead_status",)
     group_by_field = "lead_status"
-    exclude_kanban_fields = "lead_owner"
     columns = ["first_name", "last_name", "title", "email", "lead_status"]
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # When group_by == lead_status: one bulk LeadStatus.is_final query,
+        # When group_by == lead_status: one bulk LeadStatus query on stage_type,
         # drop those keys from grouped_items (CRM-only; not in HorillaGroupByView)
         return context
 ```
 
-When grouping by `lead_status`, **`LeadGroupByView`** drops final stages (`LeadStatus.is_final=True`) with a **single** `filter(pk__in=..., is_final=True)` instead of per-key `get()`. Kanban uses the same product rule via **`related_obj`** on each column — see [kanban.md](kanban.md#related_obj-generic-contract) and [lead stages](../../../../horilla_crm/leads/lead_stages.md#kanban--detail-pipeline).
+When grouping by `lead_status`, **`LeadGroupByView`** drops the Converted stage (`stage_type="won"`) with a **single** `filter(pk__in=..., stage_type="won")` instead of per-key `get()`; `group_expand_fields = ("lead_status",)` makes every other stage appear even when it has no leads. Kanban uses the same product rule via **`related_obj`** on each column — see [kanban.md](kanban.md#related_obj-generic-contract) and [lead stages](../../../../horilla_crm/leads/lead_stages.md#kanban--detail-pipeline).
 
 Route in `leads/urls.py`:
 

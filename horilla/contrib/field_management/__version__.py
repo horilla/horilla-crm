@@ -5,7 +5,7 @@ Version information for the field settings app.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 __module_name__ = "Field Management"
 __release_date__ = ""
 __description__ = _(
@@ -14,6 +14,12 @@ __description__ = _(
     "and in what order, per company."
 )
 __icon__ = "field_management/assets/icons/field-requirement.svg"
+
+__1_0_5__ = _(
+    "A Boolean custom field type is available, and custom field "
+    "requirements are managed from Field Requirements. The list reloads and"
+    " shows the success message after a custom field is deleted."
+)
 
 __1_0_4__ = _(
     "A new form layout opens in edit mode. An applied-filter chip shows "

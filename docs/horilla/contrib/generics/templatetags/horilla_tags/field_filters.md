@@ -85,6 +85,8 @@ Useful where day-first formatting is desired in readonly contexts.
 - `getter(obj, attr)` / `getattribute(obj, attr)` -> safe attr access
 - `get_user_pk(obj)` -> returns `obj.pk` or value
 - `wrap_in_list(value)` -> dict -> `[dict]` helper for permission tag reuse
+- `file_url(value)` -> the URL of a stored file, a plain URL string as it is, or `""` when there is no file (instead of raising `ValueError` on an empty file); used for the image preview of the inline edit form
+- `select_ph(label)` / `enter_ph(label)` -> the generic "Select <Label>" / "Enter <Label>" placeholders (`select_placeholder` / `enter_placeholder`)
 These utilities reduce template complexity for common manipulations.
 ---
 ## Group 3: Form/step helpers

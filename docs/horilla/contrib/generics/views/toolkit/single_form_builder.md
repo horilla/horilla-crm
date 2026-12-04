@@ -37,7 +37,7 @@ Returns a runtime `DynamicForm` class based on the passed view configuration.
 Uses view attributes:
 
 - `model`, `fields`, `exclude`
-- `full_width_fields`, `dynamic_create_fields`, `hidden_fields`
+- `full_width_fields`, `dynamic_create_fields`, `hidden_fields`, `unrestricted_fields`
 - `condition_fields`, `condition_model`, `condition_field_choices`
 - `condition_hx_include`, `save_and_new`
 

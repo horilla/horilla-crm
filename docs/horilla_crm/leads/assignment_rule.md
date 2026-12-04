@@ -50,6 +50,12 @@ When a condition can assign to several people (a role with many users, or severa
 - Round robin ignores how many leads someone already owns; use Least Lead Count to balance workload.
 - After updating, run `python manage.py makemigrations leads` and `python manage.py migrate` (adds the two columns; existing rows get the default).
 
+### Assign To is required by type
+
+`AssignmentRuleConditionForm` reads the posted `assign_to_type` first and the saved one second, so changing the type of a saved condition counts. The field matching the type is required: **Assign To Users** for the user type, **Assign To Roles** for the role type (both labels show the asterisk). The other field is hidden and stays optional.
+
+Conditions belong to the rule: whoever holds `leads.change_leadassignmentrule` can add, edit and delete its conditions (`AssignmentConditionFormView.has_permission()`, `AssignmentConditionDeleteView`) and may choose any active user of the company (`user_can_use` on the condition form). The rule's form needs no add permission just to open, and the activate switch is greyed out without the change permission.
+
 ### Mail configuration popup
 
 `ToggleNotifyMethodFieldView` also checks the mail setup. When **Notify as Email** or **Both** is picked and no active outgoing mail configuration exists (`HorillaMailConfiguration`, `mail_channel="outgoing"`, `is_active=True`), the partial returned to the form carries `lead_assignment_rule/mail_config_popup.html`, the same "Mail Configuration Required" popup the cadence email follow-up uses, with a **Configure** button to the mail server page. Email is not kept: the select goes back to empty (or to *Notify as Notification* when *Both* was picked) and the mail template field stays hidden. Saving is still checked by `LeadAssignmentCondition.clean()`.

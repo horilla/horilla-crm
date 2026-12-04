@@ -110,6 +110,14 @@ Eleven views cover report lifecycle and chart configuration.
 
 **Owner access control** — create/update views check `reports.add_report` / `reports.change_report` permissions or confirm `report_owner == request.user` before allowing edits.
 
+**Own-record permissions in the lists** — each action follows one rule: the global permission acts on any record, the own permission (`change_own_report`, `delete_own_report`, `change_own_reportfolder`, `delete_own_reportfolder`) acts on records the user owns (`report_owner` for reports, `report_folder_owner` for folders).
+
+- `REPORT_ACTION_PERMS` and `REPORT_FOLDER_ACTION_PERMS` (`views/core.py`, the change and delete permissions, global and own) decide whether the report, favourite report, folder, favourite folder and folder detail lists show the Actions column (`has_any_perms`); each button is still checked per row in `reports/actions.html`, `folder_actions.html` and `folder_actions_detail.html`.
+- `ReportFolderDetailView` lists only the sub-folders and reports the user may view by record (`get_viewable_queryset`, then `limit_reports_to_viewable_modules` for reports) and shows the Actions column only when some row has an action (`_has_row_action`).
+- `MarkReportAsFavouriteView` and `MarkFolderAsFavouriteView` open for the view or view-own permission, but save the change only with the global change permission, or the own change permission on an owned record. They answer with an empty response; the star (`text-primary-600`) is switched in the browser.
+- On the report detail page, `can_edit_report` (`check_record_change_access`) controls Change Chart. `can_add_to_dashboard` controls Add to Dashboard and the details-table dropdown; it comes from `user_can_add_report_to_dashboard(user)` in `views/toolkit/report_helper.py`, true for a superuser or a user with `dashboard.change_dashboard` or `dashboard.change_own_dashboard`, because adding a report changes the dashboard, not the report.
+- The discard button of an edited report shows a rotate-left icon and is labelled Discard Changes.
+
 ## Default reports and query behavior
 
 `LoadDefaultReportsModalView` discovers report definitions from installed apps'

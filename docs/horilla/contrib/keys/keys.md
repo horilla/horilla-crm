@@ -104,6 +104,12 @@ Any request from a user who lacks both `view_shortcutkey` and `view_own_shortcut
 
 ---
 
+## Form (`forms.py`)
+
+`ShortcutKeyForm` (`HorillaModelForm`) sets `field_order = ["page", "command", "key"]`, so the user picks the page, then the command key, then types the key ("Alt + R" built left to right). The view hides `user` and `company`, which keep their place after these.
+
+---
+
 ## Models (`models.py`)
 
 Read **`ShortcutKey`** for:

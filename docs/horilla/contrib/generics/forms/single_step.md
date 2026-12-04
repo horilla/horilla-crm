@@ -138,6 +138,7 @@ Each item is `{"name", "fields", "description"}`. Only names present on the live
 `_pop_form_options(kwargs)` extracts and stores:
 
 - layout/form options: `full_width_fields`, `dynamic_create_fields`, `hidden_fields`
+- `unrestricted_fields` (stored as `_unrestricted_fields`): relation fields left out of the view-permission scoping of their dropdown
 - condition config:
   - `condition_fields`
   - `condition_model`
@@ -197,6 +198,8 @@ Calls `_apply_phone_fields()` (inherited from `HorillaFormMixin`).
 Replaces any `CharField` whose name is in the active phone field set (`phone`, `mobile`, `contact_number`, `fax`, etc.) with `PhoneField` — a Select2 country-code dropdown paired with a number text input. Stored value format: `+XX NNNNNN`.
 
 No migration required. Subclasses can extend or disable via `phone_fields` class attribute — see `form_class_mixin.md`.
+
+Then `_mark_saved_secret_fields()` handles stored secrets. A model field whose widget is `PasswordInputWithEye` and that already holds a value on the instance (`_saved_secret_fields()`) is never rendered back. On edit the widget gets `keep_existing = True` (placeholder "Leave blank to keep current", no `required`), the field gets a help text when it has none, the required asterisk is hidden, and `full_clean()` fills a blank submission with the stored value so it is kept.
 
 ## 5) Per-field widget/permission pass
 
@@ -286,17 +289,18 @@ For ForeignKey fields:
 
 - resolves initial/submitted current value
 - builds initial choices (selected + first slice of queryset)
+- the first slice of the queryset is limited to records the user may view by `_scope_fk_queryset_to_viewable(queryset, related_model, field_name)`: `view_<model>` keeps all rows, `view_own` keeps rows owned by the user or their subordinates, no view permission gives none (through `filter_viewable_queryset`). Superusers, the user model, models without `OWNER_FIELDS` and fields in `_unrestricted_fields` are left alone
 - plain auto-built FK querysets of company-scoped models are narrowed to the active company by `_scope_fk_queryset_to_company()` (instance company when editing, else `request.active_company`/user company); querysets already set on the field are left alone
 - when editing, excludes pks returned by the instance's optional `get_select2_excluded_pks(field_name)` hook
 - builds attrs via `_build_select2_fk_attrs(...)`
-- sets `Select`
+- sets a `HorillaSelect` (see `widgets.md`)
 - applies readonly-disabled behavior when required
 
 ---
 
 ## Select/textarea/checkbox normalization
 
-- plain `Select` widgets get `js-example-basic-single headselect` classes
+- plain `Select` widgets get the `SELECT2_CLASS` classes (`js-example-basic-single headselect`); `HorillaSelect` widgets already carry them
 - `CheckboxInput` gets `sr-only peer`
 - `Textarea` gets rows + friendly placeholder
 
@@ -324,8 +328,9 @@ For each non-condition field with value:
   - validates selected object still in fresh permitted queryset
 - M2M (`ModelMultipleChoiceField`):
   - validates submitted PKs subset of fresh permitted queryset
-- plain `ChoiceField`:
+- plain `ChoiceField` (not a `ModelChoiceField` or a `MultipleChoiceField`):
   - validates against current choices
+  - a `MultipleChoiceField` cleans to a list and is skipped here; Django already validates it choice by choice
 
 Invalid selections add explicit errors.
 

@@ -49,6 +49,8 @@ An `action_type` that is neither a built-in nor registered (the channel's app wa
 
 **Forms and views.** `ActionConfigMixin` adds the hidden fields `channel_template_id`, `channel_to` and `channel_also_send_to` and stores them as `{template_id, to, also_send_to}` for a channel action. `clean()` refuses a key that is not a built-in or not available to the rule's company (`is_available(company)`), and a channel action without its template. The action and time-trigger modals list `action_type_choices` from the registry; `WorkflowActionFieldsView` returns the channel block for an offered channel (template list by template kind, **To** from `channel.get_recipient_choices(model)`, **Also send to** users) and nothing for any other key. Editing an action whose channel is no longer offered keeps its key in the picker so it is not changed silently.
 
+**Required fields per action.** `ActionConfigMixin._clean_action_fields` requires what the chosen action needs to run and shows each error under its control: `update_field` needs the field and the value; `assign_task` a task title; `email` a mail template and a recipient in To or Also send to; `notification` a template or a custom message and a recipient; a channel action a recipient. The action type itself is required ("Select an action type."). The action forms show the shared error box, and the field labels carry help icons; the field is labelled **Action Type**.
+
 **Adding a channel** is the same as for Automations: a `DeliveryChannel` registered from another app's `registration.py`. It appears in Workflow's action list with no change here and no migration.
 
 ---
@@ -113,6 +115,23 @@ These remain plain **`forms.ModelForm`** + **`ActionConfigMixin`** (not `fields 
 | **`WorkflowConditionForm`** | `rule`, `field`, `operator`, `value`, `logical_operator`, `order` | Dynamic `field` choices in **`__init__`** |
 | **`WorkflowActionForm`** | `rule`, `action_type`, `order` + hidden action-config fields | Injected in **`__init__`**; `action_type` checked against the built-ins and the delivery channel registry. An `email` action adds a non-field error when no outgoing mail configuration exists, because the template field is hidden and would not show the error |
 | **`WorkflowTimeTriggerActionForm`** | delay fields + `action_type`, `order` + hidden config | Date-field choices from view |
+
+---
+
+## Permissions
+
+Conditions, actions, time triggers and scheduled executions are `@permission_exempt_model`; they follow the permissions of `WorkflowRule`.
+
+| Action | Permission |
+|--------|-----------|
+| Add an action or time trigger (modal, field and value-widget fragments, save) | `workflow.add_workflowrule` |
+| Edit an action or time trigger (URL has a `pk`) | `workflow.change_workflowrule` |
+| Delete an action or time trigger (`check_delete_permission = False`) | `workflow.delete_workflowrule` |
+| New Workflow Rule button and empty-state add button | `workflow.add_workflowrule` |
+| Rule list Edit / Delete actions | `workflow.change_workflowrule` / `workflow.delete_workflowrule` |
+| Is Active switch | `workflow.change_workflowrule`; without it the switch is shown read-only (`change_permission` on the toggle) |
+
+`WorkflowAddOrChangePermissionMixin` (in `views/fragments.py`) enforces add or change by mode on the save views, because the view decorators let either permission in. When the rule behind an action modal no longer exists, the modal shows an error message and closes.
 
 ---
 

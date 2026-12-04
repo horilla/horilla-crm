@@ -57,6 +57,11 @@
                         <figcaption>Custom Fields with saved fields.</figcaption>
                     </figure>
                     <p>
+                        A custom field can be a <strong>Boolean</strong>, a yes/no value shown as a toggle on forms
+                        and as <strong>Yes</strong> / <strong>No</strong> on the record. Filters and conditions on a
+                        Boolean field offer True and False.
+                    </p>
+                    <p>
                         Once saved, the field is available wherever that model's data is shown, subject to field
                         permissions:
                     </p>
@@ -101,7 +106,10 @@
                     <p>
                         The page description is <q>Choose which fields your team must fill in when creating or editing
                             records.</q> Each row lists <strong>Model</strong>, <strong>Field</strong>, <strong
-                        >Requirement</strong> (Required or Optional) and <strong>Actions</strong>.
+                        >Requirement</strong> (Required or Optional) and <strong>Actions</strong>. Custom
+                        fields are listed next to the model fields, and saving a custom field's row changes its
+                        <strong>Required</strong> setting. Fields that are currently required are marked
+                        “(Required)” in the field choices.
                     </p>
                     <figure>
                         <img
@@ -117,7 +125,8 @@
                     <h2>Expected Behaviour</h2>
                     <ul>
                         <li>A field added for one company does not appear for another company.</li>
-                        <li>Deleting a custom field removes it from forms, lists, filters, exports and conditions.</li>
+                        <li>Deleting a custom field removes it from forms, lists, filters, exports and conditions. The list
+                            reloads and a success message shows.</li>
                         <li>A user without view permission on the page does not see that Field Management item.</li>
                     </ul>
                 </section>

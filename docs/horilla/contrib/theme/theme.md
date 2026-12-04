@@ -27,6 +27,19 @@ This ensures menu registration, signal handlers, and HTML asset registration are
 - Title: uses `ThemeConfig.verbose_name` (Theme Manager)
 - Icon: `/theme/assets/icons/theme.svg`
 - Item URL: `theme:color_theme_view`
+- Permission: `theme.view_companytheme`
+
+## Permissions (`views.py`)
+
+The Theme page follows the Company Theme permissions only; no permission on `HorillaColorTheme` is needed.
+
+| Part | Permission |
+|------|------------|
+| Theme menu entry and `ThemeView` | `theme.view_companytheme` |
+| `ChangeThemeView` (choose a theme) | `theme.change_companytheme` (`add_companytheme` is no longer accepted) |
+| `SetDefaultThemeView` (Set as Default) | `theme.change_companytheme` (no longer `add_horillacolortheme`). The default is global, so it also sets the login page theme for every company |
+
+`theme_cards.html` shows the choose form and the Set as Default button only with `change_companytheme`.
 
 ## Theme Models (`models.py`)
 

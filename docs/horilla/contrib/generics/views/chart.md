@@ -10,7 +10,7 @@ It supports:
 - optional Y-axis aggregation on numeric fields (`sum`, `avg`, `min`, `max`) or default record count
 - stacked/two-dimension charts for supported chart types
 - click-to-drill into list view URLs
-- optional “Add to Dashboard” action for allowed users
+- optional “Add to Dashboard” action for allowed users (superuser, `dashboard.change_dashboard` or `dashboard.change_own_dashboard`)
 
 ---
 

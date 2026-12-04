@@ -30,6 +30,19 @@ All are available via:
 
 ---
 
+## Settings menu item for non-menu pages (`get_active_settings_item`)
+
+Not a tag. `is_active`, `is_open` and `is_open_collapse` call `get_active_settings_item(context)`, which returns the URL path of the `settings_menu` item the current page belongs to, or `None`. The result is cached on the request.
+
+- A page that is itself a menu item is active as before.
+- A page that is not a menu item (a record's detail page, a report) belongs to the item it was opened from. For an HTMX request that origin is the path in the `HX-Current-URL` header. When the origin is a menu item it is used; when it is itself a non-menu page, `_parent_of_path()` resolves it to its view name (with or without a trailing slash; an unresolvable path is ignored) and takes the menu item remembered for that view.
+- The item is remembered in the session under `settings_menu_parents`, per view name, so a reload or a direct visit (which sends no `HX-Current-URL`) keeps the same group open and highlighted. The remembered item is used whenever no item was found, for any request.
+- A page with no known origin shows nothing as active.
+
+The three tags also match this item, in addition to the view name and the path.
+
+---
+
 ## `unpack_context(context, data_dict)`
 
 Adds each key/value from `data_dict` into current template context.

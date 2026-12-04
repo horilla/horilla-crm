@@ -49,6 +49,13 @@ register_feature("approvals", "approval_models", auto_register_all=False)
 - **`ApprovalDetailVisibilityExtension`** (`MixinExtension` on `HorillaDetailView.dispatch`) blocks the detail view while a record has an active **pending** approval. The user is sent back to the list with a message. The pending approver is not exempt from that block; they act from the Approvals screen, and can use Edit Details without the change permission. Rejected records stay hidden from lists and are not blocked on the detail view by this extension.
 - Approval and review details show condition values with `get_condition_value_display`.
 
+### Permissions
+
+- **Rules follow the approval process.** `ApprovalProcessRule`, `ApprovalStep` and `ApprovalDecision` are `@permission_exempt_model`, so their own add/change/delete permissions do not exist. Adding a rule (navbar button, compose form, field/action fragment views) needs `approvals.add_approvalrule`; editing needs `approvals.change_approvalrule`; deleting a rule from the process detail needs `approvals.delete_approvalrule` (`ApprovalProcessRuleDeleteView` sets `check_delete_permission = False`). `ApprovalProcessRuleComposeView.permission_required` is a property that picks add or change by `pk`.
+- **Is Active switch.** `ApprovalRule` passes `change_permission="approvals.change_approvalrule"` to the toggle, so users without it see the switch read-only instead of the column being hidden.
+- **Approval jobs and history.** `approvals/utils.py` adds `user_has_approval_model_perm(user, change=False)` (`approvals.change_approvalinstance` implies `view_approvalinstance`), `is_instance_approver`, `can_view_approval_instance` and `can_change_approval_instance` (model permission or being an approver). `ApprovalJobListView` shows every pending job to users with the Approval Instance view/change permission, otherwise only jobs the user is an approver of; the Respond button is hidden unless the user is a pending approver. The job review view opens for `can_view_approval_instance`, passes `can_respond`, and gives editable fields only to a pending approver or a user with the change permission. History list, detail, timeline and tasks tabs use `_can_view_history` (requester, approver, or view/change permission); resubmit, task status update and field edits use `_can_manage_history` (requester, approver, or change permission).
+- **Approval process forms.** Fields carry help icons; saving a rule's approvers rejects a repeated approver and requires at least one (`_duplicate_approver_error`). Rule summaries and the process detail page show names (record owner, users, template titles, field and choice labels) instead of stored ids. `ApprovalInstance.requested_by` is labelled "Requested By".
+
 ---
 
 ## Review Process (`horilla.contrib.process.reviews`)
@@ -82,6 +89,12 @@ Structured **review cycles** (360 / performance-style) with configurable rules, 
 ### List visibility
 
 **`ReviewListVisibilityExtension`** (`MixinExtension`) replaces earlier monkey patches that hid or filtered review-related list rows.
+
+### Permissions
+
+- **Review rules follow the review process.** `ReviewRule`, `ReviewCondition` and `ReviewRuleCondition` are permission-exempt. Adding a rule (`ReviewRuleFormView`, the detail navbar button) needs `reviews.add_reviewprocess`; editing a rule or the process needs `reviews.change_reviewprocess`; deleting a rule needs `reviews.delete_reviewprocess` (`ReviewRuleDeleteView` sets `check_delete_permission = False`). `ReviewProcessDetailView` passes `can_change_process` and `can_delete_process` so the controls a user cannot use are hidden.
+- **Is Active switch.** `ReviewProcess` passes `change_permission="reviews.change_reviewprocess"`; users without it see the switch read-only (the column is no longer hidden).
+- **Review jobs.** `reviews/views/helper.py` adds `user_has_review_job_perm(user, change=False)` (`reviews.change_reviewjob` implies `view_reviewjob`), `is_review_job_approver`, `can_view_review_job` and `can_change_review_job`. The pending job list shows every pending job of the active company to users with the Review Job view/change permission, otherwise only jobs assigned to the user. Deciding, and the other job actions, need `can_change_review_job` (change permission or being the assigned approver). The review process form uses the shared red error box.
 
 ---
 

@@ -75,6 +75,8 @@ keys such as Lead Stage cannot be relaxed.
 | `is_required` | Required vs optional on forms |
 | `company` | Company scope (from `HorillaCoreModel`) |
 
+`FieldRequirement` also manages custom fields. A row whose `field_name` is `cf_<id>` targets a custom field: `custom_field_definition` returns its `CustomFieldDefinition`, `field_label` shows the custom field's name, `clean()` skips the model-field checks for it, and `save()` copies `is_required` to the definition (`update_fields=["is_required"]`). The requirement of a custom field therefore lives on its definition.
+
 `unique_together` is `(content_type, field_name, company)`. `clean()` rejects
 models that did not opt in, unknown or excluded fields, and relaxations the
 database cannot store.
@@ -87,7 +89,7 @@ so they do not clash with another model named `FieldRequirement`.
 ## Resolution (`utils/field_requirements.py`)
 
 `get_field_requirements_for_model(model)` returns `{field_name: bool}` for the
-active company. Missing keys keep the model's own `blank` flag. Unsafe or
+active company. Missing keys keep the model's own `blank` flag. Rows for custom fields (`cf_` names) are skipped here, because their requirement lives on the definition. Unsafe or
 stale relaxations are dropped on read. Results are cached on the current
 request.
 
@@ -107,7 +109,7 @@ overrides. URLs live under `field-management/field-requirements/`.
 | `field_management:field_requirement_delete_view` | Delete |
 | `field_management:field_requirement_field_choices` | Field picker for the selected model |
 
-The field picker lists configurable fields for Lead and Opportunity. Fields the
+The field picker (`get_field_choices` in `forms.py`) lists configurable fields for the selected model, followed by that model's custom fields. A field that is currently required is labelled "(Required)" (the saved setting wins over the model default; for a custom field, its `is_required`). Fields the
 database cannot store empty are labelled "always required"; saving one as
 optional is refused.
 

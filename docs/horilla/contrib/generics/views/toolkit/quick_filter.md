@@ -219,8 +219,10 @@ Behavior:
 
 1. computes available quick-filter fields,
 2. removes fields already active in existing `QuickFilter` rows,
-3. renders `partials/add_quick_filter_form.html`.
+3. takes the filters and search currently applied from the page URL htmx reports (`HX-Current-URL`; the nav link's own query string is the fallback, since the nav is not re-rendered when a search is applied), without `show_add_quick_filter`, `page`, `remove_filter` and `clear_all_filters`, and passes them to the form as `search_params`,
+4. renders `partials/add_quick_filter_form.html` with `HX-Push-Url: false`, so the modal never changes the browser URL.
 
+`HorillaListView.get()` calls this handler for HTMX requests before any filter or search handling, so leftover params such as `remove_filter` cannot turn the request into a list render. The navbar's Add Quick Filter link drops `remove_filter` and `clear_all_filters` from its query and sets `hx-push-url="false"`.
 If trigger absent, returns `None`.
 
 ---

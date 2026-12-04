@@ -203,6 +203,7 @@ Evaluation order:
 2. evaluate explicit `self.permission_required` if present, else `get_auto_permissions()`
 3. if user has any listed permission => allow
 4. if edit mode and user has `change_own_<model>` => defer to object ownership check
+   - in edit mode (not duplicate), a per-record grant at change level (`user_has_granted_access(record, user, "change")`, for example an `Opportunity` team role with edit access) also allows, without the own permission; a duplicate is a new record and still needs add rights
 5. if create/duplicate mode and user has `add_own_<model>` => allow
 6. else deny
 

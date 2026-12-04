@@ -2,13 +2,26 @@
 
 Pipeline stages for opportunities. Configured under **Settings → Opportunities → Stages** and during **Initialize Database** step 6.
 
+Each stage has a **`stage_type`**: `open`, `won` (Closed Won) or `lost` (Closed Lost). The old stored `is_final` field is gone; `is_final` remains only as a read-only property. Existing databases need the custom migration described in [Upgrading](#upgrading-custom-migrations).
+
+---
+
+## Stage types (`OpportunityStage.stage_type`)
+
+- `is_final` is a property: `True` when `stage_type == "won"`. Its setter maps `True` to `won` and `False` to `open` (only when it was `won`). Filter on `stage_type`, not `is_final`.
+- Each company keeps exactly **one** `won` stage. Saving a stage as `won` turns the previous one into `open`; deleting the `won` stage makes the last remaining stage `won`.
+- Order is always open stages, then Closed Won, then Closed Lost (`_reorder_all_statuses()`; `UpdateOpportunityStageOrderView` only moves open stages). `get_next_order_for_company()` returns the next order after the open stages. `_take_free_order()` parks a stage whose `(company, order)` is already taken on a free high value before the reorder.
+- The stage list keeps an **Is Final Stage** column (`is_final_col`, computed from the type; `list_column_visibility = False`), next to Order, Name, Probability and Stage Type.
+- The stage form (`OpportunityStageForm`, field order name, probability, order, stage type) hides **Order** for Closed Won and Closed Lost, also when it opens on such a stage; Order is not required. `OpportynityToggleOrderFieldView` returns the partial (`show_order_field` is false for `won` and `lost`).
+- The create/edit form needs the add or change permission (either opens it). Permission names on the list use `.` (`opportunities.add_opportunitystage`, `change_`, `delete_`).
+
 ---
 
 ## Default stages constant
 
 **`DEFAULT_OPPORTUNITY_INIT_STAGES`** lives in `horilla_crm/opportunities/models.py`.
 
-Each entry: `name`, `order`, `probability`, `is_final`. Standard sales pipeline from **Prospecting** through **Closed Won** / **Closed Lost** (10 stages).
+Each entry: `name`, `order`, `probability`, `stage_type`. Standard sales pipeline from **Prospecting** through **Closed Won** (order 9, `won`) and **Closed Lost** (order 10, `lost`) (10 stages); the other eight are `open`.
 
 ### Where the constant is used
 
@@ -16,7 +29,7 @@ Each entry: `name`, `order`, `probability`, `is_final`. Standard sales pipeline 
 |----------|---------|
 | `LoadOpportunityStagesView` | Init modal defaults and company signature grouping |
 | `ensure_default_opportunity_stages_on_go_home` | Seed stages on [Go To Home](../../horilla/contrib/core/initialize_database.md) |
-| Stage creation views | Reference the same probabilities and final flags |
+| Stage creation views | Reference the same probabilities and stage types |
 
 Import:
 
@@ -27,15 +40,7 @@ from horilla_crm.opportunities.models import (
 )
 ```
 
-When creating rows from the constant, map **`stage_type`** from probability:
-
-| Probability | `stage_type` |
-|-------------|--------------|
-| `100` | `won` |
-| `0` | `lost` |
-| other | `open` |
-
-The Go Home receiver (`_opportunity_stage_type` in `horilla_crm/opportunities/signals.py`) applies this mapping.
+When creating rows from the constant, copy the entry's **`stage_type`** (the Go Home receiver does). The Initialize Database wizard (`opportunity_stages/custom.py`) still has a per-row "is final" tick and derives the type from the row: `won` when the probability is 100 or the row is ticked, `lost` at probability 0, else `open`.
 
 ---
 
@@ -77,15 +82,40 @@ The Go Home receiver (`_opportunity_stage_type` in `horilla_crm/opportunities/si
 | Layer | Behavior |
 |-------|----------|
 | `HorillaDetailView` | Dict pills + **`related_obj`** only; no CRM `is_final` handling. |
-| `OpportunityDetailView` | Uses `_pipeline_choice(..., is_final=...)` so Closed / closed current stages open the closed-stage modal even when Closed Lost has `is_final=False` on the model. Open stages copy `related_obj.is_final` when set. |
+| `OpportunityDetailView` | Uses `_pipeline_choice(..., is_final=...)`. The **Closed** pill (and a current Closed Won / Closed Lost pill) is built with `is_final=True`, so it opens the closed-stage modal; this is set in the view because Closed Lost has no `is_final` on the model (the property is true only for `won`). Open stages copy `related_obj.is_final`, which is `False`. |
 
-Same generic/`related_obj` split as leads — see [lead stages](../leads/lead_stages.md#kanban--detail-pipeline) and [details.md](../../horilla/contrib/generics/views/details.md).
+Same generic/`related_obj` split as leads — see [lead stages](../leads/lead_stages.md#kanban--detail-pipeline) and [details.md](../../horilla/contrib/generics/views/details.md). Unlike leads, the closed-stage modal changes only the stage; there is no lost reason list for opportunities.
+
+`OpportunityKanbanView` and `OpportunityGroupByView` set `group_expand_fields = ("stage",)`, so every stage is listed even with no records. The **Deals by Stage** chart counts every deal that reached a stage, from the audit log (`stage_reach_counts` in `horilla_crm/funnel.py`), shows the open stages and Closed Won, and leaves Closed Lost out; see [lead stages](../leads/lead_stages.md#dashboard-funnel-horilla_crmfunnelpy).
 
 The closed-stage popup preselects **Closed Won**, unless the opportunity is already Closed Lost. The stage radios are not `required`; submitting with none selected shows "Please select Closed Won or Closed Lost." and does not send the request. The reply script is appended to `document.body`, so closing the modal does not interrupt the HTMX swap.
 
 `email` is on both opportunity forms, after Amount.
 
 Edit Details and the opportunity forms keep **Probability** read-only. Changing **Stage** refreshes Probability from that stage, and Expected Revenue from Amount × Probability. Saving with an empty Amount clears Expected Revenue.
+
+---
+
+## Upgrading (custom migrations)
+
+Replacing `is_final` with `stage_type` needs a hand-written migration: `horilla_crm/opportunities/migrations/0008_opportunity_stage_type_replaces_is_final.py`. Lead stages have the matching `horilla_crm/leads/migrations/0012_lead_stage_type_replaces_is_final.py` (see [lead stages](../leads/lead_stages.md#upgrading-custom-migrations), which has the full explanation and the lead-specific steps). Migration files are not tracked in this repo (`**/migrations/**` is in `.gitignore`); they are part of the public repo's migration set: <https://github.com/horilla/horilla-crm>.
+
+**Why not `makemigrations`.** `stage_type` already existed here, so the generated migration would only drop `is_final`. That loses which stage was Closed Won, the 0% Closed Lost stages, the stage order, and the stored references to `is_final` (field permissions, export schedules, import history, recycle bin snapshots).
+
+**What `0008` does, in order:**
+
+| Step | Operation |
+|------|-----------|
+| 1 | `classify_and_reorder`: per company, the last stage that is final and not typed `lost` becomes `won` (or, with none, the last stage typed `won`). Any other stage that was only typed `won` becomes `open`, so each company keeps exactly one Closed Won. A non-won stage with 0% probability becomes `lost`; an explicitly `lost` final stage stays `lost`; other stages keep their type. Order is rebuilt: open, `won`, `lost` (parked on high values first, then placed) |
+| 2 | `clean_references` (best-effort; a failing step is logged as a warning): field permissions on `is_final` move to `stage_type` (dropped when `stage_type` already has a rule); export schedules select `stage_type` instead of `is_final`; import history drops `is_final`; recycle bin snapshots get a `stage_type` (explicit `lost` stays `lost`, final becomes `won`, 0% becomes `lost`, a stored `won` that was not final becomes `open`) and lose `is_final` |
+| 3 | `RemoveField` `OpportunityStage.is_final` |
+
+- `atomic = False`: the data updates and the column drop run in separate transactions (PostgreSQL refuses to `ALTER` a table with pending trigger events from updates in the same transaction).
+- Dependencies: `opportunities` 0007 (`0007_team_selling_access`) and `core` 0015.
+- The reverse is `RunPython.noop`: rolling back does not restore `is_final` values.
+- Unlike the lead migration, this one creates nothing and seeds no lost reasons.
+
+**On an existing database:** run `python manage.py migrate`. If the schema was already changed by hand or by an earlier generated migration, fake only these two: `python manage.py migrate leads 0012 --fake` and `python manage.py migrate opportunities 0008 --fake` (faking skips the data steps, so classify and reorder those stages yourself). A **brand new database** needs nothing special.
 
 ---
 

@@ -12,7 +12,7 @@ Manages **ScoringRule** records — rules that accumulate point scores on leads 
 |------|------|---------|
 | `ScoringRuleView` | `HorillaView` | Main shell template |
 | `ScoringRuleNavbar` | `HorillaNavView` | Navigation bar with "Create Rule" action |
-| `ScoringRuleListView` | `HorillaListView` | Rule list with edit/delete/activate column actions |
+| `ScoringRuleListView` | `HorillaListView` | Rule list with edit/delete/activate column actions. The **Is Active** column follows Description and is hidden from users without `scoring_rules.change_scoringrule` |
 | `ScoringRuleFormView` | `HorillaSingleFormView` | Create/update a scoring rule |
 | `ScoringRuleDeleteView` | `HorillaSingleDeleteView` | Delete a scoring rule |
 | `ScoringRuleDetailView` | `HorillaDetailView` | Rule detail page showing criteria list |
@@ -24,6 +24,20 @@ Manages **ScoringRule** records — rules that accumulate point scores on leads 
 ---
 
 ## Key patterns
+
+### Permissions: criteria follow the rule
+
+`ScoringCriterion` is `@permission_exempt_model`: it has no permissions of its own, so `add_scoringcriterion` / `delete_scoringcriterion` are not checked anywhere. A criterion follows the scoring rule it belongs to:
+
+| Action | Permission |
+|--------|------------|
+| Add a criterion (the detail page's new-criterion button, `ScoringCriterionCreateUpdateView` without `pk`) | `scoring_rules.add_scoringrule` |
+| Edit a criterion (`pk` in the URL; `permission_required` is a property that decides from it) | `scoring_rules.change_scoringrule` |
+| Delete a criterion (`ScoringCriteriaDeleteView`, which sets `check_delete_permission = False` because the generic per-object check can never pass for an exempt model) | `scoring_rules.delete_scoringrule` |
+
+`ScoringRuleFormView` has no `add_scoringrule` decorator, so the generic form check decides between add and change. The detail page template checks `scoring_rules.change_scoringrule` / `scoring_rules.delete_scoringrule` for its edit and delete buttons.
+
+REST API: `ScoringCriterionViewSet` uses `ScoringRulePermissions`, which presents the view to the base permission check as a scoring rule view and checks the parent rule's record access for a single criterion. The criterion list is limited to criteria of scoring rules the user may view.
 
 ### Dynamic `model_name` in criterion form
 

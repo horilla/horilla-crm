@@ -81,7 +81,7 @@ Subclasses usually set:
 | `columns` | Main visible columns. Accepts field names or `(label, field)` pairs. |
 | `exclude_columns` | Extra field exclusions for generated columns. |
 | `header_attrs` | Per-header HTML attrs (width/style/id). |
-| `col_attrs` | Per-cell attrs (often first column HTMX detail link). |
+| `col_attrs` | Per-cell attrs (often first column HTMX detail link). The reserved key `row_click` is not rendered onto the element; set it to `False` to stop the row (or card) from opening the record when clicked outside the link. |
 | `table_width`, `table_class`, `table_height_as_class` | Table layout/height styling switches. |
 | `list_column_visibility` | Enables column visibility controls UI. |
 | `raw_attrs` | Pass-through HTML attrs for template consumers. |
@@ -233,7 +233,7 @@ For recently viewed mode, it preserves the manager-returned order using `Case/Wh
 
 ### Step F: session ordered ids
 
-If enabled, stores the **ordered current queryset ids** to `ordered_ids_<model>`.
+If enabled, stores the **ordered current queryset ids** to `ordered_ids_<model>`. `HorillaListView.get()` does this through `_store_ordered_ids(queryset)` right after `get_queryset()` returns, so filters a subclass adds in its own `get_queryset()` (a channel or type filter, say) are part of the list order that the detail page's next and previous use.
 
 ### Step F.5: row-display and row-action `select_related` (`_apply_list_display_select_related`)
 

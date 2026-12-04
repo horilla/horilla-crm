@@ -5,13 +5,22 @@ Version information for the cadences app
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.13"
+__version__ = "1.11.14"
 __module_name__ = "Cadences"
 __release_date__ = ""
 __description__ = _(
     "Module for managing cadence workflows and runtime activity sequences."
 )
 __icon__ = "cadences/assets/icons/cadence.svg"
+
+__1_11_14__ = _(
+    "Cadence enrolment and the Cadences tab follow the record's access like"
+    " its other tabs, without cadence permissions, and enrolment is blocked"
+    " on locked records. Follow-ups follow the cadence permissions. The "
+    "cadence report counts only the activities and mails a user may see and"
+    " no longer needs the activity permission. The follow-up fields a type "
+    "needs are required, with one standard error per field."
+)
 
 __1_11_13__ = _(
     "Add spacing between the Edit and View Reports buttons on the cadence "

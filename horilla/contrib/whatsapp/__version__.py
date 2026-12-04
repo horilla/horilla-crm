@@ -4,7 +4,7 @@ Version information for the whatsapp app
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __module_name__ = "Whatsapp"
 __description__ = _(
     "WhatsApp Business messaging for records, with company accounts, "
@@ -12,6 +12,16 @@ __description__ = _(
     "automation delivery channel."
 )
 __icon__ = "whatsapp/assets/icons/whatsapp.svg"
+
+__1_0_2__ = _(
+    "The Bot Rule builder is rebuilt with the Horilla navbar and layout "
+    "switch, with stricter account, start node and edge validation. It "
+    "opens read-only for users who can view bot rules, the rule's change "
+    "permission manages its nodes and edges, and its script has its own "
+    "file. Model names are prefixed WhatsApp in permission and settings "
+    "lists. A conversation opens and sends from a record's WhatsApp tab "
+    "even when it is linked to another record with the same phone number."
+)
 
 __1_0_1__ = _(
     "Verify the Meta signature on incoming webhooks. Check access on "

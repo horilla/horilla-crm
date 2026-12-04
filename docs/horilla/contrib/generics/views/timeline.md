@@ -104,6 +104,7 @@ after applying:
 
 - include/exclude filtering via `include_kanban_fields` / `exclude_kanban_fields`,
 - extra exclusion of `"country"`,
+- fields with `editable=False` are not offered,
 - field-visibility filter.
 
 ## Active group-by field (`get_timeline_group_by_field`)
@@ -183,16 +184,30 @@ Keys it leaves out keep the Gregorian behavior. All dates are local-midnight
 |-----|---------|
 | `monthStart(date)` | First day of the month that holds `date`. |
 | `addMonths(monthStart, count)` | First day of the month `count` months later. |
-| `quarterStart(date)` | Where the first quarter column starts for a range starting on `date`. The default is that month's first day. |
+| `quarterStart(date)` | Where the first quarter column starts for a range starting on `date`. The default is the first month of the fiscal quarter that holds `date` (see below). |
 | `formatDate(date)` | Tooltip date for a day or week column. |
 | `formatDay(date)` | Day number in the `days` scale. |
 | `formatMonth(date)` | Month column label (and the month line in `days`). |
 | `formatWeek(date)` | Week column label (its first day). |
-| `formatQuarter(monthStart)` | Quarter column label. |
+| `formatQuarter(monthStart)` | Quarter column label. The default is `Q<n> <yy>`, see below. |
 | `formatRange(start, end)` | Header range text. `null` (the default) keeps the server-rendered range. |
 
 Bars always use the Gregorian `start_iso` / `end_iso` dates from the server, so the
 view, its queries and the stored values stay the same for every calendar.
+
+### Fiscal year on the quarter axis
+
+The view puts the company's fiscal year on the track (`timeline_fiscal_start_month`, `timeline_fiscal_label_ending_year` from `get_fiscal_start()` in `core/services/relative_dates.py`, rendered as `data-fiscal-start-month` and `data-fiscal-label-ending-year` in `timeline_view.html`). `get_fiscal_start(company=None)` returns `(start_month, label_by_ending_year)`, or `(1, False)` when no fiscal year is set. The default Gregorian calendar in `timeline_view.js` uses them:
+
+- `quarterStart(date)` starts the first quarter column on the fiscal quarter that holds the date, so Q1 is the month the fiscal year starts in,
+- `formatQuarter(monthStart)` labels `Q<n> <yy>`, where `n` counts from the fiscal year start and `yy` is the year the fiscal year starts in (or ends in when the company names its years after the year they end in),
+- with no fiscal year set it stays January and the starting year.
+
+A calendar extension that sets `window.horillaTimelineCalendar` replaces these keys with its own.
+
+### Where the timeline opens and grid size
+
+The page opens scrolled to the current day, week, month or quarter (per scale) when a record falls in it, otherwise to the record whose start is nearest to it, or to today when there are no records and today is on the axis. The grid lines and the track run the full height of the scroll area (`sizeGridToTrack()`).
 
 ### Group row assembly
 
@@ -211,6 +226,7 @@ Key outputs include:
 - `timeline_groups`
 - `timeline_group_rows`
 - `timeline_range_start`, `timeline_range_end`
+- `timeline_fiscal_start_month`, `timeline_fiscal_label_ending_year`
 - `timeline_scale`, `timeline_scale_choices`
 - `timeline_start_field`, `timeline_end_field`
 - `timeline_date_field_choices`

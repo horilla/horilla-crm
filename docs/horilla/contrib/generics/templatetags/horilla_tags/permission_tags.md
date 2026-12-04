@@ -37,7 +37,9 @@ Signature:
 Behavior:
 
 - reads `context["request"].user`
-- returns `user.has_perm(perm_name)`
+- an empty `perm_name` returns `True` (no permission required)
+- a list or tuple of permissions returns `True` when the user has any one of them
+- otherwise returns `user.has_perm(perm_name)`
 
 Usage:
 

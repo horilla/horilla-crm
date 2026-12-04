@@ -27,5 +27,7 @@ The record page doesn't need settings here: its key fields and **All fields**
 follow each user's choice on the desktop detail page, custom fields included.
 The status changes on the phone through the desktop stage bar (lead status,
 opportunity stage), with the same rules: converting a lead stays on the
-desktop. See the [mobile app's docs](../horilla/contrib/mobile/mobile.md) for
+desktop. The phone edit form skips the names returned by the Details tab's
+`get_non_editable_fields()`, so a lead's owner stays read-only on the phone
+when its assignment rule locks it (`LeadsDetailTab`). See the [mobile app's docs](../horilla/contrib/mobile/mobile.md) for
 every option.

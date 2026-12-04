@@ -44,7 +44,7 @@ Three providers (`zoom`, `google_meet`, `ms_teams`) and three access modes (`all
 
 Company-level singleton (one row per company) that controls the integration globally.
 
-- **`is_enabled`** — master on/off switch.
+- **`is_enabled`** — master on/off switch. The enable checkbox on the settings page has `autocomplete="off"`, so the browser does not restore an old state and it shows the saved value.
 - **`access_type`** — who can use the integration (`all` / `roles` / `users`).
 - **`allowed_roles`** M2M → `Role`, **`allowed_users`** M2M → `AUTH_USER_MODEL` — active when the matching access type is selected.
 
@@ -102,7 +102,7 @@ Same shape as `ZoomOAuthConfig` plus `tenant_id` (Azure AD tenant or `"common"`)
 | `zoom` | `disconnect` | Clear `token` + `connected_email` |
 | `google_meet` | `enable` | Create `UserMeetingConfig`. Offered only when `GoogleIntegrationSetting.user_can_access` is true for this user (integration on, and all users, their role, or their user is allowed) and Google Calendar is already connected |
 | `google_meet` | `disable` | Delete `UserMeetingConfig` for current company |
-| `ms_teams` | `save_credentials` | Upsert credentials + `tenant_id` in `MicrosoftTeamsOAuthConfig` |
+| `ms_teams` | `save_credentials` | Upsert credentials + `tenant_id` in `MicrosoftTeamsOAuthConfig`. The Directory (tenant) ID inputs start empty (no `"common"` default, still required), and an unposted `tenant_id` saves as empty |
 | `ms_teams` | `disconnect` | Clear `token` + `connected_email` |
 
 ### Link generation

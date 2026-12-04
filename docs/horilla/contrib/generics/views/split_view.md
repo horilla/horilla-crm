@@ -29,6 +29,7 @@ Defaults tuned for split UI:
 | `paginate_by` | `50` | Left tile list page size. |
 | `split_detail_target` | `#splitViewDetailPanel` | HTMX target for right panel detail content. |
 | `split_layout_param` | `layout=split` | Query param that asks detail view for fragment template. |
+| `split_restore_max_tiles` | `200` | How many tiles to render at most when `object_id` sits past the first page. |
 
 ---
 
@@ -56,11 +57,17 @@ In `get_context_data`:
 
 These are injected into tile links so right-panel detail can support next/prev navigation in current filtered scope.
 
-### 3) Auto-loads first detail
+### 3) Auto-loads the open record
 
-If queryset is non-empty:
+The record to open is chosen by `_split_focus_object`:
 
-- checks first object for:
+- the `object_id` query param when that record is in the list. The detail crumb of the breadcrumb carries `object_id` (`HorillaDetailView._with_split_object_id` adds it to split-view crumbs), so returning to the split view reopens the record the user came from instead of the first row,
+- when the record is past the first page, `_extend_tiles_to_object` renders the tiles through the page that holds it (up to `split_restore_max_tiles`), resolved on the same filtered queryset; a missing or hidden id falls back to the first tile,
+- otherwise the first object.
+
+The tile for that record gets `split-view-tile-active` (`split_selected_id` in the context). `_split_detail_url(obj)` then:
+
+- checks the object for:
   - `get_detail_url()` (preferred), else
   - `get_detail_view_url()`
 - builds `split_first_detail_url` with:

@@ -5,13 +5,25 @@ Version information for the Process Builder
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.16"
+__version__ = "1.11.17"
 __module_name__ = "Process Builder"
 __release_date__ = ""
 __description__ = _(
     "Module for managing the process, including approval processes and review processes."
 )
 __icon__ = "assets/icons/process-management.svg"
+
+__1_11_17__ = _(
+    "The Approval Instance and Review Job permissions open approval and "
+    "review jobs, not only the approvers and the requester. Approval rules "
+    "follow the approval process permissions and show Is Active read-only "
+    "instead of hiding the column. Review rules and the review process "
+    "controls check the right permissions. The approval process and rule "
+    "forms have help icons, rule approvers are checked on save, and "
+    "summaries show names instead of ids. Requested By is labelled on "
+    "approval instances. The review process form lays out its condition "
+    "rows and toggles and uses the shared error box."
+)
 
 __1_11_16__ = _(
     "Approval and review lists use the field-aware search, and list search "

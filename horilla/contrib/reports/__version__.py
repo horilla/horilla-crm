@@ -3,13 +3,20 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.18"
+__version__ = "1.11.19"
 __module_name__ = "Reports"
 __release_date__ = ""
 __description__ = _(
     "Module for creating and customizing reports across all system modules."
 )
 __icon__ = "reports/assets/icons/icon5.svg"
+
+__1_11_19__ = _(
+    "Report and folder actions follow the own-record permissions, and chart"
+    " and dashboard actions a user cannot use are hidden. The favourite "
+    "star toggles in the browser, the discard button of a report has its "
+    "own icon, and the reload button is called Refresh."
+)
 
 __1_11_18__ = _("A product tour walks through reports.")
 

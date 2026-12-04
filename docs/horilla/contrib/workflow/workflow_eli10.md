@@ -170,6 +170,8 @@ Decorated `@permission_exempt_model`.
 
 ### Class `WorkflowAction(HorillaCoreModel)`
 
+Decorated `@permission_exempt_model`.
+
 | Attribute | Definition |
 | --- | --- |
 | `rule` | `ForeignKey(WorkflowRule, CASCADE, related_name="actions")` |
@@ -207,6 +209,8 @@ Decorated `@permission_exempt_model`.
 | `__str__(self)` | Rule name, action label, delay value, unit, and direction. |
 
 ### Class `ScheduledWorkflowExecution(HorillaCoreModel)`
+
+Decorated `@permission_exempt_model`.
 
 | Attribute | Definition |
 | --- | --- |
@@ -289,15 +293,16 @@ Maps a stored `action_config` back onto hidden field names.
 | `_inject_action_config_fields(self)` | Adds each `_ACTION_CONFIG_FIELD_NAMES` entry as `CharField(required=False, widget=HiddenInput)`. |
 | `_seed_action_config_initials(self)` | If `instance.pk`, sets hidden initials from `action_config_initials(..., default_due_basis="")`. |
 | `_build_action_config(self, cleaned_data) -> dict` | Inverse of `action_config_initials`. Channel branch runs only when `get_action_channel(action_type)` is not `None`. Assign-task `due_basis` default is `"record_submission_date"`. Unknown type returns `{}`. |
+| `_clean_action_fields(self, cleaned_data)` | Requires what the chosen action needs to run and adds each error to its own (hidden) field, which the action templates show under the matching control. `update_field`: `update_field` ("Select a field.") and `update_value` ("Enter the value to set."). `assign_task`: `task_title`. `email`: `email_template_id`, and `email_to` or `email_also_send_to`. `notification`: `notification_template_id` or `notification_custom_message`, and `notification_to` or `notification_also_notify_to`. A channel action: `channel_to` or `channel_also_send_to`. An empty `action_type` returns without checks. |
 | `_clean_action_type(self, cleaned_data)` | Built-in or empty: return. Else require `get_action_channel` and `channel.is_available(company)`. Company is `instance.company` or `cleaned_data["rule"].company`. Failure is a non-field error `"%(action_type)s is not an available action."`. If `get_channel_template_kind(channel)` is set and `channel_template_id` is empty, non-field error `"Select a template."`. |
-| `clean(self)` | Calls `_clean_action_type`, sets `cleaned_data["action_config"]`. For `action_type == "email"`, if no `HorillaMailConfiguration` with `mail_channel="outgoing"` exists, error on `email_template_id`. |
+| `clean(self)` | Calls `_clean_action_type` and `_clean_action_fields`, sets `cleaned_data["action_config"]`. For `action_type == "email"`, if no `HorillaMailConfiguration` with `mail_channel="outgoing"` exists, adds a non-field error (the template field is hidden, so an error on it would not show). |
 | `save(self, commit=True)` | `super().save(commit=False)`, assigns `action_config` from `cleaned_data`, saves when `commit`. |
 
 ### Class `WorkflowActionForm(ActionConfigMixin, forms.ModelForm)`
 
 `Meta.model = WorkflowAction`. `Meta.fields = ["rule", "action_type", "order"]`. All three widgets are `HiddenInput`.
 
-`__init__(self, *args, **kwargs)` calls `_inject_action_config_fields` and `_seed_action_config_initials`.
+`__init__(self, *args, **kwargs)` calls `_inject_action_config_fields` and `_seed_action_config_initials`. The `action_type` required message is "Select an action type."; the field is labelled "Action Type".
 
 ### Class `WorkflowTimeTriggerActionForm(ActionConfigMixin, forms.ModelForm)`
 
@@ -535,12 +540,12 @@ Same two decorators as the navbar.
 | `action` | `permission` | HTMX |
 | --- | --- | --- |
 | Edit | `workflow.change_workflowrule` | `hx-get="{get_edit_url}?new=true"` → `#modalBox`, `openModal()` |
-| Delete | `approvals.delete_approvalrule` | `hx-post="{get_delete_url}"` → `#deleteModeBox`, `hx-vals` `check_dependencies=true`, `openDeleteModeModal()` |
+| Delete | `workflow.delete_workflowrule` | `hx-post="{get_delete_url}"` → `#deleteModeBox`, `hx-vals` `check_dependencies=true`, `openDeleteModeModal()` |
 
 | Method | Behavior |
 | --- | --- |
 | `col_attrs` (`cached_property`) | Name cell: pointer and `hover:text-primary-600`. With `workflow.view_workflowrule`, also `hx-get="{get_detail_url}"`, target `#workflow-rule-view`, `outerHTML`, `hx-push-url`, `hx-select` `#workflow-rule-view`. |
-| `no_record_add_button(self)` | If `approvals.add_approvalrule`, create URL and `id="approval-process-create"`. Else `None`. |
+| `no_record_add_button(self)` | If `workflow.add_workflowrule`, create URL and `id="approval-process-create"`. Else `None`. |
 
 ### Class `WorkflowRuleDetailNavbar(LoginRequiredMixin, HorillaNavView)`
 
@@ -555,7 +560,7 @@ Decorators: `htmx_required`, `permission_required_or_denied("workflow.view_workf
 | `all_view_types` | `False` |
 | `filter_option` | `False` |
 | `model_name` | `"WorkflowRule"` |
-| `model_app_label` | `"Workflow"` |
+| `model_app_label` | `"workflow"` |
 | `nav_width` | `False` |
 | `url_name` | `"workflow_rule_list_view"` |
 | `search_option` | `False` |
@@ -650,7 +655,7 @@ Decorators: `htmx_required`, `permission_required_or_denied("workflow.delete_wor
 
 ### Class `WorkflowActionDeleteView(LoginRequiredMixin, HorillaSingleDeleteView)`
 
-Decorators: `htmx_required`, `permission_required_or_denied("workflow.change_workflowrule", modal=True)`.
+Decorators: `htmx_required`, `permission_required_or_denied("workflow.delete_workflowrule", modal=True)`. Actions and time triggers follow the workflow rule's permissions, so deleting one needs delete on the rule. The model is permission-exempt, so `check_delete_permission = False` skips the generic per-object check.
 
 `model = WorkflowAction`. `get_post_delete_response(self)` returns `ScriptResponse(reload=True)`.
 
@@ -681,6 +686,10 @@ Same decorators as the action delete view.
 | `_keep_saved_action_type(context, action_type)` | If `action_type` is absent from `context["action_type_choices"]`, append `(action_type, get_action_type_label(action_type))`. |
 | `_posted_current_values(request) -> dict` | Posted compose fields, used to redisplay an invalid form. |
 
+### Class `WorkflowAddOrChangePermissionMixin`
+
+`dispatch` requires `workflow.change_workflowrule` when the URL has a `pk` (edit) and `workflow.add_workflowrule` otherwise; without it renders `403.html` as a modal. Used by `WorkflowActionSaveView` and `WorkflowTimeTriggerSaveView`. The decorators on the fragment, widget and save views let either permission in (`permission_required_or_denied(["workflow.add_workflowrule", "workflow.change_workflowrule"])`).
+
 ### Class `WorkflowActionFieldsView`
 
 `get(self, request)`: renders `workflow_action_fields_fragment.html` from `_action_form_context`. An `action_type` that `_is_offered_action_type` rejects returns an empty fragment.
@@ -694,7 +703,7 @@ Same decorators as the action delete view.
 | Method | Behavior |
 | --- | --- |
 | `_get_rule(self)` | `WorkflowRule` for the add `rule_pk`, or for the edited action's rule. |
-| `get(self, request, rule_pk=None, pk=None)` | Renders `workflow_action_form.html`. Edit path calls `_keep_saved_action_type`. |
+| `get(self, request, rule_pk=None, pk=None)` | Renders `workflow_action_form.html`. Edit path calls `_keep_saved_action_type`. When the rule is missing, adds an error message and returns `ScriptResponse(close=True, reload=True)`, which closes the modal. |
 | `post(self, request, rule_pk=None, pk=None)` | `WorkflowActionForm`. Valid: save, HTMX refresh. Invalid: re-render with errors and `_posted_current_values`. |
 
 ### Class `WorkflowTimeTriggerSaveView`

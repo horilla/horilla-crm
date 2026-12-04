@@ -61,7 +61,8 @@
                     <p>
                         The list shows every review process with its <strong>Title</strong>, <strong>Module</strong> and
                         <strong>Is Active</strong> status, along with <strong>Edit</strong> and <strong>Delete</strong>
-                        actions.
+                        actions. A user who cannot change review processes sees the Is Active switch greyed out with a
+                        “Read-only” tooltip instead of working.
                     </p>
                 </section>
 
@@ -185,6 +186,11 @@
                             included.
                         </li>
                         <li>A process can have multiple rules, each with its own conditions and approvers.</li>
+                        <li>
+                            Review rules follow the permissions of the review process: adding a rule needs add, editing
+                            needs change and deleting needs delete. On the process detail page the edit and delete
+                            buttons show only to users who have the matching permission.
+                        </li>
                         <li>
                             Matching records appear in the assigned approver's <a href="../myjobs/review-jobs.html"
                             >Review Jobs</a> queue.

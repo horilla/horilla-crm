@@ -5,11 +5,16 @@ Version and metadata information for the keys module.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.7"
+__version__ = "1.11.8"
 __module_name__ = "Short Keys"
 __release_date__ = ""
 __description__ = _("Module providing customizable keyboard shortcuts.")
 __icon__ = "keys/assets/icons/icon3.svg"
+
+__1_11_8__ = _(
+    "The shortcut key form fields run Page, Command Key, Key, and its "
+    "dropdowns use the shared select."
+)
 
 __1_11_7__ = _("Delete follows the shared delete and delete-own rules.")
 

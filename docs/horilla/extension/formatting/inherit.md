@@ -1,6 +1,6 @@
 ﻿# Horilla `_inherit_formatter` — DateTimeFormatter Extension Guide
 
-Extend Gregorian date/time **display and parsing** **without** editing `DateTimeFormatter` or template-tag helpers. Calendar apps (for example Jalali) override `format_*` / `parse_*` on a composed subclass.
+Extend Gregorian date/time **display and parsing** **without** editing `DateTimeFormatter` or template-tag helpers. Calendar apps (for example Jalali) override `format_*` / `parse_*` / `period_bounds` on a composed subclass.
 
 **Related:** [Extension system index](../inherit.md) · [Form `_inherit_form`](../forms/inherit.md) · [View `_inherit_view`](../view/inherit.md) · [DateTimeFormatter](../../contrib/generics/formatting/datetime.md)
 
@@ -46,6 +46,8 @@ INSTALLED_APPS += ["my_calendar_extensions"]
 
 Restart the dev server after changing extensions.
 
+`period_bounds(period, day, *, user=None)` returns the inclusive `(start, end)` of the `"week"` or `"month"` holding `day` (Gregorian, Monday-first by default). `horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` calls it for the `this_week` and `this_month` presets, so an override changes what those presets mean.
+
 Template tags keep calling `format_datetime_value()`; that helper delegates to `get_datetime_formatter().format(...)`. List filters and bulk update call `get_datetime_formatter().parse_*(...)`.
 
 ---
@@ -56,7 +58,7 @@ Template tags keep calling `format_datetime_value()`; that helper delegates to `
 |-------|------|
 | Base class | `DateTimeFormatterExtension` (`horilla.extension.formatting`) — do **not** instantiate |
 | `_inherit_formatter` | `"<module>.<ClassName>"` — normally `DateTimeFormatter` |
-| Overrides | `format`, `format_datetime`, `format_date`, `format_time`, `parse_date`, `parse_datetime` |
+| Overrides | `format`, `format_datetime`, `format_date`, `format_time`, `parse_date`, `parse_datetime`, `period_bounds` |
 | `super()` | Do **not** use zero-arg `super()`; call `DateTimeFormatter.format_date(self, ...)` |
 | App order | Extension app after generics is OK; `bootstrap_extensions()` + `get_datetime_formatter()` still resolve |
 

@@ -78,9 +78,18 @@ Feature checks resolve through **`OpportunitySettings.is_team_selling_enabled`**
 
 `OpportunityTeamMemberCreateView` sets `condition_fields = ["user", "team_role", "opportunity_access_level"]` with `condition_model = None`. Each non-empty condition row produces one `OpportunityTeamMember` instance. Duplicate detection checks the `(user, team)` pair within the same submit.
 
+**Add Members is required.** The team, default-member and opportunity-member views set `condition_fields_required = True`, which makes the generic single form show a red `*` after the condition section title. `RequiredMemberRowsMixin` (on `OpportunityTeamMemberForm` and `OpportunityMemberForm`; the team form's own messages follow the same wording) checks each submitted row instead of letting the database fail:
+
+- a row with some but not all required fields gives "<Field> is required for member row N." (rows are numbered by position in the list, not by internal id); fields with a default, such as the access level, are not required;
+- a fully empty row is ignored; when every row is empty the form shows "Add at least one member.".
+
+In the default team member and Add Opportunity Members modals, the **Team Member** select no longer lists users who are already in that team or on that opportunity.
+
 ### Who can use Team Selling
 
 `OpportunitySettings` stores `team_selling_access_type` plus allowed roles and users: all users, specific roles, or specific users. `user_can_use_team_selling` is what `TeamSellingRequiredMixin` and the My Settings entry check, so a user outside that set does not see or open the team views. The setup page is a Team Selling card (toggle and status) and an Access Control card. The Opportunity Split enable toggle uses the same card.
+
+Changing the access settings needs `opportunities.change_opportunitysettings` (`permission_required` on `_TeamSellingAccessFormView`, not the create-time add permission); the cards are greyed out for users without it. The role and user pickers use `TeamSellingAccessRolesForm` and `TeamSellingAccessUsersForm`, which answer the search endpoint (`get_select2_queryset`: roles, or active users, of the active company) for whoever holds that permission, so no view permission on roles or users is needed.
 
 `OpportunitySplit.OWNER_FIELDS` is `["user"]`, so a user with only `view_own_opportunitysplit` sees their own splits in lists and reports.
 
@@ -93,10 +102,24 @@ Team-selling views do **not** require blanket `add_opportunityteammember` /
   default members (`OpportunityTeamFormView`, member create/update/delete, team
   delete) via ownership-aware `has_permission()` / `get_object()` overrides.
 - On a specific opportunity, the owner (or anyone for whom
-  `Opportunity.is_change_granted()` is true — role managers, edit/owner-level
-  team access) can add a default team, add members, and update/remove members.
-  Opportunity-level member views resolve access through the parent Opportunity
-  because `OpportunityTeamMember` has no `OWNER_FIELDS` of its own.
+  `Opportunity.is_change_granted()` is true — role managers, Read/Write or
+  Owner team access) can add a default team, add members, and update/remove
+  members. Opportunity-level member views resolve access through the parent
+  Opportunity because `OpportunityTeamMember` has no `OWNER_FIELDS` of its own.
+- A team role works on its own. `TEAM_ACCESS_LEVELS_FOR_ACTION` maps the
+  member's **Opportunity Access Level** to actions: Read Only views; Read/Write
+  also edits; Owner also deletes (`delete` is `["owner"]` only). The
+  `is_view_granted()`, `is_change_granted()` and `is_delete_granted()` hooks
+  accept the team grant through the access level alone, so the member's own role
+  needs no `*_own_opportunity` permission.
+- The detail page, its tabs and related lists open for anyone `opportunity_view_required`
+  (`opportunities/views/core/access.py`) lets in: `view_opportunity`,
+  `view_own_opportunity`, or a team member whose access level allows viewing.
+- The owner path of those hooks (`_is_owner_with_perm`) needs the matching
+  `<action>_own_opportunity` permission, so a role holding only
+  `view_own_opportunity` no longer passes the edit or delete checks.
+  **Duplicate** needs add access (`is_add_granted()`: owner with
+  `add_own_opportunity`).
 - `OpportunityTeamListView` / `OpportunityTeamDetailListView` set
   `owner_filtration = False` and scope querysets themselves, so the generic
   view/view_own gate does not empty the list after a user creates their team.

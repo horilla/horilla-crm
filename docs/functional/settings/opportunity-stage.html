@@ -6,7 +6,7 @@
         <title>Opportunity Stages | Horilla CRM</title>
         <meta
             name="description"
-            content="Functional guide to Horilla CRM opportunity stages: the stage list, stage type, probability, the final stage, and creating a stage."
+            content="Functional guide to Horilla CRM opportunity stages: the stage list, stage type, probability, and creating a stage."
         >
         <link rel="stylesheet" href="../assets/style.css">
     </head>
@@ -24,7 +24,7 @@
                 <h1>Opportunity Stages</h1>
                 <p class="lead">
                     Define the stages an opportunity moves through before it closes, including order, probability, stage
-                    type and the one final stage.
+                    type (Open, Closed Won or Closed Lost).
                 </p>
             </header>
 
@@ -35,8 +35,8 @@
                         <strong>Path:</strong> <strong>Settings &rarr; Opportunity &rarr; Opportunity Stages</strong>.
                         The page title is <strong>Opportunity Stages</strong>, with the description “Define the stages
                         an opportunity moves through before it closes.” Stages can be reordered by dragging the handle
-                        in <strong>Order</strong>. A company has one final stage, and that stage stays last. Each stage
-                        also has a type: <strong>Open</strong>, <strong>Closed Lost</strong> or <strong>Closed
+                        in <strong>Order</strong>. A company keeps one Closed Won stage. Stages are always ordered as
+                        the open stages first, then Closed Won, then Closed Lost. Each stage also has a type: <strong>Open</strong>, <strong>Closed Lost</strong> or <strong>Closed
                             Won</strong>.
                     </p>
                 </section>
@@ -63,8 +63,7 @@
                                 <tr>
                                     <td>Is Final Stage</td>
                                     <td>
-                                        Checked for the one final stage. Closed Won is the final stage in the list shown
-                                        here.
+                                        Worked out from the stage type. Checked for the Closed Won stage.
                                     </td>
                                 </tr>
                                 <tr>
@@ -88,7 +87,7 @@
                             alt="Opportunity Stages list from Prospecting through Closed Won"
                             loading="lazy"
                         >
-                        <figcaption>Opportunity Stages. Closed Won is the final stage.</figcaption>
+                        <figcaption>Opportunity Stages.</figcaption>
                     </figure>
                 </section>
 
@@ -113,14 +112,6 @@
                                     <td>Required. Default probability percentage for this stage.</td>
                                 </tr>
                                 <tr>
-                                    <td>Is Final Stage</td>
-                                    <td>
-                                        <strong>No</strong> or <strong>Yes</strong>. Only one stage can be final.
-                                        Marking a stage as final clears the previous final stage and moves the new one
-                                        to the end.
-                                    </td>
-                                </tr>
-                                <tr>
                                     <td>Order</td>
                                     <td>Position in the pipeline. The form suggests the next order.</td>
                                 </tr>
@@ -128,7 +119,10 @@
                                     <td>Stage Type</td>
                                     <td>
                                         Required. <strong>Open</strong>, <strong>Closed Lost</strong> or <strong>Closed
-                                            Won</strong>.
+                                            Won</strong>. Only one stage can be Closed Won: saving another stage as
+                                        Closed Won turns the previous one into an Open stage. Closed Won and Closed
+                                        Lost stages are always placed last, so the order field is hidden for Closed
+                                        Won.
                                     </td>
                                 </tr>
                             </tbody>
@@ -141,7 +135,7 @@
                     <figure>
                         <img
                             src="../assets/shots/opportunity-stage-create.png"
-                            alt="Create Opportunity Stage form with Stage Name, Probability, Is Final Stage, Order and Stage Type"
+                            alt="Create Opportunity Stage form with Stage Name, Probability, Order and Stage Type"
                             loading="lazy"
                         >
                         <figcaption>Create Opportunity Stage. Stage Type defaults to Open.</figcaption>

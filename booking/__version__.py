@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.14"
+__version__ = "1.11.15"
 __module_name__ = _("Booking")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,13 @@ __description__ = _(
     "confirmation, reminder, reschedule, and cancellation emails."
 )
 __icon__ = "/assets/icons/calendar.svg"
+
+__1_11_15__ = _(
+    "A booking's status changes inline from the list and the detail page, a"
+    " cancellation asks for a reason, and the success message shows the old"
+    " and new status. The booking page form puts Title first, and its "
+    "meeting provider and status dropdowns use the shared select style."
+)
 
 __1_11_14__ = _("Demo data includes booking pages and bookings.")
 

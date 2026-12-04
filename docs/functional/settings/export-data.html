@@ -71,6 +71,12 @@
                             time.
                         </li>
                         <li>Choose the export format.</li>
+                        <li>
+                            <strong>Select Module</strong> and <strong>Export Format</strong> are required and are
+                            marked with a star. Each module's column list shows about six rows and then scrolls inside
+                            its box. The <strong>Unselect All</strong> button appears only when two or more modules are
+                            selected.
+                        </li>
                         <li>When a single module is selected, the file downloads directly in the chosen format.</li>
                         <li>
                             When several modules are selected (for example Company and Department), the generated files
@@ -128,19 +134,27 @@
                                 <tr>
                                     <td>Day of Week</td>
                                     <td>Weekly &ndash; required</td>
-                                    <td>Dropdown listing Monday through Sunday.</td>
+                                    <td>
+                                        Dropdown listing Monday through Sunday. A help icon says the export runs every
+                                        week on this day.
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Day of Month</td>
                                     <td>Monthly &ndash; required</td>
-                                    <td>Dropdown listing <code>1</code> to <code>31</code>.</td>
+                                    <td>
+                                        Dropdown listing <code>1</code> to <code>31</code>. A help icon says the
+                                        export runs on this day every month and is skipped in months without it, for
+                                        example the 31st in April.
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Day of Month</td>
                                     <td>Yearly &ndash; required</td>
                                     <td>
                                         Dropdown listing <code>1</code> to <code>31</code> for the day within the chosen
-                                        month.
+                                        month. A help icon says the export is skipped in years without that date, for
+                                        example 29 February.
                                     </td>
                                 </tr>
                                 <tr>

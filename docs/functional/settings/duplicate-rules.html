@@ -108,7 +108,7 @@
                                     <td>Customize Message Per Action</td>
                                     <td>
                                         <strong>No</strong> uses one Alert Message. <strong>Yes</strong> shows Alert
-                                        Message (Create) and Alert Message (Edit).
+                                        Message (Create) and Alert Message (Edit). The alert messages that apply are required and show a red star.
                                     </td>
                                 </tr>
                                 <tr>
@@ -180,6 +180,12 @@
                         <span class="label">Warning</span>
                         <p>A merge can include at most 3 records, counting the current one.</p>
                     </div>
+                    <p>
+                        A merge needs change access to the current record and to every selected duplicate. Otherwise
+                        the message “You don't have permission to merge these records.” shows. The Potential Duplicates
+                        tab opens for anyone who can view the record; users who cannot change it do not see the select
+                        and merge actions.
+                    </p>
                     <p>Select the records, then click <strong>Merge</strong>.</p>
                     <ol class="steps">
                         <li>

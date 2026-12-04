@@ -76,7 +76,7 @@ Generic FK to the record (`content_type` / `object_id`), plus `cadence`, `status
 
 ### `CadenceCondition`
 
-- **`@permission_exempt_model`** — field permissions skipped where declared; useful for system-like rule rows.
+- **`@permission_exempt_model`** — field permissions skipped where declared; useful for system-like rule rows. `CadenceFollowUp` is permission-exempt too, so follow-ups follow the cadence's permissions (see [Permissions](#permissions)).
 
 ---
 
@@ -192,7 +192,9 @@ initialization behavior, reuse prefetched related managers, and validate with
 - `CadenceRecordNavbar` (`HorillaNavView`) — has the **Enroll** button, and
 - `CadenceRecordListView` (`HorillaListView`) — **one row per enrollment**, newest first: Cadence, Start Date, Completed Date, Enrolled By, Un-enrolled Date, Cadence Status, Member Status, Last Follow-up, plus a per-row **Un-enroll** button (`cadence_unenroll_action_col.html`, disabled when `can_unenroll()` is false). Earlier runs stay visible.
 
-`CadenceEnrollView` (`CadenceEnrollForm`: a multi-select of eligible cadences, enrolled in one go with per-cadence success/error messages) and `CadenceUnenrollView` both require **edit access to the record** (`change_<model>`, or `change_own_<model>` + ownership) and take the record from the URL, never from posted data.
+`CadenceEnrollView` (`CadenceEnrollForm`: a multi-select of eligible cadences, enrolled in one go with per-cadence success/error messages) and `CadenceUnenrollView` take the record from the URL, never from posted data. Both need change access to the record through `views/enrollment.py` `can_change_record(user, model, record)`: a locked record (`is_record_locked`, e.g. a converted lead) is refused for everyone, otherwise `check_record_change_access` decides (global change permission, own permission on an owned or subordinate's record, or a per-record grant such as an opportunity team role). No cadence permission is needed.
+
+The tab itself (`CadenceRecordTabView._check_view_permission`) opens for anyone `check_record_access` allows for the record, the same rule as the record's other tabs (global view permission, own permission on an owned or subordinate's record, or a per-record grant). The per-row Un-enroll button is enabled only when the user can change the record and `can_unenroll()` is true (`unenroll_action_col` passes `can_unenroll` to `cadence_unenroll_action_col.html`).
 
 `register_feature("cadence", "cadence_models", auto_register_all=False)` — only models that opt in through `register_cadence_tab` are registered.
 
@@ -201,13 +203,28 @@ initialization behavior, reuse prefetched related managers, and validate with
 ## Cadence detail board (`views/detail.py`)
 
 - Header is a `CadenceDetailNavbar` (`HorillaNavView`, URL `cadence_detail_nav_view`): back arrow via `navbar_indication` (`get_cadence_previous_url`), **Edit** as primary button (`cadences.change_cadence`), **View Reports** as secondary, with space between the two buttons; search/filter/reload/view-type are off. The cadence description is the navbar description (default text as fallback).
+- The follow-up card shows the Due Date block only for tasks and calls.
 - 5 follow-up columns shown by default (was 4).
 - Add buttons: a standalone **"add another"** at the bottom of the follow-up 1 column (`show_standalone_add`); per-card `can_add_sibling` (`_flag_last_sibling_add`) shows "Add another follow-up here" only under the last card of a sibling group and while the parent has unused statuses; decisions use `_bucket_followups` / `_can_add_next_for_parent` (`_compute_can_add_to_bucket` removed). `branch_from` is passed to the create form only for cards with a parent.
 - Hovering a card highlights it and all its ancestors (`data-branch-from-id`, `cadence_detail.js`).
 
 ## Permissions
 
-`CadenceReportView`, `CadenceReportTabView` and `CadenceNavbar` require **`cadences.view_cadence`**; the report's task / call / email tabs use it too (previously `activity.view_activity`). A missing cadence in the report shows the 404 page.
+`CadenceReportView`, `CadenceReportTabView` and `CadenceNavbar` require **`cadences.view_cadence`**; the report's task / call / email tabs use it too and no longer check `activity.view_activity`. A missing cadence in the report shows the 404 page.
+
+Follow-ups have no permissions of their own (`CadenceFollowUp` is `@permission_exempt_model`) and follow the cadence:
+
+| Action | Permission |
+|--------|------------|
+| Add a follow-up (`CadenceFollowUpCreateView`, no `pk`) | `cadences.add_cadence` |
+| Edit a follow-up (`pk` in the URL) | `cadences.change_cadence` |
+| Delete a follow-up (`CadenceFollowUpDeleteView`) | `cadences.delete_cadence` |
+
+`CadenceFollowUpCreateView` works this out in its `permission_required` property. `CadenceFormView` has no decorator of its own, so the generic form check decides between add and change. The cadence list row actions need `cadences.change_cadence` and `cadences.delete_cadence`, and the **Is Active** switch (`Cadence.is_active_col`, `change_permission="cadences.change_cadence"`) is greyed out without change permission; `CadenceToggleView` returns a reload response when the user lacks it. On the detail board the add follow-up / add branch / add below / empty-state buttons need `add_cadence`, the card menu's Edit needs the page's update flag and its Delete needs `delete_cadence`; the menu is drawn when either item is shown.
+
+### Report counts (`views/cadence_report.py`)
+
+`get_report_queryset(user, model)` limits what the report counts. A superuser, or a user with the model's global view permission (`view_activity` for tasks and calls, `view_horillamail` for emails), gets every record. Anyone else gets only records owned by them or by a user from `get_allowed_user_ids` (subordinate roles): the model's `OWNER_FIELDS` for activities, `created_by` for models without owner fields such as mails. `get_cadence_activity_queryset`, `get_cadence_task_queryset`, `get_cadence_call_queryset` and `get_cadence_email_queryset` take the user and build on it, and the tab statistics and per-follow-up statistics and lists use it.
 
 ---
 
@@ -243,6 +260,7 @@ Do **not** list `company`, `created_at`, `updated_at`, `created_by`, `updated_by
 
 - **`field_order`**: `name`, `module`, `description`, `is_active`
 - **`keep_on_form`**: `("is_active",)`
+- **`module`** has no help text.
 - **Conditions**: `CadenceCondition` rows via `HorillaSingleFormView` (`field`, `operator`, `value`); **`clean()`** requires at least one complete condition row
 - **HTMX**: `module` reloads the form partial on change (GET merged into `initial`, not bound `data`)
 
@@ -253,11 +271,12 @@ Do **not** list `company`, `created_at`, `updated_at`, `created_by`, `updated_by
 - **Owner**: **Assign Task to Record Owner** right after Task Owner, **Assign Call to Record Owner** right after Call Owner (in `TYPE_FIELD_MAP`, so only for their type)
 - **`followup_type`**: a select of the built-ins and the delivery channels available to the company; a channel type shows `channel_template` and `channel_to` instead of the task/call/email fields
 - **HTMX**: `followup_type` / `do_this_unit` toggles unchanged
+- **Required fields**: the fields a type needs (`CadenceFollowUp.TYPE_REQUIRED_FIELDS`, e.g. subject, due days, status and priority for a task) are set `required` on the form, so they show the asterisk and Django's standard "This field is required." The owner fields (`RECORD_OWNER_FLAGS`) stay optional on the field because they are not needed when their "record owner" box is ticked; the model still checks them. `_update_errors` drops the model's error for a field that already has one, so a field shows one error.
 - **Labels**: "Do This Value" → **Wait for** (help text shown as an info icon), "Trigger Date + Days" → **Due Date (days after trigger)**, "Call Start + Days" → **Call Date (days after trigger)**, "After previous … is" → **When the previous … is**; help text added to Do This / Wait for / previous status / day fields.
 
 ### `CadenceEnrollForm`
 
-Non-model form on `CadenceEnrollment`: one `cadences` multi-select (select2) limited to `services.eligible_cadences(record)`; the record comes from `initial` / the session key `ENROLL_RECORD_SESSION_KEY`. `save()` returns `(enrolled_names, errors)`.
+Non-model form on `CadenceEnrollment`: one `cadences` multi-select (select2) limited to `services.eligible_cadences(record)`; the record comes from `initial` / the session key `ENROLL_RECORD_SESSION_KEY`. `save()` returns `(enrolled_names, errors)`. `user_can_use(user)` opens the dropdown to anyone who may change the record remembered in the session when the Enroll form opened (`can_change_record`), with no cadence permission needed.
 
 ---
 

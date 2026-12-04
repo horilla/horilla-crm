@@ -84,13 +84,15 @@
 
                     <p>
                         The form records the mailbox, what to create, who owns the record, which senders are accepted,
-                        and the keywords.
+                        and the keywords. <strong>Incoming Mail</strong>, <strong>Create As</strong>,
+                        <strong>Owner</strong> and <strong>Keywords</strong> are required. The fields appear in the
+                        order Incoming Mail, Create As, Keywords, Accept Emails From, Owner.
                     </p>
 
                     <h3 id="incoming-mail">1. Incoming Mail</h3>
                     <ul>
                         <li>Sets the inbox to monitor.</li>
-                        <li>Only emails received in the selected mailbox are processed.</li>
+                        <li>Only emails received in the selected mailbox are processed. It must be an active incoming mail configuration.</li>
                         <li>Several configurations can be set up for different mailboxes.</li>
                     </ul>
 
@@ -123,6 +125,7 @@
                         <li>Filters by sender address or domain.</li>
                         <li>When set, only matching senders create leads.</li>
                         <li>Left empty, all incoming emails are considered.</li>
+                        <li>Every entry must be a valid email address. Valid entries are lowercased and duplicates are dropped.</li>
                     </ul>
 
                     <h3 id="keywords">6. Keywords (mandatory)</h3>
@@ -130,6 +133,7 @@
                         <li>Defines the trigger words or phrases.</li>
                         <li>Only emails containing these keywords create leads.</li>
                         <li>Helps filter for high-intent or otherwise relevant enquiries.</li>
+                        <li>At least one keyword is needed. Blanks and duplicates are dropped, and each keyword can be up to 100 characters.</li>
                     </ul>
 
                     <h4 id="configuration-list-view">Configuration List View</h4>

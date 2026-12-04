@@ -14,13 +14,17 @@ See also: [Incoming mail / Inbox](../../horilla/contrib/mail/mail.md#incoming-ma
 
 | Field | Notes |
 |-------|-------|
-| `mail` | FK → `HorillaMailConfiguration` (`SET_NULL`) — which incoming mailbox this config watches. |
+| `mail` | FK → `HorillaMailConfiguration` (`SET_NULL`) — which incoming mailbox this config watches. Required in the form; must be an active `incoming` configuration. |
 | `create_as` | `CharField`, choices `"lead"` / `"contact"`, default `"lead"`. A simple either/or per config — **not** a combined "create both" mode. |
-| `accept_emails_from` | Comma-separated sender allow-list; blank = accept all senders. |
-| `lead_owner` | FK → user; becomes the owner of whichever record type is created (Lead's `lead_owner` or Contact's `contact_owner`). |
+| `accept_emails_from` | Comma-separated sender allow-list; blank = accept all senders. Every entry must be a valid email address; valid entries are lowercased and de-duplicated. |
+| `owner` (required in the form) | FK → user; becomes the owner of whichever record type is created (Lead's `lead_owner` or Contact's `contact_owner`). |
 | `apply_assignment_rule` | Boolean, default on. When the config creates a **Lead**, checked means assignment rules decide the owner and `lead_owner` is the fallback when nothing matches; unchecked always keeps `lead_owner`. Ignored for Contacts. |
-| `keywords` | Comma-separated; required. Email must contain at least one keyword in subject OR body to match. |
+| `keywords` | Comma-separated; required (at least one entry; blanks and duplicates dropped, each at most 100 characters). Email must contain at least one keyword in subject OR body to match. |
 | `last_fetched` | Bookkeeping timestamp for the fetch task. |
+
+### Form validation (`EmailToLeadForm`)
+
+Incoming Mail (`mail`), Create As, Owner and Keywords are required on the **form**; the model fields stay nullable, so no migration is involved. Required messages: "Select an incoming mail configuration." and "Select an owner for the created records.". `clean_keywords()`, `clean_accept_emails_from()` and `clean()` apply the rules in the table above. Field order: Incoming Mail, Create As, Keywords, Accept Emails From, Owner (then the "Assign using rules" checkbox drawn with Owner). The add-permission decorator on the form view was removed, so the form opens without `add` permission.
 
 ---
 

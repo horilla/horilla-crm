@@ -2,7 +2,7 @@
 
 ## What this module does
 
-Manages **ForecastTarget** records — per-user, per-period targets against a forecast type (e.g. revenue, deal count). The form asks **Set Target For** once: **User**, **Role**, or **Role Hierarchy**. A role target is one total split among the people in that role. The older "same" checkboxes and the role switch stay in the form as hidden state; the page does not show them.
+Manages **ForecastTarget** records — per-user, per-period targets against a forecast type (e.g. revenue, deal count). The form asks **Set Target For** once: **User**, **Role**, or **Role Hierarchy**. A role target is one total split among the people in that role. The role switch stays in the form as hidden state; the page does not show it. The old "Same Period / Forecast Type / Target for All" switches are gone, together with `ToggleConditionFieldsView` and its URL: the form asks for one period and one forecast type above the rows, and each row holds only a user and a target.
 
 ---
 
@@ -16,8 +16,7 @@ Manages **ForecastTarget** records — per-user, per-period targets against a fo
 | `ForecastTargetListView` | `HorillaListView` | Filtered and sortable target list |
 | `ForecastTargetFormView` | `HorillaSingleFormView` | Create/update. **Set Target For** chooses user rows or a role split. Overrides `form_fields` in `forecast_target_form.html` |
 | `ToggleRoleBasedView` | `View` | HTMX partial — filters user dropdown by selected role |
-| `ToggleConditionFieldsView` | `View` | HTMX partial — shows or hides conditional fields based on checkbox state |
-| `UpdateTargetHelpTextView` | `View` | HTMX partial — returns updated help text for target field based on `forecast_type` |
+| `UpdateTargetHelpTextView` | `View` | HTMX partial — returns help text for the target field based on `forecast_type`. No longer called by the form (the amount's help is a static help icon); the view and its URL remain |
 | `UpdateForecastTarget` | `HorillaSingleFormView` | Inline quick-update of a single target value |
 | `ForecastTargetDeleteView` | `HorillaSingleDeleteView` | Delete a forecast target |
 
@@ -37,29 +36,29 @@ The visible control is one `<select name="set_for">`:
 |-------|----------------|
 | `user` | One row per user. **+ Add More** adds a row. |
 | `role` | One total, divided across the users in the selected role (`is_whole_role`). |
-| `below` | The same total, divided across that role and the roles under it (`include_below`). |
+| `below` | One total, divided equally among the users of the **lowest** roles under (and including) the chosen role (`include_below`). A role above them shows the roles below it plus a share of its own, which starts at 0. |
 
-`forecastSetFor()` writes the hidden checkboxes (`is_role_based`, `is_whole_role`, `include_below`, and the "same" flags) and lets the form redraw. A manager can assign targets only to people in roles below their own, and can split only a role below them. Their own target comes from the manager above.
+`forecastSetFor()` writes the hidden checkboxes (`is_role_based`, `is_whole_role`, `include_below`) and lets the form redraw. A manager can assign targets only to people in roles below their own, and can split only a role below them. Their own target comes from the manager above.
 
-`save_whole_role()` writes one `ForecastTarget` per person in the split. Deleting one of those rows calls `ForecastTarget.get_delete_notice()`, and the generic delete modal shows how the role total will add up afterwards.
+Who may set targets for a user is decided by `get_assignable_target_user_ids()` (`forecast/utils.py`) from the **forecast target** permissions, never the opportunity ones: a superuser, a user with `forecast.view_forecasttarget`, or a user without `forecast.view_own_forecasttarget` (such as a settings admin) is unrestricted; a user holding only `view_own_forecasttarget` is limited to users in subordinate roles, never themselves.
 
-### "Same" checkbox column collapsing
+`build_whole_role_context()` builds the split. In `below` mode each node gets `is_leaf` (no role under it) and only leaf users receive an equal share. Changing a role's figure (a manual edit) gives that role an own share, divided among its users; the button then reads **Reset Split**. `save_whole_role()` writes one `ForecastTarget` per person in the split; in `below` mode a role above others only gets targets when it was given a share of its own (`share > 0`). Deleting one of those rows calls `ForecastTarget.get_delete_notice()`, and the generic delete modal shows how the role total will add up afterwards.
 
-The three checkboxes `is_period_same`, `is_target_same`, and `is_forecast_type_same` are still read on save. For a user target they are set together from **Set Target For** (period and type shared, amount per row). When one is on, that column is hidden and `process_row_data_before_create()` copies row 0 onto the other rows.
+### Shared period and forecast type
+
+`ForecastTargetFormView.condition_fields` is `["assigned_to", "target_amount"]`. The period and forecast type are asked once above the rows; `process_row_data_before_create()` checks the user, the target and the shared period and forecast type for each row and copies the shared values onto it.
 
 `ForecastTargetForm` (`Meta.exclude`) omits **`currency`** and **`current_amount`** — those values are derived from the forecast type / runtime totals rather than edited on the target form.
 
-```
-is_period_same=True  → all rows get the same period value from row 0
-is_target_same=True  → all rows get the same target value from row 0
-is_forecast_type_same=True → all rows get the same forecast type from row 0
-```
+### Defaults, required fields and errors
+
+- **Set Target** opens with the period and forecast type picked on the targets page (`default_period_id` / `default_forecast_type_id`, read from the `period` and `forecast_type` query params into a hidden `#forecast-defaults` holder). Each select, including those in **+ Add More** rows, is filled once when it first appears, so clearing one sticks. **+ Add More** rows are built by the view (`add_condition_row()`, called from `dispatch()`).
+- Set Target For, Role, Forecast Period, Forecast Type, the user and target of each row, and the Period, Forecast Type and Role Target of a role split show a required star. Role, Period and Forecast Type are required only while on screen, so a role target saves in role mode.
+- "This field is required." and the form's own field errors use the shared error box, and field errors show only after Save. Role, Period and Forecast Type have no "x" clear button (`data-allow-clear` stays `false`).
 
 ### Role-based user filtering
 
 `ToggleRoleBasedView` filters the `assigned_to` queryset to users belonging to a selected role. Called via HTMX when the role dropdown changes; returns a replacement `<select>` widget for the user field.
-
-`ToggleConditionFieldsView` does the same for a condition row's user column when working inside the bulk-create condition rows.
 
 ### Duplicate check
 
@@ -69,9 +68,13 @@ is_forecast_type_same=True → all rows get the same forecast type from row 0
 
 The number of open condition rows is tracked in `request.session["condition_row_count"]`. `ForecastTargetView` and `ForecastTargetFormView` read and write this key so the form can expand with the right number of rows on re-render.
 
-### Dynamic help text
+### Target help text
 
-`UpdateTargetHelpTextView` returns an HTML snippet with context-sensitive help for the target value field (e.g. currency symbol, unit label) based on the selected `forecast_type`. Called via HTMX when the forecast type dropdown changes.
+The target amount shows a help icon with fixed text; it no longer changes with the forecast type. `UpdateTargetHelpTextView` is still routed (`update_target_help_text`) but nothing in the form calls it.
+
+### Forecast type form
+
+`ForecastTypeFormView` (create and edit) has no view-level permission decorator. The form view derives the permission from the URL: adding needs the add permission (or add own), editing needs the change permission (or change own on an owned record); superusers are always allowed. The form lists `name`, `is_active`, `forecast_type`, `description`; **Active** follows the name, and forecast type and description span the full width.
 
 ### Empty states (`forecast_target_view.html`)
 
@@ -88,9 +91,9 @@ The forecast dashboard shell (`forecast_view.html`) uses the same `activate_comp
 
 ## Bulk creation flow
 
-1. User opens **Set Target**. `ForecastTargetFormView` renders **Set Target For** and, for a user target, one condition row.
+1. User opens **Set Target** (period and forecast type preselected from the page behind it). `ForecastTargetFormView` renders **Set Target For** and, for a user target, one condition row.
 2. **User** — add rows with **+ Add More**. Period and forecast type are shared; each row has its own user and amount.
-3. **Role** or **Role Hierarchy** — `build_whole_role_context()` lists the people and the share of the total. **+ Add More** stays hidden. Submit calls `save_whole_role()`.
+3. **Role** or **Role Hierarchy** — `build_whole_role_context()` lists the people (or, for the hierarchy, the roles) and the share of the total. **+ Add More** stays hidden. Submit calls `save_whole_role()`.
 4. A role change still goes through `ToggleRoleBasedView`, which narrows the user list.
 5. `check_duplicate_instance()` rejects a second target with the same `(assigned_to, period, forecast_type)`.
 

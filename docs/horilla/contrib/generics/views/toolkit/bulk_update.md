@@ -196,6 +196,8 @@ For each `(field_name, new_value)`:
 
 - truthy if value in `("true", "yes", "1")` (case-insensitive string)
 
+In the dialog (`partials/bulk_update_form.html`) the boolean select starts empty: it has a hidden blank option, the placeholder "Select <field>" and `data-allow-clear`, with Yes and No as the choices, so an untouched boolean (such as Is Primary) is skipped as an empty value and the field stays unchanged. The Enter and Select placeholders use the field's verbose name as it is (no lowercasing).
+
 ### `number` / `integer`
 
 - cast via `int(new_value)`

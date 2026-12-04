@@ -42,6 +42,14 @@ Reads request params:
 
 Builds form `instance=KanbanGroupBy(...)` so save targets current user+model+view type.
 
+On a GET (not a re-render after a submit) the form's `field_name` initial is the field the board is using now, from `_get_current_group_field`:
+
+1. the user's saved `KanbanGroupBy` field for that model and view type,
+2. else the registered view's default `group_by_field` (kanban or group-by registry by `view_type`),
+3. else the first allowed field.
+
+A saved or default field that is no longer allowed (hidden or excluded for the user) is skipped. After a failed submit the posted value is kept. The field is labelled "Field Name". Fields with `editable=False` are not offered (`KanbanGroupBy.get_model_groupby_fields` skips them).
+
 ### `get_context_data`
 
 Adds:

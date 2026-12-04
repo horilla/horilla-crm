@@ -83,6 +83,8 @@ When `condition_model` and `row_id` are present, this method:
 
 This keeps operator/value widgets in sync (e.g., changing to `between` swaps to two inputs).
 
+The operator select carries `data-placeholder="Select Operator"` and its blank option is marked `data-hide-in-list`, so the blank only shows as the closed-state placeholder (the same as `HorillaSelect`). The single-choice and boolean value selects built by this view do the same, with the placeholder "Select Value". `partials/field_select_empty.html` (the field dropdown returned by `GetModelFieldChoicesView`) also marks its blank option `data-hide-in-list`.
+
 ---
 
 ## Value widget rendering rules (`_get_value_widget_html`)

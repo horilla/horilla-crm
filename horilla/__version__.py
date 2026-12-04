@@ -2,13 +2,39 @@
 
 from django.utils.translation import gettext_lazy as _
 
-__version__ = "1.18.2"
+__version__ = "1.19.0"
 __module_name__ = _("Core System")
 __release_date__ = ""
 __description__ = _(
     "Core system providing authentication, configuration, utilities, and platform-level services."
 )
 __icon__ = "assets/icons/logo.png"
+
+__1_19_0__ = _(
+    "Permissions: every list, tab, link and settings page checks the "
+    "permission of what it manages. A record's tabs, notes, attachments, "
+    "related lists, mail, calls and cadences follow the record's own "
+    "access, including per-record grants, parent records and own-record "
+    "permissions. Roles and Permissions, About System, currencies, "
+    "holidays, shift hours, mail servers, integrations, theme, approvals, "
+    "reviews, workflow, scoring, forecast, dashboards and reports check "
+    "their own permissions and hide the controls a user cannot use. Leads "
+    "and Opportunities: one stage_type (open, won, lost) replaces is_final."
+    " The lead pipeline ends in a Closed dialog with company lost reasons, "
+    "and funnel charts count every record that reached a stage. Forms: one "
+    "dropdown with a placeholder and a clear button, a shared error box, "
+    "required stars, and errors under each field. The import wizard has a "
+    "field mapping list, skips bad rows and ends on a result page. Lists, "
+    "Kanban and card views open a record from anywhere on the row, and a "
+    "Kanban move no longer redraws the board. Custom fields gain a Boolean "
+    "type and Field Requirements. Bookings change status inline with a "
+    "cancel reason. The WhatsApp Bot Rule builder is rebuilt. Dashboards "
+    "and reports toggle favourites in place, and home tiles show only "
+    "records the user may view. Mail marks bounces. Login history and the "
+    "calendar use the user's date and time format. The timeline follows the"
+    " fiscal year. A Details tab adds locked fields through "
+    "get_non_editable_fields(), and the lead convert steps can be extended."
+)
 
 __1_18_2__ = _(
     "Home shows a short set of KPIs, charts and tables, each answering one "

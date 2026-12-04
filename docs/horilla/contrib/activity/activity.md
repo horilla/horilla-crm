@@ -74,20 +74,40 @@ Without `register_model_for_feature`, the four-layer permission system would not
 
 - **Meeting** — `is_online`, `meeting_provider`, `meeting_url` (generated on save), `meeting_host`, M2M `participants`, `external_participants` (JSON email list), `reminder`, FK `mail_template` (invitation override).
 - **Task** — `task_priority`, `due_datetime`, `recipient_email`.
-- **Log call** — `call_type`, `call_duration_display` / `call_duration_seconds` (computed in `clean()` and `save()` from `HH:MM:SS`), `call_purpose`, `notes`.
+- **Log call** — `call_type`, `call_duration_display` / `call_duration_seconds` (computed in `save()` from `HH:MM:SS`; the log call form no longer shows the duration), `call_purpose`, `notes`.
 - **Calendar sync** — `google_event_id` (indexed; excluded from user-facing forms).
 
 ### Indexes
 
 Composite-friendly indexes on `activity_type`, `created_at`, `status`, `start_datetime`, `due_datetime` for list dashboards and calendar views.
 
+### Validation (`clean()`)
+
+`Activity.clean()` holds the date rules once, for the model forms and for Edit Details (which calls the model's `clean()` before saving). `_date_errors()` rejects a start, end or due date in the past (by day only for an all-day activity that is not online), requires the end after the start, and skips a value unchanged from the saved row, so an overdue activity can still be edited; one minute of tolerance covers forms that post minutes only. `clean()` also requires an outgoing mail configuration when `mail_template` is set. The forms no longer copy these checks.
+
 ### URL helpers
 
-`get_detail_url`, `get_edit_url` (per-type named URLs), `get_activity_edit_url`, `get_delete_url` — used by generics, timeline rows, and mail templates.
+`get_detail_url`, `get_edit_url` (per-type named URLs), `get_activity_edit_url`, `get_delete_url` — used by generics, timeline rows, and mail templates. `get_start_date` and `get_end_date` return the real dates for all-day meetings and events, shown in the user's date format.
 
 ### List / inline UI
 
-- **`status_col`** / **`get_status_update_html`** — render partials via `render_template()` for inline status changes in list views.
+- **`status_col`** / **`get_status_update_html`** — render partials via `render_template()` for inline status changes in list views. The status dropdown is always rendered and is disabled (read-only) for a user without change access.
+- **`view_access_parent()`** returns `related_object`, and **`can_user_view(user)`** is the `owner_method` hook that decides whether the user may open the activity's detail page.
+
+---
+
+## Permissions (`methods.py`)
+
+Activities follow the record they are listed on, as the record's other tabs do.
+
+| Action | Rule |
+|--------|------|
+| Add | Needs the right to change the record the activity is for (global change, own permission on a record the user or a subordinate owns, or a per-record grant); no activity permission. An activity tied to no record needs `add_activity` or `add_own_activity`. `ActivityOwnerPermissionMixin.has_permission` reads the record from the address (`object_id`, `model_name`, `app_label`) or the posted `content_type` and `object_id`. The Add buttons on the Activity tab and Call Now follow the same rule |
+| Edit, status change | `can_change_activity(user, activity)`: the activity's own permission (`change_activity`, or `change_own_activity` on an activity the user owns or is assigned), or change access to the record it is listed on |
+| Delete | `can_delete_activity(user, activity)`: the same, but through a per-record grant it needs that grant's delete level (`check_child_delete_access(..., strict_grants=True)`) |
+| Open the detail page and tabs | `activity_view_required` (dispatch decorator): the activity's view permission, or the right to view the record it is listed on |
+
+`hide_unless_can_change_activity` and `hide_unless_can_delete_activity` are the `hidden_if` hooks of the Edit and Delete row actions. `ActivityStatusUpdateView` refuses the update with a message when `can_change_activity` is false. The activity tabs and the Email list on a record show every row of the record when access comes from the record itself, not only rows the user owns.
 
 ---
 
@@ -112,7 +132,7 @@ Shared **computed / system** fields (listed in `exclude` where relevant):
 |-------|--------|
 | `meeting_url` | Set on save when an online meeting is generated |
 | `external_participants` | Filled in `clean()` from `external_participants_email` POST key |
-| `call_duration_seconds` | Set in `LogCallForm.clean()` from `call_duration_display` |
+| `call_duration_seconds` | Set in `Activity.save()` from `call_duration_display` |
 | `google_event_id` | Google Calendar sync only; pull sync maps datetimes in `google_calendar/sync.py` (`end_dt = max(end_dt, start_dt)` guard) — see [../calendar/calendar.md](../calendar/calendar.md#google-calendar-sync-google_calendarsyncpy) |
 
 `__init__`, `clean()`, HTMX paths, and helper methods are unchanged from the prior implementation; only `field_order` and `Meta` were updated to match the Horilla 1.10 form pattern.
@@ -130,7 +150,8 @@ Named URL routes (for reference): `activity:meeting_create_form`, `activity:meet
 
 ### `MeetingsForm`
 
-- **`field_order`**: `object_id`, `content_type`, `title`, `subject`, `status`, `owner`, `start_datetime`, `end_datetime`, `participants`, `meeting_host`, `is_all_day`, `is_online`, `location`, `meeting_provider`, `reminder`, `mail_template`, `activity_type`.
+- **`field_order`**: `object_id`, `content_type`, `title`, `subject`, `status`, `owner`, `participants`, `meeting_host`, `start_datetime`, `end_datetime`, `is_all_day`, `is_online`, `location`, `meeting_provider`, `reminder`, `mail_template`, `activity_type`.
+- **Location** is optional (no in-person location check); **Meeting Provider** is removed from the form for in-person meetings and shown only for online ones. The Online Meeting toggle redraws the form without errors, and switching All Day keeps the values already entered, including the owner.
 - **`Meta.exclude`**: task/call/event-only fields plus `meeting_url`, `external_participants`, `google_event_id` (see `forms.py`).
 - **Extra field**: class-level `meeting_provider` `ChoiceField` (choices filled in `__init__` from connected Zoom / Google Meet / Teams). **Google Meet** is offered only when the user has a connected `GoogleCalendarConfig` **and** a `UserMeetingConfig(user, provider="google_meet")` row (enabled under My Settings → Meeting); the same gate applies in `ActivityCreateForm`.
 - **HTMX**: hardcoded `/activity/meeting-create-form/` and `/activity/meeting-update-form/<pk>/` paths on `is_all_day` / `is_online`; `is_online` POST uses `_toggle_field=is_online`.
@@ -138,9 +159,12 @@ Named URL routes (for reference): `activity:meeting_create_form`, `activity:meet
 
 ### `LogCallForm`
 
-- **`field_order`**: `object_id`, `content_type`, `subject`, `owner`, `call_purpose`, `call_type`, `call_duration_display`, `status`, `notes`, `activity_type`.
-- **`Meta.exclude`**: meeting/event/task schedule fields and system fields such as `call_duration_seconds`, `meeting_url`, `google_event_id`.
-- **`clean_call_duration_display`** / **`clean`**: `HH:MM:SS` validation; persists `call_duration_seconds`.
+- **`field_order`**: `object_id`, `content_type`, `subject`, `owner`, `call_purpose`, `call_type`, `status`, `notes`, `activity_type`.
+- **`Meta.exclude`**: meeting/event/task schedule fields and system fields such as `call_duration_display`, `call_duration_seconds`, `meeting_url`, `google_event_id`.
+
+### `TaskForm`
+
+Marks `title` as required in `__init__` (the model leaves it blank for other types). It has no `clean()` of its own; the due date is checked by `Activity.clean()`.
 
 ### `EventForm`
 
@@ -239,7 +263,7 @@ All four views extend **`HorillaSingleFormView`** with **`ActivityOwnerPermissio
 
 - **`@cached_property form_url`** — returns the create URL when no `pk` is present, the update URL otherwise (avoids re-computing on every render).
 - **Object linking** — `GET` params `object_id`, `model_name`, and `app_label` bind the activity to any registered CRM record (passed via `get_initial()`).
-- **Related-object choices** — `ActivityCreateForm.get_related_objects_queryset(user, model_class)` (and `get_select2_queryset` for `object_id`) limits the picker to records the user may view: the whole queryset with `view_<model>`, otherwise records owned by the user and their subordinates when they hold `view_own_<model>`. A model with no `OWNER_FIELDS` and no view permission returns an empty queryset. Superusers see every record. Notification templates can target Activity (`activity/registration.py` lists `notification_template`).
+- **Related-object choices** — `ActivityCreateForm.get_related_objects_queryset(user, model_class)` (and `get_select2_queryset` for `object_id`) limits the picker to records the user may change: the whole queryset with `change_<model>`, otherwise records owned by the user and their subordinates with `change_own_<model>`, plus records that grant change access (such as a team role). Superusers see every record, and the content type list offers only models the user may change. The record an activity is already saved against stays selectable on edit (`_saved_related_pk`, `_saved_related_pk_for_request`) so a save never drops the link, and `user_can_use` lets the pickers open for a user who may change the edited activity only through its record. Notification templates can target Activity (`activity/registration.py` lists `notification_template`).
 - **HTMX close + tab reload** — `form_valid()` returns a script that reloads the matching activity tab pane (`tab-calls`, `tab-events`, `tab-meetings`, …) via the shared list mixin / `get_main_url()` and calls `closeModal()`. See [Activity tab navigation](#activity-tab-navigation).
 
 ### `CallCreateForm` (`views/create_view/call.py`)
@@ -248,7 +272,6 @@ All four views extend **`HorillaSingleFormView`** with **`ActivityOwnerPermissio
 |-----------|-------|
 | Form | `LogCallForm` |
 | Named URLs | `activity:call_create_form` / `activity:call_update_form` |
-| Create default | `call_duration_display` initialised to `"00:00:00"` in `get_initial()` |
 | HTMX trigger | Reloads `tab-calls` and closes modal on save |
 
 > **Tab IDs:** After create/delete/bulk, navigation targets the activity tab pane ids (`tab-calls`, `tab-meetings`, …) via the shared list mixin — not legacy `#CallsTab` / `#MeetingsTab` button ids alone. See [Activity tab navigation](#activity-tab-navigation) below.
@@ -318,6 +341,10 @@ Tab pane ids used in `activity_tab.html` / create views:
 | `task` | `tab-tasks` |
 | `event` | `tab-events` |
 | email | email tab pane (see template) |
+
+### Status update
+
+`ActivityStatusUpdateView` checks `can_change_activity`, then answers with the refreshed status cell (`activity.status_col()`) plus a script that shows the message "Status changed from `<old>` to `<new>`." (display labels). The list is not reloaded.
 
 ### `EmailListView.owner_filtration`
 

@@ -8,11 +8,18 @@ application registry and UI.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.14"
+__version__ = "1.11.15"
 __module_name__ = "Calendar"
 __release_date__ = ""
 __description__ = _("Module for managing calendar events and schedules.")
 __icon__ = "assets/icons/calendar-red.svg"
+
+__1_11_15__ = _(
+    "The calendar shows dates and times in the user's own format. Anyone "
+    "can mark themselves unavailable, and the Team members picker opens for"
+    " anyone who can view activities. The browser no longer restores the "
+    "integration switches to an old state."
+)
 
 __1_11_14__ = _(
     "A product tour walks through the calendar. The side panel keeps a fixed "

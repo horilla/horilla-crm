@@ -335,6 +335,7 @@ Per-field validation for condition forms (when condition model exists):
 - validates `ModelChoiceField` selections against fresh queryset (`form._get_fresh_queryset(...)`)
 - validates `ChoiceField` values against current valid choices list
 - adds form errors for invalid choices instead of raising
+- adds a form error when a row has a field but no operator ("Operator is required when a field is selected.") and the reverse, a row with an operator or value but no field ("Field is required when an operator or value is given."); a fully empty row is still ignored
 - requires a value when field and operator are set, except for value-less operators (`isnull`, `isnotnull`, `is_empty`, `is_not_empty`, `today`, `yesterday`, `this_week`, `this_month`, `this_year`, `this_fiscal_period`, `this_fiscal_quarter`, `this_fiscal_year`)
 
 This protects against stale/tampered select values.

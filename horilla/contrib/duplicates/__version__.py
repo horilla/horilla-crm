@@ -3,13 +3,21 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.15"
+__version__ = "1.11.16"
 __module_name__ = "Duplicate Control"
 __release_date__ = ""
 __description__ = _(
     "Module for detecting potential duplicate records and supporting merge workflows."
 )
 __icon__ = "duplicates/assets/icons/clone.svg"
+
+__1_11_16__ = _(
+    "A merge needs change access to every record and is blocked on locked "
+    "records. The Potential Duplicates tab opens for anyone who can view "
+    "the record. Editing a matching rule shows the same field list as "
+    "adding one, with the alert message and matching criteria marked as "
+    "required. The duplicate rule screens check the right permissions."
+)
 
 __1_11_15__ = _(
     "Hide additional info and company from the merge compare and summary, "

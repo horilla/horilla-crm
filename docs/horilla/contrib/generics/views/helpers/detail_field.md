@@ -220,7 +220,7 @@ The selector modal:
 
 - posts to `save_detail_fields`,
 - keeps hidden ordered inputs for selected header/details fields,
-- supports moving fields between available/visible columns and reordering,
+- supports moving fields between available/visible columns and reordering by drag and drop (SortableJS, `initDetailSelectorSortable()` in `static/assets/js/global.js`; initialised again after htmx swaps). Items are plain rows with a grip icon, not links with arrow and move up/down buttons; the hidden inputs and the placeholder row are kept in sync as items move,
 - has reset button posting to `reset_detail_fields`.
 
 Response scripts close modal and trigger page content reload.

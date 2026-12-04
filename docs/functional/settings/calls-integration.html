@@ -84,7 +84,16 @@
                         >Provider</strong>, <strong>Status</strong>, <strong>Default Caller ID</strong> and <strong
                         >Actions</strong>. Status can be Active, Inactive or Testing. Actions are test connection, edit
                         and delete. <strong>Setup Guide</strong> opens the provider setup notes. <strong>Add</strong>
-                        opens <strong>Create Call Provider</strong>.
+                        opens <strong>Create Call Provider</strong>. A new provider needs its auth token / API secret
+                        (the Mock provider has none); when editing, a blank secret keeps the stored one.
+                    </p>
+                    <p>
+                        The settings page and its tabs need the change permission on call integration settings. The
+                        <strong>Providers</strong> tab is listed only for users who can view providers. Test
+                        connection, edit and delete show by their own provider permissions, <strong>Add</strong> shows
+                        only to users who can add providers, and users who cannot change providers see the status as
+                        text instead of a dropdown. The Specific Roles and Specific Users forms need at least one role
+                        or user (“Select at least one role.” / “Select at least one user.”).
                     </p>
                     <figure>
                         <img

@@ -98,7 +98,7 @@ Generator checks permissions per model:
 - `view_<model>`
 - `view_own_<model>`
 If user has only `view_own`:
-- queryset is filtered by `OWNER_FIELDS` when model defines it
+- `get_queryset()` keeps only the primary keys returned by `get_viewable_queryset(user, model)`, the rule of the list views: with `view_<model>` every record of the company; with only `view_own_<model>` the user's own records, those of users under them in the role hierarchy, and records shared with them
 - company scoping applied when model has `company` and user company exists
 So components only show data the user is allowed to view.
 ---
@@ -191,7 +191,7 @@ auto_import_modules = ["registration", "signals", "menu", "dashboard"]
 - Set `"include_kpi": True`.
 - **No data visible**
 - Check user has `view_*` or `view_own_*` permissions.
-- Check `OWNER_FIELDS` is correct if relying on own-view permissions.
+- Check `OWNER_FIELDS` is correct if relying on own-view permissions (it drives `get_viewable_queryset`).
 - **Chart/table function errors hidden**
 - Generator catches exceptions and logs warnings; check server logs.
 - **Wrong date filtering**

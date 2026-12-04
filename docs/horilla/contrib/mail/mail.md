@@ -48,6 +48,8 @@ Models that expose themselves under **`mail_template_models`** can be selected w
 ### `HorillaMail`
 
 - One row per send attempt: headers, body snapshot, status, FK to template used, link to triggering user/company.
+- `mail_status` includes `bounced`. **Sent By** (`send_by`) is recorded when sending starts (the logged-in user, or `created_by` when there is no request), so bounced and failed mails show it too. **Sent At** (`sent_at`) is set on delivered, bounced and failed mails (for failed ones it is the time of the attempt). `subject` is filled from the rendered subject when the mail came from a template.
+- See [Bounce handling](#bounce-handling) below.
 - **`rendered_subject`** / **`rendered_body`** — HTML/text snapshot of the template (or compose body) **persisted at send time**, so later preview of a sent message does not re-render against live template context (avoids stale or privileged context leaks).
 
 ### `HorillaMailAttachment`
@@ -59,6 +61,7 @@ Models that expose themselves under **`mail_template_models`** can be selected w
 ### `HorillaMailTemplate`
 
 - Named template with HTML body; referenced by **Automations**, **Cadences**, and manual compose UIs.
+- `title` is unique per company. `unique_error_message()` returns "A mail template with this title already exists in this company." for the `title` + `company` check, and `MailTemplateCreateUpdateView` adds save-time `ValidationError`s to the form (field errors by field, others as non-field errors) so the shared error box shows them.
 - Supports the generic **"+ Add" dynamic create** popup (e.g. from the automation form). `dynamic_create_field_tools` adds **Insert Fields** (driven by `#id_content_type`) and a **Preview** button (`mail:mail_template_preview_view`, posting `#id_body, #id_subject`) beside `body`.
 
 ### `IncomingMail` and `DeletedIncomingMessageId`
@@ -91,6 +94,8 @@ See [Incoming mail / Inbox](#incoming-mail--inbox-incomingmail-actionspy-fetch_h
 Each configuration form declares a class-level **`password`** or **`outlook_client_secret`** `CharField` override. **`__init__`** required-field logic is unchanged.
 
 **`HorillaMailConfigurationForm.clean`** rejects Use TLS and Use SSL both set to Yes. Display Name stays hidden while Dynamic Display Name is off. The outgoing backend (`HorillaDefaultMailBackend`) uses the triggering user's name as the sender only when Dynamic Display Name is off.
+
+The compose, schedule, test mail and inbox action confirm templates, and the mail preview error, show their field and form errors with the shared `{% error_box %}` tag. The mail template form (`mail_template_form.html`) marks Title and Template Body as required (`*`) and shows field and form errors with the shared `{% error_box %}`.
 
 ### Other
 
@@ -167,9 +172,24 @@ Settings menu: **Mail** section now has **Outbox** (renamed from "Mail History" 
 ### Fetch task notes (`tasks.py`)
 
 - `fetch_from_imap` / `fetch_from_outlook`: open the mailbox connection, list candidate messages, and isolate each message's processing in its own try/except so one malformed message can't abort the whole mailbox's run; IMAP connections are released via `try`/`finally` regardless of outcome.
+- The subject, sender name and Cc are decoded from RFC 2047 text (`_decode_mime_header`) when fetched.
+- Bounce notices (`mailer-daemon` / `postmaster` senders or `multipart/report`) are used to mark the matching outbox mail as Bounced and are then skipped, so they are not saved in the Inbox (see [Bounce handling](#bounce-handling)).
 - CC recipients are captured and stored (`IncomingMail.cc`); inline `cid:` image references in HTML bodies are rewritten post-save to the real attachment URLs (`_resolve_inline_cid_images`).
 - Non-UTF-8 charsets are handled explicitly when decoding MIME parts (`_decode_part_payload`) rather than assuming UTF-8.
 - `use_ssl`/`use_tls` are read from the mailbox's own `HorillaMailConfiguration` fields rather than hardcoded.
+
+---
+
+## Bounce handling
+
+A mail goes to `bounced` in four ways:
+
+1. `services.py` `_find_undeliverable`: the recipient's domain has no MX/A record (checked before sending).
+2. `services.py` `_mailbox_rejection(address, from_email)`: before sending, the recipient's own mail server is asked with `RCPT TO` (nothing is sent). A permanent rejection (550, 551, 553 or 554) marks the mail bounced with the server's reply. An unreachable server or blocked port 25 returns `""`, so sending is never held up.
+3. `smtplib.SMTPRecipientsRefused` while sending.
+4. A Delivery Status Notification read later: `tasks.py` `_failed_recipients_from_bounce(msg)` returns the failed recipients and reason for permanent failures (`Action: failed`, or `X-Failed-Recipients` on a plain bounce that is not a delay notice). `_mark_mails_bounced_from_dsn(msg)` matches each address to the latest mail in `sent`, `delivered` or `opened` status sent in the last 7 days (`to` contains the address) and sets `bounced`, `bounced_at` and the server's reason in `mail_status_message`.
+
+`process_email_message` calls `_mark_mails_bounced_from_dsn` on each fetched message, then skips it when `_is_bounce_notification` is true. The Celery task `check_mail_bounces` (`celery_schedules.py` entry `check-mail-bounces-every-minute`, every minute) scans the inbox of every active incoming `type="mail"` configuration (IMAP, read-only) for `mailer-daemon` and `postmaster` messages from the last 3 days, independent of the inbox fetch and of any Lead/Contact hook. It returns `{"checked": 0}` without connecting unless a mail was sent, delivered or opened in the last 3 days.
 
 ---
 
@@ -200,6 +220,12 @@ Model fields involved: `HorillaMail.tracking_uid` (UUID, set on create), `opened
 
 ---
 
+## Mail servers list (`views/server_actions.py`)
+
+`MAIL_SERVER_ACTIONS` is a list of row actions (`actions`, not a rendered `action_method`) shared by the incoming and outgoing server lists, so the list hides the Actions column when no row has a button the user may use. Refresh Token and Login (Outlook only, hidden on other types via `hidden_if`) and Send Test Mail (hidden unless `mail_channel == "outgoing"`) need `mail.view_horillamailconfiguration`. Edit and Delete are shown disabled (`disabled_if`, `keep_disabled`) when the user lacks `change_horillamailconfiguration` / `delete_horillamailconfiguration`. `HorillaMailConfiguration` provides `get_test_email_url()`, `get_outlook_refresh_url()` and `get_outlook_login_url()` for the buttons. The server-type selection and new-server button use `mail.add_horillamailconfiguration`.
+
+---
+
 ## Mail templates list & preview
 
 ### `MailTemplateListView`
@@ -207,6 +233,14 @@ Model fields involved: `HorillaMail.tracking_uid` (UUID, set on create), `opened
 - Gated by **`mail.view_horillamailtemplate`**.
 - Title column `col_attrs` load the detail modal only when the user has that view permission (pointer/HX attrs omitted otherwise).
 - Row actions use the correct permission codenames (`change_horillamailtemplate`, `delete_horillamailtemplate`).
+
+### `MailTemplateCreateUpdateView`
+
+The decorator lets in a user with `mail.add_horillamailtemplate` or `mail.change_horillamailtemplate`. `dispatch()` then requires `change` when a `pk` is in the URL and `add` otherwise, and returns `403.html` as a modal when the fitting permission is missing. A user with only the change permission can edit templates.
+
+### Record-linked mail access (`views/core/access.py`)
+
+`record_or_mail_permission_required(perms)` is a `dispatch` decorator used by the schedule (`add_horillamail` / `add_own_horillamail`), add/remove recipient (`change_horillamail` / `change_own_horillamail`), recipient suggestion and draft preview (`view_horillamail` / `view_own_horillamail`) views and the template preview, content, select and save-as views. It allows a superuser, anyone who may change the record the mail is linked to (`check_record_change_access`), or anyone with one of the given mail model permissions; otherwise it renders `403.html` (403). The record comes from `model_name` + `object_id` in the request, or from the draft's `content_type` / `object_id` for a `pk`. A user who can change a lead, contact or opportunity can therefore send, schedule and template mail from its Email tab without mail permissions. Mail not linked to a record still needs the mail model permissions. The template views accept `mail.view_horillamailtemplate`.
 
 ### Preview (`views/core/preview_draft.py`)
 
@@ -227,6 +261,12 @@ Model fields involved: `HorillaMail.tracking_uid` (UUID, set on create), `opened
 5. Admin configures an **incoming** mailbox → `fetch_emails_to_incoming_mail` (Celery, every minute) persists each new message as `IncomingMail`; any registered fetch hook (e.g. `leads`' `EmailToLeadConfig`) additionally applies its own filters and auto-creates a Lead or Contact per its `create_as` setting.
 6. A user opens **Inbox**, reviews a fetched message, and clicks **Add as Contact** / **Add as Lead** on a row — same underlying create/dedup helpers as the automatic pipeline, just triggered interactively via `InboxRunActionView`.
 7. A user deletes a message from the Inbox → hard-deleted immediately; a small `DeletedIncomingMessageId` tombstone (pruned after `TOMBSTONE_RELEVANCE_WINDOW`) stops it from being silently refetched on the next poll.
+
+---
+
+## Outbox ordering
+
+`MailHistoryListView` orders by `Coalesce(sent_at, scheduled_at, created_at)` descending, then `-created_at`, so scheduled and draft mails without a sent time do not sink to the bottom.
 
 ---
 

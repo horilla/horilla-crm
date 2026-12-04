@@ -78,11 +78,21 @@ Both rule forms use **`HorillaModelForm`** with **`fields = "__all__"`** and exp
 - **`field_order`**: `name`, `content_type`, `description`
 - **Conditions**: `MatchingRuleCriteria` — `field_name`, `matching_method`, `match_blank_fields` (dynamic choices in **`__init__`**)
 - **`clean()`**: requires at least one valid criterion row; no duplicate `field_name` across rows
+- Field choices (add and edit) come from `get_condition_model_fields`, so editing a rule offers the same field list as adding one. The Matching Criteria title shows a red asterisk.
 
 ### `DuplicateRuleForm`
 
 - **`field_order`**: `name`, `content_type`, `description`, `matching_rule`, `action_on_create`, `action_on_edit`, `alert_title`, `alert_message`, `show_duplicate_records`
 - **`__init__`**: HTMX on `content_type` filters `matching_rule` queryset; **`clean()`** enforces matching rule / content type alignment
+- **Alert messages**: with `use_separate_alert_messages` on, the Create and Edit alert messages show a red asterisk (`alert-msg-star`) and `clean()` requires both (`SEPARATE_MESSAGE_FIELDS`); with it off, the single `alert_message` is required and the asterisks are hidden. The checkbox toggles the asterisks and the required state in the browser.
+
+---
+
+## Permissions
+
+- **Merge** (`views/merge/merge_flow.py`): `lacks_merge_access(user, *records)` is true when the user may not change every record involved, by the edit rule (global change, own permission on a record the user or a subordinate owns, or a per-record grant). `MergeDuplicatesCompareView`, `MergeDuplicatesSummaryView` and `MergeDuplicatesView` check the master and every selected duplicate and show `NO_MERGE_PERMISSION_MESSAGE` ("You don't have permission to merge these records.").
+- **Potential Duplicates tab** (`views/merge/potential.py`): `PotentialDuplicatesTabView` opens for anyone who may view the record (`check_record_access`, else a 403 page). For a user who can view but not change the record, or for a locked record, bulk select and the merge actions are hidden.
+- **Rule screens**: the Is Active switch of the duplicate rule list uses `duplicates.change_duplicaterule` as its change permission, and `MatchingRuleCriteriaFieldChoicesView` requires `duplicates.add_duplicaterule` or `duplicates.change_duplicaterule`.
 
 ---
 

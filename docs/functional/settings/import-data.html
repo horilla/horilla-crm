@@ -103,7 +103,13 @@
                     </figure>
 
                     <h3 id="map-fields">1.4 Map fields</h3>
-                    <p><strong>Purpose:</strong> match the columns in the file to CRM fields.</p>
+                    <p>
+                        <strong>Purpose:</strong> match the columns in the file to CRM fields. The step shows a list of
+                        fields; click a field to open its card on the side. The card asks “Which column in your file
+                        has the …?”, shows an <strong>Example from File</strong> and has a
+                        <strong>Fallback Value</strong>, used when the file has nothing for the field (the cell is
+                        empty, a value has no match, or no column is selected).
+                    </p>
                     <div class="table-wrap">
                         <table>
                             <thead>
@@ -114,24 +120,21 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Model Field</td>
+                                    <td>Field</td>
                                     <td>Name of the CRM field.</td>
                                 </tr>
                                 <tr>
-                                    <td>File Header</td>
+                                    <td>Mapped File Column</td>
                                     <td>Matching column in the uploaded file.</td>
                                 </tr>
                                 <tr>
-                                    <td>Default Value</td>
-                                    <td>Fallback used for fields that are not mapped.</td>
-                                </tr>
-                                <tr>
-                                    <td>Sample Data</td>
-                                    <td>Preview of the data taken from the file.</td>
-                                </tr>
-                                <tr>
                                     <td>Status</td>
-                                    <td>Mapping progress for the field.</td>
+                                    <td>
+                                        Mapping progress for the field: <strong>Auto Mapped</strong>,
+                                        <strong>Mapped</strong>, <strong>Not Mapped</strong>,
+                                        <strong>Using Fallback</strong>, <strong>Mapped + Fallback</strong> or
+                                        <strong>Check values</strong>.
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -139,7 +142,15 @@
                     <ul>
                         <li>Fields marked with <code>*</code> are required.</li>
                         <li>Fields whose names match are mapped automatically.</li>
-                        <li>Fields shown as <strong>Not Mapped</strong> need manual mapping or a default value.</li>
+                        <li>Fields shown as <strong>Not Mapped</strong> need manual mapping or a fallback value.</li>
+                        <li>
+                            Text fields are accepted as they are, even when a column looks like numbers, dates or
+                            emails. Number, date, email, URL, yes/no, relation and required fields are still checked.
+                        </li>
+                        <li>
+                            If a number in the file cannot be read, the fallback value is used. The row fails only
+                            when no fallback is set or the fallback is not a number.
+                        </li>
                     </ul>
                     <h4 id="value-mapping">Value mapping for choice and relation fields</h4>
                     <ul>
@@ -150,10 +161,14 @@
                         <li>The unique values found in the file are listed, each to be mapped to a CRM option.</li>
                         <li>Values whose names match are mapped automatically.</li>
                         <li>
-                            Values left unmapped can be assigned manually or allowed to fall back to the default value.
+                            Values left unmapped can be assigned manually or allowed to fall back to the fallback value.
                         </li>
                     </ul>
-                    <p>Click <strong>Next</strong> once all required fields are mapped.</p>
+                    <p>
+                        Click <strong>Next</strong> once all required fields are mapped. If the check finds errors,
+                        <strong>Skip Errors &amp; Continue</strong> appears next to <strong>Next</strong>: rows with
+                        those errors are skipped when the import runs and are listed in the error file.
+                    </p>
                     <figure>
                         <img
                             src="../assets/shots/import-map.png"
@@ -175,25 +190,25 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Create New Records</td>
+                                    <td>Create new records</td>
                                     <td>Adds every row as a new record.</td>
                                 </tr>
                                 <tr>
-                                    <td>Update Existing</td>
+                                    <td>Update existing records</td>
                                     <td>Updates records that already exist.</td>
                                 </tr>
                                 <tr>
-                                    <td>Create New and Update Existing</td>
-                                    <td>Does both.</td>
+                                    <td>Create and update</td>
+                                    <td>Updates records that match, and creates new ones for the rest.</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                     <p>
-                        <strong>Record Match By</strong> sets the field used to match records when updating or
-                        combining; the options are <strong>Email</strong>, <strong>Company Name</strong>, <strong>Phone
-                            Number</strong> and <strong>Unique Identifier</strong>. Click <strong>Next</strong> to
-                        continue.
+                        When updating, <strong>How should existing records be found?</strong> is required. Pick the
+                        fields that identify a record, such as Email; a row updates an existing record when these
+                        fields have the same values. Rows with no match are skipped when only updating. Click
+                        <strong>Next</strong> to continue.
                     </p>
                     <figure>
                         <img
@@ -211,7 +226,7 @@
                             The chosen <strong>Module</strong>, the uploaded <strong>File Name</strong> and the selected
                             <strong>Import Action</strong>.
                         </li>
-                        <li>Counts of <strong>Mapped</strong> and <strong>Unmapped</strong> fields.</li>
+                        <li>The number of fields mapped. Use <strong>Edit</strong> to go back and change a step.</li>
                     </ul>
                     <p>Click <strong>Import</strong> to start.</p>
                     <figure>
@@ -226,13 +241,27 @@
                     <h3 id="import-completion">1.7 Import completion</h3>
                     <p><strong>Purpose:</strong> report the results once the import has run.</p>
                     <ul>
-                        <li><strong>Import Statistics:</strong> Records Created, Records Updated and Errors.</li>
-                        <li><strong>Processing Summary:</strong> total rows processed and the success rate.</li>
+                        <li>
+                            A heading that says <strong>Import completed successfully</strong>,
+                            <strong>Import completed with some errors</strong> or
+                            <strong>No records were imported</strong>.
+                        </li>
+                        <li>Counts of <strong>Records Created</strong>, <strong>Records Updated</strong> and <strong>Errors</strong>, with <strong>Rows imported</strong> out of the total.</li>
+                        <li>
+                            <strong>Errors encountered</strong>: the first few errors, each cut short. The full text is
+                            in the error report, which you can download with <strong>Download Error Report</strong>.
+                        </li>
+                        <li><strong>Import details</strong>: file, module, import action, who imported and when.</li>
                     </ul>
                     <p>
-                        From here you can click <strong>Import More Data</strong> to start another import, visit the
-                        related module to review the imported records, or check <strong>Import History</strong> for the
-                        logs.
+                        One bad row no longer fails the whole import: if the bulk save fails, rows are saved one by
+                        one and only the failing rows are skipped and listed as “Database error”. A file with no data
+                        rows is rejected at upload, and an import that reads zero rows is recorded as failed.
+                    </p>
+                    <p>
+                        Under <strong>What next?</strong> you can click <strong>Import More Data</strong> to start
+                        another import, open the module to review the imported records, or click
+                        <strong>View Import History</strong> for the logs.
                     </p>
                     <figure>
                         <img

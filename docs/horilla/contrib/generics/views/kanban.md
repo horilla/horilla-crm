@@ -27,6 +27,8 @@ It provides:
 |-----------|---------|---------|
 | `group_by_field` | `None` | Fallback group field if user has no saved setting. |
 | `paginate_by` | `30` | Items per column page. |
+| `group_expand_fields` | `()` | Foreign-key group fields (for example `lead_status`, `stage`) that always list every related record as a column. |
+| `MAX_EMPTY_COLUMNS_RELATED` | `100` | Above this many related records, a foreign-key grouping lists only the records that have cards (unless the field is in `group_expand_fields`). |
 | `filterset_module` | `filters` | Filter module convention used by list base class. |
 | `kanban_attrs` | `None` | Per-card HTMX attrs (often includes `{get_detail_url}` patterns). |
 | `height_kanban` | `None` | Optional board height class/style passed to template. |
@@ -63,7 +65,9 @@ This allows one generic update endpoint to work across many model-specific kanba
 - user has `change_own_<model>` and matches any model `OWNER_FIELDS` FK value, or
 - user has `change_own_<model>` and `user_has_granted_access(item, user, "change")` returns `True` — the per-instance [granted-access hook](list.md#granted-access-per-model-opt-in-beyond-owner_fields) (e.g. an `Opportunity` team member with sufficient `opportunity_access`), checked after the `OWNER_FIELDS` loop fails to match.
 
-If not allowed, move/update endpoints return a reload script with an error message.
+If not allowed, the move endpoint queues an error message and returns `_kanban_rejected_response()` (see below). The column-order endpoint returns a reload script.
+
+Cards open their record when clicked anywhere on the card (the click is handled in the board's JS, not by a link on the title).
 
 ---
 
@@ -93,10 +97,14 @@ Flow:
    - **Choice**: accepts raw choice key or label (label reverse-mapped),
    - **ForeignKey**: accepts related pk or `"none"` for nullable; type checks use **`horilla.db.models.ForeignKey`** where needed.
 6. Save item.
-7. Rebuild query params from POST (excluding control fields/CSRF), assign to `view.request.GET`.
-8. Recompute `view.object_list = view.get_queryset()` (important: preserves all list filters/search).
-9. Render `partials/kanban_blocks.html` — **unless** the registered view overrides `update_kanban_item()` (see Activity kanban below).
-10. Set `HX-Push-Url` to `main_url` + reconstructed query string.
+7. Queue a success message such as "Lead Status changed from New to Qualified." (`"%(field)s changed from %(old)s to %(new)s."`, choice values shown by label, an empty value as "None").
+8. Return only the message markup (`<div class="message" data-level=... data-message=...>`) with `HX-Retarget: #messages-container` and `HX-Reswap: innerHTML`. The board is **not** re-rendered: the card was already moved in the browser and `global.js` updates both column counts (`adjustKanbanColumnCount`). The global `afterSwap` handler shows the toast.
+
+A registered view that overrides `update_kanban_item()` (see Activity kanban below) is called instead of this flow.
+
+#### Refused moves (`_kanban_rejected_response`)
+
+When the user may not modify the item, or the item's company differs from the target column's company (foreign-key columns), the error is queued and `_kanban_rejected_response(request)` returns the message markup with `HX-Trigger: kanbanMoveRejected` plus the same retarget/reswap headers. `global.js` remembers the last move (`lastKanbanMove`) and, on that event, puts the card back in its old column and restores both counts. The page is not reloaded.
 
 ### Activity kanban override
 
@@ -114,10 +122,9 @@ Works only when:
 Flow:
 
 1. Parse `column_order` JSON list.
-2. Use `transaction.atomic()` with temporary offset (`max(order)+1000`) to avoid unique order collisions. In `kanban.py`: `from horilla.db import transaction` under `# First party imports (Horilla)`; `IntegrityError` stays `from django.db` in the Django block.
-3. Assign temporary order, then compact to 0..N in requested order.
-4. Recompute queryset/context and render `partials/kanban_blocks.html`.
-5. Return with `HX-Push-Url`.
+2. The user needs `change_<related model>` on the stage model, otherwise an error message and a reload script are returned. Use `transaction.atomic()` with temporary offset (`max(order)+1000`) to avoid unique order collisions. In `kanban.py`: `from horilla.db import transaction` under `# First party imports (Horilla)`; `IntegrityError` stays `from django.db` in the Django block.
+3. Assign temporary order, then compact to 1..N in requested order.
+4. Return only the message "Stage order updated successfully." (same retarget/reswap headers as a card move); the board is not re-rendered and `HX-Push-Url` is not set.
 
 Returns 400 for invalid shape or unsupported field type, 500 for server errors.
 
@@ -158,7 +165,7 @@ Main responsibilities:
 Always includes:
 
 - `group_by_field`, `group_by_label`
-- `allow_column_reorder` (FK with related `order`)
+- `allow_column_reorder` (FK with related `order`, and the user has `change_<related model>`; the drag handles are hidden otherwise)
 - `class_name`, `kanban_attrs`, `height_kanban`
 - `app_label`, `apps_label`, `model_name`
 
@@ -167,6 +174,8 @@ Always includes:
 - **Choice fields**: columns follow declared choice order; unknown DB values become `Unknown (...)` columns.
 - **ForeignKey fields**:
   - column order by related model `order` when present else `pk`,
+  - related records are limited to the active company when "all companies" is off and the related model has a `company` field (so grouping by a user field such as the lead owner lists only that company's users),
+  - when the related model has more than `MAX_EMPTY_COLUMNS_RELATED` records and the field is not in `group_expand_fields`, only records that have cards get a column,
   - nullable FK can include `"None"` column,
   - optional related `color` field is used for column color; default hex `#f39022` maps to `"primary-600"`,
   - **bulk counts**: one `GROUP BY` / annotate over the filtered queryset (plus a null count when needed) instead of a `COUNT(*)` per column,
@@ -180,7 +189,7 @@ Generics stay domain-agnostic. For FK grouping, each entry in `grouped_items` / 
 |-----|---------|
 | `related_obj` | Related stage/status (or other FK) instance for that column, or `None` |
 
-Subclasses (e.g. CRM leads) may read attributes on `related_obj` **without re-querying**. Domain concepts such as **`is_final`** belong only in lead/opportunity subclasses — not in `HorillaKanbanView`.
+Subclasses (e.g. CRM leads) may read attributes on `related_obj` **without re-querying**. Domain concepts such as a lead stage's `stage_type` belong only in lead/opportunity subclasses — not in `HorillaKanbanView`.
 
 ### Pagination without per-column `COUNT`
 
@@ -249,28 +258,21 @@ Templates:
 class LeadKanbanView(LoginRequiredMixin, HorillaKanbanView):
     model = Lead
     view_id = "Lead_Kanban"
+    group_expand_fields = ("lead_status",)
     filterset_class = LeadFilter
     search_url = reverse_lazy("leads:leads_list")
     main_url = reverse_lazy("leads:leads_view")
     group_by_field = "lead_status"
-    exclude_kanban_fields = "lead_owner"
     columns = ["title", "first_name", "email", "lead_source", "industry"]
     actions = LeadListView.actions
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        # Hide Convert (final) columns using related_obj — CRM-only
-        if self.get_group_by_field() == "lead_status" and "grouped_items" in context:
-            filtered = {}
-            for key, group_data in context["grouped_items"].items():
-                related = group_data.get("related_obj")
-                if related is not None and getattr(related, "is_final", False):
-                    continue
-                filtered[key] = group_data
-            context["grouped_items"] = filtered
-            context["num_columns"] = len(filtered)
-        return context
 ```
+
+`get_context_data` reads `related_obj.stage_type` (CRM-only) when grouped by `lead_status`:
+
+- the `won` stage (Converted) is removed from `grouped_items` and added to `link_columns` as a read-only column with a count, a message and a link to the Converted Lead list,
+- a `lost` column gets `drop_url`, `drop_target` and `drop_open` so a drop opens the Lost Reason form.
+
+`kanban_blocks.html` renders `link_columns`, and a column (or link column) that carries `data-drop-url` makes `global.js` open that URL (with `__id__` replaced by the card id) instead of moving the card; the card stays in place until the dialog is saved. See [lead stages](../../../../horilla_crm/leads/lead_stages.md#kanban--detail-pipeline).
 
 Route example:
 
@@ -295,6 +297,6 @@ The board never calls `Model._meta.get_field()` directly for the grouping field:
 ## Notes
 
 - `kanban_order_by` accepts a string or tuple/list; useful for stable secondary ordering.
-- Item updates and column reordering both rebuild board HTML and set `HX-Push-Url` so browser URL stays in sync with active filters.
+- Item updates and column reordering do not rebuild the board; they return a message that is swapped into `#messages-container`.
 - Group-by preferences are shared infrastructure with GroupBy view but separated by `view_type` (`kanban` vs `group_by`).
-- Do **not** bake CRM fields like `is_final` into `HorillaKanbanView`; attach **`related_obj`** and let product subclasses decide.
+- Do **not** bake CRM fields like `stage_type` into `HorillaKanbanView`; attach **`related_obj`** and let product subclasses decide.

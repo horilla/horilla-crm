@@ -6,7 +6,7 @@
         <title>Lead Stages | Horilla CRM</title>
         <meta
             name="description"
-            content="Functional guide to Horilla CRM lead stages: the stage list, drag-and-drop order, probability, the final stage, and creating a stage."
+            content="Functional guide to Horilla CRM lead stages: the stage list, drag-and-drop order, probability, stage type, and creating a stage."
         >
         <link rel="stylesheet" href="../assets/style.css">
     </head>
@@ -23,8 +23,8 @@
                 <p class="eyebrow">Settings</p>
                 <h1>Lead Stages</h1>
                 <p class="lead">
-                    Define the stages a lead moves through in the pipeline, including their order, probability and the
-                    one final stage.
+                    Define the stages a lead moves through in the pipeline, including their order, probability and
+                    stage type (Open, Converted or Lost).
                 </p>
             </header>
 
@@ -35,7 +35,9 @@
                         <strong>Path:</strong> <strong>Settings &rarr; Lead &rarr; Lead Stages</strong>. The page title
                         is <strong>Lead Stages</strong>, with the description “Define the stages a lead moves through in
                         your pipeline.” Stages can be reordered by dragging the handle in <strong>Status Order</strong>.
-                        A company has one final stage, and that stage stays last.
+                        Each stage has a <strong>Stage Type</strong>: <strong>Open</strong>,
+                        <strong>Converted</strong> or <strong>Lost</strong>. A company keeps one Converted stage.
+                        Stages are always ordered as the open stages first, then Converted, then Lost.
                     </p>
                 </section>
 
@@ -57,14 +59,14 @@
                                 <tr>
                                     <td>Status Name</td>
                                     <td>
-                                        Name of the stage, such as New, Contacted, Qualified, Proposal, Lost or Convert.
+                                        Name of the stage, such as New, Contacted, Qualified, Proposal, Convert or Lost.
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>Is Final Stage</td>
                                     <td>
-                                        Checked for the one final stage. Convert is the final stage in the list shown
-                                        here.
+                                        Worked out from the stage type. Checked for the Converted stage, the
+                                        one stage where a lead ends as converted.
                                     </td>
                                 </tr>
                                 <tr>
@@ -84,7 +86,7 @@
                             alt="Lead Stages list with New, Contacted, Qualified, Proposal, Lost and Convert"
                             loading="lazy"
                         >
-                        <figcaption>Lead Stages. Convert is the final stage.</figcaption>
+                        <figcaption>Lead Stages.</figcaption>
                     </figure>
                 </section>
 
@@ -113,11 +115,13 @@
                                     <td>Position in the pipeline. The form suggests the next order.</td>
                                 </tr>
                                 <tr>
-                                    <td>Is Final Stage</td>
+                                    <td>Stage Type</td>
                                     <td>
-                                        <strong>No</strong> or <strong>Yes</strong>. Only one stage can be final.
-                                        Marking a stage as final clears the previous final stage and moves the new one
-                                        to the end.
+                                        <strong>Open</strong>, <strong>Converted</strong> or <strong>Lost</strong>.
+                                        Open stages form the pipeline; Converted and Lost are where a lead ends. Only
+                                        one stage can be Converted: saving another stage as Converted turns the
+                                        previous one into an Open stage. Converted and Lost stages are always placed
+                                        last, so the order field is hidden for them.
                                     </td>
                                 </tr>
                             </tbody>
@@ -127,10 +131,16 @@
                         <strong>Save</strong> stores the stage and closes the form. <strong>Save &amp; New</strong>
                         stores it and opens a blank form.
                     </p>
+                    <p>
+                        On a lead, the pipeline ends with a single <strong>Closed</strong> step. It opens a dialog
+                        where the user chooses <strong>Convert</strong> or <strong>Lost</strong>. Lost asks for a
+                        reason from the list kept in <a href="lost-reasons.html">Lost Reasons</a>. A Lost stage must
+                        exist for the Lost choice to work.
+                    </p>
                     <figure>
                         <img
                             src="../assets/shots/lead-stage-create.png"
-                            alt="Create Lead Stage form with Status Name, Probability, Status Order and Is Final Stage"
+                            alt="Create Lead Stage form with Status Name, Probability, Status Order and Stage Type"
                             loading="lazy"
                         >
                         <figcaption>Create Lead Stage.</figcaption>

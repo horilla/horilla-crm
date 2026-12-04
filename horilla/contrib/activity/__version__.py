@@ -2,13 +2,24 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.22"
+__version__ = "1.11.23"
 __module_name__ = "Activity"
 __release_date__ = ""
 __description__ = _(
     "Module for tracking and managing activities such as tasks,calls, events, and emails."
 )
 __icon__ = "activity/assets/icons/activity-red.svg"
+
+__1_11_23__ = _(
+    "Activities listed on a record follow that record's access, and anyone "
+    "can mark themselves unavailable in the calendar. A task requires a "
+    "title. Location is optional, the Online Meeting toggle no longer shows"
+    " errors, Meeting Provider is hidden for in-person meetings, and All "
+    "Day keeps the entered values and shows real dates in the list. Dates "
+    "are checked in the model, so Edit Details runs the same validation. "
+    "The status message shows the old and new status, and only the status "
+    "cell refreshes."
+)
 
 __1_11_22__ = _(
     "A product tour walks through activities. The home page shows overdue "

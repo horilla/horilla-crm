@@ -5,7 +5,7 @@
 - Provides a **Telephony Integration** layer so CRM agents can make outbound calls directly from any Lead, Contact, or Account record.
 - Manages multiple **telephony providers** per company (Twilio, SignalWire, Telnyx, Sinch, Exotel, and a Mock provider for testing).
 - Records every call — inbound and outbound — as a **CallLog**, automatically linked to the related CRM object and surfaced in the History tab via an Activity record.
-- EStoresxposes a **Click-to-Call** modal with real-time status polling (HTMX, 3-second interval) and a cancel-call flow.
+- Exposes a **Click-to-Call** modal with real-time status polling (HTMX, 3-second interval) and a cancel-call flow.
 - Stores per-company **enable/disable** and **access-control** settings (all users, specific roles, or specific users).
 - Maps CRM users to their telephony **agent credentials** per provider via `AgentMapping`.
 - Provides an extensible **adapter pattern** — adding a new provider means subclassing `BaseCallAdapter` with no changes to the service layer.
@@ -80,7 +80,7 @@ Registry of telephony provider configurations per company. Each row is one confi
 | `webhook_secret` | Encrypted — validates incoming webhook signatures |
 | `extra_config` | JSONField for provider-specific extra settings |
 
-Methods: `get_edit_url()`, `get_delete_url()`, `get_test_url()`, `status_col()` (renders inline status dropdown template).
+Methods: `get_edit_url()`, `get_delete_url()`, `get_test_url()`, `status_col()` (renders the inline status dropdown template; the template shows the select only when the user has `calls.change_callprovider` and the plain status text otherwise).
 
 ### `AgentMapping`
 
@@ -95,6 +95,7 @@ Maps a CRM user to their telephony agent credentials for a given provider.
 
 - `unique_together = [("provider", "user")]`
 - `OWNER_FIELDS = ["user"]` — row-level access via four-layer permission model.
+- `@permission_exempt_model`: it is managed only through the call provider settings and My Settings, and has no screens or permissions of its own.
 
 ### `CallLog`
 
@@ -188,11 +189,11 @@ Credentials stored via `EncryptedCharField` are decrypted via `_decrypt()` / `se
 
 ### Admin views (`views/core.py`) — Settings → Integrations
 
-**`CallIntegrationSettingsView`** — permission-gated (`calls.change_callintegrationsetting`). GET renders the enable/disable toggle + access control panel. POST handles:
+**`CallIntegrationSettingsView`** — permission-gated (`calls.change_callintegrationsetting`). The settings page, `CallSettingsTabView`, `CallAccessControlTabContent`, the roles/users forms (`permission_required`) and the roles/users detail modals all require `calls.change_callintegrationsetting`. The tab bar lists **Providers** only for users with `calls.view_callprovider` (`CallProvidersTabContent` requires it), and the **Add** button on the Providers tab needs `calls.add_callprovider`. The enable switch checkbox has `autocomplete="off"` so a browser does not restore an old state. GET renders the enable/disable toggle + access control panel. POST handles:
 - `is_calls_enabled=true/false` — toggles the integration.
 - Access type and role/user updates via sub-views.
 
-**`CallAccessRolesView`** / **`CallAccessUsersView`** — both extend `HorillaSingleFormView`. On `form_valid`: update `access_type`, sync the M2M, return `<script>closeModal(); location.reload();</script>`.
+**`CallAccessRolesView`** / **`CallAccessUsersView`** — both extend `HorillaSingleFormView`. `CallAccessRolesForm.allowed_roles` and `CallAccessUsersForm.allowed_users` are required ("Select at least one role." / "Select at least one user."). On `form_valid`: update `access_type`, sync the M2M, return `<script>closeModal(); location.reload();</script>`.
 
 **`CallAccessRolesDetailView`** / **`CallAccessUsersDetailView`** — read-only panels listing currently allowed roles/users.
 
@@ -200,11 +201,11 @@ Credentials stored via `EncryptedCharField` are decrypted via `_decrypt()` / `se
 
 ### Provider management views (`views/provider.py`)
 
-**`CallProviderListView`** — HTMX list of configured providers (columns: name, type, status, test).
+**`CallProviderListView`** — HTMX list of configured providers (columns: name, type, status, test). Row actions check `calls.view_callprovider` (Test Connection), `calls.change_callprovider` (Edit) and `calls.delete_callprovider` (Delete).
 
 **`CallProviderFieldsView`** — returns provider-specific credential fields as an HTMX fragment when the provider type dropdown changes.
 
-**`CallProviderFormView`** — handles both create and update of a `CallProvider`. Detects `pk` in URL kwargs to switch between modes.
+**`CallProviderFormView`** — handles both create and update of a `CallProvider` (add or change permission). Detects `pk` in URL kwargs to switch between modes. `CallProviderForm` makes `api_secret` required ("Enter the auth token / API secret.") when adding a provider that is not the Mock type; editing keeps the stored secret when the field is left blank.
 
 **`CallProviderDeleteView`** — single delete via `HorillaSingleDeleteView`.
 
@@ -230,7 +231,7 @@ Credentials stored via `EncryptedCharField` are decrypted via `_decrypt()` / `se
 
 **`ClickToCallView`**
 
-The view, the activity-tab call button and the list **Call Now** action require call-integration access (`CallIntegrationSetting.user_has_menu_access`) and `calls.add_calllog`. A user without that access gets an error and no Call Now button. One active provider is preselected and locked; none leaves a message and no Call Now button.
+The view, the activity-tab call button and the list **Call Now** action require call-integration access (`CallIntegrationSetting.user_has_menu_access`) and either `calls.add_calllog` or change access to the record the call is made from (`check_record_change_access`; `CallListActionsExtension` checks the parent record). A user without that access gets an error and no Call Now button. See [Record access for calls](#record-access-for-calls). One active provider is preselected and locked; none leaves a message and no Call Now button.
 
 - **GET** — renders `calls/click_to_call_modal.html` with active providers and pre-filled phone number / related object from query params.
 - **POST** — resolves provider, validates related object ownership via `_validate_related_object()`, resolves `from_number` via `AgentMapping.agent_id` → `provider.caller_id`, calls `adapter.initiate_call()`, creates `CallLog(status='initiated')`, and returns `calls/call_status_modal.html`. A connection error or timeout is reported as "Could not reach the calling provider".
@@ -248,9 +249,13 @@ Returns updated `calls/call_status_modal.html`; includes auto-close logic when t
 
 **`CallLogDetailView`** — `HorillaModalDetailView` (`calls.view_calllog`, HTMX). Opening a log from the list or the History tab shows direction, numbers, provider, agent and start/end in a modal instead of a full page. Allowed users and roles on the integration settings use the same pill modals as Meeting.
 
+### Record access for calls
+
+`views/call_log.py` `record_or_calllog_permission_required(perm, change=False, modal=False)` is the `dispatch` decorator for `ClickToCallView` and `CancelCallView` (`calls.add_calllog`, `change=True`) and for `CallStatusView` and `CallLogDetailView` (`calls.view_calllog`). A superuser passes. Otherwise the record comes from `_call_record()` (`model_name` / `object_id` or `related_model_name` / `related_object_id` in the request, or the call log's own related object for a `pk`). With `change=True` the user needs change access to it (`check_record_change_access`), otherwise view access (`check_record_access`); no call-log permission is needed. A call that belongs to no record needs `perm`. A refused user gets `403.html` (as a modal when `modal=True`). The rows in `ObjectCallLogView` are always clickable.
+
 ### Per-user settings (`views/core.py`) — My Settings → Calls
 
-**`CallUserSettingsView`** — GET shows the user's current agent mappings per provider. POST allows updating `extension` and `agent_id` for each provider the user has access to.
+**`CallUserSettingsView`** — GET shows the user's current agent mappings per provider. POST allows updating `extension` and `agent_id` for each provider the user has access to. The **Caller ID** (`agent_id`) is required: a blank or space-only value saves nothing and shows "Caller ID is required. Your changes were not saved."; a saved number is stored trimmed. Each provider card shows its form directly with the Save button next to the field and a "Configured" / "Not configured" badge in the title; until a number is saved, a note says the number set by the administrator is used.
 
 Call Settings is one card for the enabled and disabled states. Integration settings use the shared empty states: feature-disabled when call integration is off, and the standard empty state when no providers are configured. Access options that are not active show how to select them and open roles and users in a modal. The providers tab labels **Setup Guide**, and `CallProviderListView` sets `no_record_fit_height = False` so the empty state does not stretch over the tab.
 

@@ -62,7 +62,7 @@
                                 </tr>
                                 <tr>
                                     <td>Type</td>
-                                    <td>Module the record came from.</td>
+                                    <td>Module the record came from, shown by the model's display name, such as Lead Stage.</td>
                                 </tr>
                                 <tr>
                                     <td>Deleted By</td>
@@ -160,6 +160,10 @@
                         <li>
                             <strong>No expiry</strong> keeps deleted records until someone removes them. While it is on,
                             the days field cannot be saved.
+                        </li>
+                        <li>
+                            Users who cannot change the policy see the days field and the <strong>No expiry</strong>
+                            checkbox disabled, with its label dimmed and a “Read-only” tooltip, and no Save button.
                         </li>
                     </ul>
                     <figure>

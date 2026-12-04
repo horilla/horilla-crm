@@ -3,13 +3,25 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.18"
+__version__ = "1.11.19"
 __module_name__ = "Mail"
 __release_date__ = ""
 __description__ = _(
     "Module for managing incoming and outgoing emails through mail servers and Outlook."
 )
 __icon__ = "assets/icons/icon1.svg"
+
+__1_11_19__ = _(
+    "Mails to wrong addresses are marked Bounced, incoming subjects are "
+    "decoded, and bounce notices stay out of the Inbox. The Outbox, test "
+    "mail and mail template forms are fixed, and a duplicate template title"
+    " shows on the form. Users with only the change permission can edit "
+    "mail and notification templates. A user who can change a record can "
+    "send, schedule and use templates from it without mail permissions. "
+    "Mail server row buttons are list actions that hide the Actions column "
+    "when unusable, and adding a mail server checks the add permission. "
+    "Mail forms use the shared error box."
+)
 
 __1_11_18__ = _(
     "Add the Mail Server step to Get started. A mail's outcome shows on the "

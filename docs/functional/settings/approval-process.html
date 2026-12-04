@@ -55,7 +55,8 @@
                             The list shows <strong>Name</strong>, <strong>Module</strong>, <strong>Execute on</strong>,
                             <strong>Is Active</strong> and <strong>Actions</strong>. Execute on is <strong>Create and
                                 Edit</strong>, <strong>Create only</strong> or <strong>Edit only</strong>. Is Active is
-                            a switch. Actions are edit and delete.
+                            a switch. Actions are edit and delete. A user who cannot change approval processes sees
+                            the Is Active switch greyed out with a “Read-only” tooltip instead of working.
                         </li>
                         <li>A search function is available to locate a process in the list.</li>
                         <li>
@@ -182,6 +183,21 @@
                         <li>
                             <strong>Approver Type</strong> can be <strong>User</strong>, <strong>Role</strong> or
                             <strong>Owner's Manager</strong>.
+                        </li>
+                        <li>
+                            A rule needs at least one complete approver. The same user, the same role or two record
+                            owner steps are refused when the rule is saved, and the error shows in the form error
+                            summary.
+                        </li>
+                        <li>
+                            Fields on the process and rule forms have help icons that explain them. The rule summary
+                            and the process detail page show names, such as the field, option and template names,
+                            instead of ids.
+                        </li>
+                        <li>
+                            Adding a rule needs the add permission, editing it needs the change permission and deleting
+                            it needs the delete permission on approval processes. The edit and delete buttons show only
+                            to users who have them.
                         </li>
                     </ul>
 

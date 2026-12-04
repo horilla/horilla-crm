@@ -272,7 +272,7 @@ Actions are also dependent on effective `layout` (from GET `layout` or `default_
 - `layout="group_by"` (and `group_by_url` exists) → “Group By Settings”
 - `layout="timeline"` (and timeline settings modal URL could be built) → “Timeline settings”
 - `layout="split_view"` → “Add Column to Split View” (per-user field selection via `generics:split_column_selector`)
-- `layout="list"` → “Add Column to List” and (optionally) “Add Quick Filter”
+- `layout="list"` → “Add Column to List” and (optionally) “Add Quick Filter” (its `hx-get` drops `remove_filter` / `clear_all_filters` and does not push the URL)
 
 This built-in branching only recognizes the fixed built-in layout keys — it does not automatically add an actions entry for a `custom_layouts` key. `RoleNavbar` shows the alternative pattern: it overrides `get_context_data()` directly to toggle `search_option`/`filter_option` off whenever `effective_layout != "list"`, rather than adding a case to this branching.
 

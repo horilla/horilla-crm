@@ -13,6 +13,7 @@ See also: [Incoming mail / Inbox](../../horilla/contrib/mail/mail.md#incoming-ma
 ## Model changes (`contacts/models.py`)
 
 - **`message_id`** (new): `CharField(max_length=255, unique=True, null=True, blank=True, editable=False)`. Set only when a Contact was created from an email; mirrors `Lead.message_id`'s existing role exactly — no new FK/relationship was added purely for "link back to the source email", since matching on this field and looking up `IncomingMail.objects.get(message_id=...)` on demand was simpler and consistent with the existing Lead convention.
+- **`Contact.clean()`** rejects a `birth_date` after today ("Birth date cannot be in the future."); today, a past date and no date are accepted. **`contact_score`** is computed from the scoring rules on every save, so it is excluded from `ContactFormClass` and listed in `ContactDetailTab.non_editable_fields` (shown, not editable).
 - **`contact_source`** choices (`CONTACT_SOURCE_CHOICES`) extended with `("email", _("Email"))`.
 - **`address_country`** relaxed to `blank=True, default=""` — raw emails don't supply a country, and this was the only hard-required field (besides `contact_owner`, which stays required and is always supplied by the request's user or the config's `lead_owner`) blocking a Contact from being created with just a sender email/name.
 

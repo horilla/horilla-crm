@@ -74,6 +74,18 @@ Returns `None` when the string cannot be parsed. Calendar extensions (e.g. Jalal
 
 ---
 
+## Override hooks — periods
+
+| Method | Default |
+|--------|---------|
+| `period_bounds(period, day, *, user=None)` | Inclusive `(start, end)` dates of the `"week"` or `"month"` that contains `day`; `(None, None)` for any other `period` |
+
+The default is Gregorian, with weeks starting on Monday (`"week"`: Monday to Sunday; `"month"`: first to last day of the month). A calendar extension overrides it so "This Week" and "This Month" follow the calendar the user reads dates in; `user` is passed so the extension can read a per-user date system.
+
+`horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` (used by the history and dashboard date-range presets) asks `get_datetime_formatter().period_bounds(...)` for `this_week` and `this_month`. `today` and `yesterday` are computed directly, and an unknown key returns `(None, None)`. The formatter is imported inside the function because the formatter's app may import `date_ranges`.
+
+---
+
 ## Consumers
 
 | Consumer | Usage |
@@ -82,5 +94,6 @@ Returns `None` when the string cannot be parsed. Calendar extensions (e.g. Jalal
 | Inline edit display | `format_datetime_value(...)` after timezone conversion |
 | List filter row rebuild | `HorillaListView.parse_filter_date_value` / `parse_filter_datetime_value` → formatter `parse_*` |
 | Bulk update coercion | `HorillaBulkUpdateMixin.parse_bulk_date_value` / `parse_bulk_datetime_value` → formatter `parse_*` |
+| Date-range presets | `get_preset_date_bounds()` → formatter `period_bounds` for `this_week` / `this_month` |
 
 Filters `user_datetime_format` and `user_datetime_format_display` pick up composed formatters automatically. List and bulk-update do **not** import Jalali helpers or couple to each other for calendar logic.

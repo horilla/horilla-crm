@@ -2,11 +2,37 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.26"
+__version__ = "1.11.27"
 __module_name__ = "CRM"
 __release_date__ = ""
 __description__ = _("CRM module for managing leads, contacts, and opportunities.")
 __icon__ = "assets/icons/icon2.svg"
+
+__1_11_27__ = _(
+    "Leads and Opportunities: stage_type (open, won, lost) replaces "
+    "is_final. Each company keeps one Converted or Closed Won stage, and "
+    "stages run open, won, lost. The lead pipeline ends in a Closed pill "
+    "that opens a dialog to convert the lead or mark it lost with a reason;"
+    " admins manage the reasons under Settings, Lead, Lost Reasons. The "
+    "Leads by Stage and Deals by Stage charts count every record that "
+    "reached a stage and leave lost records out. The lead Kanban has a "
+    "Converted column that asks for the lost reason or the conversion on "
+    "drop. A converted lead keeps Related Lists read-only, and every status"
+    " and stage is listed in Kanban and group-by. The convert view has "
+    "get_missing_convert_targets() and public process steps for extensions,"
+    " and a lead's display name comes from get_display_name(). The Email to"
+    " Record form is validated, assignment rule conditions need their users"
+    " or roles, and the lost reason edit and delete buttons work. Contacts "
+    "reject a future birth date and the score cannot be edited. A campaign "
+    "member needs a lead or a contact. Opportunity Add Members is required,"
+    " checks each row and hides current members. Forecast: Set Target "
+    "preselects the period and type, a role's target splits among its "
+    "lowest roles, required fields are marked, and targets follow the "
+    "forecast target permissions. Links to accounts, contacts, campaigns "
+    "and opportunities, opportunity team roles, scoring criteria and the "
+    "lead and opportunity settings pages follow the permissions of what "
+    "they manage."
+)
 
 __1_11_26__ = _(
     "Forecast: Set Target For is one choice, User, Role or Role Hierarchy. "

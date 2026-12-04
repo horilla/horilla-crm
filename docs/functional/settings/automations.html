@@ -59,7 +59,11 @@
                     <p>
                         <strong>Immediate Actions</strong> run as soon as the rule matches. This rule has <strong>Assign
                             Task</strong> and <strong>Notification</strong>. Each action has edit and delete. <strong
-                        >Add</strong> opens a new action.
+                        >Add</strong> opens a new action. Actions and time triggers follow the rule's permissions:
+                        adding needs add, editing needs change and deleting needs delete, and the buttons show only to
+                        users who have them. An action must have what it needs to run (for example a field and value
+                        for an update, a title for a task, a template and recipient for an email), and each error shows
+                        under its field. Labels carry a help icon.
                     </p>
                     <p>
                         <strong>Time Trigger Actions</strong> run after a delay. The clock button opens <strong

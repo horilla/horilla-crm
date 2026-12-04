@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.14"
+__version__ = "1.11.15"
 __module_name__ = _("Meeting Integration")
 __release_date__ = ""
 __description__ = _(
@@ -10,6 +10,12 @@ __description__ = _(
     "OAuth connections, personal meeting URLs, and activity meeting links."
 )
 __icon__ = "meeting/assets/icons/meetings.svg"
+
+__1_11_15__ = _(
+    "The Microsoft tenant ID in the user settings no longer defaults to "
+    "common, and the browser no longer restores the integration switches to"
+    " an old state."
+)
 
 __1_11_14__ = _("Enabled and disabled states use the shared status badge.")
 

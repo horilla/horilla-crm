@@ -72,6 +72,18 @@
                         </li>
                         <li>
                             Drag and drop a lead card from one column to another to move the lead to a different stage.
+                            A message shows the old and the new value. Every stage is listed, even one with no leads.
+                        </li>
+                        <li>
+                            The converted stage is shown as a read-only <strong>Converted</strong> column with the
+                            number of converted leads and a <strong>View Converted Leads</strong> button. Dropping a
+                            card on <strong>Converted</strong> opens the conversion screen. Dropping it on
+                            <strong>Lost</strong> opens a <strong>Lost Reason Is Required</strong> dialog, and the card
+                            moves only after you save a reason.
+                        </li>
+                        <li>
+                            Clicking anywhere on a card, list row or card-view item opens the record. Links, buttons
+                            and the card menu keep their own action.
                         </li>
                     </ul>
                     <figure>
@@ -103,6 +115,7 @@
                                 Owner</strong> or <strong>Industry</strong>.
                         </li>
                         <li>Each group can be expanded or collapsed, making it easier to compare sets of leads.</li>
+                        <li>Every lead status is listed as a group, even one with no leads.</li>
                     </ul>
                     <figure>
                         <img src="../assets/shots/leads-4.png" alt="Leads grouped view" loading="lazy">
@@ -199,7 +212,15 @@
                             write in the box at the top, edit a note in place, and pin an entry. <strong>All</strong>,
                             <strong>Notes</strong> and <strong>Files</strong> filter the stream.
                         </li>
-                        <li>Lead conversion can be started directly from the progress bar on this page.</li>
+                        <li>
+                            Lead conversion, or marking the lead as lost, can be started from the <strong>Closed</strong>
+                            pill at the end of the progress bar on this page.
+                        </li>
+                        <li>
+                            A converted lead is read-only. Its <strong>Related Lists</strong> tab still shows, but
+                            nothing in it can be changed. It cannot be enrolled in or removed from a cadence, and it
+                            cannot be merged as a duplicate.
+                        </li>
                     </ul>
                     <figure>
                         <img src="../assets/shots/leads-n-detail.png" alt="Lead detail view" loading="lazy">
@@ -216,8 +237,12 @@
                     <h4>Starting the conversion</h4>
                     <ul>
                         <li>
-                            <strong>From the Detail View:</strong> open the lead, then click the final stage in the
-                            progress bar.
+                            <strong>From the Detail View:</strong> open the lead, then click <strong>Closed</strong>,
+                            the last pill in the progress bar. The <strong>Select Closed Stage</strong> dialog asks
+                            whether the lead is converted or <strong>Lost</strong>. Choose the conversion to continue
+                            with the form below. Choose <strong>Lost</strong> and enter a <strong>Lost reason</strong>
+                            to mark the lead as lost. The reasons are a list kept for your company under
+                            Settings &rarr; Lead &rarr; Lost Reasons.
                         </li>
                         <li>
                             <strong>From the Actions menu:</strong> in List, Card, Kanban or Group By view, click
@@ -267,6 +292,22 @@
                             A <a href="../mysettings/product-tours.html">Product Tour</a> covers the Leads list and the
                             lead detail. A step is skipped when its target is missing, and a table step is skipped on an
                             empty list.
+                        </li>
+                        <li>
+                            Converted leads are listed in the <strong>Converted Lead</strong> view, which opens as a
+                            list and has a <strong>Link Records</strong> action. Both <strong>Contact</strong> and
+                            <strong>Opportunity</strong> are required to link records. On a contact or opportunity,
+                            <strong>Link Leads</strong> opens a similar dialog.
+                        </li>
+                        <li>
+                            The <strong>Email to Record</strong> form requires <strong>Incoming Mail</strong>,
+                            <strong>Create As</strong>, <strong>Keywords</strong> and <strong>Owner</strong>. Every
+                            address in <strong>Accept Emails From</strong>, which stays optional, must be a valid email
+                            address.
+                        </li>
+                        <li>
+                            A condition of an assignment rule needs <strong>Assign To Users</strong> or
+                            <strong>Assign To Roles</strong>, whichever its type asks for.
                         </li>
                         <li>
                             An assignment rule leaves out a user who is unavailable. The lead is offered to someone

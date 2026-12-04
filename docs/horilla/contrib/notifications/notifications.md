@@ -43,7 +43,7 @@ Models that expose merge fields for **notification templates** register under **
 Lightweight row (not `HorillaCoreModel`) for high volume:
 
 - FK **`user`**, **`read`** flag, **`created_at`**, payload/title/body fields and optional link target (see model for exact columns).
-- Queried by context processor: `filter(user=request.user, read=False).order_by("-created_at")`.
+- Queried by context processor: `get_user_notifications(request.user).filter(read=False).order_by("-created_at")`.
 
 ### `NotificationSoundPreference`
 
@@ -66,6 +66,9 @@ Same layout pattern as mail templates: **`field_order`**, **`fields = "__all__"`
 - **`field_order`**: `title`, `content_type`, `message`, `company`
 - **`Meta.exclude`**: `is_active`, `created_at`, `updated_at`, `created_by`, `updated_by`, `additional_info`
 - **`company`** remains visible on the form
+- The create/edit template (`template_form.html`) draws errors like the generic forms: a red box under each field listing all of its errors, non-field errors on top, the shared error summary (`partials/form_error_summary.html`), and a required asterisk on Title, Content Type and Message.
+- A duplicate title is reported by `NotificationTemplate.unique_error_message` ("A notification template with this title already exists in this company."). The view attaches errors raised on save (`ValidationError`) to the form with `form.add_error`, so the error box shows them.
+- `NotificationTemplateCreateUpdateView` accepts `notifications.add_notificationtemplate` or `notifications.change_notificationtemplate` in its decorator, and `dispatch()` then requires change when a `pk` is in the URL and add otherwise (403 as a modal if missing). A user with only the change permission can edit a template.
 - **`clean_title`** / **`clean_message`**: non-empty validation (unchanged)
 
 ---
@@ -141,7 +144,7 @@ also [settings/base.md](../../settings/base.md#-channels-channel_layers).
 2. User loads any page → context processor adds **`unread_notifications`** queryset + **`notification_sound_muted`**.
 3. User marks read via HTMX POST → view flips `read=True`.
 
-`get_user_notifications` (`methods.py`) drops a notification whose related record is not visible in the active company. The related model's default manager is company-scoped, so a record in another company is treated as missing. Notifications with no related record stay.
+`get_user_notifications` (`methods.py`) drops a notification whose related record is not visible in the active company. The related model's default manager is company-scoped, so a record in another company is treated as missing. Notifications with no related record stay. The check is a subquery per related model (`exclude(Q(content_type_id=...) & ~Q(object_id__in=<default manager pks>))`), so the number of queries depends on the number of related models, not on the number of notifications; `get_user_notifications` runs on every page through `unread_notifications`.
 
 ---
 

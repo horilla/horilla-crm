@@ -126,7 +126,7 @@ See [single-step form base](../generics/forms/single_step.md) for `HORILLA_FORM_
 
 ### Activity popup actions
 
-Clicking an activity opens a popup with **Mark as Complete**, **Edit**, **Delete** and **Info** (activity detail), each shown per the user's activity permissions. **Open Related Record** (external-link icon) opens the record in `Activity.related_object` (e.g. the Lead) on its own detail page, so the user can add a note, log a call or create a follow-up activity there.
+Clicking an activity opens a popup with **Mark as Complete**, **Edit**, **Delete** and **Info** (activity detail), each shown per what the user may do on that activity (`canChange` / `canDelete`, below). **Open Related Record** (external-link icon) opens the record in `Activity.related_object` (e.g. the Lead) on its own detail page, so the user can add a note, log a call or create a follow-up activity there.
 
 - The URL comes from the event's `relatedUrl` key. `GetCalendarEventsView` builds it via `_related_record_urls()`, which calls `get_related_record_urls()` in `horilla.contrib.activity.methods` (the batch form of `get_related_record_url()`, the helper behind the activity's **Related To** tab and list column). It is set only when the user passes `check_record_access` on the related record and the record is in the active company. Otherwise it is `""` and the action is not rendered.
 - The calendar only knows the generic `related_object`. It doesn't import any related model (e.g. `horilla_crm` leads), so it works for any model registered under `activity_related` that has `get_detail_url()`.
@@ -152,8 +152,8 @@ The sidebar's **Show** toggle switches between **Mine** (the default) and **Team
   - `activity.view_own_activity`: those whose `owner`, `assigned_to`, `participants`, or `meeting_host` (`Activity.OWNER_FIELDS`) is the user or anyone in a subordinate role (`get_allowed_user_ids()`, through `Role.parent_role`), plus any `granted_access_filter`.
 - The toggle is rendered only when Team shows more than Mine (`_team_scope_available()`): with `view_activity`, or with `view_own_activity` and at least one subordinate. Every non-superuser gets `view_own_activity` by default, so a manager whose role has sub-roles gets the toggle with no extra setup; seeing the whole company needs `view_activity`.
 - `GetCalendarEventsView` checks this again on every request: `scope=team` from a user the toggle isn't rendered for gets Mine.
-- In Team, activity events also carry `canChange` (`check_record_change_access()`: `change_activity`, or `change_own_activity` on the user's or a subordinate's record) and `canDelete` (`activity.delete_activity`, which `ActivityDeleteView` requires). The popup hides **Mark as Complete** and **Edit** without `canChange`, and **Delete** without `canDelete`, matching the All Activities list's row actions. Mine sends neither key, so its popup is unchanged.
-- Unavailability and custom calendars are the same in both.
+- Every activity event, in Mine and in Team, carries `canChange` (`can_change_activity()`) and `canDelete` (`can_delete_activity()`, and never for an email) from `horilla.contrib.activity.methods`: the activity's own permission, or change access to the record it is listed on. The popup hides **Mark as Complete** and **Edit** without `canChange`, and **Delete** without `canDelete`, matching the All Activities list's row actions.
+- Custom calendars are the same in both. Unavailability blocks in Team come from `_unavailability_user_ids()`: everyone in the active company for a superuser or `activity.view_activity`, otherwise the user and the users in subordinate roles (`get_allowed_user_ids()`), so a manager sees the team's blocks view-only; a Members filter narrows them to the chosen users.
 - The choice is saved per browser in `localStorage` (`calendarScope`). It is restored before the calendar is created, because FullCalendar loads its first events in its constructor.
 
 ### My Calendars selection
@@ -220,10 +220,10 @@ These optimizations target the calendar shell and its AJAX event request. Use
 
 | Module | Views |
 |--------|--------|
-| `views/core.py` | `CalendarView`, `SaveCalendarPreferencesView`, `ActivityAssigneesView` |
+| `views/core.py` | `CalendarView` (also sends `display_formats`, see below), `SaveCalendarPreferencesView`, `ActivityAssigneesView` |
 | `views/calendar_events.py` | `GetCalendarEventsView`, `MarkCompletedView` |
 | `views/custom_calendar.py` | custom calendar form and delete |
-| `views/unavailability.py` | availability form and delete |
+| `views/unavailability.py` | availability form and delete: no calendar permission is needed; anyone may add a block, and only the owner may change or delete it (`has_permission`, `get_object`); a block is always saved for the current user |
 | `views/helpers.py` | range, team members, all-day span, event payload helpers |
 
 The page script lives in `calendar/static/calendar/js/calendar_view.js`.
@@ -250,8 +250,18 @@ use the standard search bar and user pills.
 Team view still takes a user-picker **Team members** filter and a **status**
 filter. Filtered members' unavailability is included in that view.
 
-Mark complete requires change permission on the activity. A refresh keeps the
+Mark complete (`MarkCompletedView`) needs `can_change_activity` on the activity and no calendar or activity permission of its own. A refresh keeps the
 detail URL and the menu section.
+
+---
+
+## Date and time format
+
+`CalendarView` adds `display_formats` (`date`, `time`, `datetime`) to the context: the user's strftime patterns, with the company's as the fallback, resolved through `get_datetime_formatter()`. `calendar.html` passes them to `CALENDAR_CONFIG.formats`. `calendar_view.js` applies them with `calendarStrftime` for FullCalendar's day, week, month and year titles, the time axis (`slotLabelFormat`) and the event times (`eventTimeFormat`), and `calendarDateTimeText` for the event pop-ups when the server sent no ready-made string. A time pattern with no hour falls back to `%H:%M`, and the month title is the date pattern without its day.
+
+## Team members picker
+
+`TeamMembersForm.user_can_use(user)` opens the picker for anyone with `activity.view_activity` or `activity.view_own_activity`; the list it offers comes from `_team_members()` and is empty when the Team view adds nothing beyond Mine.
 
 ---
 

@@ -223,6 +223,16 @@
                             Further sections hold <strong>Activities</strong>, <strong>Cadences</strong>, <strong>Notes
                                 and Attachments</strong> and <strong>History</strong>.
                         </li>
+                        <li>
+                            <strong>Add Members</strong> on the opportunity team is required. Each member row must be
+                            complete, for example a message reads "Member Role is required for member row 2.", and an
+                            empty form shows "Add at least one member." Users who are already members are not offered
+                            in the member dropdown.
+                        </li>
+                        <li>
+                            Clicking anywhere on a Kanban card, list row or card-view item opens the opportunity. Kanban
+                            and Group By list every stage, even one with no opportunities.
+                        </li>
                     </ul>
                     <p>
                         Edit Details checks the opportunity the same way a normal save does. <strong
@@ -244,13 +254,20 @@
                     <h3 id="closing-an-opportunity">10. Closing an Opportunity</h3>
                     <p><strong>Purpose:</strong> record the final outcome of a deal.</p>
                     <ol class="steps">
-                        <li>Open the opportunity's detail view and click the final stage in the progress bar.</li>
+                        <li>Open the opportunity's detail view and click the last pill in the progress bar.</li>
                         <li>
                             A selection modal appears offering two outcomes: <strong>Closed Won</strong> for a
                             successful deal and <strong>Closed Lost</strong> for an unsuccessful one.
                         </li>
                         <li>Select the outcome to finalise the opportunity.</li>
                     </ol>
+                    <p>
+                        Each pipeline stage has a <strong>Stage Type</strong>: <strong>Open</strong>,
+                        <strong>Closed Won</strong> or <strong>Closed Lost</strong>. Stages are always ordered with the
+                        open stages first, then Closed Won, then Closed Lost. The stage funnel charts on the dashboard
+                        count every opportunity that reached a stage, show only the open stages and Closed Won, and
+                        leave lost opportunities out.
+                    </p>
                     <figure>
                         <img
                             src="../assets/shots/opportunities-n-single.png"

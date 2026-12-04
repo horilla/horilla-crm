@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Lost Reasons | Horilla CRM</title>
+        <meta
+            name="description"
+            content="Functional guide to Horilla CRM lost reasons: the default reasons, adding, editing and deleting a reason, and how they are used when a lead is closed as lost."
+        >
+        <link rel="stylesheet" href="../assets/style.css">
+    </head>
+    <body>
+        <div class="page">
+            <header class="doc-header">
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+                    <a href="../index.html">Horilla CRM Functional Docs</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Settings</span>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Lost Reasons</span>
+                </nav>
+                <p class="eyebrow">Settings</p>
+                <h1>Lost Reasons</h1>
+                <p class="lead">
+                    Manage the reasons offered when a lead is marked as Lost.
+                </p>
+            </header>
+
+            <main>
+                <section id="introduction">
+                    <h2>Introduction</h2>
+                    <p>
+                        <strong>Path:</strong> <strong>Settings &rarr; Lead &rarr; Lost Reasons</strong>. The page
+                        title is <strong>Lost Reasons</strong>, with the description “Define the reasons offered when a
+                        lead is marked as lost.” The list is kept per company. Each company starts with these reasons:
+                        No response, Not interested, Budget, Chose a competitor, Bad timing, Wrong contact / not a
+                        fit, Duplicate or junk and Other.
+                    </p>
+                    <p>
+                        When a user opens the <strong>Closed</strong> step on a lead and chooses
+                        <strong>Lost</strong>, the dialog asks for a <strong>Lost reason</strong> from this list. The
+                        reason is required.
+                    </p>
+                </section>
+
+                <section id="lost-reason-list">
+                    <h2>1. Lost reason list</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Column</th>
+                                    <th>Contents</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Lost Reason</td>
+                                    <td>Name of the reason. The list is sorted by name.</td>
+                                </tr>
+                                <tr>
+                                    <td>Is Active</td>
+                                    <td>Whether the reason is active.</td>
+                                </tr>
+                                <tr>
+                                    <td>Actions</td>
+                                    <td>Edit or delete the reason. Each action shows only to users who have that permission.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="manage-lost-reason">
+                    <h2>2. Adding, editing and deleting a reason</h2>
+                    <p>
+                        Click <strong>New</strong> to add a reason, or use the edit action on a row. The form has
+                        <strong>Lost Reason</strong> (required) and <strong>Is Active</strong>. A reason name must be
+                        unique within the company; a duplicate shows “This lost reason already exists.”
+                    </p>
+                    <p>
+                        Deleting a reason does not delete the leads that used it. Those leads keep their record and
+                        the reason is cleared.
+                    </p>
+                </section>
+            </main>
+
+            <footer class="doc-footer">
+                <span>Horilla CRM – Functional Documentation</span>
+            </footer>
+        </div>
+    </body>
+</html>

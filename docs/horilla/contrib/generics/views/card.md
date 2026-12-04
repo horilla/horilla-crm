@@ -46,6 +46,7 @@ class HorillaCardView(HorillaListView):
 - Sets card-specific defaults:
   - `paginate_by = 24` (how many cards per page)
   - disables bulk/table styling flags (`bulk_select_option=False`, `table_class=False`, `table_width=False`)
+- A card opens its record when clicked anywhere (`partials/card_view_cards.html`), using the `hx-get` attributes of the title column's `col_attrs`. Clicks on links, buttons, inputs and the card menu are ignored. A `row_click` key set to `False` in `col_attrs` turns this off; the key is never rendered onto the element.
 
 ---
 

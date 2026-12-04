@@ -204,6 +204,7 @@ Render model history/audit timeline in `history_tab.html` with:
 - on failure:
   - adds error message
   - returns `RefreshResponse(request)` (**`horilla.web`** — HTMX refresh behavior)
+- an authenticated user who may not view the record (`check_record_access` from `views/details.py`: global view permission, view-own on an owned record, a per-record grant, or the record's `view_access_parent()`) gets `403.html` with status 403, the same rule the record's other tabs use
 
 #### `get_context_data()`
 

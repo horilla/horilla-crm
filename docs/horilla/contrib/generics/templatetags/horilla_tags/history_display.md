@@ -69,7 +69,8 @@ What this filter does:
      - `"Added: A, B"` or `"Removed: X"`
    - writes normalized entry as `["--", display]`
 3. removes bogus artifacts where value looked like `["type", "operation"]`
-4. returns cleaned result dict.
+4. for every `FileField` in the entry's changes, cuts the old and new value down to the file name (the part after the last `/`), so the row reads `report-3f2a.pdf` instead of the stored path; an empty value stays empty, so adding a file shows an empty old value
+5. returns cleaned result dict.
 This yields much clearer change rows in templates.
 ---
 ## Activity helper internals

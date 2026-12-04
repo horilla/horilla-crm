@@ -41,6 +41,8 @@ Filters User-related FK/M2M fields by the current user's permission level and ro
 - **No matching perm** — only the requesting user.
 
 Additionally, the queryset is scoped to the **active company**: when a company is resolved (from the edited object, the request's `active_company`, or `request.user.company`), `allowed_users` is filtered to that company only, preventing cross-company user choices in form dropdowns.
+
+A user field listed in the form's `hidden_fields` (the owner, say) keeps the current user in its queryset even when that user is outside the active company, so the value the form fills in stays valid. The mixin reads `hidden_fields` only when it is a list, tuple or set (on forms that have none it is Django's own method and is ignored). The current user is preselected in an owner field as a single id, or as a list `[pk]` when the field is a `ModelMultipleChoiceField` (several owners).
 ### `HorillaModelForm` role
 Provides Horilla form conventions/behaviors and base model form integration.
 ---

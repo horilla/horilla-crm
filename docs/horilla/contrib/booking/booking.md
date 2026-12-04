@@ -209,6 +209,20 @@ from booking.views.public import (
 )
 ```
 
+### Inline status change
+
+`Booking.status_col()` renders `partials/booking_status_col.html`, a status dropdown used in the booking list, My Bookings and the booking detail modal (the old `get_status_url()`, the Change Status actions and `settings/booking_status_form.html` were removed). The select posts to `booking:booking_status` on change.
+
+`BookingStatusUpdateView` is POST-only and needs `booking.change_booking`:
+
+- An unknown status shows "Invalid status." and reloads.
+- Choosing `cancelled` on a booking that is not yet cancelled first returns `partials/booking_cancel_reason_form.html` into `#modalBox` (a **Cancellation Reason** textarea). Submitting it (`reason` in the POST) saves `status` and `cancellation_reason`, closes the modal, reloads the list and refreshes the detail modal if it is open.
+- Any other change saves `status` and returns the refreshed dropdown. The list is reloaded only when the change was made from the detail modal (`in_detail=1`).
+- The success message reads "Status changed from <old> to <new>." using the status labels.
+- When the status changes to `confirmed` or `cancelled`, `send_status_change_email` runs in a background thread.
+
+`status_col` is excluded from column sorting in `BookingListView`.
+
 ---
 
 ## URL Patterns (`booking/urls.py`, `app_name = "booking"`)
@@ -235,7 +249,7 @@ from booking.views.public import (
 | `booking/my-bookings/` | `my_bookings` | `MyBookingsView` | `booking_list` |
 | `booking/my-bookings/nav/` | `my_bookings_nav` | `MyBookingsNavView` | `booking_list` |
 | `booking/my-bookings/list/` | `my_bookings_list` | `MyBookingsListView` | `booking_list` |
-| `booking/booking-status/<int:pk>/` | `booking_status` | `BookingStatusUpdateView` | `booking_list` |
+| `booking/booking-status/<int:pk>/` | `booking_status` | `BookingStatusUpdateView` (POST, inline status) | `booking_list` |
 | `booking/booking-detail-modal/<int:pk>/` | `booking_detail_modal` | `BookingDetailModalView` | `booking_list` |
 
 ### Public (No Login) Views
@@ -317,6 +331,12 @@ HORILLA_BEAT_SCHEDULE = {
 
 The task finds bookings whose `reminder_at` (`start_datetime - reminder_hours`) falls within the
 current 15-minute window and sends an HTML reminder email to the booker.
+
+---
+
+## Booking page form
+
+`BookingPageForm` lists **Title** first, before Shift Hours, in both `Meta.fields` and the first section of `SECTIONS`. The Meeting Provider field swapped in by `partials/location_field.html` when Online Meeting is toggled uses the shared select2 style (placeholder "Select Meeting Provider", clear button, blank option hidden from the list) with an info icon "Required when Online Meeting is enabled." instead of an asterisk.
 
 ---
 

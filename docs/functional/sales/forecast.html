@@ -183,7 +183,12 @@
 
                     <h3 id="setting-a-target">3.1 Setting a target</h3>
                     <ol class="steps">
-                        <li>Click <strong>Set Target</strong>.</li>
+                        <li>
+                            Click <strong>Set Target</strong>. <strong>Forecast Period</strong> and
+                            <strong>Forecast Type</strong> are already filled with the ones picked on the page behind
+                            it. Required fields are marked with a red star, and errors show under the field after you
+                            click <strong>Save</strong>.
+                        </li>
                         <li>
                             <strong>Set Target For</strong> is one choice:
                             <ul>
@@ -193,7 +198,10 @@
                                 </li>
                                 <li>
                                     <strong>Role Hierarchy</strong> divides that total across the selected role and the
-                                    roles under it.
+                                    roles under it. The total is split equally among the users of the lowest roles. A
+                                    role above them shows the roles below it plus its own share, which starts at 0.
+                                    Changing a role's figure gives that role its own share, and the button then reads
+                                    <strong>Reset Split</strong>.
                                 </li>
                             </ul>
                         </li>
@@ -204,6 +212,10 @@
                         <li>For a role target, choose the role, the period, the forecast type, and the one total.</li>
                         <li>Click <strong>Save</strong>.</li>
                     </ol>
+                    <p>
+                        Which users you can set targets for follows the forecast target permissions. With only the
+                        view own permission you can set targets for users in the roles below yours, not for yourself.
+                    </p>
                     <div class="warning">
                         <span class="label">Warning</span>
                         <p>

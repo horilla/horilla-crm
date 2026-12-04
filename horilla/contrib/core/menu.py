@@ -173,6 +173,13 @@ class GeneralSettings:
             "hx-push-url": "true",
             "hx-select": "#permission-view",
             "hx-select-oob": "#settings-sidebar",
+            # Same any-of list the role/permission views are guarded with
+            "perm": [
+                "auth.view_permission",
+                "auth.view_group",
+                "auth.change_permission",
+                "auth.change_group",
+            ],
             "order": 3,
         },
     ]
@@ -296,7 +303,7 @@ class AboutSystemSettings:
             "hx-push-url": "true",
             "hx-select": "#version-info-view",
             "hx-select-oob": "#settings-sidebar",
-            "perm": "core.view_recyclebin",
+            "perm": "core.can_view_horilla_about_system",
         }
     ]
 

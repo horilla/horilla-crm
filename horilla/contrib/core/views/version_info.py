@@ -3,11 +3,16 @@
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.shortcuts import render
+from horilla.utils.decorators import method_decorator, permission_required_or_denied
 from horilla.utils.version import collect_all_versions
 from horilla.views.generic import TemplateView
 from horilla.web import Http404
 
 
+@method_decorator(
+    permission_required_or_denied("core.can_view_horilla_about_system"),
+    name="dispatch",
+)
 class VersionInfotemplateView(LoginRequiredMixin, TemplateView):
     """
     View to display version information of Horilla and its modules.

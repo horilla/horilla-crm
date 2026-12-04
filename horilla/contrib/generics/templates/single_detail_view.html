@@ -84,10 +84,11 @@
             {% endif %}
 
             <!-- Actions -->
-            {% if actions or action_method %}
+            {% filter_actions_by_permission actions object as allowed_actions %}
+            {% if allowed_actions or action_method %}
                 <div class="flex gap-1 ms-auto">
-                    {% if actions and not action_method %}
-                        {% for action in actions %}
+                    {% if allowed_actions and not action_method %}
+                        {% for action in allowed_actions %}
                             <a
                                 {{ action.attrs|format:object|safe }}
                                 class="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-800 whitespace-nowrap"

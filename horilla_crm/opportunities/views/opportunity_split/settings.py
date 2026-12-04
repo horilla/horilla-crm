@@ -26,6 +26,17 @@ from horilla_crm.opportunities.models import (
     OpportunitySplitType,
 )
 
+# Split types are a supporting model of Opportunity Splits, so the Split Settings
+# page follows the Opportunity Split permissions and needs none of its own.
+SPLIT_SETTINGS_VIEW_PERMS = ["opportunities.view_opportunitysplit"]
+SPLIT_SETTINGS_CHANGE_PERM = "opportunities.change_opportunitysplit"
+# Changing the page's own settings (Enable Opportunity Split, who can be added):
+# the split permission, or the opportunity settings permission as before.
+SPLIT_SETTINGS_CHANGE_PERMS = [
+    SPLIT_SETTINGS_CHANGE_PERM,
+    "opportunities.change_opportunitysettings",
+]
+
 
 class TeamSellingRequiredMixin:
     """
@@ -85,6 +96,9 @@ class SplitEnabledRequiredMixin:
         return super().dispatch(request, *args, **kwargs)
 
 
+@method_decorator(
+    permission_required_or_denied(SPLIT_SETTINGS_VIEW_PERMS), name="dispatch"
+)
 class SplitTypeView(LoginRequiredMixin, TeamSellingRequiredMixin, TemplateView):
     """
     View to display and manage Team Selling setup
@@ -98,6 +112,7 @@ class SplitTypeView(LoginRequiredMixin, TeamSellingRequiredMixin, TemplateView):
         company = get_active_company(self.request)
         settings = OpportunitySettings.get_settings(company)
         context["settings"] = settings
+        context["change_split_perms"] = SPLIT_SETTINGS_CHANGE_PERMS
         context["team_selling_enabled"] = settings.team_selling_enabled
         context["split_enabled"] = settings.split_enabled
         context["allow_all_users_in_splits"] = settings.allow_all_users_in_splits
@@ -105,9 +120,7 @@ class SplitTypeView(LoginRequiredMixin, TeamSellingRequiredMixin, TemplateView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required("opportunities.view_opportunitysplittype"), name="dispatch"
-)
+@method_decorator(permission_required(SPLIT_SETTINGS_VIEW_PERMS), name="dispatch")
 class OpportunitySplitNavbar(
     LoginRequiredMixin, TeamSellingRequiredMixin, HorillaNavView
 ):
@@ -130,6 +143,9 @@ class OpportunitySplitNavbar(
 
 
 @method_decorator(htmx_required, name="dispatch")
+@method_decorator(
+    permission_required_or_denied(SPLIT_SETTINGS_VIEW_PERMS), name="dispatch"
+)
 class OpportunitySplitListView(
     LoginRequiredMixin, TeamSellingRequiredMixin, HorillaListView
 ):
@@ -138,6 +154,9 @@ class OpportunitySplitListView(
     """
 
     model = OpportunitySplitType
+    # The page already requires one of SPLIT_SETTINGS_VIEW_PERMS, so the split
+    # types are listed in full: no second view-permission filter on the model.
+    owner_filtration = False
     view_id = "opportunity-split-list"
     search_url = reverse_lazy("opportunities:opportunity_split_list")
     main_url = reverse_lazy("opportunities:opportunity_split_view")
@@ -156,7 +175,7 @@ class OpportunitySplitListView(
 
 
 @method_decorator(
-    permission_required_or_denied("opportunities.change_opportunitysettings"),
+    permission_required_or_denied(SPLIT_SETTINGS_CHANGE_PERMS),
     name="dispatch",
 )
 class ToggleOpportunitySplitView(LoginRequiredMixin, TeamSellingRequiredMixin, View):
@@ -196,7 +215,7 @@ class ToggleOpportunitySplitView(LoginRequiredMixin, TeamSellingRequiredMixin, V
 
 
 @method_decorator(
-    permission_required_or_denied("opportunities.change_opportunitysettings"),
+    permission_required_or_denied(SPLIT_SETTINGS_CHANGE_PERMS),
     name="dispatch",
 )
 class ToggleAllowAllUsersSplitView(LoginRequiredMixin, TeamSellingRequiredMixin, View):
@@ -249,7 +268,7 @@ class OpportunitySplitTypeActiveToggleView(
             split_type = OpportunitySplitType.objects.get(pk=kwargs["pk"])
             user = request.user
 
-            if user.has_perm("opportunity.change_opportunitysplittype"):
+            if user.has_perm(SPLIT_SETTINGS_CHANGE_PERM):
                 # Toggle is_active
                 split_type.is_active = not getattr(split_type, "is_active", False)
                 split_type.save()

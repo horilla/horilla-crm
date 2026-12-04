@@ -720,6 +720,7 @@ class CampaignRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView)
                     "permission": "campaigns.change_campaign",
                     "own_permission": "campaigns.change_own_campaign",
                     "owner_field": "campaign_owner",
+                    "own_record_permissions": True,
                     "attrs": """
                         hx-get="{get_edit_campaign_url}"
                         hx-target="#modalBox"

@@ -1,6 +1,4 @@
-{% has_perm "opportunities.delete_opportunitysplit" as can_delete %}
-
-{% if can_delete %}
+{# Shown only in the splits list the opportunity grants (see OpportunityRelatedLists); no model permission needed. #}
     <div class="flex tablebtn">
         <button
             type="button"
@@ -28,4 +26,3 @@
             >
         </button>
     </div>
-{% endif %}

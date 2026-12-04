@@ -17,8 +17,8 @@ from horilla.contrib.generics.views import (
     HorillaSingleFormView,
 )
 from horilla.contrib.generics.views.details import (
+    check_child_delete_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import ValidationError
@@ -383,6 +383,16 @@ class AccountPartnerFormView(LoginRequiredMixin, HorillaSingleFormView):
         user = self.request.user
         if user.is_superuser:
             return True
+        pk = self.kwargs.get("pk")
+        if pk:
+            # Editing: the link is listed on both accounts' Partner tabs, so
+            # either account's owner may edit it.
+            rel = PartnerAccountRelationship.objects.filter(pk=pk).first()
+            return rel is not None and any(
+                check_record_change_access(user, side)
+                for side in (rel.account, rel.partner)
+                if side is not None
+            )
         account = self._get_account()
         if account:
             return check_record_change_access(user, account)
@@ -437,7 +447,7 @@ class ChildAccountDeleteView(LoginRequiredMixin, View):
         child_account = get_object_or_404(Account, pk=pk)
 
         parent_account = child_account.parent_account or child_account
-        has_permission = check_record_delete_access(request.user, parent_account)
+        has_permission = check_child_delete_access(request.user, parent_account)
 
         if not has_permission:
             messages.error(
@@ -480,11 +490,21 @@ class PartnerAccountDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """
 
     model = PartnerAccountRelationship
+    # Access is decided in dispatch() from the parent record, not from the
+    # child model's own delete permission.
+    check_delete_permission = False
 
     def dispatch(self, request, *args, **kwargs):
-        """Require delete access on the related account before proceeding."""
+        """
+        Require delete access on either account the link joins: it is listed on
+        both accounts' Partner tabs.
+        """
         rel = get_object_or_404(PartnerAccountRelationship, pk=self.kwargs.get("pk"))
-        if not check_record_delete_access(request.user, rel.account):
+        if not any(
+            check_child_delete_access(request.user, side)
+            for side in (rel.account, rel.partner)
+            if side is not None
+        ):
             return render(request, "403.html", {"modal": True})
         return super().dispatch(request, *args, **kwargs)
 

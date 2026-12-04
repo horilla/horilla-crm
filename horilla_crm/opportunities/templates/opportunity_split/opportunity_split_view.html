@@ -1,6 +1,7 @@
 {% extends "settings/settings.html" %}
 {% block settings %}
-    {% has_perm "opportunities.change_opportunitysettings" as change_opportunitysettings %}
+    {# The split page follows the Opportunity Split permissions; the settings permission also works. #}
+    {% has_perm change_split_perms as change_opportunitysettings %}
     {% if team_selling_enabled %}
         <div id="opportunity-split-view">
             {% reload_button "#opportunity-split-view" %}

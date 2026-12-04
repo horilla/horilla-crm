@@ -249,10 +249,46 @@ exclude_fields = [
 ]
 
 
-@method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
+CAPTURE_FORM_VIEW = "leads.view_leadcaptureform"
+CAPTURE_FORM_ADD = "leads.add_leadcaptureform"
+CAPTURE_FORM_CHANGE = "leads.change_leadcaptureform"
+
+
+def _active_capture_form(request):
+    """The active company's saved capture form, or None (there is one per company)."""
+    return LeadCaptureForm.objects.filter(
+        company=get_active_company(request), is_active=True
+    ).first()
+
+
+def can_edit_capture_form(request, saved_form=None):
+    """
+    May the user edit the capture form (open the builder, save it)?
+
+    ``change_leadcaptureform`` edits the form that exists; ``add_leadcaptureform``
+    creates the first one while the company has none. Viewing needs
+    ``view_leadcaptureform``, and is read-only.
+    """
+    user = request.user
+    if user.is_superuser:
+        return True
+    if saved_form is None:
+        saved_form = _active_capture_form(request)
+    return user.has_perm(CAPTURE_FORM_CHANGE if saved_form else CAPTURE_FORM_ADD)
+
+
+# Opening the page (read-only unless the user may edit): any of the three.
+open_capture_form_page = permission_required_or_denied(
+    [CAPTURE_FORM_VIEW, CAPTURE_FORM_ADD, CAPTURE_FORM_CHANGE]
 )
+# Builder helpers used while editing (live preview, add/remove field, toggles).
+edit_capture_form_helper = permission_required_or_denied(
+    [CAPTURE_FORM_ADD, CAPTURE_FORM_CHANGE]
+)
+
+
+@method_decorator(htmx_required, name="dispatch")
+@method_decorator(open_capture_form_page, name="dispatch")
 class LeadFormBuilderNavbar(LoginRequiredMixin, HorillaNavView):
     """Navbar for the web-to-lead form builder (Edit / Cancel / Generate)."""
 
@@ -270,18 +306,25 @@ class LeadFormBuilderNavbar(LoginRequiredMixin, HorillaNavView):
     @cached_property
     def has_saved_form(self):
         """Whether the active company already has a saved capture form."""
-        return LeadCaptureForm.objects.filter(
-            company=get_active_company(self.request), is_active=True
-        ).exists()
+        return _active_capture_form(self.request) is not None
+
+    @cached_property
+    def can_edit(self):
+        """Whether the user may edit (change) or create (add) the capture form."""
+        return can_edit_capture_form(self.request)
 
     @cached_property
     def is_editing(self):
         """Whether the builder is open for editing (or first-time creation)."""
-        return bool(self.request.GET.get("edit")) or not self.has_saved_form
+        return self.can_edit and (
+            bool(self.request.GET.get("edit")) or not self.has_saved_form
+        )
 
     @cached_property
     def new_button(self):
-        """Edit Form in view mode, Generate while building."""
+        """Edit Form in view mode, Generate while building; none without edit rights."""
+        if not self.can_edit:
+            return None
         # hx-disable stops the navbar's default hx-get so onclick alone drives it
         if not self.is_editing:
             return {
@@ -314,9 +357,7 @@ class LeadFormBuilderNavbar(LoginRequiredMixin, HorillaNavView):
         return None
 
 
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
-)
+@method_decorator(open_capture_form_page, name="dispatch")
 class LeadFormBuilderView(LoginRequiredMixin, TemplateView):
     """View for building lead capture forms"""
 
@@ -330,11 +371,15 @@ class LeadFormBuilderView(LoginRequiredMixin, TemplateView):
         lead_fields = get_builder_lead_fields()
         context["lead_fields"] = lead_fields
         context["nav_url"] = reverse("leads:form_builder_nav_bar")
-        context["lead_owners"] = User.objects.filter(is_active=True)
+        context["lead_owners"] = User.objects.filter(
+            is_active=True, company=get_active_company(self.request)
+        )
 
-        saved_form = LeadCaptureForm.objects.filter(
-            company=get_active_company(self.request), is_active=True
-        ).first()
+        saved_form = _active_capture_form(self.request)
+        can_edit = can_edit_capture_form(self.request, saved_form)
+        if not saved_form and not can_edit:
+            # Nothing to show a read-only user yet, and they may not build one.
+            context["read_only_empty"] = True
         if saved_form:
             context["saved_form"] = saved_form
             context["form_url"] = build_public_form_url(self.request, saved_form.id)
@@ -357,7 +402,7 @@ class LeadFormBuilderView(LoginRequiredMixin, TemplateView):
                 saved_form.save(update_fields=["generated_html"])
                 translation.deactivate()
 
-            if self.request.GET.get("edit"):
+            if self.request.GET.get("edit") and can_edit:
                 selected_fields = list(
                     dict.fromkeys(parse_selected_fields(saved_form.selected_fields))
                 )
@@ -386,9 +431,7 @@ class LeadFormBuilderView(LoginRequiredMixin, TemplateView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
-)
+@method_decorator(edit_capture_form_helper, name="dispatch")
 class UpdateFormHeadingView(LoginRequiredMixin, TemplateView):
     """HTMX view to update form heading"""
 
@@ -411,9 +454,7 @@ class UpdateFormHeadingView(LoginRequiredMixin, TemplateView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
-)
+@method_decorator(edit_capture_form_helper, name="dispatch")
 class UpdateFormPreviewView(LoginRequiredMixin, TemplateView):
     """HTMX view to update form preview"""
 
@@ -433,9 +474,7 @@ class UpdateFormPreviewView(LoginRequiredMixin, TemplateView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
-)
+@method_decorator(edit_capture_form_helper, name="dispatch")
 class SaveLeadFormView(LoginRequiredMixin, FormView):
     """View to save lead capture form configuration - one per company"""
 
@@ -452,6 +491,12 @@ class SaveLeadFormView(LoginRequiredMixin, FormView):
     ]
     success_url = reverse_lazy("leads:form_builder")
     template_name = "web_to_lead/lead_form_builder.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        """Saving changes the form (change permission) or creates the first one (add)."""
+        if request.user.is_authenticated and not can_edit_capture_form(request):
+            return render(request, "403.html", status=403)
+        return super().dispatch(request, *args, **kwargs)
 
     def get_form_class(self):
         """Dynamically create the form class."""
@@ -598,7 +643,9 @@ class SaveLeadFormView(LoginRequiredMixin, FormView):
                 "errors": form.errors,
                 "lead_fields": lead_fields,
                 "form_data": form_data,
-                "lead_owners": User.objects.filter(is_active=True),
+                "lead_owners": User.objects.filter(
+                    is_active=True, company=get_active_company(self.request)
+                ),
                 "preview_fields": preview_fields,
                 "preview_html": mark_safe(
                     render_form_preview(
@@ -617,9 +664,7 @@ class SaveLeadFormView(LoginRequiredMixin, FormView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
-)
+@method_decorator(edit_capture_form_helper, name="dispatch")
 class AddFieldView(LoginRequiredMixin, TemplateView):
     """HTMX view to add a field to selected list"""
 
@@ -645,9 +690,7 @@ class AddFieldView(LoginRequiredMixin, TemplateView):
         return response
 
 
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
-)
+@method_decorator(edit_capture_form_helper, name="dispatch")
 class RemoveFieldView(LoginRequiredMixin, View):
     """HTMX view to remove a field from selected list."""
 
@@ -846,9 +889,7 @@ class PublicLeadFormView(CreateView):
         return super().form_invalid(form)
 
 
-@method_decorator(
-    permission_required_or_denied("leads.add_leadcaptureform"), name="dispatch"
-)
+@method_decorator(edit_capture_form_helper, name="dispatch")
 class ToggleReturnUrlView(LoginRequiredMixin, View):
     """Toggle between return URL and success message fields"""
 

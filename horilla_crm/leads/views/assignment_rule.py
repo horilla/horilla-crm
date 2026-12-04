@@ -195,9 +195,6 @@ class LeadAssignmentActivateView(LoginRequiredMixin, View):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadassignmentrule"), name="dispatch"
-)
 class LeadAssignmentForm(LoginRequiredMixin, HorillaSingleFormView):
     """
     create and update from view for assignment rules."""
@@ -316,7 +313,11 @@ class AssignmentRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
     @cached_property
     def new_button(self):
         """Add Condition button."""
-        if not self.request.user.has_perm("leads.add_leadassignmentcondition"):
+        user = self.request.user
+        if not (
+            user.has_perm("leads.change_leadassignmentrule")
+            or user.has_perm("leads.add_leadassignmentcondition")
+        ):
             return None
         pk = self.request.GET.get("pk")
         if not pk:
@@ -357,9 +358,6 @@ class AssignmentRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_leadassignmentcondition"), name="dispatch"
-)
 class AssignmentConditionFormView(LoginRequiredMixin, HorillaSingleFormView):
     """Create / update a LeadAssignmentCondition from the assignment rule detail view."""
 
@@ -371,6 +369,13 @@ class AssignmentConditionFormView(LoginRequiredMixin, HorillaSingleFormView):
     hidden_fields = ["rule"]
     modal_height = False
     save_and_new = False
+
+    def has_permission(self):
+        """Conditions belong to the rule: changing the rule is enough to manage them."""
+        return (
+            self.request.user.has_perm("leads.change_leadassignmentrule")
+            or super().has_permission()
+        )
 
     def get_form_kwargs(self):
         """
@@ -497,13 +502,19 @@ class ToggleNotifyMethodFieldView(LoginRequiredMixin, TemplateView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("leads.delete_leadassignmentcondition", modal=True),
+    permission_required_or_denied(
+        ["leads.delete_leadassignmentcondition", "leads.change_leadassignmentrule"],
+        modal=True,
+    ),
     name="dispatch",
 )
 class AssignmentConditionDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
-    """Delete a LeadAssignmentCondition."""
+    """Delete a LeadAssignmentCondition (allowed to whoever may change its rule)."""
 
     model = LeadAssignmentCondition
+    # The permission is decided by the decorator above (the rule's change
+    # permission, or the condition's own delete permission).
+    check_delete_permission = False
 
     def get_post_delete_response(self):
         return HxTriggerResponse()

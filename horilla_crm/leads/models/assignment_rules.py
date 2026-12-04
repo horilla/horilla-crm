@@ -106,6 +106,9 @@ class LeadAssignmentRule(HorillaCoreModel):
                 "toggle_url": reverse_lazy(
                     "leads:assignment_rule_activate", kwargs={"pk": self.pk}
                 ),
+                # The switch is greyed out for users who lack this permission
+                # (the activate endpoint requires the same one).
+                "change_permission": "leads.change_leadassignmentrule",
             },
         )
 

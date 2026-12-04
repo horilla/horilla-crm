@@ -140,9 +140,6 @@ class MailToLeadListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("leads.add_emailtoleadconfig"), name="dispatch"
-)
 class MailToLeadFormView(LoginRequiredMixin, HorillaSingleFormView):
     """View to create or edit a mail to lead configuration instance."""
 

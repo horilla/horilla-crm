@@ -113,7 +113,7 @@ class OpportunitiesSettings:
             "hx-push-url": "true",
             "hx-select": "#opportunity-split-view",
             "hx-select-oob": "#settings-sidebar",
-            "perm": "opportunities.view_opportunitysplittype",
+            "perm": "opportunities.view_opportunitysplit",
             "condition": staticmethod(OpportunitySettings.is_team_selling_enabled),
         },
         {

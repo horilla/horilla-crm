@@ -30,7 +30,12 @@
                                     <span class="text-sm font-medium">{% trans "Rule" %} {{ forloop.counter }}</span>
 
                                     <div class="flex items-center gap-4">
+                                        {# Conditions belong to the rule: whoever may change the rule manages its conditions. #}
+                                        {% has_perm "leads.change_leadassignmentrule" as can_edit_condition %}
+                                        {% has_perm "leads.change_leadassignmentrule" as can_delete_condition %}
+                                        {% if can_edit_condition or can_delete_condition %}
                                         <div class="flex tablebtn" onclick="event.stopPropagation()">
+                                            {% if can_edit_condition %}
                                             <button
                                                 type="button"
                                                 class="w-10 h-7 bg-dark-25 flex-1 flex justify-center border-e border-e-[white] hover:bg-dark-50 transition duration-300 items-center"
@@ -42,6 +47,8 @@
                                             >
                                                 <img src="{% static 'assets/icons/edit.svg' %}" alt="" width="16">
                                             </button>
+                                            {% endif %}
+                                            {% if can_delete_condition %}
                                             <button
                                                 type="button"
                                                 class="w-10 h-7 bg-dark-25 flex-1 flex justify-center hover:bg-dark-50 transition duration-300 items-center"
@@ -55,7 +62,9 @@
                                             >
                                                 <img src="{% static 'assets/icons/a4.svg' %}" alt="" width="16">
                                             </button>
+                                            {% endif %}
                                         </div>
+                                        {% endif %}
                                         <svg
                                             class="w-5 transform transition-transform"
                                             xmlns="http://www.w3.org/2000/svg"

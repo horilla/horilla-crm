@@ -62,7 +62,9 @@ class BigDealAlertNavbar(LoginRequiredMixin, HorillaNavView):
 
     nav_title = _("Big Deal Alerts")
     nav_description = _(
-        "Get notified automatically when a high-value opportunity is created."
+        "Get notified automatically when a high-value opportunity is created. "
+        "Big deal alerts are automations, so who can view, add, edit or delete "
+        "them is set with the Automation permissions."
     )
     search_url = reverse_lazy("opportunities:big_deal_alert_list")
     main_url = reverse_lazy("opportunities:big_deal_alert_view")

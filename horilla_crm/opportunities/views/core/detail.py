@@ -13,7 +13,7 @@ from horilla.contrib.generics.views import (
 )
 from horilla.db.models import ForeignKey
 from horilla.urls import reverse_lazy
-from horilla.utils.decorators import method_decorator, permission_required_or_denied
+from horilla.utils.decorators import method_decorator
 from horilla.utils.functional import cached_property  # type: ignore
 from horilla.utils.translation import gettext_lazy as _
 from horilla.web import Http404
@@ -22,15 +22,11 @@ from horilla.web import Http404
 from horilla_crm.opportunities.forms import OpportunitySingleForm
 from horilla_crm.opportunities.models import Opportunity
 
+from .access import opportunity_view_required
 from .base import OpportunityListView
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["opportunities.view_opportunity", "opportunities.view_own_opportunity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(opportunity_view_required, name="dispatch")
 class OpportunityDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailView):
     """Detail view for opportunities."""
 
@@ -264,12 +260,7 @@ class OpportunityDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDeta
         return None
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["opportunities.view_opportunity", "opportunities.view_own_opportunity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(opportunity_view_required, name="dispatch")
 class OpportunityDetailViewTabView(LoginRequiredMixin, HorillaDetailTabView):
     """Detail view tab view for opportunities."""
 
@@ -287,12 +278,7 @@ class OpportunityDetailViewTabView(LoginRequiredMixin, HorillaDetailTabView):
     }
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["opportunities.view_opportunity", "opportunities.view_own_opportunity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(opportunity_view_required, name="dispatch")
 class OpportunityDetailTab(LoginRequiredMixin, HorillaDetailSectionView):
     """Detail tab view for opportunities."""
 
@@ -301,12 +287,7 @@ class OpportunityDetailTab(LoginRequiredMixin, HorillaDetailSectionView):
     non_editable_fields = ["expected_revenue", "forecast_category", "probability"]
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["opportunities.view_opportunity", "opportunities.view_own_opportunity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(opportunity_view_required, name="dispatch")
 class OpportunityActivityTabView(LoginRequiredMixin, HorillaActivitySectionView):
     """
     Activity Tab View
@@ -315,12 +296,7 @@ class OpportunityActivityTabView(LoginRequiredMixin, HorillaActivitySectionView)
     model = Opportunity
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["opportunities.view_opportunity", "opportunities.view_own_opportunity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(opportunity_view_required, name="dispatch")
 class OpportunitiesNotesAndAttachments(
     LoginRequiredMixin, HorillaNotesAttachementSectionView
 ):
@@ -329,12 +305,7 @@ class OpportunitiesNotesAndAttachments(
     model = Opportunity
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["opportunities.view_opportunity", "opportunities.view_own_opportunity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(opportunity_view_required, name="dispatch")
 class OpportunityHistoryTabView(LoginRequiredMixin, HorillaHistorySectionView):
     """
     History Tab View

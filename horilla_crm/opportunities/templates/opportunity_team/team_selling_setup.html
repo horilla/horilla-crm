@@ -93,7 +93,7 @@
                         >
                         </button>
                         <div
-                            class="rounded-md border border-primary-400 mb-3 overflow-hidden [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg {% if access_type != 'all' %}cursor-pointer{% endif %}"
+                            class="rounded-md border border-primary-400 mb-3 overflow-hidden [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg {% if access_type != 'all' and change_opportunitysettings %}cursor-pointer{% endif %}{% if not change_opportunitysettings %} pointer-events-none opacity-50 cursor-not-allowed hover:!translate-y-0 hover:!shadow-none{% endif %}"
                             {% if access_type != 'all' %}
                                 hx-get="{% url 'opportunities:team_selling_setup' %}?check=1"
                                 hx-target="#opportunity-team-settings"
@@ -121,7 +121,7 @@
                                         class="text-xs font-medium text-white bg-primary-600 px-2 py-0.5 rounded-full"
                                     >{% trans "Active" %}</span>
                                 {% else %}
-                                    <span class="text-xs text-gray-400">{% trans "Click To Activate" %}</span>
+                                    {% if change_opportunitysettings %}<span class="text-xs text-gray-400">{% trans "Click To Activate" %}</span>{% endif %}
                                 {% endif %}
                             </div>
                         </div>
@@ -139,7 +139,7 @@
                         >
                         </button>
                         <div
-                            class="rounded-md border border-primary-400 mb-3 overflow-hidden [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg cursor-pointer"
+                            class="rounded-md border border-primary-400 mb-3 overflow-hidden [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg {% if change_opportunitysettings %}cursor-pointer{% endif %}{% if not change_opportunitysettings %} pointer-events-none opacity-50 cursor-not-allowed hover:!translate-y-0 hover:!shadow-none{% endif %}"
                             {% if access_type == 'roles' %}
                                 onclick="htmx.trigger(document.getElementById('access-roles-btn'), 'confirmed')"
                             {% else %}
@@ -166,7 +166,7 @@
                                         <p class="text-sm font-semibold text-gray-800">{% trans "Specific Roles" %}</p>
                                         <p class="text-xs text-gray-500">
                                             {% trans "Only users with selected roles can use team selling." %}
-                                            {% if access_type == 'roles' %}
+                                            {% if access_type == 'roles' and change_opportunitysettings %}
                                                 <span
                                                     class="text-primary-500"
                                                 >{% trans "· Click To Add Or Remove Roles" %}</span>{% endif %}
@@ -212,7 +212,7 @@
                                             class="text-xs font-medium text-white bg-primary-600 px-2 py-0.5 rounded-full"
                                         >{% trans "Active" %}</span>
                                     {% else %}
-                                        <span class="text-xs text-gray-400">{% trans "Click To Select" %}</span>
+                                        {% if change_opportunitysettings %}<span class="text-xs text-gray-400">{% trans "Click To Select" %}</span>{% endif %}
                                     {% endif %}
                                 </div>
                             </div>
@@ -231,7 +231,7 @@
                         >
                         </button>
                         <div
-                            class="rounded-md border border-primary-400 overflow-hidden [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg cursor-pointer"
+                            class="rounded-md border border-primary-400 overflow-hidden [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg {% if change_opportunitysettings %}cursor-pointer{% endif %}{% if not change_opportunitysettings %} pointer-events-none opacity-50 cursor-not-allowed hover:!translate-y-0 hover:!shadow-none{% endif %}"
                             {% if access_type == 'users' %}
                                 onclick="htmx.trigger(document.getElementById('access-users-btn'), 'confirmed')"
                             {% else %}
@@ -257,7 +257,7 @@
                                         <p class="text-sm font-semibold text-gray-800">{% trans "Specific Users" %}</p>
                                         <p class="text-xs text-gray-500">
                                             {% trans "Only selected individual users can use team selling." %}
-                                            {% if access_type == 'users' %}
+                                            {% if access_type == 'users' and change_opportunitysettings %}
                                                 <span
                                                     class="text-primary-500"
                                                 >{% trans "· Click To Add Or Remove Users" %}</span>{% endif %}
@@ -303,7 +303,7 @@
                                             class="text-xs font-medium text-white bg-primary-600 px-2 py-0.5 rounded-full"
                                         >{% trans "Active" %}</span>
                                     {% else %}
-                                        <span class="text-xs text-gray-400">{% trans "Click To Select" %}</span>
+                                        {% if change_opportunitysettings %}<span class="text-xs text-gray-400">{% trans "Click To Select" %}</span>{% endif %}
                                     {% endif %}
                                 </div>
                             </div>

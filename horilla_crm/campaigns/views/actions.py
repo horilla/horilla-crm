@@ -18,8 +18,8 @@ from horilla.contrib.generics.views import (
     HorillaSingleFormView,
 )
 from horilla.contrib.generics.views.details import (
+    check_child_delete_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 from horilla.contrib.generics.views.multi_form import HorillaMultiStepFormView
 from horilla.core.exceptions import ValidationError
@@ -303,7 +303,7 @@ class ChildCampaignDeleteView(LoginRequiredMixin, View):
         child_campaign = get_object_or_404(Campaign, pk=pk)
 
         parent_campaign = child_campaign.parent_campaign or child_campaign
-        has_permission = check_record_delete_access(request.user, parent_campaign)
+        has_permission = check_child_delete_access(request.user, parent_campaign)
 
         if not has_permission:
             messages.error(
@@ -354,6 +354,7 @@ class AddToCampaignFormview(LoginRequiredMixin, HorillaSingleFormView):
     modal_height = False
     form_title = _("Add to Campaign")
     hidden_fields = ["lead"]
+    unrestricted_fields = ["campaign"]
     save_and_new = False
 
     def _get_lead(self):
@@ -433,6 +434,16 @@ class AddCampaignMemberFormview(LoginRequiredMixin, HorillaSingleFormView):
         user = self.request.user
         if user.is_superuser:
             return True
+        # Editing a member: the campaign comes from the member itself, since an
+        # edit link carries only the member's id.
+        pk = self.kwargs.get("pk")
+        if pk:
+            member = (
+                CampaignMember.objects.filter(pk=pk).select_related("campaign").first()
+            )
+            if member is not None and member.campaign is not None:
+                return check_record_change_access(user, member.campaign)
+            return False
         campaign_id = (
             self.request.GET.get("id")
             or self.request.GET.get("campaign")
@@ -487,12 +498,21 @@ class CampaignMemberDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """
 
     model = CampaignMember
+    # Access is decided in dispatch() from the parent record, not from the
+    # child model's own delete permission.
+    check_delete_permission = False
 
     def dispatch(self, request, *args, **kwargs):
-        """Require delete access on the parent campaign before proceeding."""
+        """
+        Require delete access on a record the membership joins: the campaign, or
+        the lead or contact that is the member (it is listed on all of them).
+        """
         member = get_object_or_404(CampaignMember, pk=self.kwargs.get("pk"))
-        parent = member.campaign
-        if not check_record_delete_access(request.user, parent):
+        if not any(
+            check_child_delete_access(request.user, side)
+            for side in (member.campaign, member.lead, member.contact)
+            if side is not None
+        ):
             return render(request, "403.html", {"modal": True})
         return super().dispatch(request, *args, **kwargs)
 
@@ -515,6 +535,7 @@ class AddContactToCampaignFormView(LoginRequiredMixin, HorillaSingleFormView):
     modal_height = False
     form_title = _("Add to Campaign")
     hidden_fields = ["contact"]
+    unrestricted_fields = ["campaign"]
     save_and_new = False
 
     def _get_contact(self):
@@ -584,12 +605,21 @@ class CampaignContactMemberDeleteView(LoginRequiredMixin, HorillaSingleDeleteVie
     """
 
     model = CampaignMember
+    # Access is decided in dispatch() from the parent record, not from the
+    # child model's own delete permission.
+    check_delete_permission = False
 
     def dispatch(self, request, *args, **kwargs):
-        """Require delete access on the related contact before proceeding."""
+        """
+        Require delete access on a record the membership joins: the contact, or
+        the campaign or lead it is listed on.
+        """
         member = get_object_or_404(CampaignMember, pk=self.kwargs.get("pk"))
-        parent = member.contact
-        if not check_record_delete_access(request.user, parent):
+        if not any(
+            check_child_delete_access(request.user, side)
+            for side in (member.contact, member.campaign, member.lead)
+            if side is not None
+        ):
             return render(request, "403.html", {"modal": True})
         return super().dispatch(request, *args, **kwargs)
 

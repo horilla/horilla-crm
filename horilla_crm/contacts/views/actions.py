@@ -15,8 +15,8 @@ from horilla.contrib.generics.views import (
     HorillaSingleFormView,
 )
 from horilla.contrib.generics.views.details import (
+    check_child_delete_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import ValidationError
@@ -484,7 +484,7 @@ class ChildContactDeleteView(LoginRequiredMixin, View):
         child_contact = get_object_or_404(Contact, pk=pk)
 
         parent_contact = child_contact.parent_contact or child_contact
-        has_permission = check_record_delete_access(request.user, parent_contact)
+        has_permission = check_child_delete_access(request.user, parent_contact)
 
         if not has_permission:
             messages.error(
@@ -535,11 +535,23 @@ class RelatedContactDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """View for deleting related contact account relationships."""
 
     model = ContactAccountRelationship
+    # Access is decided in dispatch() from the parent record, not from the
+    # child model's own delete permission.
+    check_delete_permission = False
 
     def dispatch(self, request, *args, **kwargs):
-        """Require delete access on the related contact before proceeding."""
+        """
+        Require delete access on either record the link joins. The same link is
+        listed on the contact's Accounts tab and on the account's Related
+        Contacts tab, and whoever may manage the record they list it on may
+        remove it.
+        """
         rel = get_object_or_404(ContactAccountRelationship, pk=self.kwargs.get("pk"))
-        if not check_record_delete_access(request.user, rel.contact):
+        if not any(
+            check_child_delete_access(request.user, side)
+            for side in (rel.contact, rel.account)
+            if side is not None
+        ):
             return render(request, "403.html", {"modal": True})
         return super().dispatch(request, *args, **kwargs)
 

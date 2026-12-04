@@ -20,6 +20,7 @@ from horilla.contrib.generics.views.delete import HorillaSingleDeleteView
 from horilla.contrib.generics.views.details import (
     HorillaModalDetailView,
     check_record_access,
+    check_record_change_access,
 )
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.shortcuts import get_object_or_404, render
@@ -40,6 +41,62 @@ from ..filters import CallLogFilter
 from ..models import AgentMapping, CallIntegrationSetting, CallLog, CallProvider
 
 logger = logging.getLogger(__name__)
+
+
+def _call_record(request, kwargs):
+    """The record a call belongs to, from the request or from the call log's own link."""
+    data = request.POST if request.method == "POST" else request.GET
+    model_name = (
+        request.GET.get("model_name")
+        or data.get("model_name")
+        or data.get("related_model_name")
+    )
+    object_id = (
+        request.GET.get("object_id")
+        or data.get("object_id")
+        or data.get("related_object_id")
+    )
+    try:
+        if model_name and object_id:
+            model_class = HorillaContentType.objects.get(
+                model=model_name.lower()
+            ).model_class()
+            return model_class.objects.filter(pk=int(object_id)).first()
+        pk = kwargs.get("pk")
+        if pk:
+            call_log = CallLog.all_objects.filter(pk=pk).first()
+            return call_log.get_related_object() if call_log else None
+    except Exception:
+        return None
+    return None
+
+
+def record_or_calllog_permission_required(perm, change=False, modal=False):
+    """
+    ``dispatch`` decorator for the calling views.
+
+    A call made from, or shown under, a record follows that record's access,
+    like its other tabs: ``change`` calls need change access to the record, the
+    rest need view access, and no call-log permission is required. A call that
+    belongs to no record needs the call-log ``perm``.
+    """
+
+    def decorator(view_func):
+        def wrapper(request, *args, **kwargs):
+            user = request.user
+            if not user.is_authenticated or user.is_superuser:
+                return view_func(request, *args, **kwargs)
+            record = _call_record(request, kwargs)
+            check = check_record_change_access if change else check_record_access
+            if (record is not None and check(user, record)) or user.has_perm(perm):
+                return view_func(request, *args, **kwargs)
+            return render(request, "403.html", {"modal": modal}, status=403)
+
+        wrapper.__name__ = getattr(view_func, "__name__", "wrapper")
+        wrapper.__doc__ = getattr(view_func, "__doc__", None)
+        return wrapper
+
+    return decorator
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -111,7 +168,8 @@ class CallLogDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("calls.add_calllog", modal=True), name="dispatch"
+    record_or_calllog_permission_required("calls.add_calllog", change=True, modal=True),
+    name="dispatch",
 )
 class ClickToCallView(LoginRequiredMixin, View):
     """
@@ -312,7 +370,9 @@ class ClickToCallView(LoginRequiredMixin, View):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(permission_required_or_denied("calls.view_calllog"), name="dispatch")
+@method_decorator(
+    record_or_calllog_permission_required("calls.view_calllog"), name="dispatch"
+)
 class CallStatusView(LoginRequiredMixin, View):
     """
     Returns the updated modal fragment. The calling modal refreshes it when the
@@ -404,7 +464,8 @@ class CallStatusView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("calls.add_calllog", modal=True), name="dispatch"
+    record_or_calllog_permission_required("calls.add_calllog", change=True, modal=True),
+    name="dispatch",
 )
 class CancelCallView(LoginRequiredMixin, View):
     """Cancel an active call via the provider adapter and update the CallLog."""
@@ -508,17 +569,17 @@ class ObjectCallLogView(LoginRequiredMixin, HorillaListView):
         if "section" in self.request.GET:
             query_params["section"] = self.request.GET.get("section")
         query_string = self.request.session.get(self.ordered_ids_key, [])
-        attrs = {}
-        if self.request.user.has_perm("calls.view_calllog"):
-            attrs = {
-                "hx-get": f"{{get_detail_url}}?instance_ids={query_string}",
-                "hx-target": "#detailModalBox",
-                "hx-swap": "innerHTML",
-                "hx-push-url": "false",
-                "hx-on:click": "openDetailModal();",
-                "style": "cursor:pointer",
-                "class": "hover:text-primary-600",
-            }
+        # The list only opens for users who can view the record (see dispatch()),
+        # and the call detail follows the same rule, so rows are always clickable.
+        attrs = {
+            "hx-get": f"{{get_detail_url}}?instance_ids={query_string}",
+            "hx-target": "#detailModalBox",
+            "hx-swap": "innerHTML",
+            "hx-push-url": "false",
+            "hx-on:click": "openDetailModal();",
+            "style": "cursor:pointer",
+            "class": "hover:text-primary-600",
+        }
         return [
             {
                 "direction": {
@@ -584,7 +645,9 @@ class ObjectCallLogView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(permission_required_or_denied("calls.view_calllog"), name="dispatch")
+@method_decorator(
+    record_or_calllog_permission_required("calls.view_calllog"), name="dispatch"
+)
 class CallLogDetailView(LoginRequiredMixin, HorillaModalDetailView):
     """
     detail view of page

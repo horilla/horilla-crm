@@ -35,10 +35,16 @@ class CallListActionsExtension(MixinExtension):
                 "disabled_if": lambda row: True,
                 "disabled_title": "Read-only",
             }
-        if not (
-            self.request.user.has_perm("calls.add_calllog")
-            and CallIntegrationSetting.user_has_menu_access(self.request)
-        ):
+        # Calling from a record follows the record: anyone who may change it can
+        # call from it (no call-log permission needed), as long as the admin has
+        # enabled the call integration for them.
+        parent = self._get_parent_object()
+        from horilla.contrib.generics.views.details import check_record_change_access
+
+        can_call = self.request.user.has_perm("calls.add_calllog") or (
+            parent is not None and check_record_change_access(self.request.user, parent)
+        )
+        if not (can_call and CallIntegrationSetting.user_has_menu_access(self.request)):
             return context
         actions = [call_now, *context.get("visible_actions", [])]
         actions += context.get("dropdown_actions", [])

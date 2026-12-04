@@ -364,6 +364,16 @@ class Lead(HorillaCoreModel):
         )
 
     def __str__(self):
+        return self.get_display_name()
+
+    def get_display_name(self):
+        """
+        The lead as pickers, links and notifications show it: its title and id.
+
+        A plain method, so a deployment can change it with an
+        ``_inherit_mixin`` extension (e.g. to show a generated code alone)
+        without touching ``__str__``.
+        """
         return f"{str(self.title)}-{self.id}"
 
     def save(self, *args, **kwargs):

@@ -53,15 +53,51 @@ from ..services import WhatsAppAPIError, WhatsAppCloudAPIClient
 logger = logging.getLogger(__name__)
 
 
-def _can_access_conversation(user, conversation, change=False):
+GRANTS_SESSION_KEY = "whatsapp_conversation_grants"
+
+
+def remember_conversation_grant(request, conversation, change):
+    """
+    Remember, in the user's session, that they may open (and, with ``change``,
+    write to) ``conversation``. Called once the conversation is shown on a
+    record's WhatsApp tab the user can open: one conversation belongs to a phone
+    number, so it can be linked to a different record (say a lead with the same
+    number) than the one the user is working on.
+    """
+    grants = request.session.get(GRANTS_SESSION_KEY) or {"view": [], "change": []}
+    changed = False
+    for level in ("view", "change") if change else ("view",):
+        if conversation.pk not in grants.setdefault(level, []):
+            grants[level].append(conversation.pk)
+            changed = True
+    if changed:
+        request.session[GRANTS_SESSION_KEY] = grants
+
+
+def session_has_conversation_grant(session, conversation, change=False):
+    """True if the session was granted access when the user opened the record's tab."""
+    try:
+        grants = session.get(GRANTS_SESSION_KEY) or {}
+    except Exception:
+        return False
+    return conversation.pk in grants.get("change" if change else "view", [])
+
+
+def _can_access_conversation(user, conversation, change=False, request=None):
     """
     Object-level access check for a conversation.
 
-    Linked conversations defer to the related record's access rules. Conversations
-    with no live related record (never linked, or the record was deleted) fall
-    back to the model-level WhatsAppConversation permission instead of being
-    open to every authenticated user.
+    Linked conversations defer to the related record's access rules, or to the
+    access the user was given by opening a record that shares the phone number
+    (see ``remember_conversation_grant``). Conversations with no live related
+    record (never linked, or the record was deleted) fall back to the
+    model-level WhatsAppConversation permission instead of being open to every
+    authenticated user.
     """
+    if request is not None and session_has_conversation_grant(
+        request.session, conversation, change
+    ):
+        return True
     related_object = conversation.related_to
     if related_object:
         check = check_record_change_access if change else check_record_access
@@ -275,6 +311,10 @@ class WhatsAppRecordTabView(LoginRequiredMixin, DetailView):
         context["can_send_message"] = check_record_change_access(
             self.request.user, record
         )
+        if conversation is not None:
+            remember_conversation_grant(
+                self.request, conversation, context["can_send_message"]
+            )
         context["messages"] = (
             conversation.messages.select_related(
                 "template", "sent_by"
@@ -384,7 +424,7 @@ class WhatsAppMessageListView(LoginRequiredMixin, DetailView):
 
     def get(self, request, *args, **kwargs):
         self.object = self.get_object()
-        if not _can_access_conversation(request.user, self.object):
+        if not _can_access_conversation(request.user, self.object, request=request):
             return render(request, "403.html", status=403)
         after = request.GET.get("after")
         if after is not None:
@@ -443,7 +483,9 @@ class WhatsAppMessageItemView(LoginRequiredMixin, View):
         )
         if not message:
             raise Http404(_("Message not found."))
-        if not _can_access_conversation(request.user, message.conversation):
+        if not _can_access_conversation(
+            request.user, message.conversation, request=request
+        ):
             return render(request, "403.html", status=403)
         previous = (
             WhatsAppMessage.objects.filter(conversation_id=pk, pk__lt=message.pk)
@@ -471,7 +513,9 @@ class WhatsAppSendMessageView(LoginRequiredMixin, FormView):
         if not self.conversation or not self.conversation.account:
             raise Http404(_("Conversation not found."))
 
-        if not _can_access_conversation(request.user, self.conversation, change=True):
+        if not _can_access_conversation(
+            request.user, self.conversation, change=True, request=request
+        ):
             messages.error(
                 request, _("You don't have permission to message this record.")
             )
@@ -593,7 +637,9 @@ class WhatsAppSendTemplateView(LoginRequiredMixin, _TemplateParamMixin, View):
         if not self.conversation or not self.conversation.account:
             raise Http404(_("Conversation not found."))
 
-        if not _can_access_conversation(request.user, self.conversation, change=True):
+        if not _can_access_conversation(
+            request.user, self.conversation, change=True, request=request
+        ):
             messages.error(
                 request, _("You don't have permission to message this record.")
             )
@@ -794,7 +840,9 @@ class WhatsAppSendFlowView(LoginRequiredMixin, View):
         if not self.conversation or not self.conversation.account:
             raise Http404(_("Conversation not found."))
 
-        if not _can_access_conversation(request.user, self.conversation, change=True):
+        if not _can_access_conversation(
+            request.user, self.conversation, change=True, request=request
+        ):
             messages.error(
                 request, _("You don't have permission to message this record.")
             )
@@ -874,7 +922,9 @@ class WhatsAppSendBotRuleView(LoginRequiredMixin, View):
         if not self.conversation or not self.conversation.account:
             raise Http404(_("Conversation not found."))
 
-        if not _can_access_conversation(request.user, self.conversation, change=True):
+        if not _can_access_conversation(
+            request.user, self.conversation, change=True, request=request
+        ):
             messages.error(
                 request, _("You don't have permission to message this record.")
             )
@@ -916,7 +966,9 @@ class WhatsAppConversationTakeOverView(LoginRequiredMixin, View):
         if not conversation:
             raise Http404(_("Conversation not found."))
 
-        if not _can_access_conversation(request.user, conversation, change=True):
+        if not _can_access_conversation(
+            request.user, conversation, change=True, request=request
+        ):
             return JsonResponse({"success": False}, status=403)
 
         conversation.is_bot_active = False

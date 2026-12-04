@@ -51,5 +51,13 @@ class WhatsAppConversationConsumer(AsyncWebsocketConsumer):
         conversation = WhatsAppConversation.objects.filter(pk=conversation_id).first()
         if not conversation:
             return False
+        # Opened from a record's tab the user can access (the conversation may be
+        # linked to another record sharing the phone number).
+        from .views.inbox import session_has_conversation_grant
+
+        if session_has_conversation_grant(
+            self.scope.get("session") or {}, conversation
+        ):
+            return True
         related = conversation.related_to
         return not related or check_record_access(user, related)

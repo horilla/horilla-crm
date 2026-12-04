@@ -760,17 +760,18 @@ def get_assignable_target_user_ids(user):
     """
     Return the user ids ``user`` may set forecast targets for.
 
+    Only the forecast target permissions decide this, never the opportunity ones.
     ``None`` means no restriction: superusers, anyone with
-    ``view_opportunity`` (who already see every forecast), and users with
-    no forecast permission at all, such as a settings admin, so existing
-    setups keep working. Only a user holding just ``view_own_opportunity``
-    is limited to users in subordinate roles, never themselves: a manager
-    sets their reports' targets, and their own comes from the manager above.
+    ``view_forecasttarget``, and users with no forecast target permission at all,
+    such as a settings admin, so existing setups keep working. Only a user holding
+    just ``view_own_forecasttarget`` is limited to users in subordinate roles, never
+    themselves: a manager sets their reports' targets, and their own comes from the
+    manager above.
     """
     if (
         user.is_superuser
-        or user.has_perm("opportunities.view_opportunity")
-        or not user.has_perm("opportunities.view_own_opportunity")
+        or user.has_perm("forecast.view_forecasttarget")
+        or not user.has_perm("forecast.view_own_forecasttarget")
     ):
         return None
     return set(get_allowed_user_ids(user)) - {user.pk}

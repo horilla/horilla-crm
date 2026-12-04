@@ -860,7 +860,7 @@ class HorillaChartView(HorillaListView):
             if user and (
                 getattr(user, "is_superuser", False)
                 or user.has_perm("dashboard.change_dashboard")
-                or user.has_perm("dashboard.add_dashboard")
+                or user.has_perm("dashboard.change_own_dashboard")
             ):
                 try:
                     ct = HorillaContentType.objects.get_for_model(self.model)

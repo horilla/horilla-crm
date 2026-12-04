@@ -15,6 +15,7 @@ from horilla.utils.translation import gettext_lazy as _
 # Local imports
 from ..filters import DashboardFilter, DashboardFolderFilter
 from ..models import Dashboard, DashboardFolder
+from ..utils import DASHBOARD_ACTION_PERMS, DASHBOARD_FOLDER_ACTION_PERMS
 
 logger = logging.getLogger(__name__)
 
@@ -40,13 +41,9 @@ class FavouriteDashboardListView(LoginRequiredMixin, HorillaListView):
     @cached_property
     def action_method(self):
         """Determine if action buttons should be displayed based on user permissions."""
-        action_method = ""
-        if self.request.user.has_perm(
-            "dashboard.change_dashboard"
-        ) or self.request.user.has_perm("dashboard.delete_dashboard"):
-            action_method = "actions"
-
-        return action_method
+        return (
+            "actions" if self.request.user.has_any_perms(DASHBOARD_ACTION_PERMS) else ""
+        )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -111,16 +108,11 @@ class FavouriteFolderListView(HorillaListView):
     @cached_property
     def action_method(self):
         """Determine if action buttons should be displayed based on user permissions."""
-        action_method = ""
-        if (
-            self.request.user.has_perm("dashboard.change_dashboardfolder")
-            or self.request.user.has_perm("dashboard.delete_dashboardfolder")
-            or self.request.user.has_perm("dashboard.change_dashboard")
-            or self.request.user.has_perm("dashboard.delete_dashboard")
-        ):
-            action_method = "actions"
-
-        return action_method
+        return (
+            "actions"
+            if self.request.user.has_any_perms(DASHBOARD_FOLDER_ACTION_PERMS)
+            else ""
+        )
 
     columns = ["name"]
 

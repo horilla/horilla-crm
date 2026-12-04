@@ -30,7 +30,11 @@ from ..model_lookup import get_model_by_name
 
 # Local imports
 from ..models import DashboardComponent
-from ..utils import annotate_component_virtual_fields, apply_request_date_range
+from ..utils import (
+    DASHBOARD_COMPONENT_FORM_PERMS,
+    annotate_component_virtual_fields,
+    apply_request_date_range,
+)
 from .dashboard_helper import apply_report_filters, get_kpi_data
 
 logger = logging.getLogger(__name__)
@@ -38,7 +42,8 @@ logger = logging.getLogger(__name__)
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("dashboard.add_dashboard"), name="dispatch"
+    permission_required_or_denied(DASHBOARD_COMPONENT_FORM_PERMS),
+    name="dispatch",
 )
 class ChartPreviewView(View):
     """View to return a preview of the chart based on selected type and component type."""
@@ -685,6 +690,8 @@ class DashboardComponentChartView(View):
                     "icon_url": component.icon.url if component.icon else None,
                     "is_home_view": is_home_view,
                     "query_string": request.GET.urlencode(),
+                    # the card's menu checks who owns the dashboard
+                    "instance": component.dashboard,
                 }
 
                 return render(request, "kpi_components.html", context)

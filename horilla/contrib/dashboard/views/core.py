@@ -30,7 +30,12 @@ from horilla.web import HttpNotFound, HttpResponse, RefreshResponse
 # Local imports
 from ..filters import DashboardFilter, DashboardFolderFilter
 from ..models import Dashboard, DashboardComponent, DefaultHomeLayoutOrder
-from ..utils import get_date_range_context, validate_date_range_request
+from ..utils import (
+    DASHBOARD_ACTION_PERMS,
+    get_date_range_context,
+    user_can_add_component,
+    validate_date_range_request,
+)
 from .dashboard_helper import get_chart_data, get_kpi_data, get_table_data
 
 logger = logging.getLogger(__name__)
@@ -167,7 +172,7 @@ class DashboardDetailNavbar(LoginRequiredMixin, HorillaNavView):
     def new_button(self):
         """Primary: add a component to the dashboard (opens modal)."""
         dashboard = self._dashboard()
-        if not dashboard or not dashboard.can_add_component(self.request.user):
+        if not dashboard or not user_can_add_component(self.request.user, dashboard):
             return None
         return {
             "title": _("Add Components"),
@@ -220,14 +225,9 @@ class DashboardListView(LoginRequiredMixin, HorillaListView):
     @cached_property
     def action_method(self):
         """Determine if action column should be shown based on user permissions."""
-        action_method = ""
-        if (
-            self.request.user.has_perm("dashboard.change_dashboard")
-            or self.request.user.has_perm("dashboard.delete_dashboard")
-            or self.request.user.has_perm("dashboard.view_own_dashboard")
-        ):
-            action_method = "actions"
-        return action_method
+        return (
+            "actions" if self.request.user.has_any_perms(DASHBOARD_ACTION_PERMS) else ""
+        )
 
     @cached_property
     def col_attrs(self):

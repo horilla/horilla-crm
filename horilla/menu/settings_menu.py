@@ -61,12 +61,13 @@ def get_settings_menu(request=None) -> List[Dict]:
 
             data["items"].append(item)
 
-            if (
-                isinstance(item, dict)
-                and item.get("perm")
-                and isinstance(item["perm"], str)
-            ):
-                perm_list.append(item["perm"])
+            if isinstance(item, dict) and item.get("perm"):
+                item_perm = item["perm"]
+                if isinstance(item_perm, str):
+                    perm_list.append(item_perm)
+                elif isinstance(item_perm, (list, tuple)):
+                    # Any-of list: holding one of them is enough to see the item
+                    perm_list.extend(p for p in item_perm if isinstance(p, str))
 
         if (
             request

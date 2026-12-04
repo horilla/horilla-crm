@@ -11,8 +11,16 @@ from ._registry import register
 def has_perm(context, perm_name):
     """
     Usage: {% has_perm "core.view_horillauser" as can_view_horillauser %}
+
+    `perm_name` may also be a list/tuple of permissions, in which case the user
+    needs any one of them. An empty value means no permission is required.
     """
-    return not perm_name or context["request"].user.has_perm(perm_name)
+    if not perm_name:
+        return True
+    user = context["request"].user
+    if isinstance(perm_name, (list, tuple)):
+        return any(user.has_perm(perm) for perm in perm_name)
+    return user.has_perm(perm_name)
 
 
 @register.filter

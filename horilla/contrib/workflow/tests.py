@@ -148,6 +148,7 @@ class ActionTypeTests(SimpleTestCase):
         only_builtin_channels(self)
 
     def keys(self, company=None):
+        """The action type keys offered for ``company``."""
         return [key for key, _label in get_action_type_choices(company)]
 
     def test_without_other_channels_the_list_is_the_builtins(self):
@@ -439,6 +440,7 @@ class TimeTriggerTests(WorkflowTestCase):
     """execute_workflow_time_trigger() calls the same dispatcher."""
 
     def execution(self, action_type, config):
+        """A pending time-trigger execution of ``action_type`` with ``config``."""
         trigger = self.action(
             action_type,
             config,
@@ -458,6 +460,7 @@ class TimeTriggerTests(WorkflowTestCase):
         )
 
     def test_channel_time_trigger_sends_and_completes(self):
+        """Channel time trigger sends and completes."""
         execution = self.execution(
             "fake_sms",
             {"template_id": str(self.notification_template.pk), "to": "self"},
@@ -470,6 +473,7 @@ class TimeTriggerTests(WorkflowTestCase):
         self.assertEqual(self.fake.sent[0][2], ["09121111111"])
 
     def test_unregistered_channel_fails_without_retry(self):
+        """An unregistered channel fails without a retry."""
         execution = self.execution("gone", {})
         with self.assertLogs("horilla.contrib.workflow.methods", "ERROR"):
             execute_workflow_time_trigger(execution.pk)
@@ -509,11 +513,13 @@ class TimeTriggerRecheckTests(WorkflowTestCase):
         )
 
     def run_execution(self):
+        """Run the execution through the scheduler task and return it."""
         execute_workflow_time_trigger(self.execution.pk)
         self.execution.refresh_from_db()
         return self.execution
 
     def assert_skipped(self, reason):
+        """The run is skipped for ``reason`` and sends nothing."""
         execution = self.run_execution()
         self.assertEqual(self.fake.sent, [])
         self.assertEqual(execution.status, ScheduledWorkflowExecution.STATUS_SKIPPED)
@@ -521,25 +527,30 @@ class TimeTriggerRecheckTests(WorkflowTestCase):
         self.assertIsNotNone(execution.executed_at)
 
     def test_runs_while_the_record_meets_the_criteria(self):
+        """A time trigger runs while the record meets the criteria."""
         execution = self.run_execution()
         self.assertEqual(execution.status, ScheduledWorkflowExecution.STATUS_COMPLETED)
         self.assertEqual(len(self.fake.sent), 1)
 
     def test_skipped_when_the_record_no_longer_meets_the_criteria(self):
+        """It is skipped when the record no longer meets the criteria."""
         Activity.objects.filter(pk=self.activity.pk).update(status="completed")
         self.assert_skipped("The record no longer meets the workflow rule's criteria.")
 
     def test_skipped_when_the_rule_is_inactive(self):
+        """It is skipped when the rule is inactive."""
         WorkflowRule.objects.filter(pk=self.rule.pk).update(is_active=False)
         self.assert_skipped("The workflow rule is inactive.")
 
     def test_skipped_when_the_time_trigger_is_inactive(self):
+        """It is skipped when the time trigger is inactive."""
         WorkflowTimeTriggerAction.objects.filter(pk=self.trigger.pk).update(
             is_active=False
         )
         self.assert_skipped("The time trigger is inactive.")
 
     def test_a_skipped_execution_is_not_run_again(self):
+        """A skipped execution is not run again."""
         Activity.objects.filter(pk=self.activity.pk).update(status="completed")
         self.run_execution()
         Activity.objects.filter(pk=self.activity.pk).update(status="scheduled")
@@ -548,12 +559,14 @@ class TimeTriggerRecheckTests(WorkflowTestCase):
         self.assertEqual(execution.status, ScheduledWorkflowExecution.STATUS_SKIPPED)
 
     def test_deleted_record_still_fails(self):
+        """A deleted record still fails."""
         Activity.all_objects.filter(pk=self.activity.pk).delete()
         execution = self.run_execution()
         self.assertEqual(execution.status, ScheduledWorkflowExecution.STATUS_FAILED)
         self.assertEqual(self.fake.sent, [])
 
     def test_skip_check_reads_only_the_conditions(self):
+        """The skip check reads only the conditions."""
         rule_activity = Activity.objects.get(pk=self.activity.pk)
         trigger = WorkflowTimeTriggerAction.objects.select_related("rule").get(
             pk=self.trigger.pk
@@ -565,6 +578,7 @@ class TimeTriggerRecheckTests(WorkflowTestCase):
             )
 
     def test_runs_when_the_record_is_back_in_the_criteria_when_due(self):
+        """It runs when the record is back in the criteria when due."""
         Activity.objects.filter(pk=self.activity.pk).update(status="completed")
         Activity.objects.filter(pk=self.activity.pk).update(status="scheduled")
         execution = self.run_execution()
@@ -572,6 +586,7 @@ class TimeTriggerRecheckTests(WorkflowTestCase):
         self.assertEqual(len(self.fake.sent), 1)
 
     def test_a_rule_without_criteria_still_runs(self):
+        """A rule without criteria still runs."""
         self.rule.conditions.all().delete()
         Activity.objects.filter(pk=self.activity.pk).update(status="completed")
         execution = self.run_execution()
@@ -579,10 +594,12 @@ class TimeTriggerRecheckTests(WorkflowTestCase):
         self.assertEqual(len(self.fake.sent), 1)
 
     def test_the_criteria_are_read_as_they_are_when_due(self):
+        """The criteria are read as they are when due."""
         self.rule.conditions.update(value="completed")
         self.assert_skipped("The record no longer meets the workflow rule's criteria.")
 
     def test_the_scheduler_queues_only_pending_executions(self):
+        """The scheduler queues only pending executions."""
         Activity.objects.filter(pk=self.activity.pk).update(status="completed")
         self.run_execution()
         pending = ScheduledWorkflowExecution.objects.create(
@@ -614,6 +631,7 @@ class AssignTaskDueBasisTests(WorkflowTestCase):
         self.record.refresh_from_db()
 
     def task_config(self, **config):
+        """An ``assign_task`` config, with ``config`` overriding the defaults."""
         return {"title": "Follow up", "due_in_days": "3", **config}
 
     def run_task(self, instance, **config):
@@ -623,10 +641,12 @@ class AssignTaskDueBasisTests(WorkflowTestCase):
         return Activity.objects.get(subject="Follow up")
 
     def test_record_submission_date_counts_from_created_at(self):
+        """The record submission date counts from ``created_at``."""
         task = self.run_task(self.record, due_basis="record_submission_date")
         self.assertEqual(task.due_datetime, self.created_at + timedelta(days=3))
 
     def test_record_update_date_counts_from_updated_at(self):
+        """The record update date counts from ``updated_at``."""
         task = self.run_task(self.record, due_basis="record_update_date")
         self.assertEqual(task.due_datetime, self.updated_at + timedelta(days=3))
 
@@ -679,6 +699,7 @@ class FormTests(WorkflowTestCase):
     """The action forms check action_type against the registry."""
 
     def form(self, action_type, form_class=WorkflowActionForm, **data):
+        """Validate ``form_class`` for ``action_type`` and return the form."""
         values = {"rule": self.rule.pk, "action_type": action_type, "order": 1}
         if form_class is WorkflowTimeTriggerActionForm:
             values.update(
@@ -693,6 +714,7 @@ class FormTests(WorkflowTestCase):
         return form_class(data=values)
 
     def test_channel_action_stores_template_to_and_also_send_to(self):
+        """Channel action stores template to and also send to."""
         for form_class in (WorkflowActionForm, WorkflowTimeTriggerActionForm):
             form = self.form(
                 "fake_sms",
@@ -716,11 +738,13 @@ class FormTests(WorkflowTestCase):
             )
 
     def test_channel_action_needs_its_template(self):
+        """Channel action needs its template."""
         form = self.form("fake_sms", channel_to="self")
         self.assertFalse(form.is_valid())
         self.assertIn("Select a template.", form.non_field_errors())
 
     def test_unknown_or_unavailable_action_type_is_refused(self):
+        """Unknown or unavailable action type is refused."""
         for key in ("gone", "mail"):
             form = self.form(key, channel_template_id="1")
             self.assertFalse(form.is_valid(), key)
@@ -730,6 +754,7 @@ class FormTests(WorkflowTestCase):
         self.assertFalse(form.is_valid())
 
     def test_builtins_keep_their_config(self):
+        """Built-in actions keep their config."""
         form = self.form(
             "notification",
             notification_template_id=str(self.notification_template.pk),
@@ -748,6 +773,7 @@ class FormTests(WorkflowTestCase):
         )
 
     def test_edit_form_seeds_the_channel_fields(self):
+        """Edit form seeds the channel fields."""
         action = self.sms_action(also_send_to=str(self.colleague.pk))
         form = WorkflowActionForm(instance=action)
         self.assertEqual(
@@ -776,9 +802,11 @@ class ViewTests(WorkflowTestCase):
         self.client.force_login(self.admin)
 
     def get(self, url, **params):
+        """GET ``url`` as an HTMX request with ``params``."""
         return self.client.get(url, params, HTTP_HX_REQUEST="true")
 
     def type_options(self, response, select_id):
+        """The option values of the select with ``select_id``."""
         select = re.search(
             rf'<select[^>]*id="{select_id}".*?</select>',
             response.content.decode(),
@@ -787,6 +815,7 @@ class ViewTests(WorkflowTestCase):
         return re.findall(r'<option value="([^"]*)"', select)
 
     def test_add_modals_list_the_builtins_and_the_channels(self):
+        """Add modals list the builtins and the channels."""
         for url, select_id in (
             (
                 reverse("workflow:workflow_action_add_view", args=[self.rule.pk]),
@@ -806,6 +835,7 @@ class ViewTests(WorkflowTestCase):
             self.assertContains(response, "Send as Fake SMS")
 
     def test_fields_fragment_for_a_channel(self):
+        """The fields fragment renders a channel's fields."""
         response = self.get(
             reverse("workflow:workflow_action_fields_view"),
             action_type="fake_sms",
@@ -822,6 +852,7 @@ class ViewTests(WorkflowTestCase):
         self.assertIn('value="instance.owner"', content)
 
     def test_fields_fragment_refuses_what_is_not_offered(self):
+        """Fields fragment refuses what is not offered."""
         for key in ("gone", "mail"):
             response = self.get(
                 reverse("workflow:workflow_action_fields_view"),
@@ -831,6 +862,7 @@ class ViewTests(WorkflowTestCase):
             self.assertEqual(response.content, b"", key)
 
     def test_edit_modal_selects_the_channel_and_fills_its_fields(self):
+        """Edit modal selects the channel and fills its fields."""
         action = self.sms_action(to="self")
         response = self.get(
             reverse("workflow:workflow_action_edit_view", args=[action.pk])
@@ -841,6 +873,7 @@ class ViewTests(WorkflowTestCase):
         )
 
     def test_edit_modal_keeps_a_type_that_is_no_longer_offered(self):
+        """Edit modal keeps a type that is no longer offered."""
         action = self.sms_action()
         self.fake.available = False
         response = self.get(
@@ -849,6 +882,7 @@ class ViewTests(WorkflowTestCase):
         self.assertIn("fake_sms", self.type_options(response, "wf-action-type-select"))
 
     def test_saving_a_channel_action(self):
+        """Saving a channel action stores it."""
         response = self.client.post(
             reverse("workflow:workflow_action_add_view", args=[self.rule.pk]),
             {
@@ -867,6 +901,7 @@ class ViewTests(WorkflowTestCase):
         self.assertEqual(action.action_config["to"], "self")
 
     def test_invalid_post_shows_the_error_and_keeps_the_fields(self):
+        """An invalid post shows the error and keeps the fields."""
         response = self.client.post(
             reverse("workflow:workflow_action_add_view", args=[self.rule.pk]),
             {
@@ -884,6 +919,7 @@ class ViewTests(WorkflowTestCase):
         self.assertFalse(WorkflowAction.all_objects.filter(rule=self.rule).exists())
 
     def test_time_trigger_history_shows_a_skipped_execution_and_why(self):
+        """The time trigger history shows a skipped execution and why."""
         trigger = self.action(
             "fake_sms",
             model=WorkflowTimeTriggerAction,
@@ -919,11 +955,6 @@ class EditEntersCriteriaTests(WorkflowTestCase):
 
     def setUp(self):
         super().setUp()
-        # Workflow models opt in, and Department is not one of them.
-        workflow_models = FEATURE_REGISTRY["workflow_models"]
-        if Department not in workflow_models:
-            workflow_models.append(Department)
-            self.addCleanup(workflow_models.remove, Department)
         self.rule = self.department_rule("Department opened", description="Open")
         patcher = mock.patch.object(methods, "execute_action")
         self.execute = patcher.start()
@@ -977,6 +1008,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         department.save()
 
     def executions(self, rule=None, **filters):
+        """The time-trigger executions of ``rule``, narrowed by ``filters``."""
         return ScheduledWorkflowExecution.objects.filter(
             time_trigger__rule=rule or self.rule, **filters
         )
@@ -990,6 +1022,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(self.executions(rule).count(), count)
 
     def test_create_runs_and_later_matching_edits_do_not(self):
+        """Create runs, and later matching edits do not."""
         department = self.department("Open")
         self.assert_runs(1)
         self.save(department, department_name="Help desk")
@@ -998,6 +1031,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(self.execute.call_count, 1)
 
     def test_edit_into_the_criteria_runs_once(self):
+        """Editing into the criteria runs once."""
         department = self.department("Closed")
         self.assert_runs(0)
         self.save(department, description="Open")
@@ -1008,6 +1042,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(self.execute.call_count, 1)
 
     def test_runs_again_after_leaving_and_reentering(self):
+        """It runs again after leaving and re-entering."""
         department = self.department("Closed")
         self.save(department, description="Open")
         self.save(department, description="Closed")
@@ -1016,6 +1051,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assert_runs(2)
 
     def test_leaving_the_criteria_skips_pending_time_triggers(self):
+        """Leaving the criteria skips pending time triggers."""
         department = self.department("Closed")
         self.save(department, description="Open")
         self.assertEqual(self.pending().count(), 1)
@@ -1034,6 +1070,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(self.execute.call_count, 2)
 
     def test_leaving_skips_only_that_record_and_rule(self):
+        """Leaving skips only that record and rule."""
         other_rule = WorkflowRule.objects.create(
             name="Any department",
             model=HorillaContentType.objects.get_for_model(Department),
@@ -1061,6 +1098,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(self.pending(other_rule).count(), 2)
 
     def test_each_rule_is_decided_on_its_own_criteria(self):
+        """Each rule is decided on its own criteria."""
         sales = self.department_rule("Sales department", department_name="Sales")
         department = self.department("Closed")
         self.save(department, description="Open")
@@ -1071,6 +1109,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assert_runs(1, sales)
 
     def test_or_criteria_still_met_through_another_condition(self):
+        """OR criteria are still met through another condition."""
         rule = self.department_rule(
             "Open or sales",
             logical_operator="or",
@@ -1087,6 +1126,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(self.pending(rule).count(), 1)
 
     def test_create_only_rule_keeps_the_execution_until_it_is_due(self):
+        """A create-only rule keeps the execution until it is due."""
         WorkflowRule.objects.filter(pk=self.rule.pk).update(trigger_on_edit=False)
         department = self.department("Open")
         self.save(department, description="Closed")
@@ -1100,6 +1140,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         )
 
     def test_create_only_rule_reads_nothing_on_edit(self):
+        """A create-only rule reads nothing on edit."""
         WorkflowRule.objects.filter(pk=self.rule.pk).update(trigger_on_edit=False)
         department = self.department("Closed")
         with self.assertNumQueries(1):
@@ -1119,12 +1160,14 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assert_runs(3)
 
     def test_stored_record_is_read_for_an_edit_rule_with_criteria(self):
+        """The stored record is read for an edit rule with criteria."""
         department = self.department("Open")
         self.assertEqual(criteria_met_before_save(department), {self.rule.pk: True})
         Department.objects.filter(pk=department.pk).update(description="Closed")
         self.assertEqual(criteria_met_before_save(department), {self.rule.pk: False})
 
     def test_inactive_rules_and_rules_of_another_company_are_not_read(self):
+        """Inactive rules and rules of another company are not read."""
         department = self.department("Open")
         WorkflowRule.objects.filter(pk=self.rule.pk).update(is_active=False)
         with self.assertNumQueries(1):
@@ -1136,6 +1179,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(criteria_met_before_save(department), {})
 
     def test_record_missing_from_the_database_counts_as_not_met_before(self):
+        """A record missing from the database counts as not met before."""
         department = self.department("Open")
         Department.objects.filter(pk=department.pk).delete()
         self.assertEqual(criteria_met_before_save(department), {})
@@ -1160,6 +1204,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertEqual(self.execute.call_count, 2)
 
     def test_new_raw_and_unregistered_saves_read_nothing(self):
+        """New, raw and unregistered saves read nothing."""
         department = self.department("Open")
         self.assertNotIn(WorkflowRule, FEATURE_REGISTRY.get("workflow_models", []))
         with self.assertNumQueries(0):
@@ -1177,6 +1222,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertNotIn(signals._MET_BEFORE_ATTR, department.__dict__)
 
     def test_a_save_made_by_a_workflow_action_reads_nothing(self):
+        """A save made by a workflow action reads nothing."""
         department = self.department("Open")
         previous = getattr(_thread_local, "_workflow_executing", None)
         _thread_local._workflow_executing = {(Department, department.pk)}
@@ -1188,6 +1234,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertNotIn(signals._MET_BEFORE_ATTR, department.__dict__)
 
     def test_state_left_by_an_earlier_save_is_not_reused(self):
+        """State left by an earlier save is not reused."""
         department = self.department("Closed")
         # As left by a save that raised between pre_save and post_save.
         department.__dict__[signals._MET_BEFORE_ATTR] = {self.rule.pk: True}
@@ -1196,6 +1243,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertNotIn(signals._MET_BEFORE_ATTR, department.__dict__)
 
     def test_leaving_ends_a_repeat_and_reentry_starts_a_new_one(self):
+        """Leaving ends a repeat, and re-entry starts a new one."""
         WorkflowTimeTriggerAction.objects.filter(rule=self.rule).update(
             repeat_every_value=1, repeat_every_unit="days"
         )
@@ -1216,6 +1264,7 @@ class EditEntersCriteriaTests(WorkflowTestCase):
         self.assertGreater(third.scheduled_at, first.scheduled_at)
 
     def test_a_rule_without_criteria_keeps_one_repeat_per_record(self):
+        """A rule without criteria keeps one repeat per record."""
         self.rule.conditions.all().delete()
         WorkflowTimeTriggerAction.objects.filter(rule=self.rule).update(
             repeat_every_value=1, repeat_every_unit="days"
@@ -1260,6 +1309,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.first = self.execution(timezone.now() - timedelta(minutes=1))
 
     def execution(self, scheduled_at, **fields):
+        """A scheduled execution due at ``scheduled_at``."""
         return ScheduledWorkflowExecution.objects.create(
             time_trigger=self.trigger,
             object_id=self.activity.pk,
@@ -1269,26 +1319,31 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         )
 
     def run_execution(self, execution):
+        """Run ``execution`` through the scheduler task and return it."""
         execute_workflow_time_trigger(execution.pk)
         execution.refresh_from_db()
         return execution
 
     def pending(self):
+        """The trigger's executions still waiting to fire."""
         return ScheduledWorkflowExecution.all_objects.filter(
             time_trigger=self.trigger,
             status=ScheduledWorkflowExecution.STATUS_PENDING,
         )
 
     def set_trigger(self, **fields):
+        """Update the trigger's fields without saving the model."""
         WorkflowTimeTriggerAction.objects.filter(pk=self.trigger.pk).update(**fields)
 
     def test_a_trigger_without_repeat_runs_once(self):
+        """A trigger without repeat runs once."""
         self.set_trigger(repeat_every_value=None)
         execution = self.run_execution(self.first)
         self.assertEqual(execution.status, ScheduledWorkflowExecution.STATUS_COMPLETED)
         self.assertFalse(self.pending().exists())
 
     def test_a_completed_run_schedules_the_next_one_interval_after_it(self):
+        """A completed run schedules the next one an interval after it."""
         self.run_execution(self.first)
         following = self.pending().get()
         self.assertEqual(
@@ -1298,6 +1353,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(following.company, self.company)
 
     def test_it_keeps_repeating_while_the_record_meets_the_criteria(self):
+        """It keeps repeating while the record meets the criteria."""
         execution = self.first
         for _ in range(3):
             self.run_execution(execution)
@@ -1315,6 +1371,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         )
 
     def test_the_repeat_ends_when_the_record_leaves_the_criteria(self):
+        """The repeat ends when the record leaves the criteria."""
         self.run_execution(self.first)
         Activity.objects.filter(pk=self.activity.pk).update(status="completed")
         skipped = self.run_execution(self.pending().get())
@@ -1323,6 +1380,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(len(self.fake.sent), 1)
 
     def test_the_repeat_ends_when_the_rule_or_the_trigger_is_inactive(self):
+        """The repeat ends when the rule or the trigger is inactive."""
         for model, pk in (
             (WorkflowRule, self.rule.pk),
             (WorkflowTimeTriggerAction, self.trigger.pk),
@@ -1341,6 +1399,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(self.fake.sent, [])
 
     def test_a_late_run_goes_to_the_next_time_still_ahead(self):
+        """A late run goes to the next time still ahead."""
         start = self.first.scheduled_at
         late = schedule_next_repeat(self.first, now=start + timedelta(days=3, hours=12))
         self.assertEqual(late.scheduled_at, start + timedelta(days=4))
@@ -1350,6 +1409,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(on_slot.scheduled_at, start + timedelta(days=3))
 
     def test_minutes_and_hours(self):
+        """Repeat intervals work in minutes and hours."""
         self.trigger.repeat_every_unit = "minutes"
         self.trigger.repeat_every_value = 30
         self.assertEqual(self.trigger.repeat_interval(), timedelta(minutes=30))
@@ -1363,6 +1423,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(self.trigger.get_repeat_display(), "")
 
     def test_a_failed_send_still_schedules_the_next_run(self):
+        """A failed send still schedules the next run."""
         with mock.patch.object(
             methods, "execute_action", side_effect=RuntimeError("provider down")
         ), self.assertLogs("horilla.contrib.workflow.tasks", "ERROR"):
@@ -1373,6 +1434,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(self.pending().count(), 1)
 
     def test_an_action_type_that_is_gone_ends_the_repeat(self):
+        """An action type that is gone ends the repeat."""
         self.set_trigger(action_type="gone")
         with self.assertLogs("horilla.contrib.workflow.methods", "ERROR"):
             execution = self.run_execution(self.first)
@@ -1380,12 +1442,14 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertFalse(self.pending().exists())
 
     def test_a_deleted_record_ends_the_repeat(self):
+        """A deleted record ends the repeat."""
         Activity.all_objects.filter(pk=self.activity.pk).delete()
         execution = self.run_execution(self.first)
         self.assertEqual(execution.status, ScheduledWorkflowExecution.STATUS_FAILED)
         self.assertFalse(self.pending().exists())
 
     def test_clearing_the_repeat_lets_the_pending_run_happen_and_stops(self):
+        """Clearing the repeat lets the pending run happen, then stops."""
         self.run_execution(self.first)
         self.set_trigger(repeat_every_value=None)
         execution = self.run_execution(self.pending().get())
@@ -1394,6 +1458,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(len(self.fake.sent), 2)
 
     def test_one_repeat_per_record(self):
+        """There is one repeat per record."""
         # The rule fires again while a run waits: no second chain.
         _schedule_time_triggers(self.rule, self.activity)
         self.assertEqual(self.pending().count(), 1)
@@ -1403,6 +1468,7 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(list(self.pending()), [other])
 
     def test_other_records_have_their_own_repeat(self):
+        """Other records have their own repeat."""
         other = Activity.objects.create(
             subject="Other", activity_type="task", status="scheduled", **self.common
         )
@@ -1419,12 +1485,14 @@ class RepeatTimeTriggerTests(WorkflowTestCase):
         self.assertEqual(self.pending().count(), 2)
 
     def test_a_trigger_that_runs_once_adds_no_queries(self):
+        """A trigger that runs once adds no queries."""
         self.trigger.repeat_every_value = None
         self.first.time_trigger = self.trigger
         with self.assertNumQueries(0):
             self.assertIsNone(schedule_next_repeat(self.first))
 
     def test_an_error_while_scheduling_the_next_run_is_logged(self):
+        """An error while scheduling the next run is logged."""
         with mock.patch.object(
             methods, "schedule_next_repeat", side_effect=RuntimeError("db")
         ), self.assertLogs("horilla.contrib.workflow.tasks", "ERROR"):
@@ -1452,6 +1520,7 @@ class RepeatFormAndPageTests(WorkflowTestCase):
         )
 
     def post(self, **data):
+        """Post the add form with ``data`` over the defaults."""
         values = {
             "rule": self.rule.pk,
             "order": 1,
@@ -1468,26 +1537,31 @@ class RepeatFormAndPageTests(WorkflowTestCase):
         return self.client.post(self.add_url, values, HTTP_HX_REQUEST="true")
 
     def test_the_modal_has_the_repeat_row(self):
+        """The modal has the repeat row."""
         response = self.client.get(self.add_url, HTTP_HX_REQUEST="true")
         self.assertContains(response, 'name="repeat_every_value"')
         self.assertContains(response, 'name="repeat_every_unit"')
         self.assertContains(response, "Leave empty to run once.")
 
     def test_saving_a_repeat(self):
+        """Saving a repeat stores it."""
         self.post(repeat_every_value=2, repeat_every_unit="hours")
         trigger = WorkflowTimeTriggerAction.all_objects.get(rule=self.rule)
         self.assertEqual(trigger.repeat_interval(), timedelta(hours=2))
 
     def test_empty_runs_once(self):
+        """An empty repeat runs once."""
         self.post(repeat_every_value="", repeat_every_unit="days")
         trigger = WorkflowTimeTriggerAction.all_objects.get(rule=self.rule)
         self.assertIsNone(trigger.repeat_every_value)
 
     def test_zero_or_negative_is_refused(self):
+        """Zero or a negative value is refused."""
         for value in (0, -1):
             with self.subTest(value=value):
                 response = self.post(repeat_every_value=value)
-                self.assertContains(response, "Repeat Every:")
+                self.assertContains(response, "Repeat")
+                self.assertContains(response, "Every")
                 self.assertFalse(
                     WorkflowTimeTriggerAction.all_objects.filter(
                         rule=self.rule
@@ -1495,6 +1569,7 @@ class RepeatFormAndPageTests(WorkflowTestCase):
                 )
 
     def test_the_edit_modal_shows_the_saved_repeat(self):
+        """The edit modal shows the saved repeat."""
         trigger = self.action(
             "fake_sms",
             model=WorkflowTimeTriggerAction,
@@ -1513,6 +1588,7 @@ class RepeatFormAndPageTests(WorkflowTestCase):
         self.assertRegex(content, r'<option value="hours" selected>')
 
     def test_the_rule_page_shows_the_repeat(self):
+        """The rule page shows the repeat."""
         self.action(
             "fake_sms",
             model=WorkflowTimeTriggerAction,

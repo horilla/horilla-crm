@@ -125,13 +125,17 @@ class WorkflowDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("workflow.change_workflowrule", modal=True),
+    permission_required_or_denied("workflow.delete_workflowrule", modal=True),
     name="dispatch",
 )
 class WorkflowActionDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete a WorkflowAction."""
 
     model = WorkflowAction
+    # Permission-exempt model: it has no delete permission of its own, so the generic
+    # per-object check can never pass. The decorator above already requires delete on
+    # the workflow rule.
+    check_delete_permission = False
 
     def get_post_delete_response(self):
         return ScriptResponse(reload=True)
@@ -139,13 +143,17 @@ class WorkflowActionDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("workflow.change_workflowrule", modal=True),
+    permission_required_or_denied("workflow.delete_workflowrule", modal=True),
     name="dispatch",
 )
 class WorkflowTimeTriggerDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete a WorkflowTimeTriggerAction."""
 
     model = WorkflowTimeTriggerAction
+    # Permission-exempt model: it has no delete permission of its own, so the generic
+    # per-object check can never pass. The decorator above already requires delete on
+    # the workflow rule.
+    check_delete_permission = False
 
     def get_post_delete_response(self):
         return ScriptResponse(reload=True)

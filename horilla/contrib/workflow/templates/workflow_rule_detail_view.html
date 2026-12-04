@@ -2,6 +2,8 @@
 {% block settings %}
     {% has_perm "workflow.view_workflowrule" as can_view %}
     {% has_perm "workflow.change_workflowrule" as can_change %}
+    {% has_perm "workflow.add_workflowrule" as can_add %}
+    {% has_perm "workflow.delete_workflowrule" as can_delete %}
 
     {% if can_view %}
         <div id="workflow-rule-view">
@@ -48,7 +50,7 @@
                 <div class="rounded-md border border-primary-400">
                     <div class="flex items-center justify-between border-b border-primary-400 px-2 py-2 bg-primary-100">
                         <h3 class="text-md font-semibold text-primary-600 mb-0">{% trans "Immediate Actions" %}</h3>
-                        {% if can_change %}
+                        {% if can_add %}
                             {% url 'workflow:workflow_action_add_view' rule_pk=workflow_rule.pk as btn_hx_get_url %}
                             {% btn _("Add") sizing="text-sm px-4 py-1.5" type="button" hx_get=btn_hx_get_url hx_target="#modalBox" hx_swap="innerHTML" onclick="openModal()" %}
                         {% endif %}
@@ -118,8 +120,9 @@
                                             </p>
                                         </div>
 
-                                        {% if can_change %}
+                                        {% if can_change or can_delete %}
                                             <div class="flex tablebtn">
+                                                {% if can_change %}
                                                 <button
                                                     type="button"
                                                     class="w-8 h-7 bg-dark-25 flex justify-center border-e border-e-white hover:bg-dark-50 transition duration-300 items-center rounded-s"
@@ -131,6 +134,8 @@
                                                 >
                                                     <img src="{% static 'assets/icons/edit.svg' %}" alt="" width="14">
                                                 </button>
+                                                {% endif %}
+                                                {% if can_delete %}
                                                 <button
                                                     type="button"
                                                     class="w-8 h-7 bg-dark-25 flex justify-center hover:bg-dark-50 transition duration-300 items-center rounded-e"
@@ -144,6 +149,7 @@
                                                 >
                                                     <img src="{% static 'assets/icons/a4.svg' %}" alt="" width="14">
                                                 </button>
+                                                {% endif %}
                                             </div>
                                         {% endif %}
                                     </div>
@@ -183,7 +189,7 @@
                                     />
                                 </svg>
                             </button>
-                            {% if can_change %}
+                            {% if can_add %}
                                 {% url 'workflow:workflow_time_trigger_add_view' rule_pk=workflow_rule.pk as btn_hx_get_url %}
                                 {% btn _("Add") sizing="text-sm px-4 py-1.5" type="button" hx_get=btn_hx_get_url hx_target="#modalBox" hx_swap="innerHTML" onclick="openModal()" %}
                             {% endif %}
@@ -213,8 +219,9 @@
                                                 {% endif %}
                                             </div>
                                         </div>
-                                        {% if can_change %}
+                                        {% if can_change or can_delete %}
                                             <div class="flex tablebtn">
+                                                {% if can_change %}
                                                 <button
                                                     type="button"
                                                     class="w-8 h-7 bg-dark-25 flex justify-center border-e border-e-white hover:bg-dark-50 transition duration-300 items-center rounded-s"
@@ -226,6 +233,8 @@
                                                 >
                                                     <img src="{% static 'assets/icons/edit.svg' %}" alt="" width="14">
                                                 </button>
+                                                {% endif %}
+                                                {% if can_delete %}
                                                 <button
                                                     type="button"
                                                     class="w-8 h-7 bg-dark-25 flex justify-center hover:bg-dark-50 transition duration-300 items-center rounded-e"
@@ -239,6 +248,7 @@
                                                 >
                                                     <img src="{% static 'assets/icons/a4.svg' %}" alt="" width="14">
                                                 </button>
+                                                {% endif %}
                                             </div>
                                         {% endif %}
                                     </div>

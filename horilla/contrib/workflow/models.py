@@ -2,14 +2,15 @@
 Models for the workflow app
 """
 
+# Standard library imports
 from datetime import timedelta
 
+# Third-party imports (Django)
 from django.core.validators import MinValueValidator
 
+# First party imports (Horilla)
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
 from horilla.contrib.utils.methods import render_template
-
-# First party imports (Horilla)
 from horilla.db import models
 from horilla.registry.limiters import limit_content_types
 from horilla.registry.permission_registry import permission_exempt_model
@@ -79,6 +80,7 @@ class WorkflowRule(HorillaCoreModel):
                     "workflow:workflow_rule_activate_toggle_view",
                     kwargs={"pk": self.pk},
                 ),
+                "change_permission": "workflow.change_workflowrule",
                 "confirm_message": confirm_message,
             },
         )
@@ -162,6 +164,7 @@ class WorkflowCondition(HorillaCoreModel):
         return f"{self.rule.name}: {self.field} {self.operator} {self.value}"
 
 
+@permission_exempt_model
 class WorkflowAction(HorillaCoreModel):
     """
     One action to execute when a WorkflowRule fires.

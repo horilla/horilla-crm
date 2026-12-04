@@ -28,6 +28,7 @@ from horilla.web import ScriptResponse
 from ..filters import HorillaMailServerFilter
 from ..forms import IncomingHorillaMailConfigurationForm
 from ..models import HorillaMailConfiguration
+from .server_actions import MAIL_SERVER_ACTIONS
 
 
 @method_decorator(
@@ -72,7 +73,7 @@ class IncomingMailServerNavbar(LoginRequiredMixin, HorillaNavView):
     @cached_property
     def new_button(self):
         """New button configuration for the navbar."""
-        if self.request.user.has_perm("mail.create_horillaemailconfiguration"):
+        if self.request.user.has_perm("mail.add_horillamailconfiguration"):
             return {
                 "url": f"""{reverse_lazy("mail:incoming_mail_server_type_selection")}?new=true""",
                 "attrs": {"id": "mail-server-create"},
@@ -84,7 +85,7 @@ class IncomingMailServerNavbar(LoginRequiredMixin, HorillaNavView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(["mail.view_horillamailconfiguration"]),
+    permission_required_or_denied(["mail.add_horillamailconfiguration"]),
     name="dispatch",
 )
 class IncomingMailServerTypeSelectionView(LoginRequiredMixin, TemplateView):
@@ -114,7 +115,8 @@ class IncomingMailServerListView(LoginRequiredMixin, HorillaListView):
     bulk_delete_enabled = False
     bulk_select_option = False
     list_column_visibility = False
-    action_method = "custom_actions"
+    actions = MAIL_SERVER_ACTIONS
+    max_visible_actions = len(MAIL_SERVER_ACTIONS)
     store_ordered_ids = True
 
     @cached_property
@@ -122,7 +124,7 @@ class IncomingMailServerListView(LoginRequiredMixin, HorillaListView):
         """
         Get the configuration for the "Add" button when no record exist.
         """
-        if self.request.user.has_perm("mail.create_horillaemailconfiguration"):
+        if self.request.user.has_perm("mail.add_horillamailconfiguration"):
             return {
                 "url": f"""{reverse_lazy("mail:incoming_mail_server_type_selection")}?new=true""",
                 "attrs": 'id="mail-server-create"',
@@ -156,15 +158,6 @@ class IncomingMailServerListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(
-        [
-            "mail.view_horillamailconfiguration",
-            "mail.add_horillamailconfiguration",
-        ]
-    ),
-    name="dispatch",
-)
 class IncomingMailServerFormView(LoginRequiredMixin, HorillaSingleFormView):
     """
     create and update from view for mail server

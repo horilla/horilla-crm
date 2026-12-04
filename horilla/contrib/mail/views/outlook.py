@@ -33,10 +33,6 @@ from ..models import HorillaMailConfiguration
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(["mail.add_horillamailconfiguration"]),
-    name="dispatch",
-)
 class OutlookMailServerFormView(LoginRequiredMixin, HorillaSingleFormView):
     """
     create and update from view for mail server

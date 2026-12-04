@@ -221,6 +221,11 @@ class HorillaGroupByView(HorillaListView):
             else f"Unknown ({key})"
         )
 
+    MAX_EMPTY_GROUPS_RELATED = 100
+    # FK field names (e.g. stage/status) that always list every related record
+    # as a group, even empty ones and even above MAX_EMPTY_GROUPS_RELATED.
+    group_expand_fields = ()
+
     def _ordered_group_values(self, field, field_name, queryset):
         """Return an ordered list of (key, label, sub_queryset) for one grouping level."""
         groups = {}
@@ -247,6 +252,21 @@ class HorillaGroupByView(HorillaListView):
             and any(f.name == "company" for f in related_model._meta.fields)
         ):
             related_qs = related_qs.filter(company=active_company)
+        # Small related sets (stages, owners, ...) keep empty groups visible.
+        # For large ones (e.g. every contact) a group per record would build
+        # thousands of groups/queries and hang the page, so list only the
+        # records that actually have rows in this queryset.
+        if (
+            field_name not in self.group_expand_fields
+            and related_qs.count() > self.MAX_EMPTY_GROUPS_RELATED
+        ):
+            used_pks = (
+                queryset.filter(**{f"{field_name}__isnull": False})
+                .order_by()
+                .values(f"{field_name}__pk")
+                .distinct()
+            )
+            related_qs = related_qs.filter(pk__in=used_pks)
         related_items = related_qs.order_by(
             *group_order_by(self.request, related_model)
         )

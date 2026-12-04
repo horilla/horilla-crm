@@ -110,8 +110,11 @@
     {% else %}
         <tbody class="row-collapsed" data-group-parent="{{ group.group_id }}">
             <tr>
-                <td colspan="{{ colspan }}" class="text-center py-4 text-gray-500 text-sm">
-                    {% trans "No items in this group." %}
+                <td colspan="{{ colspan }}" class="p-0">
+                    {% comment %}Pinned to the visible width so the message stays centred in the viewport even when the table scrolls sideways.{% endcomment %}
+                    <div class="sticky start-0 text-center py-4 text-gray-500 text-sm" style="width: var(--gb-viewport-width, 100%)">
+                        {% trans "No items in this group." %}
+                    </div>
                 </td>
             </tr>
         </tbody>

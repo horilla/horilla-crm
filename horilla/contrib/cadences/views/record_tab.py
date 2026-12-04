@@ -8,8 +8,8 @@ from horilla.apps import apps
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.core.utils import is_owner
 from horilla.contrib.generics.views import HorillaListView, HorillaNavView, HorillaView
+from horilla.contrib.generics.views.details import check_record_access
 from horilla.urls import reverse
 from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext_lazy as _
@@ -35,15 +35,9 @@ class CadenceRecordMixin:
     record_model_name = None
     record_url_name = None
 
-    def _check_view_permission(self, model, pk):
-        user = self.request.user
-        app_label = model._meta.app_label
-        model_name = model._meta.model_name
-        view_perm = f"{app_label}.view_{model_name}"
-        view_own_perm = f"{app_label}.view_own_{model_name}"
-        return user.has_perm(view_perm) or (
-            user.has_perm(view_own_perm) and is_owner(model, pk)
-        )
+    def _check_view_permission(self, obj):
+        """Same rule as the record's other tabs (global, own + owner, or a grant)."""
+        return check_record_access(self.request.user, obj)
 
     def dispatch(self, request, *args, **kwargs):
         """Resolve the record and check view permission."""
@@ -54,7 +48,7 @@ class CadenceRecordMixin:
         obj = model.objects.filter(pk=kwargs.get("pk")).first()
         if not obj:
             raise Http404(_("Object not found."))
-        if not self._check_view_permission(model, obj.pk):
+        if not self._check_view_permission(obj):
             raise Http404(_("You don't have permission to view this item."))
         self._record_obj = obj
         self._record_model = model

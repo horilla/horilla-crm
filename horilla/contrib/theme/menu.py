@@ -31,6 +31,6 @@ class ThemeSettings:
             "hx-target": "#settings-content",
             "hx-select": "#theme-view",
             "hx-select-oob": "#settings-sidebar",
-            "perm": "theme.view_horillacolortheme",
+            "perm": "theme.view_companytheme",
         },
     ]

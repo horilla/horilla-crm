@@ -10,6 +10,7 @@ from horilla.contrib.core.models import HorillaCoreModel
 
 # First party imports (Horilla)
 from horilla.db import models, transaction
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.utils.translation import gettext_lazy as _
 
 

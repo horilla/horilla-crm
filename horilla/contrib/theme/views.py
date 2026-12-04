@@ -19,7 +19,7 @@ from .models import CompanyTheme, HorillaColorTheme
 
 
 @method_decorator(
-    permission_required_or_denied(["theme.view_horillacolortheme"]),
+    permission_required_or_denied(["theme.view_companytheme"]),
     name="dispatch",
 )
 class ThemeView(LoginRequiredMixin, TemplateView):
@@ -58,9 +58,7 @@ class ThemeView(LoginRequiredMixin, TemplateView):
 
 
 @method_decorator(
-    permission_required_or_denied(
-        ["theme.change_companytheme", "theme.add_companytheme"]
-    ),
+    permission_required_or_denied(["theme.change_companytheme"]),
     name="dispatch",
 )
 class ChangeThemeView(LoginRequiredMixin, View):
@@ -153,8 +151,14 @@ class ChangeThemeView(LoginRequiredMixin, View):
         return ScriptResponse(reload=True)
 
 
+# Permission note: "Set as Default" used to need ``theme.add_horillacolortheme``.
+# The Theme page now follows the Company Theme permissions only
+# , so it needs ``theme.change_companytheme``, the same as
+# choosing a theme. Effect: a role that only had add_horillacolortheme can no
+# longer set the default and must be given change_companytheme. Note that the
+# default is global (it also sets the login page theme for every company).
 @method_decorator(
-    permission_required_or_denied(["theme.add_horillacolortheme"]),
+    permission_required_or_denied(["theme.change_companytheme"]),
     name="dispatch",
 )
 class SetDefaultThemeView(LoginRequiredMixin, View):

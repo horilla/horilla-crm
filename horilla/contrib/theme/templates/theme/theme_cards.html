@@ -8,7 +8,7 @@
                 </div>
             {% endif %}
 
-            {% if perms.theme.change_companytheme or perms.theme.add_companytheme %}
+            {% if perms.theme.change_companytheme %}
                 <form
                     hx-post="{% url 'theme:change_theme' %}"
                     hx-target="#theme-cards-container"
@@ -76,7 +76,7 @@
             {% endif %}
 
             <!-- Set as Default Button -->
-            {% if perms.theme.add_horillacolortheme %}
+            {% if perms.theme.change_companytheme %}
                 <div class="px-4 pb-4 mt-auto">
                     {% if default_theme and default_theme.id == theme.id %}
                         <button

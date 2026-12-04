@@ -164,9 +164,6 @@ class PartnerRoleListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("core.add_partnerrole"), name="dispatch"
-)
 class PartnerRoleFormView(LoginRequiredMixin, HorillaSingleFormView):
     """
     create and update from view for partner role

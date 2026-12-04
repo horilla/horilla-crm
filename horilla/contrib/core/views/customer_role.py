@@ -162,9 +162,6 @@ class CustomerRoleListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("core.add_customerrole"), name="dispatch"
-)
 class CustomerRoleFormView(LoginRequiredMixin, HorillaSingleFormView):
     """
     create and update from view for customer role

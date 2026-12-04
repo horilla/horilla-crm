@@ -159,7 +159,6 @@ class TeamRoleListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(permission_required_or_denied("core.add_teamrole"), name="dispatch")
 class TeamRoleFormView(LoginRequiredMixin, HorillaSingleFormView):
     """
     create and update from view for team role

@@ -67,6 +67,7 @@
 </ul>
 {% if pipeline_update %}
     <script>
-        $('#reloadButton').click();
+        if (typeof showMessages === "function") { showMessages(); }
+        $("#reloadButton").click();
     </script>
 {% endif %}

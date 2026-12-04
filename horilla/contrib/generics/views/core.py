@@ -251,6 +251,15 @@ class HorillaHistorySectionView(DetailView):
         except Exception as e:
             messages.error(self.request, e)
             return RefreshResponse(request)
+        # Like the record's other tabs: the history opens for whoever may view
+        # this record (global, own + owner, or a per-record grant), not merely
+        # for anyone holding a view permission on the model.
+        from .details import check_record_access
+
+        if request.user.is_authenticated and not check_record_access(
+            request.user, self.object
+        ):
+            return render(request, "403.html", status=403)
         return super().dispatch(request, *args, **kwargs)
 
     def get_history_date(self, timestamp):

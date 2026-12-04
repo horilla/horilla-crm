@@ -26,9 +26,9 @@ from horilla.views.generic import DetailView
 from horilla.web import HttpNotFound, HttpResponse
 
 from .details import (
+    check_child_delete_access,
     check_record_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 
 # Local imports
@@ -481,27 +481,21 @@ class HorillaRelatedListSectionView(DetailView):
 
     def _rewrite_actions_for_parent_permissions(self, actions, parent_obj):
         """
-        Gate edit/delete row actions on the parent record's permissions.
+        Gate edit/delete row actions on the parent record's permissions only.
 
-        Edit actions:
-          - Global change on parent → strip all child-permission keys, always show.
-          - Own-only change on parent (owns record) → replace child permission keys
-            with parent own_permission + "created_by" owner_field so the template
-            tag checks whether the child row's creator is within the user's
-            subordinate tree, without requiring any child-model permission.
-          - No change access → remove.
-
-        Delete actions:
-          - Parent delete access → strip child-permission keys, always show.
-          - No delete access → remove.
+        - Edit: shown when the user may change the parent (global change, or the
+          own permission on a record they own, or a grant); child-model
+          permissions are not needed.
+        - Delete: shown when the user may change or delete the parent.
+        - Otherwise the action is removed.
+        Every row follows the parent, whoever created the row.
         """
         user = self.request.user
         app = parent_obj._meta.app_label
         model = parent_obj._meta.model_name
         has_global_change = user.is_superuser or user.has_perm(f"{app}.change_{model}")
-        has_global_delete = user.is_superuser or user.has_perm(f"{app}.delete_{model}")
         can_change = has_global_change or check_record_change_access(user, parent_obj)
-        can_delete = check_record_delete_access(user, parent_obj)
+        can_delete = check_child_delete_access(user, parent_obj)
 
         _CHANGE_KEYWORDS = {"edit", "change", "update"}
         _DELETE_KEYWORDS = {"delete", "remove"}
@@ -516,43 +510,6 @@ class HorillaRelatedListSectionView(DetailView):
             "parent_field",
         }
 
-        from horilla.contrib.core.utils import get_allowed_user_ids
-
-        allowed_ids = get_allowed_user_ids(user)
-
-        def _make_disabled_if(im_name, i_field, p_field, p_pk, a_ids):
-            def _disabled_if(related_obj):
-                if not im_name or not i_field or not p_field:
-                    return False
-                try:
-                    im = apps.get_model(related_obj._meta.app_label, im_name)
-                except LookupError:
-                    try:
-                        for app_cfg in apps.get_app_configs():
-                            try:
-                                im = apps.get_model(app_cfg.label, im_name)
-                                break
-                            except LookupError:
-                                continue
-                        else:
-                            return False
-                    except Exception:
-                        return False
-                try:
-                    member = im.objects.filter(
-                        **{i_field: related_obj, f"{p_field}_id": p_pk}
-                    ).first()
-                    if not member:
-                        return True
-                    created_by = getattr(member, "created_by", None)
-                    if not created_by:
-                        return False
-                    return created_by.pk not in a_ids
-                except Exception:
-                    return False
-
-            return _disabled_if
-
         rewritten = []
         for action in actions:
             if isinstance(action, tuple):
@@ -561,42 +518,26 @@ class HorillaRelatedListSectionView(DetailView):
                 continue
 
             action_label = str(action.get("action", "")).lower()
+            if action.get("own_record_permissions"):
+                # The row is a record in its own right (e.g. an opportunity listed
+                # on an account or contact), not a child of the parent, so its
+                # edit and delete follow that record's own permissions, whatever
+                # the user may do with the parent. The icon then shows only when
+                # the action will work.
+                rewritten.append(
+                    {k: v for k, v in action.items() if k != "own_record_permissions"}
+                )
+                continue
             if any(k in action_label for k in _CHANGE_KEYWORDS):
                 if not can_change:
                     continue  # no change access at all → hide action entirely
-                if has_global_change:
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                else:
-                    # Own-only: disable for rows created by superiors
-                    im_name = action.get("intermediate_model")
-                    i_field = action.get("intermediate_field")
-                    p_field = action.get("parent_field")
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                    action["disabled_if"] = _make_disabled_if(
-                        im_name,
-                        i_field,
-                        p_field,
-                        parent_obj.pk,
-                        allowed_ids,
-                    )
+                # Rows of a related list belong to the record: whoever may change
+                # the record may edit every row, whoever created it.
+                action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
             elif any(k in action_label for k in _DELETE_KEYWORDS):
                 if not can_delete:
-                    continue  # no delete access → hide action entirely
-                if has_global_delete:
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                else:
-                    # Own-only delete: disable for rows created by superiors
-                    im_name = action.get("intermediate_model")
-                    i_field = action.get("intermediate_field")
-                    p_field = action.get("parent_field")
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                    action["disabled_if"] = _make_disabled_if(
-                        im_name,
-                        i_field,
-                        p_field,
-                        parent_obj.pk,
-                        allowed_ids,
-                    )
+                    continue  # no change/delete access → hide action entirely
+                action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
             rewritten.append(action)
         return rewritten
 

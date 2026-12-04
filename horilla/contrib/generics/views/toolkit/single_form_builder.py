@@ -88,6 +88,7 @@ def get_dynamic_form_class(view):
     full_width_fields = view.full_width_fields or []
     dynamic_create_fields = view.dynamic_create_fields or []
     hidden_fields = getattr(view, "hidden_fields", [])
+    unrestricted_fields = list(getattr(view, "unrestricted_fields", None) or [])
     condition_fields = view.condition_fields or []
     condition_model = view.condition_model
     condition_field_choices = view.condition_field_choices or {}
@@ -123,6 +124,8 @@ def get_dynamic_form_class(view):
             kwargs["dynamic_create_fields"] = dynamic_create_fields
             kwargs["full_width_fields"] = full_width_fields
             kwargs["hidden_fields"] = hidden_fields
+            if unrestricted_fields:
+                kwargs["unrestricted_fields"] = unrestricted_fields
             kwargs["condition_fields"] = condition_fields
             kwargs["condition_model"] = condition_model
             kwargs["condition_field_choices"] = condition_field_choices

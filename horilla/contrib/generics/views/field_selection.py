@@ -2,6 +2,7 @@
 
 # Standard library imports
 import logging
+from functools import wraps
 
 # First party imports (Horilla)
 from horilla.apps import apps
@@ -9,19 +10,59 @@ from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.methods import get_template_reverse_models
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.utils.middlewares import get_active_company
-from horilla.utils.decorators import (
-    htmx_required,
-    method_decorator,
-    permission_required_or_denied,
-)
+from horilla.shortcuts import render
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.views.generic import TemplateView
 
 logger = logging.getLogger(__name__)
 
 
+def _linked_record(request):
+    """The record named by ``model_name`` and ``object_id`` in the request, or None."""
+    model_name = request.GET.get("model_name") or request.POST.get("model_name")
+    object_id = request.GET.get("object_id") or request.POST.get("object_id")
+    if not (model_name and object_id):
+        return None
+    try:
+        content_type = HorillaContentType.objects.get(model=model_name.lower())
+        return content_type.model_class().objects.filter(pk=int(object_id)).first()
+    except Exception:
+        return None
+
+
+def record_or_permission_required(perms):
+    """
+    ``dispatch`` decorator: allow superusers, anyone holding one of ``perms``, or
+    anyone who may change the record the request names (``model_name`` and
+    ``object_id``). The "Insert Fields" button on a record's mail form therefore
+    works for the record's owner with no mail permission, while the mail and
+    notification-template pages, which name no record, keep their permissions.
+    """
+
+    def decorator(view_func):
+        @wraps(view_func)
+        def wrapper(request, *args, **kwargs):
+            from .details import check_record_change_access
+
+            user = request.user
+            # Anonymous users are sent to login by LoginRequiredMixin.
+            if not user.is_authenticated or user.is_superuser:
+                return view_func(request, *args, **kwargs)
+            if any(user.has_perm(perm) for perm in perms):
+                return view_func(request, *args, **kwargs)
+            record = _linked_record(request)
+            if record is not None and check_record_change_access(user, record):
+                return view_func(request, *args, **kwargs)
+            return render(request, "403.html", status=403)
+
+        return wrapper
+
+    return decorator
+
+
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
+    record_or_permission_required(
         [
             "mail.view_horillamail",
             "mail.view_own_horillamail",

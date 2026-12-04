@@ -327,6 +327,11 @@ def resolve_row_actions(context, actions, data, queryset):
         if callable(hidden_if) and hidden_if(data):
             continue
 
+        # Disabled on every row of the page: nobody can use it here, so it is
+        # not drawn at all (otherwise a column of greyed-out icons).
+        if _disabled_on_every_row(action, queryset, request):
+            continue
+
         action_context = {"user": user, "object": data}
         intermediate_model_name = action.get("intermediate_model")
         if intermediate_model_name:
@@ -345,6 +350,29 @@ def resolve_row_actions(context, actions, data, queryset):
         disabled_action["disabled_if"] = lambda obj: True
         result.append(disabled_action)
 
+    return result
+
+
+def _disabled_on_every_row(action, queryset, request):
+    """True if ``action``'s ``disabled_if`` is true for every object in ``queryset``.
+
+    Cached on the request: the answer is the same for every row of one render.
+    """
+    disabled_if = action.get("disabled_if")
+    if action.get("keep_disabled") or not callable(disabled_if) or queryset is None:
+        return False
+    cache = None
+    key = (id(action), id(queryset))
+    if request is not None:
+        cache = getattr(request, "_disabled_on_every_row_cache", None)
+        if cache is None:
+            cache = {}
+            request._disabled_on_every_row_cache = cache
+        if key in cache:
+            return cache[key]
+    result = all(disabled_if(obj) for obj in queryset)
+    if cache is not None:
+        cache[key] = result
     return result
 
 
@@ -406,10 +434,13 @@ def _action_shown_on_any_row(action, user, queryset, request):
     is true for it, and otherwise shows it when the user is authorized for
     that row (see ``_any_row_allows`` for the page-wide, cached check).
     """
-    hidden_if = action.get("hidden_if")
-    if callable(hidden_if) and queryset is not None:
-        if all(hidden_if(obj) for obj in queryset):
-            return False
+    # A row either hides the action or shows it disabled; when that is true for
+    # every row nobody can use it, so it does not count towards the column.
+    for key in ("hidden_if", "disabled_if"):
+        cond = action.get(key)
+        if callable(cond) and queryset is not None:
+            if all(cond(obj) for obj in queryset):
+                return False
     return _any_row_allows(action, user, queryset, request)
 
 

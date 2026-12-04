@@ -256,6 +256,17 @@ class FormViewCommonMixin:
             model_supports_ownership = hasattr(self.model, "OWNER_FIELDS")
             if user.has_perm(change_own_perm) and model_supports_ownership:
                 return self.has_object_permission()
+            # A per-record grant (e.g. an opportunity team role with edit access)
+            # is a permission of its own: it works without the own permission.
+            from ..helpers.queryset_utils import user_has_granted_access
+
+            record = self.model.objects.filter(pk=pk_value).first()
+            if (
+                not duplicate_mode  # a duplicate is a new record: needs add rights
+                and record is not None
+                and user_has_granted_access(record, user, "change")
+            ):
+                return True
 
         if is_create_or_duplicate and self.model:
             app_label = self.model._meta.app_label

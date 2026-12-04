@@ -151,32 +151,4 @@
     </div>
 </div>
 
-<script>
-    function toggleChecked($elm) {
-        var is_checked = $elm.is(':checked');
-        $elm.closest('.permItem').find('.individual-perm').prop('checked', is_checked);
-    }
-    function toggleAllChecked(el) {
-        var $elm = $(el);
-        var is_checked = $elm.is(':checked');
-
-        $('#followup-contents').find('.model-select-all, .individual-perm').prop('checked', is_checked);
-    }
-
-    $(document).ready(function () {
-        const tabButtons = document.querySelectorAll(".fu-tab-btn");
-        tabButtons.forEach((btn) => {
-            btn.addEventListener("click", (e) => {
-                e.preventDefault();
-
-                tabButtons.forEach((b) => {
-                    b.classList.remove("bg-primary-600", "text-white");
-                    b.classList.add("bg-primary-200", "text-primary-600");
-                });
-
-                btn.classList.remove("bg-primary-200", "text-primary-600");
-                btn.classList.add("bg-primary-600", "text-white");
-            });
-        });
-    });
-</script>
+<script src="{% static 'core/assets/js/permissions.js' %}"></script>

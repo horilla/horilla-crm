@@ -107,16 +107,4 @@
     </div>
 </div>
 
-<script>
-    function toggleUserChecked($elm) {
-        var is_checked = $elm.is(':checked');
-        $elm.closest('.permItem').find('.individual-perm').prop('checked', is_checked);
-    }
-
-    function toggleAllUserChecked(el) {
-        var $elm = $(el);
-        var is_checked = $elm.is(':checked');
-
-        $('.model-select-all, .individual-perm').prop('checked', is_checked);
-    }
-</script>
+<script src="{% static 'core/assets/js/permissions.js' %}"></script>

@@ -13,22 +13,24 @@ from horilla.apps import apps
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.views import HorillaSingleDeleteView
-from horilla.contrib.generics.views.details import check_record_access
+from horilla.contrib.generics.views.details import (
+    check_child_delete_access,
+    check_record_access,
+    check_record_change_access,
+)
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 from horilla.shortcuts import get_object_or_404, render
 from horilla.utils import timezone
-from horilla.utils.decorators import (
-    htmx_required,
-    method_decorator,
-    permission_required_or_denied,
-)
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext as _
 from horilla.views.generic import View
 from horilla.web import HttpResponse, ScriptResponse
 
-# Local imports
 from ...models import HorillaMail, HorillaMailAttachment, HorillaMailConfiguration
 from ...views.core.base import extract_inline_images_with_cid
+
+# Local imports
+from .access import record_or_mail_permission_required
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +55,8 @@ class HorillaMailtDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
                     mail.content_type.app_label, mail.content_type.model
                 )
                 related_obj = model_class.objects.get(pk=mail.object_id)
-                return check_record_access(user, related_obj)
+                # A mail under a record is deleted by whoever may change it.
+                return check_child_delete_access(user, related_obj)
         except Exception:
             pass
         return False
@@ -112,7 +115,7 @@ class HorillaMailtDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
+    record_or_mail_permission_required(
         [
             "mail.add_horillamail",
             "mail.add_own_horillamail",
@@ -357,10 +360,7 @@ class ScheduleMailView(LoginRequiredMixin, View):
             try:
                 model_class = apps.get_model(content_type.app_label, content_type.model)
                 related_obj = model_class.objects.get(pk=object_id)
-                owner_fields = getattr(model_class, "OWNER_FIELDS", [])
-                if not any(
-                    getattr(related_obj, f, None) == request.user for f in owner_fields
-                ):
+                if not check_record_change_access(request.user, related_obj):
                     errors["non_field_error"] = _(
                         "You do not have permission to send mail for this record."
                     )
@@ -454,7 +454,7 @@ class ScheduleMailView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
+    record_or_mail_permission_required(
         [
             "mail.add_horillamail",
             "mail.add_own_horillamail",
@@ -485,10 +485,7 @@ class ScheduleMailModallView(LoginRequiredMixin, View):
                 ct = HorillaContentType.objects.get(model=model_name.lower())
                 model_class = apps.get_model(ct.app_label, ct.model)
                 related_obj = model_class.objects.get(pk=object_id)
-                owner_fields = getattr(model_class, "OWNER_FIELDS", [])
-                if not any(
-                    getattr(related_obj, f, None) == request.user for f in owner_fields
-                ):
+                if not check_record_change_access(request.user, related_obj):
                     return render(request, "403.html", status=403)
             except Exception:
                 return render(request, "403.html", status=403)

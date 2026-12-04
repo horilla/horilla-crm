@@ -1,6 +1,7 @@
-<form hx-post="{% url 'mail:save_as_mail_template' %}?model_name={{ model_name }}" hx-target="#modalBox">
+<form hx-post="{% url 'mail:save_as_mail_template' %}?model_name={{ model_name }}&object_id={{ object_id }}" hx-target="#modalBox">
     {% csrf_token %}
     <input type="hidden" name="model_name" value="{{ model_name }}">
+    <input type="hidden" name="object_id" value="{{ object_id }}">
     <input type="hidden" name="message_content" value="{{ message_content }}" id="modal_message_content">
 
     <div class="p-5">

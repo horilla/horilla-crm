@@ -17,18 +17,16 @@ from horilla.contrib.generics.views.details import check_record_access
 from horilla.contrib.utils.methods import has_ssti, has_xss, sanitize_html
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.shortcuts import render
-from horilla.utils.decorators import (
-    htmx_required,
-    method_decorator,
-    permission_required_or_denied,
-)
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.html import format_html
 from horilla.utils.translation import gettext as _
 from horilla.views.generic import View
 from horilla.web import HttpResponse
 
-# Local imports
 from ...models import HorillaMail, HorillaMailAttachment, HorillaMailConfiguration
+
+# Local imports
+from .access import record_or_mail_permission_required
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +37,7 @@ def _sanitize_html(content):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
+    record_or_mail_permission_required(
         [
             "mail.view_horillamail",
             "mail.view_own_horillamail",

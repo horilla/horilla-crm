@@ -22,7 +22,7 @@
         const selectedOption = templateSelect.options[templateSelect.selectedIndex];
         const templateId = templateSelect.value;
 
-        fetch(`{% url 'mail:get_template_content' %}?template_id=${templateId}`, {
+        fetch(`{% url 'mail:get_template_content' %}?template_id=${templateId}&model_name={{ model_name|urlencode }}&object_id={{ object_id|urlencode }}`, {
             method: 'GET',
             headers: {
                 'X-Requested-With': 'XMLHttpRequest',

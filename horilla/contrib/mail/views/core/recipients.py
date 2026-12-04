@@ -8,21 +8,19 @@ from horilla.apps import apps
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.shortcuts import render
-from horilla.utils.decorators import (
-    htmx_required,
-    method_decorator,
-    permission_required_or_denied,
-)
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.views.generic import View
 
-# Local imports
 from ...models import HorillaMail
+
+# Local imports
+from .access import record_or_mail_permission_required
 
 logger = logging.getLogger(__name__)
 
 
 @method_decorator(
-    permission_required_or_denied(
+    record_or_mail_permission_required(
         [
             "mail.change_horillamail",
             "mail.change_own_horillamail",
@@ -64,7 +62,7 @@ class AddEmailView(LoginRequiredMixin, View):
 
 
 @method_decorator(
-    permission_required_or_denied(
+    record_or_mail_permission_required(
         [
             "mail.change_horillamail",
             "mail.change_own_horillamail",
@@ -107,7 +105,7 @@ class RemoveEmailView(LoginRequiredMixin, View):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
+    record_or_mail_permission_required(
         [
             "mail.view_horillamail",
             "mail.view_own_horillamail",

@@ -9,12 +9,13 @@
         <div class="flex flex-col">
             {% trans "Divided equally among the users in this role. You can change each share below." as role_target_help %}
             <div class="flex justify-between items-center mb-1">
-                <label for="id_wr_amount" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Role Target" %}</label>
+                <label for="id_wr_amount" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{% trans "Role Target" %}<span class="text-red-500"> *</span></label>
                 {% include "forecast_target/_help_icon.html" with text=role_target_help %}
             </div>
             <input
                 type="number"
                 name="wr_amount"
+                required
                 id="id_wr_amount"
                 step="0.01"
                 min="0"
@@ -28,7 +29,7 @@
                 hx-trigger="change"
             >
             {% if form_submitted and not wr_amount %}
-                <p class="text-red-500 text-xs mt-1">{% trans "This field is required." %}</p>
+                {% trans "This field is required." as required_msg %}{% error_box required_msg extra_attr="data-field-error" %}
             {% endif %}
         </div>
     {% endif %}

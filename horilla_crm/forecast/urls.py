@@ -81,11 +81,6 @@ urlpatterns = [
         name="toggle_role_based",
     ),
     path(
-        "toggle-condition-fields/",
-        views.ToggleConditionFieldsView.as_view(),
-        name="toggle_condition_fields",
-    ),
-    path(
         "update-target-help-text/",
         views.UpdateTargetHelpTextView.as_view(),
         name="update_target_help_text",

@@ -59,6 +59,17 @@ def user_can_export_report(user, model_class):
     )
 
 
+def user_can_add_report_to_dashboard(user):
+    """
+    Whether ``user`` may add a report to a dashboard. That changes the dashboard,
+    not the report, so it takes a dashboard change permission (all dashboards, or
+    their own).
+    """
+    return user.is_superuser or user.has_any_perms(
+        ["dashboard.change_dashboard", "dashboard.change_own_dashboard"]
+    )
+
+
 def limit_reports_to_viewable_modules(queryset, user):
     """Keep only reports whose module the user may view (view_ or view_own_)."""
     # Local import to avoid circular import during app initialization

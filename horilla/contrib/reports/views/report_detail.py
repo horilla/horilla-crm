@@ -15,6 +15,7 @@ from django.utils.encoding import force_str
 from horilla.auth.mixins import login_redirect
 from horilla.contrib.generics.mixins import RecentlyViewedMixin
 from horilla.contrib.generics.views import HorillaListView
+from horilla.contrib.generics.views.details import check_record_change_access
 
 # Local imports
 from horilla.contrib.generics.views.helpers.queryset_utils import get_viewable_queryset
@@ -38,7 +39,10 @@ from ..utils import (
     resolve_report_field,
 )
 from ..views.toolkit.report_detail_mixin import ReportDetailDataMixin
-from ..views.toolkit.report_helper import user_can_export_report
+from ..views.toolkit.report_helper import (
+    user_can_add_report_to_dashboard,
+    user_can_export_report,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -293,6 +297,14 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
         context["has_unsaved_changes"] = bool(preview_data)
         context["temp_report"] = temp_report
         context["can_export"] = user_can_export_report(self.request.user, model_class)
+        # Chart edits follow the report's change permission; adding to a dashboard
+        # follows the dashboard's. Without them the actions would only lead to a 403.
+        context["can_edit_report"] = check_record_change_access(
+            self.request.user, report
+        )
+        context["can_add_to_dashboard"] = user_can_add_report_to_dashboard(
+            self.request.user
+        )
 
         # Add verbose names for row and column groups
         context["row_group_verbose_names"] = [

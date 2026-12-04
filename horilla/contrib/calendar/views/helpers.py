@@ -11,13 +11,16 @@ from django.utils.encoding import force_str
 
 # First party imports (Horilla)
 from horilla.auth.models import User
-from horilla.contrib.activity.methods import get_related_record_urls
+from horilla.contrib.activity.methods import (
+    can_change_activity,
+    can_delete_activity,
+    get_related_record_urls,
+)
 from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.utils import get_allowed_user_ids
 from horilla.contrib.generics.templatetags.horilla_tags._shared import (
     format_datetime_value,
 )
-from horilla.contrib.generics.views.details import check_record_change_access
 from horilla.contrib.generics.views.helpers.queryset_utils import (
     apply_conditions,
     get_granted_access_filter,
@@ -143,6 +146,25 @@ def _team_members(request):
         .select_related("role")
         .order_by("first_name", "last_name", "pk")
     )
+
+
+def _unavailability_user_ids(request):
+    """
+    Return the ids of the users whose unavailability the Team view may show.
+
+    Everyone in the active company for a superuser or a user with
+    ``activity.view_activity``; otherwise the user and the users in
+    subordinate roles, so a manager sees the blocks of their team. They are
+    view-only: only the owner may change or delete a block.
+    """
+    user = request.user
+    if user.is_superuser or user.has_perm("activity.view_activity"):
+        return set(
+            User.objects.filter(company=get_active_company(request)).values_list(
+                "pk", flat=True
+            )
+        )
+    return set(get_allowed_user_ids(user))
 
 
 def _requested_member_ids(request):
@@ -313,12 +335,10 @@ def _activity_events(request, activities, team, custom_calendar=None):
             Q(calendar_start__gte=range_start) | Q(calendar_end__gte=range_start),
             calendar_start__lt=range_end,
         )
-    if team:
-        # check_record_change_access() reads each owner.
-        activities = activities.select_related("owner")
+    # The change/delete checks read each activity's owner.
+    activities = activities.select_related("owner")
     activities = activities.prefetch_related("assigned_to", "related_object")
     activities = list(activities.distinct())
-    can_delete = team and request.user.has_perm("activity.delete_activity")
 
     related_urls = _related_record_urls(activities, request.user)
     activity_type_labels = _choice_labels(Activity, "activity_type")
@@ -442,15 +462,14 @@ def _activity_events(request, activities, team, custom_calendar=None):
             event["id"] = f"{calendar_type}_{activity.id}"
             event["backgroundColor"] = custom_calendar.color
             event["borderColor"] = custom_calendar.color
-        if team:
-            # The Team view also lists other people's
-            # activities, so the popup offers only what the
-            # user may do on each one, like the All Activities
-            # list's row actions: Edit and Mark as Complete
-            # need change access to the record, Delete needs
-            # activity.delete_activity (as ActivityDeleteView).
-            event["canChange"] = check_record_change_access(request.user, activity)
-            event["canDelete"] = can_delete
+        # What the user may do on each activity, by the same rule as the
+        # activity list's row actions: the activity's own permission, or the
+        # record it is listed on (see can_change_activity / can_delete_activity).
+        event["canChange"] = can_change_activity(request.user, activity)
+        event["canDelete"] = (
+            can_delete_activity(request.user, activity)
+            and activity.activity_type != "email"
+        )
         events.append(event)
     return events
 

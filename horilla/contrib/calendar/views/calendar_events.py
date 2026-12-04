@@ -12,13 +12,13 @@ from django.contrib import messages
 from horilla.auth.mixins import LoginRequiredMixin
 
 # First party imports (Horilla)
+from horilla.contrib.activity.methods import can_change_activity
 from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.utils import get_user_field_permission
 from horilla.contrib.generics.templatetags.horilla_tags._shared import (
     format_datetime_value,
 )
 from horilla.shortcuts import render
-from horilla.utils.decorators import method_decorator, permission_required_or_denied
 from horilla.utils.translation import gettext as _
 from horilla.views.generic import View
 from horilla.web import JsonResponse
@@ -33,6 +33,7 @@ from .helpers import (
     _multi_day_span,
     _requested_member_ids,
     _team_scope_available,
+    _unavailability_user_ids,
     _whole_day_span,
     events_for_custom_calendar,
 )
@@ -116,11 +117,19 @@ class GetCalendarEventsView(LoginRequiredMixin, View):
                 if "unavailability" in selected_types:
                     # Mine shows the user's own; a Team member filter shows
                     # those members' instead, like the activities above.
-                    unavailabilities = UserAvailability.objects.all()
-                    if scope_team and member_ids:
-                        unavailabilities = unavailabilities.filter(
-                            user__in=member_ids
-                        ).select_related("user")
+                    unavailabilities = UserAvailability.objects.select_related("user")
+                    if scope_team:
+                        # A manager sees their team's blocks (view-only); a
+                        # Members filter narrows them to the chosen users.
+                        visible_ids = _unavailability_user_ids(request)
+                        requested = {
+                            int(value)
+                            for value in request.GET.getlist("members[]")
+                            if str(value).isdigit()
+                        }
+                        if requested:
+                            visible_ids &= requested
+                        unavailabilities = unavailabilities.filter(user__in=visible_ids)
                     else:
                         unavailabilities = unavailabilities.filter(user=request.user)
                     for unavailability in unavailabilities:
@@ -205,12 +214,6 @@ class GetCalendarEventsView(LoginRequiredMixin, View):
             return JsonResponse({"status": "error", "message": str(e)}, status=500)
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.change_activity", "activity.change_own_activity"]
-    ),
-    name="dispatch",
-)
 class MarkCompletedView(LoginRequiredMixin, View):
     """View to mark an activity as completed via AJAX."""
 
@@ -229,7 +232,7 @@ class MarkCompletedView(LoginRequiredMixin, View):
 
             activity = Activity.objects.get(pk=event_id)
 
-            if not request.user.has_perm("activity.change_own_activity"):
+            if not can_change_activity(request.user, activity):
                 return JsonResponse(
                     {
                         "status": "error",

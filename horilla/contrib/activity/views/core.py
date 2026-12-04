@@ -48,6 +48,9 @@ from horilla.web import HttpResponse, QueryDict, RefreshResponse, ScriptResponse
 # Local imports (Horilla)
 from ..filters import ActivityFilter
 from ..methods import (
+    activity_view_required,
+    can_change_activity,
+    can_delete_activity,
     get_related_record_detail_url_name,
     get_related_record_url,
     is_related_record_visible,
@@ -245,6 +248,8 @@ class HorillaActivitySectionView(DetailView):
 
         # Add buttons are shown when the user can change the parent record
         context["can_add_as_owner"] = can_change_record
+        # Calling from the record follows the record too (see the Call Now button).
+        context["can_change_record"] = can_change_record
         return context
 
 
@@ -602,12 +607,7 @@ class AllActivityKanbanTabbedView(LoginRequiredMixin, HorillaTabView):
     ]
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.view_activity", "activity.view_own_activity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(activity_view_required, name="dispatch")
 class ActivityDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailView):
     """
     Detail view for Activity
@@ -632,6 +632,17 @@ class ActivityDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailV
     ]
 
     actions = AllActivityListView.actions
+
+    def check_update_permission(self):
+        """
+        The status bar (and the endpoint behind it) follows the same rule as the
+        Edit button and the status dropdown: the activity's own permission, or the
+        right to change the record it is listed on.
+        """
+        activity = self.get_object()
+        if is_record_locked(activity):
+            return False
+        return can_change_activity(self.request.user, activity)
 
     def get_detail_field_visibility_scope(self, obj):
         """Scope saved field visibility by activity_type (meeting/task/event/log_call
@@ -669,12 +680,7 @@ class ActivityDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailV
         return super().get_body()
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.view_activity", "activity.view_own_activity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(activity_view_required, name="dispatch")
 class ActivityDetailTab(LoginRequiredMixin, HorillaDetailSectionView):
     """
     Activity Detail Tab View
@@ -725,12 +731,7 @@ def can_view_related_record(user, activity, related):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.view_activity", "activity.view_own_activity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(activity_view_required, name="dispatch")
 class ActivityRelatedToTab(LoginRequiredMixin, View):
     """
     Related To tab: the record an activity is related to (e.g. a Lead), shown
@@ -807,12 +808,7 @@ class ActivityRelatedToTab(LoginRequiredMixin, View):
         return context
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.view_activity", "activity.view_own_activity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(activity_view_required, name="dispatch")
 class ActivityDetailViewTabView(LoginRequiredMixin, HorillaDetailTabView):
     """
     Activity Detail Tab View
@@ -866,12 +862,7 @@ class ActivityDetailViewTabView(LoginRequiredMixin, HorillaDetailTabView):
         return context
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.view_activity", "activity.view_own_activity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(activity_view_required, name="dispatch")
 class ActivitynNotesAndAttachments(
     LoginRequiredMixin, HorillaNotesAttachementSectionView
 ):
@@ -880,12 +871,7 @@ class ActivitynNotesAndAttachments(
     model = Activity
 
 
-@method_decorator(
-    permission_required_or_denied(
-        ["activity.view_activity", "activity.view_own_activity"]
-    ),
-    name="dispatch",
-)
+@method_decorator(activity_view_required, name="dispatch")
 class ActivityHistoryTabView(LoginRequiredMixin, HorillaHistorySectionView):
     """
     History Tab View
@@ -895,16 +881,27 @@ class ActivityHistoryTabView(LoginRequiredMixin, HorillaHistorySectionView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("activity.delete_activity", modal=True),
-    name="dispatch",
-)
-class ActivityDeleteView(HorillaSingleDeleteView):
+class ActivityDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """
     Activity delete view
+
+    An activity on a record is deletable by anyone who may delete that record
+    (global delete, or delete_own on a record they own); an activity with no
+    related record needs the activity delete permission.
     """
 
     model = Activity
+    # The permission is decided in dispatch(), not by the activity model's own
+    # delete permissions.
+    check_delete_permission = False
+
+    def dispatch(self, request, *args, **kwargs):
+        """Require delete access on the activity's record before proceeding."""
+        if request.user.is_authenticated:
+            activity = Activity.objects.filter(pk=self.kwargs.get("pk")).first()
+            if activity is not None and not can_delete_activity(request.user, activity):
+                return render(request, "403.html", {"modal": True})
+        return super().dispatch(request, *args, **kwargs)
 
     def get_post_delete_response(self):
         activity_type = self.object.activity_type

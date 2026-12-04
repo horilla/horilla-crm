@@ -113,3 +113,93 @@ def get_related_record_detail_url_name(related):
         if scope:
             url_name = f"{url_name}:{scope}"
     return url_name
+
+
+def _can_act_on_activity(user, activity, action):
+    """
+    ``action`` ("change" / "delete") on an activity is allowed when EITHER:
+
+    - the user holds the activity's own permission: ``change_activity`` /
+      ``delete_activity``, or the ``*_own_activity`` one on an activity they own
+      or are assigned to; OR
+    - the activity is listed on a record the user may change (global permission,
+      or the own permission on a record they own, or a per-record grant).
+
+    An activity with no related record is decided by the first rule alone.
+    """
+    from horilla.contrib.generics.views.details import (
+        check_child_delete_access,
+        check_record_change_access,
+        check_record_delete_access,
+    )
+
+    own_check = (
+        check_record_change_access if action == "change" else check_record_delete_access
+    )
+    if own_check(user, activity):
+        return True
+    parent = getattr(activity, "related_object", None)
+    if parent is None:
+        return False
+    if action == "change":
+        return bool(check_record_change_access(user, parent))
+    # Deleting an activity through a record's per-record grant (an Opportunity
+    # team member) needs that grant's delete level, not just its change level.
+    return bool(check_child_delete_access(user, parent, strict_grants=True))
+
+
+def can_change_activity(user, activity):
+    """True if ``user`` may change ``activity`` (see _can_act_on_activity)."""
+    return _can_act_on_activity(user, activity, "change")
+
+
+def can_delete_activity(user, activity):
+    """True if ``user`` may delete ``activity`` (see _can_act_on_activity)."""
+    return _can_act_on_activity(user, activity, "delete")
+
+
+def _request_user():
+    """The user of the request being handled (row actions only receive the row)."""
+    from horilla.contrib.utils.middlewares import _thread_local
+
+    return getattr(getattr(_thread_local, "request", None), "user", None)
+
+
+def hide_unless_can_change_activity(activity):
+    """``hidden_if`` for an Edit action: hide it on rows the user may not change."""
+    user = _request_user()
+    return not (user is not None and can_change_activity(user, activity))
+
+
+def hide_unless_can_delete_activity(activity):
+    """``hidden_if`` for a Delete action: hide it on rows the user may not delete."""
+    user = _request_user()
+    return not (user is not None and can_delete_activity(user, activity))
+
+
+def activity_view_required(view_func):
+    """
+    ``dispatch`` decorator for the activity detail page and its tabs: the user
+    must be able to open the activity, by the activity's own view permission or
+    through the record it is listed on.
+    """
+    from functools import wraps
+
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+        from horilla.contrib.generics.views.details import check_record_access
+        from horilla.shortcuts import render
+
+        from .models import Activity
+
+        user = request.user
+        if not user.is_authenticated or user.is_superuser:
+            return view_func(request, *args, **kwargs)
+        pk = kwargs.get("pk") or request.GET.get("object_id") or request.GET.get("pk")
+        activity = Activity.objects.filter(pk=pk).first() if str(pk).isdigit() else None
+        # An unknown activity is left to the view, which reports "not found".
+        if activity is not None and not check_record_access(user, activity):
+            return render(request, "403.html", status=403)
+        return view_func(request, *args, **kwargs)
+
+    return wrapper

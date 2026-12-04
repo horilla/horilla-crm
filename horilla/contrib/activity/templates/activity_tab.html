@@ -1,8 +1,8 @@
 {% load horilla_call_tags %}
 {% calls_enabled as calls_active %}
 {% has_perm "calls.add_calllog" as can_make_calls %}
-{% has_perm "activity.add_activity" as can_add_activity_global %}
-{% with can_add_activity=can_add_activity_global|default:can_add_as_owner %}
+{# Adding an activity needs the right to change this record, nothing else. #}
+{% with can_add_activity=can_add_as_owner %}
     <div id="styled-activity" role="tabpanel" aria-labelledby="activity-tab" style="height: 100%">
         <div class="flex flex-col sm:flex-row gap-3" style="height: 100%">
             <div class="sm:w-[180px] sm:shrink-0 w-full detail-tab-side-nav">
@@ -250,7 +250,7 @@
                                     {% endif %}
                                 </ul>
                                 <div class="flex gap-2">
-                                    {% if calls_active and can_make_calls and not activity_locked %}
+                                    {% if calls_active and not activity_locked and can_make_calls or calls_active and not activity_locked and can_change_record %}
                                         {% get_phone_number obj as call_phone_number %}
                                         <a
                                             hx-get="{% url 'calls:click_to_call' %}?phone_number={{ call_phone_number|urlencode:'' }}&model_name={{ obj|model_name }}&object_id={{ obj.pk }}"

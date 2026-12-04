@@ -3,6 +3,9 @@
 # Standard library imports
 import datetime
 
+# Third-party imports (Django)
+from django.core.exceptions import PermissionDenied
+
 from horilla.auth.mixins import LoginRequiredMixin
 
 # First party imports (Horilla)
@@ -13,11 +16,7 @@ from horilla.contrib.generics.views import (
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.urls import reverse_lazy
 from horilla.utils import timezone
-from horilla.utils.decorators import (
-    htmx_required,
-    method_decorator,
-    permission_required_or_denied,
-)
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.functional import cached_property
 from horilla.utils.translation import gettext as _
 from horilla.web import HxTriggerResponse, ScriptResponse
@@ -38,6 +37,17 @@ class UserAvailabilityFormView(LoginRequiredMixin, HorillaSingleFormView):
     hidden_fields = ["user", "company", "is_active", "google_event_id"]
     full_width_fields = ["from_datetime", "to_datetime", "reason"]
     save_and_new = False
+
+    def has_permission(self):
+        """
+        Marking yourself unavailable needs no permission: anyone may add a block
+        and change their own. Another user's block (an admin or a manager sees
+        it in the Team view) can be viewed, never changed.
+        """
+        pk = self.kwargs.get("pk") or self.request.GET.get("id")
+        if not pk:
+            return True
+        return UserAvailability.objects.filter(pk=pk, user=self.request.user).exists()
 
     @cached_property
     def form_url(self):
@@ -90,6 +100,8 @@ class UserAvailabilityFormView(LoginRequiredMixin, HorillaSingleFormView):
         Handle form submission and save the meeting.
         """
 
+        # A block always belongs to the user saving it.
+        form.instance.user = self.request.user
         super().form_valid(form)
         return ScriptResponse(reload=True, close=True)
 
@@ -98,14 +110,20 @@ class UserAvailabilityFormView(LoginRequiredMixin, HorillaSingleFormView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("calendar.delete_userunavailability"),
-    name="dispatch",
-)
 class UserAvailabilityDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """View to handle deletion of user unavailability records."""
 
     model = UserAvailability
+    # No permission is needed to delete your own block; nobody deletes another
+    # user's (see get_object).
+    check_delete_permission = False
+
+    def get_object(self, queryset=None):
+        """Only the user the block belongs to may delete it."""
+        obj = super().get_object(queryset)
+        if obj.user_id != self.request.user.pk:
+            raise PermissionDenied(_("You can only delete your own unavailability."))
+        return obj
 
     def get_post_delete_response(self):
         return HxTriggerResponse()

@@ -11,9 +11,9 @@ from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.history import is_record_locked
 from horilla.contrib.generics.views import HorillaListView
 from horilla.contrib.generics.views.details import (
+    check_child_delete_access,
     check_record_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 from horilla.contrib.mail.models import HorillaMail
 from horilla.shortcuts import render
@@ -508,6 +508,10 @@ class EmailListView(HorillaListView):
                 model_class = horilla_apps.get_model(ct.app_label, ct.model)
                 obj = model_class.objects.get(pk=object_id)
                 if check_record_access(user, obj):
+                    # Access comes from the record, not from a mail permission,
+                    # so every mail on the record is listed (see get_queryset),
+                    # as the activity tabs do.
+                    self.via_parent_record = True
                     return super().dispatch(request, *args, **kwargs)
             except Exception:
                 pass
@@ -547,7 +551,9 @@ class EmailListView(HorillaListView):
             user.is_superuser or user.has_perm(f"{app}.delete_{model}")
         )
         can_change = has_global_change or check_record_change_access(user, parent_obj)
-        can_delete = has_global_delete or check_record_delete_access(user, parent_obj)
+        can_delete = has_global_delete or check_child_delete_access(
+            user, parent_obj, strict_grants=True
+        )
 
         _CHANGE_KEYWORDS = {"send", "cancel", "snooze", "edit", "change"}
         _DELETE_KEYWORDS = {"delete", "remove"}
@@ -595,8 +601,10 @@ class EmailListView(HorillaListView):
             self.view_id = status_view_map[view_type]
 
         user = self.request.user
-        if not user.has_perm("mail.view_horillamail") and not user.has_perm(
-            "mail.add_horillamail"
+        if (
+            not getattr(self, "via_parent_record", False)
+            and not user.has_perm("mail.view_horillamail")
+            and not user.has_perm("mail.add_horillamail")
         ):
             queryset = queryset.filter(created_by=user)
 

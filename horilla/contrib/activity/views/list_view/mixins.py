@@ -6,7 +6,6 @@ from urllib.parse import urlencode
 
 from horilla.auth.mixins import login_redirect
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.core.utils import get_allowed_user_ids
 from horilla.contrib.generics.history import (
     guard_foreign_row_action,
     history_parent,
@@ -15,9 +14,9 @@ from horilla.contrib.generics.history import (
     remember_history_parent,
 )
 from horilla.contrib.generics.views.details import (
+    check_child_delete_access,
     check_record_access,
     check_record_change_access,
-    check_record_delete_access,
 )
 from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.db.models import Q
@@ -28,6 +27,7 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.web import HttpResponse
 
 from ...filters import ActivityFilter
+from ...methods import hide_unless_can_change_activity, hide_unless_can_delete_activity
 from ...models import Activity
 
 
@@ -73,10 +73,12 @@ _ACTIVITY_TYPE_TO_TAB = {
 # Shared action / col-attr constants used by global type list views
 # ---------------------------------------------------------------------------
 
+# The subject opens the activity's detail page: shown when the user may open it,
+# by the activity's own view permission or through the record it is listed on
+# (see Activity.can_user_view).
 COMMON_COL_ATTRS_KWARGS = dict(
-    permission="activity.view_activity",
     own_permission="activity.view_own_activity",
-    owner_field=["owner", "assigned_to"],
+    owner_method="can_user_view",
 )
 
 COMMON_ACTIONS = [
@@ -84,9 +86,7 @@ COMMON_ACTIONS = [
         "action": "Edit",
         "src": "assets/icons/edit.svg",
         "img_class": "w-4 h-4",
-        "permission": "activity.change_activity",
-        "own_permission": "activity.change_own_activity",
-        "owner_field": ["owner", "assigned_to"],
+        "disabled_if": hide_unless_can_change_activity,
         "attrs": """
                     hx-get="{get_activity_edit_url}?new=true"
                     hx-target="#modalBox"
@@ -110,7 +110,7 @@ COMMON_ACTIONS = [
         "action": "Delete",
         "src": "assets/icons/a4.svg",
         "img_class": "w-4 h-4",
-        "permission": "activity.delete_activity",
+        "disabled_if": hide_unless_can_delete_activity,
         "attrs": """
                     hx-post="{get_delete_url}"
                     hx-target="#deleteModeBox"
@@ -156,6 +156,11 @@ class ActivityTabListMixin:
         self.request = request
         parent_obj = self._get_parent_object()
         if parent_obj and check_record_access(user, parent_obj):
+            # Access here comes from the parent record, not from an activity
+            # permission, so the per-row activity ownership filter would hide
+            # every row (even ones the user just added). The tab lists the
+            # activities of the record the user is allowed to open.
+            self.owner_filtration = False
             return super().dispatch(request, *args, **kwargs)
 
         return render(request, "403.html", status=403)
@@ -213,7 +218,7 @@ class ActivityTabListMixin:
         HorillaRelatedListSectionView._filter_actions_for_user().
 
         - Global Change on parent → Edit shown for all rows (no permission keys)
-        - Change Own on parent → Edit shown only for own/subordinate rows (hidden_if)
+        - Change Own on parent → Edit shown only for own/subordinate rows (disabled_if)
         - No change access → Edit removed
         - Delete follows the same logic with delete access
         - No parent object → return actions unchanged (fallback to activity perms)
@@ -232,28 +237,13 @@ class ActivityTabListMixin:
             user.is_superuser or user.has_perm(f"{app}.delete_{model}")
         )
         can_change = has_global_change or check_record_change_access(user, parent_obj)
-        can_delete = has_global_delete or check_record_delete_access(user, parent_obj)
+        can_delete = has_global_delete or check_child_delete_access(
+            user, parent_obj, strict_grants=True
+        )
 
         _CHANGE_KEYWORDS = {"edit", "change", "update"}
         _DELETE_KEYWORDS = {"delete", "remove"}
         _STRIP_KEYS = {"permission", "own_permission", "owner_field", "owner_method"}
-
-        allowed_ids = get_allowed_user_ids(user)
-
-        def _hidden_if_not_allowed(activity):
-            owner = getattr(activity, "owner", None)
-            assigned = getattr(activity, "assigned_to", None)
-            owners = []
-            if owner:
-                owners.append(owner.pk if hasattr(owner, "pk") else owner)
-            if assigned:
-                if hasattr(assigned, "all"):
-                    owners.extend(u.pk for u in assigned.all())
-                else:
-                    owners.append(assigned.pk if hasattr(assigned, "pk") else assigned)
-            if not owners:
-                return False
-            return not any(pk in allowed_ids for pk in owners)
 
         rewritten = []
         for action in actions:
@@ -262,21 +252,15 @@ class ActivityTabListMixin:
                 continue
             label = str(action.get("action", "")).lower()
             if any(k in label for k in _CHANGE_KEYWORDS):
+                action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
                 if not can_change and not locked:
-                    continue
-                if has_global_change:
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                else:
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                    action["hidden_if"] = _hidden_if_not_allowed
+                    # Not changeable through the record: a row still shows the
+                    # action when the activity's own permission allows it.
+                    action["disabled_if"] = hide_unless_can_change_activity
             elif any(k in label for k in _DELETE_KEYWORDS):
+                action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
                 if not can_delete and not locked:
-                    continue
-                if has_global_delete:
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                else:
-                    action = {k: v for k, v in action.items() if k not in _STRIP_KEYS}
-                    action["hidden_if"] = _hidden_if_not_allowed
+                    action["disabled_if"] = hide_unless_can_delete_activity
             if any(k in label for k in _CHANGE_KEYWORDS | _DELETE_KEYWORDS):
                 action = guard_foreign_rows(action, parent_obj)
             rewritten.append(action)

@@ -132,8 +132,8 @@ class ScoringRuleListView(LoginRequiredMixin, HorillaListView):
     columns = [
         "name",
         "module",
-        ("is_active", "is_active_col"),
         "description",
+        ("is_active", "is_active_col"),
     ]
 
     @cached_property
@@ -189,7 +189,6 @@ class ScoringRuleListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(permission_required("scoring_rules.add_scoringrule"), name="dispatch")
 class ScoringRuleFormView(LoginRequiredMixin, HorillaSingleFormView):
     """Create and update form view for scoring rule."""
 
@@ -315,7 +314,7 @@ class ScoringRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
         """Return new button configuration for scoring criteria."""
         model_name = self.request.GET.get("model_name")
         obj = self.request.GET.get("obj")
-        if self.request.user.has_perm("scoring_rules.add_scoringcriterion"):
+        if self.request.user.has_perm("scoring_rules.add_scoringrule"):
             url = (
                 str(reverse_lazy("scoring_rules:scoring_rule_criteria_create_form"))
                 + f"?model_name={model_name}&obj={obj}"
@@ -325,9 +324,6 @@ class ScoringRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required("scoring_rules.add_scoringcriterion"), name="dispatch"
-)
 class ScoringCriterionCreateUpdateView(LoginRequiredMixin, HorillaSingleFormView):
     """View for creating and updating scoring criteria."""
 
@@ -339,6 +335,17 @@ class ScoringCriterionCreateUpdateView(LoginRequiredMixin, HorillaSingleFormView
     hidden_fields = ["rule"]
     modal_height = False
     save_and_new = False
+
+    @property
+    def permission_required(self):
+        """
+        ScoringCriterion is permission-exempt, so the generic form's own check would
+        look for a criterion permission that doesn't exist. Criteria follow the
+        scoring rule: adding one needs add, editing one needs change.
+        """
+        if self.kwargs.get("pk"):
+            return ["scoring_rules.change_scoringrule"]
+        return ["scoring_rules.add_scoringrule"]
 
     def get(self, request, *args, **kwargs):
         """Show an error and reload when the parent scoring rule no longer exists."""
@@ -411,12 +418,16 @@ class ScoringCriterionCreateUpdateView(LoginRequiredMixin, HorillaSingleFormView
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required("scoring_rules.delete_scoringcriterion"), name="dispatch"
+    permission_required("scoring_rules.delete_scoringrule"), name="dispatch"
 )
 class ScoringCriteriaDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """View for deleting scoring criteria."""
 
     model = ScoringCriterion
+    # Permission-exempt model: it has no delete permission of its own, so the generic
+    # per-object check can never pass. The decorator above already requires delete on
+    # the scoring rule.
+    check_delete_permission = False
 
     def get_post_delete_response(self):
         """Return response after successful deletion."""

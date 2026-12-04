@@ -46,6 +46,7 @@ class ScoringRule(HorillaCoreModel):
                 "toggle_url": reverse_lazy(
                     "scoring_rules:scoring_rule_activate", kwargs={"pk": self.pk}
                 ),
+                "change_permission": "scoring_rules.change_scoringrule",
             },
         )
         return html
@@ -83,6 +84,7 @@ class ScoringRule(HorillaCoreModel):
         ]
 
 
+@permission_exempt_model
 class ScoringCriterion(HorillaCoreModel):
     """Main scoring criterion that contains multiple conditions"""
 

@@ -45,8 +45,8 @@
                                     {{ score_crite.get_operation_type_display }} {{ score_crite.points }}
                                     {% trans "Points" %}
                                 </td>
-                                {% has_perm "core.change_scoringrule" as can_change_scoringrule %}
-                                {% has_perm "core.delete_scoringrule" as can_delete_scoringrule %}
+                                {% has_perm "scoring_rules.change_scoringrule" as can_change_scoringrule %}
+                                {% has_perm "scoring_rules.delete_scoringrule" as can_delete_scoringrule %}
                                 {% if can_change_scoringrule or can_delete_scoringrule %}
                                     <td class="text-sm border border-[#efefef] text-start p-0 w-[84px] pe-3 ps-3">
                                         <div class="flex tablebtn h-full">

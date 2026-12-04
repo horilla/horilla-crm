@@ -72,7 +72,6 @@ class OpportunityNavbar(LoginRequiredMixin, HorillaNavView):
     timeline_url = reverse_lazy("opportunities:opportunities_timeline")
     model_name = "Opportunity"
     model_app_label = "opportunities"
-    exclude_kanban_fields = "owner"
     enable_actions = True
     enable_quick_filters = True
 
@@ -208,7 +207,7 @@ class OpportunityListView(LoginRequiredMixin, HorillaListView):
             "img_class": "w-4 h-4",
             "permission": "opportunities.add_opportunity",
             "own_permission": "opportunities.add_own_opportunity",
-            "owner_method": "is_change_granted",
+            "owner_method": "is_add_granted",
             "attrs": """
                             hx-get="{get_duplicate_url}?duplicate=true"
                             hx-target="#modalBox"
@@ -259,6 +258,7 @@ class OpportunityKanbanView(LoginRequiredMixin, HorillaKanbanView):
 
     model = Opportunity
     view_id = "opportunity-kanban"
+    group_expand_fields = ("stage",)
     filterset_class = OpportunityFilter
     search_url = reverse_lazy("opportunities:opportunities_list")
     main_url = reverse_lazy("opportunities:opportunities_view")
@@ -342,6 +342,7 @@ class OpportunityGroupByView(LoginRequiredMixin, HorillaGroupByView):
 
     model = Opportunity
     view_id = "opportunity-group-by"
+    group_expand_fields = ("stage",)
     filterset_class = OpportunityFilter
     search_url = reverse_lazy("opportunities:opportunities_list")
     main_url = reverse_lazy("opportunities:opportunities_view")

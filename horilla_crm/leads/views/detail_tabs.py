@@ -32,13 +32,15 @@ class LeadsDetailTab(LoginRequiredMixin, HorillaDetailSectionView):
 
     model = Lead
 
-    @property
-    def non_editable_fields(self):
+    def get_non_editable_fields(self):
         """
         The owner cannot be edited here when the lead's assignment rule does not
         let this user change it (see ``assignment.owner_lock``). Edit Details
         shows it as plain text, and a posted owner is not applied.
+
+        Extensions append further names with ``super()``.
         """
+        fields = super().get_non_editable_fields()
         if not hasattr(self, "_owner_is_locked"):
             lead = getattr(self, "object", None)
             if not isinstance(lead, Lead):
@@ -46,7 +48,9 @@ class LeadsDetailTab(LoginRequiredMixin, HorillaDetailSectionView):
                 lead = Lead.objects.filter(pk=pk).first() if pk else None
             user = getattr(getattr(self, "request", None), "user", None)
             self._owner_is_locked = owner_locked(lead, user)
-        return [OWNER_FIELD] if self._owner_is_locked else []
+        if self._owner_is_locked and OWNER_FIELD not in fields:
+            fields.append(OWNER_FIELD)
+        return fields
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
@@ -86,20 +90,15 @@ class LeadsDetailViewTabView(LoginRequiredMixin, HorillaDetailTabView):
             obj = Lead.objects.get(pk=self.object_id)
             if obj.is_convert:
                 self.tab_class = "h-[calc(_100vh_-_370px_)] overflow-hidden"
-                self.urls = {
-                    "details": "leads:leads_details_tab",
-                    "activity": "leads:lead_activity_detail_view",
-                    "notes_attachments": "leads:leads_notes_attachments",
-                    "history": "leads:leads_history_tab_view",
-                }
-            else:
-                self.urls = {
-                    "details": "leads:leads_details_tab",
-                    "activity": "leads:lead_activity_detail_view",
-                    "related_lists": "leads:lead_related_lists",
-                    "notes_attachments": "leads:leads_notes_attachments",
-                    "history": "leads:leads_history_tab_view",
-                }
+            # Converted leads keep the Related Lists tab, read-only (see
+            # LeadRelatedLists._is_read_only).
+            self.urls = {
+                "details": "leads:leads_details_tab",
+                "activity": "leads:lead_activity_detail_view",
+                "related_lists": "leads:lead_related_lists",
+                "notes_attachments": "leads:leads_notes_attachments",
+                "history": "leads:leads_history_tab_view",
+            }
         super()._prepare_detail_tabs()
 
 
@@ -139,6 +138,39 @@ class LeadRelatedLists(LoginRequiredMixin, HorillaRelatedListSectionView):
     """Related Lists Tab View"""
 
     model = Lead
+
+    def _is_read_only(self):
+        """A converted lead is read-only: its related lists allow no actions."""
+        obj = getattr(self, "object", None)
+        return bool(obj is not None and getattr(obj, "is_convert", False))
+
+    def create_generic_list_view_instance(
+        self, model, queryset, config, view_id=None, parent_obj=None
+    ):
+        """Drop row actions from the related lists of a converted lead."""
+        if self._is_read_only():
+            config = {**config, "actions": [], "action_method": None}
+        return super().create_generic_list_view_instance(
+            model, queryset, config, view_id=view_id, parent_obj=parent_obj
+        )
+
+    def _lock_related_list_data(self, data):
+        """Remove the add button and header actions from a related list's data."""
+        if data and self._is_read_only():
+            data["can_add"] = False
+            data["dropdown_actions"] = []
+            data["custom_buttons"] = []
+        return data
+
+    def build_related_list_data(self, obj, field):
+        """Build a related list, read-only when the lead is converted."""
+        return self._lock_related_list_data(super().build_related_list_data(obj, field))
+
+    def build_custom_related_list_data(self, obj, custom_name, custom_config):
+        """Build a custom related list, read-only when the lead is converted."""
+        return self._lock_related_list_data(
+            super().build_custom_related_list_data(obj, custom_name, custom_config)
+        )
 
     @cached_property
     def related_list_config(self):

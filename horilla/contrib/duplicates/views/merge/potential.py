@@ -13,8 +13,13 @@ from horilla.auth.mixins import LoginRequiredMixin
 # First party imports (Horilla)
 from horilla.contrib.core.models.base import HorillaContentType
 from horilla.contrib.generics.views import HorillaListView
+from horilla.contrib.generics.views.details import (
+    check_record_access,
+    check_record_change_access,
+)
 from horilla.db import models
 from horilla.db.models import Case, QuerySet, When
+from horilla.shortcuts import render
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext_lazy as _
@@ -131,6 +136,19 @@ class PotentialDuplicatesTabView(LoginRequiredMixin, HorillaListView):
                 _("Invalid request for potential duplicates."),
             )
             return RedirectResponse(request)
+
+        # The tab is part of the record, so it opens for whoever may view the
+        # record (global, own + owner, or a grant), like its other tabs.
+        if not check_record_access(request.user, self.main_object):
+            return render(request, "403.html", status=403)
+
+        # A locked record (e.g. a converted lead) is shown but cannot be merged,
+        # and merging needs the right to change the record.
+        if getattr(
+            self.main_object, "is_record_locked", False
+        ) or not check_record_change_access(request.user, self.main_object):
+            self.bulk_select_option = False
+            self.custom_bulk_actions = []
 
         return super().dispatch(request, *args, **kwargs)
 

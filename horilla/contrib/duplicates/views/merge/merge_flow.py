@@ -9,6 +9,7 @@ from django.contrib import messages
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
+from horilla.contrib.generics.views.details import check_record_change_access
 from horilla.db import transaction
 from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse
@@ -52,6 +53,30 @@ def iter_model_fields_for_merge(Model):
         if not getattr(field, "editable", True):
             continue
         yield field
+
+
+LOCKED_MERGE_MESSAGE = _("A locked record, cannot be merged.")
+
+
+NO_MERGE_PERMISSION_MESSAGE = _("You don't have permission to merge these records.")
+
+
+def lacks_merge_access(user, *records):
+    """
+    True if ``user`` may not change every one of ``records``. Merging rewrites
+    the master record and removes the others, so it needs the same access as
+    editing them: global change, or the own permission on records the user
+    owns (or a subordinate owns), or a per-record grant.
+    """
+    return any(
+        record is None or not check_record_change_access(user, record)
+        for record in records
+    )
+
+
+def has_locked_record(*records):
+    """True if any record is locked (read-only), e.g. a converted lead."""
+    return any(getattr(r, "is_record_locked", False) for r in records)
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -107,6 +132,14 @@ class MergeDuplicatesCompareView(LoginRequiredMixin, View):
             if selected_objects.count() == 0:
                 messages.error(request, gettext("No duplicates selected."))
                 return HttpResponse(gettext("No duplicates selected."), status=400)
+
+            if has_locked_record(main_object, *selected_objects):
+                messages.error(request, LOCKED_MERGE_MESSAGE)
+                return HttpResponse(LOCKED_MERGE_MESSAGE, status=403)
+
+            if lacks_merge_access(request.user, main_object, *selected_objects):
+                messages.error(request, NO_MERGE_PERMISSION_MESSAGE)
+                return HttpResponse(NO_MERGE_PERMISSION_MESSAGE, status=403)
 
             # Get model fields to compare (only user-editable concrete fields)
             fields = []
@@ -204,6 +237,14 @@ class MergeDuplicatesSummaryView(LoginRequiredMixin, View):
             if selected_objects.count() == 0:
                 messages.error(request, gettext("No duplicates selected."))
                 return HttpResponse(gettext("No duplicates selected."), status=400)
+
+            if has_locked_record(main_object, *selected_objects):
+                messages.error(request, LOCKED_MERGE_MESSAGE)
+                return HttpResponse(LOCKED_MERGE_MESSAGE, status=403)
+
+            if lacks_merge_access(request.user, main_object, *selected_objects):
+                messages.error(request, NO_MERGE_PERMISSION_MESSAGE)
+                return HttpResponse(NO_MERGE_PERMISSION_MESSAGE, status=403)
 
             # Build summary data - map field selections to actual fields
             fields_list = list(iter_model_fields_for_merge(Model))
@@ -332,6 +373,20 @@ class MergeDuplicatesView(LoginRequiredMixin, View):
 
             if selected_objects.count() == 0:
                 messages.error(request, gettext("No duplicates selected."))
+                return self._reload_tab(request, object_id, content_type_id)
+
+            if has_locked_record(*selected_objects) or has_locked_record(
+                Model.objects.filter(pk=object_id).first()
+            ):
+                messages.error(request, LOCKED_MERGE_MESSAGE)
+                return self._reload_tab(request, object_id, content_type_id)
+
+            if lacks_merge_access(
+                request.user,
+                Model.objects.filter(pk=object_id).first(),
+                *selected_objects,
+            ):
+                messages.error(request, NO_MERGE_PERMISSION_MESSAGE)
                 return self._reload_tab(request, object_id, content_type_id)
 
             # Determine master record

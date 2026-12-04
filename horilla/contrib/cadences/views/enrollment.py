@@ -9,8 +9,8 @@ from django.contrib import messages
 # First party imports (Horilla)
 from horilla.apps import apps
 from horilla.auth.mixins import LoginRequiredMixin
-from horilla.contrib.core.utils import is_owner
 from horilla.contrib.generics.views import HorillaSingleFormView
+from horilla.contrib.generics.views.details import check_record_change_access
 from horilla.registry.feature import FEATURE_REGISTRY
 from horilla.shortcuts import get_object_or_404
 from horilla.urls import reverse
@@ -37,13 +37,16 @@ def get_cadence_record(app_label, model_name, pk):
 
 
 def can_change_record(user, model, record):
-    """Enrolling changes what happens to a record, so it needs edit access to it."""
-    app_label = model._meta.app_label
-    model_name = model._meta.model_name
-    return user.has_perm(f"{app_label}.change_{model_name}") or (
-        user.has_perm(f"{app_label}.change_own_{model_name}")
-        and is_owner(model, record.pk)
-    )
+    """Enrolling changes what happens to a record, so it needs edit access to it.
+
+    Same rule as the record's other tabs: global change permission, or the own
+    permission on a record the user owns (or a subordinate owns), or a per-record
+    grant such as an opportunity team role. A locked record (e.g. a converted
+    lead) is read-only for everyone.
+    """
+    if getattr(record, "is_record_locked", False):
+        return False
+    return check_record_change_access(user, record)
 
 
 def _denied(request):

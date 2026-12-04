@@ -33,10 +33,13 @@
                     {% endif %}
                 </div>
                 {% has_perm "core.change_businesshour" as can_change_bh %}
+                {% has_perm "core.view_holiday" as can_view_holiday %}
                 {% if can_change_bh %}
                     <div class="flex items-center gap-2 shrink-0">
-                        {% url 'core:business_hour_add_holiday' business_hour.pk as business_hour_add_holiday_url %}
-                        {% btn _("Add Holiday") variant="outline" type="button" hx_get=business_hour_add_holiday_url hx_target="#modalBox" hx_swap="innerHTML" onclick="openModal()" title=_("Add Holiday") %}
+                        {% if can_view_holiday %}
+                            {% url 'core:business_hour_add_holiday' business_hour.pk as business_hour_add_holiday_url %}
+                            {% btn _("Add Holiday") variant="outline" type="button" hx_get=business_hour_add_holiday_url hx_target="#modalBox" hx_swap="innerHTML" onclick="openModal()" title=_("Add Holiday") %}
+                        {% endif %}
                         {% btn _("Edit") type="button" hx_get=business_hour.get_edit_url hx_target="#modalBox" hx_swap="innerHTML" onclick="openModal()" title=_("Edit") aria_label=_("Edit") %}
                     </div>
                 {% endif %}
@@ -104,6 +107,7 @@
             </div>
         </div>
 
+        {% if can_view_holiday %}
         {% with holiday_count=business_hour.holidays.count %}
             <div class="flex items-center justify-between border-t border-dark-50 px-5 py-3 mt-1">
                 <div class="flex items-center gap-2">
@@ -128,6 +132,7 @@
                 </button>
             </div>
         {% endwith %}
+        {% endif %}
     </div>
 {% else %}
     <div class="relative max-w-6xl rounded-lg border border-dashed border-dark-50 bg-white p-8 text-center shadow-sm">

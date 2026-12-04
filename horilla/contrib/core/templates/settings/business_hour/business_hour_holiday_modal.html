@@ -1,4 +1,5 @@
 {% has_perm "core.change_businesshour" as can_change_bh %}
+{% has_perm "core.view_holiday" as can_view_holiday %}
 
 <button
     id="reloadHolidayModalButton"
@@ -17,7 +18,7 @@
             <h3 class="text-sm font-semibold text-gray-900">{% trans "Holidays" %}</h3>
         </div>
         <div class="flex items-center gap-5">
-            {% if can_change_bh and business_hour %}
+            {% if can_change_bh and can_view_holiday and business_hour %}
                 {% url 'core:business_hour_add_holiday' business_hour.pk as btn_hx_get_url %}
                 {% btn _("Add") sizing="text-sm px-3 py-1.5" type="button" hx_get=btn_hx_get_url hx_target="#modalBox" hx_swap="innerHTML" onclick="openModal()" title=_("Add") %}
             {% endif %}

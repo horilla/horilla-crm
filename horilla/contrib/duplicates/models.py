@@ -198,6 +198,7 @@ class DuplicateRule(HorillaCoreModel):
                     "duplicates:duplicate_rule_toggle_view", kwargs={"pk": self.pk}
                 ),
                 "confirm_message": confirm_message,
+                "change_permission": "duplicates.change_duplicaterule",
             },
         )
 

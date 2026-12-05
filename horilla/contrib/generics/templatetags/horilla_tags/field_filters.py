@@ -19,7 +19,7 @@ from horilla.db import models
 from horilla.db.models import Manager, QuerySet
 from horilla.urls import reverse
 from horilla.utils.html import escape, format_html
-from horilla.utils.text import enter_placeholder, select_placeholder
+from horilla.utils.text import enter_placeholder, select_placeholder, value_key
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -324,6 +324,12 @@ def lookup(dictionary, key):
 
 
 @register.filter
+def import_key(value):
+    """Key of a file value in the data-import value mapping (see ``value_key``)."""
+    return value_key(value)
+
+
+@register.filter
 def get_field_value(obj, field_name):
     """
     Enhanced template filter to get field values with proper display for different field types
@@ -334,6 +340,10 @@ def get_field_value(obj, field_name):
             return getattr(obj, field_name, "")
 
         value = getattr(obj, field_name)
+
+        if field_name in getattr(obj.__class__, "CURRENCY_FIELDS", ()):
+            _request, user, _company = _get_request_user_company()
+            return get_currency_display_value(obj, field_name, user)
 
         if isinstance(field, models.ManyToManyField):
             return (

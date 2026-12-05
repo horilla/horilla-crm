@@ -179,7 +179,7 @@ class Company(models.Model):
         default=False, verbose_name=_("Multiple Currencies")
     )
     auto_fetch_exchange_rate = models.BooleanField(
-        default=True,
+        default=False,
         verbose_name=_("Auto Fetch Exchange Rate"),
         help_text=_(
             "Automatically fetch live exchange rates when adding a currency "
@@ -187,7 +187,7 @@ class Company(models.Model):
         ),
     )
     keep_rate_history = models.BooleanField(
-        default=False,
+        default=True,
         verbose_name=_("Keep Rate History"),
         help_text=_(
             "Save a dated conversion rate whenever a currency's rate is added or changed."
@@ -246,7 +246,7 @@ class Company(models.Model):
     currency_display = models.CharField(
         max_length=10,
         choices=CURRENCY_DISPLAY_CHOICES,
-        default="code",
+        default="symbol",
         verbose_name=_("Currency Display"),
         help_text=_("Show amounts with the currency code or its symbol."),
     )

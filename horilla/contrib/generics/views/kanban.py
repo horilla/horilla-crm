@@ -19,7 +19,10 @@ from horilla.apps import apps
 # First party imports (Horilla)
 from horilla.auth.mixins import login_redirect
 from horilla.contrib.core.models import KanbanGroupBy
-from horilla.contrib.core.utils import get_user_field_permission
+from horilla.contrib.core.utils import (
+    get_currency_display_value,
+    get_user_field_permission,
+)
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import FieldDoesNotExist, FieldError, ImproperlyConfigured
 from horilla.db import transaction
@@ -726,8 +729,12 @@ class HorillaKanbanView(HorillaListView):
                     for column in display_columns:
                         field_name = column["name"]
                         value = None
+                        if field_name in getattr(item, "CURRENCY_FIELDS", ()):
+                            value = get_currency_display_value(
+                                item, field_name, self.request.user
+                            )
                         # Check if field_name is a display method (get_*_display)
-                        if field_name.startswith("get_") and field_name.endswith(
+                        elif field_name.startswith("get_") and field_name.endswith(
                             "_display"
                         ):
                             # It's already a display method, call it directly
@@ -880,8 +887,12 @@ class HorillaKanbanView(HorillaListView):
                     field_name = column["name"]
                     value = None
                     try:
+                        if field_name in getattr(item, "CURRENCY_FIELDS", ()):
+                            value = get_currency_display_value(
+                                item, field_name, request.user
+                            )
                         # Check if field_name is a display method (get_*_display)
-                        if field_name.startswith("get_") and field_name.endswith(
+                        elif field_name.startswith("get_") and field_name.endswith(
                             "_display"
                         ):
                             # It's already a display method, call it directly

@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 
 # First party imports (Horilla)
 from horilla.contrib.core.services.relative_dates import get_fiscal_start
+from horilla.contrib.core.utils import get_currency_display_value
 from horilla.db.models import CharField, DateField, DateTimeField, ForeignKey
 from horilla.shortcuts import redirect
 from horilla.utils import timezone as django_tz
@@ -522,6 +523,8 @@ class HorillaTimelineView(HorillaListView):
         raw = getattr(obj, field_name, None)
         if raw is None:
             return ""
+        if field_name in getattr(obj, "CURRENCY_FIELDS", ()):
+            return get_currency_display_value(obj, field_name, self.request.user)
         display_method = f"get_{field_name}_display"
         if hasattr(obj, display_method):
             try:

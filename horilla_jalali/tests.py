@@ -246,7 +246,7 @@ class JalaliTimelineCalendarTests(SimpleTestCase):
 
 
 class ShamsiDateRangePresetTests(SimpleTestCase):
-    """"This Week" and "This Month" follow the Shamsi calendar."""
+    """ "This Week" and "This Month" follow the Shamsi calendar."""
 
     # Friday 27 November 2026 is 6 Azar 1405.
     DAY = date(2026, 11, 27)

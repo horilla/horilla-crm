@@ -22,7 +22,10 @@ class UserNotificationsTests(TestCase):
         self.company = Company.objects.create(name="Acme", email="acme@example.com")
         self.other = Company.objects.create(name="Other", email="other@example.com")
         self.user = User.objects.create_user(
-            username="user", email="user@example.com", password="pass", company=self.company
+            username="user",
+            email="user@example.com",
+            password="pass",
+            company=self.company,
         )
         # The default manager is scoped to the company of the current request.
         request = RequestFactory().get("/")
@@ -44,10 +47,10 @@ class UserNotificationsTests(TestCase):
         gone = self.notify(gone_department)
         gone_department.delete()
         unlinked = self.notify()
-        self.assertEqual(
-            set(get_user_notifications(self.user)), {own, unlinked}
+        self.assertEqual(set(get_user_notifications(self.user)), {own, unlinked})
+        self.assertTrue(
+            Notification.objects.filter(pk__in=[foreign.pk, gone.pk]).exists()
         )
-        self.assertTrue(Notification.objects.filter(pk__in=[foreign.pk, gone.pk]).exists())
 
     def test_query_count_does_not_grow_with_the_notifications(self):
         """It runs on every page (context processor), so it must stay flat."""

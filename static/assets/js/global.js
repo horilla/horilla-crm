@@ -1625,6 +1625,92 @@ $(document).on("change", ".conditionMultiSelect", function () {
     $hidden.val(($(this).val() || []).join(","));
 });
 
+// Multi-selects in filter and condition rows: keep the chips on ONE line. As many
+// chips as fit are shown, the rest collapse into a "+n" pill (same idea as the m2m
+// "+n" in lists). All chips show while the dropdown is open so any can be removed.
+const CHIP_COLLAPSE_SELECTOR = ".filterMultiSelect, .conditionMultiSelect";
+const CHIP_PILL_WIDTH = 44; // room kept for the "+n" pill
+const CHIP_CLEAR_WIDTH = 28; // room for the clear (x) button and padding
+
+function collapseSelectChips(select) {
+    const $select = $(select);
+    const $container = $select.next(".select2-container");
+    if (!$container.length) return;
+    const $list = $container.find(".select2-selection__rendered");
+    $list.find(".more-chip").remove();
+    const $chips = $list.children(".select2-selection__choice");
+    $chips.each(function () { this.style.removeProperty("display"); });
+    $list.css({ display: "flex", flexWrap: "nowrap", alignItems: "center", overflow: "hidden" });
+    if ($container.hasClass("select2-container--open")) {
+        $list.css({ display: "", flexWrap: "", alignItems: "", overflow: "" });
+        return;
+    }
+    const available = $container.width() - CHIP_CLEAR_WIDTH;
+    if (available <= 0 || !$chips.length) return;
+
+    const widths = $chips.map(function () {
+        return $(this).outerWidth(true);
+    }).get();
+    const total = widths.reduce(function (a, b) { return a + b; }, 0);
+    if (total <= available) return; // everything fits on one line
+
+    let used = 0;
+    let visible = 0;
+    for (let k = 0; k < widths.length; k++) {
+        if (used + widths[k] + CHIP_PILL_WIDTH > available) break;
+        used += widths[k];
+        visible++;
+    }
+    visible = Math.max(visible, 1);
+    const extra = $chips.length - visible;
+    if (extra <= 0) return;
+    // !important: theme CSS sets display on chips and would beat a plain hide()
+    $chips.slice(visible).each(function () {
+        this.style.setProperty("display", "none", "important");
+    });
+    const $more = $("<li>", {
+        class: "select2-selection__choice more-chip",
+        text: "+" + extra,
+        title: $chips.slice(visible).map(function () {
+            return $(this).attr("title");
+        }).get().join(", "),
+    }).css({ paddingLeft: "8px", cursor: "pointer", flexShrink: 0 });
+    const $search = $list.children(".select2-search");
+    if ($search.length) $more.insertBefore($search);
+    else $list.append($more);
+}
+
+$(document).on(
+    "change select2:select select2:unselect select2:close select2:open",
+    CHIP_COLLAPSE_SELECTOR,
+    function () {
+        const el = this;
+        setTimeout(function () { collapseSelectChips(el); }, 0);
+    }
+);
+
+// Select2 may initialise after the swap settles, so collapse again a bit later.
+$(document).on("htmx:afterSettle", function () {
+    [50, 400].forEach(function (delay) {
+        setTimeout(function () {
+            $(CHIP_COLLAPSE_SELECTOR).each(function () { collapseSelectChips(this); });
+        }, delay);
+    });
+});
+
+// Condition builders: when the module changes, the first row's Field select is
+// swapped for the new module's fields. Rows added earlier still point at fields of
+// the old module, so drop them (the server clears row 0's operator and value).
+$(document).on("htmx:afterSwap", function (event) {
+    const target = event.detail && event.detail.target;
+    if (!target || target.id !== "id_field_0_container") return;
+    $(target)
+        .closest("#condition-fields-container")
+        .find(".condition-row")
+        .not("#condition-row-0")
+        .remove();
+});
+
 function safeInitializeSelect2() {
     const elementsToInitialize = $('.select2-pagination:not(.select2-hidden-accessible)');
 
@@ -2526,6 +2612,59 @@ document.addEventListener('DOMContentLoaded', function () {
             opt.textContent = o.text;
             select.appendChild(opt);
         });
+        refreshSlotBadges(visibleList);
+    }
+    // Class name of the kanban view on screen: the active tab on a tabbed page, whose
+    // tabs each have their own kanban (and their own card fields).
+    window.kanbanActiveViewKey = function () {
+        var boards = document.querySelectorAll('#kanbanview[data-class-name]');
+        for (var i = 0; i < boards.length; i++) {
+            if (boards[i].offsetParent !== null) return boards[i].getAttribute('data-class-name');
+        }
+        return '';
+    };
+    // Body fields (below the header / sub title) are capped by data-max-visible.
+    function visibleFieldLimit(visibleList) {
+        return parseInt(visibleList.getAttribute('data-max-visible') || '0', 10) || 0;
+    }
+    function visibleFieldCount(visibleList) {
+        return visibleList.querySelectorAll('li[data-field-name]').length;
+    }
+    function refreshVisibleCount(visibleList) {
+        var el = document.getElementById('visibleFieldCount');
+        var max = visibleList ? visibleFieldLimit(visibleList) : 0;
+        if (!el || !max) return;
+        var slots = 0;
+        try { slots = JSON.parse(visibleList.getAttribute('data-slot-labels') || '[]').length; } catch (e) { slots = 0; }
+        var body = Math.max(0, visibleFieldCount(visibleList) - slots);
+        var allowed = max - slots;
+        el.textContent = '(' + (el.getAttribute('data-label') || '') + ': ' + body + ' / ' + allowed + ')';
+        // Turns red once the limit is reached, so a refused drop is understood.
+        var full = body >= allowed;
+        el.classList.toggle('text-red-600', full);
+        el.classList.toggle('font-medium', full);
+        el.classList.toggle('text-gray-500', !full);
+        el.classList.toggle('font-normal', !full);
+    }
+    // Mark the leading visible rows that have a fixed role (e.g. Header, Sub Title).
+    function refreshSlotBadges(visibleList) {
+        if (!visibleList) return;
+        var labels = [];
+        try { labels = JSON.parse(visibleList.getAttribute('data-slot-labels') || '[]'); } catch (e) { labels = []; }
+        visibleList.querySelectorAll('li[data-field-name]').forEach(function (li, index) {
+            var old = li.querySelector('[data-slot-badge]');
+            if (old) old.remove();
+            if (index >= labels.length) return;
+            var row = li.firstElementChild;
+            if (!row) return;
+            var badge = document.createElement('span');
+            badge.setAttribute('data-slot-badge', '');
+            badge.className = 'inline-flex h-4 shrink-0 items-center justify-center rounded-full border border-primary-600 bg-white px-1.5 pt-px text-[9px] font-medium leading-none text-primary-600';
+            badge.textContent = labels[index];
+            // Right after the name; the field icon stays at the far end.
+            row.insertBefore(badge, row.querySelector('[data-field-icon]'));
+        });
+        refreshVisibleCount(visibleList);
     }
     function columnLiRow(li, form, attr, iconColor) {
         var verboseName = li.getAttribute('data-verbose-name');
@@ -2537,6 +2676,13 @@ document.addEventListener('DOMContentLoaded', function () {
         label.textContent = verboseName;
         row.appendChild(icon);
         row.appendChild(label);
+        var fieldIconClass = li.getAttribute('data-icon');
+        if (fieldIconClass) {
+            var fieldIcon = document.createElement('i');
+            fieldIcon.setAttribute('data-field-icon', '');
+            fieldIcon.className = 'fa-solid ' + fieldIconClass + ' text-xs shrink-0 text-primary-600 ms-auto';
+            row.appendChild(fieldIcon);
+        }
         li.innerHTML = '';
         li.appendChild(row);
     }
@@ -2571,7 +2717,17 @@ document.addEventListener('DOMContentLoaded', function () {
             },
         };
         Sortable.create(availableList, Object.assign({}, common, { sort: false }));
-        Sortable.create(visibleList, Object.assign({}, common));
+        // The visible list refuses new fields once it holds the maximum.
+        Sortable.create(visibleList, Object.assign({}, common, {
+            group: {
+                name: 'column-fields',
+                put: function (to, from, dragEl) {
+                    var max = visibleFieldLimit(visibleList);
+                    return !max || from === to || visibleFieldCount(visibleList) < max;
+                },
+            },
+        }));
+        refreshSlotBadges(visibleList);
     }
     document.body.addEventListener('htmx:afterSettle', initColumnSelectorSortable);
     document.body.addEventListener('htmx:load', initColumnSelectorSortable);
@@ -3980,13 +4136,45 @@ function applyKanbanFold() {
         if (btn) btn.setAttribute("data-tooltip", isFolded ? "Unfold" : "Fold");
     });
 }
+const KANBAN_FOLD_DURATION_MS = 500;
 function toggleKanbanFold(ev, btn) {
     ev.stopPropagation();
     ev.preventDefault();
     const block = btn.closest(".kanban-block");
     if (!block) return;
     const key = block.dataset.columnKey;
+    // Width is "auto", which CSS cannot animate, so measure every column before
+    // and after the change (FLIP) and animate from the old box to the new one.
+    const container = block.parentElement;
+    const columns = Array.from(container.children).filter((el) =>
+        el.classList.contains("kanban-block")
+    );
+    const before = new Map(columns.map((el) => [el, el.getBoundingClientRect()]));
     const isFolded = block.classList.toggle("kanban-folded");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion) {
+        columns.forEach((el) => {
+            if (!el.animate) return;
+            const from = before.get(el);
+            const to = el.getBoundingClientRect();
+            const shift = from.left - to.left;
+            const resized = el === block && from.width !== to.width;
+            if (!shift && !resized) return;
+            const frame = (rect, transform) => {
+                const f = { transform };
+                if (resized) {
+                    f.width = rect.width + "px";
+                    f.minWidth = rect.width + "px";
+                    f.maxWidth = rect.width + "px";
+                }
+                return f;
+            };
+            el.animate([frame(from, `translateX(${shift}px)`), frame(to, "translateX(0)")], {
+                duration: KANBAN_FOLD_DURATION_MS,
+                easing: "ease",
+            });
+        });
+    }
     btn.setAttribute("data-tooltip", isFolded ? "Unfold" : "Fold");
     btn.removeAttribute("title");
     let folded = getKanbanFolded().filter((k) => k !== key);

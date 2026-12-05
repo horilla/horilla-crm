@@ -31,6 +31,29 @@
             <div id="reloadMessages">
                 {% include "messages.html" %}
             </div>
+            {% if height_kanban == "fit" %}
+                <script>
+                    (function () {
+                        // Stretch the columns from their top edge to the bottom of the window
+                        function fitKanban() {
+                            document.querySelectorAll(".kanban-block.kanban-fit").forEach(function (block) {
+                                var height = window.innerHeight - block.getBoundingClientRect().top - 32;
+                                block.style.height = Math.max(height, 250) + "px";
+                            });
+                        }
+                        fitKanban();
+                        if (!window.__kanbanFitBound) {
+                            window.__kanbanFitBound = true;
+                            window.addEventListener("resize", function () {
+                                fitKanban();
+                            });
+                            document.addEventListener("htmx:afterSettle", function () {
+                                fitKanban();
+                            });
+                        }
+                    })();
+                </script>
+            {% endif %}
         </div>
     {% else %}
         <div class="flex justify-between items-center {% if table_width %} h-20 {% endif %}"></div>

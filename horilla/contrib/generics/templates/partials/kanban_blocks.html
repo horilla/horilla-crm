@@ -1,46 +1,68 @@
 {% for key, group in grouped_items.items %}
     <div
         id="kanban-block-{{ key|safe }}"
-        class="custom-scroll kanban-block min-w-[250px] relative p-2 pt-0 pb-0 bg-surface rounded-lg overflow-hidden overflow-y-auto {% if height_kanban %}{{ height_kanban }} {% else %}h-[calc(100vh_-_190px)]{% endif %}"
+        class='custom-scroll kanban-block min-w-[250px] flex-1 basis-[250px] max-w-[450px] group/kanban [&.kanban-folded]:flex-none [&.kanban-folded]:basis-[56px] [&.kanban-folded]:w-[56px] [&.kanban-folded]:min-w-[56px] [&.kanban-folded]:max-w-[56px] [&.kanban-folded]:overflow-hidden relative p-2 pt-0 pb-0 bg-surface rounded-lg overflow-hidden overflow-y-auto {% if height_kanban == "fit" %}kanban-fit{% elif height_kanban %}{{ height_kanban }} {% else %}h-[calc(100vh_-_190px)]{% endif %}'
         ondrop="drop(event)"
         ondragover="allowDrop(event)"
         data-column-key="{{ key|safe }}"
         data-next-page="{{ group.next_page|default_if_none:'' }}"
-        {% if group.drop_url %}data-drop-url="{{ group.drop_url }}" data-drop-target="{{ group.drop_target }}" data-drop-open="{{ group.drop_open }}"{% endif %}
+        {% if group.drop_url %}
+            data-drop-url="{{ group.drop_url }}"
+            data-drop-target="{{ group.drop_target }}"
+            data-drop-open="{{ group.drop_open }}"
+        {% endif %}
         onclick="event.stopPropagation()"
     >
         <div class="sticky top-0 z-10 bg-white">
-        <div
-            class="flex justify-between items-center gap-2 bg-surface py-2 cursor-move column-drag-handle"
-            {% if allow_column_reorder %}
-                draggable="true"
-                ondragstart="columnDragStart(event)"
-                ondragend="columnDragEnd(event)"
-                onclick="event.stopPropagation()"
-            {% endif %}
-        >
-            <h5
-                class="text-center truncate min-w-0 {% if group.colour %}{% if group.colour == 'primary-600' or group.colour == 'bg-primary-600' %}bg-primary-600{% else %}bg-[{{ group.colour }}]{% endif %}{% else %}bg-primary-600{% endif %} px-3 py-1.5 rounded-2xl text-sm font-medium text-white"
-                title="{{ group.label }}"
+            <div
+                class="flex justify-between items-center gap-2 bg-surface py-2 cursor-move column-drag-handle group-[.kanban-folded]/kanban:flex-col group-[.kanban-folded]/kanban:gap-1"
+                {% if allow_column_reorder %}
+                    draggable="true"
+                    ondragstart="columnDragStart(event)"
+                    ondragend="columnDragEnd(event)"
+                    onclick="event.stopPropagation()"
+                {% endif %}
             >
-                {{ group.label }}
-            </h5>
-            <span class="kanban-column-count text-[#727C93] flex-shrink-0 ml-auto">
-                {{ group.total_count }}
-            </span>
-            <button
-                type="button"
-                class="kanban-fold-btn flex-shrink-0 text-[#727C93] hover:text-primary-600 transition"
-                data-tooltip="Fold"
-                draggable="false"
-                onclick="toggleKanbanFold(event, this)"
-            >
-                <svg class="kanban-fold-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
-                <svg class="kanban-unfold-icon w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
-            </button>
+                <h5
+                    class="text-center truncate min-w-0 {% if group.colour %}{% if group.colour == 'primary-600' or group.colour == 'bg-primary-600' %}bg-primary-600{% else %}bg-[{{ group.colour }}]{% endif %}{% else %}bg-primary-600{% endif %} px-3 py-1.5 rounded-2xl text-sm font-medium text-white group-[.kanban-folded]/kanban:[writing-mode:vertical-rl] group-[.kanban-folded]/kanban:px-1.5 group-[.kanban-folded]/kanban:py-3 group-[.kanban-folded]/kanban:max-h-[70vh]"
+                    title="{{ group.label }}"
+                >
+                    {{ group.label }}
+                </h5>
+                <span
+                    class="kanban-column-count text-[#727C93] flex-shrink-0 ml-auto group-[.kanban-folded]/kanban:m-0 group-[.kanban-folded]/kanban:text-center"
+                >
+                    {{ group.total_count }}
+                </span>
+                <button
+                    type="button"
+                    class="kanban-fold-btn flex-shrink-0 text-[#727C93] hover:text-primary-600 transition group-[.kanban-folded]/kanban:order-first group-[.kanban-folded]/kanban:mb-2"
+                    data-tooltip="Fold"
+                    draggable="false"
+                    onclick="toggleKanbanFold(event, this)"
+                >
+                    <svg
+                        class="kanban-fold-icon w-4 h-4 group-[.kanban-folded]/kanban:hidden"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                    </svg>
+                    <svg
+                        class="kanban-unfold-icon w-4 h-4 hidden group-[.kanban-folded]/kanban:block"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" />
+                    </svg>
+                </button>
+            </div>
         </div>
-        </div>
-        <div class="items-container">
+        <div class="items-container group-[.kanban-folded]/kanban:hidden">
             {% include "partials/kanban_items.html" %}
         </div>
     </div>
@@ -48,33 +70,58 @@
 {% for col in link_columns %}
     <div
         data-column-key="link-{{ col.label|slugify }}"
-        class="kanban-block min-w-[250px] relative p-2 pt-0 pb-0 bg-surface rounded-lg overflow-hidden {% if height_kanban %}{{ height_kanban }} {% else %}h-[calc(100vh_-_190px)]{% endif %}"
+        class='kanban-block min-w-[250px] flex-1 basis-[250px] max-w-[450px] group/kanban [&.kanban-folded]:flex-none [&.kanban-folded]:basis-[56px] [&.kanban-folded]:w-[56px] [&.kanban-folded]:min-w-[56px] [&.kanban-folded]:max-w-[56px] [&.kanban-folded]:overflow-hidden relative p-2 pt-0 pb-0 bg-surface rounded-lg overflow-hidden {% if height_kanban == "fit" %}kanban-fit{% elif height_kanban %}{{ height_kanban }} {% else %}h-[calc(100vh_-_190px)]{% endif %}'
         ondrop="drop(event)"
         ondragover="allowDrop(event)"
         data-drop-url="{{ col.drop_url }}"
         data-drop-target="{{ col.drop_target }}"
-        data-drop-open="{{ col.drop_open }}">
+        data-drop-open="{{ col.drop_open }}"
+    >
         <div class="sticky top-0 z-10 bg-white">
-        <div class="flex justify-between items-center gap-2 bg-surface py-2 column-drag-handle">
-            <h5 class="text-center truncate min-w-0 bg-primary-600 px-3 py-1.5 rounded-2xl text-sm font-medium text-white" title="{{ col.label }}">
-                {{ col.label }}
-            </h5>
-            <span class="kanban-column-count text-[#727C93] flex-shrink-0 ml-auto">{{ col.count }}</span>
-            <button
-                type="button"
-                class="kanban-fold-btn flex-shrink-0 text-[#727C93] hover:text-primary-600 transition"
-                data-tooltip="Fold"
-                draggable="false"
-                onclick="toggleKanbanFold(event, this)"
-            >
-                <svg class="kanban-fold-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
-                <svg class="kanban-unfold-icon w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
-            </button>
+            <div class="flex justify-between items-center gap-2 bg-surface py-2 column-drag-handle group-[.kanban-folded]/kanban:flex-col group-[.kanban-folded]/kanban:gap-1">
+                <h5
+                    class="text-center truncate min-w-0 bg-primary-600 px-3 py-1.5 rounded-2xl text-sm font-medium text-white group-[.kanban-folded]/kanban:[writing-mode:vertical-rl] group-[.kanban-folded]/kanban:px-1.5 group-[.kanban-folded]/kanban:py-3 group-[.kanban-folded]/kanban:max-h-[70vh]"
+                    title="{{ col.label }}"
+                >
+                    {{ col.label }}
+                </h5>
+                <span
+                    class="kanban-column-count text-[#727C93] flex-shrink-0 ml-auto group-[.kanban-folded]/kanban:m-0 group-[.kanban-folded]/kanban:text-center"
+                >{{ col.count }}</span>
+                <button
+                    type="button"
+                    class="kanban-fold-btn flex-shrink-0 text-[#727C93] hover:text-primary-600 transition group-[.kanban-folded]/kanban:order-first group-[.kanban-folded]/kanban:mb-2"
+                    data-tooltip="Fold"
+                    draggable="false"
+                    onclick="toggleKanbanFold(event, this)"
+                >
+                    <svg
+                        class="kanban-fold-icon w-4 h-4 group-[.kanban-folded]/kanban:hidden"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                    </svg>
+                    <svg
+                        class="kanban-unfold-icon w-4 h-4 hidden group-[.kanban-folded]/kanban:block"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                    >
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" />
+                    </svg>
+                </button>
+            </div>
         </div>
-        </div>
-        <div class="items-container flex flex-col items-center justify-center text-center gap-3 px-3 py-10">
+        <div class="items-container group-[.kanban-folded]/kanban:hidden flex flex-col items-center justify-center text-center gap-3 px-3 py-10">
             <p class="text-sm text-[#727C93]">{{ col.message }}</p>
-            <a href="{{ col.url }}" class="bg-primary-600 hover:bg-primary-800 transition duration-300 text-white text-sm px-4 py-2 rounded-md">
+            <a
+                href="{{ col.url }}"
+                class="bg-primary-600 hover:bg-primary-800 transition duration-300 text-white text-sm px-4 py-2 rounded-md"
+            >
                 {{ col.link_label }}
             </a>
         </div>

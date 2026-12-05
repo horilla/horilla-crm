@@ -7,17 +7,13 @@ from datetime import timedelta
 # First party imports (Horilla)
 from django.db.models.functions import TruncMonth
 
-# Third-party imports (Django)
-from django.utils.http import urlencode
-
 from horilla.contrib.dashboard.utils import (
     DefaultDashboardGenerator,
-    build_grouped_chart,
-    filtered_list_url,
     format_compact_number,
+    stage_ids,
 )
 from horilla.contrib.utils.methods import get_section_info_for_model
-from horilla.db.models import Count, Min, Sum
+from horilla.db.models import Count, Sum
 from horilla.utils import timezone
 from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
@@ -26,6 +22,9 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla_crm.funnel import stage_reach_counts
 
 from .models import Opportunity
+
+# Third-party imports (Django)
+
 
 logger = logging.getLogger(__name__)
 
@@ -47,20 +46,13 @@ def create_opportunity_charts(self, queryset, model_info):
                 labels = [item[source_field] or _("Unknown") for item in source_data]
                 data = [item["count"] for item in source_data]
 
-                section_info = get_section_info_for_model(queryset.model)
-                urls = []
-                for item in source_data:
-                    value = item[source_field] or "Unknown"
-                    query = urlencode(
-                        {
-                            "section": section_info["section"],
-                            "apply_filter": "true",
-                            "field": source_field,
-                            "operator": "exact",
-                            "value": value,
-                        }
+                urls = [
+                    self.list_url(
+                        queryset.model,
+                        [(source_field, "exact", item[source_field] or "Unknown")],
                     )
-                    urls.append(f"{section_info['url']}?{query}")
+                    for item in source_data
+                ]
 
                 return {
                     "title": _("Opportunities by Lead Source"),
@@ -192,16 +184,11 @@ def opportuntiy_table_fields(model_class):
     return fields
 
 
-def _open_stage_filter():
-    return {"stage__stage_type": "open"}
-
-
 def create_pipeline_by_stage_chart(self, queryset, model_info):
     """Deals that reached each stage, in stage order, ending with closed won and lost."""
     rows = [r for r in stage_reach_counts(queryset, "stage") if r["count"]]
     if not rows:
         return None
-    section = get_section_info_for_model(queryset.model)
     return {
         "title": _("Deals by Stage"),
         "type": "funnel",
@@ -209,15 +196,8 @@ def create_pipeline_by_stage_chart(self, queryset, model_info):
             "labels": [row["name"] for row in rows],
             "data": [row["count"] for row in rows],
             "urls": [
-                f"{section['url']}?"
-                + urlencode(
-                    {
-                        "section": section["section"],
-                        "apply_filter": "true",
-                        "field": "stage",
-                        "operator": "exact",
-                        "value": sorted(row["ids"])[0],
-                    }
+                self.list_url(
+                    queryset.model, [("stage", "exact", sorted(row["ids"])[0])]
                 )
                 for row in rows
             ],
@@ -262,45 +242,36 @@ def create_won_revenue_trend_chart(self, queryset, model_info):
     }
 
 
-def _stage_ids(model_class, stage_type):
-    """Comma-separated ids of the stages of one type, for a Stage filter.
-
-    The list's filter form only knows the model's own fields, so a related path
-    like ``stage__stage_type`` would not show up in the form; ``stage`` does.
-    """
-    stage_model = model_class._meta.get_field("stage").related_model
-    ids = stage_model.objects.filter(stage_type=stage_type).values_list("pk", flat=True)
-    return ",".join(str(pk) for pk in ids)
-
-
 def opportunity_kpi_cards(generator, model_info):
     """Number of open deals and of won deals."""
     model_class = model_info["model"]
     qs = generator.get_queryset(model_class)
     section_info = get_section_info_for_model(model_class)
-    open_qs = qs.filter(**_open_stage_filter())
+    open_qs = qs.filter(stage__stage_type="open")
     base = {"url": section_info["url"], "section": section_info["section"]}
     return [
         {
+            "key": "kpi.open_deals",
             "title": _("Open Deals"),
             "value": format_compact_number(open_qs.count()),
             "type": "text",
             "icon": "fa-filter-circle-dollar",
             "color": "purple",
             **base,
-            "url": filtered_list_url(
-                model_class, [("stage", "exact", _stage_ids(model_class, "open"))]
+            "url": generator.list_url(
+                model_class, [("stage", "exact", stage_ids(model_class, "open"))]
             ),
         },
         {
+            "key": "kpi.won_deals",
             "title": _("Won Deals"),
             "value": format_compact_number(qs.filter(stage__stage_type="won").count()),
             "type": "text",
             "icon": "fa-trophy",
             "color": "green",
             **base,
-            "url": filtered_list_url(
-                model_class, [("stage", "exact", _stage_ids(model_class, "won"))]
+            "url": generator.list_url(
+                model_class, [("stage", "exact", stage_ids(model_class, "won"))]
             ),
         },
     ]
@@ -314,7 +285,7 @@ def opportunity_table_func(generator, model_info):
         title=_("Deals Closing in the Next 30 Days"),
         description=_("Open deals expected to close soon, earliest first"),
         filter_kwargs={
-            **_open_stage_filter(),
+            "stage__stage_type": "open",
             "close_date__gte": today,
             "close_date__lte": today + timedelta(days=30),
         },
@@ -328,6 +299,12 @@ def opportunity_table_func(generator, model_info):
             {"name": "amount", "verbose_name": _("Amount")},
             {"name": "stage", "verbose_name": _("Stage")},
             {"name": "close_date", "verbose_name": _("Close Date")},
+            # On a team's dashboard it matters whose deal it is.
+            *(
+                []
+                if generator.scope == "my"
+                else [{"name": "owner", "verbose_name": _("Owner")}]
+            ),
         ],
     )
 
@@ -340,6 +317,8 @@ DefaultDashboardGenerator.extra_models.append(
         "color": "purple",
         "order": 1,
         "chart_titles": [_("Deals by Stage"), _("Won Revenue by Month")],
+        "chart_keys": ["chart.deals_by_stage", "chart.won_revenue_by_month"],
+        "table_keys": ["table.deals_closing"],
         "kpi_func": opportunity_kpi_cards,
         "chart_descriptions": [
             _("Value of deals at each stage, including closed won and lost"),
@@ -350,3 +329,24 @@ DefaultDashboardGenerator.extra_models.append(
         "table_fields_func": opportuntiy_table_fields,
     }
 )
+
+
+# My Dashboard is a personal page: what to do today and how the user is doing.
+# It leaves out the forecast jargon, the analysis charts and anything that
+# compares people or covers the company. Admin and Manager show everything.
+# The approval, review and booking tables only appear while they have rows.
+DefaultDashboardGenerator.my_components = [
+    "kpi.open_deals",
+    "kpi.won_deals",
+    "kpi.new_leads",
+    "kpi.overdue_tasks",
+    "kpi.tasks_today",
+    "table.pending_approvals",
+    "table.pending_reviews",
+    "table.upcoming_bookings",
+    "chart.target_progress",
+    "table.todays_meetings",
+    "table.tasks_due",
+    "table.deals_closing",
+    "table.hot_leads",
+]

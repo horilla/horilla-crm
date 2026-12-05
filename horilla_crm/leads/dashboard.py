@@ -1,16 +1,14 @@
 """Dashboard utilities for leads module."""
 
 # Standard library imports
+import logging
 from datetime import timedelta
 
-# Third-party imports (Django)
-from django.utils.http import urlencode
-
-from horilla.contrib.dashboard.utils import DefaultDashboardGenerator, filtered_list_url
+from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
 from horilla.contrib.utils.methods import get_section_info_for_model
 
 # First party imports (Horilla)
-from horilla.db.models import Count, Sum
+from horilla.db.models import Count
 from horilla.utils import timezone
 from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
@@ -19,6 +17,8 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla_crm.funnel import stage_reach_counts
 
 from .models import Lead
+
+logger = logging.getLogger(__name__)
 
 
 def create_lead_source_charts(self, queryset, model_info):
@@ -38,21 +38,12 @@ def create_lead_source_charts(self, queryset, model_info):
                 labels = [item[field] or _("Unknown") for item in data]
                 values = [item["count"] for item in data]
 
-                section = get_section_info_for_model(queryset.model)
-                urls = []
-
-                for item in data:
-                    value = item[field] or "Unknown"
-                    query = urlencode(
-                        {
-                            "section": section["section"],
-                            "apply_filter": "true",
-                            "field": field,
-                            "operator": "exact",
-                            "value": value,
-                        }
+                urls = [
+                    self.list_url(
+                        queryset.model, [(field, "exact", item[field] or "Unknown")]
                     )
-                    urls.append(f"{section['url']}?{query}")
+                    for item in data
+                ]
 
                 return {
                     "title": _("Leads by Source"),
@@ -113,8 +104,8 @@ def create_lead_source_charts(self, queryset, model_info):
                     },
                 }
 
-    except Exception as e:
-        print("Lead chart error:", e)
+    except Exception:
+        logger.exception("Could not build the lead charts")
 
     return None
 
@@ -129,17 +120,9 @@ def create_lead_charts_by_stage(self, queryset, model_info):
         if not rows:
             return None
 
-        section = get_section_info_for_model(queryset.model)
         urls = [
-            f"{section['url']}?"
-            + urlencode(
-                {
-                    "section": section["section"],
-                    "apply_filter": "true",
-                    "field": "lead_status",
-                    "operator": "exact",
-                    "value": str(sorted(r["ids"])[0]),
-                }
+            self.list_url(
+                queryset.model, [("lead_status", "exact", str(sorted(r["ids"])[0]))]
             )
             for r in rows
         ]
@@ -154,8 +137,8 @@ def create_lead_charts_by_stage(self, queryset, model_info):
                 "labelField": _("Lead Stage"),
             },
         }
-    except Exception as e:
-        print("Lead stage chart error:", e)
+    except Exception:
+        logger.exception("Could not build the lead stage chart")
 
     return None
 
@@ -170,17 +153,17 @@ def lead_kpi_cards(generator, model_info):
     qs = generator.get_queryset(model_class)
     section_info = get_section_info_for_model(model_class)
     open_qs = qs.filter(is_convert=False) if hasattr(model_class, "is_convert") else qs
-    open_count = open_qs.count()
 
     return [
         {
+            "key": "kpi.new_leads",
             "title": _("New Leads (7 Days)"),
             "value": open_qs.filter(
-                created_at__gte=timezone.now() - timedelta(days=7)
+                created_at__date__gte=timezone.localdate() - timedelta(days=7)
             ).count(),
             "icon": "fa-user-plus",
             "color": "green",
-            "url": filtered_list_url(
+            "url": generator.list_url(
                 model_class,
                 [
                     (
@@ -263,6 +246,8 @@ DefaultDashboardGenerator.extra_models.append(
         ],
         "chart_func": [create_lead_source_charts, create_lead_charts_by_stage],
         "chart_titles": [_("Leads by Source"), _("Leads by Stage")],
+        "chart_keys": ["chart.leads_by_source", "chart.leads_by_stage"],
+        "table_keys": ["table.hot_leads"],
         "table_func": lead_hot_table_func,
         "table_fields_func": lead_table_fields,
     }

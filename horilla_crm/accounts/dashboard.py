@@ -3,21 +3,20 @@
 # Standard library imports
 import logging
 
-# Third-party imports (Django)
-from django.utils.http import urlencode
-
 # First party imports (Horilla)
 from horilla.contrib.dashboard.utils import (
     DefaultDashboardGenerator,
     build_grouped_chart,
 )
-from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.db.models import Count
 from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
 from .models import Account
+
+# Third-party imports (Django)
+
 
 logger = logging.getLogger(__name__)
 
@@ -73,20 +72,13 @@ def create_account_charts(self, queryset, model_info):
                 labels = [item[type_field] or "Unknown" for item in type_data]
                 data = [item["count"] for item in type_data]
 
-                section_info = get_section_info_for_model(queryset.model)
-                urls = []
-                for item in type_data:
-                    value = item[type_field] or "Unknown"
-                    query = urlencode(
-                        {
-                            "section": section_info["section"],
-                            "apply_filter": "true",
-                            "field": type_field,
-                            "operator": "exact",
-                            "value": value,
-                        }
+                urls = [
+                    self.list_url(
+                        queryset.model,
+                        [(type_field, "exact", item[type_field] or "Unknown")],
                     )
-                    urls.append(f"{section_info['url']}?{query}")
+                    for item in type_data
+                ]
 
                 return {
                     "title": _("Accounts by Account Type"),
@@ -126,6 +118,9 @@ DefaultDashboardGenerator.extra_models.append(
         "color": "indigo",
         "order": 5,
         "chart_titles": [_("Top Accounts by Revenue")],
+        "chart_keys": ["chart.top_accounts"],
+        # Not for the personal dashboard.
+        "scopes": ["admin", "manager"],
         "chart_descriptions": [_("Accounts with the highest annual revenue")],
         "chart_func": create_top_accounts_chart,
         "table_fields_func": account_table_fields,

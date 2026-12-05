@@ -169,6 +169,35 @@ def get_viewable_queryset(user, model):
     return model.objects.filter(pk__in=model.objects.filter(query).values("pk"))
 
 
+def get_owned_queryset(user, model):
+    """
+    Return the records of ``model`` that ``user`` owns, and nobody else's.
+
+    Unlike ``get_viewable_queryset`` this leaves out records of subordinates and
+    records shared with the user: it is the "my records" view. It matches the
+    model's ``OWNER_FIELDS`` against the user alone, and returns nothing for a
+    model without them. Viewing the model still needs ``view_<model>`` or
+    ``view_own_<model>``.
+    """
+    app_label = model._meta.app_label
+    model_name = model._meta.model_name
+    if not (
+        user.has_perm(f"{app_label}.view_{model_name}")
+        or user.has_perm(f"{app_label}.view_own_{model_name}")
+    ):
+        return model.objects.none()
+
+    owner_fields = getattr(model, "OWNER_FIELDS", None)
+    if not owner_fields:
+        return model.objects.none()
+    queries = _owner_queries(model, owner_fields, user, [user.pk])
+    if not queries:
+        return model.objects.none()
+    return model.objects.filter(
+        pk__in=model.objects.filter(reduce(or_, queries)).values("pk")
+    )
+
+
 def _owner_queries(model, field_names, user, allowed_ids):
     """
     Q objects matching records whose owner fields hold one of ``allowed_ids``.

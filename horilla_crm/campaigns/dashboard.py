@@ -3,23 +3,19 @@
 # Standard library imports
 import logging
 
-# Third-party imports (Django)
-from django.utils.http import urlencode
-
-from horilla.contrib.dashboard.utils import (
-    DefaultDashboardGenerator,
-    build_grouped_chart,
-)
+from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
 from horilla.contrib.utils.methods import get_section_info_for_model
 
 # First party imports (Horilla)
 from horilla.db.models import Count, Sum
-from horilla.utils import timezone
 from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
 from .models import Campaign
+
+# Third-party imports (Django)
+
 
 logger = logging.getLogger(__name__)
 
@@ -75,20 +71,13 @@ def create_campaign_charts(self, queryset, model_info):
                 labels = [item[type_field] or "Unknown" for item in type_data]
                 data = [item["count"] for item in type_data]
 
-                section_info = get_section_info_for_model(queryset.model)
-                urls = []
-                for item in type_data:
-                    value = item[type_field] or "Unknown"
-                    query = urlencode(
-                        {
-                            "section": section_info["section"],
-                            "apply_filter": "true",
-                            "field": type_field,
-                            "operator": "exact",
-                            "value": value,
-                        }
+                urls = [
+                    self.list_url(
+                        queryset.model,
+                        [(type_field, "exact", item[type_field] or "Unknown")],
                     )
-                    urls.append(f"{section_info['url']}?{query}")
+                    for item in type_data
+                ]
 
                 return {
                     "title": _("Campaigns by Type"),
@@ -177,7 +166,6 @@ def create_campaign_actual_return_chart(self, queryset, model_info):
     )
     if not results or not any(value for _name, value in results):
         return None
-    section = get_section_info_for_model(queryset.model)
     type_labels = dict(queryset.model._meta.get_field("campaign_type").choices)
     return {
         "title": _("Actual Return by Campaign Type"),
@@ -186,16 +174,7 @@ def create_campaign_actual_return_chart(self, queryset, model_info):
             "labels": [str(type_labels.get(name, name)) for name, _value in results],
             "data": [value for _name, value in results],
             "urls": [
-                f"{section['url']}?"
-                + urlencode(
-                    {
-                        "section": section["section"],
-                        "apply_filter": "true",
-                        "field": "campaign_type",
-                        "operator": "exact",
-                        "value": name,
-                    }
-                )
+                self.list_url(queryset.model, [("campaign_type", "exact", name)])
                 for name, _value in results
             ],
             "labelField": _("Return (won revenue ÷ spend)"),
@@ -265,6 +244,9 @@ DefaultDashboardGenerator.extra_models.append(
         "color": "orange",
         "order": 4,
         "chart_titles": [_("Actual Return by Campaign Type")],
+        "chart_keys": ["chart.campaign_return"],
+        # Not for the personal dashboard.
+        "scopes": ["admin", "manager"],
         "chart_descriptions": [
             _("Revenue actually won divided by money spent, for each channel"),
         ],

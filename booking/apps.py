@@ -25,6 +25,7 @@ class BookingConfig(AppLauncher):
         "registration",
         "signals",
         "menu",
+        "dashboard",
     ]
 
     demo_data = {

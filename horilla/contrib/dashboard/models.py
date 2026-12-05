@@ -242,6 +242,11 @@ class DashboardComponent(HorillaCoreModel):
         ("area", _("Area Chart")),
         ("sankey", _("Sankey Chart")),
         ("radar", _("Radar Chart")),
+        # these draw the value against a target (see target_charts.py)
+        ("gauge", _("Gauge Chart")),
+        ("clustered_column", _("Clustered Column Chart")),
+        ("multi_line", _("Multi Line Chart")),
+        ("stacked_target", _("Stacked Target Chart")),
     ]
 
     dashboard = models.ForeignKey(
@@ -329,6 +334,35 @@ class DashboardComponent(HorillaCoreModel):
         null=True,
         blank=True,
         verbose_name=_("KPI Icon"),
+    )
+    row_limit = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        validators=[MinValueValidator(1)],
+        verbose_name=_("Row Limit"),
+        help_text=_("Show only this many rows. Leave empty to show all"),
+    )
+    divide_by = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="divisor_of",
+        verbose_name=_("Divide By"),
+        help_text=_(
+            "Divide each value by the same group's value in this other chart, "
+            "for example won revenue by spend"
+        ),
+    )
+    target_metric = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True,
+        verbose_name=_("Target Field"),
+        help_text=_(
+            "Use a field of the same records as the target, for example Budget "
+            "Cost for Actual Cost. Each group gets its own target"
+        ),
     )
 
     component_owner = models.ForeignKey(
@@ -474,6 +508,26 @@ class DashboardComponent(HorillaCoreModel):
             return []
 
 
+# A date condition can also be relative to today, besides the shared operators
+RELATIVE_DATE_OPERATOR_CHOICES = [
+    ("today", _("Today")),
+    ("yesterday", _("Yesterday")),
+    ("this_week", _("This Week")),
+    ("this_month", _("This Month")),
+    ("this_year", _("This Year")),
+    ("this_fiscal_period", _("This Fiscal Period")),
+    ("this_fiscal_quarter", _("This Fiscal Quarter")),
+    ("this_fiscal_year", _("This Fiscal Year")),
+    ("next_7_days", _("Next 7 Days")),
+    ("next_30_days", _("Next 30 Days")),
+    ("last_7_days", _("Last 7 Days")),
+    ("last_30_days", _("Last 30 Days")),
+    ("last_6_months", _("Last 6 Months")),
+    ("in_the_past", _("In the Past")),
+    ("until_next_7_days", _("Up to Next 7 Days")),
+]
+
+
 @permission_exempt_model
 class ComponentCriteria(HorillaCoreModel):
     """Additional criteria/filters for components"""
@@ -486,9 +540,18 @@ class ComponentCriteria(HorillaCoreModel):
     )
     field = models.CharField(max_length=100, verbose_name=_("Field Name"))
     operator = models.CharField(
-        max_length=50, choices=OPERATOR_CHOICES, verbose_name=_("Operator")
+        max_length=50,
+        choices=[*OPERATOR_CHOICES, *RELATIVE_DATE_OPERATOR_CHOICES],
+        verbose_name=_("Operator"),
     )
     value = models.CharField(max_length=255, blank=True, verbose_name=_("Value"))
+    # How this condition joins the ones before it (the first one's is ignored)
+    logical_operator = models.CharField(
+        max_length=3,
+        choices=[("and", _("AND")), ("or", _("OR"))],
+        default="and",
+        verbose_name=_("Logical Operator"),
+    )
     sequence = models.PositiveIntegerField(default=1, verbose_name=_("Sequence"))
 
     class Meta:

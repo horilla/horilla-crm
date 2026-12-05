@@ -9,7 +9,6 @@
 (function () {
   $(document).ready(function () {
     initializeSelect2();
-    bindEventHandlers();
   });
 
   function initializeSelect2() {

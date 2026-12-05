@@ -980,6 +980,17 @@ class LeadDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailView)
     pipeline_field = "lead_status"
     tab_url = reverse_lazy("leads:lead_detail_view_tabs")
 
+    @cached_property
+    def new_button(self):
+        """New button shown in the detail header (same as the list's New)"""
+        user = self.request.user
+        if user.has_perm("leads.add_lead") or user.has_perm("leads.add_own_lead"):
+            return {
+                "url": f"""{reverse_lazy("leads:leads_create_single")}?new=true""",
+                "attrs": {"id": "lead-detail-create"},
+            }
+        return None
+
     def _current_stage_type(self):
         """stage_type of the lead's current stage (None when it has none)."""
         status = getattr(self.get_object(), "lead_status", None)

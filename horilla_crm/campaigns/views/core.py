@@ -53,7 +53,7 @@ class CampaignView(LoginRequiredMixin, HorillaView):
     Render the campaign page
     """
 
-    default_layout = "kanban"
+    default_layout = "list"
 
     nav_url = reverse_lazy("campaigns:campaign_nav_view")
     list_url = reverse_lazy("campaigns:campaign_list_view")
@@ -75,7 +75,7 @@ class CampaignNavbar(LoginRequiredMixin, HorillaNavView):
     Navbar View for Campaign page
     """
 
-    default_layout = "kanban"
+    default_layout = "list"
 
     search_url = reverse_lazy("campaigns:campaign_list_view")
     main_url = reverse_lazy("campaigns:campaign_view")
@@ -486,6 +486,20 @@ class CampaignDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailV
     """
 
     model = Campaign
+
+    @cached_property
+    def new_button(self):
+        """New button shown in the detail header (same as the list's New)"""
+        user = self.request.user
+        if user.has_perm("campaigns.add_campaign") or user.has_perm(
+            "campaigns.add_own_campaign"
+        ):
+            return {
+                "url": f"""{reverse_lazy("campaigns:campaign_single_create")}?new=true""",
+                "attrs": {"id": "campaign-detail-create"},
+            }
+        return None
+
     pipeline_field = "status"
     breadcrumbs = [
         ("Sales", "leads:leads_view"),

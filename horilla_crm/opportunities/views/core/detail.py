@@ -31,6 +31,20 @@ class OpportunityDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDeta
     """Detail view for opportunities."""
 
     model = Opportunity
+
+    @cached_property
+    def new_button(self):
+        """New button shown in the detail header (same as the list's New)"""
+        user = self.request.user
+        if user.has_perm("opportunities.add_opportunity") or user.has_perm(
+            "opportunities.add_own_opportunity"
+        ):
+            return {
+                "url": f"""{reverse_lazy("opportunities:opportunity_single_create")}?new=true""",
+                "attrs": {"id": "opportunity-detail-create"},
+            }
+        return None
+
     pipeline_field = "stage"
     tab_url = reverse_lazy("opportunities:opportunity_detail_view_tabs")
     actions = OpportunityListView.actions

@@ -50,6 +50,20 @@ class AccountDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailVi
     """
 
     model = Account
+
+    @cached_property
+    def new_button(self):
+        """New button shown in the detail header (same as the list's New)"""
+        user = self.request.user
+        if user.has_perm("accounts.add_account") or user.has_perm(
+            "accounts.add_own_account"
+        ):
+            return {
+                "url": f"""{reverse_lazy("accounts:account_single_create_form_view")}?new=true""",
+                "attrs": {"id": "account-detail-create"},
+            }
+        return None
+
     breadcrumbs = [
         ("People", "accounts:accounts_view"),
         ("Accounts", "accounts:accounts_view"),

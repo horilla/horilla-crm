@@ -47,6 +47,20 @@ class ContactDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailVi
     """
 
     model = Contact
+
+    @cached_property
+    def new_button(self):
+        """New button shown in the detail header (same as the list's New)"""
+        user = self.request.user
+        if user.has_perm("contacts.add_contact") or user.has_perm(
+            "contacts.add_own_contact"
+        ):
+            return {
+                "url": f"""{reverse_lazy("contacts:contact_single_create_form")}?new=true""",
+                "attrs": {"id": "contact-detail-create"},
+            }
+        return None
+
     breadcrumbs = [
         ("People", "contacts:contacts_view"),
         ("Contacts", "contacts:contacts_view"),

@@ -220,6 +220,7 @@ class HorillaDetailView(DetailView):
     pipeline_field = ""
     breadcrumbs = []
     actions = []
+    new_button = None  # dict like the list navbar's new_button (url, attrs, ...)
     tab_url: str = ""
     final_stage_action = {}
     badge: list = (
@@ -1314,6 +1315,7 @@ class HorillaDetailView(DetailView):
         resolved_url = resolve(self.request.path)
         context["url_name"] = resolved_url.url_name
         context["app_label"] = self.model._meta.app_label
+        context["new_button"] = self.new_button or {}
 
         detail_actions = self._without_edit_action(
             list(self.actions) if self.actions else [], current_obj

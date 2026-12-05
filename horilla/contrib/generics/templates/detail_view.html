@@ -30,18 +30,37 @@
                     </li>
                 {% endfor %}
             </ul>
-            {% if change_fields_url %}
-                <button
-                    class="flex items-center gap-1.5 px-3 py-1 bg-primary-300 text-primary-600 text-sm rounded hover:bg-gray-100 transition-colors"
-                    hx-get="{{ change_fields_url }}"
-                    hx-target="#contentModalBox"
-                    hx-swap="innerHTML"
-                    onclick="openContentModal()"
-                >
-                    <i class="fa-solid fa-sliders"></i>
-                    <span>{% trans "Fields" %}</span>
-                </button>
-            {% endif %}
+            <div class="flex items-center gap-2">
+                {% if change_fields_url %}
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1 bg-primary-300 text-primary-600 text-sm rounded hover:bg-gray-100 transition-colors"
+                        hx-get="{{ change_fields_url }}"
+                        hx-target="#contentModalBox"
+                        hx-swap="innerHTML"
+                        onclick="openContentModal()"
+                    >
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>{% trans "Fields" %}</span>
+                    </button>
+                {% endif %}
+                {% if new_button.url %}
+                    <button
+                        type="button"
+                        hx-get="{{ new_button.url }}"
+                        hx-target="{{ new_button.target|default:'#modalBox' }}"
+                        hx-swap="{{ new_button.swap|default:'innerHTML' }}"
+                        onclick="{{ new_button.onclick|default:'openModal()' }}"
+                        class="{{ new_button.class|default:'bg-primary-600 rounded-md hover:bg-primary-800 transition duration-300 text-white text-sm px-4 py-1' }}"
+                        {% if new_button.attrs %}
+                            {% for attr_name, attr_value in new_button.attrs.items %}
+                                {{ attr_name }}="{{ attr_value|safe }}"
+                            {% endfor %}
+                        {% endif %}
+                    >
+                        {{ new_button.title|default:_("New") }}
+                    </button>
+                {% endif %}
+            </div>
         </div>
 
         <div

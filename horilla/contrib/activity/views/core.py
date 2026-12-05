@@ -614,6 +614,20 @@ class ActivityDetailView(RecentlyViewedMixin, LoginRequiredMixin, HorillaDetailV
     """
 
     model = Activity
+
+    @cached_property
+    def new_button(self):
+        """New button shown in the detail header (same as the list's New)"""
+        user = self.request.user
+        if user.has_perm("activity.add_activity") or user.has_perm(
+            "activity.add_own_activity"
+        ):
+            return {
+                "url": f"""{reverse_lazy("activity:activity_create_form")}?new=true""",
+                "attrs": {"id": "activity-detail-create"},
+            }
+        return None
+
     pipeline_field = "status"
     tab_url = reverse_lazy("activity:activity_detail_view_tabs")
 

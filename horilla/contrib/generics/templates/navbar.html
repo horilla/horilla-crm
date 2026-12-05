@@ -46,7 +46,7 @@
                                     data-server-view-type="{{ view_type }}"
                                     class="view-type js-example-basic-single headselect mt-0"
                                     name="view_type"
-                                    hx-get="{{ main_url }}?{% for key, value in request.GET.items %}{% if key != 'view_type' %}{% if not forloop.first %}&{% endif %}{{ key }}={{ value }}{% endif %}{%endfor %}"
+                                    hx-get="{{ main_url }}?{% for key, values in request.GET.lists %}{% if key != 'view_type' %}{% for value in values %}{{ key|urlencode:'' }}={{ value|urlencode:'' }}&{% endfor %}{% endif %}{% endfor %}"
                                     hx-target="#{{ main_session_id }}"
                                     hx-select="#{{ main_session_id }}"
                                     hx-select-oob="#navBar"

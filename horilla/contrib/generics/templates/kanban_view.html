@@ -23,6 +23,7 @@
             data-csrf-token="{{ csrf_token }}"
             data-allow-column-reorder="{% if allow_column_reorder %}true{% else %}false{% endif %}"
             data-class-name="{{ class_name }}"
+            data-group-by="{{ group_by_field|default:'' }}"
         >
             <div id="kanbancontainer" class="relative flex gap-4">
                 {% include "partials/kanban_blocks.html" %}

@@ -298,7 +298,7 @@ function syncExportSelectAll(form, key) {
     }
     const checked = Array.from(columns).filter(function (box) { return box.checked; }).length;
     selectAll.checked = checked === columns.length;
-    selectAll.indeterminate = checked > 0 && checked < columns.length;
+    selectAll.indeterminate = false;
 }
 
 document.addEventListener("change", function (event) {
@@ -603,10 +603,21 @@ const SidebarManager = {
         return localStorage.getItem(`activeSidebarLinkId_${sectionId}`) || localStorage.getItem("activeSidebarLinkId");
     },
 
+    syncSettingsNavLink() {
+        if ($("#settings-sidebar").length) {
+            const $settingsLink = $("nav a.nav-link#settings");
+            if ($settingsLink.length) {
+                $("nav a.nav-link").removeClass('bg-primary-600 hover:bg-primary-800');
+                $settingsLink.addClass('bg-primary-600 hover:bg-primary-800');
+            }
+        }
+    },
+
     setActiveNavLink($link, sectionId) {
         const $navLinks = $("nav a.nav-link");
         $navLinks.removeClass('bg-primary-600 hover:bg-primary-800');
         $link.addClass('bg-primary-600 hover:bg-primary-800');
+        if (sectionId === "settings") return;
         localStorage.setItem("activeNavLinkId", sectionId);
         localStorage.setItem("currentActiveSection", sectionId);
 
@@ -686,6 +697,7 @@ const SidebarManager = {
         if ($sectionLink.length) {
             this.setActiveNavLink($sectionLink, currentSection);
         }
+        this.syncSettingsNavLink();
 
         const currentHref = window.location.href;
         localStorage.setItem('last-visited-url', currentHref);
@@ -1004,8 +1016,30 @@ function drag(ev) {
 function allowDrop(ev) {
     ev.preventDefault();
     const target = ev.target.closest(".kanban-block");
-    if (target) target.classList.add("highlight");
+    if (!target || target.classList.contains("highlight")) return;
+    document
+        .querySelectorAll(".kanban-block.highlight")
+        .forEach((b) => b.classList.remove("highlight"));
+    target.classList.add("highlight");
 }
+
+function clearKanbanHighlights() {
+    document
+        .querySelectorAll(".kanban-block.highlight, .kanban-block.swap-highlight")
+        .forEach((b) => b.classList.remove("highlight", "swap-highlight"));
+}
+// Only clear when the drag leaves the board entirely; moving between columns is
+// handled by allowDrop (it moves the highlight), which avoids flicker over child nodes.
+document.addEventListener("dragleave", function (ev) {
+    if (ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest(".kanban-block")) return;
+    if (!ev.relatedTarget) return;
+    clearKanbanHighlights();
+});
+document.addEventListener("dragend", clearKanbanHighlights);
+document.addEventListener("drop", function () {
+    // run after the inline ondrop handlers have read the target
+    setTimeout(clearKanbanHighlights, 0);
+});
 
 function drop(ev) {
     ev.preventDefault();
@@ -2288,6 +2322,7 @@ document.body.addEventListener("htmx:afterSwap", function () {
     if ($sectionLink.length) {
         SidebarManager.setActiveNavLink($sectionLink, currentSection);
     }
+    SidebarManager.syncSettingsNavLink();
 
     // Settings Content Script Reload
     if (event.detail && event.detail.target && event.detail.target.id === 'settings-content') {
@@ -2308,6 +2343,7 @@ document.body.addEventListener("htmx:afterSettle", function (event) {
     if ($sectionLink.length) {
         SidebarManager.setActiveNavLink($sectionLink, currentSection);
     }
+    SidebarManager.syncSettingsNavLink();
     SidebarManager.activateFirstSubsectionItem(currentSection);
 
     if (event.detail && (event.detail.target.id === "mainSession" || event.detail.target.querySelector("#filterpanel"))) {
@@ -2920,7 +2956,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!master) return;
         var all = Array.from(document.querySelectorAll('#userPickerList .up-row-cb'));
         var n   = all.filter(function (c) { return c.checked; }).length;
-        master.indeterminate = all.length > 0 && n > 0 && n < all.length;
+        master.indeterminate = false;
         master.checked       = all.length > 0 && n === all.length;
     }
 
@@ -3905,3 +3941,62 @@ document.addEventListener("click", function (event) {
     document.addEventListener("htmx:afterSettle", syncEmptySidebar);
     document.addEventListener("htmx:historyRestore", syncEmptySidebar);
 })();
+
+
+// Kanban column fold/collapse (state persisted per page in localStorage)
+function kanbanFoldStorageKey() {
+    const view = document.getElementById("kanbanview");
+    const groupBy = view ? view.dataset.groupBy || "" : "";
+    return "kanbanFolded:" + window.location.pathname + ":" + groupBy;
+}
+// Remove fold state saved for this page under any other group-by field
+// (e.g. after the Kanban settings were changed).
+function clearStaleKanbanFold() {
+    const current = kanbanFoldStorageKey();
+    const prefix = "kanbanFolded:" + window.location.pathname + ":";
+    try {
+        Object.keys(localStorage).forEach((k) => {
+            if (k.startsWith(prefix) && k !== current) localStorage.removeItem(k);
+        });
+    } catch (e) {}
+}
+function getKanbanFolded() {
+    try {
+        return JSON.parse(localStorage.getItem(kanbanFoldStorageKey()) || "[]");
+    } catch (e) {
+        return [];
+    }
+}
+function applyKanbanFold() {
+    // Board not in the DOM yet (loaded later via htmx): nothing to do, and the
+    // storage key can't be built reliably without the group-by field.
+    if (!document.getElementById("kanbanview")) return;
+    clearStaleKanbanFold();
+    const folded = getKanbanFolded();
+    document.querySelectorAll(".kanban-block[data-column-key]").forEach((block) => {
+        const isFolded = folded.includes(block.dataset.columnKey);
+        block.classList.toggle("kanban-folded", isFolded);
+        const btn = block.querySelector(".kanban-fold-btn");
+        if (btn) btn.setAttribute("data-tooltip", isFolded ? "Unfold" : "Fold");
+    });
+}
+function toggleKanbanFold(ev, btn) {
+    ev.stopPropagation();
+    ev.preventDefault();
+    const block = btn.closest(".kanban-block");
+    if (!block) return;
+    const key = block.dataset.columnKey;
+    const isFolded = block.classList.toggle("kanban-folded");
+    btn.setAttribute("data-tooltip", isFolded ? "Unfold" : "Fold");
+    btn.removeAttribute("title");
+    let folded = getKanbanFolded().filter((k) => k !== key);
+    if (isFolded) folded.push(key);
+    try {
+        localStorage.setItem(kanbanFoldStorageKey(), JSON.stringify(folded));
+    } catch (e) {}
+}
+document.addEventListener("DOMContentLoaded", applyKanbanFold);
+// afterSwap runs synchronously right after the new HTML is inserted, before the
+// browser paints, so folded columns don't flash open. afterSettle is a fallback.
+document.addEventListener("htmx:afterSwap", applyKanbanFold);
+document.addEventListener("htmx:afterSettle", applyKanbanFold);

@@ -7,6 +7,7 @@ from datetime import timedelta
 from django.utils.http import urlencode
 
 from horilla.contrib.dashboard.utils import (
+    SHARED_SCOPES,
     DefaultDashboardGenerator,
     build_grouped_chart,
 )
@@ -53,6 +54,7 @@ def activity_kpi_cards(generator, model_info):
     return [
         {
             "key": "kpi.overdue_tasks",
+            "scopes": SHARED_SCOPES,
             "title": _("Overdue Tasks"),
             "value": open_tasks.filter(due_datetime__lt=now).count(),
             "icon": "fa-triangle-exclamation",
@@ -69,16 +71,16 @@ def activity_kpi_cards(generator, model_info):
         },
         {
             "key": "kpi.tasks_today",
+            "scopes": SHARED_SCOPES,
             "title": _("Tasks Today"),
-            "value": open_tasks.filter(due_datetime__date=today).count(),
+            "value": qs.filter(activity_type="task", due_datetime__date=today).count(),
             "icon": "fa-list-check",
             "color": "orange",
             "url": generator.list_url(
                 model_info["model"],
                 [
                     ("activity_type", "exact", "task"),
-                    ("status", "exact", ",".join(OPEN_STATUSES)),
-                    ("due_datetime", "between", today.isoformat(), today.isoformat()),
+                    ("due_datetime", "today", ""),
                 ],
                 extra_params={"tab": "tasks"},
             ),
@@ -95,12 +97,7 @@ def activity_kpi_cards(generator, model_info):
                 model_info["model"],
                 [
                     ("activity_type", "exact", "meeting"),
-                    (
-                        "start_datetime",
-                        "between",
-                        timezone.localdate().isoformat(),
-                        timezone.localdate().isoformat(),
-                    ),
+                    ("start_datetime", "today", ""),
                 ],
                 extra_params={"tab": "meetings"},
             ),
@@ -117,7 +114,7 @@ def activity_kpi_cards(generator, model_info):
                 model_info["model"],
                 [
                     ("activity_type", "exact", "event"),
-                    ("start_datetime", "between", today.isoformat(), today.isoformat()),
+                    ("start_datetime", "today", ""),
                 ],
                 extra_params={"tab": "events"},
             ),
@@ -176,7 +173,17 @@ def create_task_priority_chart(self, queryset, model_info):
         _("Open Tasks by Priority"),
         "column",
         _("Priority"),
-        extra_params=lambda value: {"tab": "tasks"},
+        # Each bar opens the open tasks of that priority, the ones it counted
+        url_for=lambda value: self.list_url(
+            queryset.model,
+            [
+                ("activity_type", "exact", "task"),
+                ("status", "exact", ",".join(OPEN_STATUSES)),
+                ("task_priority", "exact", value),
+            ],
+            extra_params={"tab": "tasks"},
+        ),
+        scopes=SHARED_SCOPES,
     )
 
 
@@ -195,6 +202,7 @@ def upcoming_meetings_table_func(generator, model_info):
         no_record_msg=_("No meetings or events today."),
         view_id="activity_dashboard_meetings",
         order_by=["start_datetime"],
+        scopes=SHARED_SCOPES,
         table_fields=[
             {"name": "subject", "verbose_name": _("Subject")},
             {"name": "activity_type", "verbose_name": _("Type")},
@@ -219,6 +227,7 @@ def open_tasks_table_func(generator, model_info):
         no_record_msg=_("No tasks due this week. You're all caught up!"),
         view_id="activity_dashboard_tasks",
         order_by=["due_datetime"],
+        scopes=SHARED_SCOPES,
         table_fields=[
             {"name": "subject", "verbose_name": _("Task")},
             {"name": "task_priority", "verbose_name": _("Priority")},

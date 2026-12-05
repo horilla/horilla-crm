@@ -34,6 +34,10 @@ class ForecastConfig(AppLauncher):
         "configurable": False,
     }
 
+    report_files = [
+        "report_data/reports.json",
+    ]
+
     def get_api_paths(self):
         """
         Return API path configurations for this app.

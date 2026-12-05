@@ -15,6 +15,7 @@ import calendar
 import logging
 from datetime import date, timedelta
 from decimal import Decimal
+from types import SimpleNamespace
 
 # Third-party imports (Django)
 from django.contrib.auth import get_user_model
@@ -24,7 +25,9 @@ from django.utils.translation import ngettext
 
 # First party imports (Horilla)
 from horilla.contrib.core.models import Period
+from horilla.contrib.dashboard.target_charts import Target, register_target_provider
 from horilla.contrib.dashboard.utils import (
+    SHARED_SCOPES,
     DefaultDashboardGenerator,
     filtered_list_url,
     format_compact_number,
@@ -214,22 +217,21 @@ def forecast_kpi_cards(generator, model_info):
     qs = generator.get_queryset(model_class)
     start, end, _label, _period = _forecast_window()
     in_window = qs.filter(close_date__gte=start, close_date__lte=end)
-    open_deals = in_window.filter(stage__stage_type="open")
     section_info = get_section_info_for_model(model_class)
 
     def category_card(key, title, category, icon, color):
         return {
             "key": key,
             "title": title,
-            "value": open_deals.filter(forecast_category=category).count(),
+            # Commit and Best Case are only ever set on open deals, so the stage
+            # needs no filter of its own
+            "value": in_window.filter(forecast_category=category).count(),
             "type": "count",
             "icon": icon,
             "color": color,
             "url": generator.list_url(
                 model_class,
                 [
-                    # The card counts open deals only
-                    ("stage", "exact", stage_ids(model_class, "open")),
                     ("forecast_category", "exact", category),
                     ("close_date", "between", start.isoformat(), end.isoformat()),
                 ],
@@ -547,6 +549,7 @@ def create_target_progress_chart(self, queryset, model_info):
         return {
             "title": _("Target Progress"),
             "type": "no_target",
+            "scopes": SHARED_SCOPES,
             "description": f"{label} · {_window_label(start, end)}",
             "data": {"labels": [], "data": []},
         }
@@ -559,6 +562,7 @@ def create_target_progress_chart(self, queryset, model_info):
     return {
         "title": _("Target Progress"),
         "type": "gauge",
+        "scopes": SHARED_SCOPES,
         # Say what is measured and over which period, so the gauge reads on its own
         "description": (
             _("%(measure)s won vs target · %(period)s · ")
@@ -633,3 +637,28 @@ DefaultDashboardGenerator.extra_models.append(
         ],
     }
 )
+
+
+def forecast_target(user):
+    """
+    The current period's target for the owners ``user`` may see, for a dashboard
+    component drawn as a gauge, target vs achieved, cumulative or stacked chart.
+
+    It is the same target the Forecast cards use: the first Forecast Type that has
+    one, over the current forecast period.
+    """
+    start, end, label, period = _forecast_window()
+    basis = _basis(SimpleNamespace(user=user, scope="admin"), period)
+    totals = {
+        row["assigned_to"]: row["total"]
+        for row in basis.targets.values("assigned_to").annotate(
+            total=Sum("target_amount")
+        )
+        if row["total"]
+    }
+    return Target(
+        total=basis.target, start=start, end=end, label=label, by_owner=totals
+    )
+
+
+register_target_provider(Opportunity, forecast_target)

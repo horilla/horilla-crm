@@ -7,7 +7,9 @@ from datetime import timedelta
 # First party imports (Horilla)
 from django.db.models.functions import TruncMonth
 
+from horilla.contrib.dashboard.funnel import stage_reach_counts
 from horilla.contrib.dashboard.utils import (
+    SHARED_SCOPES,
     DefaultDashboardGenerator,
     format_compact_number,
     stage_ids,
@@ -19,8 +21,6 @@ from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
-from horilla_crm.funnel import stage_reach_counts
-
 from .models import Opportunity
 
 # Third-party imports (Django)
@@ -242,6 +242,35 @@ def create_won_revenue_trend_chart(self, queryset, model_info):
     }
 
 
+def create_my_win_loss_chart(self, queryset, model_info):
+    """The deals the user closed: won against lost."""
+    model = queryset.model
+    counts = {
+        row["stage__stage_type"]: row["total"]
+        for row in queryset.filter(stage__stage_type__in=["won", "lost"])
+        .values("stage__stage_type")
+        .annotate(total=Count("id"))
+    }
+    won, lost = counts.get("won", 0), counts.get("lost", 0)
+    if not won + lost:
+        return None
+    return {
+        "title": _("My Win / Loss"),
+        "type": "donut",
+        "description": _("Closed deals: %(rate)d%% won")
+        % {"rate": round(won / (won + lost) * 100)},
+        "data": {
+            "labels": [_("Won"), _("Lost")],
+            "data": [won, lost],
+            "urls": [
+                self.list_url(model, [("stage", "exact", stage_ids(model, kind))])
+                for kind in ("won", "lost")
+            ],
+            "labelField": _("Closed deals"),
+        },
+    }
+
+
 def opportunity_kpi_cards(generator, model_info):
     """Number of open deals and of won deals."""
     model_class = model_info["model"]
@@ -252,6 +281,7 @@ def opportunity_kpi_cards(generator, model_info):
     return [
         {
             "key": "kpi.open_deals",
+            "scopes": SHARED_SCOPES,
             "title": _("Open Deals"),
             "value": format_compact_number(open_qs.count()),
             "type": "text",
@@ -264,6 +294,7 @@ def opportunity_kpi_cards(generator, model_info):
         },
         {
             "key": "kpi.won_deals",
+            "scopes": SHARED_SCOPES,
             "title": _("Won Deals"),
             "value": format_compact_number(qs.filter(stage__stage_type="won").count()),
             "type": "text",
@@ -293,6 +324,7 @@ def opportunity_table_func(generator, model_info):
         no_record_msg=_("No deals closing in the next 30 days."),
         view_id="opportunities_dashboard_list",
         order_by=["close_date", "-amount"],
+        scopes=SHARED_SCOPES,
         table_fields=[
             {"name": "name", "verbose_name": _("Opportunity")},
             {"name": "account", "verbose_name": _("Account")},
@@ -331,22 +363,16 @@ DefaultDashboardGenerator.extra_models.append(
 )
 
 
-# My Dashboard is a personal page: what to do today and how the user is doing.
-# It leaves out the forecast jargon, the analysis charts and anything that
-# compares people or covers the company. Admin and Manager show everything.
-# The approval, review and booking tables only appear while they have rows.
-DefaultDashboardGenerator.my_components = [
-    "kpi.open_deals",
-    "kpi.won_deals",
-    "kpi.new_leads",
-    "kpi.overdue_tasks",
-    "kpi.tasks_today",
-    "table.pending_approvals",
-    "table.pending_reviews",
-    "table.upcoming_bookings",
-    "chart.target_progress",
-    "table.todays_meetings",
-    "table.tasks_due",
-    "table.deals_closing",
-    "table.hot_leads",
-]
+# Personal charts: registered for My Dashboard only, so Admin and Manager are unchanged.
+DefaultDashboardGenerator.extra_models.append(
+    {
+        "model": Opportunity,
+        "name": _("Opportunities"),
+        "order": 1.6,
+        "scopes": ["my"],
+        "chart_func": create_my_win_loss_chart,
+        "chart_keys": ["chart.my_win_loss"],
+        "chart_titles": [_("My Win / Loss")],
+        "chart_descriptions": [_("Closed deals: won against lost")],
+    }
+)

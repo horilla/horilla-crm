@@ -119,9 +119,9 @@ DefaultDashboardGenerator.extra_models.append(
         "order": 5,
         "chart_titles": [_("Top Accounts by Revenue")],
         "chart_keys": ["chart.top_accounts"],
+        "chart_descriptions": [_("Accounts with the highest annual revenue")],
         # Not for the personal dashboard.
         "scopes": ["admin", "manager"],
-        "chart_descriptions": [_("Accounts with the highest annual revenue")],
         "chart_func": create_top_accounts_chart,
         "table_fields_func": account_table_fields,
     }

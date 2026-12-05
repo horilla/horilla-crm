@@ -245,11 +245,11 @@ DefaultDashboardGenerator.extra_models.append(
         "order": 4,
         "chart_titles": [_("Actual Return by Campaign Type")],
         "chart_keys": ["chart.campaign_return"],
-        # Not for the personal dashboard.
-        "scopes": ["admin", "manager"],
         "chart_descriptions": [
             _("Revenue actually won divided by money spent, for each channel"),
         ],
+        # Not for the personal dashboard.
+        "scopes": ["admin", "manager"],
         "chart_func": create_campaign_actual_return_chart,
         "table_fields_func": campaign_table_fields,
     }

@@ -4,7 +4,8 @@
 import logging
 from datetime import timedelta
 
-from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
+from horilla.contrib.dashboard.funnel import stage_reach_counts
+from horilla.contrib.dashboard.utils import SHARED_SCOPES, DefaultDashboardGenerator
 from horilla.contrib.utils.methods import get_section_info_for_model
 
 # First party imports (Horilla)
@@ -14,8 +15,6 @@ from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
-from horilla_crm.funnel import stage_reach_counts
-
 from .models import Lead
 
 logger = logging.getLogger(__name__)
@@ -157,6 +156,7 @@ def lead_kpi_cards(generator, model_info):
     return [
         {
             "key": "kpi.new_leads",
+            "scopes": SHARED_SCOPES,
             "title": _("New Leads (7 Days)"),
             "value": open_qs.filter(
                 created_at__date__gte=timezone.localdate() - timedelta(days=7)

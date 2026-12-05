@@ -51,7 +51,7 @@ DefaultDashboardGenerator.extra_models.append(
         "name": _("Bookings"),
         "icon": "fa-calendar-check",
         "color": "green",
-        "order": 92,
+        "order": 0.3,
         "scopes": ["my"],
         "own_data": True,
         "table_func": create_upcoming_bookings_table,

@@ -16,6 +16,7 @@ from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.history import is_record_locked
 from horilla.contrib.generics.mixins import RecentlyViewedMixin
 from horilla.contrib.generics.views import (
+    HorillaChartView,
     HorillaDetailSectionView,
     HorillaDetailTabView,
     HorillaDetailView,
@@ -56,6 +57,7 @@ from ..methods import (
     is_related_record_visible,
 )
 from ..models import Activity
+from ..type_fields import ACTIVITY_TYPE_EXCLUDED_FIELDS
 from .list_view import AllActivityListView
 
 # One source of truth — mark each field with where it should appear
@@ -315,6 +317,7 @@ class ActivityView(LoginRequiredMixin, HorillaView):
     nav_url = reverse_lazy("activity:activity_nav_view")
     list_url = reverse_lazy("activity:activity_tabbed_view")
     kanban_url = reverse_lazy("activity:activity_kanban_tabbed_view")
+    chart_url = reverse_lazy("activity:activity_chart_tabbed_view")
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -331,6 +334,7 @@ class ActivityNavbar(LoginRequiredMixin, HorillaNavView):
     main_url = reverse_lazy("activity:activity_view")
     filterset_class = ActivityFilter
     kanban_url = reverse_lazy("activity:activity_kanban_tabbed_view")
+    chart_url = reverse_lazy("activity:activity_chart_tabbed_view")
     model_name = "Activity"
     model_app_label = "activity"
     enable_actions = True
@@ -475,19 +479,16 @@ _KANBAN_TYPE_COLUMNS = {
         "related_object",
         "task_priority",
         "due_datetime",
-        "assigned_to",
     ],
     "meeting": [
         "subject",
         "related_object",
         ("start_datetime", "get_start_date"),
-        ("end_datetime", "get_end_date"),
-        "get_meeting_url_display",
+        "meeting_host",
     ],
     "log_call": [
         "subject",
         "related_object",
-        "call_purpose",
         "call_type",
         "call_duration_display",
     ],
@@ -495,7 +496,6 @@ _KANBAN_TYPE_COLUMNS = {
         "subject",
         "related_object",
         ("start_datetime", "get_start_date"),
-        ("end_datetime", "get_end_date"),
         "location",
     ],
 }
@@ -515,11 +515,14 @@ def _make_type_kanban_view(activity_type, view_id):
         model = None  # Set after class creation to avoid __init_subclass__ registry collision
         filterset_class = ActivityFilter
         group_by_field = "status"
+        show_subtitle = False
         height_kanban = "h-[calc(100vh_-_280px)]"
         list_column_visibility = False
         exclude_kanban_fields = "call_type,reminder,activity_type,meeting_host"
         actions = AllActivityListView.actions
         columns = _KANBAN_TYPE_COLUMNS[activity_type]
+        # Other types' exclusive fields are not offered in "Kanban Card Fields".
+        exclude_columns = ACTIVITY_TYPE_EXCLUDED_FIELDS[activity_type]
 
         @cached_property
         def kanban_attrs(self):
@@ -603,6 +606,89 @@ class AllActivityKanbanTabbedView(LoginRequiredMixin, HorillaTabView):
             "id": "kanban-events",
             "title": _("Events"),
             "url": reverse_lazy("activity:global_event_kanban"),
+        },
+    ]
+
+
+def _make_type_chart_view(activity_type, view_id):
+    """Factory that creates a per-type chart view class at import time."""
+
+    @method_decorator(htmx_required, name="dispatch")
+    @method_decorator(
+        permission_required_or_denied(
+            ["activity.view_activity", "activity.view_own_activity"]
+        ),
+        name="dispatch",
+    )
+    class _TypeChartView(LoginRequiredMixin, HorillaChartView):
+        model = None  # Set after class creation, same as the per-type kanban views
+        filterset_class = ActivityFilter
+        group_by_field = "status"
+        # Sits inside a tab: fit under the tab bar.
+        chart_card_height_class = "h-[calc(100vh_-_350px)]"
+
+        def get_queryset(self):
+            """Filter the queryset to only this chart view's activity type."""
+            return super().get_queryset().filter(activity_type=activity_type)
+
+        @property
+        def search_url(self):
+            """Return the URL used for search/filter requests."""
+            return reverse_lazy("activity:activity_tabbed_view")
+
+        @property
+        def main_url(self):
+            """Return the main activity page URL."""
+            return reverse_lazy("activity:activity_view")
+
+    _TypeChartView.__name__ = view_id
+    _TypeChartView.__qualname__ = view_id
+    _TypeChartView.view_id = view_id
+    _TypeChartView.model = Activity
+    return _TypeChartView
+
+
+GlobalTaskChartView = _make_type_chart_view("task", "GlobalTaskChartView")
+GlobalMeetingChartView = _make_type_chart_view("meeting", "GlobalMeetingChartView")
+GlobalCallChartView = _make_type_chart_view("log_call", "GlobalCallChartView")
+GlobalEventChartView = _make_type_chart_view("event", "GlobalEventChartView")
+
+
+@method_decorator(htmx_required, name="dispatch")
+@method_decorator(
+    permission_required_or_denied(
+        ["activity.view_activity", "activity.view_own_activity"]
+    ),
+    name="dispatch",
+)
+class AllActivityChartTabbedView(LoginRequiredMixin, HorillaTabView):
+    """
+    Tabbed chart view — one chart per activity type, wrapped in the white card shell.
+    """
+
+    template_name = "activity_type_tab_view.html"
+    view_id = "activity-chart-type-tabs"
+
+    tabs = [
+        {
+            "id": "chart-tasks",
+            "title": _("Tasks"),
+            "url": reverse_lazy("activity:global_task_chart"),
+        },
+        {
+            "id": "chart-meetings",
+            "title": _("Meetings"),
+            "url": reverse_lazy("activity:global_meeting_chart"),
+        },
+        {
+            "id": "chart-calls",
+            "title": _("Calls"),
+            "url": reverse_lazy("activity:global_call_chart"),
+        },
+        {
+            "id": "chart-events",
+            "title": _("Events"),
+            "url": reverse_lazy("activity:global_event_chart"),
         },
     ]
 

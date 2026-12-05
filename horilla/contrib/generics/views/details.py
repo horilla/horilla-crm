@@ -36,9 +36,6 @@ from horilla.web import (
     ScriptResponse,
 )
 
-# ``DetailFieldVisibility.url_name`` key storing the split-view field selection.
-SPLIT_VISIBILITY_URL_NAME = "split_view"
-
 logger = logging.getLogger(__name__)
 
 
@@ -493,14 +490,13 @@ class HorillaDetailView(DetailView):
         return [full_body[0]] if full_body else []
 
     def get_split_field_visibility(self):
-        """Return the user's saved split-view ``DetailFieldVisibility`` or None."""
-        from horilla.contrib.core.models import DetailFieldVisibility
+        """Return the user's saved ``SplitViewFieldVisibility`` or None."""
+        from horilla.contrib.core.models import SplitViewFieldVisibility
 
-        return DetailFieldVisibility.all_objects.filter(
+        return SplitViewFieldVisibility.all_objects.filter(
             user=self.request.user,
             app_label=self.model._meta.app_label,
             model_name=self.model._meta.model_name,
-            url_name=SPLIT_VISIBILITY_URL_NAME,
         ).first()
 
     def get_detail_section_body(self):

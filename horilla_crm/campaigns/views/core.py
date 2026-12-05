@@ -264,15 +264,15 @@ class CampaignKanbanView(LoginRequiredMixin, HorillaKanbanView):
     search_url = reverse_lazy("campaigns:campaign_list_view")
     main_url = reverse_lazy("campaigns:campaign_view")
     group_by_field = "status"
+    show_subtitle = False
 
     actions = CampaignListView.actions
 
     columns = [
         "campaign_name",
-        "campaign_owner",
         "campaign_type",
+        "start_date",
         "expected_revenue",
-        "budget_cost",
     ]
 
     @cached_property
@@ -314,6 +314,7 @@ class CampaignCardView(LoginRequiredMixin, HorillaCardView):
 
     model = Campaign
     view_id = "campaign-card"
+    show_subtitle = False
     filterset_class = CampaignFilter
     search_url = reverse_lazy("campaigns:campaign_list_view")
     main_url = reverse_lazy("campaigns:campaign_view")

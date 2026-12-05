@@ -404,6 +404,7 @@ class LeadCardView(LoginRequiredMixin, HorillaCardView):
 
     model = Lead
     view_id = "leads-card"
+    show_subtitle = False
     filterset_class = LeadFilter
     search_url = reverse_lazy("leads:leads_list")
     main_url = reverse_lazy("leads:leads_view")
@@ -411,7 +412,6 @@ class LeadCardView(LoginRequiredMixin, HorillaCardView):
     enable_quick_filters = True
     columns = [
         "title",
-        "first_name",
         "email",
         "lead_status",
         "lead_source",
@@ -473,6 +473,7 @@ class LeadKanbanView(LoginRequiredMixin, HorillaKanbanView):
 
     model = Lead
     view_id = "Lead_Kanban"
+    show_subtitle = False
     group_expand_fields = ("lead_status",)
     filterset_class = LeadFilter
     search_url = reverse_lazy("leads:leads_list")
@@ -480,10 +481,8 @@ class LeadKanbanView(LoginRequiredMixin, HorillaKanbanView):
     group_by_field = "lead_status"
     columns = [
         "title",
-        "first_name",
         "email",
-        "lead_source",
-        "industry",
+        "contact_number",
         "annual_revenue",
     ]
 

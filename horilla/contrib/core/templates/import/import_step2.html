@@ -44,8 +44,42 @@
                 <table class="w-full">
                     <thead class="sticky top-0 bg-primary-300 text-primary-600 z-50">
                         <tr>
-                            <th class="text-sm font-bold text-start p-3 bg-primary-300 rounded-ss-md">{% trans "Field" %}</th>
-                            <th class="text-sm font-bold text-start p-3 bg-primary-300">{% trans "Mapped File Column" %}</th>
+                            {% trans "These are the fields in the system where your file's data will be saved. Fields marked * are mandatory, so each one needs a column from your file." as field_help %}
+                            <th class="text-sm font-bold text-start p-3 bg-primary-300 rounded-ss-md">
+                                <span class="inline-flex items-center">
+                                    {% trans "Field" %}
+                                    <span
+                                        class="ms-1 inline-flex cursor-pointer text-primary-600 flex-shrink-0"
+                                        title="{{ field_help }}"
+                                        aria-label="{{ field_help }}"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                                            <path
+                                                fill="currentColor"
+                                                d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z"
+                                            />
+                                        </svg>
+                                    </span>
+                                </span>
+                            </th>
+                            {% trans "The column from your uploaded file (CSV/XLS/XLSX) whose values will be imported into this field. Click a row to choose or change the column." as mapped_col_help %}
+                            <th class="text-sm font-bold text-start p-3 bg-primary-300">
+                                <span class="inline-flex items-center">
+                                    {% trans "Excel Column" %}
+                                    <span
+                                        class="ms-1 inline-flex cursor-pointer text-primary-600 flex-shrink-0"
+                                        title="{{ mapped_col_help }}"
+                                        aria-label="{{ mapped_col_help }}"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                                            <path
+                                                fill="currentColor"
+                                                d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z"
+                                            />
+                                        </svg>
+                                    </span>
+                                </span>
+                            </th>
                             <th class="text-sm font-bold text-start p-3 bg-primary-300">{% trans "Status" %}</th>
                         </tr>
                     </thead>

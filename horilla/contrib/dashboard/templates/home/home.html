@@ -21,12 +21,62 @@
                         {% trans "Welcome" %}, {{ user.get_full_name|default:user.username }}
                     </h1>
                     <div class="flex flex-wrap items-center gap-2">
+                        {% if is_default_home and dashboard_scope %}
+                        {# Dashboard switch: Admin or Manager, and My. Only My: a plain label. #}
+                        <span id="scopeSwitchContainer">
+                            {% if dashboard_scope_choices %}
+                                <div class="relative dropdown-wrapper z-20">
+                                    <button
+                                        type="button"
+                                        class="inline-flex items-center gap-2 px-3 py-2 bg-white rounded-md border border-primary-300 text-sm font-medium text-gray-800 hover:bg-gray-50 transition-colors min-w-[200px] justify-between"
+                                        aria-haspopup="listbox"
+                                    >
+                                        <span class="flex items-center gap-2">
+                                            <i class="fa-solid {{ dashboard_scope_icon }} text-primary-600"></i>
+                                            <span id="scopeSwitchLabel">{{ dashboard_scope_label }}</span>
+                                        </span>
+                                        <i class="pb-1 fas fa-sort-down text-gray-500 text-xs"></i>
+                                    </button>
+                                    <div class="dropdown-content absolute end-0 mt-1 py-1 z-[60] border border-primary-300 min-w-[260px] bg-white rounded-md shadow-lg">
+                                        <ul class="text-sm py-0" role="listbox">
+                                            {% for choice in dashboard_scope_choices %}
+                                                <li>
+                                                    <a
+                                                        href="{{ choice.url }}"
+                                                        hx-get="{{ choice.url }}"
+                                                        hx-target="#mainContent"
+                                                        hx-swap="outerHTML"
+                                                        hx-push-url="true"
+                                                        hx-select="#mainContent"
+                                                        hx-select-oob="#sideMenuContainer"
+                                                        role="option"
+                                                        aria-selected="{% if choice.active %}true{% else %}false{% endif %}"
+                                                        class="flex items-center justify-between gap-3 px-3 py-2 text-gray-700 hover:!bg-primary-300 hover:text-primary-600 {% if choice.active %}bg-primary-300 !text-primary-600{% endif %}"
+                                                    >
+                                                        <span class="flex items-center gap-3 min-w-0">
+                                                            <i class="fa-solid {{ choice.icon }} w-4 text-center text-primary-600"></i>
+                                                            <span class="min-w-0 font-medium">{{ choice.label }}</span>
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <span class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-primary-300 text-sm font-medium text-primary-600">
+                                    <i class="fa-solid {{ dashboard_scope_icon }}"></i>
+                                    {{ dashboard_scope_label }}
+                                </span>
+                            {% endif %}
+                        </span>
+                        {% endif %}
                         {% if date_range_choices and date_range_base_url %}
                             <span id="dateRangeFilterContainer">{% include "components/date_range_filter.html" with base_url=date_range_base_url %}</span>
                         {% endif %}
                         {% if is_default_home %}
                         {% if request.user|has_super_user:"dashboard.view_own_dashboard" %}
-                            {% if kpi_data or chart_data or table_data %}
+                            {% if has_home_content %}
                                 {% btn _("Reorder") variant="outline" type="button" id="editLayoutBtn" onclick="toggleDefaultHomeEditMode()" %}
                                 <span id="editModeActions" class="hidden items-center gap-2">
                                     {% btn _("Save") type="button" onclick="saveDefaultHomeOrder()" id="saveOrderBtn" %}
@@ -88,134 +138,14 @@
             </div>
         {% if is_default_home %}
             {% include "home/onboarding.html" with part="banner" %}
-            <!-- KPIs Section -->
-            {% if kpi_data %}
-                <div class="mb-4">
-                    <div class="flex flex-wrap gap-2 sm:gap-3" id="default-home-kpis">
-                        {% for kpi in kpi_data %}
-                            <div
-                                class="flex-1 min-w-[200px] default-home-card relative"
-                                data-id="default-kpi-{{ kpi.order }}"
-                            >
-                                <div
-                                    class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
-                                    title="{% trans 'Drag to reorder' %}"
-                                >
-                                    <i class="fa-solid fa-grip-vertical"></i>
-                                </div>
-                                <div
-                                    class="bg-white p-4 sm:p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full"
-                                    hx-get="{{ kpi.url }}{% if '?' not in kpi.url %}?section={{ kpi.section }}{% endif %}"
-                                    hx-target="#mainContent"
-                                    hx-swap="outerHTML"
-                                    hx-push-url="true"
-                                    hx-select="#mainContent"
-                                    hx-select-oob="#sideMenuContainer"
-                                >
-                                    <div class="flex items-center gap-3 sm:gap-4">
-                                        <div
-                                            class="p-2 sm:p-3 rounded-xl flex-shrink-0"
-                                            style="background-color: {{ kpi.color_style.bg }}"
-                                        >
-                                            <i
-                                                class="fas {{ kpi.icon }} text-sm sm:text-base"
-                                                style="color: {{ kpi.color_style.icon }}"
-                                            ></i>
-                                        </div>
-                                        <div class="min-w-0 flex-1">
-                                            <p class="text-gray-500 text-xs sm:text-sm mb-1 truncate">
-                                                {{ kpi.title }}
-                                            </p>
-                                            <div class="flex items-center gap-3">
-                                                <p class="text-lg sm:text-2xl font-bold text-gray-900">
-                                                    {% if kpi.type == 'text' %}
-                                                        {{ kpi.value }}
-                                                    {% elif kpi.type == 'count' %}
-                                                        {{ kpi.value|floatformat:0 }}
-                                                    {% else %}
-                                                        {{ kpi.value|floatformat:2 }}
-                                                    {% endif %}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        {% endfor %}
-                    </div>
+            {% include "home/home_cards.html" %}
+            {% if not has_home_content %}
+                <div class="flex flex-col items-center justify-center min-h-[300px] text-center bg-white rounded-xl shadow-sm">
+                    <i class="fa-solid {{ dashboard_scope_icon }} text-4xl text-gray-300 mb-3"></i>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-1">{% trans "Nothing to show yet" %}</h3>
+                    <p class="text-sm text-gray-500 max-w-md">{% trans "Records you are allowed to see will appear here as soon as there are some." %}</p>
                 </div>
             {% endif %}
-
-            <!-- Main Content Grid: one row = 2 charts + 1 table (reorderable) -->
-            <div class="grid grid-cols-12 gap-3" id="default-home-charts-and-tables">
-                {% for block in default_home_blocks %}
-                    {% if block.type == 'chart' %}
-                        <div
-                            class="col-span-12 md:col-span-4 bg-white p-6 rounded-xl shadow-sm chart-container default-home-card relative"
-                            data-id="default-chart-{{ block.chart_index }}"
-                        >
-                            <div
-                                class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
-                                title="{% trans 'Drag to reorder' %}"
-                            >
-                                <i class="fa-solid fa-grip-vertical"></i>
-                            </div>
-                            <h4 class="text-md font-semibold">{{ block.data.title }}</h4>
-                            <p class="text-xs text-gray-500 mb-4 min-h-[1rem]">{{ block.data.description }}</p>
-                            {% if block.data.is_empty %}
-                                <img
-                                    src="{% static 'assets/img/not-found-chart.svg' %}"
-                                    alt="404"
-                                    class="w-60 m-auto mb-4 mt-5"
-                                >
-                                <p class="text-sm text-center pb-3">
-                                    {% if block.data.no_record_msg %}
-                                        {{ block.data.no_record_msg }}
-                                    {% else %}
-                                        {% trans "Nothing to show yet. Please add your data." %}
-                                    {% endif %}
-                                </p>
-                            {% else %}
-                                <div id="default-chart-{{ block.chart_index|add:1 }}" class="chart-content"></div>
-                            {% endif %}
-                        </div>
-                    {% else %}
-                        <div
-                            class="col-span-12 md:col-span-4 p-5 bg-white rounded-xl shadow-sm overflow-hidden table-container default-home-card relative"
-                            data-table-id="{{ block.data.id }}"
-                            data-id="default-table-{{ block.table_index }}"
-                        >
-                            <div
-                                class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
-                                title="{% trans 'Drag to reorder' %}"
-                            >
-                                <i class="fa-solid fa-grip-vertical"></i>
-                            </div>
-                            <div class="table-content">
-                                {% with ctx=block.data %}
-                                    {% unpack_context ctx %}
-                                    <div class="flex justify-between mb-3 items-center">
-                                        <div>
-                                            <h3 class="text-md font-semibold text-gray-700">{{ block.data.title }}</h3>
-                                            {% if block.data.description %}<p class="text-xs text-gray-500">{{ block.data.description }}</p>{% endif %}
-                                        </div>
-                                        <p
-                                            class="text-xs font-medium rounded-md text-primary-600 w-max"
-                                            id="total-data-{{ view_id|safe }}"
-                                        >
-                                            {% trans 'Records' %} (<span
-                                                id="total-text-{{ view_id|safe }}"
-                                                class="text-xs font-medium"
-                                            >{{ total_records_count }}</span>)
-                                        </p>
-                                    </div>
-                                    {% include "list_view.html" %}
-                                {% endwith %}
-                            </div>
-                        </div>
-                    {% endif %}
-                {% endfor %}
-            </div>
         </div>
 
         {% else %}
@@ -240,7 +170,7 @@
                                         data-component-id="{{ component.id }}"
                                     >
                                         <div
-                                            class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
+                                            class="edit-drag-handle hidden flex absolute end-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                             title="{% trans 'Drag to reorder' %}"
                                         >
                                             <i class="fa-solid fa-grip-vertical"></i>
@@ -279,7 +209,7 @@
                                     >
                                         <div class="shadow-sm bg-white rounded-lg p-4 relative {% if component.component_type == 'chart' %}overflow-visible{% else %}overflow overflow-hidden{% endif %}">
                                             <div
-                                                class="edit-drag-handle hidden flex absolute start-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
+                                                class="edit-drag-handle hidden flex absolute end-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
                                                 title="{% trans 'Drag to reorder' %}"
                                             >
                                                 <i class="fa-solid fa-grip-vertical"></i>
@@ -376,16 +306,19 @@
         <script src="{% static 'assets/js/horilla_charts.js' %}"></script>
         <script src="{% static 'dashboard/assets/js/dashboard_home.js' %}"></script>
         {% if is_default_home %}
-        {% for chart in chart_data %}
-            {% if not chart.is_empty %}
-                <div hidden class="js-default-chart-data" data-chart-index="{{ forloop.counter }}" data-chart-type="{{ chart.type }}">{{ chart.data|json_script }}</div>
-            {% endif %}
+        {% for group in home_card_groups %}
+            {% for card in group.cards %}
+                {% if card.type == "chart" and not card.data.is_empty and card.data.type != "no_target" %}
+                    <div hidden class="js-default-chart-data" data-chart-key="{{ card.key }}" data-chart-type="{{ card.data.type }}">{{ card.data.data|json_script }}</div>
+                {% endif %}
+            {% endfor %}
         {% endfor %}
         <script
             src="{% static 'dashboard/assets/js/dashboard_default_home.js' %}"
             data-save-url="{% url 'dashboard:save_default_home_layout_order' %}"
             data-reset-url="{% url 'dashboard:reset_default_home_layout_order' %}"
             data-csrf-token="{{ csrf_token }}"
+            data-scope="{{ dashboard_scope }}"
         ></script>
         {% else %}
         {% trans "Failed to reset layout to default." as reset_failed_message %}

@@ -9,7 +9,6 @@ from django.utils.http import urlencode
 from horilla.contrib.dashboard.utils import (
     DefaultDashboardGenerator,
     build_grouped_chart,
-    filtered_list_url,
 )
 from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.db.models import Count
@@ -46,17 +45,19 @@ def _upcoming_meetings(qs, days=None):
 
 
 def activity_kpi_cards(generator, model_info):
-    """What needs doing: overdue tasks and upcoming meetings."""
+    """What needs doing: overdue tasks, and today's tasks, meetings and events."""
     qs = generator.get_queryset(model_info["model"])
     now = timezone.now()
+    today = timezone.localdate()
     open_tasks = _open_tasks(qs)
     return [
         {
+            "key": "kpi.overdue_tasks",
             "title": _("Overdue Tasks"),
             "value": open_tasks.filter(due_datetime__lt=now).count(),
             "icon": "fa-triangle-exclamation",
             "color": "red",
-            "url": filtered_list_url(
+            "url": generator.list_url(
                 model_info["model"],
                 [
                     ("activity_type", "exact", "task"),
@@ -67,13 +68,30 @@ def activity_kpi_cards(generator, model_info):
             ),
         },
         {
+            "key": "kpi.tasks_today",
+            "title": _("Tasks Today"),
+            "value": open_tasks.filter(due_datetime__date=today).count(),
+            "icon": "fa-list-check",
+            "color": "orange",
+            "url": generator.list_url(
+                model_info["model"],
+                [
+                    ("activity_type", "exact", "task"),
+                    ("status", "exact", ",".join(OPEN_STATUSES)),
+                    ("due_datetime", "between", today.isoformat(), today.isoformat()),
+                ],
+                extra_params={"tab": "tasks"},
+            ),
+        },
+        {
+            "key": "kpi.meetings_today",
             "title": _("Meetings Today"),
             "value": _upcoming_meetings(qs, days=0)
             .filter(activity_type="meeting")
             .count(),
             "icon": "fa-calendar-days",
             "color": "teal",
-            "url": filtered_list_url(
+            "url": generator.list_url(
                 model_info["model"],
                 [
                     ("activity_type", "exact", "meeting"),
@@ -87,11 +105,31 @@ def activity_kpi_cards(generator, model_info):
                 extra_params={"tab": "meetings"},
             ),
         },
+        {
+            "key": "kpi.events_today",
+            "title": _("Events Today"),
+            "value": _upcoming_meetings(qs, days=0)
+            .filter(activity_type="event")
+            .count(),
+            "icon": "fa-ticket",
+            "color": "purple",
+            "url": generator.list_url(
+                model_info["model"],
+                [
+                    ("activity_type", "exact", "event"),
+                    ("start_datetime", "between", today.isoformat(), today.isoformat()),
+                ],
+                extra_params={"tab": "events"},
+            ),
+        },
     ]
 
 
 def create_tasks_by_owner_chart(self, queryset, model_info):
     """Open tasks per person - shows who is overloaded."""
+    if self.scope == "my":
+        # One person's tasks split by person is a single bar.
+        return None
     rows = list(
         _open_tasks(queryset)
         .values("owner", "owner__first_name", "owner__last_name")
@@ -186,6 +224,12 @@ def open_tasks_table_func(generator, model_info):
             {"name": "task_priority", "verbose_name": _("Priority")},
             {"name": "due_datetime", "verbose_name": _("Due")},
             {"name": "status", "verbose_name": _("Status")},
+            # On a team's dashboard it matters whose task it is.
+            *(
+                []
+                if generator.scope == "my"
+                else [{"name": "owner", "verbose_name": _("Owner")}]
+            ),
         ],
     )
 
@@ -199,6 +243,8 @@ DefaultDashboardGenerator.extra_models.append(
         "kpi_func": activity_kpi_cards,
         "chart_func": [create_tasks_by_owner_chart, create_task_priority_chart],
         "chart_titles": [_("Open Tasks by Owner"), _("Open Tasks by Priority")],
+        "chart_keys": ["chart.open_tasks_by_owner", "chart.open_tasks_by_priority"],
+        "table_keys": ["table.tasks_due"],
         "chart_descriptions": [
             _("Who has the most open tasks"),
             _("Open tasks grouped by urgency"),
@@ -217,6 +263,7 @@ DefaultDashboardGenerator.extra_models.append(
         "icon": "fa-calendar-check",
         "color": "blue",
         "table_func": upcoming_meetings_table_func,
+        "table_keys": ["table.todays_meetings"],
         "order": 6,
     }
 )

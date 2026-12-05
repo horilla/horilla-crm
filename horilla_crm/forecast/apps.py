@@ -23,6 +23,7 @@ class ForecastConfig(AppLauncher):
         "signals",
         "menu",
         "tour",
+        "dashboard",
     ]
 
     demo_data = {

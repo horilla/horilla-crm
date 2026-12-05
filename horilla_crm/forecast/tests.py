@@ -543,11 +543,11 @@ class ForecastTargetFormRenderTests(HierarchyFixture):
         html = response.content.decode()
         self.assertIn("single-form-save-spinner", html)
         self.assertIn('id="condition-fields-container"', html)
-        # One choice decides what the target is for; the switches stay as hidden state
-        self.assertIn("Set Target For", html)
-        for label in ("User", "Role", "Role Hierarchy"):
-            self.assertIn(f">{label}</option>", html)
-        self.assertNotIn("Role-Based Assignment", html)
+        self.assertIn("Role-Based Assignment", html)
+        self.assertIn("Same Period for All", html)
+        self.assertIn("Same Target for All", html)
+        # Switches use the generic form's segmented Yes/No control
+        self.assertEqual(html.count('class="flex flex-col w-full" data-bool-field'), 4)
         self.assertNotIn("peer-checked:bg-primary-600", html)
 
     def test_form_is_posted_back_to_itself(self):
@@ -1186,10 +1186,11 @@ class IncludeRolesBelowTests(HierarchyFixture):
         ).content.decode()
         self.assertIn(f'name="share_role_{self.head.role_id}"', below)
         self.assertIn("Split By Role", below)
+        self.assertIn("Include Roles Below", below)
         plain = self.client.post(url, base, HTTP_HX_REQUEST="true").content.decode()
         self.assertIn(f'name="share_{self.head.pk}"', plain)
         self.assertNotIn("share_role_", plain)
-        self.assertNotIn("Split By Role", plain)
+        self.assertIn("Include Roles Below", plain)  # the switch is offered either way
 
     def test_individual_user_shares_are_saved_as_entered(self):
         """Different amounts per user: the two reps need not get the same."""
@@ -2005,3 +2006,298 @@ class IncludeRolesBelowTests(HierarchyFixture):
         self.assertNotEqual(new_sum, batch_total_before)
         # the role total followed, because it matched before
         self.assertEqual(Decimal(role_targets.note_of(everyone[0])["total"]), new_sum)
+
+
+class ForecastDashboardCardsTests(HierarchyFixture):
+    """The default dashboard shows forecast cards computed from the deals."""
+
+    def setUp(self):
+        super().setUp()
+        from datetime import timedelta
+
+        from horilla.utils import timezone
+        from horilla_crm.forecast.dashboard import _forecast_window
+        from horilla_crm.opportunities.models import Opportunity, OpportunityStage
+
+        today = timezone.localdate()
+        self.window_start, self.window_end, _label, _period = _forecast_window(today)
+        open_stage = OpportunityStage.objects.create(
+            name="Proposal",
+            order=1,
+            probability=50,
+            stage_type="open",
+            company=self.company,
+        )
+        won_stage = OpportunityStage.objects.create(
+            name="Closed Won",
+            order=2,
+            probability=100,
+            stage_type="won",
+            company=self.company,
+        )
+        close = min(today + timedelta(days=1), self.window_end)
+        for name, stage, amount in (
+            ("Open deal", open_stage, 1000),
+            ("Won deal", won_stage, 3000),
+        ):
+            Opportunity.objects.create(
+                name=name,
+                stage=stage,
+                amount=amount,
+                close_date=close,
+                owner=self.superuser,
+                company=self.company,
+            )
+
+    def _generator(self, user=None, scope=None):
+        from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
+
+        return DefaultDashboardGenerator(
+            user or self.superuser, self.company, scope=scope
+        )
+
+    def _charts(self, user=None, scope=None):
+        generator = self._generator(user, scope)
+        return {c["title"]: c for c in generator.generate_chart_data()}
+
+    def _make_period(self, target_users=(), amount=0, kind="deal_revenue_amount"):
+        """A period around today, with a target (of ``kind``) for each of ``target_users``."""
+        from horilla.utils import timezone
+
+        today = timezone.localdate()
+        fiscal_year, _ = FiscalYear.objects.get_or_create(company=self.company)
+        instance = FiscalYearInstance.objects.create(
+            fiscal_year_config=fiscal_year,
+            start_date=date(today.year, 1, 1),
+            end_date=date(today.year, 12, 31),
+            name="FY",
+            company=self.company,
+        )
+        quarter = Quarter.objects.create(
+            fiscal_year=instance,
+            name="Q",
+            quarter_number=1,
+            start_date=date(today.year, 1, 1),
+            end_date=date(today.year, 12, 31),
+            company=self.company,
+        )
+        period = Period(
+            quarter=quarter,
+            name="Year",
+            period_number=1,
+            start_date=date(today.year, 1, 1),
+            end_date=date(today.year, 12, 31),
+            company=self.company,
+        )
+        period.save(skip_auto_calculation=True)
+        forecast_type = ForecastType.objects.create(
+            name="Revenue", forecast_type=kind, company=self.company
+        )
+        for user in target_users:
+            ForecastTarget.objects.create(
+                assigned_to=user,
+                period=period,
+                forcasts_type=forecast_type,
+                target_amount=amount,
+                company=self.company,
+            )
+        return period
+
+    def test_kpis_count_commit_and_best_case_deals(self):
+        titles = {
+            kpi["title"]: kpi["value"] for kpi in self._generator().generate_kpi_data()
+        }
+        # The open deal (50% probability) is Best Case; there is no Commit deal.
+        self.assertEqual(titles["Best Case Deals"], 1)
+        self.assertEqual(titles["Commit Deals"], 0)
+
+    def test_activity_kpis_include_tasks_and_events_today(self):
+        titles = [kpi["title"] for kpi in self._generator().generate_kpi_data()]
+        self.assertIn("Tasks Today", titles)
+        self.assertIn("Events Today", titles)
+
+    def test_the_old_forecast_charts_are_gone(self):
+        charts = self._charts()
+        for old in (
+            "Expected Revenue by Month",
+            "Forecast vs Target",
+            "Open Pipeline by Category",
+            "Forecast by Category",
+            "Target Attainment by Owner",
+        ):
+            self.assertNotIn(old, charts)
+
+    def test_target_charts_are_left_out_without_a_target(self):
+        charts = self._charts()
+        self.assertNotIn("Target vs Achieved", charts)
+        self.assertNotIn("Cumulative Achievement vs Target", charts)
+
+    def test_target_vs_achieved_pairs_each_owners_target_with_what_they_closed(self):
+        self._make_period([self.superuser, self.rep], 6000)
+        chart = self._charts(scope="admin")["Target vs Achieved"]
+        self.assertEqual(chart["key"], "chart.target_vs_achieved")
+        self.assertEqual(chart["type"], "clustered_column")
+        stacked = chart["data"]["stackedData"]
+        series = {s["name"]: [p["value"] for p in s["data"]] for s in stacked["series"]}
+        # The superuser closed 3000 of 6000; rep has a target but no deals.
+        # Owners who closed the most come first.
+        self.assertEqual(series["Target"], [6000.0, 6000.0])
+        self.assertEqual(series["Achieved"], [3000.0, 0.0])
+        self.assertEqual(len(stacked["categories"]), 2)
+
+    def test_target_vs_achieved_opens_that_owners_won_deals(self):
+        self._make_period([self.superuser], 6000)
+        chart = self._charts(scope="admin")["Target vs Achieved"]
+        achieved = chart["data"]["stackedData"]["series"][1]["data"][0]
+        self.assertIn(f"value={self.superuser.pk}", achieved["url"])
+        # The target bar is not a link
+        self.assertEqual(
+            chart["data"]["stackedData"]["series"][0]["data"][0]["url"], "#"
+        )
+
+    def test_my_target_vs_achieved_is_only_my_pair(self):
+        self._make_period([self.superuser, self.rep], 6000)
+        chart = self._charts(scope="my")["Target vs Achieved"]
+        stacked = chart["data"]["stackedData"]
+        self.assertEqual(len(stacked["categories"]), 1)
+        self.assertEqual(stacked["series"][0]["data"][0]["value"], 6000.0)
+        self.assertEqual(stacked["series"][1]["data"][0]["value"], 3000.0)
+
+    def test_cumulative_ends_at_closed_value_and_the_full_target(self):
+        self._make_period([self.superuser], 6000)
+        chart = self._charts(scope="admin")["Cumulative Achievement vs Target"]
+        self.assertEqual(chart["type"], "multi_line")
+        stacked = chart["data"]["stackedData"]
+        achieved, plan = stacked["series"]
+        self.assertEqual(achieved["name"], "Achieved")
+        self.assertTrue(plan["dashed"])
+        # The target line reaches the whole target on the last day
+        self.assertEqual(plan["data"][-1]["value"], 6000.0)
+        self.assertEqual(len(plan["data"]), len(stacked["categories"]))
+        # A running total never goes down; steps still to come are blank
+        drawn = [p["value"] for p in achieved["data"] if p is not None]
+        self.assertEqual(drawn, sorted(drawn))
+        first_blank = next(
+            (i for i, p in enumerate(achieved["data"]) if p is None), None
+        )
+        if first_blank is not None:
+            self.assertTrue(all(p is None for p in achieved["data"][first_blank:]))
+
+    def test_cumulative_steps_are_months_for_a_year_and_weeks_for_a_month(self):
+        from horilla_crm.forecast.dashboard import _buckets
+
+        year = _buckets(date(2026, 1, 1), date(2026, 12, 31))
+        self.assertEqual(len(year), 12)
+        self.assertEqual(year[0], (date(2026, 1, 1), date(2026, 1, 31), "Jan 2026"))
+        self.assertEqual(year[-1][1], date(2026, 12, 31))
+        month = _buckets(date(2026, 3, 1), date(2026, 3, 31))
+        self.assertEqual(len(month), 5)
+        self.assertEqual(month[0], (date(2026, 3, 1), date(2026, 3, 7), "07 Mar"))
+        self.assertEqual(month[-1][1], date(2026, 3, 31))
+        # Steps follow each other without a gap
+        for before, after in zip(month, month[1:]):
+            self.assertEqual((after[0] - before[1]).days, 1)
+
+    def test_forecast_coverage_stacks_the_categories_against_the_target(self):
+        self._make_period([self.superuser], 6000)
+        chart = self._charts()["Forecast Coverage"]
+        self.assertEqual(chart["key"], "chart.forecast_coverage")
+        self.assertEqual(chart["type"], "stacked_target")
+        stacked = chart["data"]["stackedData"]
+        values = {s["name"]: s["data"][0]["value"] for s in stacked["series"]}
+        # The 3000 won deal and the 1000 open deal (Best Case)
+        self.assertEqual(
+            values,
+            {"Closed Won": 3000.0, "Commit": 0.0, "Best Case": 1000.0, "Pipeline": 0.0},
+        )
+        self.assertEqual(stacked["target"], 6000.0)
+        # 4000 of 6000
+        self.assertIn("Covers 67% of target", chart["description"])
+
+    def test_forecast_coverage_without_a_target_has_no_target_line(self):
+        chart = self._charts()["Forecast Coverage"]
+        self.assertEqual(chart["data"]["stackedData"]["target"], 0.0)
+        self.assertNotIn("of target", chart["description"])
+
+    def test_forecast_coverage_follows_the_forecast_types_include_flags(self):
+        self._make_period([self.superuser], 6000)
+        ForecastType.objects.filter(name="Revenue").update(
+            include_best_case=False, include_pipeline=False
+        )
+        stacked = self._charts()["Forecast Coverage"]["data"]["stackedData"]
+        self.assertEqual(
+            [s["name"] for s in stacked["series"]], ["Closed Won", "Commit"]
+        )
+
+    def test_forecast_coverage_follows_the_forecast_types_conditions(self):
+        from horilla_crm.forecast.models import ForecastCondition
+
+        self._make_period([self.superuser], 6000)
+        forecast_type = ForecastType.objects.get(name="Revenue")
+        # Only deals worth more than 2000 count: the 1000 open deal drops out
+        ForecastCondition.objects.create(
+            forecast_type=forecast_type,
+            field="amount",
+            operator="greater_than",
+            value="2000",
+            company=self.company,
+        )
+        stacked = self._charts()["Forecast Coverage"]["data"]["stackedData"]
+        values = {s["name"]: s["data"][0]["value"] for s in stacked["series"]}
+        self.assertEqual(values["Closed Won"], 3000.0)
+        self.assertEqual(values["Best Case"], 0.0)
+
+    def test_a_quantity_forecast_type_counts_deals(self):
+        self._make_period([self.superuser], 4, kind="deal_quantity")
+        charts = self._charts(scope="admin")
+        stacked = charts["Target vs Achieved"]["data"]["stackedData"]
+        # One won deal of a target of 4 deals
+        self.assertEqual(stacked["series"][0]["data"][0]["value"], 4.0)
+        self.assertEqual(stacked["series"][1]["data"][0]["value"], 1.0)
+        self.assertIn("Deals", charts["Target vs Achieved"]["description"])
+        values = {
+            s["name"]: s["data"][0]["value"]
+            for s in charts["Forecast Coverage"]["data"]["stackedData"]["series"]
+        }
+        self.assertEqual(values["Closed Won"], 1.0)
+        self.assertEqual(values["Best Case"], 1.0)
+        # 1 of 4 deals closed
+        self.assertEqual(charts["Target Progress"]["data"]["data"], [25])
+
+    def test_an_expected_amount_forecast_type_weighs_open_deals(self):
+        self._make_period([self.superuser], 6000, kind="deal_revenue_expected_amount")
+        charts = self._charts(scope="admin")
+        values = {
+            s["name"]: s["data"][0]["value"]
+            for s in charts["Forecast Coverage"]["data"]["stackedData"]["series"]
+        }
+        # The 1000 open deal at 50% probability counts for 500; the won deal for all
+        self.assertEqual(values["Best Case"], 500.0)
+        self.assertEqual(values["Closed Won"], 3000.0)
+
+    def test_target_progress_is_on_every_dashboard(self):
+        for scope in ("admin", "manager", "my"):
+            self.assertIn("Target Progress", self._charts(scope=scope), scope)
+
+    def test_target_progress_of_the_company_counts_everyones_target(self):
+        self._make_period([self.superuser, self.rep], 6000)
+        data = self._charts(scope="admin")["Target Progress"]["data"]
+        # 3000 closed of 12000
+        self.assertEqual(data["data"], [25])
+
+    def test_my_target_progress_without_a_target(self):
+        progress = self._charts(scope="my")["Target Progress"]
+        self.assertEqual(progress["type"], "no_target")
+
+    def test_my_target_progress_with_a_target(self):
+        self._make_period([self.superuser], 6000)
+        chart = self._charts(scope="my")["Target Progress"]
+        self.assertEqual(chart["type"], "gauge")
+        # 3000 closed of a 6000 target
+        self.assertEqual(chart["data"]["data"], [50])
+
+    def test_my_target_progress_counts_only_my_target(self):
+        """A teammate's target and deals do not move my progress."""
+        self._make_period([self.superuser, self.rep], 6000)
+        data = self._charts(scope="my")["Target Progress"]["data"]
+        self.assertEqual(data["data"], [50])

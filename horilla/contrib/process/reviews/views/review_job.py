@@ -92,7 +92,7 @@ class ReviewJobListView(LoginRequiredMixin, HorillaListView):
     actions = [
         {
             "action": _("Review"),
-            "src": "assets/icons/task.svg",
+            "src": "assets/icons/review-action.svg",
             "img_class": "w-4 h-4",
             "attrs": """
                         hx-get="{get_review_url}"

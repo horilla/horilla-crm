@@ -29,4 +29,5 @@ class ApprovalsConfig(AppLauncher):
         "mixin_extensions",
         "view_extensions",
         "menu",
+        "dashboard",
     ]

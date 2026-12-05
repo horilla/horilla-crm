@@ -26,4 +26,5 @@ class ReviewProcessConfig(AppLauncher):
         "list_visibility",
         "menu",
         "view_extensions",
+        "dashboard",
     ]

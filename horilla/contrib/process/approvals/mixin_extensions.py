@@ -20,6 +20,33 @@ def _approval_models():
     return FEATURE_REGISTRY.get("approval_models", [])
 
 
+def exclude_pending_approval_records(queryset):
+    """
+    Hide records that have a pending or rejected approval.
+
+    Used by the module list views, and by the home dashboard so its counts match
+    what the lists show.
+    """
+    model = getattr(queryset, "model", None)
+    if not model or model._meta.app_label == "approvals":
+        return queryset
+    if model not in _approval_models():
+        return queryset
+    try:
+        content_type = HorillaContentType.objects.get_for_model(model)
+        pending_object_ids = list(
+            ApprovalInstance.objects.filter(
+                content_type=content_type,
+                status__in=["pending", "rejected"],
+                is_active=True,
+            ).values_list("object_id", flat=True)
+        )
+        pending_pks = [int(oid) for oid in pending_object_ids if str(oid).isdigit()]
+        return queryset.exclude(pk__in=pending_pks)
+    except Exception:
+        return queryset
+
+
 class ApprovalListVisibilityExtension(MixinExtension):
     """Exclude records under a pending/rejected approval from module list views."""
 
@@ -27,25 +54,7 @@ class ApprovalListVisibilityExtension(MixinExtension):
 
     def get_queryset(self, original, *args, **kwargs):
         """Return the list queryset with pending/rejected approval records excluded."""
-        queryset = original(*args, **kwargs)
-        model = getattr(self, "model", None)
-        if not model or model._meta.app_label == "approvals":
-            return queryset
-        if model not in _approval_models():
-            return queryset
-        try:
-            content_type = HorillaContentType.objects.get_for_model(model)
-            pending_object_ids = list(
-                ApprovalInstance.objects.filter(
-                    content_type=content_type,
-                    status__in=["pending", "rejected"],
-                    is_active=True,
-                ).values_list("object_id", flat=True)
-            )
-            pending_pks = [int(oid) for oid in pending_object_ids if str(oid).isdigit()]
-            return queryset.exclude(pk__in=pending_pks)
-        except Exception:
-            return queryset
+        return exclude_pending_approval_records(original(*args, **kwargs))
 
 
 class ApprovalDetailVisibilityExtension(MixinExtension):

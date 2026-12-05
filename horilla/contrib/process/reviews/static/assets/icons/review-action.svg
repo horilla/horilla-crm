@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 21 21">
+  <defs>
+    <style>
+      .cls-1 { fill: #191919; }
+    </style>
+  </defs>
+  <g>
+    <g id="Layer_1">
+      <!-- Filled speech bubble with a check cut out of it -->
+      <path class="cls-1" fill-rule="evenodd" d="M5,2.5H16A3,3,0,0,1,19,5.5V12A3,3,0,0,1,16,15H9.5L5.5,18.5V15H5A3,3,0,0,1,2,12V5.5A3,3,0,0,1,5,2.5ZM6.6,8.7L7.8,7.5L9.3,9L13.2,5.1L14.4,6.3L9.3,11.4Z"/>
+    </g>
+  </g>
+</svg>

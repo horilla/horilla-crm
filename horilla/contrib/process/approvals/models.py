@@ -303,7 +303,9 @@ class ApprovalInstance(HorillaCoreModel):
         max_length=64,
         help_text=_("Primary key of the target object, stored as string."),
     )
-    content_object = models.GenericForeignKey("content_type", "object_id")
+    content_object = models.GenericForeignKey(
+        "content_type", "object_id", verbose_name=_("Record")
+    )
 
     requested_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,

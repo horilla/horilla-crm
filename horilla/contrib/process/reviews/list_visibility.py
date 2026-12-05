@@ -11,8 +11,12 @@ from horilla.registry.feature import FEATURE_CONFIG, FEATURE_REGISTRY
 from .models import ReviewJob
 
 
-def _exclude_pending_review_records(queryset):
-    """Hide records from module list views while they are under pending review."""
+def exclude_pending_review_records(queryset):
+    """
+    Hide records from module list views while they are under pending review.
+
+    Shared with the home dashboard so its counts match what the lists show.
+    """
     model = getattr(queryset, "model", None)
     if model is None:
         return queryset
@@ -29,9 +33,10 @@ def _exclude_pending_review_records(queryset):
         status=ReviewJob.STATUS_PENDING,
         is_active=True,
     )
-    return queryset.annotate(_has_pending_review=Exists(pending_jobs)).filter(
-        _has_pending_review=False
-    )
+    return queryset.filter(~Exists(pending_jobs))
+
+
+_exclude_pending_review_records = exclude_pending_review_records
 
 
 class ReviewListVisibilityExtension(MixinExtension):

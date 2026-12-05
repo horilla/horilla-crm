@@ -2,16 +2,16 @@
 <div id="onboarding"{% if onboarding and not onboarding_hidden %} class="mb-4"{% endif %}>
 {% if onboarding %}
     {% if not onboarding_hidden %}
-        <section class="bg-white rounded-md border border-primary-300 p-6 flex flex-col gap-6" aria-label="{% trans 'Get started' %}">
+        <section class="bg-white rounded-xl shadow-sm p-6 flex flex-col gap-6" aria-label="{% trans 'Get started' %}">
 
             <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <div class="w-11 h-11 rounded-lg bg-primary-600 text-white flex items-center justify-center flex-shrink-0">
+                <div class="w-12 h-12 rounded-full bg-primary-600 text-white flex items-center justify-center flex-shrink-0">
                     <i class="fa-solid fa-bolt text-lg" aria-hidden="true"></i>
                 </div>
                 <div class="flex-1 min-w-0">
                     <h2 class="m-0 text-xl font-bold text-color-600">{% blocktrans with company=onboarding.company_name %}Get started with {{ company }}{% endblocktrans %}</h2>
                     <p class="mt-0.5 text-sm text-gray-500">
-                        {% blocktrans with done=onboarding.done_count total=onboarding.total %}{{ done }} of {{ total }} steps done{% endblocktrans %}
+                        {% blocktrans %}The setup steps are company wise, progress is tracked separately for each company.{% endblocktrans %}
                     </p>
                 </div>
                 <div class="flex items-center gap-3">
@@ -64,8 +64,8 @@
 
             {% if onboarding.next_step %}
                 {% url 'dashboard:onboarding_skip' onboarding.next_step.key as skip_url %}
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 rounded-md bg-primary-100 border border-primary-300">
-                <div class="w-12 h-12 rounded-md bg-white text-primary-600 border border-primary-300 flex items-center justify-center flex-shrink-0">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4 rounded-xl bg-primary-100">
+                <div class="w-12 h-12 rounded-full bg-white text-primary-600 flex items-center justify-center flex-shrink-0">
                     <i class="fa-solid {{ onboarding.next_step.icon }} text-lg" aria-hidden="true"></i>
                 </div>
                 <div class="flex-1 min-w-[220px]">

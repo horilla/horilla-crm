@@ -3,13 +3,13 @@
 # Standard library imports
 import json
 import logging
-import re
 
 # Third-party imports (Django)
 from django.contrib import messages
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
+from horilla.contrib.utils.middlewares import get_active_company
 from horilla.shortcuts import redirect
 from horilla.utils.date_ranges import get_date_range_choices
 from horilla.utils.translation import gettext_lazy as _
@@ -20,6 +20,14 @@ from ..get_started import get_onboarding_context
 
 # Local imports
 from ..models import Dashboard, DefaultHomeLayoutOrder
+from ..scopes import (
+    SCOPE_ADMIN,
+    SCOPE_ICONS,
+    SCOPE_LABELS,
+    get_dashboard_scopes,
+    get_scope_choices,
+    resolve_dashboard_scope,
+)
 from ..utils import (
     DefaultDashboardGenerator,
     get_date_range_context,
@@ -30,51 +38,41 @@ from ..views import DashboardDetailView
 logger = logging.getLogger(__name__)
 
 
-def _get_default_home_previous_order(user):
-    """Return the user's last saved default home layout order, or None if none saved."""
+def _get_default_home_previous_order(user, scope):
+    """Return the user's last saved layout of one home dashboard, or None if none saved."""
 
     layout = DefaultHomeLayoutOrder.objects.filter(
-        user=user, dashboard__isnull=True
+        user=user, dashboard__isnull=True, scope=scope
     ).first()
     if layout and isinstance(layout.order, dict):
         return layout.order
     return None
 
 
-def _build_default_home_order(n_kpi, n_chart, n_table):
-    """Return the template default order: KPIs by index, then two charts per table."""
-
-    kpi = [f"default-kpi-{i}" for i in range(n_kpi)]
-    blocks = []
-    ci, ti = 0, 0
-    while ci < n_chart or ti < n_table:
-        for _unused in range(2):
-            if ci < n_chart:
-                blocks.append(f"default-chart-{ci}")
-                ci += 1
-        if ti < n_table:
-            blocks.append(f"default-table-{ti}")
-            ti += 1
-    return {"kpi": kpi, "chartsAndTables": blocks}
-
-
-def _get_valid_default_home_layout_ids(user, date_range=None):
-    """Return (valid_kpi_ids, valid_block_ids, default_order) from generator counts only."""
-
-    user_company = getattr(user, "company", None)
-    generator = DefaultDashboardGenerator(user, user_company, date_range=date_range)
-    n_kpi = len(generator.generate_kpi_data())
-    n_chart = len(generator.generate_chart_data())
-    n_table = len(generator.generate_table_data())
-    valid_kpi_ids = {f"default-kpi-{i}" for i in range(n_kpi)}
-    valid_block_ids = {f"default-chart-{i}" for i in range(n_chart)} | {
-        f"default-table-{i}" for i in range(n_table)
+def _card_groups_layout(card_groups):
+    """``{"kpis": [component key, ...], "cards": [...]}`` of the built card groups."""
+    return {
+        group["id"]: [card["key"] for card in group["cards"]] for group in card_groups
     }
-    return (
-        valid_kpi_ids,
-        valid_block_ids,
-        _build_default_home_order(n_kpi, n_chart, n_table),
+
+
+def _apply_saved_order(card_groups, saved):
+    """Put each card group's cards in the user's saved order; unknown keys are ignored, new ones go last."""
+    for group in card_groups:
+        wanted = saved.get(group["id"])
+        if isinstance(wanted, list):
+            position = {key: i for i, key in enumerate(wanted)}
+            group["cards"].sort(key=lambda c: position.get(c["key"], len(position)))
+    return card_groups
+
+
+def _get_default_home_layout(user, scope, date_range=None):
+    """The default order of one home dashboard, as ``_card_groups_layout`` gives it."""
+
+    generator = DefaultDashboardGenerator(
+        user, get_active_company(), date_range=date_range, scope=scope
     )
+    return _card_groups_layout(generator.build_home_card_groups())
 
 
 class HomePageView(LoginRequiredMixin, TemplateView):
@@ -133,25 +131,25 @@ class HomePageView(LoginRequiredMixin, TemplateView):
         """Generate context data for a dynamic default dashboard."""
         context = super().get_context_data()
 
-        user_company = getattr(self.request.user, "company", None)
         date_range, date_from, date_to, date_range_base_url = get_date_range_context(
             self.request
         )
 
+        scopes = get_dashboard_scopes(self.request.user)
+        scope, denied = resolve_dashboard_scope(self.request, scopes)
+        if denied:
+            messages.error(self.request, _("You don't have access to that dashboard."))
+
         generator = DefaultDashboardGenerator(
             self.request.user,
-            user_company,
+            get_active_company(self.request),
             date_range=date_range,
             date_from=date_from,
             date_to=date_to,
+            scope=scope,
         )
 
-        kpi_data = generator.generate_kpi_data()
-        for id, data in enumerate(kpi_data):
-            data["order"] = id
-
-        chart_data = generator.generate_chart_data()
-        table_data = generator.generate_table_data()
+        card_groups = generator.build_home_card_groups()
 
         user_dashboards = []
         try:
@@ -161,100 +159,29 @@ class HomePageView(LoginRequiredMixin, TemplateView):
         except ImportError:
             pass
 
-        default_home_order = {}
         user_has_custom_default_home_layout = False
-        try:
-            layout_order = DefaultHomeLayoutOrder.objects.filter(
-                user=self.request.user, dashboard__isnull=True
-            ).first()
-            if layout_order and isinstance(layout_order.order, dict):
-                default_home_order = layout_order.order
-                template_default_order = _build_default_home_order(
-                    len(kpi_data), len(chart_data or []), len(table_data or [])
-                )
-                user_has_custom_default_home_layout = (
-                    default_home_order != template_default_order
-                )
-        except Exception:
-            pass
-
-        default_home_blocks = []
-        chart_list = list(enumerate(chart_data)) if chart_data else []
-        table_list = list(enumerate(table_data)) if table_data else []
-        ci, ti = 0, 0
-        while ci < len(chart_list) or ti < len(table_list):
-            for _unused in range(2):
-                if ci < len(chart_list):
-                    idx, ch = chart_list[ci]
-                    default_home_blocks.append(
-                        {
-                            "type": "chart",
-                            "chart_index": idx,
-                            "data": ch,
-                        }
-                    )
-                    ci += 1
-            if ti < len(table_list):
-                idx, tb = table_list[ti]
-                default_home_blocks.append(
-                    {
-                        "type": "table",
-                        "table_index": idx,
-                        "data": tb,
-                    }
-                )
-                ti += 1
-
-        if default_home_order:
-            kpi_order = default_home_order.get("kpi", [])
-            charts_tables_order = default_home_order.get("chartsAndTables", [])
-
-            try:
-                if kpi_order and kpi_data:
-                    kpi_dict = {f"default-kpi-{kpi['order']}": kpi for kpi in kpi_data}
-                    kpi_data = [kpi_dict[key] for key in kpi_order if key in kpi_dict]
-
-                # Reorder charts and tables
-                if charts_tables_order and default_home_blocks:
-                    blocks_dict = {}
-                    for block in default_home_blocks:
-                        if block["type"] == "chart":
-                            key = f"default-chart-{block['chart_index']}"
-                        else:
-                            key = f"default-table-{block['table_index']}"
-                        blocks_dict[key] = block
-
-                    default_home_blocks = [
-                        blocks_dict[key]
-                        for key in charts_tables_order
-                        if key in blocks_dict
-                    ]
-            except TypeError:
-                logger.warning(
-                    "Invalid default home layout order for user %s (unhashable type). Resetting.",
-                    self.request.user,
-                )
-                DefaultHomeLayoutOrder.objects.filter(
-                    user=self.request.user, dashboard__isnull=True
-                ).delete()
-                user_has_custom_default_home_layout = False
-                messages.error(
-                    self.request,
-                    _(
-                        "Your saved layout order was invalid and has been reset. "
-                        "Please reorder the dashboard again if needed."
-                    ),
-                )
-                default_home_order = {}
+        saved = _get_default_home_previous_order(self.request.user, scope)
+        if saved:
+            default_layout = _card_groups_layout(card_groups)
+            card_groups = _apply_saved_order(card_groups, saved)
+            user_has_custom_default_home_layout = (
+                _card_groups_layout(card_groups) != default_layout
+            )
 
         context.update(
             {
                 "is_default_home": True,
                 "is_dynamic_dashboard": True,
-                "kpi_data": kpi_data,
-                "chart_data": chart_data,
-                "table_data": table_data,
-                "default_home_blocks": default_home_blocks,
+                "home_card_groups": card_groups,
+                "has_home_content": bool(card_groups),
+                "dashboard_scope": scope,
+                "dashboard_scope_label": SCOPE_LABELS[scope],
+                "dashboard_scope_icon": SCOPE_ICONS[scope],
+                "dashboard_scope_choices": (
+                    get_scope_choices(self.request, scopes, scope)
+                    if len(scopes) > 1
+                    else []
+                ),
                 "user_dashboards": user_dashboards,
                 "has_dashboards": bool(user_dashboards),
                 "show_create_dashboard_prompt": True,
@@ -264,11 +191,13 @@ class HomePageView(LoginRequiredMixin, TemplateView):
                 "date_range_base_url": date_range_base_url,
                 "date_from": date_from,
                 "date_to": date_to,
-                "default_home_layout_order": default_home_order,
                 "user_has_custom_default_home_layout": user_has_custom_default_home_layout,
             }
         )
-        context.update(get_onboarding_context(self.request))
+        # The setup guide is for the superuser, on the Admin Dashboard only
+        # (``build_onboarding`` itself returns nothing for anyone who is not one).
+        if scope == SCOPE_ADMIN:
+            context.update(get_onboarding_context(self.request))
 
         return context
 
@@ -280,7 +209,7 @@ class HomePageView(LoginRequiredMixin, TemplateView):
 
 
 class SaveDefaultHomeLayoutOrderView(LoginRequiredMixin, View):
-    """Save default home page layout order (KPIs, charts, tables) for the current user."""
+    """Save the layout of one home dashboard (admin, manager or my) for the current user."""
 
     def _error_response(self, request, message, previous_order):
         messages.error(request, message)
@@ -293,9 +222,7 @@ class SaveDefaultHomeLayoutOrderView(LoginRequiredMixin, View):
         )
 
     def post(self, request, *args, **kwargs):
-        """Validate and save default home KPI/charts order; return JSON success or error."""
-        previous_order = _get_default_home_previous_order(request.user)
-
+        """Validate and save one dashboard's card order; return JSON success or error."""
         try:
             # ---- Parse request body ----
             if request.content_type and "application/json" in request.content_type:
@@ -303,112 +230,56 @@ class SaveDefaultHomeLayoutOrderView(LoginRequiredMixin, View):
             else:
                 body = request.POST.dict()
 
-            order_data = body.get("order")
-            if not isinstance(order_data, dict):
-                order_data = {}
-
-            # ---- Required keys validation ----
-            if "kpi" not in order_data:
+            scope = body.get("scope")
+            if scope not in get_dashboard_scopes(request.user):
                 return self._error_response(
-                    request, _("KPI data is missing in the request"), previous_order
+                    request, _("You don't have access to that dashboard."), None
                 )
+            previous_order = _get_default_home_previous_order(request.user, scope)
 
-            if "chartsAndTables" not in order_data:
+            card_groups = body.get("order")
+            if not isinstance(card_groups, dict) or not card_groups:
                 return self._error_response(
-                    request,
-                    _("Charts and tables data is missing in the request"),
-                    previous_order,
+                    request, _("The layout is missing in the request"), previous_order
                 )
-
-            kpi = order_data.get("kpi")
-            charts_and_tables = order_data.get("chartsAndTables")
-
-            # ---- Type validation ----
-            if not isinstance(kpi, list):
-                return self._error_response(
-                    request,
-                    _("KPI data is invalid. Expected a list"),
-                    previous_order,
-                )
-
-            if not isinstance(charts_and_tables, list):
-                return self._error_response(
-                    request,
-                    _("Charts and tables data is invalid. Expected a list"),
-                    previous_order,
-                )
-
-            # ---- Empty validation ----
-            if not kpi:
-                return self._error_response(
-                    request, _("KPI order is empty."), previous_order
-                )
-
-            if not charts_and_tables:
-                return self._error_response(
-                    request,
-                    _("Charts and tables order cannot be empty."),
-                    previous_order,
-                )
-
-            kpi_pattern = re.compile(r"^default-kpi-\d+$")
-            if not all(isinstance(i, str) and kpi_pattern.match(i) for i in kpi):
-                return self._error_response(
-                    request, _("Invalid KPI id in order."), previous_order
-                )
-
-            block_pattern = re.compile(r"^default-(?:chart|table)-\d+$")
             if not all(
-                isinstance(i, str) and block_pattern.match(i) for i in charts_and_tables
+                isinstance(keys, list) and all(isinstance(key, str) for key in keys)
+                for keys in card_groups.values()
             ):
                 return self._error_response(
-                    request,
-                    _("Invalid chart or table id in order."),
-                    previous_order,
+                    request, _("The layout is invalid."), previous_order
                 )
 
             date_range = body.get("date_range") or request.GET.get("date_range")
             if date_range == "all":
                 date_range = None
-            valid_kpi_ids, valid_block_ids, default_order = (
-                _get_valid_default_home_layout_ids(request.user, date_range=date_range)
+            default_layout = _get_default_home_layout(
+                request.user, scope, date_range=date_range
             )
-            kpi_set = set(kpi)
-            if kpi_set != valid_kpi_ids or len(kpi) != len(valid_kpi_ids):
-                return self._error_response(
-                    request,
-                    _(
-                        "Invalid KPI order: IDs must match the current default home KPIs."
-                    ),
-                    previous_order,
-                )
-            charts_tables_set = set(charts_and_tables)
-            if charts_tables_set != valid_block_ids or len(charts_and_tables) != len(
-                valid_block_ids
+            # A card can be moved inside its card group, not out of it or removed.
+            if set(card_groups) != set(default_layout) or any(
+                sorted(card_groups[group_id]) != sorted(default_layout[group_id])
+                for group_id in default_layout
             ):
                 return self._error_response(
                     request,
                     _(
-                        "Invalid charts/tables order: IDs must match the current default home charts and tables."
+                        "Invalid layout: the components must match the ones on the dashboard."
                     ),
                     previous_order,
                 )
 
-            order = {
-                "kpi": kpi,
-                "chartsAndTables": charts_and_tables,
-            }
-
-            is_custom_layout = order != default_order
+            is_custom_layout = card_groups != default_layout
             if not is_custom_layout:
                 DefaultHomeLayoutOrder.objects.filter(
-                    user=request.user, dashboard__isnull=True
+                    user=request.user, dashboard__isnull=True, scope=scope
                 ).delete()
             else:
                 DefaultHomeLayoutOrder.objects.update_or_create(
                     user=request.user,
                     dashboard=None,
-                    defaults={"order": order},
+                    scope=scope,
+                    defaults={"order": card_groups},
                 )
 
             messages.success(request, _("Layout order saved successfully"))
@@ -422,19 +293,26 @@ class SaveDefaultHomeLayoutOrderView(LoginRequiredMixin, View):
 
         except Exception as e:
             messages.error(request, e)
-            return JsonResponse(
-                {"success": False, "message": str(e), "order": previous_order}
-            )
+            return JsonResponse({"success": False, "message": str(e)})
 
 
 class ResetDefaultHomeLayoutOrderView(LoginRequiredMixin, View):
-    """Remove the current user's saved default home layout order and revert to template default."""
+    """Remove the current user's saved layout of one home dashboard and revert to its default."""
 
     def post(self, request, *args, **kwargs):
-        """Delete user's default home layout order and return JSON response."""
+        """Delete the user's layout order of one home dashboard and return a JSON response."""
         try:
+            scope = request.POST.get("scope") or request.GET.get("scope")
+            if scope not in get_dashboard_scopes(request.user):
+                messages.error(request, _("You don't have access to that dashboard."))
+                return JsonResponse(
+                    {
+                        "success": False,
+                        "message": _("You don't have access to that dashboard."),
+                    }
+                )
             DefaultHomeLayoutOrder.objects.filter(
-                user=request.user, dashboard__isnull=True
+                user=request.user, dashboard__isnull=True, scope=scope
             ).delete()
             messages.success(self.request, _("Layout reset to default."))
             return JsonResponse(

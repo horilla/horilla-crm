@@ -74,9 +74,18 @@ class DashboardHomeTour(Tour):
             side="bottom",
         ),
         Step(
+            title=_("Dashboard"),
+            body=_(
+                "Switch between your dashboards here: the company or your team, "
+                "and your own."
+            ),
+            target="#scopeSwitchContainer",
+            side="bottom",
+        ),
+        Step(
             title=_("Key Numbers"),
             body=_("Your most important figures, as cards."),
-            target="#default-home-kpis, #reorderable-kpis",
+            target="#default-home-view .default-home-card-group .default-home-card, #reorderable-kpis",
             side="bottom",
         ),
         Step(
@@ -86,7 +95,7 @@ class DashboardHomeTour(Tour):
                 "part of the numbers above."
             ),
             target=(
-                "#default-home-charts-and-tables .chart-container, "
+                "#default-home-view .chart-container, "
                 "#reorderable-components .dashboard-component-card"
             ),
             side="top",
@@ -97,7 +106,7 @@ class DashboardHomeTour(Tour):
                 "Lists of records you can scroll through and open without "
                 "leaving the page."
             ),
-            target="#default-home-charts-and-tables .table-container",
+            target="#default-home-view .table-container",
             side="left",
         ),
         Step(

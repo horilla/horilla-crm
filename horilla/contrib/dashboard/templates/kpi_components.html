@@ -16,7 +16,7 @@
 
     {% if not is_home_view %}
         {% if can_change_dashboard or can_change_own_dashboard and instance.dashboard_owner == request.user or can_delete_dashboard or can_delete_own_dashboard and instance.dashboard_owner == request.user %}
-            <div class="absolute top-4 end-4 z-[5]">
+            <div class="component-actions absolute top-4 end-4 z-[5]">
                 <div class="relative dropdown-wrapper">
                     <button
                         id="dropdownbtn-{{ component_id }}"

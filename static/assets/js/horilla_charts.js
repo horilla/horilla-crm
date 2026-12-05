@@ -165,6 +165,14 @@ var EChartsConfig = {
                 return this.getLineChartOption(labels, data, chartColors, labelField, urls);
             case 'funnel':
                 return this.getFunnelChartOption(labels, data, chartColors, labelField, urls);
+            case 'gauge':
+                return this.getGaugeChartOption(labels, data, chartColors, labelField, urls);
+            case 'clustered_column':
+                return this.getClusteredColumnChartOption(stackedData, chartColors);
+            case 'multi_line':
+                return this.getMultiLineChartOption(stackedData, chartColors);
+            case 'stacked_target':
+                return this.getStackedTargetChartOption(stackedData, chartColors);
             case 'scatter':
                 return this.getScatterChartOption(labels, data, chartColors, labelField, urls);
             case 'treemap':
@@ -549,10 +557,269 @@ var EChartsConfig = {
         };
     },
 
+    /**
+     * The three forecast-vs-target charts share one data shape, ``stackedData``:
+     *   { categories: [...], series: [{name, data, color?, dashed?}], target?, targetLabel? }
+     * A point of ``data`` is a number, ``null`` (nothing drawn) or ``{value, url}``;
+     * a url of "#" means the point is not clickable.
+     */
+    _formatAmount: function(value) {
+        if (value === null || value === undefined || value === '') return '';
+        return Number(value).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    },
+
+    // Round a number up to 1, 2, 2.5, 5 or 10 times a power of ten (1,980,000 -> 2,000,000)
+    _niceCeil: function(value) {
+        if (!(value > 0)) return 1;
+        var power = Math.pow(10, Math.floor(Math.log(value) / Math.LN10));
+        var ratio = value / power;
+        var step = ratio <= 1 ? 1 : ratio <= 2 ? 2 : ratio <= 2.5 ? 2.5 : ratio <= 5 ? 5 : 10;
+        return step * power;
+    },
+
+    _pointValue: function(point) {
+        return point !== null && typeof point === 'object' ? point.value : point;
+    },
+
+    // Tooltip listing every series at one category (axis tooltip).
+    _forecastAxisTooltip: function() {
+        var self = this;
+        return function(params) {
+            var rows = Array.isArray(params) ? params : [params];
+            if (!rows.length) return '';
+            var html = '<strong>' + self.escapeHtml(rows[0].axisValueLabel || rows[0].name) + '</strong>';
+            rows.forEach(function(row) {
+                var value = self._pointValue(row.data);
+                if (value === null || value === undefined) return;
+                html += '<br/>' + row.marker + ' ' + self.escapeHtml(row.seriesName) + ': ' +
+                    self.escapeHtml(self._formatAmount(value));
+            });
+            return html;
+        };
+    },
+
+    // Clustered column: one group of bars per category (e.g. target next to achieved, per owner)
+    getClusteredColumnChartOption: function(stackedData, colors) {
+        var palette = this.defaultColors;
+        var categories = (stackedData && stackedData.categories) || [];
+        var series = ((stackedData && stackedData.series) || []).map(function(item, index) {
+            return {
+                name: item.name,
+                type: 'bar',
+                data: item.data,
+                barMaxWidth: 34,
+                itemStyle: {
+                    color: item.color || palette[index % palette.length],
+                    borderRadius: [4, 4, 0, 0]
+                },
+                emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0, 0, 0, 0.35)' } }
+            };
+        });
+
+        return {
+            ...this.getAnimationConfig(),
+            tooltip: {
+                trigger: 'axis',
+                axisPointer: { type: 'shadow' },
+                formatter: this._forecastAxisTooltip()
+            },
+            legend: { ...this.getLegendConfig(), show: true, type: 'scroll' },
+            grid: this.getGridConfig(),
+            xAxis: {
+                type: 'category',
+                data: categories,
+                axisLabel: {
+                    ...this.getAxisLabelStyle(),
+                    interval: 0,
+                    rotate: categories.length > 3 && categories.some(function(c) { return String(c).length > 8; }) ? 30 : 0
+                },
+                axisTick: { show: false },
+                axisLine: this.getAxisLineStyle()
+            },
+            yAxis: {
+                type: 'value',
+                axisLabel: this.getValueAxisLabelStyle(),
+                axisLine: this.getAxisLineStyle(),
+                splitLine: this.getSplitLineStyle()
+            },
+            color: palette,
+            series: series
+        };
+    },
+
+    // Several lines over the same categories (e.g. achieved so far against a target line)
+    getMultiLineChartOption: function(stackedData, colors) {
+        var palette = this.defaultColors;
+        var categories = (stackedData && stackedData.categories) || [];
+        var series = ((stackedData && stackedData.series) || []).map(function(item, index) {
+            var color = item.color || palette[index % palette.length];
+            var line = {
+                name: item.name,
+                type: 'line',
+                data: item.data,
+                connectNulls: false,
+                smooth: false,
+                symbol: item.dashed ? 'none' : 'circle',
+                symbolSize: 7,
+                lineStyle: { width: item.dashed ? 2 : 3, color: color, type: item.dashed ? 'dashed' : 'solid' },
+                itemStyle: { color: color }
+            };
+            if (!item.dashed) line.areaStyle = { color: color, opacity: 0.1 };
+            return line;
+        });
+
+        return {
+            ...this.getAnimationConfig(),
+            tooltip: { trigger: 'axis', formatter: this._forecastAxisTooltip() },
+            legend: { ...this.getLegendConfig(), show: true, type: 'scroll' },
+            grid: this.getGridConfig(),
+            xAxis: {
+                type: 'category',
+                data: categories,
+                boundaryGap: false,
+                axisLabel: {
+                    ...this.getAxisLabelStyle(),
+                    rotate: categories.some(function(c) { return String(c).length > 8; }) ? 30 : 0
+                },
+                axisLine: this.getAxisLineStyle()
+            },
+            yAxis: {
+                type: 'value',
+                axisLabel: this.getValueAxisLabelStyle(),
+                axisLine: this.getAxisLineStyle(),
+                splitLine: this.getSplitLineStyle()
+            },
+            color: palette,
+            series: series
+        };
+    },
+
+    // Stacked column with a dashed line at ``stackedData.target`` (forecast coverage)
+    getStackedTargetChartOption: function(stackedData, colors) {
+        var self = this;
+        var palette = this.defaultColors;
+        var categories = (stackedData && stackedData.categories) || [];
+        var target = Number((stackedData && stackedData.target) || 0);
+        var targetLabel = (stackedData && stackedData.targetLabel) || 'Target';
+        var items = (stackedData && stackedData.series) || [];
+        var series = items.map(function(item, index) {
+            var entry = {
+                name: item.name,
+                type: 'bar',
+                stack: 'total',
+                data: item.data,
+                barWidth: '45%',
+                barMaxWidth: 110,
+                itemStyle: { color: item.color || palette[index % palette.length] },
+                emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0, 0, 0, 0.35)' } }
+            };
+            if (index === items.length - 1 && target > 0) {
+                entry.markLine = {
+                    silent: true,
+                    symbol: 'none',
+                    lineStyle: { type: 'dashed', width: 2, color: '#ef4444' },
+                    label: {
+                        position: 'insideEndTop',
+                        color: '#ef4444',
+                        fontSize: 11,
+                        formatter: targetLabel + ': ' + self._formatAmount(target)
+                    },
+                    data: [{ yAxis: target }]
+                };
+            }
+            return entry;
+        });
+
+        return {
+            ...this.getAnimationConfig(),
+            tooltip: {
+                trigger: 'item',
+                formatter: function(param) {
+                    var value = self._pointValue(param.data);
+                    var text = '<strong>' + self.escapeHtml(param.name) + '</strong><br/>' + param.marker + ' ' +
+                        self.escapeHtml(param.seriesName) + ': ' + self.escapeHtml(self._formatAmount(value));
+                    if (target > 0) {
+                        text += ' (' + Math.round(Number(value || 0) / target * 100) + '% of target)';
+                    }
+                    return text;
+                }
+            },
+            legend: { ...this.getLegendConfig(), show: true, type: 'scroll' },
+            grid: this.getGridConfig(),
+            xAxis: {
+                type: 'category',
+                data: categories,
+                axisLabel: this.getAxisLabelStyle(),
+                axisTick: { show: false },
+                axisLine: this.getAxisLineStyle()
+            },
+            yAxis: {
+                type: 'value',
+                // leave room above the bars so the target line is never on the edge,
+                // ending on a round number so the top tick does not crowd the next one
+                max: function(range) { return self._niceCeil(Math.max(range.max, target) * 1.05); },
+                axisLabel: this.getValueAxisLabelStyle(),
+                axisLine: this.getAxisLineStyle(),
+                splitLine: this.getSplitLineStyle()
+            },
+            color: palette,
+            series: series
+        };
+    },
+
     // Funnel Chart Configuration
+    /**
+     * One percentage on a dial (e.g. closed revenue against a target).
+     * data[0] is the percent (may pass 100, the dial stops at 100), labels[0] the
+     * caption under the number.
+     */
+    getGaugeChartOption: function(labels, data, colors, labelField, urls) {
+        var percent = Number((data && data[0]) || 0);
+        return {
+            series: [{
+                type: 'gauge',
+                startAngle: 200,
+                endAngle: -20,
+                min: 0,
+                max: 100,
+                splitNumber: 4,
+                radius: '72%',
+                center: ['50%', '58%'],
+                pointer: { show: false },
+                anchor: { show: false },
+                progress: {
+                    show: true,
+                    roundCap: true,
+                    width: 16,
+                    itemStyle: { color: percent >= 100 ? '#16a34a' : colors[0] }
+                },
+                axisLine: { roundCap: true, lineStyle: { width: 16, color: [[1, '#eceff3']] } },
+                axisTick: { show: false },
+                splitLine: { show: false },
+                // Scale outside the arc; the target text goes below the dial
+                axisLabel: { distance: -36, color: '#9ca3af', fontSize: 10, formatter: function(v) { return v + '%'; } },
+                title: { offsetCenter: [0, '78%'], fontSize: 12, color: '#6b7280' },
+                detail: {
+                    offsetCenter: [0, '-4%'],
+                    fontSize: 34,
+                    fontWeight: 700,
+                    color: '#111827',
+                    formatter: function() { return percent + '%'; }
+                },
+                data: [{ value: Math.min(percent, 100), name: (labels && labels[0]) || '' }]
+            }]
+        };
+    },
+
     getFunnelChartOption: function(labels, data, colors, labelField, urls) {
         var funnelData = this._mapPieData(labels, data, urls);
         var self = this;
+        var maxValue = Math.max.apply(null, data.concat([0]));
+        var minSize = 0.25;
+        // Share of the funnel width a stage takes (same rule the series uses to draw it)
+        var sizeAt = function(index) {
+            return minSize + (1 - minSize) * (maxValue ? (data[index] || 0) / maxValue : 0);
+        };
 
         return {
             ...this.getAnimationConfig(),
@@ -579,9 +846,20 @@ var EChartsConfig = {
                 maxSize: '100%',
                 sort: 'none',
                 gap: 2,
+                // A stage name longer than its (narrow) stage is cut with "…" so it stays
+                // inside; the tooltip still shows the full name.
+                labelLayout: function(params) {
+                    var i = params.dataIndex;
+                    var current = sizeAt(i);
+                    var next = i < data.length - 1 ? sizeAt(i + 1) : current;
+                    var share = current ? (current + next) / 2 / current : 1;
+                    return { width: Math.max(params.rect.width * share - 6, 24) };
+                },
                 label: {
                     show: true,
                     position: 'inside',
+                    overflow: 'truncate',
+                    ellipsis: '\u2026',
                     fontSize: 11,
                     fontFamily: this.commonStyles.fontFamily,
                     color: this.getTextColor()

@@ -36,6 +36,8 @@
       $("#addComponentBtn").addClass("hidden");
       $view.addClass("edit-mode");
       $view.find(".edit-drag-handle").removeClass("hidden");
+      // The drag handle takes the corner the component's 3-dot menu sits in
+      $view.find(".component-actions").addClass("hidden");
       initDragSortables();
     } else {
       $("#editLayoutBtn").removeClass("hidden");
@@ -43,6 +45,7 @@
       $("#addComponentBtn").removeClass("hidden");
       $view.removeClass("edit-mode");
       $view.find(".edit-drag-handle").addClass("hidden");
+      $view.find(".component-actions").removeClass("hidden");
       destroyDragSortables();
     }
   }

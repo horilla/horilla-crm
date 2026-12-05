@@ -32,12 +32,9 @@
                         hx-select="{{ hx_target }}"
                         hx-swap="outerHTML"
                     {% endif %}
-                    class="flex items-center justify-between px-3 py-2 text-gray-700 hover:bg-gray-100 {% if not date_range %}bg-primary-100 text-gray-900{% endif %}"
+                    class="flex items-center justify-between px-3 py-2 text-gray-700 hover:!bg-primary-300 hover:text-primary-600 {% if not date_range %}bg-primary-300 !text-primary-600{% endif %}"
                 >
                     <span>{% trans "All Time" %}</span>
-                    {% if not date_range %}
-                        <i class="fa-solid fa-check text-primary-600 text-xs ms-3"></i>
-                    {% endif %}
                 </a>
             </li>
             {% for value, label in date_range_choices %}
@@ -50,22 +47,16 @@
                             hx-select="{{ hx_target }}"
                             hx-swap="outerHTML"
                         {% endif %}
-                        class="flex items-center justify-between px-3 py-2 text-gray-700 hover:bg-gray-100 {% if date_range|stringformat:'s' == value %}bg-primary-100 text-gray-900{% endif %}"
+                        class="flex items-center justify-between px-3 py-2 text-gray-700 hover:!bg-primary-300 hover:text-primary-600 {% if date_range|stringformat:'s' == value %}bg-primary-300 !text-primary-600{% endif %}"
                     >
                         <span>{{ label }}</span>
-                        {% if date_range|stringformat:'s' == value %}
-                            <i class="fa-solid fa-check text-primary-600 text-xs ms-3"></i>
-                        {% endif %}
                     </a>
                 </li>
             {% endfor %}
             <li class="border-t border-primary-100 mt-1 pt-1">
                 <details class="group custom-date-details relative">
-                    <summary class="flex items-center justify-between px-3 py-2 text-gray-700 hover:bg-[#f3f4f6] hover:text-primary-600 cursor-pointer list-none rounded {% if date_range == 'custom' %}bg-primary-100 text-gray-900{% endif %} [&::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between px-3 py-2 text-gray-700 hover:!bg-primary-300 hover:text-primary-600 cursor-pointer list-none rounded {% if date_range == 'custom' %}bg-primary-300 !text-primary-600{% endif %} [&::-webkit-details-marker]:hidden">
                         <span>{% trans "Custom Range" %}</span>
-                        {% if date_range == "custom" %}
-                            <i class="fa-solid fa-check text-primary-600 text-xs ms-3"></i>
-                        {% endif %}
                     </summary>
 
                     <div class="absolute {% if popup_side == 'left' %}end-full me-1{% else %}start-full ms-1{% endif %} -top-20 min-w-[220px] bg-white rounded-md border border-primary-300 p-3 z-10">

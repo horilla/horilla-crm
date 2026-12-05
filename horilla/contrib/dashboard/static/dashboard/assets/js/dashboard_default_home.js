@@ -2,10 +2,12 @@
  * Default home dashboard: chart rendering and layout (reorder) editing.
  *
  * Loaded by home/home.html when is_default_home is true. The script tag
- * carries the endpoints and CSRF token:
- *   data-save-url, data-reset-url, data-csrf-token
+ * carries the endpoints, the CSRF token and the dashboard being shown:
+ *   data-save-url, data-reset-url, data-csrf-token, data-scope
  * Chart data comes from sibling elements with class "js-default-chart-data"
- * (data-chart-index, data-chart-type) wrapping a json_script block.
+ * (data-chart-key, data-chart-type) wrapping a json_script block.
+ * Cards are reordered inside their card group (".default-home-card-group"), never
+ * between card groups. The layout is saved as {kpis: [card key, ...], cards: [card key, ...]}.
  * Re-runs on every HTMX swap of the home view, like the inline script it
  * replaces.
  */
@@ -15,6 +17,7 @@
   var DEFAULT_HOME_SAVE_URL = dataset.saveUrl || "";
   var DEFAULT_HOME_RESET_URL = dataset.resetUrl || "";
   var DEFAULT_HOME_CSRF_TOKEN = dataset.csrfToken || "";
+  var DEFAULT_HOME_SCOPE = dataset.scope || "";
 
   function initializeCharts() {
     document.querySelectorAll(".js-default-chart-data").forEach(function (holder) {
@@ -27,17 +30,17 @@
         return;
       }
       initializeDefaultChart(
-        parseInt(holder.dataset.chartIndex, 10),
+        holder.dataset.chartKey,
         chartData,
         holder.dataset.chartType
       );
     });
   }
 
-  function initializeDefaultChart(chartIndex, chartData, chartType) {
-    const chartDom = document.getElementById('default-chart-' + chartIndex);
+  function initializeDefaultChart(chartKey, chartData, chartType) {
+    const chartDom = document.getElementById('default-chart-' + chartKey);
     if (chartDom && typeof echarts !== 'undefined' && typeof EChartsConfig !== 'undefined') {
-      var key = 'default-chart-' + chartIndex;
+      var key = 'default-chart-' + chartKey;
       if (window.chartInstances && window.chartInstances[key] && window.chartInstances[key].instance) {
         try { window.chartInstances[key].instance.dispose(); } catch (e) {}
       }
@@ -76,25 +79,31 @@
 
   initializeCharts();
 
-  var sortableKpis = null, sortableChartsAndTables = null, defaultHomeEditMode = false;
+  var groupSortables = [], defaultHomeEditMode = false;
+
+  function cardGroupGrids() {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('.default-home-card-group[data-group-id]')
+    );
+  }
+
+  function setEditChrome(editing) {
+    var $view = $('#default-home-view');
+    $('#editLayoutBtn').toggleClass('hidden', editing);
+    $('#editModeActions').toggleClass('hidden', !editing).toggleClass('flex', editing);
+    // The date range and the dashboard switch reload the page, which would drop the edit.
+    $('#dateRangeFilterContainer, #scopeSwitchContainer').toggleClass('hidden', editing);
+    $view.toggleClass('edit-mode', editing);
+    $view.find('.edit-drag-handle').toggleClass('hidden', !editing);
+  }
 
   function toggleDefaultHomeEditMode() {
     defaultHomeEditMode = !defaultHomeEditMode;
-    var $view = $('#default-home-view');
+    setEditChrome(defaultHomeEditMode);
     if (defaultHomeEditMode) {
-      $('#editLayoutBtn').addClass('hidden');
-      $('#editModeActions').removeClass('hidden').addClass('flex');
-      $('#dateRangeFilterContainer').addClass('hidden');
-      $view.addClass('edit-mode');
-      $view.find('.edit-drag-handle').removeClass('hidden');
       initDefaultHomeSortables();
     } else {
-      $('#editLayoutBtn').removeClass('hidden');
-      $('#editModeActions').addClass('hidden').removeClass('flex');
-      $('#dateRangeFilterContainer').removeClass('hidden');
-      $view.removeClass('edit-mode');
-      $view.find('.edit-drag-handle').addClass('hidden');
-      destroyDefaultHomeSortables();
+      destroyDefaultHomeSortables(true);
     }
   }
 
@@ -103,70 +112,46 @@
     var opts = window.getHorillaDashboardSortableOptions
       ? window.getHorillaDashboardSortableOptions({ dataIdAttr: "data-id" })
       : { handle: '.edit-drag-handle', animation: 150, ghostClass: 'opacity-50', dataIdAttr: 'data-id' };
-    var kpiList = document.getElementById('default-home-kpis');
-    var chartsList = document.getElementById('default-home-charts-and-tables');
-    if (kpiList && !sortableKpis) {
+    cardGroupGrids().forEach(function (grid) {
       if (window.prepareHorillaDashboardSortableContainer) {
-        window.prepareHorillaDashboardSortableContainer(kpiList);
+        window.prepareHorillaDashboardSortableContainer(grid);
       }
-      sortableKpis = Sortable.create(kpiList, opts);
-    }
-    if (chartsList && !sortableChartsAndTables) {
-      if (window.prepareHorillaDashboardSortableContainer) {
-        window.prepareHorillaDashboardSortableContainer(chartsList);
-      }
-      sortableChartsAndTables = Sortable.create(chartsList, opts);
-    }
+      groupSortables.push({ grid: grid, sortable: Sortable.create(grid, opts) });
+    });
   }
 
   function destroyDefaultHomeSortables(restoreOriginal) {
-    if (sortableKpis) {
+    groupSortables.forEach(function (entry) {
       if (window.resetHorillaDashboardSortableContainer) {
-        window.resetHorillaDashboardSortableContainer(
-          document.getElementById('default-home-kpis'),
-          restoreOriginal
-        );
+        window.resetHorillaDashboardSortableContainer(entry.grid, restoreOriginal);
       }
-      sortableKpis.destroy();
-      sortableKpis = null;
-    }
-    if (sortableChartsAndTables) {
-      if (window.resetHorillaDashboardSortableContainer) {
-        window.resetHorillaDashboardSortableContainer(
-          document.getElementById('default-home-charts-and-tables'),
-          restoreOriginal
-        );
-      }
-      sortableChartsAndTables.destroy();
-      sortableChartsAndTables = null;
-    }
+      entry.sortable.destroy();
+    });
+    groupSortables = [];
+  }
+
+  function collectCardGroups() {
+    var cardGroups = {};
+    groupSortables.forEach(function (entry) {
+      cardGroups[entry.grid.dataset.groupId] = window.collectHorillaDashboardSortableOrder
+        ? window.collectHorillaDashboardSortableOrder(entry.grid, entry.sortable)
+        : entry.sortable.toArray().filter(Boolean);
+    });
+    return cardGroups;
   }
 
   function saveDefaultHomeOrder() {
-    var kpiEl = document.getElementById('default-home-kpis');
-    var mixedEl = document.getElementById('default-home-charts-and-tables');
-    var order = {
-      kpi: window.collectHorillaDashboardSortableOrder
-        ? window.collectHorillaDashboardSortableOrder(kpiEl, sortableKpis)
-        : [],
-      chartsAndTables: window.collectHorillaDashboardSortableOrder
-        ? window.collectHorillaDashboardSortableOrder(mixedEl, sortableChartsAndTables)
-        : [],
-    };
     $.ajax({
       url: DEFAULT_HOME_SAVE_URL,
       method: 'POST',
       contentType: 'application/json',
-      data: JSON.stringify({ order: order }),
+      data: JSON.stringify({ scope: DEFAULT_HOME_SCOPE, order: collectCardGroups() }),
       headers: { 'X-CSRFToken': DEFAULT_HOME_CSRF_TOKEN },
     }).done(function(res) {
       if (res && res.success) {
         $('#setToDefaultBtn').toggleClass('hidden', !res.is_custom);
         defaultHomeEditMode = false;
-        $('#editLayoutBtn').removeClass('hidden');
-        $('#editModeActions').addClass('hidden').removeClass('flex');
-        $('#dateRangeFilterContainer').removeClass('hidden');
-        $('#default-home-view').removeClass('edit-mode').find('.edit-drag-handle').addClass('hidden');
+        setEditChrome(false);
         destroyDefaultHomeSortables(false);
       } else {
         destroyDefaultHomeSortables(true);
@@ -180,19 +165,22 @@
   }
 
   function applyDefaultHomeOrder(order) {
-    if (order && order.kpi && order.chartsAndTables) {
-      reorderElementsByIdList('default-home-kpis', order.kpi);
-      reorderElementsByIdList('default-home-charts-and-tables', order.chartsAndTables);
+    if (order && order.kpis && order.cards) {
+      Object.keys(order).forEach(function (groupId) {
+        reorderElementsByIdList(groupId, order[groupId]);
+      });
     } else {
       window.location.reload();
     }
   }
 
-  function reorderElementsByIdList(containerId, idList) {
-    var container = document.getElementById(containerId);
+  function reorderElementsByIdList(groupId, idList) {
+    var container = document.querySelector(
+      '.default-home-card-group[data-group-id="' + groupId + '"]'
+    );
     if (!container || !idList.length) return;
     var byId = {};
-    container.querySelectorAll('[data-id]').forEach(function(n) {
+    container.querySelectorAll(':scope > [data-id]').forEach(function(n) {
       byId[n.getAttribute('data-id')] = n;
     });
     idList.forEach(function(id) {
@@ -205,6 +193,7 @@
     $.ajax({
       url: DEFAULT_HOME_RESET_URL,
       method: 'POST',
+      data: { scope: DEFAULT_HOME_SCOPE },
       headers: { 'X-CSRFToken': DEFAULT_HOME_CSRF_TOKEN },
       success: function() {
         toggleDefaultHomeEditMode();

@@ -633,3 +633,875 @@ class DashboardComponentRequiredFieldsTests(_LoginSignalsDisabled):
         request.session = {}
         self.assertEqual(filter_company_column(choices, request), [("id", "ID")])
         self.assertEqual(filter_company_column(choices, request, ["company"]), choices)
+
+
+class HomeDashboardScopeTests(_LoginSignalsDisabled):
+    """The home page is three dashboards: Admin, Manager and My."""
+
+    def setUp(self):
+        """An admin, a manager with one report, that report, and a user with nobody below them."""
+        from django.contrib.auth.models import Permission
+
+        from horilla.contrib.core.models import Role
+
+        from .utils import DefaultDashboardGenerator
+
+        self.company = Company.objects.create(
+            name="Acme", email="acme@example.com", country="US"
+        )
+        head_role = Role.objects.create(role_name="Head", company=self.company)
+        rep_role = Role.objects.create(
+            role_name="Rep", parent_role=head_role, company=self.company
+        )
+        loner_role = Role.objects.create(role_name="Loner", company=self.company)
+
+        self.admin = User.objects.create_superuser(
+            username="admin",
+            email="admin@example.com",
+            password="pass",
+            company=self.company,
+        )
+        self.manager = self._user("manager", head_role)
+        self.rep = self._user("rep", rep_role)
+        self.loner = self._user("loner", loner_role)
+
+        # Who is who, in the home page's own terms
+        self.models = [info["model"] for info in DefaultDashboardGenerator.extra_models]
+        self.Permission = Permission
+
+    def _user(self, username, role):
+        """A user who can view their own records of every home page model."""
+        from django.contrib.auth.models import Permission
+
+        from .utils import DefaultDashboardGenerator
+
+        user = User.objects.create_user(
+            username=username,
+            email=f"{username}@example.com",
+            password="pass",
+            company=self.company,
+            role=role,
+        )
+        codenames = {
+            (m._meta.app_label, f"view_own_{m._meta.model_name}")
+            for m in (i["model"] for i in DefaultDashboardGenerator.extra_models)
+        } | {("dashboard", "view_own_dashboard")}
+        for app_label, codename in codenames:
+            perm = Permission.objects.filter(
+                content_type__app_label=app_label, codename=codename
+            ).first()
+            if perm:
+                user.user_permissions.add(perm)
+        return user
+
+    def _opportunity(self, name, owner):
+        from horilla_crm.opportunities.models import Opportunity, OpportunityStage
+
+        stage, _created = OpportunityStage.objects.get_or_create(
+            name="Open",
+            company=self.company,
+            defaults={"order": 1, "probability": 50, "stage_type": "open"},
+        )
+        return Opportunity.objects.create(
+            name=name,
+            stage=stage,
+            amount=100,
+            close_date="2099-01-01",
+            owner=owner,
+            company=self.company,
+        )
+
+    def _generator(self, user, scope):
+        from .utils import DefaultDashboardGenerator
+
+        return DefaultDashboardGenerator(user, self.company, scope=scope)
+
+    def _keys(self, user, scope):
+        card_groups = self._generator(user, scope).build_home_card_groups()
+        return {card["key"] for group in card_groups for card in group["cards"]}
+
+    # ---- KPI links ----
+
+    def _overdue_tasks_kpi(self, user, scope):
+        kpis = self._generator(user, scope).generate_kpi_data()
+        return next(kpi for kpi in kpis if kpi["key"] == "kpi.overdue_tasks")
+
+    def _overdue_task(self, title, owner, assignees=()):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from horilla.contrib.activity.models import Activity
+
+        task = Activity.objects.create(
+            title=title,
+            activity_type="task",
+            owner=owner,
+            company=self.company,
+            status="not_started",
+            due_datetime=timezone.now() - timedelta(days=1),
+        )
+        task.assigned_to.add(*assignees)
+        return task
+
+    def test_a_my_dashboard_link_lists_the_records_the_tile_counted(self):
+        """Overdue Tasks counts tasks the user owns or is assigned to, each once; the
+        link opens the Activities list on those same tasks, not just the owned ones."""
+        from horilla.contrib.activity.filters import ActivityFilter
+        from horilla.contrib.activity.models import Activity
+
+        self._overdue_task("owned", self.admin)
+        self._overdue_task("assigned", self.manager, [self.admin])
+        # Owned and assigned to two people: a plain join would list it twice
+        self._overdue_task("shared", self.admin, [self.admin, self.manager])
+        self._overdue_task("someone else's", self.manager, [self.manager])
+
+        kpi = self._overdue_tasks_kpi(self.admin, "my")
+        request = RequestFactory().get(kpi["url"])
+        request.user = self.admin
+        listed = ActivityFilter(
+            request.GET, queryset=Activity.objects.all(), request=request
+        )
+        titles = sorted(
+            row.title for row in listed.filter_queryset(Activity.objects.all())
+        )
+
+        self.assertEqual(kpi["value"], 3)
+        self.assertEqual(titles, ["assigned", "owned", "shared"])
+
+    def test_an_admin_dashboard_link_has_no_owner_filter(self):
+        url = self._overdue_tasks_kpi(self.admin, "admin")["url"]
+        self.assertNotIn("logic=", url)
+        self.assertNotIn("field=owner", url)
+
+    # ---- who gets which dashboard ----
+
+    def test_admin_gets_admin_and_my(self):
+        from .scopes import get_dashboard_scopes
+
+        self.assertEqual(get_dashboard_scopes(self.admin), ["admin", "my"])
+
+    def test_a_user_who_can_view_all_records_is_an_admin_without_being_superuser(self):
+        from .scopes import get_dashboard_scopes
+
+        perm = self.Permission.objects.get(
+            content_type__app_label="opportunities", codename="view_opportunity"
+        )
+        self.loner.user_permissions.add(perm)
+        self.assertEqual(
+            get_dashboard_scopes(User.objects.get(pk=self.loner.pk)), ["admin", "my"]
+        )
+
+    def test_user_with_subordinates_gets_manager_and_my(self):
+        from .scopes import get_dashboard_scopes
+
+        self.assertEqual(get_dashboard_scopes(self.manager), ["manager", "my"])
+
+    def test_user_without_subordinates_only_gets_my(self):
+        from .scopes import get_dashboard_scopes
+
+        self.assertEqual(get_dashboard_scopes(self.rep), ["my"])
+        self.assertEqual(get_dashboard_scopes(self.loner), ["my"])
+
+    def test_labels_follow_the_horilla_hr_style(self):
+        from .scopes import SCOPE_LABELS
+
+        self.assertEqual(
+            [str(SCOPE_LABELS[s]) for s in ("admin", "manager", "my")],
+            ["Admin Dashboard", "Manager Dashboard", "My Dashboard"],
+        )
+
+    # ---- picking the dashboard ----
+
+    def _request(self, user, **params):
+        request = RequestFactory().get("/", params)
+        request.user = user
+        return request
+
+    def test_first_visit_lands_on_the_users_main_dashboard(self):
+        from .scopes import resolve_dashboard_scope
+
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.admin)), ("admin", False)
+        )
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.manager)), ("manager", False)
+        )
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.rep)), ("my", False)
+        )
+
+    def test_the_chosen_dashboard_is_remembered(self):
+        from .scopes import resolve_dashboard_scope
+
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.admin, dashboard="my")),
+            ("my", False),
+        )
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.admin)), ("my", False)
+        )
+        resolve_dashboard_scope(self._request(self.admin, dashboard="admin"))
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.admin)), ("admin", False)
+        )
+
+    def test_a_manager_cannot_open_the_admin_dashboard(self):
+        from .scopes import resolve_dashboard_scope
+
+        scope, denied = resolve_dashboard_scope(
+            self._request(self.manager, dashboard="admin")
+        )
+        self.assertEqual((scope, denied), ("manager", True))
+
+    def test_an_unknown_dashboard_is_ignored_quietly(self):
+        from .scopes import resolve_dashboard_scope
+
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.rep, dashboard="nonsense")),
+            ("my", False),
+        )
+
+    def test_a_remembered_dashboard_the_user_lost_access_to_is_dropped(self):
+        from .models import DefaultHomeScopePreference
+        from .scopes import resolve_dashboard_scope
+
+        DefaultHomeScopePreference.objects.create(user=self.rep, scope="admin")
+        self.assertEqual(
+            resolve_dashboard_scope(self._request(self.rep)), ("my", False)
+        )
+
+    # ---- whose records ----
+
+    def test_my_dashboard_is_only_the_users_own_records(self):
+        from horilla_crm.opportunities.models import Opportunity
+
+        mine = self._opportunity("Mine", self.manager)
+        theirs = self._opportunity("Reports", self.rep)
+        generator = self._generator(self.manager, "my")
+        self.assertEqual(
+            set(generator.get_queryset(Opportunity)),
+            {mine},
+            "My must not include the team",
+        )
+        self.assertNotIn(theirs, generator.get_queryset(Opportunity))
+
+    def test_manager_dashboard_is_the_user_and_their_team(self):
+        from horilla_crm.opportunities.models import Opportunity
+
+        mine = self._opportunity("Mine", self.manager)
+        theirs = self._opportunity("Reports", self.rep)
+        other = self._opportunity("Other", self.loner)
+        got = set(self._generator(self.manager, "manager").get_queryset(Opportunity))
+        self.assertEqual(got, {mine, theirs})
+        self.assertNotIn(other, got)
+
+    def test_admin_dashboard_is_everything(self):
+        from horilla_crm.opportunities.models import Opportunity
+
+        records = {
+            self._opportunity("A", self.manager),
+            self._opportunity("B", self.rep),
+            self._opportunity("C", self.loner),
+        }
+        self.assertEqual(
+            set(self._generator(self.admin, "admin").get_queryset(Opportunity)), records
+        )
+
+    def test_my_dashboard_of_an_admin_is_still_only_their_records(self):
+        from horilla_crm.opportunities.models import Opportunity
+
+        mine = self._opportunity("Admin's", self.admin)
+        self._opportunity("Rep's", self.rep)
+        self.assertEqual(
+            set(self._generator(self.admin, "my").get_queryset(Opportunity)), {mine}
+        )
+
+    def test_a_user_sees_nothing_of_a_model_they_have_no_permission_for(self):
+        from horilla_crm.opportunities.models import Opportunity
+
+        self._opportunity("Mine", self.rep)
+        self.rep.user_permissions.clear()
+        rep = User.objects.get(pk=self.rep.pk)
+        self.assertEqual(
+            self._generator(rep, "my").get_queryset(Opportunity).count(), 0
+        )
+
+    def test_records_waiting_for_approval_or_review_are_not_counted(self):
+        """Dashboard counts match the lists, which hide those records (all scopes)."""
+        from horilla_crm.opportunities.models import Opportunity
+
+        self._opportunity("Shown", self.admin)
+        self._opportunity("Hidden", self.admin)
+        hide = mock.patch(
+            "horilla.contrib.dashboard.utils.exclude_pending_approval_records",
+            side_effect=lambda queryset: queryset.exclude(name="Hidden"),
+        )
+        with hide:
+            for scope in ("admin", "manager", "my"):
+                names = set(
+                    self._generator(self.admin, scope)
+                    .get_queryset(Opportunity)
+                    .values_list("name", flat=True)
+                )
+                self.assertEqual(names, {"Shown"}, scope)
+
+    # ---- what each dashboard contains ----
+
+    def test_my_dashboard_leaves_out_what_compares_people_or_the_company(self):
+        keys = self._keys(self.admin, "my")
+        for key in (
+            "chart.target_attainment_by_owner",
+            "chart.open_tasks_by_owner",
+            "chart.top_accounts",
+            "chart.campaign_return",
+        ):
+            self.assertNotIn(key, keys)
+        self.assertIn("chart.target_progress", keys)
+
+    def test_my_dashboard_is_short_and_personal(self):
+        """5 KPI cards and the personal cards, no forecast jargon or analysis charts."""
+        bands = {
+            b["id"]: b
+            for b in self._generator(self.admin, "my").build_home_card_groups()
+        }
+        self.assertEqual(
+            [c["key"] for c in bands["kpis"]["cards"]],
+            [
+                "kpi.open_deals",
+                "kpi.won_deals",
+                "kpi.new_leads",
+                "kpi.overdue_tasks",
+                "kpi.tasks_today",
+            ],
+        )
+        # The approval, review and booking cards are only there with something in them
+        self.assertEqual(
+            [c["key"] for c in bands["cards"]["cards"]],
+            [
+                "chart.target_progress",
+                "table.todays_meetings",
+                "table.tasks_due",
+                "table.deals_closing",
+                "table.hot_leads",
+            ],
+        )
+
+    def test_my_dashboard_has_no_stage_charts(self):
+        keys = self._keys(self.admin, "my")
+        self.assertNotIn("chart.deals_by_stage", keys)
+        self.assertNotIn("chart.leads_by_stage", keys)
+
+    def test_my_dashboard_is_smaller_than_the_others(self):
+        sizes = {
+            scope: sum(
+                len(b["cards"])
+                for b in self._generator(self.admin, scope).build_home_card_groups()
+            )
+            for scope in ("admin", "manager", "my")
+        }
+        self.assertLess(sizes["my"], sizes["manager"])
+        self.assertLess(sizes["my"], sizes["admin"])
+
+    def test_admin_dashboard_has_the_company_wide_components(self):
+        keys = self._keys(self.admin, "admin")
+        self.assertIn("chart.top_accounts", keys)
+        self.assertIn("chart.campaign_return", keys)
+        self.assertIn("chart.target_progress", keys)
+
+    def test_manager_dashboard_has_the_same_components_as_admin(self):
+        """Manager is Admin's design on the team's records: nothing is left out."""
+        self.assertEqual(
+            self._keys(self.manager, "manager"), self._keys(self.admin, "admin")
+        )
+
+    def _order(self, user, scope):
+        return [
+            c["key"]
+            for b in self._generator(user, scope).build_home_card_groups()
+            for c in b["cards"]
+        ]
+
+    def test_admin_and_manager_show_everything_in_the_same_order(self):
+        """Manager is Admin's design on the team's records."""
+        self.assertEqual(
+            self._order(self.admin, "admin"), self._order(self.manager, "manager")
+        )
+
+    def test_my_dashboard_has_its_own_short_list(self):
+        mine = self._order(self.admin, "my")
+        self.assertNotEqual(mine, self._order(self.admin, "admin"))
+        # Today's schedule comes first among the charts and tables
+        cards = [k for k in mine if not k.startswith("kpi.")]
+        self.assertEqual(cards[0], "chart.target_progress")
+
+    def test_charts_and_tables_flow_in_one_grid_so_nothing_leaves_a_gap(self):
+        for scope in ("admin", "manager", "my"):
+            ids = [
+                b["id"]
+                for b in self._generator(self.admin, scope).build_home_card_groups()
+            ]
+            self.assertEqual(ids, ["kpis", "cards"], scope)
+
+    def test_every_dashboard_starts_with_the_kpi_cards_like_the_old_home_page(self):
+        for scope in ("admin", "manager", "my"):
+            card_groups = self._generator(self.admin, scope).build_home_card_groups()
+            self.assertEqual(card_groups[0]["id"], "kpis", scope)
+            self.assertTrue(
+                all(c["type"] == "kpi" for c in card_groups[0]["cards"]), scope
+            )
+
+    def test_a_component_is_on_a_dashboard_once(self):
+        for scope in ("admin", "manager", "my"):
+            card_groups = self._generator(self.admin, scope).build_home_card_groups()
+            keys = [c["key"] for b in card_groups for c in b["cards"]]
+            self.assertEqual(len(keys), len(set(keys)), scope)
+
+    def test_saved_order_moves_cards_inside_their_card_group_only(self):
+        from .views.home import _apply_saved_order, _card_groups_layout
+
+        card_groups = self._generator(self.admin, "admin").build_home_card_groups()
+        default = _card_groups_layout(card_groups)
+        reordered = {**default, "cards": list(reversed(default["cards"]))}
+        got = _card_groups_layout(_apply_saved_order(card_groups, reordered))
+        self.assertEqual(got, reordered)
+        self.assertEqual(got["kpis"], default["kpis"])
+
+    def test_a_saved_order_with_unknown_keys_does_not_break_the_page(self):
+        from .views.home import _apply_saved_order
+
+        card_groups = self._generator(self.admin, "admin").build_home_card_groups()
+        card_groups = _apply_saved_order(
+            card_groups, {"kpis": ["kpi.gone", "kpi.won_deals"]}
+        )
+        self.assertEqual(card_groups[0]["cards"][0]["key"], "kpi.won_deals")
+
+    # ---- approvals, reviews and bookings on My Dashboard ----
+
+    def _my_keys(self, user):
+        return self._keys(user, "my")
+
+    def test_the_three_job_cards_are_hidden_while_there_is_nothing(self):
+        keys = self._my_keys(self.rep)
+        for key in (
+            "table.pending_approvals",
+            "table.pending_reviews",
+            "table.upcoming_bookings",
+        ):
+            self.assertNotIn(key, keys)
+
+    def test_pending_review_jobs_show_only_for_the_assigned_user(self):
+        from horilla.contrib.core.models import HorillaContentType
+        from horilla.contrib.process.reviews.models import ReviewJob, ReviewProcess
+        from horilla_crm.opportunities.models import Opportunity
+
+        opportunity = self._opportunity("Needs review", self.rep)
+        process = ReviewProcess.objects.create(
+            title="Deal review",
+            model=HorillaContentType.objects.get_for_model(Opportunity),
+            review_fields=["name"],
+            company=self.company,
+        )
+        ReviewJob.objects.create(
+            reviews=process,
+            content_type=HorillaContentType.objects.get_for_model(Opportunity),
+            object_id=opportunity.pk,
+            assigned_to=self.rep,
+            company=self.company,
+        )
+        self.assertIn("table.pending_reviews", self._my_keys(self.rep))
+        self.assertNotIn("table.pending_reviews", self._my_keys(self.manager))
+        bands = self._generator(self.rep, "my").build_home_card_groups()
+        card = next(
+            c for b in bands for c in b["cards"] if c["key"] == "table.pending_reviews"
+        )
+        self.assertEqual(card["data"]["total_records_count"], 1)
+        self.assertEqual(card["data"]["title"], "Pending Reviews")
+
+    def test_a_finished_review_job_is_not_shown(self):
+        from horilla.contrib.core.models import HorillaContentType
+        from horilla.contrib.process.reviews.models import ReviewJob, ReviewProcess
+        from horilla_crm.opportunities.models import Opportunity
+
+        opportunity = self._opportunity("Done", self.rep)
+        content_type = HorillaContentType.objects.get_for_model(Opportunity)
+        process = ReviewProcess.objects.create(
+            title="Deal review",
+            model=content_type,
+            review_fields=["name"],
+            company=self.company,
+        )
+        ReviewJob.objects.create(
+            reviews=process,
+            content_type=content_type,
+            object_id=opportunity.pk,
+            assigned_to=self.rep,
+            status=ReviewJob.STATUS_APPROVED,
+            company=self.company,
+        )
+        self.assertNotIn("table.pending_reviews", self._my_keys(self.rep))
+
+    def test_pending_approvals_show_only_for_their_approver(self):
+        from horilla.contrib.core.models import HorillaContentType
+        from horilla.contrib.process.approvals.models import (
+            ApprovalInstance,
+            ApprovalRule,
+        )
+        from horilla_crm.opportunities.models import Opportunity
+
+        opportunity = self._opportunity("Needs approval", self.manager)
+        content_type = HorillaContentType.objects.get_for_model(Opportunity)
+        rule = ApprovalRule.objects.create(
+            name="Big deals", model=content_type, company=self.company
+        )
+        ApprovalInstance.objects.create(
+            rule=rule,
+            content_type=content_type,
+            object_id=str(opportunity.pk),
+            requested_by=self.manager,
+            company=self.company,
+        )
+        base = "horilla.contrib.process.approvals.dashboard"
+        with mock.patch(
+            f"{base}.get_pending_user_steps", return_value=[object()]
+        ), mock.patch(
+            f"{base}.user_matches_approver_step",
+            side_effect=lambda user, step, instance=None: user.pk == self.rep.pk,
+        ):
+            self.assertIn("table.pending_approvals", self._my_keys(self.rep))
+            self.assertNotIn("table.pending_approvals", self._my_keys(self.manager))
+            self.assertNotIn("table.pending_approvals", self._my_keys(self.admin))
+
+    def _booking(self, host, start, status="confirmed"):
+        from datetime import timedelta
+
+        from booking.models import Booking, BookingPage
+
+        page, _created = BookingPage.objects.get_or_create(
+            slug=f"page-{host.pk}",
+            defaults={"title": "Intro call", "host": host, "company": self.company},
+        )
+        return Booking.objects.create(
+            booking_page=page,
+            booker_name="Visitor",
+            booker_email="visitor@example.com",
+            start_datetime=start,
+            end_datetime=start + timedelta(minutes=30),
+            status=status,
+            company=self.company,
+        )
+
+    def test_upcoming_bookings_show_for_the_host_only(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        self._booking(self.rep, timezone.now() + timedelta(days=1))
+        self.assertIn("table.upcoming_bookings", self._my_keys(self.rep))
+        self.assertNotIn("table.upcoming_bookings", self._my_keys(self.loner))
+
+    def test_past_and_cancelled_bookings_are_not_shown(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        self._booking(self.rep, timezone.now() - timedelta(days=1))
+        self._booking(self.rep, timezone.now() + timedelta(days=1), status="cancelled")
+        self.assertNotIn("table.upcoming_bookings", self._my_keys(self.rep))
+
+    def test_the_job_cards_are_only_on_my_dashboard(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        self._booking(self.admin, timezone.now() + timedelta(days=1))
+        self.assertIn("table.upcoming_bookings", self._my_keys(self.admin))
+        self.assertNotIn("table.upcoming_bookings", self._keys(self.admin, "admin"))
+
+    def _stage_lookup(self, user, **params):
+        """Ask the Stage value picker of the Opportunity filter panel for options."""
+        self.client.login(username=user.username, password="pass")
+        return self.client.get(
+            reverse(
+                "generics:model_select2",
+                kwargs={"app_label": "opportunities", "model_name": "OpportunityStage"},
+            ),
+            {
+                "field_name": "stage",
+                "filter_class": "horilla_crm.opportunities.filters.OpportunityFilter",
+                **params,
+            },
+            HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+        )
+
+    def test_a_user_without_stage_permission_still_sees_the_stage_in_the_filter_panel(
+        self,
+    ):
+        """A Won Deals link opens the list filtered by stage, and the panel names the stage."""
+        from horilla_crm.opportunities.models import OpportunityStage
+
+        won = OpportunityStage.objects.create(
+            name="Closed Won",
+            order=9,
+            probability=100,
+            stage_type="won",
+            company=self.company,
+        )
+        self.assertFalse(self.rep.has_perm("opportunities.view_opportunitystage"))
+        response = self._stage_lookup(self.rep, ids=str(won.pk))
+        self.assertEqual(
+            [row["text"] for row in response.json()["results"]], ["Closed Won"]
+        )
+
+    def test_the_stage_lookup_stays_closed_for_a_user_who_cannot_see_deals(self):
+        """No view access to deals: the lookup answers nothing."""
+        from horilla_crm.opportunities.models import OpportunityStage
+
+        won = OpportunityStage.objects.create(
+            name="Closed Won",
+            order=9,
+            probability=100,
+            stage_type="won",
+            company=self.company,
+        )
+        outsider = User.objects.create_user(
+            username="outsider",
+            email="outsider@example.com",
+            password="pass",
+            company=self.company,
+        )
+        response = self._stage_lookup(outsider, ids=str(won.pk))
+        self.assertEqual(response.json()["results"], [])
+
+    def test_the_job_cards_render_on_my_page(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        self._booking(self.rep, timezone.now() + timedelta(days=1))
+        response = self._home(self.rep)
+        self.assertContains(response, "Upcoming Bookings")
+        self.assertContains(response, "Visitor")
+
+    # ---- the page ----
+
+    def _home(self, user, **params):
+        self.client.login(username=user.username, password="pass")
+        # The app's middleware adds ?section=home to the bare URL
+        return self.client.get(
+            reverse("dashboard:home_view"), {"section": "home", **params}
+        )
+
+    def test_admin_page_shows_the_switch_to_my_dashboard(self):
+        response = self._home(self.admin)
+        self.assertContains(response, "Admin Dashboard")
+        self.assertContains(response, "My Dashboard")
+        self.assertContains(response, "dashboard=my")
+        self.assertEqual(response.context["dashboard_scope"], "admin")
+
+    def test_manager_page_has_no_admin_entry(self):
+        response = self._home(self.manager)
+        self.assertEqual(response.context["dashboard_scope"], "manager")
+        self.assertContains(response, "Manager Dashboard")
+        self.assertNotContains(response, "dashboard=admin")
+        self.assertNotContains(response, "Admin Dashboard")
+
+    def test_user_without_subordinates_sees_no_dropdown(self):
+        response = self._home(self.loner)
+        self.assertEqual(response.context["dashboard_scope"], "my")
+        self.assertContains(response, "My Dashboard")
+        self.assertNotContains(response, "scopeSwitchLabel")
+        self.assertNotContains(response, "dashboard=")
+
+    def test_my_page_renders_the_target_progress_card(self):
+        response = self._home(self.rep)
+        self.assertContains(response, "Target Progress")
+
+    def test_switching_to_my_dashboard_changes_the_page(self):
+        response = self._home(self.admin, dashboard="my")
+        self.assertEqual(response.context["dashboard_scope"], "my")
+        self.assertContains(response, "My Dashboard")
+
+    def test_asking_for_a_dashboard_without_access_shows_a_message(self):
+        response = self._home(
+            self.manager,
+            dashboard="admin",
+        )
+        self.assertEqual(response.context["dashboard_scope"], "manager")
+        messages_list = [str(m) for m in response.context["messages"]]
+        self.assertIn("You don't have access to that dashboard.", messages_list)
+
+    def test_the_setup_guide_is_only_on_the_admin_dashboard(self):
+        self.assertIsNone(
+            self._home(self.admin, dashboard="my").context.get("onboarding")
+        )
+        self.assertIsNone(self._home(self.manager).context.get("onboarding"))
+
+    # ---- saving a layout ----
+
+    def _defaults(self, user, scope):
+        generator = self._generator(user, scope)
+        return {
+            b["id"]: [c["key"] for c in b["cards"]]
+            for b in generator.build_home_card_groups()
+        }
+
+    def _save(self, user, scope, card_groups):
+        import json
+
+        self.client.login(username=user.username, password="pass")
+        response = self.client.post(
+            reverse("dashboard:save_default_home_layout_order"),
+            data=json.dumps({"scope": scope, "order": card_groups}),
+            content_type="application/json",
+        )
+        return response.json()
+
+    def _swap(self, user, scope):
+        default = self._defaults(user, scope)
+        group_id = next(i for i, keys in default.items() if len(keys) > 1)
+        return {**default, group_id: list(reversed(default[group_id]))}, default
+
+    def test_saving_a_layout_is_remembered_for_that_dashboard_only(self):
+        from .models import DefaultHomeLayoutOrder
+
+        swapped, _default = self._swap(self.admin, "my")
+        result = self._save(self.admin, "my", swapped)
+        self.assertTrue(result["success"], result)
+        self.assertTrue(result["is_custom"])
+        saved = DefaultHomeLayoutOrder.objects.get(
+            user=self.admin, dashboard=None, scope="my"
+        )
+        self.assertEqual(saved.order, swapped)
+        self.assertFalse(
+            DefaultHomeLayoutOrder.objects.filter(
+                user=self.admin, scope="admin"
+            ).exists()
+        )
+
+    def test_a_saved_layout_is_applied_on_the_page(self):
+        swapped, default = self._swap(self.admin, "my")
+        self._save(self.admin, "my", swapped)
+        response = self._home(self.admin, dashboard="my")
+        shown = {
+            b["id"]: [c["key"] for c in b["cards"]]
+            for b in response.context["home_card_groups"]
+        }
+        self.assertEqual(shown, swapped)
+        self.assertTrue(response.context["user_has_custom_default_home_layout"])
+
+    def test_each_dashboard_keeps_its_own_layout(self):
+        swapped, _default = self._swap(self.admin, "my")
+        self._save(self.admin, "my", swapped)
+        response = self._home(self.admin, dashboard="admin")
+        self.assertFalse(response.context["user_has_custom_default_home_layout"])
+
+    def test_saving_the_default_order_removes_the_custom_layout(self):
+        from .models import DefaultHomeLayoutOrder
+
+        swapped, default = self._swap(self.admin, "my")
+        self._save(self.admin, "my", swapped)
+        result = self._save(self.admin, "my", default)
+        self.assertTrue(result["success"])
+        self.assertFalse(result["is_custom"])
+        self.assertFalse(
+            DefaultHomeLayoutOrder.objects.filter(user=self.admin).exists()
+        )
+
+    def test_a_card_cannot_be_moved_to_another_card_group(self):
+        default = self._defaults(self.admin, "my")
+        first, second = list(default)[:2]
+        moved = {
+            **default,
+            first: default[first][1:],
+            second: default[second] + [default[first][0]],
+        }
+        self.assertFalse(self._save(self.admin, "my", moved)["success"])
+
+    def test_a_card_cannot_be_removed(self):
+        default = self._defaults(self.admin, "my")
+        first = next(iter(default))
+        self.assertFalse(
+            self._save(self.admin, "my", {**default, first: default[first][:-1]})[
+                "success"
+            ]
+        )
+
+    def test_a_card_group_cannot_be_dropped(self):
+        default = self._defaults(self.admin, "my")
+        default.pop(next(iter(default)))
+        self.assertFalse(self._save(self.admin, "my", default)["success"])
+
+    def test_the_old_position_based_format_is_refused(self):
+        self.client.login(username="admin", password="pass")
+        import json
+
+        response = self.client.post(
+            reverse("dashboard:save_default_home_layout_order"),
+            data=json.dumps(
+                {
+                    "scope": "my",
+                    "order": {"kpi": ["default-kpi-0"], "chartsAndTables": []},
+                }
+            ),
+            content_type="application/json",
+        )
+        self.assertFalse(response.json()["success"])
+
+    def test_nobody_can_save_a_layout_for_a_dashboard_they_cannot_open(self):
+        from .models import DefaultHomeLayoutOrder
+
+        swapped, _default = self._swap(self.admin, "admin")
+        result = self._save(self.rep, "admin", swapped)
+        self.assertFalse(result["success"])
+        self.assertFalse(DefaultHomeLayoutOrder.objects.filter(user=self.rep).exists())
+
+    def test_reset_removes_only_that_dashboards_layout(self):
+        from .models import DefaultHomeLayoutOrder
+
+        for scope in ("admin", "my"):
+            swapped, _default = self._swap(self.admin, scope)
+            self._save(self.admin, scope, swapped)
+        self.client.post(
+            reverse("dashboard:reset_default_home_layout_order"), {"scope": "my"}
+        )
+        self.assertEqual(
+            set(
+                DefaultHomeLayoutOrder.objects.filter(user=self.admin).values_list(
+                    "scope", flat=True
+                )
+            ),
+            {"admin"},
+        )
+
+    def test_reset_for_a_dashboard_the_user_cannot_open_is_refused(self):
+        self.client.login(username="rep", password="pass")
+        response = self.client.post(
+            reverse("dashboard:reset_default_home_layout_order"), {"scope": "admin"}
+        )
+        self.assertFalse(response.json()["success"])
+
+    # ---- the migration ----
+
+    def test_the_migration_clears_position_based_layouts_only(self):
+        import importlib
+
+        from django.apps import apps as django_apps
+
+        from .models import DefaultHomeLayoutOrder
+
+        migration = importlib.import_module(
+            "horilla.contrib.dashboard.migrations.0002_home_scopes"
+        )
+        dashboard = Dashboard.objects.create(
+            name="Sales", dashboard_owner=self.admin, company=self.company
+        )
+        old = DefaultHomeLayoutOrder.objects.create(
+            user=self.admin, dashboard=None, order={"kpi": ["default-kpi-0"]}
+        )
+        custom = DefaultHomeLayoutOrder.objects.create(
+            user=self.admin, dashboard=dashboard, order={"kpi": [1]}
+        )
+        migration.clear_position_based_home_layouts(django_apps, None)
+        self.assertFalse(DefaultHomeLayoutOrder.objects.filter(pk=old.pk).exists())
+        self.assertTrue(DefaultHomeLayoutOrder.objects.filter(pk=custom.pk).exists())

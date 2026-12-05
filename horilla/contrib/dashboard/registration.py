@@ -54,6 +54,7 @@ register_model_for_feature(
 register_models_for_feature(
     models=[
         ("dashboard", "DefaultHomeLayoutOrder"),
+        ("dashboard", "DefaultHomeScopePreference"),
         ("dashboard", "OnboardingState"),
     ],
     features=["delete_dependency"],

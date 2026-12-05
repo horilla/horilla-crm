@@ -10,12 +10,14 @@ from .models import (
     DashboardComponent,
     DashboardFolder,
     DefaultHomeLayoutOrder,
+    DefaultHomeScopePreference,
 )
 
 # Register your dashboard models here.
 admin.site.register(DashboardComponent)
 admin.site.register(ComponentCriteria)
 admin.site.register(DefaultHomeLayoutOrder)
+admin.site.register(DefaultHomeScopePreference)
 
 
 @admin.register(Dashboard)

@@ -128,7 +128,7 @@
 /* Records card/kanban view — mirror three-dot menu to the left in RTL */
 [dir="rtl"] .card-item-menu-btn {
   right: auto;
-  left: 1rem;
+  left: 0.25rem;
 }
 
 /* The card title column reserves space for the three-dot menu with a
@@ -449,12 +449,6 @@ html[dir="rtl"] .probar--rtl li:last-child div,
 [dir="rtl"] .ml-3 {
   margin-left: 0;
   margin-right: 0.75rem;
-}
-
-/* Reorder mode drag handles */
-[dir="rtl"] .edit-drag-handle {
-  left: auto;
-  right: 0.5rem;
 }
 
 /* KPI / component overflow menus */

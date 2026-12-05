@@ -1,0 +1,137 @@
+{% comment %}
+    The cards of the home dashboard: one grid per card group, laid out like the home
+    page always was (KPI cards, then charts and tables flowing on).
+    On My Dashboard a card with nothing in it is kept short.
+{% endcomment %}
+{% for group in home_card_groups %}
+    <div class="{% if group.columns == 5 %}mb-4{% else %}mb-3{% endif %}">
+        <div
+            class="default-home-card-group grid gap-2 sm:gap-3 {% if group.columns == 5 %}grid-cols-1 sm:grid-cols-2 lg:grid-cols-5{% else %}grid-cols-1 md:grid-cols-3{% endif %}"
+            data-group-id="{{ group.id }}"
+        >
+            {% for card in group.cards %}
+                {% if card.type == "kpi" %}
+                    {% with kpi=card.data %}
+                        <div class="min-w-0 default-home-card relative" data-id="{{ card.key }}">
+                            <div
+                                class="edit-drag-handle hidden flex absolute end-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
+                                title="{% trans 'Drag to reorder' %}"
+                            >
+                                <i class="fa-solid fa-grip-vertical"></i>
+                            </div>
+                            <div
+                                class="bg-white p-4 sm:p-6 rounded-xl shadow-sm cursor-pointer h-full transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg"
+                                hx-get="{{ kpi.url }}{% if '?' not in kpi.url %}?section={{ kpi.section }}{% endif %}"
+                                hx-target="#mainContent"
+                                hx-swap="outerHTML"
+                                hx-push-url="true"
+                                hx-select="#mainContent"
+                                hx-select-oob="#sideMenuContainer"
+                            >
+                                <div class="flex items-center gap-3 sm:gap-4">
+                                    <div
+                                        class="p-2 sm:p-3 rounded-xl flex-shrink-0"
+                                        style="background-color: {{ kpi.color_style.bg }}"
+                                    >
+                                        <i
+                                            class="fas {{ kpi.icon }} text-sm sm:text-base"
+                                            style="color: {{ kpi.color_style.icon }}"
+                                        ></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-gray-500 text-xs sm:text-sm mb-1 truncate">{{ kpi.title }}</p>
+                                        <div class="flex items-center gap-3">
+                                            <p class="text-lg sm:text-2xl font-bold text-gray-900">
+                                                {% if kpi.type == 'text' %}
+                                                    {{ kpi.value }}
+                                                {% elif kpi.type == 'count' %}
+                                                    {{ kpi.value|floatformat:0 }}
+                                                {% else %}
+                                                    {{ kpi.value|floatformat:2 }}
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endwith %}
+                {% elif card.type == "chart" %}
+                    {% with chart=card.data %}
+                        <div
+                            class="bg-white p-6 rounded-xl shadow-sm chart-container default-home-card relative"
+                            {% if dashboard_scope == "my" and chart.is_empty %}style="min-height: 0"{% endif %}
+                            data-id="{{ card.key }}"
+                        >
+                            <div
+                                class="edit-drag-handle hidden flex absolute end-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
+                                title="{% trans 'Drag to reorder' %}"
+                            >
+                                <i class="fa-solid fa-grip-vertical"></i>
+                            </div>
+                            <h4 class="text-md font-semibold">{{ chart.title }}</h4>
+                            <p class="text-xs text-gray-500 mb-4 min-h-[1rem]">{{ chart.description }}</p>
+                            {% if chart.is_empty %}
+                                <img
+                                    src="{% static 'assets/img/not-found-chart.svg' %}"
+                                    alt="404"
+                                    class="{% if dashboard_scope == 'my' %}w-32 mt-2{% else %}w-60 mt-5{% endif %} m-auto mb-4"
+                                >
+                                <p class="text-sm text-center pb-3">
+                                    {% if chart.no_record_msg %}
+                                        {{ chart.no_record_msg }}
+                                    {% else %}
+                                        {% trans "Nothing to show yet. Please add your data." %}
+                                    {% endif %}
+                                </p>
+                            {% elif chart.type == 'no_target' %}
+                                <div class="chart-content flex flex-col items-center justify-center text-center gap-2 py-6">
+                                    <i class="fa-solid fa-bullseye text-3xl text-gray-300"></i>
+                                    <p class="text-sm font-medium text-gray-700">{% trans "No target set for this period" %}</p>
+                                    <p class="text-xs text-gray-500">{% if dashboard_scope == "my" %}{% trans "Ask your manager to set a revenue target to track your progress." %}{% else %}{% trans "Set a revenue target for this period in Forecast to track progress." %}{% endif %}</p>
+                                </div>
+                            {% else %}
+                                <div id="default-chart-{{ card.key }}" class="chart-content"></div>
+                            {% endif %}
+                        </div>
+                    {% endwith %}
+                {% else %}
+                    {% with ctx=card.data %}
+                        <div
+                            class="p-5 bg-white rounded-xl shadow-sm overflow-hidden table-container default-home-card relative"
+                            {% if dashboard_scope == "my" and not ctx.total_records_count %}style="min-height: 0"{% endif %}
+                            data-table-id="{{ ctx.id }}"
+                            data-id="{{ card.key }}"
+                        >
+                            <div
+                                class="edit-drag-handle hidden flex absolute end-2 top-2 cursor-grab z-[6] w-7 h-7 items-center justify-center rounded-md text-primary-600 hover:bg-primary-300"
+                                title="{% trans 'Drag to reorder' %}"
+                            >
+                                <i class="fa-solid fa-grip-vertical"></i>
+                            </div>
+                            <div class="table-content">
+                                {% unpack_context ctx %}
+                                <div class="flex justify-between mb-3 items-center">
+                                    <div>
+                                        <h3 class="text-md font-semibold text-gray-700">{{ ctx.title }}</h3>
+                                        {% if ctx.description %}<p class="text-xs text-gray-500">{{ ctx.description }}</p>{% endif %}
+                                    </div>
+                                    <p
+                                        class="text-xs font-medium rounded-md text-primary-600 w-max"
+                                        id="total-data-{{ view_id|safe }}"
+                                    >
+                                        {% trans 'Records' %} (<span
+                                            id="total-text-{{ view_id|safe }}"
+                                            class="text-xs font-medium"
+                                        >{{ total_records_count }}</span>)
+                                    </p>
+                                </div>
+                                {% include "list_view.html" %}
+                            </div>
+                        </div>
+                    {% endwith %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endfor %}

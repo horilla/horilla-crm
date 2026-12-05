@@ -3,7 +3,6 @@
 # Standard library imports
 import json
 import logging
-import traceback
 import uuid
 from datetime import datetime
 from decimal import Decimal
@@ -12,8 +11,18 @@ from decimal import Decimal
 from django.core.paginator import Paginator
 from django.utils.encoding import force_str
 from django.utils.http import urlencode
+from django.utils.text import slugify
 
-from horilla.contrib.generics.views.helpers.queryset_utils import get_viewable_queryset
+from horilla.contrib.generics.views.helpers.queryset_utils import (
+    get_owned_queryset,
+    get_viewable_queryset,
+)
+from horilla.contrib.process.approvals.mixin_extensions import (
+    exclude_pending_approval_records,
+)
+from horilla.contrib.process.reviews.list_visibility import (
+    exclude_pending_review_records,
+)
 from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.contrib.utils.middlewares import _thread_local
 from horilla.db.models import Count, Sum
@@ -253,7 +262,7 @@ def apply_request_date_range(queryset, model_class, request):
     )
 
 
-def filtered_list_url(model_class, conditions, extra_params=None):
+def filtered_list_url(model_class, conditions, extra_params=None, any_of=None):
     """
     URL of ``model_class``'s list page with ``conditions`` applied as filters.
 
@@ -261,12 +270,22 @@ def filtered_list_url(model_class, conditions, extra_params=None):
     ordinary filter, e.g. ``("stage__stage_type", "exact", "open")``, or
     ``(field, "between", start, end)`` for a date range. Used so a home-page KPI
     opens the list narrowed to the records it counted.
+
+    ``any_of`` is a list of ``(field, operator, value)`` rows of which at least one
+    must match, for a record that can belong to a user through several fields. The
+    filter engine reads rows left to right, so they go first and are joined with OR;
+    every ordinary condition after them must also match.
     """
+    any_of = list(any_of or [])
+    # (condition, how it joins the rows before it); the first row's join is ignored
+    rows = [(row, "OR" if i else "AND") for i, row in enumerate(any_of)]
+    rows += [(condition, "AND") for condition in conditions]
+
     section_info = get_section_info_for_model(model_class)
     params = [("section", section_info["section"]), ("apply_filter", "true")]
     params += list((extra_params or {}).items())
-    has_range = any(len(condition) == 4 for condition in conditions)
-    for condition in conditions:
+    has_range = any(len(condition) == 4 for condition, _logic in rows)
+    for condition, logic in rows:
         field, operator = condition[0], condition[1]
         is_range = len(condition) == 4
         params += [
@@ -280,7 +299,20 @@ def filtered_list_url(model_class, conditions, extra_params=None):
                 ("start_value", condition[2] if is_range else ""),
                 ("end_value", condition[3] if is_range else ""),
             ]
+        if len(any_of) > 1:
+            params.append(("logic", logic))
     return f"{section_info['url']}?{urlencode(params)}"
+
+
+def stage_ids(model_class, stage_type):
+    """Comma-separated ids of the stages of one type, for a Stage filter.
+
+    The list's filter form only knows the model's own fields, so a related path
+    like ``stage__stage_type`` would not show up in the form; ``stage`` does.
+    """
+    stage_model = model_class._meta.get_field("stage").related_model
+    ids = stage_model.objects.filter(stage_type=stage_type).values_list("pk", flat=True)
+    return ",".join(str(pk) for pk in ids)
 
 
 def format_compact_number(value):
@@ -367,11 +399,29 @@ class DefaultDashboardGenerator:
       formatting is inferred from ``value`` (ints → whole numbers, floats/Decimal →
       decimals, str → plain text) unless you override with ``type``:
       ``count`` | ``decimal`` | ``text``.
-    - ``include_kpi``: if True and ``kpi_func`` is not set, adds one KPI with the
-      total row count (original behaviour).
+    - ``always_chart``: if True the charts are built even when the user has no
+      records of the model (for charts that read something else, like targets).
+    - ``own_data``: if True the registration skips the model permission check,
+      because its functions only read what belongs to the user (their pending
+      approvals, their bookings).
+    - ``chart_keys`` / ``table_keys``: optional lists of stable names, one per
+      ``chart_func`` / ``table_func`` (like ``chart_titles``). A KPI dict carries its
+      own ``key``. The home page layouts refer to components by these keys; a
+      component without one falls back to a key made from its title.
+    - ``scopes``: optional list of home dashboards (``admin``, ``manager``, ``my``)
+      the registration may appear on; all of them when missing.
+
+    The home page can be built for a ``scope`` (see ``scopes.py``): the generator
+    then reads only the records that dashboard is about, and ``build_home_card_groups``
+    arranges the components: everything for Admin and Manager, the ``my_components``
+    for My.
     """
 
     extra_models = []
+
+    # Keys of the components My Dashboard shows, in order (``[]``: all of them).
+    # Admin and Manager show everything that is registered, in registration order.
+    my_components = []
 
     KPI_COLOR_STYLES = {
         "primary": {"bg": "#FEF6F5", "icon": "#E54F38"},
@@ -486,6 +536,7 @@ class DefaultDashboardGenerator:
             val = 0
 
         return {
+            "key": raw.get("key") or f"kpi.{slugify(force_str(title))}",
             "title": force_str(title),
             "value": val,
             "icon": icon,
@@ -497,10 +548,18 @@ class DefaultDashboardGenerator:
         }
 
     def __init__(
-        self, user, company=None, date_range=None, date_from=None, date_to=None
+        self,
+        user,
+        company=None,
+        date_range=None,
+        date_from=None,
+        date_to=None,
+        scope=None,
     ):
         self.user = user
         self.company = company
+        # None keeps the original behaviour: whatever the user's permissions allow.
+        self.scope = scope
         self.date_range = self._parse_date_range(date_range)
         parsed_from = parse_date_param(date_from) if date_from is not None else None
         parsed_to = parse_date_param(date_to) if date_to is not None else None
@@ -549,10 +608,39 @@ class DefaultDashboardGenerator:
         """
         Child apps override this to return model list.
         """
-        return sorted(self.extra_models, key=lambda info: info.get("order", 100))
+        models = [
+            info
+            for info in self.extra_models
+            if not (
+                self.scope and info.get("scopes") and self.scope not in info["scopes"]
+            )
+        ]
+        return sorted(models, key=lambda info: info.get("order", 100))
+
+    def list_url(self, model_class, conditions, extra_params=None):
+        """
+        ``filtered_list_url`` for a KPI of this dashboard.
+
+        On My Dashboard the KPI counts only the user's own records, so the link also
+        filters the list by owner: a match on any of the model's owner fields, like
+        the count itself. Otherwise the list would open with everyone's records and
+        not match the number on the card.
+        """
+        any_of = None
+        if self.scope == "my":
+            from horilla.contrib.generics.search_support import get_owner_field_names
+
+            any_of = [
+                (field, "exact", str(self.user.pk))
+                for field in get_owner_field_names(model_class)
+            ]
+        return filtered_list_url(model_class, conditions, extra_params, any_of=any_of)
 
     def get_queryset(self, model_class):
         """Get filtered queryset for a model"""
+        if self.scope == "my":
+            return self._get_my_queryset(model_class)
+
         queryset = model_class.objects.all()
 
         app_label = model_class._meta.app_label
@@ -563,7 +651,10 @@ class DefaultDashboardGenerator:
 
         if has_view_all:
             queryset = self.apply_date_range_filter(queryset, model_class)
-            return queryset
+            # Like the lists: records waiting for approval or review are hidden
+            return exclude_pending_review_records(
+                exclude_pending_approval_records(queryset)
+            )
 
         if has_view_own:
             if hasattr(model_class, "company") and self.company:
@@ -576,9 +667,22 @@ class DefaultDashboardGenerator:
             )
 
             queryset = self.apply_date_range_filter(queryset, model_class)
-            return queryset
+            # Like the lists: records waiting for approval or review are hidden
+            return exclude_pending_review_records(
+                exclude_pending_approval_records(queryset)
+            )
 
         return queryset.none()
+
+    def _get_my_queryset(self, model_class):
+        """Only the records the user owns (My Dashboard)."""
+        queryset = get_owned_queryset(self.user, model_class)
+        if hasattr(model_class, "company") and self.company:
+            queryset = queryset.filter(company=self.company)
+        queryset = self.apply_date_range_filter(queryset, model_class)
+        return exclude_pending_review_records(
+            exclude_pending_approval_records(queryset)
+        )
 
     def has_model_permission(self, model_class):
         """Check if user has either view or view_own permission for a model"""
@@ -590,128 +694,123 @@ class DefaultDashboardGenerator:
 
         return has_view_all or has_view_own
 
-    def generate_kpi_data(self):
-        """Generate KPIs from ``kpi_func`` and/or legacy ``include_kpi``."""
-        kpis = []
-
+    def _collect(self, kind, build, needs_permission=lambda model_info: True):
+        """
+        Run ``build(model_info)`` for every registration the user may see and join
+        the lists it returns. A registration that fails is logged, with its model,
+        and left out, so one broken component never takes the whole page down.
+        """
+        results = []
         for model_info in self.models:
             try:
-                model_class = model_info["model"]
-
-                if not self.has_model_permission(model_class):
+                if needs_permission(model_info) and not self.has_model_permission(
+                    model_info["model"]
+                ):
                     continue
+                results.extend(build(model_info))
+            except Exception:
+                logger.exception(
+                    "Could not build the %s of %s",
+                    kind,
+                    model_info["model"].__name__,
+                )
+        return results
 
-                kpi_funcs = self._iter_callables(model_info.get("kpi_func"))
-                if kpi_funcs:
-                    for kpi_func in kpi_funcs:
-                        result = kpi_func(self, model_info)
-                        for raw in self._normalize_kpi_results(result):
-                            finalized = self._finalize_kpi_dict(
-                                raw, model_info, model_class
-                            )
-                            if finalized:
-                                kpis.append(finalized)
-                    continue
+    def generate_kpi_data(self):
+        """Generate the KPIs of every registration's ``kpi_func``."""
+        return self._collect("KPIs", self._kpis_of)
 
-                if not model_info.get("include_kpi", False):
-                    continue
-
-                count = self.get_queryset(model_info["model"]).count()
-                section_info = get_section_info_for_model(model_class)
-                display_name = force_str(model_info["name"])
-                kpi = {
-                    "title": force_str(_("Total %(name)s") % {"name": display_name}),
-                    "value": count,
-                    "icon": model_info["icon"],
-                    "color": model_info["color"],
-                    "color_style": self.resolve_kpi_color_style(
-                        model_info.get("color")
-                    ),
-                    "url": section_info["url"],
-                    "section": section_info["section"],
-                    "type": "count",
-                }
-                kpis.append(kpi)
-
-            except Exception as e:
-                traceback.print_exc()
-                logger.warning("Failed to generate KPI for %s:", e)
-
+    def _kpis_of(self, model_info):
+        kpis = []
+        for kpi_func in self._iter_callables(model_info.get("kpi_func")):
+            for raw in self._normalize_kpi_results(kpi_func(self, model_info)):
+                finalized = self._finalize_kpi_dict(
+                    raw, model_info, model_info["model"]
+                )
+                if finalized:
+                    kpis.append(finalized)
         return kpis
+
+    @staticmethod
+    def _chart_key(model_info, idx, title):
+        """Stable key of the ``idx``-th chart of a registration."""
+        keys = model_info.get("chart_keys") or []
+        if idx < len(keys) and keys[idx]:
+            return keys[idx]
+        return f"chart.{model_info['model']._meta.model_name}.{slugify(title) or idx}"
 
     def generate_chart_data(self):
         """Generate business-specific filtered charts"""
+        return self._collect(
+            "charts",
+            self._charts_of,
+            needs_permission=lambda model_info: bool(model_info.get("chart_func")),
+        )
+
+    def _charts_of(self, model_info):
+        model_class = model_info["model"]
+        chart_funcs = self._iter_callables(model_info.get("chart_func"))
+        if not chart_funcs:
+            return []
+
+        queryset = self.get_queryset(model_class)
+        # Charts that do not draw on the records themselves (the forecast ones read
+        # targets) set ``always_chart`` so they are built even with no records.
+        is_empty = not model_info.get("always_chart") and not queryset.exists()
+        base_name = force_str(
+            model_info.get("name", model_class._meta.verbose_name_plural)
+        )
+        multi = len(chart_funcs) > 1
+        titles = model_info.get("chart_titles") or []
+        descriptions = model_info.get("chart_descriptions") or []
+
         charts = []
-
-        for model_info in self.models[:8]:
-            try:
-                model_class = model_info["model"]
-
-                if not self.has_model_permission(model_class):
-                    continue
-
-                queryset = self.get_queryset(model_class)
-                count = queryset.count()
-
-                chart_funcs = self._iter_callables(model_info.get("chart_func"))
-                if not chart_funcs:
-                    continue
-
-                base_name = force_str(
-                    model_info.get("name", model_class._meta.verbose_name_plural)
+        for idx, chart_func in enumerate(chart_funcs):
+            description = (
+                force_str(descriptions[idx])
+                if idx < len(descriptions) and descriptions[idx]
+                else ""
+            )
+            if is_empty:
+                title = base_name
+                if idx < len(titles) and titles[idx]:
+                    title = titles[idx]
+                elif multi:
+                    title = _("%(name)s (%(index)d)") % {
+                        "name": base_name,
+                        "index": idx + 1,
+                    }
+                charts.append(
+                    {
+                        "key": self._chart_key(model_info, idx, force_str(title)),
+                        "title": force_str(title),
+                        "type": "pie",  # Default type, won't be rendered anyway
+                        "data": {
+                            "labels": [],
+                            "data": [],
+                            "urls": [],
+                            "labelField": "",
+                        },
+                        "description": description,
+                        "is_empty": True,
+                        "no_record_msg": _("No %(name)s found.")
+                        % {"name": base_name.lower()},
+                    }
                 )
-                multi = len(chart_funcs) > 1
+                continue
 
-                descriptions = model_info.get("chart_descriptions") or []
-                for idx, chart_func in enumerate(chart_funcs):
-                    description = (
-                        force_str(descriptions[idx])
-                        if idx < len(descriptions) and descriptions[idx]
-                        else ""
-                    )
-                    if count == 0:
-                        title = base_name
-                        titles = model_info.get("chart_titles") or []
-                        if idx < len(titles) and titles[idx]:
-                            title = titles[idx]
-                        elif multi:
-                            title = _("%(name)s (%(index)d)") % {
-                                "name": base_name,
-                                "index": idx + 1,
-                            }
-                        chart = {
-                            "title": force_str(title),
-                            "type": "pie",  # Default type, won't be rendered anyway
-                            "data": {
-                                "labels": [],
-                                "data": [],
-                                "urls": [],
-                                "labelField": "",
-                            },
-                            "description": description,
-                            "is_empty": True,
-                            "no_record_msg": _("No %(name)s found.")
-                            % {"name": base_name.lower()},
-                        }
-                        charts.append(chart)
-                    else:
-                        chart = chart_func(self, queryset, model_info)
-
-                        # Post-process chart data to handle choice fields
-                        if chart and isinstance(chart, dict) and "data" in chart:
-                            if chart.get("title") is not None:
-                                chart["title"] = force_str(chart["title"])
-                            chart = self._convert_choice_labels_in_chart(
-                                chart, model_class
-                            )
-                            chart["is_empty"] = False
-                            chart.setdefault("description", description)
-                            charts.append(chart)
-
-            except Exception as e:
-                traceback.print_exc()
-                logger.warning("Failed to generate chart for : %s", e)
-
+            chart = chart_func(self, queryset, model_info)
+            # Post-process chart data to handle choice fields
+            if chart and isinstance(chart, dict) and "data" in chart:
+                if chart.get("title") is not None:
+                    chart["title"] = force_str(chart["title"])
+                chart["key"] = chart.get("key") or self._chart_key(
+                    model_info, idx, chart.get("title") or ""
+                )
+                chart = self._convert_choice_labels_in_chart(chart, model_class)
+                chart["is_empty"] = False
+                chart.setdefault("description", description)
+                charts.append(chart)
         return charts
 
     def _convert_choice_labels_in_chart(self, chart, model_class):
@@ -781,25 +880,93 @@ class DefaultDashboardGenerator:
         """
         Generate table data for configured models, respecting permissions.
 
-        Iterates configured model info and invokes any provided table functions,
-        collecting their results into a list of tables.
+        Invokes every registration's table functions and collects their results
+        into a list of tables. A registration with ``own_data`` only ever shows the
+        user's own records, so it skips the model permission check.
         """
+        return self._collect(
+            "tables",
+            self._tables_of,
+            needs_permission=lambda model_info: not model_info.get("own_data"),
+        )
+
+    def _tables_of(self, model_info):
         tables = []
-        for model_info in self.models:
-            try:
-                model_class = model_info["model"]
-                if not self.has_model_permission(model_class):
-                    continue
-
-                for table_func in self._iter_callables(model_info.get("table_func")):
-                    table = table_func(self, model_info)
-                    if table:
-                        tables.append(table)
-            except Exception as e:
-                traceback.print_exc()
-                logger.warning("Failed to generate table for : %s", e)
-
+        table_keys = model_info.get("table_keys") or []
+        for idx, table_func in enumerate(
+            self._iter_callables(model_info.get("table_func"))
+        ):
+            table = table_func(self, model_info)
+            if table:
+                # Not ``key``: the table dict is unpacked into the list
+                # template's context, where that name could clash.
+                table["component_key"] = table.get("component_key") or (
+                    table_keys[idx]
+                    if idx < len(table_keys) and table_keys[idx]
+                    else f"table.{slugify(force_str(table.get('title')))}"
+                )
+                tables.append(table)
         return tables
+
+    def _home_components(self):
+        """Every component the dashboard can show, by key: ``{key: (type, data)}``."""
+        components = {}
+        for kind, items in (
+            ("kpi", self.generate_kpi_data()),
+            ("chart", self.generate_chart_data()),
+            ("table", self.generate_table_data()),
+        ):
+            for item in items:
+                key = item.get("key") or item.get("component_key")
+                if key and key not in components:
+                    components[key] = (kind, item)
+        return components
+
+    def build_home_card_groups(self):
+        """
+        Arrange the dashboard's components for the home page.
+
+        Returns two card groups, ``kpis`` (the KPI cards) and ``cards`` (charts and
+        tables, one grid that flows on), as ``{"id", "columns", "cards"}`` where
+        each card is ``{"key", "type", "data"}``. A component that is not there
+        (no permission, no target set) is left out, and a card group left without
+        any card is dropped.
+        """
+        components = self._home_components()
+        kinds = {"kpi": [], "chart": [], "table": []}
+        for key, (kind, _data) in components.items():
+            kinds[kind].append(key)
+
+        if self.scope == "my" and self.my_components:
+            keys = [key for key in self.my_components if key in components]
+            kpis = [key for key in keys if components[key][0] == "kpi"]
+            cards = [key for key in keys if components[key][0] != "kpi"]
+        else:
+            # Two charts, then a table, row after row: how the home page always was
+            kpis, charts, tables = kinds["kpi"], kinds["chart"], kinds["table"]
+            cards = []
+            while charts or tables:
+                cards += charts[:2] + tables[:1]
+                charts, tables = charts[2:], tables[1:]
+
+        card_groups = []
+        for group_id, columns, keys in (("kpis", 5, kpis), ("cards", 3, cards)):
+            if keys:
+                card_groups.append(
+                    {
+                        "id": group_id,
+                        "columns": columns,
+                        "cards": [
+                            {
+                                "key": key,
+                                "type": components[key][0],
+                                "data": components[key][1],
+                            }
+                            for key in keys
+                        ],
+                    }
+                )
+        return card_groups
 
     def build_table_context(
         self,
@@ -839,98 +1006,141 @@ class DefaultDashboardGenerator:
                 order_field = f"-{date_field}" if date_field else "-pk"
                 qs = qs.order_by(order_field)
 
-            page = request.GET.get("page", 1) if request else 1
-            paginator = Paginator(qs, 10)
-            try:
-                page_obj = paginator.get_page(page)
-            except Exception:
-                page_obj = paginator.get_page(1)
-
-            has_next = page_obj.has_next()
-            next_page = page_obj.next_page_number() if has_next else None
-
-            if table_fields is None:
-                table_fields_func = model_info.get("table_fields_func")
-                if callable(table_fields_func):
-                    table_fields = table_fields_func(model_info["model"])
-                else:
-                    table_fields = None
-
-            if not table_fields:
-                return None
-
-            columns = [(f["verbose_name"], f["name"]) for f in table_fields]
-            filtered_ids = list(qs.values_list("id", flat=True))
-
-            first_col_field = table_fields[0]["name"] if table_fields else None
-
-            col_attrs = {}
-            if first_col_field and hasattr(model_info["model"], "get_detail_url"):
-                if self.has_model_permission(model_info["model"]):
-                    section_info = get_section_info_for_model(model_info["model"])
-                    section = (
-                        section_info.get("section", "sales")
-                        if section_info
-                        else "sales"
+            return self.build_table_from_queryset(
+                model_info["model"],
+                qs,
+                title=title,
+                view_id=view_id,
+                no_record_msg=no_record_msg,
+                table_fields=(
+                    table_fields
+                    if table_fields is not None
+                    else (
+                        model_info["table_fields_func"](model_info["model"])
+                        if callable(model_info.get("table_fields_func"))
+                        else None
                     )
-                    col_attrs = {
-                        first_col_field: {
-                            "hx-get": f"{{get_detail_url}}?section={section}",
-                            "hx-target": "#mainContent",
-                            "hx-swap": "outerHTML",
-                            "hx-push-url": "true",
-                            "hx-select": "#mainContent",
-                            "hx-select-oob": "#sideMenuContainer",
-                            "class": "hover:text-primary-600",
-                            "style": "cursor:pointer;",
-                        }
-                    }
-
-            return {
-                "id": f"table_{model_info['model']._meta.model_name}_{uuid.uuid4().hex[:8]}",
-                "title": force_str(title),
-                "description": force_str(description) if description else "",
-                "queryset": page_obj.object_list,
-                "columns": columns,
-                "view_id": view_id,
-                "model_name": model_info["model"]._meta.model_name,
-                "model_verbose_name": model_info["model"]._meta.verbose_name_plural,
-                "total_records_count": qs.count(),
-                "bulk_select_option": False,
-                "bulk_export_option": False,
-                "bulk_update_option": False,
-                "bulk_delete_enabled": False,
-                "enable_sorting": True,
-                "visible_actions": [],
-                "action_method": None,
-                "additional_action_button": [],
-                "custom_bulk_actions": [],
-                "search_url": "",
-                "search_params": request.GET.urlencode() if request else "",
-                "filter_fields": [],
-                "filter_set_class": None,
-                "table_class": True,
-                "table_width": False,
-                "table_height_as_class": "h-[300px]",
-                "header_attrs": {},
-                "col_attrs": col_attrs,
-                "selected_ids": filtered_ids,
-                "selected_ids_json": json.dumps(filtered_ids),
-                "current_sort": sort_field if request else "",
-                "current_direction": sort_direction if request else "",
-                "main_url": "",
-                "view_type": "dashboard",
-                "no_record_section": True,
-                "no_record_msg": no_record_msg,
-                "no_found_img": no_found_img,
-                "no_record_add_button": {},
-                "page_obj": page_obj,
-                "has_next": has_next,
-                "next_page": next_page,
-            }
+                ),
+                no_found_img=no_found_img,
+                description=description,
+                request=request,
+                sort_field=sort_field,
+                sort_direction=sort_direction,
+                has_detail_link=True,
+            )
         except Exception as e:
             logger.warning("Failed to generate table for : %s", e)
             return None
+
+    def build_table_from_queryset(
+        self,
+        model,
+        qs,
+        *,
+        title,
+        view_id,
+        no_record_msg,
+        table_fields,
+        description=None,
+        no_found_img=None,
+        request=None,
+        sort_field=None,
+        sort_direction="asc",
+        has_detail_link=False,
+        col_attrs=None,
+        actions=None,
+        sortable=True,
+    ):
+        """
+        Turn a queryset into the context of a home page table (paged, list view).
+
+        ``table_fields`` are ``{"name", "verbose_name"}`` dicts. ``actions`` are row
+        actions as a list view declares them (``action``, ``src``, ``attrs`` ...).
+        ``has_detail_link`` makes the first column open the record's detail page.
+        """
+        request = request or getattr(_thread_local, "request", None)
+        page = request.GET.get("page", 1) if request else 1
+        paginator = Paginator(qs, 10)
+        try:
+            page_obj = paginator.get_page(page)
+        except Exception:
+            page_obj = paginator.get_page(1)
+
+        has_next = page_obj.has_next()
+        next_page = page_obj.next_page_number() if has_next else None
+
+        if not table_fields:
+            return None
+
+        columns = [(f["verbose_name"], f["name"]) for f in table_fields]
+        filtered_ids = list(qs.values_list("id", flat=True))
+
+        col_attrs = col_attrs or {}
+        first_col_field = table_fields[0]["name"]
+        if (
+            has_detail_link
+            and hasattr(model, "get_detail_url")
+            and self.has_model_permission(model)
+        ):
+            section_info = get_section_info_for_model(model)
+            section = section_info.get("section", "sales") if section_info else "sales"
+            col_attrs = {
+                first_col_field: {
+                    "hx-get": f"{{get_detail_url}}?section={section}",
+                    "hx-target": "#mainContent",
+                    "hx-swap": "outerHTML",
+                    "hx-push-url": "true",
+                    "hx-select": "#mainContent",
+                    "hx-select-oob": "#sideMenuContainer",
+                    "class": "hover:text-primary-600",
+                    "style": "cursor:pointer;",
+                }
+            }
+
+        return {
+            "id": f"table_{model._meta.model_name}_{uuid.uuid4().hex[:8]}",
+            "title": force_str(title),
+            "description": force_str(description) if description else "",
+            "queryset": page_obj.object_list,
+            "columns": columns,
+            "view_id": view_id,
+            "model_name": model._meta.model_name,
+            "model_verbose_name": model._meta.verbose_name_plural,
+            "total_records_count": qs.count(),
+            "bulk_select_option": False,
+            "bulk_export_option": False,
+            "bulk_update_option": False,
+            "bulk_delete_enabled": False,
+            "enable_sorting": sortable,
+            "visible_actions": actions or [],
+            "dropdown_actions": [],
+            "use_dropdown": False,
+            "action_method": None,
+            "additional_action_button": [],
+            "custom_bulk_actions": [],
+            "search_url": "",
+            "search_params": request.GET.urlencode() if request else "",
+            "filter_fields": [],
+            "filter_set_class": None,
+            "table_class": True,
+            "table_width": False,
+            "table_height_as_class": "h-[300px]",
+            "header_attrs": {},
+            "col_attrs": col_attrs,
+            "selected_ids": filtered_ids,
+            "selected_ids_json": json.dumps(filtered_ids),
+            "current_sort": sort_field or "",
+            "current_direction": sort_direction,
+            "main_url": "",
+            "view_type": "dashboard",
+            "no_record_section": True,
+            "no_record_msg": no_record_msg,
+            "no_found_img": no_found_img,
+            "no_record_add_button": {},
+            "page_obj": page_obj,
+            "has_next": has_next,
+            "next_page": next_page,
+        }
 
 
 def annotate_component_virtual_fields(queryset, model, component):

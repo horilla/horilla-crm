@@ -11,6 +11,7 @@ from django.core.validators import MinValueValidator
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
 from horilla.contrib.reports.models import Report
 from horilla.contrib.utils.methods import render_template
+from horilla.contrib.utils.middlewares import get_active_company
 from horilla.db import models, transaction
 from horilla.registry.limiters import limit_content_types
 from horilla.registry.permission_registry import permission_exempt_model
@@ -202,7 +203,7 @@ class Dashboard(HorillaCoreModel):
         try:
             return cls.objects.filter(
                 dashboard_owner=user,
-                company=user.company,
+                company=get_active_company(),
                 is_default=True,
                 is_active=True,
             ).first()
@@ -505,6 +506,9 @@ class DefaultHomeLayoutOrder(models.Model):
     """
     Store layout order per user: for default home (dashboard=null) or for a
     specific dashboard (dashboard set). Same model for both cases.
+
+    The default home has one layout per home dashboard scope (admin, manager or
+    my), because each scope shows a different set of components.
     """
 
     user = models.ForeignKey(
@@ -521,11 +525,21 @@ class DefaultHomeLayoutOrder(models.Model):
         related_name="user_layout_orders",
         verbose_name=_("Dashboard"),
     )
+    scope = models.CharField(
+        max_length=20,
+        blank=True,
+        default="",
+        verbose_name=_("Home dashboard"),
+        help_text=_(
+            "Which default home dashboard the order is for: admin, manager or my. "
+            "Empty for a custom dashboard."
+        ),
+    )
     order = models.JSONField(
         default=dict,
         blank=True,
         help_text=_(
-            'For default home: {"kpi": ["default-kpi-0", ...], "chartsAndTables": [...]}. '
+            'For default home: {"kpis": ["<component key>", ...], "cards": [...]}. '
             'For dashboard: {"kpi": [id, ...], "components": [id, ...]}.'
         ),
     )
@@ -535,16 +549,16 @@ class DefaultHomeLayoutOrder(models.Model):
         Meta class for DefaultHomeLayoutOrder. Enforce uniqueness of user-dashboard combination,
         """
 
-        unique_together = ("user", "dashboard")
+        unique_together = ("user", "dashboard", "scope")
         verbose_name = _("Default Home Layout Order")
         verbose_name_plural = _("Default Home Layout Orders")
         constraints = [
             models.UniqueConstraint(
-                fields=["user", "dashboard"],
+                fields=["user", "dashboard", "scope"],
                 name="unique_user_dashboard_layout_order",
             ),
             models.UniqueConstraint(
-                fields=["user"],
+                fields=["user", "scope"],
                 condition=models.Q(dashboard__isnull=True),
                 name="unique_user_default_home_layout_order",
             ),
@@ -557,6 +571,27 @@ class DefaultHomeLayoutOrder(models.Model):
                 "dashboard": self.dashboard,
             }
         return _("Default home layout order for %(user)s") % {"user": self.user}
+
+
+class DefaultHomeScopePreference(models.Model):
+    """The home dashboard (admin, manager or my) a user last switched to."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="home_scope_preference",
+        verbose_name=_("User"),
+    )
+    scope = models.CharField(max_length=20, verbose_name=_("Home dashboard"))
+
+    class Meta:
+        """Meta class for DefaultHomeScopePreference."""
+
+        verbose_name = _("Default Home Scope Preference")
+        verbose_name_plural = _("Default Home Scope Preferences")
+
+    def __str__(self):
+        return f"{self.user} - {self.scope}"
 
 
 class OnboardingState(models.Model):

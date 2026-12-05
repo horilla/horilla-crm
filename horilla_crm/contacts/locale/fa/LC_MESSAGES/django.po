@@ -254,3 +254,6 @@ msgstr "معامله‌هایی که این شخص در آن‌ها نقش دا�
 
 msgid "The companies this person belongs to."
 msgstr "شرکت‌هایی که این شخص به آن‌ها تعلق دارد."
+
+msgid "Birth date cannot be in the future."
+msgstr "تاریخ تولد نمی‌تواند در آینده باشد."

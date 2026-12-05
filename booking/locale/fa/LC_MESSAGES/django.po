@@ -746,3 +746,13 @@ msgstr "این زمان قبلاً رزرو شده است"
 #: booking/views/public.py:263
 msgid "This email already has the maximum number of upcoming bookings for this page. Cancel one to book another."
 msgstr "این ایمیل به حداکثر تعداد رزروهای پیش‌رو برای این صفحه رسیده است. برای رزرو جدید، یکی از آن‌ها را لغو کنید."
+
+msgid "Why is this booking being cancelled?"
+msgstr "چرا این رزرو لغو می‌شود؟"
+
+msgid "Select Meeting Provider"
+msgstr "انتخاب ارائه‌دهنده جلسه"
+
+#, python-format
+msgid "Status changed from %(old)s to %(new)s."
+msgstr "وضعیت از %(old)s به %(new)s تغییر کرد."

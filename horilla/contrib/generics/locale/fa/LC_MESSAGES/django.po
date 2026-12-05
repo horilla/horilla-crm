@@ -1558,3 +1558,49 @@ msgstr "سنجاق‌شده"
 
 msgid "You don't have permission to pin this attachment."
 msgstr "اجازه‌ی سنجاق کردن این پیوست را ندارید."
+
+msgid "Field is required when an operator or value is given."
+msgstr "وقتی عملگر یا مقداری وارد شده باشد، این فیلد الزامی است."
+
+msgid "Title (optional)"
+msgstr "عنوان (اختیاری)"
+
+msgid "A value is already saved and hidden for security. Leave blank to keep it, or enter a new one to replace it."
+msgstr "مقداری از قبل ذخیره شده و برای امنیت پنهان است. برای نگه داشتن آن خالی بگذارید یا برای جایگزینی مقدار جدیدی وارد کنید."
+
+msgid "Leave blank to keep current"
+msgstr "برای حفظ مقدار فعلی خالی بگذارید"
+
+msgid "Aa Format"
+msgstr "Aa قالب‌بندی"
+
+msgid "Hide format"
+msgstr "پنهان کردن قالب‌بندی"
+
+msgid "Attach File"
+msgstr "پیوست فایل"
+
+msgid "Pin this note to the top"
+msgstr "سنجاق کردن این یادداشت به بالا"
+
+msgid "Remove File"
+msgstr "حذف فایل"
+
+msgid "Undo Remove"
+msgstr "بازگرداندن حذف"
+
+msgid "Click to download"
+msgstr "برای دانلود کلیک کنید"
+
+msgid "Select Value"
+msgstr "انتخاب مقدار"
+
+#, python-format
+msgid "%(field)s changed from %(old)s to %(new)s."
+msgstr "%(field)s از %(old)s به %(new)s تغییر کرد."
+
+msgid "You don't have permission to change the order."
+msgstr "شما اجازه تغییر ترتیب را ندارید."
+
+msgid "Stage order updated successfully."
+msgstr "ترتیب مراحل با موفقیت به‌روزرسانی شد."

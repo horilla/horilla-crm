@@ -987,3 +987,26 @@ msgstr "افرادی که در معامله نقش دارند و نقش هر ک�
 
 msgid "Colleagues who work on this deal with you."
 msgstr "همکارانی که با شما روی این معامله کار می‌کنند."
+
+msgid "Open Deals"
+msgstr "معامله‌های باز"
+
+msgid "Won Deals"
+msgstr "معامله‌های برنده"
+
+#, python-format
+msgid "%(fields)s is required for member row %(row_id)s."
+msgstr "%(fields)s برای ردیف عضو %(row_id)s الزامی است."
+
+msgid "Add at least one member."
+msgstr "دست‌کم یک عضو اضافه کنید."
+
+#, python-format
+msgid "%(fields)s is required for member row %(row)s."
+msgstr "%(fields)s برای ردیف عضو %(row)s الزامی است."
+
+msgid "Close Opportunity"
+msgstr "بستن فرصت"
+
+msgid "Get notified automatically when a high-value opportunity is created. Big deal alerts are automations, so who can view, add, edit or delete them is set with the Automation permissions."
+msgstr "هنگام ایجاد یک فرصت پرارزش به‌طور خودکار مطلع شوید. هشدارهای معاملات بزرگ از نوع اتوماسیون هستند، بنابراین اینکه چه کسی می‌تواند آن‌ها را مشاهده، اضافه، ویرایش یا حذف کند با مجوزهای اتوماسیون تعیین می‌شود."

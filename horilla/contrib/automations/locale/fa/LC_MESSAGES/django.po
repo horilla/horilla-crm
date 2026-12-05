@@ -416,3 +416,6 @@ msgstr "وقتی کانال تحویل «%(channel)s» است، سرور ایم�
 #, python-format
 msgid "Notification template is required when delivery channel is '%(channel)s'."
 msgstr "وقتی کانال تحویل «%(channel)s» است، قالب اعلان الزامی است."
+
+msgid "Select an Option"
+msgstr "یک گزینه انتخاب کنید"

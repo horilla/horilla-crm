@@ -525,3 +525,78 @@ msgid ""
 msgstr ""
 "برای یک بار اجرا خالی بگذارید. تکرار تا وقتی رکورد با معیارهای قانون مطابقت "
 "دارد ادامه دارد و با خارج شدن رکورد از آن‌ها متوقف می‌شود."
+
+msgid "Select an action type."
+msgstr "یک نوع اقدام انتخاب کنید."
+
+msgid "Select at least one recipient in To or Also send to."
+msgstr "دست‌کم یک گیرنده در «به» یا «همچنین ارسال به» انتخاب کنید."
+
+msgid "Select a field."
+msgstr "یک فیلد انتخاب کنید."
+
+msgid "Enter the value to set."
+msgstr "مقداری را که باید تنظیم شود وارد کنید."
+
+msgid "Enter a task title."
+msgstr "عنوان وظیفه را وارد کنید."
+
+msgid "Select a mail template."
+msgstr "یک قالب ایمیل انتخاب کنید."
+
+msgid "Select a notification template or enter a custom message."
+msgstr "یک قالب اعلان انتخاب کنید یا پیام سفارشی وارد کنید."
+
+msgid "Priority given to the task."
+msgstr "اولویتی که به وظیفه داده می‌شود."
+
+msgid "Optional details added to the task."
+msgstr "جزئیات اختیاری که به وظیفه اضافه می‌شود."
+
+msgid "The mail template that is sent. Merge fields in it are filled in from the record."
+msgstr "قالب ایمیلی که ارسال می‌شود. فیلدهای ادغام آن از روی رکورد پر می‌شوند."
+
+msgid "Who receives the mail: an email field of the record, or the user who triggered the rule."
+msgstr "گیرنده ایمیل: یک فیلد ایمیل رکورد، یا کاربری که قانون را فعال کرده است."
+
+msgid "Extra users who also receive it, in addition to the recipients above."
+msgstr "کاربران دیگری که علاوه بر گیرندگان بالا آن را دریافت می‌کنند."
+
+msgid "The notification template that is sent. Merge fields in it are filled in from the record."
+msgstr "قالب اعلانی که ارسال می‌شود. فیلدهای ادغام آن از روی رکورد پر می‌شوند."
+
+msgid "Who is notified: a user field of the record, or the user who triggered the rule."
+msgstr "دریافت‌کننده اعلان: یک فیلد کاربر رکورد، یا کاربری که قانون را فعال کرده است."
+
+msgid "Extra users who are also notified, in addition to the recipients above."
+msgstr "کاربران دیگری که علاوه بر گیرندگان بالا به آن‌ها هم اطلاع داده می‌شود."
+
+msgid "The new value set on that field each time the rule runs this action."
+msgstr "مقدار جدیدی که هر بار قانون این اقدام را اجرا می‌کند در آن فیلد قرار می‌گیرد."
+
+msgid "If filled in, this text is sent instead of the template's message. Leave empty to use the template."
+msgstr "اگر پر شود، این متن به‌جای پیام قالب ارسال می‌شود. برای استفاده از قالب خالی بگذارید."
+
+msgid "Who receives the message: a field of the record, or type a phone number or address."
+msgstr "گیرنده پیام: یک فیلد رکورد، یا یک شماره تلفن یا نشانی وارد کنید."
+
+msgid "The field on the record that this action will change."
+msgstr "فیلدی از رکورد که این اقدام آن را تغییر می‌دهد."
+
+msgid "Title of the task that is created for the record."
+msgstr "عنوان وظیفه‌ای که برای رکورد ایجاد می‌شود."
+
+msgid "The date the due date is counted from: when the record was created or when it was last updated."
+msgstr "تاریخی که سررسید از آن شمرده می‌شود: زمان ایجاد رکورد یا زمان آخرین به‌روزرسانی آن."
+
+msgid "Days after the basis date that the task is due. 0 means the same day."
+msgstr "تعداد روزهای پس از تاریخ مبنا تا سررسید وظیفه. ۰ یعنی همان روز."
+
+msgid "Status the task starts with."
+msgstr "وضعیتی که وظیفه با آن شروع می‌شود."
+
+msgid "What the workflow does when the rule fires: change a field, create a task, or send a mail, notification or other message."
+msgstr "کاری که گردش کار هنگام فعال شدن قانون انجام می‌دهد: تغییر یک فیلد، ایجاد وظیفه، یا ارسال ایمیل، اعلان یا پیام دیگر."
+
+msgid "What the workflow does when this time trigger fires: change a field, create a task, or send a mail, notification or other message."
+msgstr "کاری که گردش کار هنگام فعال شدن این محرک زمانی انجام می‌دهد: تغییر یک فیلد، ایجاد وظیفه، یا ارسال ایمیل، اعلان یا پیام دیگر."

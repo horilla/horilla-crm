@@ -342,7 +342,7 @@ function syncGroupSelectChecks() {
     try { ids = JSON.parse(box.getAttribute("data-group-ids") || "[]").map(String); } catch (err) { ids = []; }
     var n = ids.filter(function (id) { return chosen.has(id); }).length;
     box.checked = ids.length > 0 && n === ids.length;
-    box.indeterminate = n > 0 && n < ids.length;
+    box.indeterminate = false;
   });
 }
 

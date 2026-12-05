@@ -89,6 +89,6 @@
       const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
       const anyChecked = Array.from(checkboxes).some(checkbox => checkbox.checked);
       selectAllCheckbox.checked = allChecked;
-      selectAllCheckbox.indeterminate = anyChecked && !allChecked;
+      selectAllCheckbox.indeterminate = false;
     }
 </script>

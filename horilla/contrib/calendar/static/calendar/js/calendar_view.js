@@ -1288,7 +1288,7 @@ function initCalendar() {
             masterCheckbox.indeterminate = false;
         } else {
             masterCheckbox.checked = false;
-            masterCheckbox.indeterminate = true;
+            masterCheckbox.indeterminate = false;
         }
     }
 

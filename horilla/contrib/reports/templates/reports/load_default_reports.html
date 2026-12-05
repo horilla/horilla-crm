@@ -63,6 +63,6 @@
       const anyChecked = Array.from(reportCheckboxes).some(checkbox => checkbox.checked);
 
       selectAllCheckbox.checked = allChecked;
-      selectAllCheckbox.indeterminate = anyChecked && !allChecked;
+      selectAllCheckbox.indeterminate = false;
     }
 </script>

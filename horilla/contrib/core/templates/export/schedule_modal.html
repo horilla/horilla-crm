@@ -38,7 +38,7 @@
                             <div class="schedule-fields-header flex items-center w-full px-4 py-3 bg-primary-300">
                                 <input
                                     type="checkbox"
-                                    class="module-select-all w-4 h-4 bg-white border border-dark-100 rounded-sm accent-[#e54f38] me-3"
+                                    class="module-select-all w-4 h-4 bg-white rounded-sm accent-[#e54f38] me-3"
                                     {% if module.all_checked %}
                                         checked
                                     {% endif %}
@@ -352,7 +352,7 @@
 
       if (selectAll) {
         selectAll.checked = checkedCount === total;
-        selectAll.indeterminate = checkedCount > 0 && checkedCount < total;
+        selectAll.indeterminate = false;
       }
       syncGlobalScheduleToggleState();
     }

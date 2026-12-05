@@ -62,7 +62,7 @@ function syncModuleSelectAllState(checkbox) {
   var $selectAll = $block.find('.module-select-all');
 
   $selectAll.prop('checked', checkedCount === total);
-  $selectAll.prop('indeterminate', checkedCount > 0 && checkedCount < total);
+  $selectAll.prop('indeterminate', false);
   syncGlobalExportToggleState();
 }
 

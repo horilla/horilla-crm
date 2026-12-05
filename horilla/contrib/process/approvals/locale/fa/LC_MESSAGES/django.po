@@ -749,3 +749,169 @@ msgstr "ویرایش فرآیند"
 #, python-format
 msgid "%(model)s \"%(record)s\" is pending approval and cannot be viewed until a decision is made."
 msgstr "%(model)s «%(record)s» در انتظار تأیید است و تا زمان تصمیم‌گیری قابل مشاهده نیست."
+
+msgid "Start approval when a new record is created."
+msgstr "شروع فرآیند تأیید هنگام ایجاد رکورد جدید."
+
+msgid "Start approval when an existing record is edited."
+msgstr "شروع فرآیند تأیید هنگام ویرایش رکورد موجود."
+
+msgid "Only one process can be active per module at a time."
+msgstr "در هر ماژول در هر زمان فقط یک فرآیند می‌تواند فعال باشد."
+
+msgid "Rules are checked in this order; the first rule whose conditions match is used."
+msgstr "قوانین به همین ترتیب بررسی می‌شوند؛ اولین قانونی که شروطش برقرار باشد استفاده می‌شود."
+
+msgid "Position of this step. Steps are approved in ascending order."
+msgstr "جایگاه این مرحله. مراحل به ترتیب صعودی تأیید می‌شوند."
+
+msgid "Who will approve at this step."
+msgstr "چه کسی در این مرحله تأیید می‌کند."
+
+msgid "Select the role whose members can approve (used when approver is Role)."
+msgstr "نقشی را انتخاب کنید که اعضایش می‌توانند تأیید کنند (وقتی تأییدکننده «نقش» است استفاده می‌شود)."
+
+msgid "Record Owner"
+msgstr "مالک رکورد"
+
+msgid "Task Description"
+msgstr "توضیحات وظیفه"
+
+msgid "Also Notify To"
+msgstr "اطلاع‌رسانی همچنین به"
+
+msgid "Task Title"
+msgstr "عنوان وظیفه"
+
+msgid "Due Basis"
+msgstr "مبنای سررسید"
+
+msgid "Record Submission Date"
+msgstr "تاریخ ثبت رکورد"
+
+msgid "Approval Date"
+msgstr "تاریخ تأیید"
+
+msgid "Rejection Date"
+msgstr "تاریخ رد"
+
+msgid "Due In Days"
+msgstr "سررسید پس از (روز)"
+
+msgid "Notify Approver"
+msgstr "اطلاع‌رسانی به تأییدکننده"
+
+msgid "When Approved"
+msgstr "هنگام تأیید"
+
+msgid "Actions run after the record is approved"
+msgstr "اقداماتی که پس از تأیید رکورد اجرا می‌شوند"
+
+msgid "No actions run when the record is approved."
+msgstr "هنگام تأیید رکورد هیچ اقدامی اجرا نمی‌شود."
+
+msgid "When Rejected"
+msgstr "هنگام رد"
+
+msgid "Actions run after the record is rejected"
+msgstr "اقداماتی که پس از رد رکورد اجرا می‌شوند"
+
+msgid "No actions run when the record is rejected."
+msgstr "هنگام رد رکورد هیچ اقدامی اجرا نمی‌شود."
+
+msgid "While Waiting For Approval"
+msgstr "در انتظار تأیید"
+
+msgid "When Record Is In Rejected State"
+msgstr "وقتی رکورد در وضعیت رد شده است"
+
+msgid "Action On Approval"
+msgstr "اقدام هنگام تأیید"
+
+msgid "Runs automatically once the record is approved. You can select more than one. Edit Field: set a field on the record. Assign Task: create a follow-up task. Mail / Notification: send a message."
+msgstr "پس از تأیید رکورد به‌طور خودکار اجرا می‌شود. می‌توانید بیش از یک مورد انتخاب کنید. ویرایش فیلد: مقدار یک فیلد رکورد را تعیین می‌کند. تخصیص وظیفه: یک وظیفه پیگیری ایجاد می‌کند. ایمیل / اعلان: پیامی ارسال می‌کند."
+
+msgid "Action On Rejection"
+msgstr "اقدام هنگام رد"
+
+msgid "Runs automatically if the record is rejected. You can select more than one. Edit Field: set a field on the record. Assign Task: create a follow-up task. Mail / Notification: send a message."
+msgstr "اگر رکورد رد شود به‌طور خودکار اجرا می‌شود. می‌توانید بیش از یک مورد انتخاب کنید. ویرایش فیلد: مقدار یک فیلد رکورد را تعیین می‌کند. تخصیص وظیفه: یک وظیفه پیگیری ایجاد می‌کند. ایمیل / اعلان: پیامی ارسال می‌کند."
+
+msgid "Set Overall Approval Method"
+msgstr "تعیین روش کلی تأیید"
+
+msgid "Anyone: one approval is enough. Everyone: all approvers must approve."
+msgstr "هرکدام: یک تأیید کافی است. همه: همه تأییدکنندگان باید تأیید کنند."
+
+msgid "Specify The Order"
+msgstr "تعیین ترتیب"
+
+msgid "Sequential: approvers are asked one by one in step order. Parallel: all approvers are asked at the same time."
+msgstr "ترتیبی: از تأییدکنندگان یکی‌یکی و به ترتیب مراحل درخواست می‌شود. هم‌زمان: از همه تأییدکنندگان در یک زمان درخواست می‌شود."
+
+msgid "Tell approvers when a request is waiting for them."
+msgstr "وقتی درخواستی منتظر تأییدکنندگان است به آن‌ها اطلاع داده شود."
+
+msgid "Choose which fields users can edit at each approval stage, while the record is waiting for approval and after it is rejected."
+msgstr "انتخاب کنید کاربران در هر مرحله تأیید، هنگامی که رکورد در انتظار تأیید است و پس از رد شدن آن، کدام فیلدها را می‌توانند ویرایش کنند."
+
+msgid "Choose which fields users can edit while the record is waiting for approval and after it is rejected. One setting applies to the whole process (Anyone, Parallel, or a single approver)."
+msgstr "انتخاب کنید کاربران هنگامی که رکورد در انتظار تأیید است و پس از رد شدن آن، کدام فیلدها را می‌توانند ویرایش کنند. یک تنظیم برای کل فرآیند اعمال می‌شود (هرکدام، هم‌زمان، یا یک تأییدکننده)."
+
+msgid "Who Should Approve"
+msgstr "چه کسی باید تأیید کند"
+
+msgid "Add the approvers for this rule. Each row is one approval step; the order number sets when that approver is asked."
+msgstr "تأییدکنندگان این قانون را اضافه کنید. هر ردیف یک مرحله تأیید است؛ شماره ترتیب تعیین می‌کند چه زمانی از آن تأییدکننده درخواست شود."
+
+msgid "Resolved From Record Owner"
+msgstr "تعیین‌شده از روی مالک رکورد"
+
+msgid "Remove approver"
+msgstr "حذف تأییدکننده"
+
+msgid "Create task"
+msgstr "ایجاد وظیفه"
+
+msgid "Due in"
+msgstr "سررسید در"
+
+msgid "priority"
+msgstr "اولویت"
+
+msgid "Also"
+msgstr "همچنین"
+
+msgid "Send Notification"
+msgstr "ارسال اعلان"
+
+msgid "Set"
+msgstr "تنظیم"
+
+msgid "No Fields Available"
+msgstr "هیچ فیلدی موجود نیست"
+
+msgid "You do not have permission to resubmit this record."
+msgstr "شما اجازه ارسال مجدد این رکورد را ندارید."
+
+msgid "You do not have permission to update this task."
+msgstr "شما اجازه به‌روزرسانی این وظیفه را ندارید."
+
+msgid "You do not have access to this approval."
+msgstr "شما به این تأیید دسترسی ندارید."
+
+msgid "You do not have access to this approval job."
+msgstr "شما به این کار تأیید دسترسی ندارید."
+
+msgid "You do not have permission to edit this rejected record."
+msgstr "شما اجازه ویرایش این رکورد رد شده را ندارید."
+
+msgid "You do not have permission to edit this approved record."
+msgstr "شما اجازه ویرایش این رکورد تأیید شده را ندارید."
+
+#, python-format
+msgid "The same approver is added more than once (%(type)s). Each approver can be added only once per rule."
+msgstr "یک تأییدکننده بیش از یک بار اضافه شده است (%(type)s). هر تأییدکننده فقط یک بار در هر قانون قابل افزودن است."
+
+msgid "Add at least one approver in 'Who should approve'."
+msgstr "دست‌کم یک تأییدکننده در «چه کسی باید تأیید کند» اضافه کنید."

@@ -954,3 +954,6 @@ msgstr "سرور ایمیل خود را متصل کنید"
 
 msgid "Send emails on behalf of {company} straight from the app."
 msgstr "از داخل برنامه، به نام {company} ایمیل بفرستید."
+
+msgid "A mail template with this title already exists in this company."
+msgstr "قالب ایمیلی با این عنوان از قبل در این شرکت وجود دارد."

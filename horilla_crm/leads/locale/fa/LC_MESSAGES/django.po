@@ -1129,3 +1129,109 @@ msgstr "یک سرنخ به‌طور کامل: چه کسی است و هر کار�
 
 msgid "Campaigns this lead is part of."
 msgstr "کمپین‌هایی که این سرنخ در آن‌ها عضو است."
+
+msgid "This lost reason already exists."
+msgstr "این دلیل از دست رفتن از قبل وجود دارد."
+
+msgid "Select an incoming mail configuration."
+msgstr "یک پیکربندی ایمیل ورودی انتخاب کنید."
+
+msgid "Select an owner for the created records."
+msgstr "یک مالک برای رکوردهای ایجادشده انتخاب کنید."
+
+msgid "Enter at least one keyword."
+msgstr "دست‌کم یک کلمه کلیدی وارد کنید."
+
+msgid "Each keyword must be 100 characters or fewer."
+msgstr "هر کلمه کلیدی باید حداکثر ۱۰۰ نویسه باشد."
+
+#, python-format
+msgid "Invalid email address: %(emails)s"
+msgstr "نشانی ایمیل نامعتبر: %(emails)s"
+
+msgid "Select an active incoming mail configuration."
+msgstr "یک پیکربندی ایمیل ورودی فعال انتخاب کنید."
+
+msgid "Converted Leads"
+msgstr "سرنخ‌های تبدیل‌شده"
+
+msgid "No response"
+msgstr "بدون پاسخ"
+
+msgid "Not interested"
+msgstr "علاقه‌مند نیست"
+
+msgid "Chose a competitor"
+msgstr "رقیب را انتخاب کرد"
+
+msgid "Bad timing"
+msgstr "زمان نامناسب"
+
+msgid "Wrong contact / not a fit"
+msgstr "مخاطب اشتباه / نامتناسب"
+
+msgid "Duplicate or junk"
+msgstr "تکراری یا بی‌ارزش"
+
+msgid "Lost Reason"
+msgstr "دلیل از دست رفتن"
+
+msgid "Lost Reasons"
+msgstr "دلایل از دست رفتن"
+
+msgid "Open stages form the funnel; Converted and Lost are where a lead ends."
+msgstr "مراحل باز قیف را می‌سازند؛ «تبدیل‌شده» و «بازنده» پایان کار یک سرنخ هستند."
+
+msgid "Please select a lost reason."
+msgstr "لطفاً دلیل از دست رفتن را انتخاب کنید."
+
+msgid "No Lost stage is configured for this company. Add a lead stage with the type Lost first."
+msgstr "برای این شرکت هیچ مرحله «بازنده» پیکربندی نشده است. ابتدا یک مرحله سرنخ با نوع «بازنده» اضافه کنید."
+
+msgid "Close Lead"
+msgstr "بستن سرنخ"
+
+msgid "Please select whether this lead is Converted or Lost:"
+msgstr "لطفاً مشخص کنید این سرنخ «تبدیل‌شده» است یا «بازنده»:"
+
+msgid "Please select Converted or Lost."
+msgstr "لطفاً «تبدیل‌شده» یا «بازنده» را انتخاب کنید."
+
+msgid "You don't have permission to convert this lead."
+msgstr "شما اجازه تبدیل این سرنخ را ندارید."
+
+msgid "Lost reason"
+msgstr "دلیل از دست رفتن"
+
+msgid "Select a reason"
+msgstr "یک دلیل انتخاب کنید"
+
+msgid "No lead capture form has been created yet."
+msgstr "هنوز هیچ فرم دریافت سرنخی ایجاد نشده است."
+
+msgid "A converted lead cannot be marked as lost."
+msgstr "سرنخ تبدیل‌شده را نمی‌توان از دست رفته علامت زد."
+
+msgid "No Lost stage is configured for this company."
+msgstr "برای این شرکت هیچ مرحله «بازنده» پیکربندی نشده است."
+
+msgid "Converted leads are read-only and are listed separately."
+msgstr "سرنخ‌های تبدیل‌شده فقط خواندنی هستند و جداگانه فهرست می‌شوند."
+
+msgid "View Converted Leads"
+msgstr "مشاهده سرنخ‌های تبدیل‌شده"
+
+msgid "Lost Reason Is Required"
+msgstr "دلیل از دست رفتن الزامی است"
+
+msgid "Why this lead is being marked as lost."
+msgstr "چرا این سرنخ از دست رفته علامت زده می‌شود."
+
+msgid "The lead's activities, notes and emails will also show on this contact."
+msgstr "فعالیت‌ها، یادداشت‌ها و ایمیل‌های سرنخ در این مخاطب هم نمایش داده می‌شوند."
+
+msgid "The lead's activities, notes and emails will also show on this opportunity."
+msgstr "فعالیت‌ها، یادداشت‌ها و ایمیل‌های سرنخ در این فرصت هم نمایش داده می‌شوند."
+
+msgid "Define the reasons offered when a lead is marked as lost."
+msgstr "دلایلی را تعریف کنید که هنگام علامت زدن سرنخ به‌عنوان از دست رفته پیشنهاد می‌شوند."

@@ -550,3 +550,15 @@ msgstr "رکوردی که فعالیت برای آن است. برای باز ک�
 
 msgid "Edit, duplicate or delete the activity."
 msgstr "فعالیت را ویرایش، کپی یا حذف کنید."
+
+msgid "All day: select the date(s) this covers. Time is not needed."
+msgstr "تمام روز: تاریخ یا تاریخ‌هایی را که شامل می‌شود انتخاب کنید. ساعت لازم نیست."
+
+msgid "End time must be later than start time on the same date."
+msgstr "در یک تاریخ، زمان پایان باید بعد از زمان شروع باشد."
+
+msgid "End date and time must be later than start date and time."
+msgstr "تاریخ و زمان پایان باید بعد از تاریخ و زمان شروع باشد."
+
+msgid "You don't have permission to change this activity."
+msgstr "شما اجازه تغییر این فعالیت را ندارید."

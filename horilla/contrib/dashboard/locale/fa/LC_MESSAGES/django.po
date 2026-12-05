@@ -849,3 +849,24 @@ msgstr "بازه‌ی تاریخ"
 
 msgid "Key Numbers"
 msgstr "اعداد کلیدی"
+
+msgid "Enter a short description"
+msgstr "یک توضیح کوتاه وارد کنید"
+
+msgid "Turn this on to show the dashboard on your Home page. Only one dashboard can be the default, so your current default is turned off."
+msgstr "این گزینه را روشن کنید تا داشبورد در صفحه اصلی شما نمایش داده شود. فقط یک داشبورد می‌تواند پیش‌فرض باشد، بنابراین پیش‌فرض فعلی شما خاموش می‌شود."
+
+msgid "Here's your business at a glance. Track your leads, manage relationships, and stay on top of your sales performance."
+msgstr "نمای کلی کسب‌وکار شما در یک نگاه. سرنخ‌هایتان را پیگیری کنید، ارتباط‌ها را مدیریت کنید و عملکرد فروشتان را زیر نظر داشته باشید."
+
+msgid "You don't have permission to change this dashboard"
+msgstr "شما اجازه تغییر این داشبورد را ندارید"
+
+msgid "This dashboard is your Home page. Turn off to go back to the standard home page."
+msgstr "این داشبورد صفحه اصلی شماست. برای بازگشت به صفحه اصلی استاندارد آن را خاموش کنید."
+
+msgid "Turn on to show this dashboard on your Home page. Only one dashboard can be the default."
+msgstr "برای نمایش این داشبورد در صفحه اصلی آن را روشن کنید. فقط یک داشبورد می‌تواند پیش‌فرض باشد."
+
+msgid "You don't have permission to delete this component."
+msgstr "شما اجازه حذف این مؤلفه را ندارید."

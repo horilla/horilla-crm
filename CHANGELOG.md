@@ -37,6 +37,81 @@ date and open a fresh Unreleased above it.
 ### Security      — vulnerabilities fixed; link the advisory and credit the reporter
 -->
 
+## [1.19.0] — 2026-12-04
+
+### Breaking
+
+- Lead and opportunity stages no longer have an `is_final` column. `stage_type`
+  (`open`, `won`, `lost`) replaces it, and `is_final` stays only as a read-only
+  property. Run `python manage.py migrate` before using this release. The lead
+  migration (`leads/0012_lead_stage_type_replaces_is_final`) and the opportunity
+  migration (`opportunities/0008_opportunity_stage_type_replaces_is_final`) are
+  hand-written data migrations, not the generated ones: they convert the stages
+  before the column is dropped. See
+  [lead stages](docs/horilla_crm/leads/lead_stages.md) and
+  [opportunity stages](docs/horilla_crm/opportunities/opportunity_stages.md).
+- Extensions that read `non_editable_fields` on a Details tab should call
+  `get_non_editable_fields()` instead.
+
+### Added
+
+- Closed dialog on the lead pipeline: convert the lead or mark it lost with a
+  reason from a per-company list, managed under Settings, Lead, Lost Reasons.
+  The lead Kanban has a Converted column that asks for the reason or the
+  conversion on drop.
+- `HorillaSelect`, one dropdown widget with a placeholder that fits the field
+  and a clear button, and the shared `{% error_box %}` tag.
+- Import wizard with a field mapping list, themed steps, a result page, and a
+  choice to skip mapping errors.
+- Boolean custom field type, and custom field requirements managed from
+  Field Requirements.
+- Inline booking status change with a reason when cancelling.
+- Rebuilt WhatsApp Bot Rule builder with the Horilla navbar and layout switch.
+- Description under each dashboard component, and favourite stars that toggle
+  in the browser for dashboards, folders and reports.
+- Select all on the export column lists, and drag and drop for the column and
+  field selectors.
+- `get_non_editable_fields()` on Details tabs, `get_display_name()` on leads,
+  and public `get_missing_convert_targets()` and `process_*` steps on the lead
+  convert view, so extensions can change them.
+
+### Changed
+
+- Every list, tab, link and settings page checks the permission of what it
+  manages. A record's tabs, notes, attachments, related lists, mail, calls and
+  cadences follow the record's own access, including per-record grants, parent
+  records and own-record permissions. Controls a user cannot use are hidden.
+- The Leads by Stage and Deals by Stage charts count every record that reached
+  a stage and leave lost records out.
+- Stages are ordered open stages, Converted or Closed Won, then Lost, and each
+  company keeps one won stage.
+- Forms show required stars, one standard error per field, and the shared error
+  box. Dropdowns show one empty option with a placeholder.
+- A list row, Kanban card or card view item opens the record from anywhere on
+  it. A Kanban move no longer redraws the board.
+- Set Target preselects the period and type, and a role's target is split among
+  its lowest roles. Targets follow the forecast target permissions.
+- Home tiles show only records the user may view.
+- Mails to wrong addresses are marked Bounced, and bounce notices stay out of
+  the Inbox.
+- Calendar, login history and Working Hours use the user's date and time format.
+  The timeline follows the company's fiscal year.
+- This Week and This Month follow the Shamsi calendar for a user on it.
+- WhatsApp model names are prefixed with WhatsApp in permission lists.
+
+### Fixed
+
+- Refused Kanban moves stay on the board, owner columns are scoped to the
+  company, and large group-bys stay fast.
+- A converted lead keeps Related Lists read-only, and cadence enrolment and
+  duplicate merges are blocked on locked records. A merge needs change access
+  to every record.
+- The notification list no longer grows with the number of notifications.
+- Import accepts text fields, falls back for invalid numbers, and one bad row
+  no longer fails the whole import.
+- Dark mode no longer turns profile photos into white discs.
+- The browser no longer restores integration switches to an old state.
+
 ## [1.18.2] — 2026-11-27
 
 ### Added

@@ -18,10 +18,14 @@ from horilla.apps import apps
 
 # First party imports (Horilla)
 from horilla.auth.mixins import login_redirect
-from horilla.contrib.core.models import KanbanGroupBy
+from horilla.contrib.core.models import KanbanPreference
 from horilla.contrib.core.utils import (
+    filter_hidden_fields,
     get_currency_display_value,
     get_user_field_permission,
+)
+from horilla.contrib.generics.templatetags.horilla_tags._shared import (
+    format_datetime_value,
 )
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import FieldDoesNotExist, FieldError, ImproperlyConfigured
@@ -32,7 +36,7 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.web import HttpNotFound, HttpResponse, QueryDict, ScriptResponse
 
 # Local imports
-from ..methods import group_label_with_company, group_order_by
+from ..methods import get_field_icon, group_label_with_company, group_order_by
 from .list import HorillaListView
 
 logger = logging.getLogger(__name__)
@@ -51,6 +55,11 @@ class HorillaKanbanView(HorillaListView):
     paginate_by = 30
     filterset_module = "filters"
     kanban_attrs: str = None
+    show_subtitle: bool = True  # False: only the title, details start at the 2nd column
+    show_avatar: bool = False  # set True to show the initials circle on cards
+    list_column_visibility = (
+        False  # cards use the view's own `columns`, not per-user saved columns
+    )
     height_kanban = None
     # Order items within each column: "-updated_at" (newest updated first) or override with tuple/list
     kanban_order_by = "-updated_at"
@@ -422,6 +431,41 @@ class HorillaKanbanView(HorillaListView):
         except Exception as e:
             return HttpResponse(status=500, content=f"Error: {str(e)}")
 
+    def _card_value(self, value):
+        """Text shown for a card field; dates and times use the user's formats."""
+        if value is None:
+            return "–"
+        formatted = format_datetime_value(
+            value,
+            user=self.request.user,
+            company=get_active_company(self.request),
+        )
+        return formatted if formatted is not None else str(value)
+
+    def _get_columns(self):
+        """Card fields: the user's saved selection, else the view's own ``columns``."""
+        saved = KanbanPreference.all_objects.filter(
+            user=self.request.user,
+            app_label=self.model._meta.app_label,
+            model_name=self.model.__name__,
+        ).first()
+        # One selection per kanban view class, so each tab of a tabbed page can
+        # show its own fields.
+        card_fields = (saved.card_fields if saved else None) or {}
+        if not isinstance(card_fields, dict):
+            card_fields = {}
+        saved_columns = [
+            [f[0], f[1]]
+            for f in card_fields.get(self.__class__.__name__, [])
+            if isinstance(f, (list, tuple)) and len(f) >= 2
+        ]
+        if not saved_columns:
+            return super()._get_columns()
+        visible = filter_hidden_fields(
+            self.request.user, self.model, [col[1] for col in saved_columns]
+        )
+        return [col for col in saved_columns if col[1] in visible]
+
     def _get_kanban_exclude_include_fields(self, view_type="kanban"):
         """Return (exclude_fields, include_fields) used by Kanban/GroupBy settings for this view."""
         exclude_str = getattr(self, "exclude_kanban_fields", "") or ""
@@ -438,7 +482,7 @@ class HorillaKanbanView(HorillaListView):
         exclude_fields, include_fields = self._get_kanban_exclude_include_fields(
             view_type
         )
-        temp = KanbanGroupBy(model_name=model_name, app_label=app_label)
+        temp = KanbanPreference(model_name=model_name, app_label=app_label)
         choices = temp.get_model_groupby_fields(
             user=self.request.user,
             exclude_fields=exclude_fields,
@@ -463,13 +507,14 @@ class HorillaKanbanView(HorillaListView):
 
         model_name = self.model.__name__
         app_label = self.model._meta.app_label
-        default_group = KanbanGroupBy.all_objects.filter(
+        default_group = KanbanPreference.all_objects.filter(
             model_name=model_name,
             app_label=app_label,
             user=self.request.user,
-            view_type="kanban",
         ).first()
-        preferred = default_group.field_name if default_group else self.group_by_field
+        preferred = (
+            default_group.field_name if default_group else None
+        ) or self.group_by_field
         allowed = self._get_allowed_group_by_fields(view_type="kanban")
         result = None
         if (
@@ -518,6 +563,8 @@ class HorillaKanbanView(HorillaListView):
         context["apps_label"] = app_label
         context["model_name"] = model_name
         context["kanban_attrs"] = self.kanban_attrs
+        context["show_avatar"] = self.show_avatar
+        context["show_subtitle"] = self.show_subtitle
         context["class_name"] = self.__class__.__name__
         context["height_kanban"] = self.height_kanban
         if not group_by:
@@ -794,7 +841,8 @@ class HorillaKanbanView(HorillaListView):
                             {
                                 "name": field_name,
                                 "label": column["label"],
-                                "value": str(value) if value is not None else "–",
+                                "icon": get_field_icon(self.model, field_name),
+                                "value": self._card_value(value),
                             }
                         )
 
@@ -815,6 +863,8 @@ class HorillaKanbanView(HorillaListView):
                     ),
                     "group_by_field": group_by,
                     "kanban_attrs": self.kanban_attrs,
+                    "show_avatar": self.show_avatar,
+                    "show_subtitle": self.show_subtitle,
                 }
             )
         except FieldError as e:
@@ -953,7 +1003,8 @@ class HorillaKanbanView(HorillaListView):
                         {
                             "name": field_name,
                             "label": column["label"],
-                            "value": str(value) if value is not None else "–",
+                            "icon": get_field_icon(self.model, field_name),
+                            "value": self._card_value(value),
                         }
                     )
 
@@ -974,6 +1025,8 @@ class HorillaKanbanView(HorillaListView):
                 "model_name": self.model.__name__ if self.model else "",
                 "key": column_key,
                 "kanban_attrs": self.kanban_attrs,
+                "show_avatar": self.show_avatar,
+                "show_subtitle": self.show_subtitle,
             }
 
             return HttpResponse(

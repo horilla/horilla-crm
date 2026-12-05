@@ -118,6 +118,20 @@ def get_field(obj, field_path):
         return ""
 
 
+@register.filter
+def field_icon(obj, field_name):
+    """Return the Font Awesome icon class for ``field_name`` of ``obj``'s model."""
+    from horilla.contrib.generics.methods import get_field_icon
+
+    return get_field_icon(obj.__class__, field_name)
+
+
+@register.filter
+def detail_columns(columns, show_subtitle=True):
+    """Return the columns shown as icon rows: those after the title (and subtitle)."""
+    return columns[2:] if show_subtitle else columns[1:]
+
+
 @register.filter(name="format")
 def format_filter(string: str, instance: object):
     """

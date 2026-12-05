@@ -535,6 +535,12 @@ def get_user_pending_step(instance, user):
     for step in get_pending_user_steps(instance):
         if user_matches_approver_step(user, step, instance=instance):
             return step
+    # Users with the Approval Instance change permission (incl. superusers) may
+    # act on any pending step, even when they are not its configured approver.
+    if user_has_approval_model_perm(user, change=True):
+        steps = get_pending_user_steps(instance)
+        if steps:
+            return steps[0]
     return None
 
 

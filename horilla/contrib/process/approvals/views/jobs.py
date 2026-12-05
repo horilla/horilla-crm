@@ -147,8 +147,8 @@ class ApprovalJobListView(LoginRequiredMixin, HorillaListView):
             "src": "assets/icons/respond.svg",
             "img_class": "w-4 h-4",
             # Only a pending approver can respond; a user who sees the job through
-            # the Approval Instance permission gets no Respond button on that row.
-            "hidden_if": lambda job: not is_user_pending_approver(
+            # the Approval Instance permission sees the Respond button disabled.
+            "disabled_if": lambda job: not is_user_pending_approver(
                 job, getattr(get_current_request(), "user", None)
             ),
             "attrs": """

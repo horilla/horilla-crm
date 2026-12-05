@@ -7,22 +7,10 @@
                 <div>
                     <h3 class="text-md font-semibold">{% trans "Export Data" %}</h3>
                     <p class="text-xs text-gray-500">
-                        {% trans "Export records to a file, or schedule recurring exports." %}
+                        {% trans "Export records to a file." %}
                     </p>
                 </div>
             </div>
-
-            <button
-                id="reloadScheduleListButton"
-                hidden
-                hx-get="{{ request.path }}?{{ request.GET.urlencode }}"
-                hx-target="#schedule-export-wrapper"
-                hx-trigger="click"
-                hx-select="#schedule-export-wrapper"
-                hx-swap="outerHTML"
-            >
-                click
-            </button>
 
             <form
                 id="exportform"
@@ -87,8 +75,10 @@
                 </div>
 
                 <div class="flex justify-end mt-5 gap-2">
-                    {% url 'core:schedule_modal' as btn_hx_get_url %}
-                    {% btn _("Schedule") variant="outline" sizing="text-sm px-5 py-2" extra_class="bg-white" type="button" id="scheduleBtn" hx_get=btn_hx_get_url hx_target="#modalBox" hx_push_url="false" hx_on_click="openModal();" hx_include="[name=module], [name=export_format], [name^='expo_']" %}
+                    {% load_registered_html "export_actions" "export" as export_actions_html %}
+                    {% for tpl in export_actions_html %}
+                        {% include tpl %}
+                    {% endfor %}
                     {% btn _("Export") sizing="text-sm px-5 py-2" extra_class="nextBtn" type="button" id="openExportColumnsBtn" %}
                 </div>
             </form>
@@ -179,52 +169,30 @@
                     </div>
                 </div>
             </div>
-            <div id="schedule-export-wrapper">
-                {% if scheduled_exports %}
-                    <div id="schedule-export" class="pt-6">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="text-md font-semibold">{% trans "Scheduled Exports" %}</h3>
+            {% load_registered_html "export_footer" "export" as export_footer_html %}
+            {% for tpl in export_footer_html %}
+                {% include tpl %}
+            {% empty %}
+                <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg p-6 border border-[#efefef]">
+                    <div class="flex items-start gap-6">
+                        <div class="flex-shrink-0 w-[138px]">
+                            <img src="{% static 'assets/img/export.png' %}" alt="{% trans 'Export' %}">
                         </div>
-                        <div
-                            id="mainSession"
-                            class="pt-5"
-                            hx-get="{% url 'core:schedule_export_list' %}?{{ request.GET.urlencode }}"
-                            hx-trigger="load"
-                        >
-                        </div>
-                    </div>
-                {% else %}
-                    <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg p-6 border border-[#efefef]">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-[138px]">
-                                <img src="{% static 'assets/img/export.png' %}" alt="{% trans 'Export' %}">
-                            </div>
 
-                            <div class="flex-1">
-                                <h4 class="font-semibold text-gray-800 mb-3">{% trans "Quick Tips" %}</h4>
-                                <ul class="space-y-2 text-sm text-gray-700">
-                                    <li class="flex items-start gap-2">
-                                        <span
-                                        >{% trans "Select multiple modules to export data from different sections at once" %}</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <span
-                                        >{% trans "Choose from Excel, CSV, or PDF formats based on your needs" %}</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <span
-                                        >{% trans "You can set an end date for scheduled exports or leave it blank for indefinite scheduling" %}</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <span
-                                        >{% trans "Export immediately by clicking the Export button, or schedule for automated recurring exports" %}</span>
-                                    </li>
-                                </ul>
-                            </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800 mb-3">{% trans "Quick Tips" %}</h4>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <span>{% trans "Select multiple modules to export data from different sections at once" %}</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span>{% trans "Choose from Excel, CSV, or PDF formats based on your needs" %}</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
-                {% endif %}
-            </div>
+                </div>
+            {% endfor %}
             <script
                 src="{% static 'core/assets/js/export_view.js' %}"
                 data-select-all-label="{% trans 'Select All' %}"

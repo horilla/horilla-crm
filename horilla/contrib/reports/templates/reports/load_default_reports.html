@@ -6,63 +6,157 @@
             hx-target="#modalBox"
             hx-swap="innerHTML"
         >
-            <!-- Select All Option -->
-            <div class="mb-2 p-2">
-                <label class="flex items-center text-sm font-semibold text-primary-600">
-                    <input
-                        type="checkbox"
-                        id="master-select-all"
-                        class="bg-[#E9EDF7] w-4 h-4 rounded-sm accent-[#e54f38] me-2"
-                        onchange="toggleAllReports(this)"
-                    >
+            <input
+                type="text"
+                id="default-report-search"
+                placeholder="{% trans 'Search' %}"
+                autocomplete="off"
+                class="text-color-600 py-1.5 px-3 w-full border border-dark-50 rounded-md focus-visible:outline-0 placeholder:text-[#d3d3d3] placeholder:text-xs text-sm [transition:.3s] focus:border-primary-600"
+                oninput="filterDefaultReports(this.value)"
+            >
+
+            <div class="flex items-center justify-between mt-4 mb-3 border border-[#dddddd] rounded-md px-3 py-2">
+                <label class="flex items-center gap-2 text-sm font-semibold text-primary-600 cursor-pointer w-fit">
+                    <input type="checkbox" id="master-select-all" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-600 cursor-pointer" onchange="toggleAllReports(this)">
                     {% trans "Select All" %}
                 </label>
+                <span id="default-report-count" class="text-xs text-[#474747]">0 {% trans "selected" %}</span>
             </div>
 
-            <!-- Reports Grid (Two Columns) -->
-            <div class="max-h-[300px] overflow-y-auto custom-scroll">
-                <div class="grid grid-cols-2 gap-2">
-                    {% for report in reports %}
-                        <div class="border border-primary-300 rounded-lg p-2 hover:border-primary-600 transition-colors">
-                            <label class="flex items-center space-x-3 cursor-pointer">
-                                <input
-                                    class="w-3 h-3 border border-[#cfcfcf] rounded-sm accent-[#e54f38] report-checkbox"
-                                    type="checkbox"
-                                    name="selected_reports"
-                                    value="{{ report.name }}"
-                                    onchange="updateSelectAll()"
-                                >
-                                <span class="flex-1 text-sm">{{ report.name }}</span>
+            <div class="flex gap-3 h-[340px]">
+                <!-- Folders -->
+                <div class="w-56 shrink-0 overflow-y-auto custom-scroll">
+                    <ul class="bg-white flex flex-col space-y-1 text-sm font-normal text-gray-500 border-[1px] border-[#dddddd] rounded-md p-3">
+                    {% for group in report_groups %}
+                        <li class="mb-0">
+                            <a
+                                href="#"
+                                class="default-folder-tab items-center p-2 rounded-md bg-transparent text-[#3d3d3d] w-full flex gap-3"
+                                data-target="default-folder-{{ forloop.counter }}"
+                                onclick="event.preventDefault(); showDefaultFolder(this)"
+                            >
+                                <span class="flex-1 truncate">{{ group.name }}</span>
+                                <span class="folder-count bg-white text-primary-600 p-2 h-6 font-semibold rounded-full flex items-center justify-center">{{ group.reports|length }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Reports of the selected folder -->
+                <div class="flex-1 min-w-0 overflow-y-auto custom-scroll border border-[#dddddd] rounded-md">
+                    {% for group in report_groups %}
+                        <div id="default-folder-{{ forloop.counter }}" class="default-folder-pane hidden report-group">
+                            <label class="flex items-center gap-3 px-3 py-2.5 border-b border-[#dddddd] text-xs font-semibold uppercase text-[#474747] cursor-pointer sticky top-0 bg-white z-10">
+                                <input type="checkbox" class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-600 cursor-pointer group-checkbox" onchange="toggleReportGroup(this)">
+                                {{ group.name }}
+                                <span class="ms-auto font-normal normal-case">{% trans "Chart" %}</span>
                             </label>
+                            <div class="grid grid-cols-1 gap-2 p-3">
+                                {% for report in group.reports %}
+                                    <div class="report-item border border-primary-300 rounded-lg p-2 hover:border-primary-600 transition-colors" data-name="{{ report.name|lower }}">
+                                        <label class="flex items-center space-x-3 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                name="selected_reports"
+                                                value="{{ report.name }}"
+                                                class="w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-600 cursor-pointer report-checkbox"
+                                                onchange="updateSelectAll()"
+                                            >
+                                            <span class="flex-1 text-sm">{{ report.name }}</span>
+                                            {% if report.chart_type %}
+                                                <span class="text-[11px] capitalize text-[#474747] bg-gray-100 rounded-full px-2 py-0.5">{{ report.chart_type }}</span>
+                                            {% endif %}
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
                         </div>
                     {% endfor %}
+                    <p id="default-report-empty" class="hidden text-sm text-[#474747] text-center py-6">{% trans "No reports found." %}</p>
                 </div>
             </div>
 
-            <div class="mt-4 flex justify-end space-x-2">
+            <div class="mt-4 flex justify-end">
                 {% btn _("Create") type="submit" %}
             </div>
         </form>
     {% else %}
-        <p class="text-sm text-gray-500 text-center py-4 col-span-2">{% trans "No reports found." %}</p>
+        <p class="text-sm text-[#474747] text-center py-4">{% trans "All default reports are already added." %}</p>
     {% endif %}
 </div>
 
 <script>
-    function toggleAllReports(selectAllCheckbox) {
-      const reportCheckboxes = document.querySelectorAll('.report-checkbox');
-      reportCheckboxes.forEach(checkbox => {
-        checkbox.checked = selectAllCheckbox.checked;
+    function visibleBoxes(scope) {
+      return Array.from((scope || document).querySelectorAll('.report-item'))
+        .filter(item => !item.classList.contains('hidden'))
+        .map(item => item.querySelector('.report-checkbox'));
+    }
+
+    function showDefaultFolder(tab) {
+      document.querySelectorAll('.default-folder-tab').forEach(t => {
+        const on = t === tab;
+        t.classList.toggle('text-white', on);
+        t.classList.toggle('bg-primary-600', on);
+        t.classList.toggle('bg-transparent', !on);
+        t.classList.toggle('text-[#3d3d3d]', !on);
+      });
+      document.querySelectorAll('.default-folder-pane').forEach(pane => {
+        pane.classList.toggle('hidden', pane.id !== tab.dataset.target);
       });
     }
 
-    function updateSelectAll() {
-      const reportCheckboxes = document.querySelectorAll('.report-checkbox');
-      const selectAllCheckbox = document.getElementById('master-select-all');
-      const allChecked = Array.from(reportCheckboxes).every(checkbox => checkbox.checked);
-      const anyChecked = Array.from(reportCheckboxes).some(checkbox => checkbox.checked);
-
-      selectAllCheckbox.checked = allChecked;
-      selectAllCheckbox.indeterminate = false;
+    function toggleAllReports(master) {
+      visibleBoxes().forEach(c => { c.checked = master.checked; });
+      updateSelectAll();
     }
+
+    function toggleReportGroup(groupCheckbox) {
+      visibleBoxes(groupCheckbox.closest('.report-group'))
+        .forEach(c => { c.checked = groupCheckbox.checked; });
+      updateSelectAll();
+    }
+
+    function filterDefaultReports(term) {
+      term = term.trim().toLowerCase();
+      document.querySelectorAll('.report-item').forEach(item => {
+        item.classList.toggle('hidden', !!term && !item.dataset.name.includes(term));
+      });
+      const tabs = Array.from(document.querySelectorAll('.default-folder-tab'));
+      const current = tabs.find(t => !document.getElementById(t.dataset.target).classList.contains('hidden'));
+      const withMatches = tabs.filter(t => visibleBoxes(document.getElementById(t.dataset.target)).length);
+      tabs.forEach(t => t.classList.toggle('opacity-40', withMatches.length > 0 && !withMatches.includes(t)));
+      if (withMatches.length && (!current || !withMatches.includes(current))) {
+        showDefaultFolder(withMatches[0]);
+      }
+      document.getElementById('default-report-empty').classList.toggle('hidden', withMatches.length > 0);
+      updateSelectAll();
+    }
+
+    function updateSelectAll() {
+      const all = Array.from(document.querySelectorAll('.report-checkbox'));
+      const visible = visibleBoxes();
+      const checkedVisible = visible.filter(c => c.checked).length;
+      const master = document.getElementById('master-select-all');
+      master.checked = visible.length > 0 && checkedVisible === visible.length;
+      master.indeterminate = checkedVisible > 0 && checkedVisible < visible.length;
+
+      document.querySelectorAll('.default-folder-tab').forEach(tab => {
+        const group = document.getElementById(tab.dataset.target);
+        const boxes = visibleBoxes(group);
+        const done = boxes.filter(c => c.checked).length;
+        const gbox = group.querySelector('.group-checkbox');
+        gbox.checked = boxes.length > 0 && done === boxes.length;
+        gbox.indeterminate = done > 0 && done < boxes.length;
+        const count = tab.querySelector('.folder-count');
+        count.textContent = (done ? done + ' / ' : '') + boxes.length;
+      });
+      document.getElementById('default-report-count').textContent =
+        all.filter(c => c.checked).length + ' {% trans "selected" %}';
+    }
+
+    (function () {
+      const first = document.querySelector('.default-folder-tab');
+      if (first) showDefaultFolder(first);
+    })();
 </script>

@@ -9,7 +9,7 @@
             draggable="false"
         {% endif %}
         ondragstart="drag(event)"
-        class="transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg"
+        class="relative transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg hover:z-20 focus-within:z-20"
     >
         {% if kanban_attrs.permission or kanban_attrs.own_permission %}
             {% filter_actions_by_permission kanban_attrs|wrap_in_list item as row_allowed_attrs %}
@@ -28,14 +28,14 @@
         >
             {% if allowed_actions %}
                 <button
-                    class="card-item-menu-btn p-1.5 text-gray-400 hover:text-primary-600"
+                    class="card-item-menu-btn p-1 text-gray-400 hover:text-primary-600"
                     id="kanb-{{ item.pk }}"
                     data-dropdown-toggle="kann-{{ item.pk }}"
                     type="button"
                     onclick="event.stopPropagation()"
                     aria-label="{% trans 'Menu' %}"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -51,9 +51,9 @@
                 data-no-row-click
                 onclick="event.stopPropagation()"
                 hx-disinherit="hx-target hx-swap hx-select hx-push-url"
-                class="card-item-menu hidden bg-white rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-[100px]"
+                class="card-item-menu hidden bg-white rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_8%)] min-w-[110px]"
             >
-                <ul class="py-2 text-sm" aria-labelledby="kanb-{{ item.pk }}">
+                <ul class="py-1 text-xs" aria-labelledby="kanb-{{ item.pk }}">
                     {% for action in allowed_actions %}
                         <li>
                             <button
@@ -69,12 +69,18 @@
                 </ul>
             </div>
 
-            <div class="flex gap-3 mb-2 border-b border-b-[#565e6c13]">
-                <div class="rounded-full w-8 h-8 shrink-0 overflow-hidden">
-                    <div class="bg-primary-400 text-primary-600 w-full h-full flex items-center justify-center font-medium">
-                        {{ item.display_columns.0.value|shortname }}
+            <div class="flex gap-3 mb-2{% if show_avatar %} pb-2 border-b border-b-[#565e6c13]{% endif %}">
+                {% if show_avatar %}
+                    <div class="rounded-full w-8 h-8 shrink-0 overflow-hidden">
+                        {% if item.profile %}
+                            <img src="{{ item.profile.url }}" alt="" class="w-full h-full object-cover">
+                        {% else %}
+                            <div class="bg-primary-400 text-primary-600 w-full h-full flex items-center justify-center font-medium">
+                                {{ item.display_columns.0.value|shortname }}
+                            </div>
+                        {% endif %}
                     </div>
-                </div>
+                {% endif %}
 
                 <div class="flex-1 min-w-0 {% if allowed_actions %}pe-6{% endif %}">
                     {% if item.display_columns %}
@@ -84,8 +90,8 @@
 
                             {% if allowed_kanban_attrs %}
                                 <p
-                                    class="card-open-title mb-0.5 cursor-pointer truncate hover:!text-primary-600"
-                                    title="{{ item.display_columns.0.value|default:'–'|escape }}"
+                                    class="card-open-title mb-0 leading-5 cursor-pointer truncate text-sm font-semibold text-gray-900 hover:!text-primary-600"
+                                    title="{% trans item.display_columns.0.label %}: {{ item.display_columns.0.value|default:'–'|escape }}"
                                     {% for attr_name, attr_value in kanban_attrs.items %}
                                         {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' %}
                                             {{ attr_name }}="{{ attr_value|format:item|safe }}"
@@ -96,8 +102,8 @@
                                 </p>
                             {% else %}
                                 <p
-                                    class="mb-0.5 truncate"
-                                    title="{{ item.display_columns.0.value|default:'–'|escape }}"
+                                    class="mb-0 leading-5 truncate text-sm font-semibold text-gray-900"
+                                    title="{% trans item.display_columns.0.label %}: {{ item.display_columns.0.value|default:'–'|escape }}"
                                 >
                                     {{ item.display_columns.0.value|default:"–"|escape }}
                                 </p>
@@ -105,8 +111,8 @@
                         {% else %}
                             {# No permission check - render normally (string attrs) #}
                             <p
-                                class="card-open-title mb-0.5 truncate {% if kanban_attrs %} cursor-pointer hover:!text-primary-600{% endif %}"
-                                title="{{ item.display_columns.0.value|default:'–'|escape }}"
+                                class="card-open-title mb-0 leading-5 truncate text-sm font-semibold text-gray-900 {% if kanban_attrs %} cursor-pointer hover:!text-primary-600{% endif %}"
+                                title="{% trans item.display_columns.0.label %}: {{ item.display_columns.0.value|default:'–'|escape }}"
                                 {% if kanban_attrs %}
                                     {% for attr_name, attr_value in kanban_attrs.items %}
                                         {% if attr_name not in 'class style permission own_permission owner_field owner_method row_click' %}
@@ -118,12 +124,12 @@
                                 {{ item.display_columns.0.value|default:"–"|escape }}
                             </p>
                         {% endif %}
-                        {% if item.display_columns|length > 1 %}
+                        {% if show_subtitle and item.display_columns|length > 1 %}
                             <p
-                                class="text-xs text-[#565E6C] mb-0.5 truncate"
-                                title="{{ item.display_columns.1.value|default:'–'|escape }}"
+                                class="text-xs text-gray-500 leading-4 flex items-center gap-2.5 min-w-0"
+                                title="{% trans item.display_columns.1.label %}: {{ item.display_columns.1.value|default:'–'|escape }}"
                             >
-                                {{ item.display_columns.1.value|default:"–"|escape }}
+                                <span class="truncate">{{ item.display_columns.1.value|default:"–"|escape }}</span>
                             </p>
                         {% endif %}
                     {% else %}
@@ -132,13 +138,17 @@
                 </div>
             </div>
 
-            {% for column in item.display_columns|slice:"2:" %}
-                <p class="text-xs text-[#565E6C] mb-0.5 leading-tight flex gap-1 min-w-0 overflow-hidden">
-                    <span class="font-medium flex-shrink-0">{% trans column.label %}:</span>
-                    <span
-                        class="truncate block max-w-full min-w-0"
-                        title="{{ column.value|default:'–'|escape }}"
-                    >{{ column.value|default:"–"|escape }}</span>
+            {% for column in item.display_columns|detail_columns:show_subtitle %}
+                <p
+                    class="text-xs text-gray-600 mb-0.5 last:mb-0 leading-5 flex items-center gap-2.5 min-w-0 overflow-hidden"
+                    title="{% trans column.label %}: {{ column.value|default:'–'|escape }}"
+                >
+                    {% if column.icon %}
+                        <span class="w-5 h-5 rounded-full bg-primary-300 text-primary-600 flex items-center justify-center flex-shrink-0 text-[9px]"><i class="fa-solid {{ column.icon }}"></i></span>
+                    {% else %}
+                        <span class="font-medium flex-shrink-0">{% trans column.label %}:</span>
+                    {% endif %}
+                    <span class="truncate block max-w-full min-w-0">{{ column.value|default:"–"|escape }}</span>
                 </p>
             {% endfor %}
         </div>

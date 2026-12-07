@@ -183,8 +183,10 @@ class HorillaBulkExportMixin:
         if columns:
             # Filter out histories and full_histories from selected columns
             columns = [col for col in columns if col not in exclude_from_export]
-            column_headers = [field[0] for field in model_fields if field[1] in columns]
-            selected_fields = [field for field in model_fields if field[1] in columns]
+            selected_fields = HorillaBulkExportMixin._match_selected_columns(
+                self.model, columns, model_fields, table_columns
+            )
+            column_headers = [field[0] for field in selected_fields]
             return selected_fields, column_headers, None
 
         # Use table columns instead of all model fields, preserving
@@ -205,6 +207,50 @@ class HorillaBulkExportMixin:
                 HttpResponse("No table columns defined for export", status=400),
             )
         return selected_fields, column_headers, None
+
+    @staticmethod
+    def _match_selected_columns(model, columns, model_fields, table_columns):
+        """
+        Map the selected column names to ``(label, name, field)`` export entries.
+
+        Table columns are often display methods (e.g. ``status_col``,
+        ``related_object_col``) rather than model fields. Those are resolved
+        through the model's optional ``EXPORT_COLUMN_ALIASES`` (display column
+        -> plain-text attribute) so they are exported instead of dropped.
+        Columns shown in the table keep the table's order, followed by the
+        additionally selected model fields in model order.
+        """
+        aliases = getattr(model, "EXPORT_COLUMN_ALIASES", None) or {}
+        model_fields_by_name = {field[1]: field for field in model_fields}
+        table_labels = {col[1]: str(col[0]) for col in table_columns}
+        selected = set(columns)
+
+        resolved = []
+        seen = set()
+
+        def add(label, name, field):
+            if name not in seen:
+                seen.add(name)
+                resolved.append((label, name, field))
+
+        for col in table_columns:
+            name = col[1]
+            if name not in selected:
+                continue
+            if name in model_fields_by_name:
+                add(*model_fields_by_name[name])
+                continue
+            target = aliases.get(name, name)
+            if target in model_fields_by_name:
+                _label, target_name, target_field = model_fields_by_name[target]
+                add(table_labels[name], target_name, target_field)
+            elif hasattr(model, target):
+                add(table_labels[name], target, None)
+
+        for field in model_fields:
+            if field[1] in selected:
+                add(*field)
+        return resolved
 
     def _build_export_rows(self, queryset, selected_fields):
         """Build the exported row data for ``queryset`` from ``selected_fields``."""
@@ -247,7 +293,7 @@ class HorillaBulkExportMixin:
             if value and isinstance(value, str) and "<" in value:
                 value = re.sub(r"<[^>]+>", "", value).strip()
         elif isinstance(field, ForeignKey):
-            value = str(getattr(value, "username", value)) if value else ""
+            value = str(value) if value else ""
         elif isinstance(field, ManyToManyField):
             # Handle ManyToManyField (e.g., tags)
             value = ", ".join(str(item) for item in value.all()) if value else ""

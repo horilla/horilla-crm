@@ -215,6 +215,12 @@ class Activity(HorillaCoreModel):
 
     OWNER_FIELDS = ["owner", "assigned_to", "participants", "meeting_host"]
     SORT_FIELD_MAPPING = {"related_object_col": "related_object"}
+    # List-view display columns (HTML) -> plain-text attributes used on export
+    EXPORT_COLUMN_ALIASES = {
+        "status_col": "get_status_display",
+        "related_object_col": "related_object",
+        "meeting_link_col": "get_meeting_url_display",
+    }
 
     class Meta:
         """

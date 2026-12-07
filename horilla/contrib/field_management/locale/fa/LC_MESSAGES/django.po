@@ -555,3 +555,10 @@ msgstr "چیدمان فرم %(model)s"
 
 msgid "Delete this form layout? The create form goes back to the default."
 msgstr "این چیدمان فرم حذف شود؟ فرم ایجاد به حالت پیش‌فرض برمی‌گردد."
+
+#, python-format
+msgid "%(label)s (Required)"
+msgstr "%(label)s (الزامی)"
+
+msgid "Boolean"
+msgstr "بولی"

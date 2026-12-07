@@ -4539,3 +4539,197 @@ msgstr "آشنایی با محیط"
 
 msgid "Quick Actions"
 msgstr "اقدامات سریع"
+
+msgid "End time must be after start time on the same day. Use 24-hour time (for example 5:30 PM as 17:30, not 05:30)."
+msgstr "در یک روز، زمان پایان باید بعد از زمان شروع باشد. از قالب ۲۴ ساعته استفاده کنید (مثلاً ۵:۳۰ بعدازظهر را ۱۷:۳۰ بنویسید، نه ۰۵:۳۰)."
+
+msgid "Select at least one weekday for the hours."
+msgstr "دست‌کم یک روز هفته را برای این ساعت‌ها انتخاب کنید."
+
+msgid "No role"
+msgstr "بدون نقش"
+
+msgid "This currency has already been added."
+msgstr "این ارز قبلاً اضافه شده است."
+
+msgid "The export runs every week on this day."
+msgstr "خروجی هر هفته در این روز گرفته می‌شود."
+
+msgid "The export runs on this day every month. In months without this day (for example the 31st in April), it is skipped."
+msgstr "خروجی هر ماه در این روز گرفته می‌شود. در ماه‌هایی که این روز را ندارند (مثلاً روز ۳۱ در آوریل)، انجام نمی‌شود."
+
+msgid "The export runs on this day of the selected month every year. In years without this date (for example 29 February), it is skipped."
+msgstr "خروجی هر سال در این روز از ماه انتخاب‌شده گرفته می‌شود. در سال‌هایی که این تاریخ را ندارند (مثلاً ۲۹ فوریه)، انجام نمی‌شود."
+
+#, python-format
+msgid "Which column in your file has the %(name)s?"
+msgstr "کدام ستون فایل شما %(name)s را دارد؟"
+
+msgid "Used when the file has nothing for this field: the cell is empty, a value has no match below, or no column is selected."
+msgstr "وقتی فایل برای این فیلد چیزی ندارد استفاده می‌شود: خانه خالی است، مقداری در فهرست زیر معادلی ندارد، یا ستونی انتخاب نشده است."
+
+msgid "Used when the file has nothing for this field: the cell is empty, or no column is selected."
+msgstr "وقتی فایل برای این فیلد چیزی ندارد استفاده می‌شود: خانه خالی است یا ستونی انتخاب نشده است."
+
+msgid "Select Fallback"
+msgstr "انتخاب مقدار جایگزین"
+
+msgid "Skip Errors & Continue"
+msgstr "رد کردن خطاها و ادامه"
+
+msgid "Continue without fixing. Rows with these errors are skipped and listed in the import error file."
+msgstr "بدون اصلاح ادامه دهید. ردیف‌های دارای این خطاها رد می‌شوند و در فایل خطاهای واردات فهرست می‌شوند."
+
+msgid "Check values"
+msgstr "بررسی مقادیر"
+
+msgid "Using Fallback"
+msgstr "با مقدار جایگزین"
+
+msgid "Mapped + Fallback"
+msgstr "نگاشت شده + مقدار جایگزین"
+
+msgid "Mapped File Column"
+msgstr "ستون نگاشت‌شده فایل"
+
+msgid "Choose what should happen to the rows in your file."
+msgstr "انتخاب کنید با ردیف‌های فایل شما چه شود."
+
+msgid "Create new records"
+msgstr "ایجاد رکوردهای جدید"
+
+msgid "Add every row in your file as a new record."
+msgstr "هر ردیف فایل به‌عنوان یک رکورد جدید اضافه شود."
+
+msgid "Update existing records"
+msgstr "به‌روزرسانی رکوردهای موجود"
+
+msgid "Change records that already exist. Rows with no match are skipped."
+msgstr "رکوردهایی که از قبل وجود دارند تغییر کنند. ردیف‌های بدون رکورد منطبق رد می‌شوند."
+
+msgid "Create and update"
+msgstr "ایجاد و به‌روزرسانی"
+
+msgid "Update records that match, and create new ones for the rest."
+msgstr "رکوردهای منطبق به‌روزرسانی شوند و برای بقیه رکورد جدید ایجاد شود."
+
+msgid "How should existing records be found?"
+msgstr "رکوردهای موجود چگونه پیدا شوند؟"
+
+msgid "Pick the fields that identify a record, such as Email. A row updates an existing record when these fields have the same values."
+msgstr "فیلدهایی را که یک رکورد را مشخص می‌کنند، مانند ایمیل، انتخاب کنید. وقتی مقدار این فیلدها یکسان باشد، ردیف رکورد موجود را به‌روزرسانی می‌کند."
+
+msgid "Review your import"
+msgstr "بازبینی واردات"
+
+msgid "Use Edit to change a step."
+msgstr "برای تغییر یک مرحله از «ویرایش» استفاده کنید."
+
+msgid "Upload file"
+msgstr "بارگذاری فایل"
+
+msgid "Map fields"
+msgstr "نگاشت فیلدها"
+
+msgid "fields mapped"
+msgstr "فیلد نگاشت شده"
+
+msgid "columns in your file are not used and will be ignored."
+msgstr "ستون فایل شما استفاده نمی‌شود و نادیده گرفته می‌شود."
+
+msgid "Import action"
+msgstr "نوع واردات"
+
+msgid "matched by"
+msgstr "تطبیق بر اساس"
+
+msgid "Every row in your file will be added as a new record. Existing records are not changed."
+msgstr "هر ردیف فایل شما به‌عنوان یک رکورد جدید اضافه می‌شود. رکوردهای موجود تغییر نمی‌کنند."
+
+msgid "Existing records that match a row will be updated. Rows with no matching record are skipped."
+msgstr "رکوردهای موجودی که با یک ردیف منطبق باشند به‌روزرسانی می‌شوند. ردیف‌های بدون رکورد منطبق رد می‌شوند."
+
+msgid "Matching records will be updated, and rows with no match will be created as new records."
+msgstr "رکوردهای منطبق به‌روزرسانی می‌شوند و ردیف‌های بدون رکورد منطبق به‌عنوان رکورد جدید ایجاد می‌شوند."
+
+msgid "Imported by"
+msgstr "وارد شده توسط"
+
+msgid "Finished"
+msgstr "پایان"
+
+msgid "seconds"
+msgstr "ثانیه"
+
+msgid "What next?"
+msgstr "قدم بعدی چیست؟"
+
+msgid "Fix the rows in the report, then import the file again."
+msgstr "ردیف‌های گزارش را اصلاح کنید، سپس فایل را دوباره وارد کنید."
+
+msgid "Your records are ready in the module you imported into."
+msgstr "رکوردهای شما در ماژولی که در آن وارد کردید آماده‌اند."
+
+msgid "Download Error Report"
+msgstr "دانلود گزارش خطا"
+
+msgid "View Import History"
+msgstr "مشاهده تاریخچه واردات"
+
+msgid "Import completed successfully"
+msgstr "واردات با موفقیت انجام شد"
+
+msgid "No records were imported"
+msgstr "هیچ رکوردی وارد نشد"
+
+msgid "Import completed with some errors"
+msgstr "واردات با چند خطا انجام شد"
+
+msgid "All rows in your file were imported."
+msgstr "همه ردیف‌های فایل شما وارد شدند."
+
+msgid "Every row had a problem. Review the errors below, fix your file and try again."
+msgstr "همه ردیف‌ها مشکل داشتند. خطاهای زیر را بررسی کنید، فایل را اصلاح کنید و دوباره تلاش کنید."
+
+msgid "Some rows could not be imported. Review the errors below."
+msgstr "برخی ردیف‌ها وارد نشدند. خطاهای زیر را بررسی کنید."
+
+msgid "Rows imported"
+msgstr "ردیف‌های وارد شده"
+
+msgid "Errors encountered"
+msgstr "خطاهای رخ‌داده"
+
+msgid "Download the full report to see all of them."
+msgstr "برای دیدن همه آن‌ها گزارش کامل را دانلود کنید."
+
+msgid "Import details"
+msgstr "جزئیات واردات"
+
+msgid "The uploaded file has no data rows. Add at least one row below the header and upload it again."
+msgstr "فایل بارگذاری‌شده هیچ ردیف داده‌ای ندارد. دست‌کم یک ردیف زیر سرستون‌ها اضافه کنید و دوباره بارگذاری کنید."
+
+msgid "The file has no data rows."
+msgstr "فایل هیچ ردیف داده‌ای ندارد."
+
+msgid "The file has no data rows, so nothing was imported."
+msgstr "فایل هیچ ردیف داده‌ای ندارد، بنابراین چیزی وارد نشد."
+
+#, python-format
+msgid "%(model)s matching query does not exist."
+msgstr "%(model)s منطبق با این درخواست وجود ندارد."
+
+msgid "Refresh the list to pick up the latest changes, without refreshing the whole page."
+msgstr "فهرست را بازخوانی کنید تا آخرین تغییرات بدون بازخوانی کل صفحه نمایش داده شوند."
+
+#, python-format
+msgid ""
+"Select\n"
+"                            %(label)s"
+msgstr "انتخاب %(label)s"
+
+#, python-format
+msgid ""
+"Select\n"
+"                                %(label)s"
+msgstr "انتخاب %(label)s"

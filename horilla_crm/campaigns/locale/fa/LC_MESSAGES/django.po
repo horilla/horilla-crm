@@ -317,3 +317,9 @@ msgstr "کمپین‌های کوچک‌تری که زیرمجموعه‌ی ای�
 
 msgid "Deals this campaign helped create."
 msgstr "معامله‌هایی که این کمپین به ایجادشان کمک کرده است."
+
+msgid "Select a lead."
+msgstr "یک سرنخ انتخاب کنید."
+
+msgid "Select a contact."
+msgstr "یک مخاطب انتخاب کنید."

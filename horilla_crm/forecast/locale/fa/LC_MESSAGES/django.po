@@ -775,3 +775,16 @@ msgstr "هدف نقش بین %(count)s کاربر تقسیم شد."
 
 msgid "You can only set targets for users below you in the hierarchy."
 msgstr "فقط می‌توانید برای کاربرانی که در سلسله‌مراتب زیر شما هستند هدف تعیین کنید."
+
+msgid "The roles below plus the own share of this role. Change it to give this role a share of its own."
+msgstr "مجموع نقش‌های زیرمجموعه به‌علاوه سهم خود این نقش. برای دادن سهمی مستقل به این نقش، آن را تغییر دهید."
+
+msgid "The target is divided equally among the users of the lowest roles to start. A role above them shows the roles below it plus its own share, which starts at 0. Change a role's figure, or open it and change a user, to give it a share of its own."
+msgstr "در ابتدا هدف به‌طور مساوی بین کاربران پایین‌ترین نقش‌ها تقسیم می‌شود. هر نقش بالاتر مجموع نقش‌های زیرمجموعه به‌علاوه سهم خودش را نشان می‌دهد که از ۰ شروع می‌شود. برای دادن سهمی مستقل به یک نقش، رقم آن را تغییر دهید یا آن را باز کنید و رقم یک کاربر را تغییر دهید."
+
+msgid "Reset Split"
+msgstr "بازنشانی تقسیم"
+
+#, python-format
+msgid "Target amount is required for row %(row)s."
+msgstr "مبلغ هدف برای ردیف %(row)s الزامی است."

@@ -855,3 +855,6 @@ msgstr "روی هر روزی کلیک کنید"
 
 msgid "Click any day, or any time slot in the day and week views, to open this small menu."
 msgstr "روی هر روز، یا در نمای روز و هفته روی هر بازه‌ی زمانی، کلیک کنید تا این منوی کوچک باز شود."
+
+msgid "You can only delete your own unavailability."
+msgstr "فقط می‌توانید عدم دسترسی خودتان را حذف کنید."

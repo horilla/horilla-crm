@@ -1250,3 +1250,24 @@ msgstr "هنوز هیچ ارائه‌دهنده تماسی در دسترس نی�
 #: calls/templates/calls/tab_providers.html:19
 msgid "Setup Guide"
 msgstr "راهنمای راه‌اندازی"
+
+msgid "Enter the auth token / API secret."
+msgstr "توکن احراز هویت / رمز API را وارد کنید."
+
+msgid "Select at least one role."
+msgstr "دست‌کم یک نقش انتخاب کنید."
+
+msgid "Select at least one user."
+msgstr "دست‌کم یک کاربر انتخاب کنید."
+
+msgid "Configured"
+msgstr "پیکربندی شده"
+
+msgid "Not configured"
+msgstr "پیکربندی نشده"
+
+msgid "By default, the number set by your administrator is used."
+msgstr "به‌طور پیش‌فرض، شماره‌ای که مدیر سیستم تعیین کرده استفاده می‌شود."
+
+msgid "Caller ID is required. Your changes were not saved."
+msgstr "شناسه تماس‌گیرنده الزامی است. تغییرات شما ذخیره نشد."

@@ -540,3 +540,9 @@ msgstr "گزارش‌های آماده‌ای را که می‌خواهید اض
 
 msgid "Tick this to choose every report at once."
 msgstr "برای انتخاب همه‌ی گزارش‌ها با هم، این را تیک بزنید."
+
+msgid "Refresh the report with the latest data."
+msgstr "گزارش را با آخرین داده‌ها بازخوانی کنید."
+
+msgid "This report has no records yet. It fills in when there is data to show; use Refresh to update it."
+msgstr "این گزارش هنوز رکوردی ندارد. وقتی داده‌ای برای نمایش باشد پر می‌شود؛ برای به‌روزرسانی از «بازخوانی» استفاده کنید."

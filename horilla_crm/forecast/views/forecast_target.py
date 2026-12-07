@@ -54,7 +54,13 @@ from horilla_crm.forecast.utils import get_assignable_target_user_ids
 
 
 def scope_target_users(request, queryset):
-    """Limit ``queryset`` of users to those the requester may set targets for."""
+    """Limit ``queryset`` of users to those the requester may set targets for.
+
+    Only users of the active company are offered, not every company's users.
+    """
+    company = get_active_company(request)
+    if company:
+        queryset = queryset.filter(company=company)
     assignable = get_assignable_target_user_ids(request.user)
     if assignable is None:
         return queryset

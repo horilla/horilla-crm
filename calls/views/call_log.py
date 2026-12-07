@@ -44,28 +44,36 @@ logger = logging.getLogger(__name__)
 
 
 def _call_record(request, kwargs):
-    """The record a call belongs to, from the request or from the call log's own link."""
-    data = request.POST if request.method == "POST" else request.GET
-    model_name = (
-        request.GET.get("model_name")
-        or data.get("model_name")
-        or data.get("related_model_name")
-    )
-    object_id = (
-        request.GET.get("object_id")
-        or data.get("object_id")
-        or data.get("related_object_id")
-    )
+    """
+    The record a call belongs to.
+
+    When the URL addresses a call log (``pk``) the record is always the call
+    log's own related record: the request must never choose which record
+    authorizes access to a call log it does not own. Only create flows with no
+    target call log (e.g. click-to-call) take the record from the request.
+    """
     try:
+        pk = kwargs.get("pk")
+        if pk is not None:
+            call_log = CallLog.all_objects.filter(pk=pk).first()
+            return call_log.get_related_object() if call_log else None
+
+        data = request.POST if request.method == "POST" else request.GET
+        model_name = (
+            request.GET.get("model_name")
+            or data.get("model_name")
+            or data.get("related_model_name")
+        )
+        object_id = (
+            request.GET.get("object_id")
+            or data.get("object_id")
+            or data.get("related_object_id")
+        )
         if model_name and object_id:
             model_class = HorillaContentType.objects.get(
                 model=model_name.lower()
             ).model_class()
             return model_class.objects.filter(pk=int(object_id)).first()
-        pk = kwargs.get("pk")
-        if pk:
-            call_log = CallLog.all_objects.filter(pk=pk).first()
-            return call_log.get_related_object() if call_log else None
     except Exception:
         return None
     return None

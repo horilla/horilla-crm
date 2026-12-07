@@ -955,11 +955,6 @@ class EditEntersCriteriaTests(WorkflowTestCase):
 
     def setUp(self):
         super().setUp()
-        # Workflow models opt in, and Department is not one of them.
-        workflow_models = FEATURE_REGISTRY["workflow_models"]
-        if Department not in workflow_models:
-            workflow_models.append(Department)
-            self.addCleanup(workflow_models.remove, Department)
         self.rule = self.department_rule("Department opened", description="Open")
         patcher = mock.patch.object(methods, "execute_action")
         self.execute = patcher.start()
@@ -1609,3 +1604,69 @@ class RepeatFormAndPageTests(WorkflowTestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Repeats every 1 Days")
+
+
+class RulePageActionDetailTests(WorkflowTestCase):
+    """The rule page shows what each action does without opening its edit form."""
+
+    def setUp(self):
+        super().setUp()
+        user_logged_in.disconnect(post_login)
+        self.addCleanup(user_logged_in.connect, post_login)
+        self.admin = User.objects.create_superuser(
+            username="workflow-admin",
+            email="admin@example.com",
+            password="x",
+            company=self.company,
+        )
+        self.client.force_login(self.admin)
+
+    def page(self):
+        """The rule page's HTML."""
+        response = self.client.get(
+            reverse("workflow:workflow_rule_detail_view", args=[self.rule.pk]),
+            HTTP_HX_REQUEST="true",
+        )
+        self.assertEqual(response.status_code, 200)
+        return response.content.decode()
+
+    def test_an_assign_task_action_shows_its_task_fields(self):
+        """The title, due date, priority and status of a task show on the page."""
+        self.action(
+            "assign_task",
+            {
+                "title": "Follow up with the account",
+                "due_basis": "rule_trigger_date",
+                "due_in_days": "2",
+                "priority": "high",
+                "status": "not_started",
+            },
+        )
+        content = self.page()
+        self.assertIn("Follow up with the account", content)
+        self.assertIn("2 day(s) after Rule Trigger Date", content)
+        self.assertIn("High", content)
+        self.assertIn("Not Started", content)
+
+    def test_a_notification_action_shows_its_recipient_and_message(self):
+        """The recipient and custom message of a notification show on the page."""
+        self.action(
+            "notification",
+            {"to": "self", "custom_message": "Please review this account"},
+        )
+        content = self.page()
+        self.assertIn("Self (User who triggered)", content)
+        self.assertIn("Please review this account", content)
+
+    def test_a_time_trigger_shows_when_it_runs(self):
+        """A time trigger shows its delay, direction and trigger date."""
+        self.action(
+            "notification",
+            {"to": "self"},
+            model=WorkflowTimeTriggerAction,
+            delay_value=3,
+            delay_unit="days",
+            delay_direction="after",
+            trigger_date_field="rule_trigger_date",
+        )
+        self.assertIn("3 Days After Rule Trigger Date", self.page())

@@ -1,3 +1,4 @@
+{% if columns %}
 {% for data in queryset %}
     {% with first_cell=columns|first %}
         {% if first_cell %}
@@ -15,7 +16,7 @@
         {% col_attr_has_permission None data as row_attr_allowed %}
     {% endif %}
     <div
-        class="card-item px-3 py-2 rounded-[5px] text-sm relative bg-white [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg {% if row_attr_allowed and row_attrs|get_item:'hx-get' and row_attrs.row_click != False %}cursor-pointer{% endif %}"
+        class="card-item px-3 py-2 rounded-[5px] text-sm relative bg-white [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-0 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg hover:z-20 focus-within:z-20 {% if row_attr_allowed and row_attrs|get_item:'hx-get' and row_attrs.row_click != False %}cursor-pointer{% endif %}"
         {% if row_attr_allowed and row_attrs|get_item:'hx-get' and row_attrs.row_click != False %}
             data-row-open
             {% for attr_name, attr_value in row_attrs.items %}
@@ -30,13 +31,13 @@
             {% filter_actions_by_permission visible_actions data as allowed_actions %}
             {% if allowed_actions %}
                 <button
-                    class="card-item-menu-btn p-1.5 text-gray-400 hover:text-primary-600"
+                    class="card-item-menu-btn p-1 text-gray-400 hover:text-primary-600"
                     type="button"
                     data-dropdown-toggle="card-menu-{{ data.id }}"
                     onclick="event.stopPropagation()"
                     aria-label="{% trans 'Menu' %}"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -50,9 +51,9 @@
                     data-no-row-click
                     onclick="event.stopPropagation()"
                     hx-disinherit="hx-target hx-swap hx-select hx-push-url"
-                    class="card-item-menu hidden bg-white rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] min-w-[100px]"
+                    class="card-item-menu hidden bg-white rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_8%)] min-w-[110px]"
                 >
-                    <ul class="py-2 text-sm" aria-labelledby="card-menu-{{ data.id }}">
+                    <ul class="py-1 text-xs" aria-labelledby="card-menu-{{ data.id }}">
                         {% for action in allowed_actions %}
                             <li>
                                 <button
@@ -71,12 +72,14 @@
         {% endif %}
 
         {% with first_cell=columns|first %}
-            <div class="flex gap-3 mb-2 border-b border-b-[#565e6c13]">
-                <div class="rounded-full w-8 h-8 overflow-hidden flex-shrink-0 bg-primary-500">
-                    <div class="bg-primary-400 text-primary-600 w-full h-full flex items-center justify-center font-medium">
-                        {{ data|get_field:first_cell.1|default:data.id|shortname }}
+            <div class="flex gap-3 mb-2{% if show_avatar %} pb-2 border-b border-b-[#565e6c13]{% endif %}">
+                {% if show_avatar %}
+                    <div class="rounded-full w-8 h-8 overflow-hidden flex-shrink-0 bg-primary-500">
+                        <div class="bg-primary-400 text-primary-600 w-full h-full flex items-center justify-center font-medium">
+                            {{ data|get_field:first_cell.1|default:data.id|shortname }}
+                        </div>
                     </div>
-                </div>
+                {% endif %}
                 <div class="flex-1 min-w-0 overflow-visible {% if allowed_actions %}pe-6{% endif %}">
                     {% if first_cell %}
                         {% with col_attrs_for_field=col_attrs|lookup:first_cell.1 %}
@@ -85,7 +88,8 @@
                                     {% filter_actions_by_permission col_attrs_for_field|wrap_in_list data as allowed_col_attrs %}
                                     {% if allowed_col_attrs %}
                                         <p
-                                            class="card-open-title group mb-0.5 cursor-pointer overflow-visible font-medium text-color-700 hover:!text-primary-600"
+                                            class="card-open-title group mb-0 leading-5 cursor-pointer overflow-visible text-sm font-semibold text-gray-900 hover:!text-primary-600"
+                                            title="{% trans first_cell.0 %}: {{ data|get_field:first_cell.1|default:'N/A'|escape }}"
                                             {% for attr_name, attr_value in col_attrs_for_field.items %}
                                                 {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' and attr_name != 'permission' and attr_name != 'own_permission' and attr_name != 'owner_field' and attr_name != 'owner_method' %}
                                                     {{ attr_name }}="{{ attr_value|format:data }}"
@@ -95,20 +99,20 @@
                                             {% if data|get_field:first_cell.1|length > 20 %}
                                                 <span
                                                     class="block max-w-full truncate group-hover:!text-primary-600"
-                                                    title="{{ data|get_field:first_cell.1|default:'N/A'|escape }}"
                                                 >{{ data|get_field:first_cell.1|truncatechars:20|escape }}</span>
                                             {% else %}
                                                 {{ data|get_field:first_cell.1|default:"N/A"|escape }}
                                             {% endif %}
                                         </p>
                                     {% else %}
-                                        <p class="mb-0.5 font-medium text-color-700">
+                                        <p class="mb-0 leading-5 text-sm font-semibold text-gray-900" title="{% trans first_cell.0 %}: {{ data|get_field:first_cell.1|default:'N/A'|escape }}">
                                             {{ data|get_field:first_cell.1|default:"N/A"|escape }}
                                         </p>
                                     {% endif %}
                                 {% else %}
                                     <p
-                                        class="card-open-title group mb-0.5 cursor-pointer overflow-visible font-medium text-color-700 hover:!text-primary-600"
+                                        class="card-open-title group mb-0 leading-5 cursor-pointer overflow-visible text-sm font-semibold text-gray-900 hover:!text-primary-600"
+                                            title="{% trans first_cell.0 %}: {{ data|get_field:first_cell.1|default:'N/A'|escape }}"
                                         {% for attr_name, attr_value in col_attrs_for_field.items %}
                                             {% if attr_name != 'class' and attr_name != 'style' and attr_name != 'row_click' %}
                                                 {{ attr_name }}="{{ attr_value|format:data }}"
@@ -118,7 +122,6 @@
                                         {% if data|get_field:first_cell.1|length > 20 %}
                                             <span
                                                 class="block max-w-full truncate group-hover:!text-primary-600"
-                                                title="{{ data|get_field:first_cell.1|default:'N/A'|escape }}"
                                             >{{ data|get_field:first_cell.1|truncatechars:20|escape }}</span>
                                         {% else %}
                                             {{ data|get_field:first_cell.1|default:"N/A"|escape }}
@@ -126,11 +129,10 @@
                                     </p>
                                 {% endif %}
                             {% else %}
-                                <p class="mb-0.5 font-medium text-color-700 overflow-visible">
+                                <p class="mb-0 leading-5 text-sm font-semibold text-gray-900 overflow-visible" title="{% trans first_cell.0 %}: {{ data|get_field:first_cell.1|default:'N/A'|escape }}">
                                     {% if data|get_field:first_cell.1|length > 20 %}
                                         <span
                                             class="truncate block max-w-full"
-                                            title="{{ data|get_field:first_cell.1|default:'N/A'|escape }}"
                                         >{{ data|get_field:first_cell.1|truncatechars:20|escape }}</span>
                                     {% else %}
                                         {{ data|get_field:first_cell.1|default:"N/A"|escape }}
@@ -139,16 +141,16 @@
                             {% endif %}
                         {% endwith %}
 
-                        {% if columns|length > 1 %}
+                        {% if show_subtitle and columns|length > 1 %}
                             {% with second_cell=columns|slice:":2"|last %}
-                                <p class="text-xs text-[#565E6C] mb-0.5 overflow-visible">
+                                <p
+                                    class="text-xs text-gray-500 leading-4 flex items-center gap-2.5 min-w-0 overflow-visible"
+                                    title="{% trans second_cell.0 %}: {{ data|get_field:second_cell.1|default:'N/A'|escape }}"
+                                >
                                     {% if data|get_field:second_cell.1|length > 20 %}
-                                        <span
-                                            class="truncate block max-w-full"
-                                            title="{{ data|get_field:second_cell.1|default:'N/A'|escape }}"
-                                        >{{ data|get_field:second_cell.1|truncatechars:20|escape }}</span>
+                                        <span class="truncate block max-w-full min-w-0">{{ data|get_field:second_cell.1|truncatechars:20|escape }}</span>
                                     {% else %}
-                                        {{ data|get_field:second_cell.1|default:"N/A"|escape }}
+                                        <span>{{ data|get_field:second_cell.1|default:"N/A"|escape }}</span>
                                     {% endif %}
                                 </p>
                             {% endwith %}
@@ -158,14 +160,20 @@
             </div>
 
             {% for cell in columns %}
-                {% if not forloop.first and not forloop.counter == 2 %}
-                    <p class="text-xs text-[#565E6C] mb-0.5 leading-tight flex gap-1 min-w-0 overflow-visible">
-                        <span class="font-medium flex-shrink-0">{% trans cell.0 %}:</span>
+                {% if not forloop.first and not show_subtitle or not forloop.first and not forloop.counter == 2 %}
+                    <p
+                        class="text-xs text-gray-600 mb-0.5 last:mb-0 leading-5 flex items-center gap-2.5 min-w-0 overflow-visible"
+                        title="{% trans cell.0 %}: {{ data|get_field:cell.1|default:'N/A'|escape }}"
+                    >
+                        {% with icon=data|field_icon:cell.1 %}
+                            {% if icon %}
+                                <span class="w-5 h-5 rounded-full bg-primary-300 text-primary-600 flex items-center justify-center flex-shrink-0 text-[9px]"><i class="fa-solid {{ icon }}"></i></span>
+                            {% else %}
+                                <span class="font-medium flex-shrink-0">{% trans cell.0 %}:</span>
+                            {% endif %}
+                        {% endwith %}
                         {% if data|get_field:cell.1|length > 20 %}
-                            <span
-                                class="truncate block max-w-full min-w-0"
-                                title="{{ data|get_field:cell.1|default:'N/A'|escape }}"
-                            >{{ data|get_field:cell.1|truncatechars:20|escape }}</span>
+                            <span class="truncate block max-w-full min-w-0">{{ data|get_field:cell.1|truncatechars:20|escape }}</span>
                         {% else %}
                             <span>{{ data|get_field:cell.1|default:"N/A"|escape }}</span>
                         {% endif %}
@@ -188,4 +196,5 @@
         hx-indicator="#loadingIndicator"
     >
     </div>
+{% endif %}
 {% endif %}

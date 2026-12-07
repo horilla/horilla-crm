@@ -242,11 +242,16 @@ class HorillaSelect2DataView(LoginRequiredMixin, View):
             if not _can_view_model(request.user, model):
                 return JsonResponse({"results": [], "pagination": {"more": False}})
             queryset = model.objects.all()
-            if not request.user.has_perm(
+            is_owned_model = bool(getattr(model, "OWNER_FIELDS", None)) or issubclass(
+                model, get_user_model()
+            )
+            if is_owned_model and not request.user.has_perm(
                 f"{model._meta.app_label}.view_{model._meta.model_name}"
             ):
                 # view_own only: limit to records the user owns (or their
                 # subordinates own), same rule as global search and the user picker.
+                # Plain reference data (stages, reasons...) has no owner, so it
+                # is offered to anyone who may view the model.
                 from .queryset_utils import filter_viewable_queryset
 
                 queryset = filter_viewable_queryset(request.user, model, queryset)

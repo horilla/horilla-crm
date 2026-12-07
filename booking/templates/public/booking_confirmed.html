@@ -45,8 +45,15 @@
                     </svg>
                 </div>
 
-                <h2 class="text-xl font-bold text-gray-900 mb-1">{% trans "You're booked!" %}</h2>
-                <p class="text-sm text-gray-500 mb-4">{% trans "A confirmation has been sent to your email." %}</p>
+                {% if booking.status == "pending" and page.requires_confirmation %}
+                    <h2 class="text-xl font-bold text-gray-900 mb-1">{% trans "Request received" %}</h2>
+                    <p class="text-sm text-gray-500 mb-4">
+                        {% trans "Your booking is waiting for confirmation. We will email you the meeting details as soon as it is confirmed." %}
+                    </p>
+                {% else %}
+                    <h2 class="text-xl font-bold text-gray-900 mb-1">{% trans "You're booked!" %}</h2>
+                    <p class="text-sm text-gray-500 mb-4">{% trans "A confirmation has been sent to your email." %}</p>
+                {% endif %}
 
                 {% if rescheduled %}
                     <div class="mb-3 px-3 py-2 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700">

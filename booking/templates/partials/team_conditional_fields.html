@@ -1,0 +1,36 @@
+{% load i18n %}
+{% comment %}
+Out-of-band replacements for the team and confirmation fields. Each one swaps
+the container of the same id already in the form.
+{% endcomment %}
+{% for field in fields %}
+    <div
+        id="{{ field.name }}_container"
+        hx-swap-oob="outerHTML"
+        class="{% if field.field.widget.input_type == 'checkbox' %}text-sm flex flex-col gap-2 relative{% else %}flex flex-col{% endif %}"
+        {% if field.name in hidden %}style="display:none"{% endif %}
+    >
+        {% if field.field.widget.input_type == 'checkbox' %}
+            {% include "partials/boolean_segmented.html" with field=field %}
+        {% else %}
+            <div class="flex justify-between items-center {% if field.field.widget.input_type == 'select' %}mb-2{% else %}mb-1{% endif %}">
+                <label for="{{ field.id_for_label }}" class="text-xs font-semibold text-color-600 flex-1 min-w-0">
+                    {{ field.label }}
+                    {% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+                </label>
+                {% if field.help_text %}
+                    <span
+                        class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0"
+                        title="{{ field.help_text|striptags }}"
+                        aria-label="{{ field.help_text|striptags }}"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20">
+                            <path fill="currentColor" d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z" />
+                        </svg>
+                    </span>
+                {% endif %}
+            </div>
+            <div class="relative">{{ field }}</div>
+        {% endif %}
+    </div>
+{% endfor %}

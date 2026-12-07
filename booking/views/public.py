@@ -11,10 +11,13 @@ from datetime import date, datetime, timedelta
 # Third-party imports (Django)
 from django.conf import settings
 from django.core.cache import cache
+from django.db import transaction
 from django.utils.decorators import method_decorator
 from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.decorators.csrf import csrf_exempt
 
+from horilla.auth.models import User
+from horilla.contrib.core.events import emit
 from horilla.shortcuts import get_object_or_404, redirect, render
 from horilla.urls import reverse_lazy
 from horilla.utils import timezone
@@ -25,10 +28,19 @@ from horilla.views.generic import View
 # First party imports (Horilla)
 from horilla.web import HttpResponse, JsonResponse
 
+from ..events import MEETING_SCHEDULED, apply_replies, meeting_payload
+
 # Local imports
 from ..models import Booking, BookingPage, build_public_booking_url
-from ..signals import booking_submitted
-from ..utils import get_available_slots
+from ..notifications import send_booking_submitted_mail
+from ..utils import (
+    _is_round_robin,
+    ensure_meeting_url,
+    get_available_slots,
+    get_free_members,
+    page_person_can_host_meeting,
+    pick_team_member,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -151,9 +163,11 @@ class PublicBookingView(View):
         participant has an unavailability block that day, otherwise "booked"
         (all slots taken or max_per_day reached)."""
         from ..utils import (
+            _get_all_slots_aware,
             _get_day_hours,
             _get_page_timezone,
             _get_unavailability_for_users,
+            _is_round_robin,
             get_available_slots,
         )
 
@@ -164,6 +178,7 @@ class PublicBookingView(View):
             return json.dumps({})
 
         tz = _get_page_timezone(page)
+        round_robin = _is_round_robin(page)
         all_users = [page.host_id] + list(
             page.participants.values_list("id", flat=True)
         )
@@ -176,7 +191,13 @@ class PublicBookingView(View):
                 slots = get_available_slots(page, current)
                 if not slots:
                     # Tell the visitor why the day can't be picked
-                    blocked = _get_unavailability_for_users(all_users, current, tz)
+                    if round_robin:
+                        # Unavailable only when no slot is left because every
+                        # team member is blocked, not because they are booked
+                        day = _get_all_slots_aware(page, current)
+                        blocked = day["unavailable"] and not day["booked"]
+                    else:
+                        blocked = _get_unavailability_for_users(all_users, current, tz)
                     fully_booked[current.isoformat()] = (
                         "unavailable" if blocked else "booked"
                     )
@@ -265,9 +286,9 @@ class PublicBookingView(View):
                     "bookings for this page. Cancel one to book another."
                 )
 
-        if errors:
+        def render_errors(error_map):
             now = timezone.now()
-            error_list = list(errors.values())
+            error_list = list(error_map.values())
             ctx = {
                 "page": page,
                 "errors": error_list,
@@ -292,6 +313,9 @@ class PublicBookingView(View):
             }
             return render(request, self.template_name, ctx)
 
+        if errors:
+            return render_errors(errors)
+
         end_dt = start_dt + timedelta(minutes=page.duration)
 
         answers = {}
@@ -299,55 +323,72 @@ class PublicBookingView(View):
             q_id = q.get("id", "")
             answers[q_id] = request.POST.get(f"q_{q_id}", "")
 
-        booking = Booking.objects.create(
-            booking_page=page,
-            booker_name=booker_name,
-            booker_email=booker_email,
-            start_datetime=start_dt,
-            end_datetime=end_dt,
-            meeting_url="",
-            status="pending",
-            answers=answers,
-            company=page.company,
-            booker_timezone=tz_name,
-        )
+        # Check the slot again and create the booking under a lock on the page,
+        # so two visitors booking at the same moment cannot take the same slot
+        # or the same team member.
+        with transaction.atomic():
+            BookingPage.objects.select_for_update().get(pk=page.pk)
 
-        if page.is_online and page.meeting_provider:
-            try:
-                from horilla.contrib.activity.views.create_view.meeting_helpers import (
-                    generate_meeting_url,
+            start_local = start_dt.astimezone(host_tz)
+            still_free = start_local.strftime("%H:%M") in [
+                slot.strftime("%H:%M")
+                for slot in get_available_slots(page, start_local.date())
+            ]
+            assigned_to = None
+            if still_free and _is_round_robin(page):
+                free_ids = get_free_members(page, start_dt, end_dt)
+                assigned_to = pick_team_member(page, free_ids)
+                # Automatic assignment needs a member; manual leaves it empty
+                if assigned_to is None and page.assignment_mode == "automatic":
+                    still_free = False
+
+            # A booking is confirmed straight away only when the person it is
+            # with can create the online meeting. Otherwise it waits for them
+            # to connect their account and confirm it.
+            person = User.objects.get(pk=assigned_to) if assigned_to else page.host
+            status = (
+                "confirmed"
+                if not page.requires_confirmation
+                and page_person_can_host_meeting(page, person)
+                else "pending"
+            )
+
+            if not still_free:
+                slot_taken = {
+                    "booking_time": _(
+                        "That slot is no longer available. Please choose another."
+                    )
+                }
+            else:
+                slot_taken = None
+                booking = Booking.objects.create(
+                    booking_page=page,
+                    booker_name=booker_name,
+                    booker_email=booker_email,
+                    start_datetime=start_dt,
+                    end_datetime=end_dt,
+                    meeting_url="",
+                    status=status,
+                    answers=answers,
+                    company=page.company,
+                    booker_timezone=tz_name,
+                    assigned_to_id=assigned_to,
+                    confirmation_requested_at=(
+                        timezone.now() if status == "pending" else None
+                    ),
                 )
 
-                class _BookingAdapter:
-                    """Thin adapter so generate_meeting_url sees the fields it expects."""
+        if slot_taken:
+            return render_errors(slot_taken)
 
-                    title = page.title
-                    start_datetime = booking.start_datetime
-                    end_datetime = booking.end_datetime
+        # A booking that still needs confirmation gets its meeting link only
+        # once it is confirmed
+        if booking.status == "confirmed":
+            ensure_meeting_url(booking, request)
 
-                class _FakeView:
-                    pass
-
-                _v = _FakeView()
-                _v.request = request
-                meet_url = generate_meeting_url(
-                    _v, page.meeting_provider, page.host, _BookingAdapter()
-                )
-                if meet_url:
-                    booking.meeting_url = meet_url
-                    booking.save(update_fields=["meeting_url"])
-            except Exception:
-                logger.exception(
-                    "Failed to generate meeting URL for booking pk=%s", booking.pk
-                )
-
-        booking_submitted.send(
-            sender=Booking,
-            booker_name=booking.booker_name,
-            booker_email=booking.booker_email,
-            booking_instance=booking,
-            company=page.company,
-        )
+        # Tell whoever listens, keep what they send back, then email the booker
+        apply_replies(booking, emit(MEETING_SCHEDULED, meeting_payload(booking)))
+        send_booking_submitted_mail(booking)
 
         return redirect("booking:booking_confirmed", token=booking.cancellation_token)
 
@@ -467,9 +508,11 @@ class PublicBookingCancelView(View):
         booking.cancellation_reason = request.POST.get("reason", "")
         booking.status = "cancelled"
         booking.save(update_fields=["status", "cancellation_reason"])
+        # The customer wrote the reason, so it is not repeated back to them
         threading.Thread(
             target=send_status_change_email,
             args=(booking, "cancelled"),
+            kwargs={"include_reason": False},
             daemon=True,
         ).start()
         return render(
@@ -572,12 +615,61 @@ class PublicBookingRescheduleView(View):
         else:
             errors["booking_time"] = _("Please select a date and time.")
 
+        end_dt = start_dt + timedelta(minutes=page.duration) if start_dt else None
+
+        slot_error = None
         if start_dt and not errors:
-            host_start = start_dt.astimezone(_get_page_timezone(page))
-            available_slots = get_available_slots(page, host_start.date())
-            slot_times = [s.strftime("%H:%M") for s in available_slots]
-            if host_start.strftime("%H:%M") not in slot_times:
-                errors["booking_time"] = _("That slot is no longer available.")
+            # Check the new time again and move the booking under a lock on the
+            # page, ignoring the booking itself so it can move within its slot
+            with transaction.atomic():
+                BookingPage.objects.select_for_update().get(pk=page.pk)
+                host_start = start_dt.astimezone(_get_page_timezone(page))
+                free_times = [
+                    slot.strftime("%H:%M")
+                    for slot in get_available_slots(
+                        page, host_start.date(), exclude_booking=booking
+                    )
+                ]
+                new_member_id = booking.assigned_to_id
+                if host_start.strftime("%H:%M") not in free_times:
+                    slot_error = _("That slot is no longer available.")
+                elif _is_round_robin(page):
+                    free_ids = get_free_members(
+                        page, start_dt, end_dt, exclude_booking=booking
+                    )
+                    # Keep the same member when they are free at the new time
+                    if booking.assigned_to_id not in free_ids:
+                        new_member_id = pick_team_member(page, free_ids)
+                        if (
+                            new_member_id is None
+                            and page.assignment_mode == "automatic"
+                        ):
+                            slot_error = _("That slot is no longer available.")
+
+                if not slot_error:
+                    booking.start_datetime = start_dt
+                    booking.end_datetime = end_dt
+                    update_fields = ["start_datetime", "end_datetime"]
+                    if new_member_id != booking.assigned_to_id:
+                        booking.assigned_to_id = new_member_id
+                        update_fields.append("assigned_to")
+                    if page.requires_confirmation:
+                        # A moved booking needs confirming again, and the old
+                        # meeting link belongs to the old time
+                        booking.status = "pending"
+                        booking.meeting_url = ""
+                        booking.confirmation_requested_at = timezone.now()
+                        update_fields += [
+                            "status",
+                            "meeting_url",
+                            "confirmation_requested_at",
+                        ]
+                    if tz_name:
+                        booking.booker_timezone = tz_name
+                        update_fields.append("booker_timezone")
+                    booking.save(update_fields=update_fields)
+            if slot_error:
+                errors["booking_time"] = slot_error
 
         if errors:
             return render(
@@ -591,15 +683,37 @@ class PublicBookingRescheduleView(View):
                 ),
             )
 
-        end_dt = start_dt + timedelta(minutes=page.duration)
-        booking.start_datetime = start_dt
-        booking.end_datetime = end_dt
-        booking.status = "pending"
-        update_fields = ["start_datetime", "end_datetime", "status"]
-        if tz_name:
-            booking.booker_timezone = tz_name
-            update_fields.append("booker_timezone")
-        booking.save(update_fields=update_fields)
+        # Keep the CRM meeting in step with the booking
+        activity = booking.activity
+        if activity:
+            activity.start_datetime = booking.start_datetime
+            activity.end_datetime = booking.end_datetime
+            activity.meeting_url = booking.meeting_url
+            owner = booking.assigned_to or page.host
+            activity.owner = owner
+            activity.meeting_host = owner
+            activity.save(
+                update_fields=[
+                    "start_datetime",
+                    "end_datetime",
+                    "meeting_url",
+                    "owner",
+                    "meeting_host",
+                ]
+            )
+
+        # A moved booking that needs confirming asks its approver again
+        if page.requires_confirmation:
+            from ..tasks import send_approval_request_email
+
+            review_url = build_public_booking_url(
+                reverse_lazy("booking:my_bookings"), request=request
+            )
+            threading.Thread(
+                target=send_approval_request_email,
+                args=(booking, review_url),
+                daemon=True,
+            ).start()
 
         threading.Thread(
             target=send_status_change_email,

@@ -9,4 +9,8 @@ HORILLA_BEAT_SCHEDULE = {
         "task": "booking.tasks.send_booking_reminders",
         "schedule": timedelta(minutes=15),
     },
+    "auto-cancel-pending-bookings-every-15min": {
+        "task": "booking.tasks.auto_cancel_pending_bookings",
+        "schedule": timedelta(minutes=15),
+    },
 }

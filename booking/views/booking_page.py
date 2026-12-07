@@ -301,6 +301,44 @@ class BookingToggleLocationView(LoginRequiredMixin, View):
 
 
 @method_decorator(htmx_required, name="dispatch")
+class BookingToggleTeamFieldsView(LoginRequiredMixin, View):
+    """
+    Show or hide the team and confirmation fields that depend on Meeting Type,
+    Assignment Mode and Require Confirmation. Each field comes back as an
+    out-of-band swap of its own container, with the values typed so far.
+    """
+
+    def post(self, request, *args, **kwargs):
+        """Re-render the dependent fields for the current values."""
+        from ..forms import TEAM_TOGGLE_FIELDS, team_field_visibility
+
+        post = request.POST
+        initial = {
+            "booking_mode": post.get("booking_mode", "single"),
+            "assignment_mode": post.get("assignment_mode", "automatic"),
+            "assignment_rule": post.get("assignment_rule", "least_booked"),
+            "requires_confirmation": post.get("requires_confirmation") == "on",
+            "confirmed_by": post.get("confirmed_by", "assigned_member"),
+            "auto_cancel_hours": post.get("auto_cancel_hours") or 0,
+            "pending_blocks_slot": post.get("pending_blocks_slot") == "on",
+        }
+        hidden = team_field_visibility(
+            initial["booking_mode"],
+            initial["assignment_mode"],
+            initial["requires_confirmation"],
+        )
+        form = BookingPageForm(initial=initial)
+        return render(
+            request,
+            "partials/team_conditional_fields.html",
+            {
+                "fields": [form[name] for name in TEAM_TOGGLE_FIELDS],
+                "hidden": [name for name, hide in hidden.items() if hide],
+            },
+        )
+
+
+@method_decorator(htmx_required, name="dispatch")
 @method_decorator(permission_required("booking.delete_bookingpage"), name="dispatch")
 class BookingPageDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete a BookingPage."""

@@ -1,0 +1,22 @@
+{% load i18n %}
+<form
+    hx-post="{% url 'booking:booking_assign' instance.pk %}"
+    hx-trigger="change from:find select"
+    hx-swap="outerHTML"
+    hx-vals='js:{in_detail: event.target.closest("#detailModalBox") ? 1 : 0}'
+    class="w-full"
+>
+    {% csrf_token %}
+    <select
+        name="assigned_to"
+        class="js-example-basic-single headselect mt-0 w-full"
+        data-placeholder="{% trans "Select Person" %}"
+    >
+        <option value="" data-hide-in-list {% if not current %}selected{% endif %}>---------</option>
+        {% for member in candidates %}
+            <option value="{{ member.pk }}" {% if current and current.pk == member.pk %}selected{% endif %}>
+                {{ member.get_full_name|default:member.username }}
+            </option>
+        {% endfor %}
+    </select>
+</form>

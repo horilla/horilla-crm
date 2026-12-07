@@ -1,6 +1,6 @@
 {% load i18n %}
 {% if read_only %}
-    <div class="w-full">
+    <div class="w-full" data-native-tooltip="true">
         <select class="js-example-basic-single headselect mt-0 w-full" disabled aria-disabled="true">
             {% for val, label in status_choices %}
                 <option value="{{ val }}" {% if instance.status == val %}selected{% endif %}>

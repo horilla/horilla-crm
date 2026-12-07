@@ -10,6 +10,7 @@ from booking.views.booking_page import (
     BookingPageDeleteView,
     BookingToggleRescheduleCutoffView,
     BookingToggleCancelCutoffView,
+    BookingToggleTeamFieldsView,
     BookingAvailabilityView,
     BookingEmbedView,
 )
@@ -21,6 +22,7 @@ from booking.views.booking_list import (
     MyBookingsNavView,
     MyBookingsListView,
     BookingStatusUpdateView,
+    BookingAssignView,
     BookingDetailModalView,
 )
 from booking.views.public import (
@@ -42,6 +44,7 @@ __all__ = [
     "BookingPageDeleteView",
     "BookingToggleRescheduleCutoffView",
     "BookingToggleCancelCutoffView",
+    "BookingToggleTeamFieldsView",
     "BookingAvailabilityView",
     "BookingEmbedView",
     # Booking list + management

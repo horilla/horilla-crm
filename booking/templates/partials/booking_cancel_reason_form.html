@@ -16,6 +16,17 @@
                     placeholder="{% trans 'Why is this booking being cancelled?' %}"
                 >{{ booking.cancellation_reason }}</textarea>
             </div>
+            <div class="mb-4">
+                <label class="inline-flex items-center gap-2 text-sm text-color-600 cursor-pointer">
+                    <input
+                        type="checkbox"
+                        name="send_reason"
+                        checked
+                        class="rounded border-dark-50"
+                    />
+                    {% trans "Include this reason in the email to the customer" %}
+                </label>
+            </div>
             <div class="flex justify-end gap-2">
                 <button
                     type="submit"

@@ -108,12 +108,14 @@ class BookingListView(LoginRequiredMixin, HorillaListView):
     save_to_list_option = False
     bulk_select_option = False
     store_ordered_ids = True
-    exclude_columns_from_sorting = ["meeting_link_col", "status_col"]
+    list_column_visibility = False
+    exclude_columns_from_sorting = ["meeting_link_col", "status_col", "assigned_to_col"]
 
     columns = [
         "booker_name",
         "booker_email",
         "start_datetime",
+        ("assigned_to", "assigned_to_col"),
         ("status", "status_col"),
         ("meeting_url", "meeting_link_col"),
     ]
@@ -155,16 +157,41 @@ class BookingListView(LoginRequiredMixin, HorillaListView):
 
 
 def _own_bookings_q(user):
-    """Bookings the user hosts/participates in, or whose meeting activity is theirs."""
+    """
+    Bookings the user hosts, is assigned, or whose meeting activity is theirs.
+
+    On Group pages every participant joins every meeting, so they see all of
+    that page's bookings. On One-to-One pages a participant sees only the
+    bookings assigned to them.
+    """
     from horilla.db.models import Q
 
     return (
         Q(booking_page__host=user)
-        | Q(booking_page__participants=user)
+        | (
+            Q(booking_page__participants=user)
+            & ~Q(booking_page__booking_mode="round_robin")
+        )
+        | Q(assigned_to=user)
         | Q(activity__owner=user)
         | Q(activity__assigned_to=user)
         | Q(activity__participants=user)
     )
+
+
+def _editable_bookings(user):
+    """
+    Bookings the user may change: all of them with change_booking, their own
+    with change_own_booking, and always the ones assigned to them.
+    """
+    from horilla.db.models import Q
+
+    if user.has_perm("booking.change_booking"):
+        return Booking.objects.all()
+    allowed = Q(assigned_to=user)
+    if user.has_perm("booking.change_own_booking"):
+        allowed |= _own_bookings_q(user)
+    return Booking.objects.filter(allowed).distinct()
 
 
 class MyBookingsView(LoginRequiredMixin, HorillaView):
@@ -213,7 +240,7 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
     store_ordered_ids = True
     search_url = reverse_lazy("booking:my_bookings_list")
     main_url = reverse_lazy("booking:my_bookings")
-    exclude_columns_from_sorting = ["meeting_link_col", "status_col"]
+    exclude_columns_from_sorting = ["meeting_link_col", "status_col", "assigned_to_col"]
     # Rows are already scoped to host/participant in get_queryset; Booking has
     # no OWNER_FIELDS, so the generic view_own filter would hide every row.
     owner_filtration = False
@@ -223,6 +250,7 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
         "booker_name",
         "booker_email",
         "start_datetime",
+        ("assigned_to", "assigned_to_col"),
         ("status", "status_col"),
         ("meeting_url", "meeting_link_col"),
     ]
@@ -257,13 +285,22 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(permission_required("booking.change_booking"), name="dispatch")
 class BookingStatusUpdateView(LoginRequiredMixin, View):
     """Inline status update from the booking list status dropdown (POST)."""
 
     def post(self, request, pk):
         """Update the booking status and send a notification email if needed."""
-        from ..tasks import send_status_change_email
+        from ..tasks import (
+            build_booking_links,
+            send_booking_confirmed_emails,
+            send_status_change_email,
+        )
+        from ..utils import (
+            can_confirm_booking_slot,
+            ensure_meeting_url,
+            meeting_account_problem,
+            user_can_confirm_booking,
+        )
 
         booking = get_object_or_404(Booking, pk=pk)
         new_status = request.POST.get("status")
@@ -272,8 +309,76 @@ class BookingStatusUpdateView(LoginRequiredMixin, View):
             messages.error(request, _("Invalid status."))
             return ScriptResponse(msgs=True, reload=True)
 
+        # Allowed with the change permissions, or, for a pending booking that
+        # needs confirmation, to the people the page lets confirm it
+        if not (
+            _editable_bookings(request.user).filter(pk=booking.pk).exists()
+            or (
+                new_status in ("confirmed", "cancelled")
+                and booking.can_be_decided_by(request.user)
+            )
+        ):
+            messages.error(
+                request, _("You are not allowed to change this booking's status.")
+            )
+            return ScriptResponse(msgs=True, reload=True)
+
         old_status = booking.status
         is_reason_form = "reason" in request.POST
+
+        # Once a booking has been confirmed it cannot go back to Pending: the
+        # customer already has the confirmation and the meeting link
+        if new_status == "pending" and old_status in (
+            "confirmed",
+            "completed",
+            "no_show",
+        ):
+            messages.error(
+                request,
+                _(
+                    "A confirmed booking cannot be set back to Pending. Cancel it instead."
+                ),
+            )
+            return ScriptResponse(msgs=True, reload=True)
+
+        # Confirming or rejecting a pending booking on a page that needs
+        # confirmation is limited to the people allowed to confirm it
+        needs_confirmation = (
+            old_status == "pending"
+            and new_status in ("confirmed", "cancelled")
+            and booking.booking_page.requires_confirmation
+        )
+        if needs_confirmation and not user_can_confirm_booking(request.user, booking):
+            messages.error(
+                request, _("You are not allowed to confirm or reject this booking.")
+            )
+            return ScriptResponse(msgs=True, reload=True)
+        # A booking on an online page cannot be confirmed until the person it
+        # is with has connected the page's meeting account
+        if new_status == "confirmed" and old_status != "confirmed":
+            problem = meeting_account_problem(booking)
+            if problem:
+                messages.error(
+                    request,
+                    _("%(problem)s Connect it before confirming this booking.")
+                    % {"problem": problem},
+                )
+                return ScriptResponse(msgs=True, reload=True)
+
+        active = ("pending", "confirmed")
+        # Confirming a pending booking, or bringing a cancelled one back, must
+        # not double-book a time that was taken in the meantime
+        if (
+            (old_status == "pending" and new_status == "confirmed")
+            or (old_status not in active and new_status in active)
+        ) and not can_confirm_booking_slot(
+            booking, reactivating=old_status not in active
+        ):
+            messages.error(
+                request,
+                _("This time is no longer free, so the booking cannot be confirmed."),
+            )
+            return ScriptResponse(msgs=True, reload=True)
         if (
             new_status == "cancelled"
             and old_status != "cancelled"
@@ -296,12 +401,35 @@ class BookingStatusUpdateView(LoginRequiredMixin, View):
             booking.cancellation_reason = request.POST.get("reason", "").strip()
             update_fields.append("cancellation_reason")
         booking.save(update_fields=update_fields)
+        links = {}
+        if old_status != new_status and new_status == "confirmed":
+            # The meeting link is created on confirmation, then mailed with the
+            # cancel and reschedule links
+            ensure_meeting_url(booking, request)
+            if booking.activity_id and booking.meeting_url:
+                booking.activity.meeting_url = booking.meeting_url
+                booking.activity.save(update_fields=["meeting_url"])
+            cancel_url, reschedule_url = build_booking_links(booking, request)
+            links = {"cancel_url": cancel_url, "reschedule_url": reschedule_url}
         if old_status != new_status and new_status in ("confirmed", "cancelled"):
             import threading
 
+            if new_status == "confirmed":
+                # The assigned person is mailed too when someone else confirms
+                target, kwargs = send_booking_confirmed_emails, {
+                    **links,
+                    "confirmed_by_id": request.user.pk,
+                }
+            else:
+                # The cancellation window lets the team keep the reason private
+                target, kwargs = send_status_change_email, {
+                    **links,
+                    "include_reason": request.POST.get("send_reason") == "on",
+                }
             threading.Thread(
-                target=send_status_change_email,
-                args=(booking, new_status),
+                target=target,
+                args=(booking, new_status) if new_status != "confirmed" else (booking,),
+                kwargs=kwargs,
                 daemon=True,
             ).start()
         labels = dict(booking._meta.get_field("status").choices)
@@ -362,7 +490,97 @@ class BookingDetailModalView(LoginRequiredMixin, HorillaModalDetailView):
         "start_datetime",
         "end_datetime",
         (_("Status"), "status_col"),
+        (_("Assigned To"), "assigned_to_col"),
         (_("Meeting URL"), "meeting_link_col"),
         "booker_timezone",
         "cancellation_reason",
     ]
+
+
+@method_decorator(htmx_required, name="dispatch")
+@method_decorator(permission_required("booking.change_booking"), name="dispatch")
+class BookingAssignView(LoginRequiredMixin, View):
+    """Assign a free team member to a booking on a manually assigned team page."""
+
+    def post(self, request, pk):
+        """Save the chosen team member, ignoring members who are not free."""
+        import threading
+
+        from django.db import transaction
+
+        from ..models import build_public_booking_url
+        from ..tasks import send_approval_request_email, send_assignment_email
+        from ..utils import get_free_members
+
+        booking = get_object_or_404(Booking, pk=pk)
+        page = booking.booking_page
+        # Reload the list only when assigned from the detail window, so the
+        # row behind it stays in sync. In the list the dropdown updates itself.
+        script = ScriptResponse(
+            msgs=True, reload=request.POST.get("in_detail") == "1"
+        ).content.decode()
+
+        if (
+            page.booking_mode != "round_robin"
+            or page.assignment_mode != "manual"
+            or booking.status not in ("pending", "confirmed")
+        ):
+            messages.error(request, _("This booking cannot be assigned."))
+            return HttpResponse(f"{booking.assigned_to_col()}{script}")
+
+        raw = request.POST.get("assigned_to", "")
+        new_id = int(raw) if raw.isdigit() else None
+        if new_id == booking.assigned_to_id:
+            return HttpResponse(booking.assigned_to_col())
+        if new_id is None:
+            # Once a person is chosen the booking can only move to someone else
+            messages.error(
+                request,
+                _("A booking cannot be left unassigned. Choose another person."),
+            )
+            return HttpResponse(f"{booking.assigned_to_col()}{script}")
+
+        with transaction.atomic():
+            BookingPage.all_objects.select_for_update().get(pk=page.pk)
+            if new_id is not None:
+                free_ids = get_free_members(
+                    page,
+                    booking.start_datetime,
+                    booking.end_datetime,
+                    exclude_booking=booking,
+                )
+                if new_id not in free_ids:
+                    messages.error(
+                        request, _("That team member is not free at this time.")
+                    )
+                    return HttpResponse(f"{booking.assigned_to_col()}{script}")
+            booking.assigned_to_id = new_id
+            booking.save(update_fields=["assigned_to"])
+
+        if booking.activity_id:
+            owner = booking.assigned_to or page.host
+            booking.activity.owner = owner
+            booking.activity.meeting_host = owner
+            booking.activity.save(update_fields=["owner", "meeting_host"])
+
+        if booking.assigned_to_id:
+            review_url = build_public_booking_url(
+                reverse_lazy("booking:my_bookings"), request=request
+            )
+            needs_confirmation = (
+                booking.status == "pending"
+                and page.requires_confirmation
+                and page.confirmed_by == "assigned_member"
+            )
+            threading.Thread(
+                target=(
+                    send_approval_request_email
+                    if needs_confirmation
+                    else send_assignment_email
+                ),
+                args=(booking, review_url),
+                daemon=True,
+            ).start()
+
+        messages.success(request, _("Booking assigned."))
+        return HttpResponse(f"{booking.assigned_to_col()}{script}")

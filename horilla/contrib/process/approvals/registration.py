@@ -14,8 +14,11 @@ register_feature(
     auto_register_all=False,
 )
 
+
+# The approvals waiting for a user can be listed on a dashboard component, like
+# Pending Approvals on the home page.
 register_model_for_feature(
     app_label="approvals",
     model_name="ApprovalInstance",
-    features=["export_data"],
+    features=["dashboard_component"],
 )

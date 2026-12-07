@@ -51,12 +51,17 @@ register_model_for_feature(
     options={"import_data": {"exclude_fields": ["is_default"]}},
 )
 
-# Let users bulk import holidays, from the Import page and from the gear menu of the
-# Holidays list.
-register_model_for_feature(
-    app_label="core",
-    model_name="Holiday",
-    features=["import_data"],
+# Let users bulk import and export holidays and the team, customer and partner
+# roles: from the Import and Export pages, and (for holidays) from the gear menu
+# of the Holidays list.
+register_models_for_feature(
+    models=[
+        ("core", "Holiday"),
+        ("core", "TeamRole"),
+        ("core", "CustomerRole"),
+        ("core", "PartnerRole"),
+    ],
+    features=["import_data", "export_data"],
 )
 
 # What global search looks in and shows for each core model.
@@ -126,6 +131,7 @@ register_models_for_feature(
     models=[
         ("core", "FieldPermission"),
         ("core", "DetailFieldVisibility"),
+        ("core", "SplitViewFieldVisibility"),
         ("core", "QuickFilter"),
         ("core", "ImportHistory"),
         ("core", "FiscalYear"),

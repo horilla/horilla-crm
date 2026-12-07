@@ -15,12 +15,6 @@ def register_callable_model(app_label: str, model_name: str, phone_field: str) -
 
 register_model_for_feature(
     app_label="calls",
-    model_name="CallProvider",
-    features=["export_data"],
-)
-
-register_model_for_feature(
-    app_label="calls",
     model_name="CallLog",
     features=["global_search"],
     options={
@@ -47,5 +41,5 @@ register_model_for_feature(
 register_model_for_feature(
     app_label="calls",
     model_name="AgentMapping",
-    features=["import_data", "export_data"],
+    features=["import_data"],
 )

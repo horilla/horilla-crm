@@ -5,6 +5,9 @@ Serializers for whatsapp models, consistent with core conventions
 # Third-party imports (Django)
 from rest_framework import serializers
 
+# First party imports (Horilla)
+from horilla.api.mixins import CompanyScopedSerializerMixin
+
 # Local imports
 from ..models import (
     WhatsAppAccount,
@@ -16,7 +19,9 @@ from ..models import (
 )
 
 
-class WhatsAppAccountSerializer(serializers.ModelSerializer):
+class WhatsAppAccountSerializer(
+    CompanyScopedSerializerMixin, serializers.ModelSerializer
+):
     """Serializer for WhatsAppAccount model. Access tokens are write-only."""
 
     access_token = serializers.CharField(write_only=True, required=True)
@@ -36,6 +41,9 @@ class WhatsAppAccountSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         """Require an app secret; ensure one primary account per company."""
+        # Force company to the requester's active company first, so the
+        # primary-account check below uses the server-derived company.
+        attrs = super().validate(attrs)
         has_secret = attrs.get("app_secret") or getattr(
             self.instance, "app_secret", None
         )
@@ -56,7 +64,9 @@ class WhatsAppAccountSerializer(serializers.ModelSerializer):
         return attrs
 
 
-class WhatsAppTemplateSerializer(serializers.ModelSerializer):
+class WhatsAppTemplateSerializer(
+    CompanyScopedSerializerMixin, serializers.ModelSerializer
+):
     """Serializer for WhatsAppTemplate model"""
 
     class Meta:
@@ -66,7 +76,7 @@ class WhatsAppTemplateSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
-class WhatsAppFlowSerializer(serializers.ModelSerializer):
+class WhatsAppFlowSerializer(CompanyScopedSerializerMixin, serializers.ModelSerializer):
     """Serializer for WhatsAppFlow model"""
 
     class Meta:
@@ -76,7 +86,9 @@ class WhatsAppFlowSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
-class WhatsAppConversationSerializer(serializers.ModelSerializer):
+class WhatsAppConversationSerializer(
+    CompanyScopedSerializerMixin, serializers.ModelSerializer
+):
     """Serializer for WhatsAppConversation model"""
 
     class Meta:
@@ -86,7 +98,9 @@ class WhatsAppConversationSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
-class WhatsAppMessageSerializer(serializers.ModelSerializer):
+class WhatsAppMessageSerializer(
+    CompanyScopedSerializerMixin, serializers.ModelSerializer
+):
     """
     Serializer for WhatsAppMessage model.
 
@@ -110,7 +124,9 @@ class WhatsAppMessageSerializer(serializers.ModelSerializer):
         ]
 
 
-class WhatsAppAttachmentSerializer(serializers.ModelSerializer):
+class WhatsAppAttachmentSerializer(
+    CompanyScopedSerializerMixin, serializers.ModelSerializer
+):
     """Serializer for WhatsAppAttachment model"""
 
     class Meta:

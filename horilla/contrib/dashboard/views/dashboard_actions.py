@@ -23,7 +23,7 @@ from horilla.utils.decorators import (
 from horilla.utils.functional import cached_property
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
-from horilla.web import HttpResponse, HxTriggerResponse, JsonResponse, ScriptResponse
+from horilla.web import HttpResponse, HxTriggerResponse, ScriptResponse
 
 # Local imports
 from ..forms import DashboardForm
@@ -153,19 +153,22 @@ class ResetDashboardLayoutOrderView(LoginRequiredMixin, View):
     """Remove the current user's saved layout order for this dashboard so default order is used."""
 
     def post(self, request, *args, **kwargs):
-        """Delete user's layout order for the given dashboard and return JSON response."""
+        """Delete user's layout order for the given dashboard; the message shows after reload."""
         dashboard_id = kwargs.get("dashboard_id")
+        dashboard = Dashboard.objects.filter(id=dashboard_id).first()
+        if dashboard is None:
+            messages.error(
+                request,
+                _("%(model)s matching query does not exist.")
+                % {"model": Dashboard._meta.verbose_name},
+            )
+            return ScriptResponse(reload=True)
         try:
-            dashboard = get_object_or_404(Dashboard, id=dashboard_id)
             DefaultHomeLayoutOrder.objects.filter(
                 user=request.user, dashboard=dashboard
             ).delete()
             messages.success(request, _("Dashboard layout reset to default order."))
-            return JsonResponse(
-                {"success": True, "message": _("Dashboard layout reset to default.")}
-            )
         except Exception:
             logger.exception("Could not reset the layout of dashboard %s", dashboard_id)
-            message = _("Could not reset the dashboard layout.")
-            messages.error(self.request, message)
-            return JsonResponse({"success": False, "message": str(message)})
+            messages.error(request, _("Could not reset the dashboard layout."))
+        return ScriptResponse(reload=True)

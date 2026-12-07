@@ -134,10 +134,10 @@ class DashboardComponentFormView(LoginRequiredMixin, HorillaSingleFormView):
     template_name = "dashboard_component_form.html"
     model = DashboardComponent
     form_class = DashboardCreateForm
-    condition_fields = ["field", "operator", "value"]
+    condition_fields = ["field", "operator", "value", "logical_operator"]
     condition_model = ComponentCriteria
     condition_related_name = "conditions"
-    condition_order_by = ["sequence"]
+    condition_order_by = ["sequence", "pk"]
     content_type_field = (
         "module"  # Enable automatic model_name extraction from module field
     )
@@ -408,7 +408,7 @@ class AddToDashboardForm(LoginRequiredMixin, HorillaSingleFormView):
 
             new_component.save()
 
-            for crit in original.conditions.all():
+            for crit in original.conditions.all().order_by("sequence", "pk"):
                 crit.pk = None
                 crit.component = new_component
                 crit.save()

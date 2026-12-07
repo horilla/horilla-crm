@@ -12,6 +12,7 @@ from datetime import date, datetime
 from io import BytesIO
 
 # Third-party imports (Django)
+from django.contrib import messages
 from django.db.models.fields.related import ManyToManyField
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -23,7 +24,8 @@ from horilla.db.models import ForeignKey
 
 # First party imports (Horilla)
 from horilla.utils import timezone
-from horilla.web import HttpResponse
+from horilla.utils.translation import gettext_lazy as _
+from horilla.web import HttpResponse, RefreshResponse
 
 logger = logging.getLogger(__name__)
 
@@ -48,7 +50,21 @@ class HorillaBulkExportMixin:
         try:
             record_ids_list = json.loads(record_ids)
         except json.JSONDecodeError:
-            return HttpResponse("Invalid JSON data for record_ids", status=400)
+            messages.error(self.request, _("Invalid data for the selected records."))
+            return RefreshResponse(self.request)
+
+        # A single selected record can arrive as a bare id (e.g. "5"), which
+        # json.loads turns into an int; id__in needs an iterable.
+        if not isinstance(record_ids_list, (list, tuple, set)):
+            record_ids_list = [record_ids_list]
+
+        # Ids beyond the 64-bit integer range can never match a row and make
+        # the database driver raise OverflowError, so drop them up front.
+        record_ids_list = [
+            rid
+            for rid in record_ids_list
+            if not (isinstance(rid, int) and abs(rid) > 2**63 - 1)
+        ]
 
         return HorillaBulkExportMixin.handle_export(
             self, record_ids_list, columns, export_format
@@ -96,11 +112,13 @@ class HorillaBulkExportMixin:
                 return HorillaBulkExportMixin._build_pdf_response(
                     data, column_headers, model_verbose_name, document_title
                 )
-            return HttpResponse("Invalid export format specified", status=400)
+            messages.error(self.request, _("Invalid export format specified."))
+            return RefreshResponse(self.request)
 
         except Exception as e:
-            logger.error("Error during export: %s", str(e))
-            return HttpResponse("An error occurred during export", status=500)
+            logger.error("Error during export: %s", str(e), exc_info=True)
+            messages.error(self.request, _("An error occurred during export."))
+            return RefreshResponse(self.request)
 
     def _prepare_export_data(self, record_ids, columns):
         """
@@ -129,6 +147,9 @@ class HorillaBulkExportMixin:
         data = HorillaBulkExportMixin._build_export_rows(
             self, queryset, selected_fields
         )
+        if not data:
+            messages.error(self.request, _("No matching records found to export."))
+            return RefreshResponse(self.request)
         return data, column_headers
 
     def _resolve_export_columns(self, columns):

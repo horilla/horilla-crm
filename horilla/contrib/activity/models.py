@@ -214,6 +214,44 @@ class Activity(HorillaCoreModel):
     )
 
     OWNER_FIELDS = ["owner", "assigned_to", "participants", "meeting_host"]
+
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {
+        "related_object": "fa-link",
+        "task_priority": "fa-flag",
+        "due_datetime": "fa-clock",
+        "assigned_to": "fa-user-check",
+        "get_start_date": "fa-calendar-day",
+        "get_end_date": "fa-calendar-check",
+        "get_meeting_url_display": "fa-video",
+        "location": "fa-location-dot",
+        "call_purpose": "fa-bullseye",
+        "call_type": "fa-phone-volume",
+        "call_duration_display": "fa-stopwatch",
+        "subject": "fa-comment-dots",
+        "description": "fa-align-left",
+        "activity_type": "fa-tag",
+        "content_type": "fa-link",
+        "object_id": "fa-hashtag",
+        "status": "fa-flag",
+        "title": "fa-tag",
+        "start_datetime": "fa-calendar-day",
+        "end_datetime": "fa-calendar-check",
+        "is_online": "fa-video",
+        "meeting_provider": "fa-video",
+        "meeting_url": "fa-link",
+        "is_all_day": "fa-sun",
+        "meeting_host": "fa-user-tie",
+        "owner": "fa-user-tie",
+        "recipient_email": "fa-envelope",
+        "call_duration_seconds": "fa-stopwatch",
+        "notes": "fa-note-sticky",
+        "google_event_id": "fa-calendar",
+        "external_participants": "fa-user-group",
+        "reminder": "fa-bell",
+        "mail_template": "fa-envelope-open-text",
+        "participants": "fa-users",
+    }
     SORT_FIELD_MAPPING = {"related_object_col": "related_object"}
     # List-view display columns (HTML) -> plain-text attributes used on export
     EXPORT_COLUMN_ALIASES = {

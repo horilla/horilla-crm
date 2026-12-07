@@ -5,6 +5,17 @@ from django.conf import settings
 from django.db import migrations, models
 
 
+def clear_position_based_home_layouts(apps, schema_editor):
+    """Drop saved default-home layouts, which were keyed by position.
+
+    The home page now has an Admin, a Manager and a My dashboard with keyed
+    components, so an old position-based order no longer maps to anything.
+    Layouts of custom dashboards are kept.
+    """
+    DefaultHomeLayoutOrder = apps.get_model("dashboard", "DefaultHomeLayoutOrder")
+    DefaultHomeLayoutOrder.objects.filter(dashboard__isnull=True).delete()
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -13,6 +24,9 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.RunPython(
+            clear_position_based_home_layouts, migrations.RunPython.noop
+        ),
         migrations.CreateModel(
             name="DefaultHomeScopePreference",
             fields=[

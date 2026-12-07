@@ -1491,7 +1491,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         from .models import DefaultHomeLayoutOrder
 
         migration = importlib.import_module(
-            "horilla.contrib.dashboard.migrations.0002_home_scopes"
+            "horilla.contrib.dashboard.migrations.0006_defaulthomescopepreference_and_more"
         )
         dashboard = Dashboard.objects.create(
             name="Sales", dashboard_owner=self.admin, company=self.company

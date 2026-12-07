@@ -434,7 +434,7 @@ def get_export_cell_value(obj, field_name, field, user):
         else:
             value = getattr(obj, field_name, "")
         if isinstance(field, ForeignKey):
-            value = str(getattr(value, "username", value)) if value else ""
+            value = str(value) if value else ""
         elif isinstance(field, ManyToManyField):
             value = ", ".join(str(item) for item in value.all()) if value else ""
         # Format date/datetime with user's chosen format and timezone

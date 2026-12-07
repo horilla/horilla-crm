@@ -1124,7 +1124,8 @@ class UpdateTargetHelpTextView(View):
                     help_text = _("Enter the quantity")
                 elif forecast_type.is_revenue_based:
                     help_text = _("Enter the revenue amount")
-            except ForecastType.DoesNotExist:
+            except (ForecastType.DoesNotExist, ValueError, OverflowError):
+                # Unknown or malformed id: keep the default help text.
                 pass
 
         context = {

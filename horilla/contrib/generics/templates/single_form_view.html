@@ -200,6 +200,8 @@
                                                     {{ field.label }}
                                                     {% if field.field.required and not field.field.widget.keep_existing %}<span class="text-red-500"
                                                         >*</span>{% endif %}
+                                                    {% comment %}A form can ask for a star on a field that is only sometimes needed (data_star "show" or "hide"). The star has an id, so a form can show or hide it later.{% endcomment %}
+                                                    {% if field.field.widget.attrs.data_star %}<span id="{{ field.name }}_star" class="text-red-500"{% if field.field.widget.attrs.data_star == "hide" %} style="display:none"{% endif %}>*</span>{% endif %}
                                                     {% if field.field.widget.attrs.readonly or field.field.widget.attrs.data_readonly or field.field.widget.attrs.disabled %}
                                                         <span class="ms-2 text-xs font-normal text-gray-500 italic"
                                                         >({% trans "Read Only" %})</span>

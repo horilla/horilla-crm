@@ -5,13 +5,13 @@ Handles automatic updates when company-related events occur, e.g., currency chan
 
 # Standard library imports
 import logging
-import threading
 
 # Third-party imports (Django)
 from django.dispatch import Signal, receiver
 
 # First party imports (Horilla)
 from horilla.auth.models import User
+from horilla.contrib.core.events import on_event
 from horilla.contrib.core.signals import (
     company_created,
     company_currency_changed,
@@ -497,140 +497,90 @@ def handle_lead_assignment(sender, instance, created, **kwargs):
     transaction.on_commit(_run)
 
 
-# ─── Booking Integration ──────────────────────────────────────────────────────
-# booking fires booking_submitted; we own Lead/Contact/Activity creation.
-# Import is deferred inside the handler to avoid issues if booking is
-# not installed.
+# ─── Meeting Integration ──────────────────────────────────────────────────────
+# Reacts to the "meeting.scheduled" event, sent by whichever module schedules a
+# meeting with someone outside the company. This app knows only the event name
+# and the shape of its payload, never who sends it.
+#
+# Payload keys used (all plain values): email, name, title, start, end,
+# is_online, meeting_provider, meeting_url, location, owner_id,
+# participant_ids, company_id. A reply of {"meeting_id": ...} lets the sender
+# link the meeting record this creates.
 
 
-def _send_booking_confirmation(booking, company):
-    """Send a meeting-invitation-style confirmation email to the booker."""
-    from django.conf import settings as _settings
+@on_event("meeting.scheduled")
+def create_or_link_crm_record(payload):
+    """
+    When a meeting is scheduled with an outside person:
+    1. Find an existing Lead or Contact by email (company-scoped).
+    2. If none is found, create a new Lead.
+    3. Create a Meeting Activity linked to the Lead or Contact.
+    4. Reply with the ids so the sender can keep them.
+    """
+    from horilla.auth.models import User
+    from horilla.contrib.activity.models import Activity
+    from horilla.contrib.core.models import Company, HorillaContentType
+    from horilla_crm.contacts.models import Contact
 
-    booking_pk = booking.pk
+    email = payload.get("email")
+    start = payload.get("start")
+    end = payload.get("end")
+    if not (email and start and end):
+        logger.warning("meeting.scheduled needs email, start and end; skipped")
+        return None
 
-    site_url = getattr(_settings, "SITE_URL", "").rstrip("/")
-    if not site_url:
-        request = getattr(_thread_local, "request", None)
-        if request:
-            site_url = request.build_absolute_uri("/").rstrip("/")
+    company = Company.objects.filter(pk=payload.get("company_id")).first()
+    owner = User.objects.filter(pk=payload.get("owner_id")).first()
+    name = (payload.get("name") or "").strip() or email
 
-    def _send():
-        try:
-            from booking.models import Booking as _Booking
-            from booking.tasks import send_booking_confirmation_email
-
-            booking_obj = _Booking.all_objects.select_related(
-                "booking_page__host", "booking_page"
-            ).get(pk=booking_pk)
-
-            cancel_url = f"{site_url}{reverse_lazy('booking:booking_cancel', kwargs={'token': booking_obj.cancellation_token})}"
-            reschedule_url = f"{site_url}{reverse_lazy('booking:booking_reschedule', kwargs={'token': booking_obj.cancellation_token})}"
-
-            send_booking_confirmation_email(
-                booking_obj,
-                cancel_url=cancel_url,
-                reschedule_url=reschedule_url,
-            )
-        except Exception:
-            logger.exception(
-                "Booking confirmation email failed for booking pk=%s", booking_pk
-            )
-
-    threading.Thread(target=_send, daemon=True).start()
-
-
-try:
-    from booking.signals import booking_submitted as _booking_submitted
-
-    @receiver(_booking_submitted)
-    def create_or_link_crm_record(
-        sender, booker_name, booker_email, booking_instance, company, **kwargs
-    ):
-        """
-        When a public booking is submitted:
-        1. Find existing Lead or Contact by email (company-scoped).
-        2. If none found, create a new Lead.
-        3. Create a Meeting Activity linked to the Lead/Contact.
-        4. Update the Booking with the CRM links.
-        5. Send a confirmation email (non-blocking thread).
-        """
-        try:
-            from horilla.contrib.activity.models import Activity
-            from horilla.contrib.core.models import HorillaContentType
-            from horilla_crm.contacts.models import Contact
-
-            lead = None
-            contact = None
-
-            lead = Lead.all_objects.filter(email=booker_email, company=company).first()
-            if not lead:
-                contact = Contact.all_objects.filter(
-                    email=booker_email, company=company
-                ).first()
-                if not contact:
-                    name_parts = booker_name.strip().split(None, 1)
-                    first_name = name_parts[0]
-                    last_name = name_parts[1] if len(name_parts) > 1 else "-"
-                    default_status = (
-                        LeadStatus.all_objects.filter(company=company).first()
-                        or LeadStatus.all_objects.first()
-                    )
-                    lead = Lead.objects.create(
-                        email=booker_email,
-                        first_name=first_name,
-                        last_name=last_name,
-                        lead_source="website",
-                        lead_owner=booking_instance.booking_page.host,
-                        lead_status=default_status,
-                        lead_company="",
-                        industry="other",
-                        country="",
-                        company=company,
-                    )
-
-            crm_obj = lead or contact
-            page = booking_instance.booking_page
-            content_type = HorillaContentType.objects.get_for_model(crm_obj)
-            subject = f"{page.title}"[:100]
-            activity = Activity.objects.create(
-                activity_type="meeting",
-                subject=subject,
-                title=subject,
-                status="scheduled",
-                start_datetime=booking_instance.start_datetime,
-                end_datetime=booking_instance.end_datetime,
-                is_online=page.is_online,
-                meeting_provider=page.meeting_provider if page.is_online else "",
-                meeting_url=booking_instance.meeting_url or "",
-                location=page.location or "",
-                owner=page.host,
-                meeting_host=page.host,
-                external_participants=[booker_email],
+    lead = Lead.all_objects.filter(email=email, company=company).first()
+    contact = None
+    if not lead:
+        contact = Contact.all_objects.filter(email=email, company=company).first()
+        if not contact:
+            name_parts = name.split(None, 1)
+            lead = Lead.objects.create(
+                email=email,
+                first_name=name_parts[0],
+                last_name=name_parts[1] if len(name_parts) > 1 else "-",
+                lead_source="website",
+                lead_owner=owner,
+                lead_status=(
+                    LeadStatus.all_objects.filter(company=company).first()
+                    or LeadStatus.all_objects.first()
+                ),
+                lead_company="",
+                industry="other",
+                country="",
                 company=company,
-                content_type=content_type,
-                object_id=crm_obj.pk,
-            )
-            page_participants = list(page.participants.all())
-            if page_participants:
-                activity.participants.set(page_participants)
-
-            booking_instance.activity = activity
-            info = booking_instance.additional_info or {}
-            if lead:
-                info["crm_lead_id"] = lead.pk
-            elif contact:
-                info["crm_contact_id"] = contact.pk
-            booking_instance.additional_info = info
-            booking_instance.save(update_fields=["activity", "additional_info"])
-
-            _send_booking_confirmation(booking_instance, company)
-
-        except Exception:
-            logger.exception(
-                "create_or_link_crm_record failed for booking pk=%s",
-                booking_instance.pk,
             )
 
-except ImportError:
-    pass
+    record = lead or contact
+    subject = (payload.get("title") or "Meeting")[:100]
+    activity = Activity.objects.create(
+        activity_type="meeting",
+        subject=subject,
+        title=subject,
+        status="scheduled",
+        start_datetime=start,
+        end_datetime=end,
+        is_online=payload.get("is_online", False),
+        meeting_provider=payload.get("meeting_provider") or "",
+        meeting_url=payload.get("meeting_url") or "",
+        location=payload.get("location") or "",
+        owner=owner,
+        meeting_host=owner,
+        external_participants=[email],
+        company=company,
+        content_type=HorillaContentType.objects.get_for_model(record),
+        object_id=record.pk,
+    )
+    participants = User.objects.filter(pk__in=payload.get("participant_ids") or [])
+    if participants:
+        activity.participants.set(participants)
+
+    return {
+        "meeting_id": activity.pk,
+        "record_type": "lead" if lead else "contact",
+        "record_id": record.pk,
+    }

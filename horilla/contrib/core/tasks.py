@@ -521,3 +521,19 @@ def refresh_exchange_rates():
             refresh_company_rates(company)
         except Exception:
             logger.exception("Exchange rate refresh failed for company %s", company.pk)
+
+
+@shared_task(name="horilla.core.run_event_listener")
+def run_event_listener(listener_path, event_name, payload_json):
+    """
+    Run one event listener in the background.
+
+    Queued by ``events.emit`` for listeners registered with ``background=True``.
+    The payload arrives as JSON, so dates are ISO text.
+    """
+    import importlib
+    import json
+
+    module_path, _, function_name = listener_path.rpartition(".")
+    function = getattr(importlib.import_module(module_path), function_name)
+    return function(json.loads(payload_json))

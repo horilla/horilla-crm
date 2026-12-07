@@ -406,6 +406,7 @@ class OutlookMailConfigurationForm(HorillaModelForm):
     """
 
     outlook_client_secret = forms.CharField(
+        label=_("Client Secret"),
         widget=PasswordInputWithEye(attrs={"placeholder": _("Enter Client Secret")}),
         help_text=_(
             "Enter the client secret generated from your Microsoft Azure app registration. "

@@ -28,6 +28,7 @@ from horilla.web import HttpResponse, HxTriggerResponse, JsonResponse, ScriptRes
 # Local imports
 from ..forms import DashboardForm
 from ..models import Dashboard, DefaultHomeLayoutOrder
+from ..utils import user_can_change_dashboard
 
 logger = logging.getLogger(__name__)
 
@@ -42,21 +43,22 @@ class DashboardDefaultToggleView(LoginRequiredMixin, View):
         """Toggle `is_default` and swap only this row's switch."""
         try:
             dashboard = Dashboard.objects.get(pk=kwargs["pk"])
-        except Exception as e:
-            messages.error(request, str(e))
+        except Dashboard.DoesNotExist:
+            messages.error(request, _("This dashboard no longer exists."))
             return ScriptResponse(reload=True)
-        user = request.user
-        if user.has_perm("dashboard.change_dashboard") or (
-            user.has_perm("dashboard.change_own_dashboard")
-            and dashboard.dashboard_owner == user
-        ):
+        if user_can_change_dashboard(request.user, dashboard):
             # Dashboard.save() already clears any other default dashboard.
             dashboard.is_default = not dashboard.is_default
             dashboard.save()
             if dashboard.is_default:
-                messages.success(request, f"{dashboard.name} set as default.")
+                messages.success(
+                    request, _("%(name)s set as default.") % {"name": dashboard.name}
+                )
             else:
-                messages.success(request, f"{dashboard.name} removed from default.")
+                messages.success(
+                    request,
+                    _("%(name)s removed from default.") % {"name": dashboard.name},
+                )
         else:
             messages.error(
                 request, _("You don't have permission to change this dashboard.")
@@ -77,19 +79,20 @@ class DashboardFavoriteToggleView(LoginRequiredMixin, View):
         """Handle POST requests to toggle favorite status of a dashboard folder."""
         try:
             dashboard = Dashboard.objects.get(pk=kwargs["pk"])
-        except Exception as e:
-            messages.error(request, str(e))
+        except Dashboard.DoesNotExist:
+            messages.error(request, _("This dashboard no longer exists."))
             return ScriptResponse(reload=True)
 
         user = request.user
-        if user.has_perm("dashboard.change_dashboard") or (
-            user.has_perm("dashboard.change_own_dashboard")
-            and dashboard.dashboard_owner == user
-        ):
-            if user in dashboard.favourited_by.all():
-                dashboard.favourited_by.remove(user)
-            else:
-                dashboard.favourited_by.add(user)
+        if not user_can_change_dashboard(user, dashboard):
+            messages.error(
+                request, _("You don't have permission to change this dashboard.")
+            )
+            return ScriptResponse(reload=True)
+        if user in dashboard.favourited_by.all():
+            dashboard.favourited_by.remove(user)
+        else:
+            dashboard.favourited_by.add(user)
         # The star is toggled in the browser; no need to reload the table.
         return HttpResponse("")
 
@@ -141,9 +144,6 @@ class DashboardDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 
 @method_decorator(
-    permission_required_or_denied("dashboard.change_dashboard"), name="dispatch"
-)
-@method_decorator(
     permission_required_or_denied(
         ["dashboard.change_dashboard", "dashboard.change_own_dashboard"]
     ),
@@ -164,6 +164,8 @@ class ResetDashboardLayoutOrderView(LoginRequiredMixin, View):
             return JsonResponse(
                 {"success": True, "message": _("Dashboard layout reset to default.")}
             )
-        except Exception as e:
-            messages.error(self.request, e)
-            return JsonResponse({"success": False, "message": str(e)})
+        except Exception:
+            logger.exception("Could not reset the layout of dashboard %s", dashboard_id)
+            message = _("Could not reset the dashboard layout.")
+            messages.error(self.request, message)
+            return JsonResponse({"success": False, "message": str(message)})

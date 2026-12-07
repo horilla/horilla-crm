@@ -524,7 +524,7 @@ class ReportToDashboardForm(LoginRequiredMixin, HorillaSingleFormView):
                 reports=report,
                 module=report.module,
                 component_owner=self.request.user,
-                company=self.request.user.company,
+                company=get_active_company(self.request),
                 **component_fields,
             )
 
@@ -699,7 +699,7 @@ class ChartViewToDashboardForm(LoginRequiredMixin, FormView):
             grouping_field=grouping_field,
             secondary_grouping=secondary_grouping or None,
             component_owner=self.request.user,
-            company=getattr(self.request.user, "company", None),
+            company=get_active_company(self.request),
         )
 
         messages.success(self.request, _("Chart added to dashboard successfully."))

@@ -202,19 +202,6 @@
                 <i class="fa-solid fa-moon transition duration-300 group-hover:text-white"></i>
             </button>
 
-            {% has_perm "core.can_view_horilla_settings" as view_global_settings %}
-            {% if view_global_settings %}
-                <button
-                    type="button"
-                    onclick="window.location.href='{% url 'core:settings_view' %}'"
-                    title="{% trans 'Settings' %}"
-                    aria-label="{% trans 'Settings' %}"
-                    class="group flex items-center justify-center text-primary-600 w-6 h-6 lg:w-10 lg:h-10 bg-primary-100 hover:bg-primary-600 rounded-lg transition duration-300"
-                >
-                    <i class="fas fa-cog transition duration-300 group-hover:text-white"></i>
-                </button>
-            {% endif %}
-
             {% if request.user.is_authenticated %}
                 <div class="relative dropdown-wrapper">
                     <button

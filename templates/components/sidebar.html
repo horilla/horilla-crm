@@ -27,6 +27,23 @@
                     </a>
                 {% endif %}
             {% endfor %}
+            {% has_perm "core.can_view_horilla_settings" as view_global_settings %}
+            {% if view_global_settings %}
+                <a
+                    href="{% url 'core:settings_view' %}"
+                    class="nav-link"
+                    id="settings"
+                    title="{% trans 'Settings' %}"
+                    aria-label="{% trans 'Settings' %}"
+                    data-tooltip-placement="{% if LANGUAGE_BIDI %}left{% else %}right{% endif %}"
+                >
+                    <span
+                        class="nav-link-icon w-5 h-5"
+                        style="--icon-url: url('{% static 'assets/icons/settings.svg' %}')"
+                    ></span>
+                    <span class="nav-link-label">{% trans "Settings" %}</span>
+                </a>
+            {% endif %}
         </nav>
     </div>
     {% if floating_menu %}

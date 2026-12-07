@@ -458,6 +458,29 @@ class Lead(HorillaCoreModel):
 
     OWNER_FIELDS = ["lead_owner"]
     CURRENCY_FIELDS = ["annual_revenue"]
+
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {
+        "email": "fa-envelope",
+        "contact_number": "fa-phone",
+        "lead_source": "fa-bullseye",
+        "industry": "fa-industry",
+        "annual_revenue": "fa-money-bill-wave",
+        "lead_status": "fa-flag",
+        "title": "fa-id-badge",
+        "first_name": "fa-user",
+        "last_name": "fa-user",
+        "lead_owner": "fa-user-tie",
+        "fax": "fa-fax",
+        "lead_company": "fa-building",
+        "no_of_employees": "fa-users",
+        "country": "fa-flag",
+        "state": "fa-location-dot",
+        "city": "fa-city",
+        "zip_code": "fa-location-dot",
+        "requirements": "fa-clipboard-list",
+        "lead_score": "fa-star",
+    }
     automation_writable_fields = ["is_convert"]
 
     class Meta:

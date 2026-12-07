@@ -107,6 +107,31 @@ class Contact(HorillaCoreModel):
     )
 
     OWNER_FIELDS = ["contact_owner"]
+
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {
+        "get_account_name": "fa-building",
+        "email": "fa-envelope",
+        "contact_number": "fa-phone",
+        "birth_date": "fa-cake-candles",
+        "contact_owner": "fa-user-tie",
+        "title": "fa-id-badge",
+        "first_name": "fa-user",
+        "last_name": "fa-user",
+        "secondary_contact_number": "fa-phone-volume",
+        "address_country": "fa-flag",
+        "address_state": "fa-location-dot",
+        "address_city": "fa-city",
+        "address_zip": "fa-location-dot",
+        "parent_contact": "fa-sitemap",
+        "contact_source": "fa-bullseye",
+        "description": "fa-align-left",
+        "assistant": "fa-user-group",
+        "assistant_contact_number": "fa-phone-volume",
+        "languages": "fa-language",
+        "is_primary": "fa-star",
+        "contact_score": "fa-star",
+    }
     # Reverse relations whose rows must not be merged into the History tab.
     FULL_HISTORY_EXCLUDE = ["converted_from_leads"]
 
@@ -122,6 +147,15 @@ class Contact(HorillaCoreModel):
 
     def __str__(self):
         return f"{self.first_name or ''} {self.last_name}".strip()
+
+    def get_full_name(self):
+        """Return the contact's first and last name, e.g. for kanban card titles."""
+        return str(self)
+
+    def get_account_name(self):
+        """Return the name of the first account this contact is linked to."""
+        relation = self.account_relationships.select_related("account").first()
+        return relation.account.name if relation else ""
 
     def get_edit_url(self):
         """

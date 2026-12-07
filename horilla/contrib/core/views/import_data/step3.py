@@ -6,6 +6,7 @@ import traceback
 
 # First party imports (Horilla)
 from horilla.apps import apps
+from horilla.contrib.utils.middlewares import get_active_company
 from horilla.db.models import ForeignKey
 from horilla.shortcuts import redirect, render
 from horilla.utils.choices import TIMEZONE_CHOICES
@@ -15,7 +16,6 @@ from horilla.views.generic import View
 
 # Local imports
 from .base import (
-    IMPORT_EXCLUDED_FIELDS,
     count_importable_fields,
     get_field_verbose_names,
     get_import_excluded_fields,
@@ -38,7 +38,10 @@ class ImportStep3View(View):
 
     @staticmethod
     def file_timezone_context(request, import_data, module, app_label):
-        """Template values for "time zone of the dates in the file" (shown only for date-time fields)."""
+        """
+        Template values for `time zone of the dates in the file`
+        (shown only for date-time fields).
+        """
         try:
             model = apps.get_model(app_label, module)
             has_datetime = any(
@@ -49,9 +52,7 @@ class ImportStep3View(View):
         except (LookupError, AttributeError):
             has_datetime = False
         user = request.user
-        company = getattr(request, "active_company", None) or getattr(
-            user, "company", None
-        )
+        company = get_active_company(request)
         my_zone = (
             getattr(user, "time_zone", None)
             or getattr(company, "time_zone", None)
@@ -134,7 +135,10 @@ class ImportStep3View(View):
                         "module": module,
                         "app_label": app_label,
                         "model_fields": model_fields,
-                        "error_message": "Please select at least one field to match records for update operations.",
+                        "error_message": (
+                            "Please select at least one field to match records "
+                            "for update operations."
+                        ),
                         "selected_import_option": import_option,
                         "selected_match_fields": match_fields,
                     },

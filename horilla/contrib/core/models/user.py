@@ -50,6 +50,34 @@ class HorillaUser(AbstractUser):
     # Besides the name and ID, a data import can find a user by these
     IMPORT_MATCH_FIELDS = ("username", "email")
 
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {
+        "role": "fa-user-shield",
+        "email": "fa-envelope",
+        "contact_number": "fa-phone",
+        "city": "fa-location-dot",
+        "last_login": "fa-clock-rotate-left",
+        "is_superuser": "fa-user-shield",
+        "username": "fa-at",
+        "first_name": "fa-user",
+        "last_name": "fa-user",
+        "is_staff": "fa-user-gear",
+        "date_joined": "fa-calendar-plus",
+        "profile": "fa-image",
+        "country": "fa-flag",
+        "state": "fa-location-dot",
+        "zip_code": "fa-location-dot",
+        "department": "fa-building-user",
+        "language": "fa-language",
+        "time_zone": "fa-globe",
+        "currency": "fa-coins",
+        "time_format": "fa-clock",
+        "date_format": "fa-calendar-day",
+        "date_time_format": "fa-calendar-days",
+        "number_format": "fa-hashtag",
+        "groups": "fa-users-gear",
+    }
+
     profile = models.ImageField(
         upload_to=upload_path,
         blank=True,

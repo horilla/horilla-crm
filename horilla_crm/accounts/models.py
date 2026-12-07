@@ -181,6 +181,39 @@ class Account(HorillaCoreModel):
 
     CURRENCY_FIELDS = ["annual_revenue"]
 
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {
+        "account_owner": "fa-user-tie",
+        "contact_number": "fa-phone",
+        "account_source": "fa-bullseye",
+        "industry": "fa-industry",
+        "annual_revenue": "fa-money-bill-wave",
+        "name": "fa-building",
+        "account_number": "fa-hashtag",
+        "account_type": "fa-tag",
+        "site": "fa-location-dot",
+        "billing_city": "fa-city",
+        "billing_state": "fa-location-dot",
+        "billing_district": "fa-map",
+        "billing_zip": "fa-location-dot",
+        "shipping_city": "fa-city",
+        "shipping_state": "fa-location-dot",
+        "shipping_district": "fa-map",
+        "shipping_zip": "fa-location-dot",
+        "is_customer_portal": "fa-door-open",
+        "customer_priority": "fa-flag",
+        "parent_account": "fa-sitemap",
+        "is_partner": "fa-handshake",
+        "description": "fa-align-left",
+        "number_of_employees": "fa-users",
+        "fax": "fa-fax",
+        "website": "fa-globe",
+        "operating_hours": "fa-clock",
+        "ownership": "fa-briefcase",
+        "rating": "fa-star",
+        "account_score": "fa-star",
+    }
+
     class Meta:
         """Meta options for the Account model."""
 

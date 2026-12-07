@@ -327,6 +327,8 @@ class Lead(HorillaCoreModel):
     Lead Model
     """
 
+    IMPORT_MATCH_FIELDS = "email"
+
     LEAD_SOURCES = [
         ("website", _("Website")),
         ("referral", _("Referral")),

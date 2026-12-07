@@ -3,44 +3,76 @@
 # Standard library imports
 import csv
 import logging
-import math
 import time
 from collections import defaultdict
-from datetime import datetime
 from decimal import Decimal
+from functools import partial
 from io import StringIO
+from zoneinfo import ZoneInfo
 
 # Third-party imports (other)
 import pandas as pd
+from django.conf import settings
+from django.core.exceptions import ValidationError
 
 # Third-party imports (Django)
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
+from django.db.models.functions import Lower
 
 # First party imports (Horilla)
 from horilla.apps import apps
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.db import connection, transaction
-from horilla.db.models import CharField, ForeignKey
+from horilla.db.models import CharField, EmailField, ForeignKey, TextField
 from horilla.registry.feature import FEATURE_REGISTRY
 from horilla.shortcuts import redirect, render
 from horilla.utils import timezone
 from horilla.utils.decorators import method_decorator, permission_required_or_denied
-from horilla.utils.text import slugify
+from horilla.utils.text import value_key
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 
 from ...models import ImportHistory
-
-# Local imports
 from .base import (
     count_importable_fields,
     get_field_verbose_names,
+    get_import_excluded_fields,
     get_model_verbose_name,
     get_unused_columns,
 )
 
+# Local imports
+from .fk_matching import AMBIGUOUS, DEFAULT, FkMatcher
+from .parsing import (
+    CONVERTED_TYPES,
+    cell_text,
+    clean_cell,
+    convert_value,
+    is_csv_file,
+    open_csv,
+)
+
 logger = logging.getLogger(__name__)
+
+# Fields set by the import itself, never validated against the file's values
+_SYSTEM_FIELDS = {
+    "id",
+    "company",
+    "created_by",
+    "updated_by",
+    "created_at",
+    "updated_at",
+    "is_active",
+    "additional_info",
+}
+
+
+def _match_value(value):
+    """Match-field value for comparing rows with records: text ignores case and edge spaces."""
+    if isinstance(value, str):
+        return value.strip().lower()
+    return value
 
 
 @method_decorator(
@@ -122,7 +154,11 @@ class ImportStep4View(View):
                 None,
             )
             add_perm = f"{app_label_check}.add_{module_name.lower()}"
-            if not registered or not request.user.has_perm(add_perm):
+            change_perm = f"{app_label_check}.change_{module_name.lower()}"
+            # Update and create-or-update imports change existing records.
+            updates_records = import_data.get("import_option", "1") in ("2", "3")
+            may_update = not updates_records or request.user.has_perm(change_perm)
+            if not registered or not request.user.has_perm(add_perm) or not may_update:
                 field_mappings = import_data.get("field_mappings", {})
                 headers = import_data.get("headers", [])
                 return render(
@@ -138,8 +174,14 @@ class ImportStep4View(View):
                         ),
                         "app_label": app_label_check,
                         "single_import": single_import,
-                        "error_message": _(
-                            "Invalid module selection. Please choose a valid module from the list."
+                        "error_message": (
+                            _(
+                                'You do not have permission to change existing records, so you cannot import with the update options. Choose "create only" or ask for the change permission.'
+                            )
+                            if registered and not may_update
+                            else _(
+                                "Invalid module selection. Please choose a valid module from the list."
+                            )
                         ),
                     },
                 )
@@ -277,7 +319,7 @@ class ImportStep4View(View):
                 # Get original row values in correct order
                 row_values = []
                 for header in original_headers:
-                    row_values.append(row_data.get(header, ""))
+                    row_values.append(cell_text(row_data.get(header, "")))
 
                 # Add error information if this row had errors
                 error_info = error_lookup.get(row_index, "")
@@ -289,7 +331,7 @@ class ImportStep4View(View):
 
             # Save to storage
             full_file_path = default_storage.save(
-                file_path, ContentFile(csv_content.getvalue().encode("utf-8"))
+                file_path, ContentFile(csv_content.getvalue().encode("utf-8-sig"))
             )
 
             return full_file_path
@@ -323,16 +365,55 @@ class ImportStep4View(View):
             f.name: {
                 "type": f.get_internal_type(),
                 "is_fk": isinstance(f, ForeignKey),
-                "is_choice": isinstance(f, CharField) and f.choices,
+                "is_choice": bool(f.choices) and not isinstance(f, ForeignKey),
                 "related_model": f.related_model if isinstance(f, ForeignKey) else None,
                 "choices": (
-                    dict(f.choices) if isinstance(f, CharField) and f.choices else {}
+                    {str(key): key for key, _label in f.flatchoices}
+                    if f.choices and not isinstance(f, ForeignKey)
+                    else {}
                 ),
                 "null": f.null,
                 "blank": f.blank,
                 "verbose_name": f.verbose_name,
             }
             for f in model._meta.fields
+        }
+
+        # Company field-requirement overrides (see ``get_required_overrides``)
+        relaxed_fields = set()
+        for name, required in self.get_required_overrides(model).items():
+            if name in field_metadata:
+                if not required and not model._meta.get_field(name).blank:
+                    relaxed_fields.add(name)
+                field_metadata[name]["blank"] = not required
+                field_metadata[name]["null"] = (
+                    field_metadata[name]["null"] if required else True
+                )
+
+        # Only fields the import screen offers can be written: a crafted request
+        # must not set the id, creator, creation date, company, etc.
+        not_importable = set(get_import_excluded_fields(model))
+        field_mappings = {
+            name: header
+            for name, header in field_mappings.items()
+            if name in field_metadata and name not in not_importable
+        }
+        replace_values = {
+            name: value
+            for name, value in replace_values.items()
+            if name in field_metadata and name not in not_importable
+        }
+        fk_mappings = {
+            name: mapping
+            for name, mapping in fk_mappings.items()
+            if name in field_metadata
+            and field_metadata[name]["is_fk"]
+            and name not in not_importable
+        }
+        choice_mappings = {
+            name: mapping
+            for name, mapping in choice_mappings.items()
+            if name in field_metadata and name not in not_importable
         }
 
         # Precompute update fields for bulk operations
@@ -351,6 +432,15 @@ class ImportStep4View(View):
         )
 
         data_rows = self.read_file_data(file_path)
+        max_rows = getattr(settings, "IMPORT_MAX_ROWS", 10000)
+        if len(data_rows) > max_rows:
+            raise ValueError(
+                f"The file has {len(data_rows)} rows; at most {max_rows} rows can be "
+                "imported at a time. Split the file and import it in parts."
+            )
+        use_bulk = getattr(model, "IMPORT_BULK_CREATE", False)
+        fk_match_by = import_data.get("fk_match_by", {})
+        matchers = {}
 
         created, errors = [], []
         detailed_errors = []  # For CSV export
@@ -359,14 +449,29 @@ class ImportStep4View(View):
         user = self.request.user if self.request.user.is_authenticated else None
         company = get_active_company(self.request)
 
+        # Timezone the file's date-times are written in: UTC unless the user chose
+        # their own or another one (files from other systems are usually UTC).
+        file_timezone = import_data.get("file_timezone") or "UTC"
+        try:
+            file_tz = None if file_timezone == "__user__" else ZoneInfo(file_timezone)
+        except Exception:  # pylint: disable=broad-exception-caught
+            file_tz = ZoneInfo("UTC")
+        convert = partial(convert_value, tz=file_tz)
+
         # Preload FK objects referenced in mappings
         fk_cache = {}
         for field, mapping in fk_mappings.items():
             related_model = field_metadata[field]["related_model"]
-            fk_cache[field] = {
-                k: related_model.objects.filter(pk=v).first()
-                for k, v in mapping.items()
-            }
+            try:
+                records = {
+                    str(pk): record
+                    for pk, record in related_model.objects.in_bulk(
+                        list({str(v) for v in mapping.values()})
+                    ).items()
+                }
+            except (ValueError, TypeError):
+                records = {}
+            fk_cache[field] = {k: records.get(str(v)) for k, v in mapping.items()}
 
         # Preload replace_values FKs
         for field, value in replace_values.items():
@@ -381,42 +486,90 @@ class ImportStep4View(View):
             existing_objs = {}
             unique_seen = None
             if match_fields and import_option in ["1", "2", "3"]:
-                filters = {
-                    f"{f}__in": [
-                        str(row.get(field_mappings.get(f, ""), "")).strip()
-                        for row in data_rows
-                        if f in field_mappings
-                    ]
-                    for f in match_fields
-                }
-                qset = model.objects.filter(**{k: v for k, v in filters.items() if v})
+                qset = model.objects.all()
+                for f in match_fields:
+                    if f not in field_mappings:
+                        continue
+                    wanted = {
+                        cell_text(row.get(field_mappings[f], "")) for row in data_rows
+                    } - {""}
+                    if not wanted:
+                        continue
+                    if isinstance(
+                        model._meta.get_field(f), (CharField, EmailField, TextField)
+                    ):
+                        # Text compares without regard to case or surrounding spaces
+                        qset = qset.annotate(**{f"_ci_{f}": Lower(f)}).filter(
+                            **{f"_ci_{f}__in": {_match_value(w) for w in wanted}}
+                        )
+                    else:
+                        qset = qset.filter(**{f"{f}__in": wanted})
+                if company and "company" in field_metadata:
+                    # Update only the active company's records, even when the
+                    # manager is showing every company.
+                    qset = qset.filter(company=company)
                 existing_objs = {
-                    tuple(getattr(obj, f) for f in match_fields): obj for obj in qset
+                    tuple(_match_value(getattr(obj, f)) for f in match_fields): obj
+                    for obj in qset
                 }
+            file_keys = set()
 
             # Group objects by changed fields for efficient updates
             updated_groups = defaultdict(list)
+            provided_fields = set(field_mappings) | set(replace_values)
+
+            def add_error(row_no, message):
+                nonlocal error_count
+                error_count += 1
+                errors.append(f"Row {row_no}: {message}")
+                detailed_errors.append({"row_number": row_no, "errors": message})
 
             for row_index, row_data in enumerate(data_rows, 1):
                 row_errors = []
                 try:
                     mapped = {}
+                    blank_cells = set()
                     for model_field, file_header in field_mappings.items():
-                        value = str(row_data.get(file_header, "")).strip()
+                        raw = clean_cell(row_data.get(file_header, ""))
+                        value = cell_text(raw)
                         meta = field_metadata[model_field]
                         original_value = value  # Keep original for error reporting
 
                         if not value and model_field in replace_values:
                             value = replace_values[model_field]
+                            raw = value
+                        elif not value:
+                            blank_cells.add(model_field)
 
                         if meta["is_fk"]:
-                            slug_val = slugify(value) if value else None
+                            slug_val = value_key(value) if value else None
                             obj = fk_cache.get(model_field, {}).get(slug_val)
+                            fk_status = None
+                            if not obj and original_value:
+                                # Not picked by hand: find it the way "match by" says
+                                matcher = matchers.get(model_field)
+                                if matcher is None:
+                                    matcher = matchers[model_field] = FkMatcher(
+                                        meta["related_model"],
+                                        fk_match_by.get(model_field, DEFAULT),
+                                    )
+                                record_id, fk_status = matcher.resolve(original_value)
+                                if record_id is not None:
+                                    obj = (
+                                        meta["related_model"]
+                                        .objects.filter(pk=record_id)
+                                        .first()
+                                    )
+                                    fk_cache.setdefault(model_field, {})[slug_val] = obj
                             if not obj and model_field in replace_values:
                                 obj = fk_cache.get(model_field, {}).get("__replace__")
 
                             # Enhanced FK validation
-                            if not obj and value and not meta["null"]:
+                            if not obj and original_value and fk_status == AMBIGUOUS:
+                                row_errors.append(
+                                    f"Foreign key '{meta['verbose_name']}': '{original_value}' matches more than one record. Match by ID or another unique value"
+                                )
+                            elif not obj and original_value:
                                 row_errors.append(
                                     f"Foreign key '{meta['verbose_name']}': No matching record found for '{original_value}'"
                                 )
@@ -434,7 +587,7 @@ class ImportStep4View(View):
 
                         elif meta["is_choice"]:
                             if value and model_field in choice_mappings:
-                                slug_val = slugify(value)
+                                slug_val = value_key(value)
                                 if slug_val in choice_mappings[model_field]:
                                     value = choice_mappings[model_field][slug_val]
                                 elif model_field in replace_values:
@@ -455,147 +608,47 @@ class ImportStep4View(View):
                                     f"Choice field '{meta['verbose_name']}': Required field cannot be empty"
                                 )
 
-                            mapped[model_field] = value
+                            mapped[model_field] = meta["choices"].get(value, value)
 
                         else:
                             if not value and model_field in replace_values:
                                 value = replace_values[model_field]
+                                raw = value
 
-                            # Enhanced type conversion with error reporting
-                            if meta["type"] in ["IntegerField", "BigIntegerField"]:
-                                if value:
-                                    try:
-                                        value = int(value)
-                                    except ValueError:
-                                        # Invalid value in the file: use the fallback if set
-                                        fallback = replace_values.get(model_field)
+                            field_failed = False
+                            if meta["type"] in CONVERTED_TYPES:
+                                try:
+                                    value = convert(
+                                        meta["type"], raw, user, company, meta["null"]
+                                    )
+                                except ValueError as exc:
+                                    # Unreadable value: use the fallback if one is set
+                                    fallback = replace_values.get(model_field)
+                                    value = None
+                                    if fallback not in (None, ""):
                                         try:
-                                            if fallback in (None, ""):
-                                                raise ValueError
-                                            value = int(fallback)
-                                        except (ValueError, TypeError):
-                                            row_errors.append(
-                                                f"Integer field '{meta['verbose_name']}': Cannot convert '{original_value}' to integer"
+                                            value = convert(
+                                                meta["type"],
+                                                fallback,
+                                                user,
+                                                company,
+                                                meta["null"],
                                             )
+                                        except ValueError:
                                             value = None
-                                else:
-                                    value = None
-
-                            elif meta["type"] == "DecimalField":
-                                if value:
-                                    raw = str(value).strip().lower()
-                                    if raw in (
-                                        "nan",
-                                        "inf",
-                                        "-inf",
-                                        "infinity",
-                                        "-infinity",
-                                    ):
-                                        value = None
-                                    else:
-                                        try:
-                                            value = float(value)
-                                            if math.isnan(value) or math.isinf(value):
-                                                value = None
-                                            else:
-                                                value = Decimal(str(value))
-                                        except (ValueError, Exception):
-                                            # Invalid value in the file: use the fallback if set
-                                            fallback = replace_values.get(model_field)
-                                            try:
-                                                if fallback in (None, ""):
-                                                    raise ValueError
-                                                value = Decimal(str(float(fallback)))
-                                            except (ValueError, TypeError, Exception):
-                                                row_errors.append(
-                                                    f"Decimal field '{meta['verbose_name']}': Cannot convert '{original_value}' to decimal"
-                                                )
-                                                value = None
-                                else:
-                                    value = None
-
-                            elif meta["type"] == "BooleanField":
-                                if value:
-                                    str_value = str(value).lower().strip()
-                                    if str_value in (
-                                        "true",
-                                        "1",
-                                        "yes",
-                                        "on",
-                                        "false",
-                                        "0",
-                                        "no",
-                                        "off",
-                                    ):
-                                        value = str_value in ("true", "1", "yes", "on")
-                                    else:
+                                    if value is None:
+                                        field_failed = True
                                         row_errors.append(
-                                            f"Replace value for '{meta['verbose_name']}': Invalid boolean value '{replace_value}'. Valid values are: true, false, 1, 0, yes, no, on, off"
+                                            f"Field '{meta['verbose_name']}': Cannot convert '{original_value}'. {exc}"
                                         )
-                                        value = None
-                                else:
-                                    value = False
-
-                            elif meta["type"] in ["DateField", "DateTimeField"]:
-                                if value:
-                                    try:
-                                        if meta["type"] == "DateField":
-                                            try:
-                                                value = datetime.strptime(
-                                                    value, "%Y-%m-%d"
-                                                ).date()
-                                            except ValueError:
-                                                try:
-                                                    value = datetime.strptime(
-                                                        value, "%m/%d/%Y"
-                                                    ).date()
-                                                except ValueError:
-                                                    try:
-                                                        value = datetime.strptime(
-                                                            value, "%d/%m/%Y"
-                                                        ).date()
-                                                    except ValueError as exc:
-                                                        raise ValueError(
-                                                            f"Invalid date format for '{original_value}'. Expected YYYY-MM-DD, MM/DD/YYYY, or DD/MM/YYYY"
-                                                        ) from exc
-                                        else:
-                                            try:
-                                                value = datetime.fromisoformat(value)
-                                            except ValueError as exc:
-                                                # Try other common datetime formats
-                                                formats = [
-                                                    "%Y-%m-%d %H:%M:%S",
-                                                    "%m/%d/%Y %H:%M:%S",
-                                                    "%d/%m/%Y %H:%M:%S",
-                                                    "%Y-%m-%d %I:%M:%S %p",
-                                                    "%m/%d/%Y %I:%M:%S %p",
-                                                    "%d/%m/%Y %I:%M:%S %p",
-                                                ]
-                                                parsed = False
-                                                for fmt in formats:
-                                                    try:
-                                                        value = datetime.strptime(
-                                                            value, fmt
-                                                        )
-                                                        parsed = True
-                                                        break
-                                                    except ValueError:
-                                                        continue
-
-                                                if not parsed:
-                                                    raise ValueError(
-                                                        f"Invalid datetime format for '{original_value}'"
-                                                    ) from exc
-                                    except ValueError as e:
-                                        row_errors.append(
-                                            f"Date field '{meta['verbose_name']}': {str(e)}"
-                                        )
-                                        value = None
-                                else:
-                                    value = None
 
                             # Check for required field violations
-                            if value is None and not meta["null"] and not meta["blank"]:
+                            if (
+                                not field_failed
+                                and value is None
+                                and not meta["null"]
+                                and not meta["blank"]
+                            ):
                                 row_errors.append(
                                     f"Required field '{meta['verbose_name']}': Cannot be empty or invalid"
                                 )
@@ -611,119 +664,25 @@ class ImportStep4View(View):
                                 mapped[field] = obj
                             elif meta["is_choice"]:
                                 if replace_value in meta["choices"]:
-                                    mapped[field] = replace_value
+                                    mapped[field] = meta["choices"][replace_value]
                                 else:
                                     row_errors.append(
                                         f"Replace value for '{meta['verbose_name']}': Invalid choice '{replace_value}'"
                                     )
                             else:
-                                value = replace_value
-                                if meta["type"] in ["IntegerField", "BigIntegerField"]:
-                                    try:
-                                        value = int(value)
-                                    except ValueError:
-                                        row_errors.append(
-                                            f"Replace value for '{meta['verbose_name']}': Cannot convert '{replace_value}' to integer"
-                                        )
-                                        value = None
-                                elif meta["type"] == "DecimalField":
-                                    raw = str(value).strip().lower()
-                                    if raw in (
-                                        "nan",
-                                        "inf",
-                                        "-inf",
-                                        "infinity",
-                                        "-infinity",
-                                    ):
-                                        value = None
-                                    else:
-                                        try:
-                                            value = float(value)
-                                            if math.isnan(value) or math.isinf(value):
-                                                value = None
-                                            else:
-                                                value = Decimal(str(value))
-                                        except (ValueError, Exception):
-                                            row_errors.append(
-                                                f"Replace value for '{meta['verbose_name']}': Cannot convert '{replace_value}' to decimal"
-                                            )
-                                            value = None
-                                elif meta["type"] == "BooleanField":
-                                    str_value = str(value).lower().strip()
-                                    if str_value in (
-                                        "true",
-                                        "1",
-                                        "yes",
-                                        "on",
-                                        "false",
-                                        "0",
-                                        "no",
-                                        "off",
-                                    ):
-                                        value = str_value in ("true", "1", "yes", "on")
-                                    else:
-                                        row_errors.append(
-                                            f"Replace value for '{meta['verbose_name']}': Invalid boolean value '{replace_value}'. Valid values are: true, false, 1, 0, yes, no, on, off"
-                                        )
-                                        value = None
-                                elif meta["type"] in ["DateField", "DateTimeField"]:
-                                    if value:
-                                        try:
-                                            if meta["type"] == "DateField":
-                                                try:
-                                                    value = datetime.strptime(
-                                                        value, "%Y-%m-%d"
-                                                    ).date()
-                                                except ValueError:
-                                                    try:
-                                                        value = datetime.strptime(
-                                                            value, "%m/%d/%Y"
-                                                        ).date()
-                                                    except ValueError:
-                                                        try:
-                                                            value = datetime.strptime(
-                                                                value, "%d/%m/%Y"
-                                                            ).date()
-                                                        except ValueError as exc:
-                                                            raise ValueError(
-                                                                f"Invalid date format for '{original_value}'. Expected YYYY-MM-DD, MM/DD/YYYY, or DD/MM/YYYY"
-                                                            ) from exc
-                                            else:
-                                                try:
-                                                    value = datetime.fromisoformat(
-                                                        value
-                                                    )
-                                                except ValueError as exc:
-                                                    formats = [
-                                                        "%Y-%m-%d %H:%M:%S",
-                                                        "%m/%d/%Y %H:%M:%S",
-                                                        "%d/%m/%Y %H:%M:%S",
-                                                        "%Y-%m-%d %I:%M:%S %p",
-                                                        "%m/%d/%Y %I:%M:%S %p",
-                                                        "%d/%m/%Y %I:%M:%S %p",
-                                                    ]
-                                                    parsed = False
-                                                    for fmt in formats:
-                                                        try:
-                                                            value = datetime.strptime(
-                                                                value, fmt
-                                                            )
-                                                            parsed = True
-                                                            break
-                                                        except ValueError:
-                                                            continue
-
-                                                    if not parsed:
-                                                        raise ValueError(
-                                                            f"Invalid datetime format for '{original_value}'"
-                                                        ) from exc
-                                        except ValueError as e:
-                                            row_errors.append(
-                                                f"Date field '{meta['verbose_name']}': {str(e)}"
-                                            )
-                                            value = None
-                                    else:
-                                        value = None
+                                try:
+                                    value = convert(
+                                        meta["type"],
+                                        replace_value,
+                                        user,
+                                        company,
+                                        meta["null"],
+                                    )
+                                except ValueError as exc:
+                                    row_errors.append(
+                                        f"Replace value for '{meta['verbose_name']}': {exc}"
+                                    )
+                                    value = None
                                 mapped[field] = value
 
                     if row_errors:
@@ -743,7 +702,7 @@ class ImportStep4View(View):
                         if (
                             import_option == "3"
                             and match_fields
-                            and tuple(mapped.get(f) for f in match_fields)
+                            and tuple(_match_value(mapped.get(f)) for f in match_fields)
                             in existing_objs
                         ):
                             unique_fields = None
@@ -771,7 +730,9 @@ class ImportStep4View(View):
                     # Handle import_option
                     if import_option == "1":  # create only
                         if match_fields:
-                            key = tuple(mapped.get(f) for f in match_fields)
+                            key = tuple(
+                                _match_value(mapped.get(f)) for f in match_fields
+                            )
                             if key in existing_objs:
                                 # Add error for existing record when in create-only mode
                                 error_count += 1
@@ -796,8 +757,22 @@ class ImportStep4View(View):
                                     }
                                 )
                                 continue
+                            if all(key):
+                                if key in file_keys:
+                                    add_error(
+                                        row_index,
+                                        "Duplicate of an earlier row in this file with the same matching values. Skipped in create-only mode.",
+                                    )
+                                    continue
+                                file_keys.add(key)
 
                         obj = model(**mapped)
+                        problem = self._validation_message(
+                            obj, model, field_metadata, relaxed_fields, provided_fields
+                        )
+                        if problem:
+                            add_error(row_index, problem)
+                            continue
                         obj.created_at = mapped.get("created_at", current_time)
                         obj.updated_at = current_time
                         if user:
@@ -808,7 +783,7 @@ class ImportStep4View(View):
                         created.append(obj)
 
                     elif import_option == "2":  # update only
-                        key = tuple(mapped.get(f) for f in match_fields)
+                        key = tuple(_match_value(mapped.get(f)) for f in match_fields)
                         instance = existing_objs.get(key)
                         if instance:
                             changed_fields = self._update_instance(
@@ -819,7 +794,18 @@ class ImportStep4View(View):
                                 current_time,
                                 user,
                                 company,
+                                skip_fields=blank_cells,
                             )
+                            problem = self._validation_message(
+                                instance,
+                                model,
+                                field_metadata,
+                                relaxed_fields,
+                                changed_fields,
+                            )
+                            if problem:
+                                add_error(row_index, problem)
+                                continue
                             instance._import_row = row_index
                             updated_groups[frozenset(changed_fields)].append(instance)
                         else:
@@ -844,7 +830,7 @@ class ImportStep4View(View):
                             )
 
                     elif import_option == "3":  # create + update
-                        key = tuple(mapped.get(f) for f in match_fields)
+                        key = tuple(_match_value(mapped.get(f)) for f in match_fields)
                         instance = existing_objs.get(key)
                         if instance:
                             changed_fields = self._update_instance(
@@ -855,11 +841,32 @@ class ImportStep4View(View):
                                 current_time,
                                 user,
                                 company,
+                                skip_fields=blank_cells,
                             )
+                            problem = self._validation_message(
+                                instance,
+                                model,
+                                field_metadata,
+                                relaxed_fields,
+                                changed_fields,
+                            )
+                            if problem:
+                                add_error(row_index, problem)
+                                continue
                             instance._import_row = row_index
                             updated_groups[frozenset(changed_fields)].append(instance)
                         else:
                             obj = model(**mapped)
+                            problem = self._validation_message(
+                                obj,
+                                model,
+                                field_metadata,
+                                relaxed_fields,
+                                provided_fields,
+                            )
+                            if problem:
+                                add_error(row_index, problem)
+                                continue
                             obj.created_at = mapped.get("created_at", current_time)
                             obj.updated_at = current_time
                             if user:
@@ -890,7 +897,17 @@ class ImportStep4View(View):
                 errors.append(f"Row {row_no}: {msg}")
                 detailed_errors.append({"row_number": row_no, "errors": msg})
 
-            if created:
+            if created and not use_bulk:
+                # One save() per record, like the create form: signals, audit
+                # history and any custom save() logic all run.
+                for obj in created:
+                    try:
+                        with transaction.atomic():
+                            obj.save()
+                        created_count += 1
+                    except Exception as exc:  # pylint: disable=broad-except
+                        _record_failure(obj, exc)
+            elif created:
                 try:
                     with transaction.atomic():
                         model.objects.bulk_create(created, batch_size=create_batch_size)
@@ -909,6 +926,15 @@ class ImportStep4View(View):
 
             for fields, objs in updated_groups.items():
                 if not fields:
+                    continue
+                if not use_bulk:
+                    for obj in objs:
+                        try:
+                            with transaction.atomic():
+                                obj.save(update_fields=list(fields))
+                            updated_count += 1
+                        except Exception as exc:  # pylint: disable=broad-except
+                            _record_failure(obj, exc)
                     continue
                 for i in range(0, len(objs), update_batch_size):
                     batch = objs[i : i + update_batch_size]
@@ -964,15 +990,21 @@ class ImportStep4View(View):
         current_time,
         user,
         company,
+        skip_fields=frozenset(),
     ):
-        """Update instance with change detection and return changed fields"""
+        """
+        Update instance with change detection and return changed fields.
+
+        Fields whose cell in the file is blank (``skip_fields``) keep the value
+        the record already has.
+        """
         changed_fields = {"updated_at", "company"}  # System fields always change
         if user:
             changed_fields.add("updated_by")
 
         # Update data fields with change detection
         for field in update_fields:
-            if field in ["updated_at", "updated_by", "company"]:
+            if field in ["updated_at", "updated_by", "company"] or field in skip_fields:
                 continue
 
             new_value = mapped.get(field)
@@ -1001,21 +1033,60 @@ class ImportStep4View(View):
         instance.updated_at = current_time
         if user:
             instance.updated_by = user
-        instance.company = company
+        # Never move an existing record to another company.
+        if company is not None and getattr(instance, "company_id", None) is None:
+            instance.company = company
 
         return changed_fields
+
+    def get_required_overrides(self, model):
+        """
+        Per-company "required" overrides ``{field_name: bool}`` for the model.
+
+        Empty here; an extension supplies the configured overrides so the
+        import enforces what the forms enforce.
+        """
+        return {}
+
+    @staticmethod
+    def _validation_message(
+        instance, model, field_metadata, relaxed_fields, only_fields
+    ):
+        """
+        Check the values the file provided (length, email, URL, choices...), like a form.
+
+        Returns a readable message, or "" when the values are valid. Fields the
+        import sets itself and related records are not checked.
+        """
+        exclude = set(_SYSTEM_FIELDS) | set(relaxed_fields)
+        for field in model._meta.fields:
+            if field.primary_key or isinstance(field, ForeignKey):
+                exclude.add(field.name)
+            elif only_fields is not None and field.name not in only_fields:
+                exclude.add(field.name)
+        try:
+            instance.clean_fields(exclude=list(exclude))
+        except ValidationError as exc:
+            return "; ".join(
+                f"{field_metadata.get(name, {}).get('verbose_name', name)}: {' '.join(messages)}"
+                for name, messages in exc.message_dict.items()
+            )
+        return ""
 
     def read_file_data(self, file_path):
         """Read data from the uploaded file"""
 
         full_path = default_storage.path(file_path)
         data_rows = []
-        if file_path.endswith(".csv"):
-            with open(full_path, "r", encoding="utf-8") as file:
+        if is_csv_file(file_path):
+            with open_csv(full_path) as file:
                 reader = csv.DictReader(file)
                 for row in reader:
                     data_rows.append(dict(row))
         else:
             df = pd.read_excel(full_path)
-            data_rows = df.to_dict("records")
+            data_rows = [
+                {key: clean_cell(value) for key, value in row.items()}
+                for row in df.to_dict("records")
+            ]
         return data_rows

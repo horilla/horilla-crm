@@ -5,6 +5,9 @@
         {% modal_header import_word|concat:" "|concat:module_word %}
     {% endif %}
     {% include "import/_stepper.html" with current_step=4 %}
+    {% if error_message %}
+        <div class="mb-4">{% error_box error_message %}</div>
+    {% endif %}
 
     <div class="border border-[#efefef] rounded-lg overflow-hidden mb-6">
         <div class="bg-primary-300 px-4 py-3">

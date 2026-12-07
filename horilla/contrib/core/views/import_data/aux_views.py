@@ -19,7 +19,7 @@ from horilla.apps import apps
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.generics.views import HorillaListView
-from horilla.db.models import CharField, ForeignKey
+from horilla.db.models import ForeignKey
 from horilla.registry.feature import FEATURE_REGISTRY
 from horilla.shortcuts import render
 from horilla.urls import reverse_lazy
@@ -33,11 +33,50 @@ from horilla.views.generic import TemplateView, View
 from horilla.web import HttpNotFound, HttpResponse
 
 from ...models import ImportHistory
-
-# Local imports
 from .base import IMPORT_EXCLUDED_FIELDS, get_import_excluded_fields
 
+# Local imports
+from .fk_matching import DEFAULT, match_by_options, valid_match_by
+
 logger = logging.getLogger(__name__)
+
+
+def fk_value_mapping_state(request, import_data, field, field_name, file_values):
+    """
+    Automatic value mapping of a foreign-key column for the chosen "match by".
+
+    Reads ``match_by_<field>`` from the request (the user's choice), recomputes
+    the automatic mapping for the column's values, and keeps both in the session.
+    Returns ``(choices, match_by, options, auto_mapping)``.
+    """
+    from .step1 import ImportStep1View  # pylint: disable=import-outside-toplevel
+
+    related_model = field.related_model
+    choices = [
+        {"id": instance.pk, "display": str(instance)}
+        for instance in related_model.objects.all()
+    ]
+    options = match_by_options(related_model)
+    stored = import_data.setdefault("fk_match_by", {})
+    requested = request.GET.get(f"match_by_{field_name}")
+    match_by = valid_match_by(
+        related_model, requested or stored.get(field_name, DEFAULT)
+    )
+
+    if requested is not None and match_by != stored.get(field_name, DEFAULT):
+        # A different way of matching: earlier hand-picked choices no longer apply.
+        import_data.get("fk_mappings", {}).pop(field_name, None)
+    stored[field_name] = match_by
+
+    auto_mapping = ImportStep1View().auto_map_fk_field(
+        {"foreign_key_model": related_model, "foreign_key_choices": choices},
+        file_values,
+        match_by,
+    )
+    import_data.setdefault("auto_fk_mappings", {})[field_name] = auto_mapping
+    request.session["import_data"] = import_data
+    request.session.modified = True
+    return choices, match_by, options, auto_mapping
 
 
 class GetModelFieldsView(LoginRequiredMixin, View):
@@ -84,10 +123,17 @@ class GetModelFieldsView(LoginRequiredMixin, View):
                 )
 
             unique_file_values = unique_values.get(file_header, [])
-            is_choice_field = isinstance(field, CharField) and field.choices
+            is_choice_field = bool(field.choices)
             is_foreign_key = isinstance(field, ForeignKey)
+            fk_choices, fk_match_by, fk_options, fk_auto = [], DEFAULT, [], {}
+            if is_foreign_key:
+                fk_choices, fk_match_by, fk_options, fk_auto = fk_value_mapping_state(
+                    request, import_data, field, field_name, unique_file_values
+                )
 
             context = {
+                "app_label": app_label,
+                "module": module,
                 "field": {
                     "name": field_name,
                     "verbose_name": field.verbose_name,
@@ -95,20 +141,15 @@ class GetModelFieldsView(LoginRequiredMixin, View):
                     "is_foreign_key": is_foreign_key,
                     "choices": (
                         [
-                            {"value": value, "label": label}
-                            for value, label in field.choices
+                            {"value": str(value), "label": label}
+                            for value, label in field.flatchoices
                         ]
                         if is_choice_field
                         else []
                     ),
-                    "foreign_key_choices": (
-                        [
-                            {"id": instance.pk, "display": str(instance)}
-                            for instance in field.related_model.objects.all()
-                        ]
-                        if is_foreign_key
-                        else []
-                    ),
+                    "foreign_key_choices": fk_choices,
+                    "match_by": fk_match_by,
+                    "match_by_options": fk_options,
                     "unique_file_values": unique_file_values,
                 },
                 "choice_mappings": import_data.get("choice_mappings", {}).get(
@@ -242,13 +283,20 @@ class GetUniqueValuesView(LoginRequiredMixin, View):
                 )
 
             unique_file_values = unique_values.get(file_header, [])
-            is_choice_field = isinstance(field, CharField) and field.choices
+            is_choice_field = bool(field.choices)
             is_foreign_key = isinstance(field, ForeignKey)
+            fk_choices, fk_match_by, fk_options, fk_auto = [], DEFAULT, [], {}
+            if is_foreign_key:
+                fk_choices, fk_match_by, fk_options, fk_auto = fk_value_mapping_state(
+                    request, import_data, field, field_name, unique_file_values
+                )
 
             # Get auto-mappings from session
             auto_choice_mappings = import_data.get("auto_choice_mappings", {})
             auto_fk_mappings = import_data.get("auto_fk_mappings", {})
             context = {
+                "app_label": app_label,
+                "module": module,
                 "field": {
                     "name": field_name,
                     "verbose_name": field.verbose_name,
@@ -256,20 +304,15 @@ class GetUniqueValuesView(LoginRequiredMixin, View):
                     "is_foreign_key": is_foreign_key,
                     "choices": (
                         [
-                            {"value": value, "label": label}
-                            for value, label in field.choices
+                            {"value": str(value), "label": label}
+                            for value, label in field.flatchoices
                         ]
                         if is_choice_field
                         else []
                     ),
-                    "foreign_key_choices": (
-                        [
-                            {"id": instance.pk, "display": str(instance)}
-                            for instance in field.related_model.objects.all()
-                        ]
-                        if is_foreign_key
-                        else []
-                    ),
+                    "foreign_key_choices": fk_choices,
+                    "match_by": fk_match_by,
+                    "match_by_options": fk_options,
                     "unique_file_values": unique_file_values,
                 },
                 # add missing mappings for manual selections
@@ -340,7 +383,7 @@ class UpdateValueMappingStatusView(LoginRequiredMixin, View):
                     {"message": _("Error: Field not found"), "variant": "badge"},
                 )
 
-            is_choice_field = isinstance(field, CharField) and field.choices
+            is_choice_field = bool(field.choices)
             is_foreign_key = isinstance(field, ForeignKey)
 
             if is_choice_field:

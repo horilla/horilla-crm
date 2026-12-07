@@ -37,6 +37,8 @@ CONTACT_SOURCE_CHOICES = [
 class Contact(HorillaCoreModel):
     """Django model for Contact object."""
 
+    IMPORT_MATCH_FIELDS = "email"
+
     STATE_FIELD_NAME = "address_state"
     COUNTRY_FIELD_NAME = "address_country"
 

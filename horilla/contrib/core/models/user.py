@@ -47,6 +47,9 @@ class HorillaUser(AbstractUser):
     Users can set their language, time zone, currency, and formatting preferences to personalize their experience.
     """
 
+    # Besides the name and ID, a data import can find a user by these
+    IMPORT_MATCH_FIELDS = ("username", "email")
+
     profile = models.ImageField(
         upload_to=upload_path,
         blank=True,

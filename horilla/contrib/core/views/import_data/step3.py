@@ -6,8 +6,9 @@ import traceback
 
 # First party imports (Horilla)
 from horilla.apps import apps
-from horilla.db.models import CharField, ForeignKey
+from horilla.db.models import ForeignKey
 from horilla.shortcuts import redirect, render
+from horilla.utils.choices import TIMEZONE_CHOICES
 from horilla.utils.decorators import method_decorator, permission_required_or_denied
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
@@ -35,6 +36,34 @@ logger = logging.getLogger(__name__)
 class ImportStep3View(View):
     """Handle import options"""
 
+    @staticmethod
+    def file_timezone_context(request, import_data, module, app_label):
+        """Template values for "time zone of the dates in the file" (shown only for date-time fields)."""
+        try:
+            model = apps.get_model(app_label, module)
+            has_datetime = any(
+                name in {f.name for f in model._meta.fields}
+                and model._meta.get_field(name).get_internal_type() == "DateTimeField"
+                for name in import_data.get("field_mappings", {})
+            )
+        except (LookupError, AttributeError):
+            has_datetime = False
+        user = request.user
+        company = getattr(request, "active_company", None) or getattr(
+            user, "company", None
+        )
+        my_zone = (
+            getattr(user, "time_zone", None)
+            or getattr(company, "time_zone", None)
+            or "UTC"
+        )
+        return {
+            "show_file_timezone": has_datetime,
+            "file_timezone_choices": TIMEZONE_CHOICES,
+            "selected_file_timezone": import_data.get("file_timezone") or "UTC",
+            "my_timezone": my_zone,
+        }
+
     def get(self, request, *args, **kwargs):
         """Handle navigation back to step 3"""
         import_data = request.session.get("import_data", {})
@@ -59,6 +88,7 @@ class ImportStep3View(View):
             request,
             "import/import_step3.html",
             {
+                **self.file_timezone_context(request, import_data, module, app_label),
                 "module": module,
                 "app_label": app_label,
                 "model_fields": model_fields,
@@ -98,6 +128,9 @@ class ImportStep3View(View):
                     request,
                     "import/import_step3.html",
                     {
+                        **self.file_timezone_context(
+                            request, import_data, module, app_label
+                        ),
                         "module": module,
                         "app_label": app_label,
                         "model_fields": model_fields,
@@ -109,6 +142,14 @@ class ImportStep3View(View):
 
             import_data["import_option"] = import_option
             import_data["match_fields"] = match_fields
+            file_timezone = request.POST.get("file_timezone", "")
+            allowed_zones = {value for value, _label in TIMEZONE_CHOICES} | {
+                "UTC",
+                "__user__",
+            }
+            import_data["file_timezone"] = (
+                file_timezone if file_timezone in allowed_zones else "UTC"
+            )
             request.session["import_data"] = import_data
 
             # Calculate mapped and unmapped fields
@@ -189,11 +230,11 @@ class ImportStep3View(View):
                     "foreign_key_choices": [],
                 }
                 # Handle ChoiceField
-                if isinstance(field, CharField) and field.choices:
+                if field.choices:
                     field_info["is_choice_field"] = True
                     field_info["choices"] = [
-                        {"value": value, "label": label}
-                        for value, label in field.choices
+                        {"value": str(value), "label": label}
+                        for value, label in field.flatchoices
                     ]
                 # Handle ForeignKey
                 elif isinstance(field, ForeignKey):

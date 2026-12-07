@@ -23,6 +23,8 @@ from horilla_crm.scoring_rules.utils import compute_score
 class Account(HorillaCoreModel):
     """Model representing a business account."""
 
+    IMPORT_MATCH_FIELDS = "name"
+
     ACCOUNT_SOURCE_CHOICES = [
         ("website", _("Website")),
         ("referral", _("Referral")),

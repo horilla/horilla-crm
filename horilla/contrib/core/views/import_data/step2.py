@@ -6,15 +6,18 @@ import traceback
 
 # First party imports (Horilla)
 from horilla.apps import apps
-from horilla.db.models import CharField, EmailField, ForeignKey, URLField
+from horilla.db.models import EmailField, ForeignKey, URLField
 from horilla.shortcuts import redirect, render
 from horilla.utils.decorators import method_decorator, permission_required_or_denied
-from horilla.utils.text import slugify
+from horilla.utils.text import value_key
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 
-# Local imports
 from .base import IMPORT_EXCLUDED_FIELDS, get_import_excluded_fields
+
+# Local imports
+from .fk_matching import DEFAULT, match_by_options, valid_match_by
+from .step3 import ImportStep3View
 
 # Third-party imports (Django)
 
@@ -76,6 +79,13 @@ class ImportStep2View(View):
             current_mappings = auto_mappings.copy()
             current_mappings.update(field_mappings)
 
+        saved_match_by = import_data.get("fk_match_by", {})
+        for info in model_fields:
+            if info["is_foreign_key"]:
+                info["match_by"] = valid_match_by(
+                    info["foreign_key_model"], saved_match_by.get(info["name"], DEFAULT)
+                )
+
         return render(
             request,
             "import/import_step2.html",
@@ -132,16 +142,19 @@ class ImportStep2View(View):
                     "foreign_key_choices": [],
                 }
                 # Handle ChoiceField
-                if isinstance(field, CharField) and field.choices:
+                if field.choices:
                     field_info["is_choice_field"] = True
                     field_info["choices"] = [
-                        {"value": value, "label": label}
-                        for value, label in field.choices
+                        {"value": str(value), "label": label}
+                        for value, label in field.flatchoices
                     ]
                 # Handle ForeignKey
                 elif isinstance(field, ForeignKey):
                     field_info["is_foreign_key"] = True
                     field_info["foreign_key_model"] = field.related_model
+                    field_info["match_by_options"] = match_by_options(
+                        field.related_model
+                    )
                     related_instances = field.related_model.objects.all()
                     field_info["foreign_key_choices"] = [
                         {"id": instance.pk, "display": str(instance)}
@@ -183,6 +196,7 @@ class ImportStep2View(View):
             replace_values = {}
             choice_mappings = {}
             fk_mappings = {}
+            posted_match_by = {}
             validation_errors = {}
 
             model_fields = self.get_model_fields(module, app_label)
@@ -210,6 +224,8 @@ class ImportStep2View(View):
                     field_name = key.replace("replace_", "")
                     if value:
                         replace_values[field_name] = value
+                elif key.startswith("match_by_"):
+                    posted_match_by[key.replace("match_by_", "", 1)] = value
                 elif key.startswith("choice_mapping_") or key.startswith("fk_mapping_"):
                     is_choice = key.startswith("choice_mapping_")
                     prefix = "choice_mapping_" if is_choice else "fk_mapping_"
@@ -230,6 +246,28 @@ class ImportStep2View(View):
                             target_dict[field_name] = {}
                         target_dict[field_name][slugified_value] = value
 
+            # Keep only fields this screen offers; ignore anything else posted.
+            field_mappings = {
+                k: v for k, v in field_mappings.items() if k in field_lookup
+            }
+            replace_values = {
+                k: v for k, v in replace_values.items() if k in field_lookup
+            }
+            choice_mappings = {
+                k: v for k, v in choice_mappings.items() if k in field_lookup
+            }
+            fk_mappings = {k: v for k, v in fk_mappings.items() if k in field_lookup}
+
+            # How each foreign-key column identifies its records (name, ID, ...)
+            fk_match_by = {}
+            for field_name, info in field_lookup.items():
+                if info["is_foreign_key"]:
+                    fk_match_by[field_name] = valid_match_by(
+                        info["foreign_key_model"],
+                        posted_match_by.get(field_name, DEFAULT),
+                    )
+                    info["match_by"] = fk_match_by[field_name]
+
             for field_name, file_header in field_mappings.items():
                 if field_name not in field_lookup:
                     continue
@@ -248,7 +286,7 @@ class ImportStep2View(View):
                     # Check if all file values have mappings
                     unmapped_values = []
                     for file_val in file_values:
-                        if file_val and slugify(file_val) not in mapped_values:
+                        if file_val and value_key(file_val) not in mapped_values:
                             unmapped_values.append(file_val)
 
                     if unmapped_values:
@@ -276,7 +314,7 @@ class ImportStep2View(View):
 
                     unmapped_values = []
                     for file_val in file_values:
-                        if file_val and slugify(file_val) not in mapped_fks:
+                        if file_val and value_key(file_val) not in mapped_fks:
                             unmapped_values.append(file_val)
 
                     if unmapped_values:
@@ -511,12 +549,16 @@ class ImportStep2View(View):
             import_data["replace_values"] = replace_values
             import_data["choice_mappings"] = choice_mappings
             import_data["fk_mappings"] = fk_mappings
+            import_data["fk_match_by"] = fk_match_by
             request.session["import_data"] = import_data
 
             return render(
                 request,
                 "import/import_step3.html",
                 {
+                    **ImportStep3View.file_timezone_context(
+                        request, import_data, module, app_label
+                    ),
                     "module": module,
                     "model_fields": model_fields,
                     "app_label": app_label,

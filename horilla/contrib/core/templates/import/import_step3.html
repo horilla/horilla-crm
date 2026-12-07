@@ -88,6 +88,23 @@
                 {% endfor %}
             </select>
         </div>
+        {% if show_file_timezone %}
+            <div class="rounded-lg border border-[#efefef] p-4 mb-8">
+                <label class="text-sm font-semibold text-color-800" for="file-timezone">
+                    {% trans "Time zone of the dates and times in your file" %}
+                </label>
+                <p class="text-xs text-color-600 mt-1 mb-3">
+                    {% trans "Files exported from other systems are usually in UTC. Choose My time zone if you typed the times yourself. Dates without a time are not affected." %}
+                </p>
+                <select id="file-timezone" name="file_timezone" class="js-example-basic-single headselect w-full" data-width="100%">
+                    <option value="UTC"{% if selected_file_timezone == "UTC" %} selected{% endif %}>UTC</option>
+                    <option value="__user__"{% if selected_file_timezone == "__user__" %} selected{% endif %}>{% trans "My time zone" %} ({{ my_timezone }})</option>
+                    {% for value, label in file_timezone_choices %}
+                        <option value="{{ value }}"{% if selected_file_timezone == value %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
         <div class="flex gap-2 justify-between">
             {% url 'core:import_step2' as back_import_step2 %}
             {% btn _("Previous") variant="outline" type="button" extra_class="backBtn btn-with-icon flex gap-3" hx_get=back_import_step2 hx_target="#import-container" hx_swap="innerHTML" %}

@@ -81,6 +81,20 @@ class ImportStep3RequirementsExtension(ViewExtension):
         return _apply_requirements(fields, module_name, app_label)
 
 
+class ImportStep4RequirementsExtension(ViewExtension):
+    """Enforce the company's field requirements when rows are imported."""
+
+    _inherit_view = f"{_IMPORT}.step4.ImportStep4View"
+
+    def get_required_overrides(self, model):
+        """``{field_name: bool}`` requirement overrides for the active company."""
+        try:
+            return dict(get_field_requirements_for_model(model))
+        except Exception:
+            logger.exception("field_requirements: could not load import overrides")
+            return super().get_required_overrides(model)
+
+
 class DownloadTemplateModalFieldsExtension(ViewExtension):
     """Apply field requirements and add custom fields to the template modal."""
 

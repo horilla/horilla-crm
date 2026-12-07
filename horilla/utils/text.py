@@ -5,6 +5,8 @@ Use: from horilla.utils.text import slugify
      from horilla.utils.text import Truncator, capfirst, ...
 """
 
+import hashlib
+
 from django.utils.functional import lazy
 from django.utils.text import (
     Truncator,
@@ -22,6 +24,18 @@ from django.utils.text import (
     wrap,
 )
 from django.utils.translation import gettext
+
+
+def value_key(value):
+    """
+    Stable, script-independent key for a text value (used by data import).
+
+    Unlike ``slugify`` it keeps values written in any script (Malayalam,
+    Arabic, Chinese...) apart, and treats "John  Mathew" and "john mathew" as
+    the same value.
+    """
+    normalized = " ".join(str(value).split()).casefold()
+    return hashlib.sha1(normalized.encode("utf-8")).hexdigest()[:16]
 
 
 def title_words(value):
@@ -73,6 +87,7 @@ __all__ = [
     "select_placeholder",
     "select_placeholder_lazy",
     "title_words",
+    "value_key",
     "Truncator",
     "camel_case_to_spaces",
     "capfirst",

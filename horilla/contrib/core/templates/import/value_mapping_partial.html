@@ -15,6 +15,25 @@
             </svg>
         </span>
     </div>
+    {% if field.is_foreign_key and field.match_by_options %}
+        <div class="flex items-center gap-2 mb-2">
+            <label class="text-xs font-semibold text-color-600 whitespace-nowrap" for="match-by-{{ field.name }}">{% trans "Match by" %}</label>
+            <select
+                id="match-by-{{ field.name }}"
+                name="match_by_{{ field.name }}"
+                class="js-example-basic-single headselect w-full"
+                hx-get="{% url 'core:get_unique_values' %}?field_name={{ field.name }}&app_label={{ app_label }}&module={{ module }}"
+                hx-include="[name='file_header_{{ field.name }}']"
+                hx-target="#value-mapping-{{ field.name }}"
+                hx-swap="outerHTML"
+                hx-trigger="change"
+            >
+                {% for option in field.match_by_options %}
+                    <option value="{{ option.value }}"{% if option.value == field.match_by %} selected{% endif %}>{{ option.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    {% endif %}
     <table class="w-full border border-[#efefef]">
         <thead>
             <tr>
@@ -25,7 +44,7 @@
         </thead>
         <tbody>
             {% for file_value in field.unique_file_values %}
-                {% with slug_value=file_value|slugify %}
+                {% with slug_value=file_value|import_key %}
                     <tr>
                         <td class="text-xs p-2 border border-[#efefef]">{{ file_value }}</td>
                         <td class="text-xs p-2 border border-[#efefef]">

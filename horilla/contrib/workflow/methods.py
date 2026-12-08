@@ -80,6 +80,11 @@ def _compare_date_operator(op, raw, value, parse):
             if parse(value)
             else str(raw) == value
         ),
+        "ne": lambda: not (
+            raw is not None and raw == parse(value)
+            if parse(value)
+            else str(raw) == value
+        ),
         "gt": lambda: (
             raw is not None and raw > parse(value) if parse(value) else False
         ),

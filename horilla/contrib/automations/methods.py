@@ -54,6 +54,8 @@ def _compare_date_operator(op, field_value, raw_value, value, is_date_field):
         return field_value in (None, "") or (raw_value is None)
     if op == "isnotnull":
         return raw_value is not None
+    if op == "ne":
+        return not _compare_date_comparison_op("exact", raw_value, value, is_date_field)
     if op in ("exact", "gt", "lt"):
         return _compare_date_comparison_op(op, raw_value, value, is_date_field)
     if op == "between":
@@ -219,7 +221,7 @@ def evaluate_condition(condition, instance):
         # Filter-style operators for date/datetime: exact, gt, lt, between, isnull, isnotnull
         if is_date_field or is_datetime_field:
             raw_value = getattr(instance, condition.field, None)
-            if op in ("isnull", "isnotnull", "exact", "gt", "lt", "between"):
+            if op in ("isnull", "isnotnull", "exact", "ne", "gt", "lt", "between"):
                 result = _compare_date_operator(
                     op, field_value, raw_value, value, is_date_field
                 )

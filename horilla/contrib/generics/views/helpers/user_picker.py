@@ -135,7 +135,12 @@ def _build_row_q(model, fname, op, index, values, starts, ends):
 
     if op == "ne":
         v = values[index] if index < len(values) else None
-        return ~Q(**{fname: v}) if v is not None else None
+        if v is None:
+            return None
+        if _is_choice_or_fk(model, fname):
+            value_list = [x for x in v.split(",") if x]
+            return ~Q(**{f"{fname}__in": value_list}) if value_list else None
+        return ~Q(**{fname: v})
     if op == "between":
         s = starts[index] if index < len(starts) else None
         e = ends[index] if index < len(ends) else None
@@ -166,12 +171,15 @@ def _build_row_q(model, fname, op, index, values, starts, ends):
 
 
 def _is_choice_or_fk(model, fname):
-    """True when the field is a choices field or a ForeignKey."""
+    """True when the field is a choices field, a ForeignKey or a many-to-many."""
     try:
         fobj = model._meta.get_field(fname)
     except Exception:
         return False
-    return bool(fobj.choices) or fobj.__class__.__name__ == "ForeignKey"
+    return bool(fobj.choices) or fobj.__class__.__name__ in (
+        "ForeignKey",
+        "ManyToManyField",
+    )
 
 
 def _apply_filters(queryset, request):

@@ -57,6 +57,7 @@ OPERATOR_CHOICES = {
     ],
     "number": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("gt", _("Greater than")),
         ("lt", _("Less than")),
         ("gte", _("Greater than or equal")),
@@ -67,6 +68,7 @@ OPERATOR_CHOICES = {
     ],
     "float": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("gt", _("Greater than")),
         ("lt", _("Less than")),
         ("gte", _("Greater than or equal")),
@@ -77,6 +79,7 @@ OPERATOR_CHOICES = {
     ],
     "decimal": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("gt", _("Greater than")),
         ("lt", _("Less than")),
         ("gte", _("Greater than or equal")),
@@ -87,6 +90,7 @@ OPERATOR_CHOICES = {
     ],
     "date": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("gt", _("After")),
         ("lt", _("Before")),
         ("between", _("Between")),
@@ -103,6 +107,7 @@ OPERATOR_CHOICES = {
     ],
     "datetime": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("gt", _("After")),
         ("lt", _("Before")),
         ("between", _("Between")),
@@ -117,19 +122,22 @@ OPERATOR_CHOICES = {
         ("isnull", _("Is Empty")),
         ("isnotnull", _("Is Not Empty")),
     ],
-    "boolean": [("exact", _("Equals"))],
+    "boolean": [("exact", _("Equals")), ("ne", _("Not Equals"))],
     "choice": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("isnull", _("Is Empty")),
         ("isnotnull", _("Is Not Empty")),
     ],
     "foreignkey": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("isnull", _("Is Empty")),
         ("isnotnull", _("Is Not Empty")),
     ],
     "other": [
         ("exact", _("Equals")),
+        ("ne", _("Not Equals")),
         ("icontains", _("Contains")),
         ("isnull", _("Is Empty")),
         ("isnotnull", _("Is Not Empty")),
@@ -261,6 +269,15 @@ class HorillaFilterSet(django_filters.FilterSet):
             value = values[i] if i < len(values) else None
             if value is None:
                 return None
+            field_obj = resolve_field_path(model, field)
+            if field_obj is not None and (
+                bool(field_obj.choices)
+                or field_obj.__class__.__name__ in ("ForeignKey", "ManyToManyField")
+            ):
+                value_list = [v for v in value.split(",") if v]
+                if not value_list:
+                    return None
+                return ~Q(**{f"{field}__in": value_list})
             if self._is_datetime_field(model, field) and self._is_date_only(value):
                 return ~Q(**{f"{field}__date": value})
             value = self._convert_boolean_value(value, model, field)
@@ -305,7 +322,8 @@ class HorillaFilterSet(django_filters.FilterSet):
         if operator == "exact":
             field_obj = resolve_field_path(model, field)
             is_choice_or_fk = field_obj is not None and (
-                bool(field_obj.choices) or field_obj.__class__.__name__ == "ForeignKey"
+                bool(field_obj.choices)
+                or field_obj.__class__.__name__ in ("ForeignKey", "ManyToManyField")
             )
             if is_choice_or_fk:
                 value_list = [v for v in value.split(",") if v]
@@ -426,6 +444,14 @@ class HorillaFilterSet(django_filters.FilterSet):
 
         if combined_q is not None:
             queryset = queryset.filter(combined_q)
+            # A many-to-many match joins the other table, so a record with several
+            # matching related rows would be listed once per row.
+            if any(
+                isinstance(resolve_field_path(model, name), models.ManyToManyField)
+                for name in fields
+                if name
+            ):
+                queryset = queryset.distinct()
 
         search_query = self.data.get("search", "") or request.GET.get("search", "")
         if search_query:

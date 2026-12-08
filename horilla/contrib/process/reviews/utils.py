@@ -51,6 +51,8 @@ def _compare_date_operator(operator, raw_value, value, parser):
         return raw_value is None
     if operator == "isnotnull":
         return raw_value is not None
+    if operator == "ne":
+        return not _compare_date_operator("exact", raw_value, value, parser)
     parsed = parser(value)
     if parsed is None or raw_value is None:
         return str(raw_value) == str(value) if operator == "exact" else False
@@ -146,6 +148,7 @@ def evaluate_condition(instance, condition):
         "isnull",
         "isnotnull",
         "exact",
+        "ne",
         "gt",
         "lt",
     ):

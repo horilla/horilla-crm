@@ -14,6 +14,7 @@ from horilla.contrib.core.models import (
     HorillaCoreModel,
     TeamRole,
 )
+from horilla.contrib.reports.models import HistoricalSnapshot, HistoricalTrendModel
 from horilla.contrib.utils.methods import render_template
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 from horilla.core.exceptions import ValidationError
@@ -468,6 +469,31 @@ class Opportunity(HorillaCoreModel):
 
     OWNER_FIELDS = ["owner"]
     CURRENCY_FIELDS = ["amount", "expected_revenue"]
+
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {
+        "account": "fa-building",
+        "amount": "fa-money-bill-wave",
+        "owner": "fa-user-tie",
+        "close_date": "fa-calendar-check",
+        "expected_revenue": "fa-chart-line",
+        "stage": "fa-flag",
+        "opportunity_type": "fa-tag",
+        "primary_campaign_source": "fa-bullhorn",
+        "name": "fa-handshake",
+        "email": "fa-envelope",
+        "quantity": "fa-boxes-stacked",
+        "probability": "fa-percent",
+        "description": "fa-align-left",
+        "next_step": "fa-forward",
+        "opportunity_score": "fa-star",
+        "lead_source": "fa-bullseye",
+        "forecast_category": "fa-chart-pie",
+        "delivery_installation_status": "fa-truck",
+        "main_competitors": "fa-people-arrows",
+        "order_number": "fa-hashtag",
+        "tracking_number": "fa-barcode",
+    }
     # Offered in the "Send to" picker of mail and phone channels (Automations,
     # Workflow, Cadences) as "Primary Contact - <field>".
     RECIPIENT_RELATIONS = {
@@ -1357,3 +1383,27 @@ class OpportunitySplit(HorillaCoreModel):
                 "disabled": disabled,
             },
         )
+
+
+class OpportunityHistory(HistoricalTrendModel, HistoricalSnapshot):
+    """Report type that shows how opportunity values moved over time."""
+
+    tracked_model = "opportunities.Opportunity"
+    tracked_fields = [
+        "amount",
+        "expected_revenue",
+        "probability",
+        "stage",
+        "stage__stage_type",
+        "close_date",
+        "owner",
+        "forecast_category",
+        "account",
+    ]
+
+    class Meta:
+        """Meta options for OpportunityHistory."""
+
+        proxy = True
+        verbose_name = _("Opportunity (Historical)")
+        verbose_name_plural = _("Opportunities (Historical)")

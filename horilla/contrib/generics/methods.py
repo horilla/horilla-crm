@@ -12,6 +12,16 @@ from horilla.contrib.generics.related_fields import resolve_field_path
 from .forms import HorillaModelForm
 
 
+def get_field_icon(model, field_name):
+    """
+    Return the Font Awesome icon class declared for a field on kanban/card views.
+
+    A model sets its icons with ``FIELD_ICONS = {"field": "fa-icon"}``.
+    Returns an empty string when the model declares none for the field.
+    """
+    return (getattr(model, "FIELD_ICONS", None) or {}).get(field_name, "")
+
+
 def get_dynamic_form_for_model(model):
     """Return a dynamic ModelForm class for the given model with owner queryset support."""
     _model = model  # capture explicitly before class definition

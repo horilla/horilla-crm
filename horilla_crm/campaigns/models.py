@@ -356,6 +356,31 @@ class Campaign(HorillaCoreModel):
         "value_won_opportunities",
     ]
 
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {
+        "campaign_type": "fa-tag",
+        "status": "fa-flag",
+        "start_date": "fa-calendar-day",
+        "end_date": "fa-calendar-check",
+        "expected_revenue": "fa-money-bill-wave",
+        "budget_cost": "fa-wallet",
+        "campaign_name": "fa-bullhorn",
+        "campaign_owner": "fa-user-tie",
+        "actual_cost": "fa-wallet",
+        "expected_response": "fa-percent",
+        "number_sent": "fa-paper-plane",
+        "description": "fa-align-left",
+        "parent_campaign": "fa-sitemap",
+        "leads_in_campaign": "fa-user-plus",
+        "converted_leads_in_campaign": "fa-user-check",
+        "contacts_in_campaign": "fa-address-book",
+        "opportunities_in_campaign": "fa-briefcase",
+        "won_opportunities_in_campaign": "fa-trophy",
+        "value_opportunities": "fa-money-bill-wave",
+        "value_won_opportunities": "fa-sack-dollar",
+        "responses_in_campaign": "fa-comments",
+    }
+
     def __str__(self):
         return f"{self.campaign_name}-{self.pk}"
 

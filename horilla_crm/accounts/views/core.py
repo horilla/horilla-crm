@@ -339,13 +339,12 @@ class AccountsKanbanView(LoginRequiredMixin, HorillaKanbanView):
     search_url = reverse_lazy("accounts:accounts_list_view")
     main_url = reverse_lazy("accounts:accounts_view")
     group_by_field = "account_type"
+    show_subtitle = False
 
     columns = [
         "name",
-        "account_number",
-        "account_owner",
-        "account_type",
-        "account_source",
+        "contact_number",
+        "industry",
         "annual_revenue",
     ]
 
@@ -397,6 +396,7 @@ class AccountCardView(LoginRequiredMixin, HorillaCardView):
 
     model = Account
     view_id = "account-card"
+    show_subtitle = False
     filterset_class = AccountFilter
     search_url = reverse_lazy("accounts:accounts_list_view")
     main_url = reverse_lazy("accounts:accounts_view")

@@ -285,14 +285,15 @@ class UserKanbanView(LoginRequiredMixin, HorillaKanbanView):
     search_url = reverse_lazy("core:user_list_view")
     main_url = reverse_lazy("core:user_view")
     group_by_field = "department"
-    height_kanban = "h-[550px]"
+    height_kanban = "fit"  # fills the window from the columns' top edge down
+    show_avatar = True
 
     columns = [
-        "first_name",
-        "roledepartment",
+        ("Name", "get_full_name"),
+        "role",
+        "email",
         "contact_number",
-        "state",
-        "country",
+        "city",
     ]
 
     actions = UserListView.actions

@@ -33,6 +33,15 @@ class HorillaCardView(HorillaListView):
     table_class = False
     table_width = False
     paginate_by = 24
+    show_subtitle = True  # False: only the title, details start at the 2nd column
+    show_avatar = False  # set True to show the initials circle on cards
+
+    def get_context_data(self, **kwargs):
+        """Add the avatar option to the list context."""
+        context = super().get_context_data(**kwargs)
+        context["show_avatar"] = self.show_avatar
+        context["show_subtitle"] = self.show_subtitle
+        return context
 
     def render_to_response(self, context, **response_kwargs):
         """Override to use card template for HTMX and normal requests."""

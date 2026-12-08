@@ -263,6 +263,7 @@ class OpportunityKanbanView(LoginRequiredMixin, HorillaKanbanView):
     search_url = reverse_lazy("opportunities:opportunities_list")
     main_url = reverse_lazy("opportunities:opportunities_view")
     group_by_field = "stage"
+    show_subtitle = False
 
     actions = OpportunityListView.actions
 
@@ -289,10 +290,9 @@ class OpportunityKanbanView(LoginRequiredMixin, HorillaKanbanView):
 
     columns = [
         "name",
+        "account",
         "amount",
-        "owner",
         "close_date",
-        "expected_revenue",
     ]
 
 
@@ -310,6 +310,7 @@ class OpportunityCardView(LoginRequiredMixin, HorillaCardView):
 
     model = Opportunity
     view_id = "opportunity-card"
+    show_subtitle = False
     filterset_class = OpportunityFilter
     search_url = reverse_lazy("opportunities:opportunities_list")
     main_url = reverse_lazy("opportunities:opportunities_view")

@@ -368,7 +368,13 @@ class ContactKanbanView(LoginRequiredMixin, HorillaKanbanView):
     group_by_field = "contact_source"
     actions = ContactListView.actions
 
-    columns = ["first_name", "title", "email", "contact_number", "birth_date"]
+    show_subtitle = False
+    columns = [
+        ("Name", "get_full_name"),
+        ("Account", "get_account_name"),
+        "email",
+        "contact_number",
+    ]
 
     @cached_property
     def kanban_attrs(self):
@@ -406,6 +412,7 @@ class ContactCardView(LoginRequiredMixin, HorillaCardView):
 
     model = Contact
     view_id = "contact-card"
+    show_subtitle = False
     filterset_class = ContactFilter
     search_url = reverse_lazy("contacts:contact_list_view")
     main_url = reverse_lazy("contacts:contacts_view")

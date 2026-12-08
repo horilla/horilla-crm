@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 # Third-party imports (Django)
 from django.db.models.functions import TruncMonth
 
-from horilla.contrib.core.models import HorillaContentType, KanbanGroupBy
+from horilla.contrib.core.models import GroupByPreference, HorillaContentType
 from horilla.contrib.core.utils import get_user_field_permission
 from horilla.contrib.utils.methods import get_section_info_for_model
 
@@ -95,6 +95,9 @@ class HorillaChartView(HorillaListView):
     chart_stack_by_param = "chart_stack_by"
     chart_value_field_param = "chart_y_field"
     chart_stack_by_single = "__single__"
+    # Card height; override when the chart sits inside another view (e.g. a tab),
+    # like HorillaKanbanView.height_kanban.
+    chart_card_height_class = "h-[calc(100vh_-_230px)]"
     # X-axis (group by) field controls: exclude_chart_fields = "a,b" and
     # include_chart_fields = ["a"]; fall back to the kanban attributes if unset.
     exclude_chart_fields = ""
@@ -288,7 +291,7 @@ class HorillaChartView(HorillaListView):
         exclude_fields, include_fields = self._get_kanban_exclude_include_fields(
             view_type
         )
-        temp = KanbanGroupBy(model_name=model_name, app_label=app_label)
+        temp = GroupByPreference(model_name=model_name, app_label=app_label)
         choices = temp.get_model_groupby_fields(
             user=self.request.user,
             exclude_fields=exclude_fields,
@@ -306,7 +309,7 @@ class HorillaChartView(HorillaListView):
         """
         Effective dimension field:
         1) chart_group_by GET if valid and visible
-        2) else KanbanGroupBy group_by preference if in chart dimensions
+        2) else GroupByPreference if in chart dimensions
         3) else first allowed chart dimension
         """
         choices = self.get_chart_dimension_choices()
@@ -319,11 +322,10 @@ class HorillaChartView(HorillaListView):
 
         model_name = self.model.__name__
         app_label = self.model._meta.app_label
-        default_group = KanbanGroupBy.all_objects.filter(
+        default_group = GroupByPreference.all_objects.filter(
             model_name=model_name,
             app_label=app_label,
             user=self.request.user,
-            view_type="group_by",
         ).first()
         preferred = (
             default_group.field_name
@@ -839,6 +841,7 @@ class HorillaChartView(HorillaListView):
         context["chart_type_choices"] = CHART_TYPE_CHOICES
         context["chart_error"] = None
         context["chart_dom_id"] = f"chart-view-{slugify(self.view_id or 'generic')}"
+        context["chart_card_height_class"] = self.chart_card_height_class
         context["chart_has_data"] = bool(payload.get("labels"))
 
         model_label = str(

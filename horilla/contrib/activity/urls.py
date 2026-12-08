@@ -76,6 +76,31 @@ urlpatterns = [
         views.GlobalEventKanbanView.as_view(),
         name="global_event_kanban",
     ),
+    path(
+        "activity-chart-tabbed-view/",
+        views.AllActivityChartTabbedView.as_view(),
+        name="activity_chart_tabbed_view",
+    ),
+    path(
+        "global-task-chart/",
+        views.GlobalTaskChartView.as_view(),
+        name="global_task_chart",
+    ),
+    path(
+        "global-meeting-chart/",
+        views.GlobalMeetingChartView.as_view(),
+        name="global_meeting_chart",
+    ),
+    path(
+        "global-call-chart/",
+        views.GlobalCallChartView.as_view(),
+        name="global_call_chart",
+    ),
+    path(
+        "global-event-chart/",
+        views.GlobalEventChartView.as_view(),
+        name="global_event_chart",
+    ),
     path("task-create-form/", views.TaskCreateForm.as_view(), name="task_create_form"),
     path(
         "task-update-form/<int:pk>/",

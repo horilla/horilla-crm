@@ -5,13 +5,13 @@
         style="position: relative"
         data-filter-reload-url="{% if filter_reload_url %}{{ filter_reload_url }}{% else %}{{ request.path }}{% if full_query %}?{{ full_query }}{% endif %}{% endif %}"
     >
-        <div id="loading-indicator" class="htmx-indicator tabloading" style="z-index: 30">
+        <div id="loading-indicator-{{ view_id }}" class="htmx-indicator tabloading" style="z-index: 30">
             {% spinner centered=True %}
         </div>
 
         {% include "messages.html" %}
 
-        {% reload_button "#"|add:view_id indicator="#loading-indicator" %}
+        {% reload_button "#"|add:view_id indicator="#loading-indicator-"|add:view_id %}
 
         {% if filter_set_class and filter_panel_option %}
             {% include "filterpanel.html" %}
@@ -28,18 +28,18 @@
                 <div class="flex flex-wrap items-center gap-3">
                     {% if chart_dimension_choices %}
                         <div class="flex flex-col items-start gap-1 w-[220px]">
-                            <label for="chartGroupBySelect" class="text-xs text-gray-500">
+                            <label for="chartGroupBySelect-{{ view_id|slugify }}" class="text-xs text-gray-500">
                                 {% trans "X-axis (Group by)" %}
                             </label>
                             <select
-                                id="chartGroupBySelect"
+                                id="chartGroupBySelect-{{ view_id|slugify }}"
                                 name="{{ chart_group_by_param }}"
                                 class="js-example-basic-single headselect w-full"
                                 hx-get="{{ chart_htmx_url }}"
                                 hx-target="#{{ view_id|safe }}"
                                 hx-select="#{{ view_id|safe }}"
                                 hx-swap="outerHTML"
-                                hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartTypeSelect{% if stack_dimension_choices %}, #chartStackBySelect{% endif %}{% if chart_numeric_field_choices %}, #chartValueFieldSelect{% endif %}"
+                                hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartTypeSelect-{{ view_id|slugify }}{% if stack_dimension_choices %}, #chartStackBySelect-{{ view_id|slugify }}{% endif %}{% if chart_numeric_field_choices %}, #chartValueFieldSelect-{{ view_id|slugify }}{% endif %}"
                                 hx-trigger="change"
                                 hx-push-url="false"
                             >
@@ -54,18 +54,18 @@
 
                     {% if chart_numeric_field_choices %}
                         <div class="flex flex-col items-start gap-1 w-[220px]">
-                            <label for="chartValueFieldSelect" class="text-xs text-gray-500">
+                            <label for="chartValueFieldSelect-{{ view_id|slugify }}" class="text-xs text-gray-500">
                                 {% trans "Y-axis (Value)" %}
                             </label>
                             <select
-                                id="chartValueFieldSelect"
+                                id="chartValueFieldSelect-{{ view_id|slugify }}"
                                 name="{{ chart_value_field_param }}"
                                 class="js-example-basic-single headselect w-full"
                                 hx-get="{{ chart_htmx_url }}"
                                 hx-target="#{{ view_id|safe }}"
                                 hx-select="#{{ view_id|safe }}"
                                 hx-swap="outerHTML"
-                                hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartTypeSelect, #chartGroupBySelect{% if stack_dimension_choices %}, #chartStackBySelect{% endif %}"
+                                hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartTypeSelect-{{ view_id|slugify }}, #chartGroupBySelect-{{ view_id|slugify }}{% if stack_dimension_choices %}, #chartStackBySelect-{{ view_id|slugify }}{% endif %}"
                                 hx-trigger="change"
                                 hx-push-url="false"
                             >
@@ -80,18 +80,18 @@
 
                     {% if stack_dimension_choices %}
                         <div class="flex flex-col items-start gap-1 w-[220px]">
-                            <label for="chartStackBySelect" class="text-xs text-gray-500">
+                            <label for="chartStackBySelect-{{ view_id|slugify }}" class="text-xs text-gray-500">
                                 {% trans "Stack by" %}
                             </label>
                             <select
-                                id="chartStackBySelect"
+                                id="chartStackBySelect-{{ view_id|slugify }}"
                                 name="{{ chart_stack_by_param }}"
                                 class="js-example-basic-single headselect w-full"
                                 hx-get="{{ chart_htmx_url }}"
                                 hx-target="#{{ view_id|safe }}"
                                 hx-select="#{{ view_id|safe }}"
                                 hx-swap="outerHTML"
-                                hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartTypeSelect, #chartGroupBySelect{% if chart_numeric_field_choices %}, #chartValueFieldSelect{% endif %}"
+                                hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartTypeSelect-{{ view_id|slugify }}, #chartGroupBySelect-{{ view_id|slugify }}{% if chart_numeric_field_choices %}, #chartValueFieldSelect-{{ view_id|slugify }}{% endif %}"
                                 hx-trigger="change"
                                 hx-push-url="false"
                             >
@@ -115,18 +115,18 @@
                     {% endif %}
 
                     <div class="flex flex-col items-start gap-1 w-[220px]">
-                        <label for="chartTypeSelect" class="text-xs text-gray-500">
+                        <label for="chartTypeSelect-{{ view_id|slugify }}" class="text-xs text-gray-500">
                             {% trans "Chart type" %}
                         </label>
                         <select
-                            id="chartTypeSelect"
+                            id="chartTypeSelect-{{ view_id|slugify }}"
                             name="chart_type"
                             class="js-example-basic-single headselect w-full"
                             hx-get="{{ chart_htmx_url }}"
                             hx-target="#{{ view_id|safe }}"
                             hx-select="#{{ view_id|safe }}"
                             hx-swap="outerHTML"
-                            hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartGroupBySelect{% if stack_dimension_choices %}, #chartStackBySelect{% endif %}{% if chart_numeric_field_choices %}, #chartValueFieldSelect{% endif %}"
+                            hx-include="[name='search'], #filtercontainer input, #filtercontainer select, #chartGroupBySelect-{{ view_id|slugify }}{% if stack_dimension_choices %}, #chartStackBySelect-{{ view_id|slugify }}{% endif %}{% if chart_numeric_field_choices %}, #chartValueFieldSelect-{{ view_id|slugify }}{% endif %}"
                             hx-trigger="change"
                             hx-push-url="false"
                         >
@@ -141,11 +141,11 @@
             </div>
 
             {% if chart_has_data %}
-                <div class="[box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] bg-white rounded-lg p-3 h-[calc(100vh_-_230px)]">
+                <div class="[box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] bg-white rounded-lg p-3 {{ chart_card_height_class|default:'h-[calc(100vh_-_230px)]' }}">
                     <div class="flex justify-end items-center mb-2">
                         <div class="relative dropdown-wrapper">
                             <button
-                                id="chartViewActionsButton"
+                                id="chartViewActionsButton-{{ view_id|slugify }}"
                                 type="button"
                                 class="flex w-[30px] justify-end"
                                 aria-haspopup="true"
@@ -155,7 +155,7 @@
                             </button>
 
                             <div class="dropdown-content absolute z-10 bg-white border-primary-300 rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_8%)] min-w-[150px] py-2 end-0">
-                                <ul class="text-sm z-50 relative" aria-labelledby="chartViewActionsButton">
+                                <ul class="text-sm z-50 relative" aria-labelledby="chartViewActionsButton-{{ view_id|slugify }}">
                                     <li>
                                         <a
                                             href="#"
@@ -323,13 +323,13 @@
                 (function() {
                     if (typeof htmx !== 'undefined') {
                         ['chartGroupBySelect', 'chartStackBySelect', 'chartTypeSelect', 'chartValueFieldSelect'].forEach(function(id) {
-                            var el = document.getElementById(id);
+                            var el = document.getElementById(id + '-{{ view_id|slugify }}');
                             if (el) htmx.process(el);
                         });
                     }
 
                     if (window.$ && $.fn.select2) {
-                        $('#chartGroupBySelect, #chartStackBySelect, #chartTypeSelect, #chartValueFieldSelect')
+                        $('#chartGroupBySelect-{{ view_id|slugify }}, #chartStackBySelect-{{ view_id|slugify }}, #chartTypeSelect-{{ view_id|slugify }}, #chartValueFieldSelect-{{ view_id|slugify }}')
                             .select2({
                                 width: 'resolve',
                                 minimumResultsForSearch: 10

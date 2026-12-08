@@ -1,3 +1,4 @@
+{% load forecast_filters %}
 <style>
     #chart-analysis-spinner {
         display: none;
@@ -6,11 +7,17 @@
         display: inline-block !important;
     }
 </style>
-<div class="h-[calc(_100vh_-_280px_)]">
-    <div class="flex justify-between items-center pb-3 pt-0 rounded-md gap-2">
+<div class="h-[calc(_100vh_-_280px_)] min-w-0 max-w-full">
+    <div class="flex justify-between items-center flex-wrap pb-3 pt-0 rounded-md gap-2">
         <p class="text-sm text-gray-600">
             <strong>{% trans "Forecast Type:" %}</strong> {{ forecast_type.get_forecast_type_display }}
         </p>
+        <div class="flex items-center gap-2">
+        {% if not request.GET.user_id %}
+            {# the same buttons as the Group By views #}
+            {% btn _("Expand All") variant="outline" sizing="text-xs px-2 py-1" extra_class="bg-white" type="button" onclick="gbExpandAll(true)" %}
+            {% btn _("Collapse All") variant="outline" sizing="text-xs px-2 py-1" extra_class="bg-white" type="button" onclick="gbExpandAll(false)" %}
+        {% endif %}
         <button
             type="button"
             class="whitespace-nowrap text-white text-xs font-semibold px-2 py-1 bg-primary-600 rounded transition-colors"
@@ -28,612 +35,193 @@
                 {% trans "Chart Analysis" %}
             </span>
         </button>
+        </div>
     </div>
-    <div id="forecast-table" class="h-[calc(_100vh_-_310px_)] overflow-x-auto overflow-y-auto">
-        <table class="min-w-max w-full whitespace-nowrap h-full border-separate border-spacing-0">
-            <thead class="sticky top-0 bg-primary-100 text-primary-600 z-30">
+    <div id="forecast-table" class="h-[calc(_100vh_-_310px_)] w-0 min-w-full overflow-auto bg-white rounded-lg [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)]">
+        <table class="w-full whitespace-nowrap border-separate border-spacing-0">
+            <thead class="sticky top-0 bg-primary-300 text-primary-600 z-50">
                 <tr>
-                    <th class="sticky start-0 z-30 bg-primary-100 text-[13px] font-bold text-start p-3 w-[200px] min-w-[200px] whitespace-nowrap">
-                        {% trans "Period" %}
-                    </th>
-                    <th class="text-[13px] font-bold text-start p-3">{% trans "Target" %}</th>
-                    <th class="text-[13px] font-bold text-start p-3">{% trans "Achievement" %}</th>
-                    <th class="text-[13px] font-bold text-start p-3">{% trans "Gap" %}</th>
-                    <th class="text-[13px] font-bold text-start p-3">{% trans "Closed" %}</th>
-                    <th class="text-[13px] font-bold text-start p-3">{% trans "Commit Forecast" %}</th>
-                    <th class="text-[13px] font-bold text-start p-3">{% trans "Best Case" %}</th>
-                    <th class="text-[13px] font-bold text-start p-3">{% trans "Open Pipeline" %}</th>
+                    <th class="text-sm font-bold text-start p-3 rounded-ss-md list-cell-border-l whitespace-nowrap">{% trans "Role / User" %}</th>
+                    <th class="text-sm font-bold text-end p-3 list-cell-border-l whitespace-nowrap">{% trans "Target" %}</th>
+                    <th class="text-sm font-bold text-start p-3 list-cell-border-l whitespace-nowrap">{% trans "Achievement" %}</th>
+                    <th class="text-sm font-bold text-end p-3 list-cell-border-l whitespace-nowrap">{% trans "Gap" %}</th>
+                    <th class="text-sm font-bold text-end p-3 list-cell-border-l whitespace-nowrap">{% trans "Closed" %}</th>
+                    <th class="text-sm font-bold text-end p-3 list-cell-border-l whitespace-nowrap">{% trans "Commit Forecast" %}</th>
+                    <th class="text-sm font-bold text-end p-3 list-cell-border-l whitespace-nowrap">{% trans "Best Case" %}</th>
+                    <th class="text-sm font-bold text-end p-3 list-cell-border-l whitespace-nowrap">{% trans "Open Pipeline" %}</th>
+                    <th class="w-10 p-3 rounded-se-md list-cell-border-r"></th>
                 </tr>
             </thead>
-            <tbody class="bg-white">
-                <tr class="bg-gray-100 font-bold sticky top-[43px] z-30">
-                    <td class="sticky start-0 z-40 bg-gray-100 text-[13px] border border-[#dddddd] text-start p-3 w-[200px] min-w-[200px] whitespace-nowrap">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold">{% trans "Total" %} ({{ forecasts|length }}
-                                {% trans "Periods" %})</span>
-                        </div>
-                    </td>
-                    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                        {% if forecast_totals.forecast_type.is_quantity_based %}
-                            <span class="text-primary-900 font-bold">{{ forecast_totals.target_quantity|floatformat:0 }}
-                                {% trans "deals" %}</span>
-                        {% else %}
-                            <span class="font-bold">{{ forecast_totals.target_amount|floatformat:0 }}
-                                {{ currency_symbol }}</span>
-                        {% endif %}
-                    </td>
-                    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-center">
-                        <div>
-                            {% if forecast_totals.forecast_type.is_quantity_based %}
-                                <p class="mb-2 font-bold">
-                                    {{ forecast_totals.actual_quantity }} /
-                                    {{ forecast_totals.target_quantity|floatformat:0 }} {% trans "deals" %}
-                                </p>
-                            {% else %}
-                                <p class="mb-2 font-bold">
-                                    {{ forecast_totals.actual_amount|floatformat:0 }} /
-                                    {{ forecast_totals.target_amount|floatformat:0 }} {{ currency_symbol }}
-                                </p>
-                            {% endif %}
-                            <div class="w-full bg-gray-300 rounded-full h-2">
-                                {% if forecast_totals.performance_percentage < 100 %}
-                                    <div
-                                        class="bg-red-600 h-2 rounded-full"
-                                        style="width: {{ forecast_totals.performance_percentage|floatformat:0 }}%;"
-                                    >
-                                    </div>
-                                {% elif forecast_totals.performance_percentage == 100 %}
-                                    <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
-                                {% else %}
-                                    <div class="bg-blue-800 h-2 rounded-full" style="width: 100%"></div>
-                                {% endif %}
-                            </div>
-                            {% if forecast_totals.performance_percentage < 100 %}
-                                <p class="mt-2 text-red-700 font-bold">
-                                    {{ forecast_totals.performance_percentage|floatformat:0 }}%
-                                </p>
-                            {% elif forecast_totals.performance_percentage == 100 %}
-                                <p class="mt-2 text-green-700 font-bold">
-                                    {{ forecast_totals.performance_percentage|floatformat:0 }}%
-                                </p>
-                            {% else %}
-                                <p class="mt-2 font-bold">
-                                    {{ forecast_totals.performance_percentage|floatformat:0 }}%
-                                </p>
-                            {% endif %}
-                        </div>
-                    </td>
-                    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                        {% if forecast_totals.forecast_type.is_quantity_based %}
-                            <span class="font-bold">{{ forecast_totals.gap_quantity|floatformat:0 }} {% trans "deals" %}
-                                ({{ forecast_totals.gap_percentage|floatformat:0 }}%)</span>
-                        {% else %}
-                            <span class="font-bold">{{ forecast_totals.gap_amount|floatformat:0 }} {{ currency_symbol }}
-                                ({{ forecast_totals.gap_percentage|floatformat:0 }}%)</span>
-                        {% endif %}
-                    </td>
-
-                    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-center">
-                        <div class="relative group">
-                            <button
-                                class="flex gap-2 items-center justify-center font-bold"
-                                data-modal-target="contentModal"
-                                data-modal-toggle="contentModal"
-                                hx-get="{% url 'forecast:forecast_opportunities' forecast_id='total' opportunity_type='closed' %}?forecast_type_id={{ forecast_type.id }}&fiscal_year_id={{ fiscal_year.id }}&opportunity_type=closed{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}"
-                                hx-target="#contentModalBox"
-                                hx-trigger="click"
-                                hx-indicator="none"
-                                onclick="openContentModal()"
-                            >
-                                {% if forecast_totals.forecast_type.is_quantity_based %}
-                                    <span>{{ forecast_totals.closed_quantity }} {% trans "deals" %}</span>
-                                {% else %}
-                                    <span>{{ forecast_totals.closed_amount|floatformat:0 }} {{ currency_symbol }}</span>
-                                {% endif %}
-                            </button>
-                        </div>
-                    </td>
-                    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                        <div class="relative group">
-                            <button
-                                class="flex gap-2 font-bold"
-                                data-modal-target="contentModal"
-                                data-modal-toggle="contentModal"
-                                hx-get="{% url 'forecast:forecast_opportunities' forecast_id='total' opportunity_type='committed' %}?forecast_type_id={{ forecast_type.id }}&fiscal_year_id={{ fiscal_year.id }}&opportunity_type=committed{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}"
-                                hx-target="#contentModalBox"
-                                hx-indicator="none"
-                                hx-trigger="click"
-                                onclick="openContentModal()"
-                            >
-                                {% if forecast_totals.forecast_type.is_quantity_based %}
-                                    {{ forecast_totals.commit_quantity }} {% trans "deals" %}
-                                {% else %}
-                                    {{ forecast_totals.commit_amount|floatformat:0 }} {{ currency_symbol }}
-                                {% endif %}
-                            </button>
-                        </div>
-                    </td>
-                    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                        <div class="relative group">
-                            <button
-                                class="flex gap-2 font-bold"
-                                data-modal-target="contentModal"
-                                data-modal-toggle="contentModal"
-                                hx-get="{% url 'forecast:forecast_opportunities' forecast_id='total' opportunity_type='best_case' %}?forecast_type_id={{ forecast_type.id }}&fiscal_year_id={{ fiscal_year.id }}&opportunity_type=best_case{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}"
-                                hx-target="#contentModalBox"
-                                hx-indicator="none"
-                                hx-trigger="click"
-                                onclick="openContentModal()"
-                            >
-                                {% if forecast_totals.forecast_type.is_quantity_based %}
-                                    {{ forecast_totals.best_case_quantity }} {% trans "deals" %}
-                                {% else %}
-                                    {{ forecast_totals.best_case_amount|floatformat:0 }} {{ currency_symbol }}
-                                {% endif %}
-                            </button>
-                        </div>
-                    </td>
-                    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                        <div class="relative group">
-                            <button
-                                class="flex gap-2 font-bold"
-                                data-modal-target="contentModal"
-                                data-modal-toggle="contentModal"
-                                hx-get="{% url 'forecast:forecast_opportunities' forecast_id='total' opportunity_type='open_pipeline' %}?forecast_type_id={{ forecast_type.id }}&fiscal_year_id={{ fiscal_year.id }}&opportunity_type=committed{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}"
-                                hx-target="#contentModalBox"
-                                hx-indicator="none"
-                                hx-trigger="click"
-                                onclick="openContentModal()"
-                            >
-                                {% if forecast_totals.forecast_type.is_quantity_based %}
-                                    {{ forecast_totals.pipeline_quantity }} {% trans "deals" %}
-                                {% else %}
-                                    {{ forecast_totals.pipeline_amount|floatformat:0 }} {{ currency_symbol }}
-                                {% endif %}
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-
-                {% for forecast in forecasts %}
-                    <tr class="period-main-row">
-                        <td class="sticky start-0 z-10 bg-white text-[13px] border border-[#dddddd] text-start p-3 w-[200px] min-w-[200px] whitespace-nowrap">
-                            {% if request.GET.user_id %}
-                                {% if forecast.period %}
-                                    <div class="flex flex-col gap-0.5">
-                                        <div class="flex items-center gap-1 flex-wrap">
-                                            {% if forecast.period.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}
-                                                <span class="font-medium">{% trans "Period" %}
-                                                    {{ forecast.period.get_display_period_number }}</span>
-                                            {% else %}
-                                                <span class="font-medium">{{ forecast.period.name }}</span>
-                                            {% endif %}
-                                            {% if forecast.period.is_current %}
-                                                <span
-                                                    class="inline-flex items-center px-1 py-px text-[9px] font-semibold rounded-full bg-primary-300 text-primary-600 border border-primary-600 leading-none"
-                                                >{% trans "Current" %}</span>
-                                            {% endif %}
-                                        </div>
-                                        {% if forecast.period.start_date and forecast.period.end_date %}
-                                            <span
-                                                class="text-[11px] text-gray-500"
-                                            >{{ forecast.period.start_date|user_datetime_format }} –
-                                                {{ forecast.period.end_date|user_datetime_format }}</span>
-                                        {% endif %}
-                                    </div>
-                                {% elif forecast.quarter %}
-                                    {{ forecast.quarter.name }}
-                                {% else %}
-                                    {{ forecast.fiscal_year.name }}
-                                {% endif %}
-                            {% else %}
-                                <button
-                                    class="flex items-start gap-2 w-full text-start hover:bg-gray-50 p-1 rounded"
-                                    onclick="togglePeriod('period-{{ forecast_type.id }}-{{ forecast.id }}')"
-                                    type="button"
-                                >
-                                    <svg
-                                        id="arrow-{{ forecast_type.id }}-{{ forecast.id }}"
-                                        class="w-3 h-3 mt-0.5 shrink-0 transform transition-transform duration-200"
-                                        fill="currentColor"
-                                        viewBox="0 0 20 20"
-                                    >
-                                        <path
-                                            fill-rule="evenodd"
-                                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                                            clip-rule="evenodd"
-                                        />
-                                    </svg>
-                                    {% if forecast.period %}
-                                        <div class="flex flex-col gap-0.5">
-                                            <div class="flex items-center gap-1 flex-wrap">
-                                                {% if forecast.period.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}
-                                                    <span class="font-medium">{% trans "Period" %}
-                                                        {{ forecast.period.get_display_period_number }}</span>
-                                                {% else %}
-                                                    <span class="font-medium">{{ forecast.period.name }}</span>
-                                                {% endif %}
-                                                {% if forecast.period.is_current %}
-                                                    <span
-                                                        class="inline-flex items-center px-1 py-px text-[9px] font-semibold rounded-full bg-primary-300 text-primary-600 border border-primary-600 leading-none"
-                                                    >{% trans "Current" %}</span>
-                                                {% endif %}
-                                            </div>
-                                            {% if forecast.period.start_date and forecast.period.end_date %}
-                                                <span
-                                                    class="text-[11px] text-gray-500"
-                                                >{{ forecast.period.start_date|user_datetime_format }} –
-                                                    {{ forecast.period.end_date|user_datetime_format }}</span>
-                                            {% endif %}
-                                        </div>
-                                    {% elif forecast.quarter %}
-                                        {{ forecast.quarter.name }}
-                                    {% else %}
-                                        {{ forecast.fiscal_year.name }}
-                                    {% endif %}
-                                </button>
-                            {% endif %}
+            {% if forecasts|length > 1 %}
+                <tbody>
+                    <tr class="bg-gray-100 font-bold">
+                        <td class="bg-gray-100 text-[13px] border-b border-[#e5e7eb] text-start px-3 py-2">
+                            {% trans "Total" %} ({{ forecasts|length }} {% trans "Periods" %})
                         </td>
-                        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                            {% if forecast.forecast_type.is_quantity_based %}
-                                {{ forecast.target_quantity|floatformat:0 }} {% trans "deals" %}
-                            {% else %}
-                                {{ forecast.target_amount|floatformat:0 }} {{ currency_symbol }}
-                            {% endif %}
-                        </td>
-                        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-center">
-                            <div class="cursor-pointer">
-                                {% if forecast.forecast_type.is_quantity_based %}
-                                    <p class="mb-2">
-                                        {{ forecast.actual_quantity }} / {{ forecast.target_quantity|floatformat:0 }}
-                                        {% trans "deals" %}
-                                    </p>
-                                {% else %}
-                                    <p class="mb-2">
-                                        {{ forecast.actual_amount|floatformat:0 }} /
-                                        {{ forecast.target_amount|floatformat:0 }} {{ forecast.currency_symbol }}
-                                    </p>
-                                {% endif %}
-                                <div class="w-full bg-gray-200 rounded-full h-1.5">
-                                    {% if forecast.performance_percentage < 100 %}
-                                        <div
-                                            class="bg-red-500 h-1.5 rounded-full"
-                                            style="width: {{ forecast.performance_percentage|floatformat:0 }}%;"
-                                        >
-                                        </div>
-                                    {% elif forecast.performance_percentage == 100 %}
-                                        <div class="bg-green-500 h-1.5 rounded-full" style="width: 100%"></div>
-                                    {% else %}
-                                        <div class="bg-blue-700 h-1.5 rounded-full" style="width: 100%"></div>
-                                    {% endif %}
-                                </div>
-                                {% if forecast.performance_percentage < 100 %}
-                                    <p class="mt-2 text-red-600 font-medium">
-                                        {{ forecast.performance_percentage|floatformat:0 }}%
-                                    </p>
-                                {% elif forecast.performance_percentage == 100 %}
-                                    <p class="mt-2 text-green-600 font-medium">
-                                        {{ forecast.performance_percentage|floatformat:0 }}%
-                                    </p>
-                                {% else %}
-                                    <p class="mt-2 text-blue-700 font-medium">
-                                        {{ forecast.performance_percentage|floatformat:0 }}%
-                                    </p>
-                                {% endif %}
-                            </div>
-                        </td>
-                        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                            {% if forecast.forecast_type.is_quantity_based %}
-                                {{ forecast.gap_quantity|floatformat:0 }} {% trans "deals" %}
-                                ({{ forecast.gap_percentage|floatformat:0 }}%)
-                            {% else %}
-                                {{ forecast.gap_amount|floatformat:0 }} {{ currency_symbol }}
-                                ({{ forecast.gap_percentage|floatformat:0 }}%)
-                            {% endif %}
-                        </td>
-
-                        <!-- For Closed column trend display -->
-                        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-center">
-                            <div
-                                class="relative"
-                                {% if forecast.closed_change_text %}
-                                    title="{{ forecast.closed_change_text }}"
-                                {% endif %}
-                            >
-                                <button
-                                    class="flex gap-2 items-center justify-center"
-                                    data-modal-target="contentModal"
-                                    data-modal-toggle="contentModal"
-                                    hx-get="{% url 'forecast:forecast_opportunities' forecast.id 'closed' %}?forecast_type_id={{ forecast_type.id }}{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}{% if request.GET.fiscal_year_id %}&fiscal_year_id={{ request.GET.fiscal_year_id }}{% endif %}"
-                                    hx-target="#contentModalBox"
-                                    hx-trigger="click"
-                                    hx-indicator="none"
-                                    onclick="openContentModal()"
-                                >
-                                    {% if forecast.forecast_type.is_quantity_based %}
-                                        <p class="mb-0">{{ forecast.closed_quantity }} {% trans "deals" %}</p>
-                                    {% else %}
-                                        <p class="mb-0">
-                                            {{ forecast.closed_amount|floatformat:0 }} {{ forecast.currency_symbol }}
-                                        </p>
-                                    {% endif %}
-                                    {% if forecast.closed_trend == 'up' %}
-                                        <img
-                                            src="{% static 'assets/icons/up-arrow.svg' %}"
-                                            alt="{% trans 'Up trend' %}"
-                                            width="15"
-                                        >
-                                    {% elif forecast.closed_trend == 'down' %}
-                                        <img
-                                            src="{% static 'assets/icons/down-arrow.svg' %}"
-                                            alt="{% trans 'Down trend' %}"
-                                            width="15"
-                                        >
-                                    {% endif %}
-                                </button>
-                            </div>
-                        </td>
-
-                        <!-- For Commit Forecast column trend display -->
-                        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                            <div
-                                class="relative"
-                                {% if forecast.commit_change_text %}
-                                    title="{{ forecast.commit_change_text }}"
-                                {% endif %}
-                            >
-                                <button
-                                    class="flex gap-2"
-                                    data-modal-target="contentModal"
-                                    data-modal-toggle="contentModal"
-                                    hx-get="{% url 'forecast:forecast_opportunities' forecast.id 'committed' %}?forecast_type_id={{ forecast_type.id }}{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}{% if request.GET.fiscal_year_id %}&fiscal_year_id={{ request.GET.fiscal_year_id }}{% endif %}"
-                                    hx-target="#contentModalBox"
-                                    hx-trigger="click"
-                                    hx-indicator="none"
-                                    onclick="openContentModal()"
-                                >
-                                    {% if forecast.forecast_type.is_quantity_based %}
-                                        {{ forecast.commit_quantity }} {% trans "deals" %}
-                                    {% else %}
-                                        {{ forecast.commit_amount|floatformat:0 }} {{ forecast.currency_symbol }}
-                                    {% endif %}
-                                    {% if forecast.commit_trend == 'up' %}
-                                        <img
-                                            src="{% static 'assets/icons/up-arrow.svg' %}"
-                                            alt="{% trans 'Up trend' %}"
-                                            width="15"
-                                        >
-                                    {% elif forecast.commit_trend == 'down' %}
-                                        <img
-                                            src="{% static 'assets/icons/down-arrow.svg' %}"
-                                            alt="{% trans 'Down trend' %}"
-                                            width="15"
-                                        >
-                                    {% endif %}
-                                </button>
-                            </div>
-                        </td>
-
-                        <!-- For Best Case column trend display -->
-                        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                            <div
-                                class="relative"
-                                {% if forecast.best_case_change_text %}
-                                    title="{{ forecast.best_case_change_text }}"
-                                {% endif %}
-                            >
-                                <button
-                                    class="flex gap-2"
-                                    data-modal-target="contentModal"
-                                    data-modal-toggle="contentModal"
-                                    hx-get="{% url 'forecast:forecast_opportunities' forecast.id 'best_case' %}?forecast_type_id={{ forecast_type.id }}{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}{% if request.GET.fiscal_year_id %}&fiscal_year_id={{ request.GET.fiscal_year_id }}{% endif %}"
-                                    hx-target="#contentModalBox"
-                                    hx-trigger="click"
-                                    hx-indicator="none"
-                                    onclick="openContentModal()"
-                                >
-                                    {% if forecast.forecast_type.is_quantity_based %}
-                                        {{ forecast.best_case_quantity }} {% trans "deals" %}
-                                    {% else %}
-                                        {{ forecast.best_case_amount|floatformat:0 }} {{ forecast.currency_symbol }}
-                                    {% endif %}
-                                    {% if forecast.best_case_trend == 'up' %}
-                                        <img
-                                            src="{% static 'assets/icons/up-arrow.svg' %}"
-                                            alt="{% trans 'Up trend' %}"
-                                            width="15"
-                                        >
-                                    {% elif forecast.best_case_trend == 'down' %}
-                                        <img
-                                            src="{% static 'assets/icons/down-arrow.svg' %}"
-                                            alt="{% trans 'Down trend' %}"
-                                            width="15"
-                                        >
-                                    {% endif %}
-                                </button>
-                            </div>
-                        </td>
-
-                        <!-- For Open Pipeline column trend display -->
-                        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-                            <div
-                                class="relative"
-                                {% if forecast.pipeline_change_text %}
-                                    title="{{ forecast.pipeline_change_text }}"
-                                {% endif %}
-                            >
-                                <button
-                                    class="flex gap-2"
-                                    data-modal-target="contentModal"
-                                    data-modal-toggle="contentModal"
-                                    hx-get="{% url 'forecast:forecast_opportunities' forecast.id 'open_pipeline' %}?forecast_type_id={{ forecast_type.id }}{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}{% if request.GET.fiscal_year_id %}&fiscal_year_id={{ request.GET.fiscal_year_id }}{% endif %}"
-                                    hx-target="#contentModalBox"
-                                    hx-trigger="click"
-                                    hx-indicator="none"
-                                    onclick="openContentModal()"
-                                >
-                                    {% if forecast.forecast_type.is_quantity_based %}
-                                        {{ forecast.pipeline_quantity }} {% trans "deals" %}
-                                    {% else %}
-                                        {{ forecast.pipeline_amount|floatformat:0 }} {{ forecast.currency_symbol }}
-                                    {% endif %}
-                                    {% if forecast.pipeline_trend == 'up' %}
-                                        <img
-                                            src="{% static 'assets/icons/up-arrow.svg' %}"
-                                            alt="{% trans 'Up trend' %}"
-                                            width="15"
-                                        >
-                                    {% elif forecast.pipeline_trend == 'down' %}
-                                        <img
-                                            src="{% static 'assets/icons/down-arrow.svg' %}"
-                                            alt="{% trans 'Down trend' %}"
-                                            width="15"
-                                        >
-                                    {% endif %}
-                                </button>
-                            </div>
-                        </td>
+                        {% include "forecast_row_cells.html" with row=forecast_totals link_id="total" bold=True %}
+                        <td class="border-b border-[#e5e7eb]"></td>
                     </tr>
-
-                    {% if not request.GET.user_id and forecast.user_forecasts %}
-                        <tbody
-                            id="data-container-{{ forecast_type.id }}-{{ forecast.view_id }}"
-                            class="user-details-tbody hidden"
-                        >
-                            {% for role_row in forecast.role_rows %}
-                                {% include "forecast_role_row.html" %}
-                            {% endfor %}
-                            {% if not forecast.role_rows %}
-                            {% for user_forecast in forecast.user_forecasts %}
-                                {% include "forecast_user_row.html" with last=forloop.last has_next=forecast.has_next %}
-                            {% endfor %}
-                            {% if forecast.has_next %}
-                                <tr id="scrollHint-{{ forecast_type.id }}-{{ forecast.view_id }}" class="bg-gray-50">
-                                    <td colspan="100%" class="p-3 text-center border border-[#dddddd]">
-                                        <div
-                                            id="loadingIndicator-{{ forecast_type.id }}-{{ forecast.view_id }}"
-                                            class="flex justify-center items-center gap-3 htmx-indicator"
-                                        >
-                                            {% spinner "sm" %}
-                                            <span class="text-[13px] text-primary-600 font-medium">
-                                                {% trans "Loading more users for" %}
-                                                {% if forecast.period.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}
-                                                    {% trans "Period" %} {{ forecast.period.get_display_period_number }}
-                                                    {% if forecast.period.start_date and forecast.period.end_date %}
-                                                        - ({{ forecast.period.start_date|user_datetime_format }} -
-                                                        {{ forecast.period.end_date|user_datetime_format }})
-                                                    {% endif %}
-                                                {% else %}
-                                                    {{ forecast.period.name }}
-                                                    {% if forecast.period.start_date and forecast.period.end_date %}
-                                                        ({{ forecast.period.start_date|user_datetime_format }} -
-                                                        {{ forecast.period.end_date|user_datetime_format }})
-                                                    {% endif %}
-                                                {% endif %}
-                                            </span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            {% endif %}
-                            {% endif %}
-                        </tbody>
-                    {% endif %}
-                {% empty %}
+                </tbody>
+            {% endif %}
+            {% for forecast in forecasts %}
+                {# one period: open, with its roles and their users. Several: the current one is open, with its roles. A single user: nothing to expand #}
+                {% if forecasts|length == 1 %}{% with period_open=True users_open=True %}
+                    {% include "forecast_period_group.html" %}
+                {% endwith %}{% elif forecast.period.is_current or request.GET.user_id %}{% with period_open=True %}
+                    {% include "forecast_period_group.html" %}
+                {% endwith %}{% else %}
+                    {% include "forecast_period_group.html" %}
+                {% endif %}
+            {% empty %}
+                <tbody>
                     <tr>
-                        <td
-                            colspan="8"
-                            class="text-center text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-gray-500"
-                        >
+                        <td colspan="9" class="text-center text-[13px] border-b border-[#e5e7eb] p-3 text-gray-500">
                             {% trans "No forecast data available for this period" %}
                         </td>
                     </tr>
-                {% endfor %}
-            </tbody>
+                </tbody>
+            {% endfor %}
         </table>
     </div>
 </div>
 
-<!-- Display forecast type information -->
 <style>
+    #forecast-table .gb-hidden { display: none; }
+    /* the users chip is filled while the role's users are shown */
+    #forecast-table tr.row-expanded[data-users-open="1"] .gb-users-chip { background-color: var(--gb-accent, #fcedeb); }
+    /* the "i" help icon is smaller inside the strips */
+    #forecast-table .gb-help svg { width: 12px; height: 12px; }
+    /* a group header row is a card header whose cells carry the group's totals */
+    #forecast-table tr.gb-period > td { background: #fff; height: 52px; border-top: 1px solid var(--gb-accent, #fcedeb); border-bottom: 1px solid var(--gb-accent, #fcedeb) !important; }
+    #forecast-table tr.gb-period:hover > td { background: #f9fafb; }
+    #forecast-table tr.gb-period > td:first-child { border-left: 1px solid var(--gb-accent, #fcedeb); border-top-left-radius: 0.375rem; border-bottom-left-radius: 0.375rem; }
+    #forecast-table tr.gb-period > td:last-child { border-right: 1px solid var(--gb-accent, #fcedeb); border-top-right-radius: 0.375rem; border-bottom-right-radius: 0.375rem; }
+    #forecast-table tr.gb-period.row-expanded > td { border-bottom: 1px solid #efefef !important; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    /* one continuous border around an open period group: its header and its visible rows */
+    #forecast-table tr.gb-ci > td:first-child { box-shadow: inset 1px 0 0 0 var(--gb-accent, #fcedeb); }
+    #forecast-table tr.gb-ci > td:last-child { box-shadow: inset -1px 0 0 0 var(--gb-accent, #fcedeb); }
+    #forecast-table tr.gb-ci > td:only-child { box-shadow: inset 1px 0 0 0 var(--gb-accent, #fcedeb), inset -1px 0 0 0 var(--gb-accent, #fcedeb); }
+    #forecast-table tr.gb-cl > td { border-bottom-color: var(--gb-accent, #fcedeb) !important; }
+    #forecast-table tr.gb-cl > td:first-child { border-bottom-left-radius: 0.375rem; }
+    #forecast-table tr.gb-cl > td:last-child { border-bottom-right-radius: 0.375rem; }
     /* while a role's next page loads, show the spinner instead of the button */
     tr[data-hint-of]:has(.htmx-request) .role-load-more { display: none; }
 </style>
 
 <script>
-    function togglePeriod(periodId) {
-        const container = document.getElementById(`data-container-${periodId.replace('period-', '')}`);
-        const arrow = document.getElementById(`arrow-${periodId.replace('period-', '')}`);
-
-        if (container) {
-            const isHidden = container.classList.contains('hidden');
-            if (isHidden) {
-                container.classList.remove('hidden');
-                if (arrow) arrow.style.transform = 'rotate(90deg)';
-            } else {
-                container.classList.add('hidden');
-                if (arrow) arrow.style.transform = 'rotate(0deg)';
-            }
-        }
+    // Period groups and role groups are nested Group By levels: a row is shown when every
+    // group above it is open. Rows name their group: strips by data-parent, a role's total
+    // row by data-parent (its own strip), loaded users by data-users-of, and the users of a
+    // flat list by the period their tbody belongs to (data-period-key).
+    function gbColor(classes) {
+        const probe = document.createElement('span');
+        probe.className = classes;
+        probe.style.cssText = 'position:absolute;visibility:hidden';
+        document.body.appendChild(probe);
+        const color = getComputedStyle(probe).borderTopColor;
+        document.body.removeChild(probe);
+        return color;
+    }
+    // the theme colour does not change while the page is open: read it once
+    function gbAccent() {
+        if (!window.gbAccentColor) window.gbAccentColor = gbColor('border border-primary-300');
+        return window.gbAccentColor;
     }
 
-    // Roles and the users loaded under them share one visibility rule, recomputed
-    // from the toggles after every click: a role row is hidden when an ancestor role
-    // is collapsed; a user row is hidden when its own role row is hidden or its
-    // "N users" list is closed.
-    function refreshRoleRows(tbody) {
-        const roleRows = Array.from(tbody.querySelectorAll('tr.role-subtotal-row'));
-        const byKey = {};
-        roleRows.forEach(function (row) { byKey[row.dataset.key] = row; });
-        roleRows.forEach(function (row) {
-            let hide = false;
-            let parentKey = row.dataset.parent;
-            while (parentKey && byKey[parentKey]) {
-                const parentRow = byKey[parentKey];
-                const toggle = parentRow.querySelector('.role-toggle');
-                if (toggle && toggle.getAttribute('aria-expanded') === 'false') {
-                    hide = true;
-                    break;
+    function gbRefresh() {
+        const table = document.getElementById('forecast-table');
+        if (!table) return;
+        table.style.setProperty('--gb-accent', gbAccent());
+        const groups = {};
+        table.querySelectorAll('tr[data-key]').forEach(function (tr) { groups[tr.dataset.key] = tr; });
+        const memo = {};
+        // is what sits inside group `key` visible?
+        function inside(key) {
+            if (!(key in memo)) {
+                const group = groups[key];
+                memo[key] = !!group && group.dataset.open === '1' && (!group.dataset.parent || inside(group.dataset.parent));
+            }
+            return memo[key];
+        }
+        table.querySelectorAll('tbody.gb-group').forEach(function (body) {
+            const period = body.dataset.periodKey;
+            const header = groups[period];
+            const rows = Array.from(body.querySelectorAll('tr'));
+            let last = null;
+            rows.forEach(function (tr) {
+                const parent = tr.dataset.parent || tr.dataset.usersOf || period;
+                let show = inside(parent);
+                // a role's users can be hidden on their own, with the role still open
+                if (show && tr.dataset.usersOf) {
+                    const owner = groups[tr.dataset.usersOf];
+                    if (owner && owner.dataset.usersOpen === '0') show = false;
                 }
-                parentKey = parentRow.dataset.parent;
-            }
-            row.classList.toggle('hidden', hide);
+                tr.classList.toggle('gb-hidden', !show);
+                tr.classList.remove('gb-ci', 'gb-cl');
+                if (show) { tr.classList.add('gb-ci'); last = tr; }
+            });
+            if (header) header.classList.toggle('row-expanded', header.dataset.open === '1');
+            if (last) last.classList.add('gb-cl');
+            rows.forEach(function (tr) {
+                if (tr.dataset.key) tr.classList.toggle('row-expanded', tr.dataset.open === '1');
+            });
         });
-        tbody.querySelectorAll('tr[data-users-of]').forEach(function (row) {
-            const owner = byKey[row.dataset.usersOf];
-            const usersToggle = owner && owner.querySelector('.role-users-toggle');
-            const closed = usersToggle && usersToggle.getAttribute('aria-expanded') === 'false';
-            row.classList.toggle('hidden', !owner || owner.classList.contains('hidden') || closed);
+    }
+
+    // Many users or pages can arrive together (Expand All): one refresh per frame is enough
+    function gbRefreshSoon() {
+        if (window.gbRefreshQueued) return;
+        window.gbRefreshQueued = true;
+        requestAnimationFrame(function () {
+            window.gbRefreshQueued = false;
+            gbRefresh();
         });
     }
 
-    function toggleRoleRows(button) {
-        const expanded = button.getAttribute('aria-expanded') !== 'false';
-        button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        // same arrow behaviour as the period row: right when closed, down when open
-        const arrow = button.querySelector('svg');
-        if (arrow) arrow.style.transform = expanded ? 'rotate(0deg)' : 'rotate(90deg)';
-        refreshRoleRows(button.closest('tbody'));
+    function gbOpenGroup(tr, open) {
+        tr.dataset.open = open ? '1' : '0';
+        // a role's own users are fetched the first time it is opened
+        if (open && tr.dataset.usersOpen !== '0' && tr.hasAttribute('hx-get') && window.htmx) htmx.trigger(tr, 'gbload');
     }
 
-    // First click opens the list (htmx loads it, "click once"); later clicks hide and
-    // show the rows that are already there.
-    function toggleRoleUsers(button) {
-        const open = button.getAttribute('aria-expanded') !== 'true';
-        button.setAttribute('aria-expanded', open ? 'true' : 'false');
-        // filled while the list is open, so it is clear which roles show their users
-        button.style.backgroundColor = open ? '#e6efff' : '';
-        button.style.borderColor = open ? '#2563eb' : '';
-        refreshRoleRows(button.closest('tbody'));
-    }
-
-    // A sentinel row loads the next page once. Mark it as used as soon as it fires, so
-    // "is there another page waiting?" only counts the rows that have not fired yet.
-    document.addEventListener('htmx:beforeRequest', function (event) {
-        const row = event.detail.elt;
-        if (row && row.matches && row.matches('tr.htmx-sentinel[data-users-of]')) {
-            row.classList.remove('htmx-sentinel');
+    function gbToggleUsers(button) {
+        const strip = button.closest('tr[data-key]');
+        if (!strip) return;
+        // on a closed role the chip opens the role with its users, so it always does something
+        if (strip.dataset.open !== '1') {
+            strip.dataset.usersOpen = '1';
+            button.setAttribute('aria-expanded', 'true');
+            gbOpenGroup(strip, true);
+            gbRefresh();
+            return;
         }
-    });
+        const show = strip.dataset.usersOpen === '0';
+        strip.dataset.usersOpen = show ? '1' : '0';
+        button.setAttribute('aria-expanded', show ? 'true' : 'false');
+        // the users are fetched the first time they are shown
+        if (show && strip.hasAttribute('hx-get') && window.htmx) htmx.trigger(strip, 'gbload');
+        gbRefresh();
+    }
+
+    function gbToggle(tr, event) {
+        // a click on a figure opens its deals; it must not also open or close the group
+        if (event && event.target.closest('button, a')) return;
+        gbOpenGroup(tr, tr.dataset.open !== '1');
+        gbRefresh();
+    }
+
+    function gbExpandAll(open) {
+        document.querySelectorAll('#forecast-table tr[data-key]').forEach(function (tr) {
+            gbOpenGroup(tr, open);
+            if (open && tr.dataset.usersOpen === '0') {
+                tr.dataset.usersOpen = '1';
+                const chip = tr.querySelector('.gb-users-chip');
+                if (chip) chip.setAttribute('aria-expanded', 'true');
+                if (tr.hasAttribute('hx-get') && window.htmx) htmx.trigger(tr, 'gbload');
+            }
+        });
+        gbRefresh();
+    }
 
     // "Load More Users" fires the newest sentinel of that role: the same request the
     // scroll trigger makes, so a page can never be loaded twice.
@@ -645,39 +233,63 @@
         if (next) htmx.trigger(next, 'intersect');
     }
 
-    // Drop a role's "loading more" row once its last page has arrived
-    document.addEventListener('htmx:afterSwap', function (event) {
-        const hint = event.detail.target;
-        if (hint && hint.dataset && hint.dataset.hintOf) {
-            const more = document.querySelector(
-                'tr.htmx-sentinel[data-users-of="' + hint.dataset.hintOf + '"]'
-            );
-            if (!more) hint.remove();
-        }
-    });
-
-    // HTMX event listener to handle pagination completion
-    document.addEventListener('htmx:afterSwap', function(event) {
-        // Check if this is a user forecast load
-        if (event.detail.target && event.detail.target.id && event.detail.target.id.startsWith('data-container-')) {
-            const viewId = event.detail.target.id.split('-').pop();
-            const scrollHint = document.getElementById(`scrollHint-${viewId}`);
-
-            // Check if there are more pages by looking for htmx-sentinel class
-            const hasSentinel = event.detail.target.querySelector('.htmx-sentinel');
-
-            // Remove scroll hint if no more pages
-            if (!hasSentinel && scrollHint) {
-                scrollHint.remove();
+    // The page listeners are bound once: this fragment is loaded again with every filter
+    // change, and each load would otherwise add another copy of them.
+    if (!window.gbListenersBound) {
+        window.gbListenersBound = true;
+        // A sentinel row loads the next page once. Mark it as used as soon as it fires, so
+        // "is there another page waiting?" only counts the rows that have not fired yet.
+        document.addEventListener('htmx:beforeRequest', function (event) {
+            const row = event.detail.elt;
+            if (row && row.matches && row.matches('tr.htmx-sentinel[data-users-of]')) {
+                row.classList.remove('htmx-sentinel');
             }
-        }
-    });
-
-
-    document.addEventListener('DOMContentLoaded', function() {
-        const arrows = document.querySelectorAll('[id^="arrow-"]');
-        arrows.forEach(function(arrow) {
-            arrow.style.transform = 'rotate(0deg)';
         });
-    });
+
+        // Drop a role's "loading more" row once its last page has arrived
+        document.addEventListener('htmx:afterSwap', function (event) {
+            const hint = event.detail.target;
+            if (hint && hint.dataset && hint.dataset.hintOf) {
+                const more = document.querySelector(
+                    'tr.htmx-sentinel[data-users-of="' + hint.dataset.hintOf + '"]'
+                );
+                if (!more) hint.remove();
+            }
+        });
+
+        // HTMX event listener to handle pagination completion
+        document.addEventListener('htmx:afterSwap', function(event) {
+            // Check if this is a user forecast load
+            if (event.detail.target && event.detail.target.id && event.detail.target.id.startsWith('data-container-')) {
+                const viewId = event.detail.target.id.split('-').pop();
+                const scrollHint = document.getElementById(`scrollHint-${viewId}`);
+
+                // Check if there are more pages by looking for htmx-sentinel class
+                const hasSentinel = event.detail.target.querySelector('.htmx-sentinel');
+
+                // Remove scroll hint if no more pages
+                if (!hasSentinel && scrollHint) {
+                    scrollHint.remove();
+                }
+            }
+        });
+
+        // Rows that arrive (a role's users, the next page) take the visibility of their group
+        document.addEventListener('htmx:afterSettle', function (event) {
+            const table = document.getElementById('forecast-table');
+            if (table && table.contains(event.detail.elt || document.body)) gbRefreshSoon();
+        });
+
+    }
+
+    gbRefresh();
+
+    // With one period the roles start open with their users: fetch them once htmx has
+    // processed the new rows.
+    setTimeout(function () {
+        if (!window.htmx) return;
+        document.querySelectorAll('#forecast-table tr[data-open="1"][data-users-open="1"][hx-get]').forEach(function (tr) {
+            htmx.trigger(tr, 'gbload');
+        });
+    }, 50);
 </script>

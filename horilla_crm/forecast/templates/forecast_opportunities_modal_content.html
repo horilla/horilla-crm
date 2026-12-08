@@ -44,8 +44,7 @@
                                     {% if forecast_type.is_quantity_based %}
                                         {{ type.opportunities.count }} {% trans "deals" %}
                                     {% else %}
-                                        {{ currency_symbol }}
-                                        {% if type.opportunities %}{{ type.opportunities|sum_amounts|floatformat:0 }}{% else %}0{% endif %}
+                                        {% forecast_amount type.opportunities|sum_amounts forecast precise=True %}
                                     {% endif %}
                                 </span>
                             </p>
@@ -82,8 +81,7 @@
                                             {% trans "Total Quantity:" %} <strong
                                             >{{ type.opportunities.count }}</strong>
                                         {% else %}
-                                            {% trans "Total Amount:" %} <strong>{{ currency_symbol }}
-                                                {{ type.opportunities|sum_amounts|floatformat:0 }}</strong>
+                                            {% trans "Total Amount:" %} <strong>{% forecast_amount type.opportunities|sum_amounts forecast precise=True %}</strong>
                                         {% endif %}
                                     </span>
                                 </div>

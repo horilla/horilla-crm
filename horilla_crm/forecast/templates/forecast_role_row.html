@@ -1,121 +1,66 @@
+{% load forecast_filters %}
 {% comment %}
-    Team total for one role in an expanded period: the role plus every role below it.
-    Params: role_row (from build_period_role_rows), forecast (the period row), currency_symbol.
-    Role rows use their own class so the user pagination (which selects tr.user-details-row)
-    never reloads them.
+    One role as a nested Group By strip inside a period group. Its row carries the role's
+    team totals in the same columns as the rows around it: count badge and role name,
+    "N in team" with the own / below split, chevron, then Target, Achievement, Gap and the
+    four forecast figures. What is inside it appears when it is open: its own users
+    (fetched the first time it is opened) and the roles below it as deeper strips.
+    Params: role_row (from build_period_role_rows), forecast (the period row).
+    The class "role-subtotal-row" keeps the user pagination (which selects
+    tr.user-details-row) from ever reloading it.
 {% endcomment %}
 <tr
-    class="role-subtotal-row bg-primary-100 font-semibold"
+    class="group cursor-pointer role-subtotal-row bg-primary-300/30 hover:bg-primary-300/60 [&.row-expanded]:bg-primary-300/70"
     data-key="{{ forecast.view_id }}-{{ role_row.role_id|default_if_none:'none' }}"
-    {% if role_row.parent_role_id is not None %}data-parent="{{ forecast.view_id }}-{{ role_row.parent_role_id }}"{% endif %}
+    data-parent="{% if role_row.parent_role_id is not None %}{{ forecast.view_id }}-{{ role_row.parent_role_id }}{% else %}{{ forecast.view_id }}{% endif %}"
+    data-open="{% if period_open %}1{% else %}0{% endif %}"
+    {# the roles of an open period start open; their users start shown when it is the only period, otherwise they load when asked for (the users chip) #}
+    data-users-open="{% if period_open and not users_open %}0{% else %}1{% endif %}"
+    onclick="gbToggle(this, event)"
+    {% if role_row.own_users %}
+        hx-get="{% url 'forecast:forecast_role_users' %}?forecast_type_id={{ forecast_type.id }}&fiscal_year_id={{ fiscal_year.id }}&period_id={{ forecast.period.id }}&role_id={{ role_row.role_id|default_if_none:'none' }}&depth={{ role_row.depth }}"
+        hx-trigger="gbload once"
+        hx-target="this"
+        hx-swap="afterend"
+    {% endif %}
 >
-    <td
-        class="sticky start-0 z-10 bg-primary-100 text-[13px] border border-[#dddddd] text-start p-3 w-[200px] min-w-[200px] whitespace-nowrap"
-        style="padding-inline-start: calc(0.75rem + {{ role_row.depth }} * 1rem);"
-    >
-        {# same layout as the period row: arrow on the first text line, name above a small grey line #}
-        <div class="flex items-start gap-2">
-            {% if role_row.has_children %}
+    <td class="text-[13px] text-start pe-3 py-2 border-b border-[#e5e7eb] whitespace-nowrap" style="padding-inline-start: calc(1rem + {{ role_row.depth }} * 1.25rem)">
+        <div class="flex items-center gap-3 min-h-[28px]">
+            <span class="text-[13px] font-semibold text-dark-500 group-[.row-expanded]:text-primary-600">{{ role_row.role_name|default:_("No Role") }}</span>
+            {% if role_row.role_target and not role_row.role_target.matches %}
+                {# the role total that was entered no longer matches what its targets add up to #}
+                <span
+                    class="inline-flex w-fit text-[11px] font-medium px-1.5 py-px rounded-full bg-red-100 text-red-700"
+                    title="{% trans 'The targets of this role no longer add up to the role target that was set.' %}"
+                >{% blocktrans with total=role_row.role_target.total|floatformat:"-2g" now=role_row.role_target.current|floatformat:"-2g" %}Role target {{ total }} &middot; now {{ now }}{% endblocktrans %}</span>
+            {% endif %}
+            {% if role_row.own_users %}
+                {# the role's own users: shown whenever the role is open; this chip hides or shows just them #}
                 <button
                     type="button"
-                    class="role-toggle shrink-0 p-1 rounded hover:bg-white"
-                    aria-expanded="true"
-                    aria-label="{% trans 'Show or hide the roles below' %}"
-                    onclick="toggleRoleRows(this)"
+                    class="gb-users-chip inline-flex items-center justify-center h-4 px-1.5 pt-px leading-none rounded-full border border-primary-600 bg-white text-[10px] font-medium text-primary-600 hover:bg-primary-300"
+                    aria-expanded="{% if period_open and not users_open %}false{% else %}true{% endif %}"
+                    title="{% trans 'Show or hide the users in this role' %}"
+                    onclick="gbToggleUsers(this)"
                 >
-                    <svg class="w-3 h-3 mt-0.5 transform transition-transform duration-200" style="transform: rotate(90deg)" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
-                    </svg>
+                    {% blocktrans count counter=role_row.own_users %}{{ counter }} user{% plural %}{{ counter }} users{% endblocktrans %}
                 </button>
-            {% else %}
-                <span class="w-5 shrink-0"></span>
             {% endif %}
-            <div class="flex flex-col gap-0.5 py-1">
-                <span class="font-medium">{{ role_row.role_name|default:_("No Role") }}</span>
-                <span class="flex items-center gap-1.5 text-[11px] font-normal text-gray-500">
-                    {% if role_row.own_users %}
-                        {# a person icon marks this as the role's users (not another expand arrow) #}
-                        <button
-                            type="button"
-                            class="role-users-toggle inline-flex items-center gap-1 px-1.5 py-px rounded-full border border-dark-50 bg-white text-blue-700 hover:border-blue-600"
-                            aria-expanded="false"
-                            title="{% trans 'Show or hide the users in this role' %}"
-                            hx-get="{% url 'forecast:forecast_role_users' %}?forecast_type_id={{ forecast_type.id }}&fiscal_year_id={{ fiscal_year.id }}&period_id={{ forecast.period.id }}&role_id={{ role_row.role_id|default_if_none:'none' }}&depth={{ role_row.depth }}"
-                            hx-trigger="click once"
-                            hx-target="closest tr"
-                            hx-swap="afterend"
-                            onclick="toggleRoleUsers(this)"
-                        >
-                            <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
-                            </svg>
-                            {% blocktrans count counter=role_row.own_users %}{{ counter }} user{% plural %}{{ counter }} users{% endblocktrans %}
-                        </button>
-                    {% endif %}
-                    {% if role_row.has_children %}
-                        <span>{% blocktrans with count=role_row.user_count %}{{ count }} in team{% endblocktrans %}</span>
-                    {% endif %}
+            {% if role_row.has_children %}
+                <span class="gb-help flex items-center gap-1 text-[11px] font-medium text-dark-200">
+                    {% blocktrans with count=role_row.user_count %}{{ count }} in team{% endblocktrans %}
+                    {# own target and what the roles below add up to #}
+                    {% forecast_amount role_row.own_target role_row as own_text %}
+                    {% forecast_amount role_row.below_target role_row as below_text %}
+                    {% blocktrans with own=own_text below=below_text asvar split_text %}Own target: {{ own }} + Team below: {{ below }}{% endblocktrans %}
+                    {% include "forecast_target/_help_icon.html" with text=split_text %}
                 </span>
-                {% if role_row.role_target %}
-                    {# the role total that was entered, and whether its targets still add up to it #}
-                    {% if role_row.role_target.matches %}
-                        <span class="text-[11px] font-normal text-gray-500">{% blocktrans with total=role_row.role_target.total|floatformat:"-2g" %}Role target {{ total }}{% endblocktrans %}</span>
-                    {% else %}
-                        <span
-                            class="inline-flex w-fit text-[11px] font-medium px-1.5 py-px rounded-full bg-red-100 text-red-700"
-                            title="{% trans 'The targets of this role no longer add up to the role target that was set.' %}"
-                        >{% blocktrans with total=role_row.role_target.total|floatformat:"-2g" now=role_row.role_target.current|floatformat:"-2g" %}Role target {{ total }} &middot; now {{ now }}{% endblocktrans %}</span>
-                    {% endif %}
-                {% endif %}
-            </div>
-        </div>
-    </td>
-    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-        {% if role_row.forecast_type.is_quantity_based %}
-            {{ role_row.target_quantity|floatformat:0 }} {% trans "deals" %}
-        {% else %}
-            {{ role_row.target_amount|floatformat:0 }} {{ currency_symbol }}
-        {% endif %}
-    </td>
-    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-center">
-        {% if role_row.forecast_type.is_quantity_based %}
-            <p class="mb-2">{{ role_row.actual_quantity }} / {{ role_row.target_quantity|floatformat:0 }} {% trans "deals" %}</p>
-        {% else %}
-            <p class="mb-2">{{ role_row.actual_amount|floatformat:0 }} / {{ role_row.target_amount|floatformat:0 }} {{ currency_symbol }}</p>
-        {% endif %}
-        <div class="w-full bg-gray-200 rounded-full h-1.5">
-            {% if role_row.performance_percentage < 100 %}
-                <div class="bg-red-500 h-1.5 rounded-full" style="width: {{ role_row.performance_percentage|floatformat:0 }}%;"></div>
-            {% elif role_row.performance_percentage == 100 %}
-                <div class="bg-green-500 h-1.5 rounded-full" style="width: 100%"></div>
-            {% else %}
-                <div class="bg-blue-700 h-1.5 rounded-full" style="width: 100%"></div>
             {% endif %}
         </div>
-        {% if role_row.performance_percentage < 100 %}
-            <p class="mt-2 text-red-600 font-medium">{{ role_row.performance_percentage|floatformat:0 }}%</p>
-        {% elif role_row.performance_percentage == 100 %}
-            <p class="mt-2 text-green-600 font-medium">{{ role_row.performance_percentage|floatformat:0 }}%</p>
-        {% else %}
-            <p class="mt-2 text-blue-700 font-medium">{{ role_row.performance_percentage|floatformat:0 }}%</p>
-        {% endif %}
     </td>
-    <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] text-start p-3">
-        {% if role_row.forecast_type.is_quantity_based %}
-            {{ role_row.gap_quantity|floatformat:0 }} {% trans "deals" %} ({{ role_row.gap_percentage|floatformat:0 }}%)
-        {% else %}
-            {{ role_row.gap_amount|floatformat:0 }} {{ currency_symbol }} ({{ role_row.gap_percentage|floatformat:0 }}%)
-        {% endif %}
+    {# the figures open the deals of this role and the roles below it #}
+    {% include "forecast_row_cells.html" with row=role_row link_id=forecast.id role_id=role_row.role_id|default_if_none:"none" %}
+    <td class="w-10 text-center px-3 border-b border-[#e5e7eb]">
+        <i class="fas fa-chevron-down text-[10px] text-dark-200 transition-transform group-[.row-expanded]:rotate-180"></i>
     </td>
-    {% if role_row.forecast_type.is_quantity_based %}
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.closed_quantity|floatformat:0 }} {% trans "deals" %}</td>
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.commit_quantity|floatformat:0 }} {% trans "deals" %}</td>
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.best_case_quantity|floatformat:0 }} {% trans "deals" %}</td>
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.pipeline_quantity|floatformat:0 }} {% trans "deals" %}</td>
-    {% else %}
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.closed_amount|floatformat:0 }} {{ currency_symbol }}</td>
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.commit_amount|floatformat:0 }} {{ currency_symbol }}</td>
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.best_case_amount|floatformat:0 }} {{ currency_symbol }}</td>
-        <td class="text-[13px] border-[1px] border-[solid] border-[#dddddd] p-3 text-start">{{ role_row.pipeline_amount|floatformat:0 }} {{ currency_symbol }}</td>
-    {% endif %}
 </tr>

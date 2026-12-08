@@ -2,7 +2,7 @@
 
 # First party imports (Horilla)
 from horilla.auth.models import User
-from horilla.contrib.core.models import Period
+from horilla.contrib.core.models import MultipleCurrency, Period
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -214,9 +214,24 @@ class ForecastTypeTabHelpersMixin:
 
         change = abs(current - previous)
         direction = "increased" if current > previous else "decreased"
-        unit = "deals" if is_quantity_based else currency or "USD"
 
-        return f"{direction.title()} by {change:,.0f} {unit} from {period_name}"
+        if is_quantity_based:
+            amount = f"{change:,.0f} deals"
+        else:
+            # Same currency and number format as the table: the company's default
+            # currency from Currency Management (decimal places, rounding, code or
+            # symbol, symbol position) and the viewing user's number format.
+            default_currency = MultipleCurrency.get_default_currency(
+                self.get_company_for_user
+            )
+            if default_currency:
+                amount = default_currency.display_with_symbol(
+                    change, user=getattr(self.request, "user", None)
+                )
+            else:
+                amount = f"{change:,.0f} {currency or 'USD'}"
+
+        return f"{direction.title()} by {amount} from {period_name}"
 
     def get_user_specific_trend_data(
         self, user_id, period_id, previous_period_id, user_period_data, forecast_type
@@ -741,6 +756,47 @@ class ForecastTypeTabHelpersMixin:
         aggregated_forecast.user_forecasts = []
         return aggregated_forecast
 
+    def set_role_trends(
+        self,
+        row,
+        node,
+        totals,
+        role_sums,
+        previous_period,
+        suffix,
+        is_quantity_based,
+        currency,
+    ):
+        """
+        Give a role row the same trend arrows as a period row: each forecast figure of
+        the role (and the roles below it) against the period before it.
+        """
+        for measure in ("closed", "commit", "best_case", "pipeline"):
+            current = getattr(totals, f"{measure}_{suffix}", 0) or 0
+            previous = sum(
+                (
+                    role_sums.get((previous_period.id, role_id), {}).get(measure) or 0
+                    for role_id in node["subtree_ids"]
+                ),
+                0,
+            )
+            setattr(
+                row,
+                f"{measure}_trend",
+                self.calculate_trend_direction(current, previous),
+            )
+            setattr(
+                row,
+                f"{measure}_change_text",
+                self.format_change_text(
+                    current,
+                    previous,
+                    previous_period.name,
+                    is_quantity_based,
+                    currency,
+                ),
+            )
+
     def build_period_role_rows(
         self,
         period,
@@ -750,6 +806,7 @@ class ForecastTypeTabHelpersMixin:
         role_sums,
         role_targets,
         role_drift=None,
+        previous_period=None,
     ):
         """
         Team totals per role for one period.
@@ -810,7 +867,22 @@ class ForecastTypeTabHelpersMixin:
             row.user_count = node["user_count"]
             row.own_users = node["own_users"]
             row.role_target = (role_drift or {}).get((period.id, node["id"]))
+            if previous_period is not None:
+                self.set_role_trends(
+                    row,
+                    node,
+                    totals,
+                    role_sums,
+                    previous_period,
+                    suffix,
+                    forecast_type.is_quantity_based,
+                    currency_symbol,
+                )
             row.has_children = node["has_children"]
+            # the role's own target (its own users) and what the roles below add, so a
+            # manager's rolled-up target can be read as "own + below"
+            row.own_target = role_targets.get((period.id, node["id"])) or 0
+            row.below_target = target - row.own_target
             rows.append(row)
         return rows
 

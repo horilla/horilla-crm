@@ -14,7 +14,7 @@ from horilla.contrib.core.models import FiscalYearInstance, Period, Role
 from horilla.contrib.utils.middlewares import get_active_company
 
 # First party imports (Horilla)
-from horilla.db.models import Sum
+from horilla.db.models import Q, Sum
 from horilla.utils.functional import cached_property
 from horilla_crm.forecast import role_targets
 
@@ -182,6 +182,22 @@ class ForecastTypeTabMixin:
         # Mark as checked; expire after 5 minutes so new users/periods are picked up
         cache.set(cache_key, True, 300)
 
+    @staticmethod
+    def get_previous_period(periods_qs, first_period):
+        """The period right before ``first_period`` (across fiscal years), or None."""
+        fiscal_start = first_period.quarter.fiscal_year.start_date
+        return (
+            periods_qs.filter(
+                Q(quarter__fiscal_year__start_date__lt=fiscal_start)
+                | Q(
+                    quarter__fiscal_year__start_date=fiscal_start,
+                    period_number__lt=first_period.period_number,
+                )
+            )
+            .order_by("quarter__fiscal_year__start_date", "period_number")
+            .last()
+        )
+
     def get_forecast_data(
         self,
         forecast_type,
@@ -192,13 +208,16 @@ class ForecastTypeTabMixin:
         ending_period_id=None,
         owner_ids=None,
         role_filter=None,
+        current_quarter_default=False,
     ):
         """
         Multi-year aware forecast data loader.
 
         If beginning_period_id and ending_period_id are provided and valid, build a
         contiguous range of Periods between them (across all fiscal years). Otherwise
-        fall back to all periods of the given fiscal_year.
+        fall back to the periods of the current fiscal quarter of the given fiscal_year
+        when ``current_quarter_default`` is set (the forecast table), or to all of its
+        periods.
         """
 
         _log = logging.getLogger("forecast.perf")
@@ -239,8 +258,16 @@ class ForecastTypeTabMixin:
                     all_periods_qs.filter(quarter__fiscal_year=fiscal_year)
                 )
         else:
-            # No explicit range: all periods of the selected fiscal year
+            # No explicit range: the current fiscal quarter for the forecast table (the
+            # period filter opens on it), otherwise all periods of the fiscal year
             periods_list = list(all_periods_qs.filter(quarter__fiscal_year=fiscal_year))
+            if current_quarter_default:
+                current = [p for p in periods_list if p.is_current]
+                if current:
+                    quarter_id = current[0].quarter_id
+                    periods_list = [
+                        p for p in periods_list if p.quarter_id == quarter_id
+                    ]
         _log.debug(
             "  gfd periods_list build: %.3fs (count=%d)",
             time.perf_counter() - _t,
@@ -272,6 +299,23 @@ class ForecastTypeTabMixin:
             # view_own users see themselves and their subordinates only
             _fq_base = _fq_base.filter(owner_id__in=owner_ids)
 
+        # The first period shown is compared with the one before it, even when that one is
+        # outside the chosen range (the filter opens on the current period only). The
+        # aggregates, role sums and per-user rows below read that period in the same
+        # queries as the periods shown, so the trends cost no extra query.
+        trend_prev = self.get_previous_period(all_periods_qs, periods_list[0])
+        _ext_period_ids = _period_id_list + (
+            [trend_prev.id] if trend_prev is not None else []
+        )
+        _fq_ext = Forecast.all_objects.filter(
+            forecast_type=forecast_type,
+            period_id__in=_ext_period_ids,
+            company=company,
+        )
+        if owner_ids is not None:
+            _fq_ext = _fq_ext.filter(owner_id__in=owner_ids)
+        trend_periods = ([trend_prev] + periods_list) if trend_prev else periods_list
+
         if user_id:
             # SINGLE USER: fetch only this user's rows (small result set)
             closed_deals_counts = self.get_closed_deals_count_bulk(
@@ -300,7 +344,7 @@ class ForecastTypeTabMixin:
                 "target_quantity",
             ]
             forecasts_by_period = {}
-            for row in _fq_base.filter(owner_id=user_id).values(*_value_fields):
+            for row in _fq_ext.filter(owner_id=user_id).values(*_value_fields):
                 f = Forecast()
                 for k, v in row.items():
                     setattr(f, k, v)
@@ -330,7 +374,7 @@ class ForecastTypeTabMixin:
             trend_data = {}
             if periods_list:
                 trend_data = self.get_bulk_trend_data(
-                    periods_list,
+                    trend_periods,
                     forecast_type,
                     user_id,
                     prefetched_forecasts=all_fetched,
@@ -345,7 +389,7 @@ class ForecastTypeTabMixin:
             # paginated users — avoids fetching all 6000 rows to Python.
             _suffix = "quantity" if forecast_type.is_quantity_based else "amount"
             _agg_qs = (
-                _fq_base.filter(owner__is_active=True)
+                _fq_ext.filter(owner__is_active=True)
                 .values("period_id")
                 .annotate(
                     sum_pipeline=Sum(f"pipeline_{_suffix}"),
@@ -422,7 +466,7 @@ class ForecastTypeTabMixin:
             role_sums, role_target_sums, role_drift = {}, {}, {}
             if len(role_nodes) > 1:
                 for row in (
-                    _fq_base.filter(owner__is_active=True)
+                    _fq_ext.filter(owner__is_active=True)
                     .values("period_id", "owner__role_id")
                     .annotate(
                         pipeline=Sum(f"pipeline_{_suffix}"),
@@ -483,7 +527,7 @@ class ForecastTypeTabMixin:
                 "target_quantity",
             ]
             forecasts_by_period_owner = {}
-            for row in _fq_base.filter(owner_id__in=paginated_user_ids).values(
+            for row in _fq_ext.filter(owner_id__in=paginated_user_ids).values(
                 *_value_fields
             ):
                 f = Forecast()
@@ -510,7 +554,7 @@ class ForecastTypeTabMixin:
             trend_data = {}
             if periods_list:
                 trend_data = self.get_bulk_trend_data(
-                    periods_list,
+                    trend_periods,
                     forecast_type,
                     user_id=None,
                     prefetched_forecasts=paginated_fetched,
@@ -521,6 +565,11 @@ class ForecastTypeTabMixin:
             _log.debug("  gfd user fetch: %.3fs", time.perf_counter() - _t)
             _t = time.perf_counter()
 
+        # each period's trends compare it with the one before it
+        _previous_of = {
+            p.id: (periods_list[i - 1] if i else trend_prev)
+            for i, p in enumerate(periods_list)
+        }
         period_forecasts = []
         for period in periods_list:
             target_user_id = user_id if user_id else None
@@ -709,6 +758,13 @@ class ForecastTypeTabMixin:
                         role_sums,
                         role_target_sums,
                         role_drift,
+                        previous_period=_previous_of.get(period.id),
+                    )
+                    # people in the period's top roles, for the count badge of its group
+                    aggregated_forecast.team_size = sum(
+                        row.user_count
+                        for row in aggregated_forecast.role_rows
+                        if row.parent_role_id is None
                     )
 
             period_forecasts.append(aggregated_forecast)

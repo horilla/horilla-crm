@@ -8,7 +8,8 @@ from django.template.loader import render_to_string
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
-from horilla.contrib.core.models import FiscalYearInstance, Period
+from horilla.auth.models import User
+from horilla.contrib.core.models import FiscalYearInstance, Period, Role
 from horilla.contrib.generics.views import HorillaListView
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.shortcuts import get_object_or_404, render
@@ -229,19 +230,10 @@ class ForecastOpportunitiesView(LoginRequiredMixin, View):
         Generate tab configuration for each active forecast type in the company.
         Returns list of tab dictionaries with title, URL, target, and ID.
         """
-        fiscal_year_id = self.request.GET.get("fiscal_year_id")
-        fiscal_year = (
-            FiscalYearInstance.objects.get(id=fiscal_year_id)
-            if fiscal_year_id
-            and FiscalYearInstance.objects.filter(id=fiscal_year_id).exists()
-            else FiscalYearInstance.objects.filter(is_current=True).first()
-        )
-
         if forecast_id.startswith("period_"):
             period_id = forecast_id.replace("period_", "")
-            period = get_object_or_404(
-                Period, id=period_id, quarter__fiscal_year=fiscal_year
-            )
+            # the period's own fiscal year, not the current one: the range can run past it
+            period = get_object_or_404(Period, id=period_id)
 
             class ForecastObject:
                 """Pseudo-forecast constructed from a period for aggregated views."""
@@ -260,9 +252,7 @@ class ForecastOpportunitiesView(LoginRequiredMixin, View):
             return ForecastObject(period)
 
         try:
-            forecast = get_object_or_404(
-                Forecast, id=forecast_id, fiscal_year=fiscal_year
-            )
+            forecast = get_object_or_404(Forecast, id=forecast_id)
         except Exception as e:
             raise HttpNotFound(e) from e
 
@@ -285,8 +275,10 @@ class ForecastOpportunitiesView(LoginRequiredMixin, View):
             ).select_related("account", "stage")
 
         if opportunity_type == "best_case":
+            # Its own category, like the Best Case column: Commit deals are listed
+            # under Committed, so the two lists never overlap.
             return base_queryset.filter(
-                forecast_category__in=["best_case", "commit"], stage__stage_type="open"
+                forecast_category="best_case", stage__stage_type="open"
             ).select_related("account", "stage")
 
         if opportunity_type == "open_pipeline":
@@ -295,6 +287,28 @@ class ForecastOpportunitiesView(LoginRequiredMixin, View):
             ).select_related("account", "stage")
 
         return base_queryset.none()
+
+    def get_role_owner_ids(self, role_id):
+        """Ids of the users in a role and in every role below it ("none": no role)."""
+        if role_id == "none":
+            return User.objects.filter(is_active=True, role__isnull=True).values_list(
+                "pk", flat=True
+            )
+        if not str(role_id).isdigit():
+            return User.objects.none().values_list("pk", flat=True)
+        children = {}
+        for child_id, parent_id in Role.objects.values_list("id", "parent_role_id"):
+            children.setdefault(parent_id, []).append(child_id)
+        role_ids, stack = set(), [int(role_id)]
+        while stack:
+            current = stack.pop()
+            if current in role_ids:
+                continue
+            role_ids.add(current)
+            stack.extend(children.get(current, []))
+        return User.objects.filter(is_active=True, role_id__in=role_ids).values_list(
+            "pk", flat=True
+        )
 
     def get_base_opportunity_queryset(self, forecast, user_id=None):
         """
@@ -319,6 +333,12 @@ class ForecastOpportunitiesView(LoginRequiredMixin, View):
             queryset = queryset.filter(owner_id__in=owner_ids)
         if user_id:
             queryset = queryset.filter(owner_id=user_id)
+
+        # A role row of the forecast table: the deals of everyone in that role and in
+        # the roles below it, which is what the row's figures add up.
+        role_id = self.request.GET.get("role_id")
+        if role_id:
+            queryset = queryset.filter(owner_id__in=self.get_role_owner_ids(role_id))
 
         if (
             hasattr(forecast, "id")

@@ -31,4 +31,32 @@
             </div>
         {% endif %}
     </div>
+    <script>
+        // The list's reload button refreshes only the list. The role totals above it come
+        // from the same response, so after an edit, a delete or a role total change they
+        // are taken from that response and put in place of the old ones.
+        if (!window.forecastRoleTargetsSync) {
+            window.forecastRoleTargetsSync = true;
+            document.addEventListener('htmx:afterRequest', function (event) {
+                const elt = event.detail.elt;
+                if (!elt || elt.id !== 'reloadButton' || !event.detail.successful) return;
+                const holder = document.createElement('div');
+                holder.innerHTML = event.detail.xhr.responseText || '';
+                const fresh = holder.querySelector('#role-targets-section');
+                const old = document.getElementById('role-targets-section');
+                if (old && fresh) {
+                    old.replaceWith(fresh);
+                    if (window.htmx) htmx.process(fresh);
+                } else if (old && !fresh) {
+                    old.remove();
+                } else if (!old && fresh) {
+                    const list = document.getElementById('forecast-target-list');
+                    if (list && list.parentNode) {
+                        list.parentNode.insertBefore(fresh, list);
+                        if (window.htmx) htmx.process(fresh);
+                    }
+                }
+            });
+        }
+    </script>
 {% endblock %}

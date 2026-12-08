@@ -156,7 +156,8 @@ class ForecastNavbarView(LoginRequiredMixin, TemplateView):
         beginning_period_id = self.request.GET.get("beginning_period_id") or None
         ending_period_id = self.request.GET.get("ending_period_id") or None
 
-        # If user hasn't chosen a range yet, default to the full range of the selected fiscal year
+        # If the user hasn't chosen a range yet, open on the current fiscal quarter (the
+        # table does the same); without a current period, the whole fiscal year
         if (
             selected_instance
             and periods
@@ -167,7 +168,16 @@ class ForecastNavbarView(LoginRequiredMixin, TemplateView):
                 for p in periods
                 if getattr(p.quarter.fiscal_year, "id", None) == selected_instance.id
             ]
-            if fy_periods:
+            current_periods = [p for p in fy_periods if p.is_current]
+            if current_periods:
+                quarter_periods = [
+                    p
+                    for p in fy_periods
+                    if p.quarter_id == current_periods[0].quarter_id
+                ]
+                beginning_period_id = str(quarter_periods[0].id)
+                ending_period_id = str(quarter_periods[-1].id)
+            elif fy_periods:
                 if not beginning_period_id:
                     beginning_period_id = str(fy_periods[0].id)
                 if not ending_period_id:

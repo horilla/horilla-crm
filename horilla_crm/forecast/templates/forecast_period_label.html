@@ -1,0 +1,15 @@
+{% comment %}
+    The period name and its "Current" badge. Param: forecast (the period row).
+{% endcomment %}
+{% if forecast.period %}
+    {% if forecast.period.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}{% trans "Period" %} {{ forecast.period.get_display_period_number }}{% else %}{{ forecast.period.name }}{% endif %}
+    {% if forecast.period.is_current %}
+        <span
+            class="ms-1 inline-flex items-center px-1 py-px text-[9px] font-semibold rounded-full bg-primary-300 text-primary-600 border border-primary-600 leading-none align-middle"
+        >{% trans "Current" %}</span>
+    {% endif %}
+{% elif forecast.quarter %}
+    {{ forecast.quarter.name }}
+{% else %}
+    {{ forecast.fiscal_year.name }}
+{% endif %}

@@ -130,6 +130,7 @@ class ForecastTypeTabView(
             beginning_period_id=beginning_period_id,
             ending_period_id=ending_period_id,
             owner_ids=owner_ids,
+            current_quarter_default=True,
         )
         _log.debug("PERF get_forecast_data: %.3fs", time.perf_counter() - _t1)
         _t1 = time.perf_counter()
@@ -500,10 +501,10 @@ class ForecastRoleUsersView(
                 "next_url": f"{self.request.path}?{next_params.urlencode()}",
                 "hint_id": f"#role-hint-{role_key}",
                 "indicator_id": f"#role-loading-{role_key}",
-                # the user's icon lines up under the role's name: the role's own
-                # indent plus its arrow (1.25rem) and the gap after it (0.5rem)
+                # the user's icon lines up under the role strip's name: the strip's
+                # own indent, its corner connector, count badge and the gaps between
                 "indent_style": (
-                    f"padding-inline-start: calc(0.75rem + {depth} * 1rem + 1.75rem);"
+                    f"padding-inline-start: calc(1rem + {depth} * 1.25rem + 2rem);"
                 ),
             }
         )

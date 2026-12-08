@@ -1,0 +1,46 @@
+{% load forecast_filters %}
+{% comment %}
+    The seven figure cells shared by the total, period, role and user rows:
+    Target, Achievement and Gap, then Closed, Commit, Best case and Open pipeline.
+    The unit is shown once above the table, so cells hold plain whole numbers; the
+    exact figure is in the hover text.
+    Params: row, link_id (forecast id, "total", or empty when the row is not clickable),
+    bold (optional, for the total row).
+{% endcomment %}
+{% with target=row|measure:"target" actual=row|measure:"actual" gap=row|measure:"gap" pct=row.performance_percentage %}
+    <td class="text-[13px] text-end px-2.5 py-2 border-b border-[#e5e7eb] tabular-nums {% if bold %}font-bold{% endif %}">
+        {% if target == 0 %}<span class="text-gray-400 font-normal">&ndash;</span>{% else %}<span title="{% forecast_amount target row precise=True %}">{% forecast_amount target row %}</span>{% endif %}
+    </td>
+    <td class="text-[13px] px-2.5 py-2 border-b border-[#e5e7eb]">
+        {% if target == 0 %}
+            {# no target set, so there is nothing to measure against. Colour: red under 50%, amber 50 to 99%, green at 100% and above #}
+            <span class="text-gray-400">&ndash;</span>
+        {% else %}
+            <div class="flex items-center gap-2 min-w-24" title="{% forecast_amount actual row precise=True %} / {% forecast_amount target row precise=True %}">
+                <div class="flex-1 min-w-10 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                    <div
+                        class="h-1.5 rounded-full {% if pct < 50 %}bg-red-500{% elif pct < 100 %}bg-warning{% else %}bg-green-500{% endif %}"
+                        style="width: {% if pct > 100 %}100{% else %}{{ pct|floatformat:0 }}{% endif %}%;"
+                    >
+                    </div>
+                </div>
+                <span class="w-12 text-end font-semibold tabular-nums {% if pct < 50 %}text-red-600{% elif pct < 100 %}text-warning-dark{% else %}text-green-600{% endif %}">{% if pct >= 100 %}100%{% else %}{{ pct|floatformat:0 }}%{% endif %}</span>
+            </div>
+        {% endif %}
+    </td>
+    <td class="text-[13px] text-end px-2.5 py-2 border-b border-[#e5e7eb] tabular-nums {% if bold %}font-bold{% endif %}">
+        {% if target == 0 %}
+            <span class="text-gray-400 font-normal">&ndash;</span>
+        {% elif gap > 0 %}
+            <span title="{% forecast_amount gap row precise=True %} ({{ row.gap_percentage|floatformat:0 }}%)">{% forecast_amount gap row %}</span>
+        {% elif gap < 0 %}
+            <span class="text-green-600" title="{% trans 'Over target' %}">+{% forecast_amount gap row absolute=True %}</span>
+        {% else %}
+            0
+        {% endif %}
+    </td>
+{% endwith %}
+{% include "forecast_measure_cell.html" with name="closed" opp="closed" first_in_group=True %}
+{% include "forecast_measure_cell.html" with name="commit" opp="committed" first_in_group=False %}
+{% include "forecast_measure_cell.html" with name="best_case" opp="best_case" first_in_group=False %}
+{% include "forecast_measure_cell.html" with name="pipeline" opp="open_pipeline" first_in_group=False %}

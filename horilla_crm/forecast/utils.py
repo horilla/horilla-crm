@@ -523,6 +523,13 @@ class ForecastCalculator:
         if extension_q is not None:
             return extension_q
 
+        operator = {
+            "exact": "equals",
+            "ne": "not_equals",
+            "isnull": "is_empty",
+            "isnotnull": "is_not_empty",
+        }.get(operator, operator)
+
         operator_map = {
             "equals": {field: value},
             "not_equals": {field: value},

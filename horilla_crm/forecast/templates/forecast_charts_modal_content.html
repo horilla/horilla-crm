@@ -1,4 +1,6 @@
-<script src="{% static 'forecast/js/forecast_chart_modal.js' %}"></script>
+{% load forecast_filters %}
+{# the version in the address makes browsers fetch the new script after it changes #}
+<script src="{% static 'forecast/js/forecast_chart_modal.js' %}?v=3"></script>
 <div class="p-5 w-full min-w-0">
     {% modal_header _("Chart Analysis") on_close="closeContentModal()" %}
     {% if forecast_chart_data and forecast_chart_data.categories %}
@@ -6,7 +8,7 @@
             {% if forecast_chart_data.is_quantity_based %}
                 {% trans "Values in number of deals." %}
             {% else %}
-                {% trans "Values in" %} {{ currency_symbol }}.
+                {% trans "Values in" %} {% forecast_currency_label %}.
             {% endif %}
         </p>
 
@@ -18,7 +20,7 @@
                 <div id="forecast-modal-chart-column" class="w-full" style="height: 320px"></div>
             </div>
             <div class="rounded-md border border-dark-50 bg-white dark:bg-gray-800 p-4 min-w-0">
-                <h4 class="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">{% trans "Trend" %}</h4>
+                <h4 id="forecast-modal-title-trend" class="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">{% trans "Trend" %}</h4>
                 <div id="forecast-modal-chart-line" class="w-full" style="height: 320px"></div>
             </div>
             <div class="rounded-md border border-dark-50 bg-white dark:bg-gray-800 p-4 min-w-0">
@@ -31,6 +33,11 @@
 
         {{ forecast_chart_data|json_script:"forecast-modal-chart-data" }}
         <div id="forecast-modal-chart-labels" hidden
+            data-coverage="{% trans 'Target Coverage' %}"
+            data-currency="{% forecast_currency_label %}"
+            data-decimals="{{ default_currency.decimal_places|default:0 }}"
+            data-number-format="{{ request.user.number_format|default:'western_format' }}"
+            data-symbol-after="{% if default_currency.company.currency_symbol_position == 'after' %}1{% endif %}"
             data-target="{% trans 'Forecast (Target)' %}"
             data-actual="{% trans 'Actual' %}"
             data-amount="{% trans 'Amount' %}"></div>

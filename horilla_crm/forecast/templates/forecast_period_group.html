@@ -1,0 +1,60 @@
+{% comment %}
+    One period as a Group By card. Its header row carries the period's totals (the same
+    columns as the rows below): count badge, period name and dates, chevron, then Target,
+    Achievement, Gap and the four forecast figures. Inside it: the roles as nested strips
+    (each with its own team totals) and their users. Params: forecast (the period row),
+    period_open (optional).
+{% endcomment %}
+<tbody><tr><td colspan="9" class="h-3 p-0"></td></tr></tbody>
+<tbody>
+    <tr
+        class="group gb-period cursor-pointer period-main-row {% if period_open %}row-expanded{% endif %}"
+        data-key="{{ forecast.view_id|default:forecast.id }}"
+        data-open="{% if period_open %}1{% else %}0{% endif %}"
+        {% if not request.GET.user_id %}onclick="gbToggle(this, event)"{% endif %}
+    >
+        <td class="text-[13px] text-start px-3 py-2 whitespace-normal">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                <span class="text-sm font-medium text-gray-800">{% include "forecast_period_label.html" %}</span>
+                <span class="text-[11px] font-medium text-dark-200">
+                    {% if forecast.period.start_date and forecast.period.end_date %}{{ forecast.period.start_date|user_datetime_format }} &ndash; {{ forecast.period.end_date|user_datetime_format }}{% endif %}
+                </span>
+            </div>
+        </td>
+        {% include "forecast_row_cells.html" with row=forecast link_id=forecast.id %}
+        <td class="w-10 text-center px-3">
+            {% if not request.GET.user_id %}<i class="fas fa-chevron-down text-xs text-dark-200 transition-transform group-[.row-expanded]:rotate-180"></i>{% endif %}
+        </td>
+    </tr>
+</tbody>
+<tbody
+    id="data-container-{{ forecast_type.id }}-{{ forecast.view_id }}"
+    class="gb-group user-details-tbody"
+    data-period-key="{{ forecast.view_id|default:forecast.id }}"
+>
+    {% if not request.GET.user_id and forecast.user_forecasts %}
+        {% for role_row in forecast.role_rows %}
+            {% include "forecast_role_row.html" %}
+        {% endfor %}
+        {% if not forecast.role_rows %}
+            {% for user_forecast in forecast.user_forecasts %}
+                {% include "forecast_user_row.html" with last=forloop.last has_next=forecast.has_next %}
+            {% endfor %}
+            {% if forecast.has_next %}
+                <tr id="scrollHint-{{ forecast_type.id }}-{{ forecast.view_id }}" class="bg-gray-50">
+                    <td colspan="100%" class="p-3 text-center border-b border-[#e5e7eb]">
+                        <div
+                            id="loadingIndicator-{{ forecast_type.id }}-{{ forecast.view_id }}"
+                            class="flex justify-center items-center gap-3 htmx-indicator"
+                        >
+                            {% spinner "sm" %}
+                            <span class="text-[13px] text-primary-600 font-medium">
+                                {% trans "Loading more users for" %} {% include "forecast_period_label.html" %}
+                            </span>
+                        </div>
+                    </td>
+                </tr>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+</tbody>

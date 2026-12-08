@@ -1,0 +1,45 @@
+{% load forecast_filters %}
+{% comment %}
+    One forecast figure (closed, commit, best case or open pipeline) in a table row.
+    Params: row (period, role, user or total object), name (closed, commit, best_case or
+    pipeline), opp (the opportunity list the figure opens), link_id (forecast id or "total";
+    empty means not clickable), first_in_group (adds the line between Plan and Forecast).
+    An empty figure shows a dash. The arrow and its tooltip show the change from the
+    previous period.
+{% endcomment %}
+{% with v=row|measure:name trend_attr=name|add:"_trend" text_attr=name|add:"_change_text" %}
+    <td class="text-[13px] text-end px-2.5 py-2 border-b border-[#e5e7eb]">
+        {% if v == 0 %}
+            <span class="text-gray-400">&ndash;</span>
+        {% else %}
+            {% with trend=row|get_attr:trend_attr change_text=row|get_attr:text_attr %}
+                <span class="inline-flex items-center justify-end gap-1" {% if change_text %}title="{{ change_text }}"{% endif %}>
+                    {% if link_id %}
+                        <button
+                            type="button"
+                            class="tabular-nums rounded px-1 hover:bg-primary-300 hover:text-primary-600 hover:underline"
+                            data-modal-target="contentModal"
+                            data-modal-toggle="contentModal"
+                            hx-get="{% url 'forecast:forecast_opportunities' link_id opp %}?forecast_type_id={{ forecast_type.id }}{% if link_id == 'total' %}&fiscal_year_id={{ fiscal_year.id }}{% elif request.GET.fiscal_year_id %}&fiscal_year_id={{ request.GET.fiscal_year_id }}{% endif %}{% if request.GET.user_id %}&user_id={{ request.GET.user_id }}{% endif %}{% if role_id %}&role_id={{ role_id }}{% endif %}"
+                            hx-target="#contentModalBox"
+                            hx-swap="innerHTML"
+                            hx-trigger="click"
+                            hx-indicator="none"
+                            onclick="openContentModal()"
+                        >{% forecast_amount v row %}</button>
+                    {% else %}
+                        <span class="tabular-nums px-1">{% forecast_amount v row %}</span>
+                    {% endif %}
+                    {# a fixed slot, so the numbers line up whether or not there is an arrow #}
+                    <span class="inline-block w-3 shrink-0">
+                        {% if trend == 'up' %}
+                            <img src="{% static 'assets/icons/up-arrow.svg' %}" alt="{% trans 'Up trend' %}" width="12">
+                        {% elif trend == 'down' %}
+                            <img src="{% static 'assets/icons/down-arrow.svg' %}" alt="{% trans 'Down trend' %}" width="12">
+                        {% endif %}
+                    </span>
+                </span>
+            {% endwith %}
+        {% endif %}
+    </td>
+{% endwith %}

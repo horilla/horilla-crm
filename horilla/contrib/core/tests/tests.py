@@ -298,21 +298,27 @@ class HeaderMenuTests(SimpleTestCase):
         """A missing permission or a false condition drops the row. attrs stay on the link."""
 
         @register
-        class HiddenLink:
+        class HiddenLink:  # pylint: disable=unused-variable
+            """Menu link that is hidden."""
+
             title = _("Hidden")
             url = "/hidden/"
             order = 30
             perm = "demo.view_hidden"
 
         @register
-        class OffLink:
+        class OffLink:  # pylint: disable=unused-variable
+            """Menu link that is switched off."""
+
             title = _("Off")
             url = "/off/"
             order = 31
             condition = staticmethod(lambda request: False)
 
         @register
-        class HelpLink:
+        class HelpLink:  # pylint: disable=unused-variable
+            """Menu link that opens help."""
+
             title = _("Help")
             url = "/help/"
             order = 32
@@ -323,7 +329,9 @@ class HeaderMenuTests(SimpleTestCase):
             }
 
         @register
-        class PanelLink:
+        class PanelLink:  # pylint: disable=unused-variable
+            """Menu link that opens a panel."""
+
             title = _("Panel")
             order = 33
             attrs = {"hx-get": "/panel/"}
@@ -455,7 +463,7 @@ class ActiveCompanySingleReaderTests(SimpleTestCase):
 
     def test_no_second_way_to_read_the_active_company(self):
         """Use get_active_company(request) instead of reading the attribute."""
-        root = Path(__file__).resolve().parents[3]
+        root = Path(__file__).resolve().parents[4]
         offenders = []
         for path in root.rglob("*.py"):
             rel = path.relative_to(root).as_posix()
@@ -1661,7 +1669,7 @@ class HolidayDateClashTests(HolidayFormTestCase):
 class HolidayDemoDataTests(TestCase):
     """holiday.json: the fixed-date holidays of the country of each demo company."""
 
-    LOAD_DATA = Path(__file__).resolve().parent / "load_data"
+    LOAD_DATA = Path(__file__).resolve().parent.parent / "load_data"
 
     # The country of each demo company in company.json, and what it is given. Holidays
     # that move every year (Easter, Eid, ...) cannot repeat on one date, so they are not here.
@@ -2066,6 +2074,7 @@ class AddCustomPermissionsTests(TestCase):
         )
 
     def test_every_app_together_creates_the_same_permission_set(self):
+        """Sending the signal for every app creates the full expected permission set."""
         expected = self._expected(apps.get_models())
         self._hide({codename for _, codename, _ in expected})
         self.assertEqual(self._custom_rows(expected), set())
@@ -2076,6 +2085,7 @@ class AddCustomPermissionsTests(TestCase):
         self.assertEqual(self._custom_rows(expected), expected)
 
     def test_a_call_handles_only_the_sending_apps_models(self):
+        """Permissions are created only for the app that sent the signal."""
         core = apps.get_app_config("core")
         core_rows = self._expected(core.get_models())
         other, other_rows = next(
@@ -2091,6 +2101,7 @@ class AddCustomPermissionsTests(TestCase):
         self.assertEqual(self._custom_rows(other_rows), set(), other.label)
 
     def test_query_count_per_call_does_not_grow_with_models_or_apps(self):
+        """Each call runs a small, constant number of queries."""
         # Every permission exists already (the test database was migrated).
         # Each call reads the app's content types and its existing permissions
         # once, so it costs the same few queries whatever the number of
@@ -2105,6 +2116,7 @@ class AddCustomPermissionsTests(TestCase):
                 self.assertLessEqual(len(ctx.captured_queries), 2)
 
     def test_a_missing_permission_is_recreated_once(self):
+        """A deleted custom permission is recreated, and not duplicated on a repeat call."""
         core = apps.get_app_config("core")
         Permission.objects.filter(codename="view_own_company").delete()
 

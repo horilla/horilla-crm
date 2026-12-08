@@ -51,17 +51,20 @@ class ProtectedMediaTests(TestCase):
         )
 
     def test_anonymous_request_for_a_real_file_redirects(self):
+        """An anonymous request for an existing file is redirected to login."""
         response = self.client.get("/media/notes/file.txt")
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response["Location"])
         self.assertNotIn(self.marker, response.content)
 
     def test_anonymous_request_for_a_missing_file_redirects(self):
+        """An anonymous request for a missing file is redirected to login."""
         response = self.client.get("/media/notes/missing.txt")
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response["Location"])
 
     def test_signed_in_user_receives_the_file(self):
+        """A signed-in user receives the file."""
         self.client.force_login(self.user)
         response = self.client.get("/media/notes/file.txt")
         self.assertEqual(response.status_code, 200)
@@ -70,11 +73,13 @@ class ProtectedMediaTests(TestCase):
         self.assertEqual(response["Cache-Control"], "private")
 
     def test_signed_in_user_gets_404_for_a_missing_file(self):
+        """A signed-in user gets 404 for a missing file."""
         self.client.force_login(self.user)
         response = self.client.get("/media/notes/missing.txt")
         self.assertEqual(response.status_code, 404)
 
     def test_bearer_token_receives_the_file(self):
+        """A bearer token is enough to receive the file."""
         token = AccessToken.for_user(self.user)
         response = self.client.get(
             "/media/notes/file.txt",
@@ -84,6 +89,7 @@ class ProtectedMediaTests(TestCase):
         self.assertEqual(b"".join(response.streaming_content), self.marker)
 
     def test_signed_in_user_cannot_read_a_blocked_extension(self):
+        """A signed-in user gets 404 for a blocked file extension."""
         self.client.force_login(self.user)
         response = self.client.get("/media/notes/secret.py")
         self.assertEqual(response.status_code, 404)

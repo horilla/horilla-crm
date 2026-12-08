@@ -22,6 +22,7 @@ class SecretKeyTests(SimpleTestCase):
     """Shipped placeholders must not become the signing key."""
 
     def test_operator_key_is_kept(self):
+        """A key set by the operator is kept as it is."""
         key = "k" * 64
         self.assertEqual(
             resolve_secret_key(key, Path("this-file-is-not-created")),
@@ -29,6 +30,7 @@ class SecretKeyTests(SimpleTestCase):
         )
 
     def test_placeholder_is_replaced_and_reused(self):
+        """A shipped placeholder key is replaced, and the new key is reused."""
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "secret"
             with warnings.catch_warnings(record=True) as caught:
@@ -41,6 +43,7 @@ class SecretKeyTests(SimpleTestCase):
             self.assertEqual(second, first)
 
     def test_running_settings_do_not_use_a_shipped_key(self):
+        """The running settings never use a shipped key."""
         self.assertNotIn(settings.SECRET_KEY, PLACEHOLDER_SECRET_KEYS)
         self.assertEqual(settings.SIMPLE_JWT["SIGNING_KEY"], settings.SECRET_KEY)
         classes = settings.REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"]
@@ -51,6 +54,7 @@ class ClientAddressTests(SimpleTestCase):
     """Forwarded headers count only from a trusted peer."""
 
     def address(self, remote, forwarded="", real=""):
+        """Return the client address seen for a request with these headers."""
         extra = {"REMOTE_ADDR": remote}
         if forwarded:
             extra["HTTP_X_FORWARDED_FOR"] = forwarded
@@ -59,6 +63,7 @@ class ClientAddressTests(SimpleTestCase):
         return client_ip(RequestFactory().get("/", **extra))
 
     def test_untrusted_peer_ignores_forwarded_headers(self):
+        """An untrusted peer cannot set the client address with forwarded headers."""
         self.assertEqual(
             self.address("203.0.113.10", forwarded="198.51.100.4", real="198.51.100.8"),
             "203.0.113.10",
@@ -66,6 +71,7 @@ class ClientAddressTests(SimpleTestCase):
 
     @override_settings(TRUSTED_PROXIES=["10.0.0.8"])
     def test_trusted_proxy_uses_x_real_ip(self):
+        """A trusted proxy's X-Real-IP header gives the client address."""
         self.assertEqual(
             self.address(
                 "10.0.0.8",
@@ -77,6 +83,7 @@ class ClientAddressTests(SimpleTestCase):
 
     @override_settings(TRUSTED_PROXIES=["10.0.0.8"])
     def test_trusted_proxy_without_real_ip_uses_the_rightmost_hop(self):
+        """Without X-Real-IP, a trusted proxy's rightmost forwarded hop is used."""
         self.assertEqual(
             self.address("10.0.0.8", forwarded="198.51.100.1, 198.51.100.9"),
             "198.51.100.9",
@@ -119,6 +126,7 @@ class LoginLockoutTests(TestCase):
         )
 
     def fail_login(self, username="ada", remote="203.0.113.10", forwarded=""):
+        """Post one failed login for the given user and address."""
         extra = {"REMOTE_ADDR": remote}
         if forwarded:
             extra["HTTP_X_FORWARDED_FOR"] = forwarded
@@ -129,6 +137,7 @@ class LoginLockoutTests(TestCase):
         )
 
     def test_changing_forwarded_for_still_locks_the_login(self):
+        """Changing X-Forwarded-For does not get around the login lock."""
         for hop in range(5):
             self.fail_login(forwarded=f"198.51.100.{hop}")
         response = self.client.post(
@@ -144,6 +153,7 @@ class LoginLockoutTests(TestCase):
 
     @override_settings(TRUSTED_PROXIES=["10.0.0.8"])
     def test_trusted_proxy_locks_only_the_real_client(self):
+        """With a trusted proxy, only the real client is locked out."""
         for _hop in range(5):
             self.client.post(
                 "/login/",
@@ -162,6 +172,7 @@ class LoginLockoutTests(TestCase):
         self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
 
     def test_successful_login_clears_the_counter(self):
+        """A successful login resets the failure counter."""
         for _hop in range(4):
             self.fail_login()
         response = self.client.post(
@@ -179,6 +190,7 @@ class LoginLockoutTests(TestCase):
 
     @override_settings(LOGIN_ACCOUNT_LIMIT=3)
     def test_account_limit_follows_the_username_across_addresses(self):
+        """The account limit follows the username across different addresses."""
         for hop in range(3):
             self.fail_login(remote=f"203.0.113.{hop}")
         response = self.client.post(
@@ -198,6 +210,7 @@ class LoginLockoutTests(TestCase):
         self.assertIs(MobileLoginView.post, LoginUserView.post)
 
     def test_admin_login_locks(self):
+        """The admin login is locked after repeated failures."""
         for _hop in range(4):
             self.client.post(
                 "/admin/login/",
@@ -219,6 +232,7 @@ class LoginLockoutTests(TestCase):
         self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_unavailable_store_refuses_the_password_check(self):
+        """When the attempt store is down, the password check is refused."""
         with mock.patch(
             "horilla.contrib.core.auth_limits.cache.get",
             side_effect=ConnectionError("redis down"),
@@ -233,6 +247,7 @@ class LoginLockoutTests(TestCase):
         self.assertContains(page, "Sign-in is temporarily unavailable")
 
     def test_token_login_locks_and_basic_auth_does_not_check_a_password(self):
+        """Token login locks, and basic auth does not check a password."""
         client = APIClient()
         for hop in range(4):
             failed = client.post(

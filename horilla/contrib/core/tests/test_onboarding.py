@@ -14,13 +14,17 @@ from django.test import SimpleTestCase, TestCase
 # First party imports (Horilla)
 from horilla.apps import apps
 from horilla.auth.models import User
+
+# Local imports
+from horilla.contrib.core.models import Company, Role
+from horilla.contrib.core.onboarding import (
+    CompanyOnboarding,
+    RolesOnboarding,
+    UsersOnboarding,
+)
 from horilla.core.exceptions import ImproperlyConfigured
 from horilla.registry import onboarding as registry_module
 from horilla.registry.onboarding import OnboardingSteps, get_onboarding_steps
-
-# Local imports
-from .models import Company, Role
-from .onboarding import CompanyOnboarding, RolesOnboarding, UsersOnboarding
 
 
 def _isolated_registry():
@@ -56,9 +60,13 @@ class RegistryCollectionTests(SimpleTestCase):
         with _isolated_registry():
 
             class Base(OnboardingSteps):
+                """Abstract step base class that must not be registered."""
+
                 abstract = True
 
-            class Real(Base):
+            class Real(Base):  # pylint: disable=unused-variable
+                """Concrete step that must be registered."""
+
                 key, title, url_name = "real", "Real", "core:home"
                 order = 5
 
@@ -89,7 +97,9 @@ class RegistryCollectionTests(SimpleTestCase):
         with _isolated_registry():
             for _ in range(2):
 
-                class Again(OnboardingSteps):
+                class Again(OnboardingSteps):  # pylint: disable=unused-variable
+                    """Step that reuses an existing key."""
+
                     key, title, url_name = "again", "Again", "x"
 
                     def is_done(self, company, user):
@@ -167,6 +177,8 @@ class TitleDefaultTests(SimpleTestCase):
         with _isolated_registry():
 
             class Untitled(OnboardingSteps):
+                """Step without a title."""
+
                 key, url_name, model = "untitled", "core:roles_view", Role
 
             self.assertEqual(
@@ -178,6 +190,8 @@ class TitleDefaultTests(SimpleTestCase):
         with _isolated_registry():
 
             class Titled(OnboardingSteps):
+                """Step with its own title."""
+
                 key, title, url_name, model = "titled", "Mine", "x", Role
 
             self.assertEqual(Titled().get_title(), "Mine")
@@ -204,6 +218,8 @@ class PermissionDefaultTests(SimpleTestCase):
         with _isolated_registry():
 
             class Open(OnboardingSteps):
+                """Step with no permission."""
+
                 key, title, url_name = "open", "Open", "x"
 
         self.assertIsNone(Open().get_permission())
@@ -250,6 +266,8 @@ class DefaultIsDoneTests(TestCase):
         with _isolated_registry():
 
             class NeedsTwoRoles(RolesOnboarding):
+                """Roles step that needs two roles."""
+
                 min_count = 2
 
         Role.objects.create(role_name="Sales", company=self.acme)
@@ -262,6 +280,8 @@ class DefaultIsDoneTests(TestCase):
         """A step can narrow the records that count."""
 
         class OnlyNamedX(RolesOnboarding):
+            """Abstract roles step that only counts roles named X."""
+
             abstract = True
 
             def get_queryset(self, company):

@@ -405,7 +405,10 @@ class Holiday(HorillaCoreModel):
         """
         Override save to perform validation
         """
-        self.full_clean()
+        # created_by/updated_by are filled by the base model, not by the user. Holidays
+        # added without a request (demo data, import) have none, and ``blank=False`` on
+        # those fields would otherwise block every later edit.
+        self.full_clean(exclude=["created_by", "updated_by"])
         super().save(*args, **kwargs)
         if not self.all_users:
             # Business hours only take holidays for all users, so a holiday that was

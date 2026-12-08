@@ -17,7 +17,7 @@ from horilla.apps import apps
 class CampaignDemoDataTests(SimpleTestCase):
     """The demo data loads campaigns evenly for the two demo companies, 20 by default."""
 
-    FIXTURE = Path(__file__).resolve().parent / "load_data" / "campaign.json"
+    FIXTURE = Path(__file__).resolve().parent.parent / "load_data" / "campaign.json"
 
     @classmethod
     def rows(cls):

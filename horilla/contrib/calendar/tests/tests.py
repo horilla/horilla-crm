@@ -20,21 +20,21 @@ from login_history.models import post_login, post_logout
 # First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.activity.models import Activity
-from horilla.contrib.core.models import Company, Holiday, HorillaContentType, Role
-from horilla.db import connection
-from horilla.registry.feature import FEATURE_REGISTRY
-from horilla.urls import reverse
-from horilla.utils import timezone
 
 # Local imports
-from . import views
-from .forms import CustomCalendarForm
-from .models import (
+from horilla.contrib.calendar import views
+from horilla.contrib.calendar.forms import CustomCalendarForm
+from horilla.contrib.calendar.models import (
     CustomCalendar,
     CustomCalendarCondition,
     UserAvailability,
     UserCalendarPreference,
 )
+from horilla.contrib.core.models import Company, Holiday, HorillaContentType, Role
+from horilla.db import connection
+from horilla.registry.feature import FEATURE_REGISTRY
+from horilla.urls import reverse
+from horilla.utils import timezone
 
 
 class CalendarEventsTestBase(TestCase):

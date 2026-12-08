@@ -543,11 +543,11 @@ class ForecastTargetFormRenderTests(HierarchyFixture):
         html = response.content.decode()
         self.assertIn("single-form-save-spinner", html)
         self.assertIn('id="condition-fields-container"', html)
-        # One choice decides what the target is for; the switches stay as hidden state
-        self.assertIn("Set Target For", html)
-        for label in ("User", "Role", "Role Hierarchy"):
-            self.assertIn(f">{label}</option>", html)
-        self.assertNotIn("Role-Based Assignment", html)
+        self.assertIn("Role-Based Assignment", html)
+        self.assertIn("Same Period for All", html)
+        self.assertIn("Same Target for All", html)
+        # Switches use the generic form's segmented Yes/No control
+        self.assertEqual(html.count('class="flex flex-col w-full" data-bool-field'), 4)
         self.assertNotIn("peer-checked:bg-primary-600", html)
 
     def test_form_is_posted_back_to_itself(self):
@@ -1186,10 +1186,11 @@ class IncludeRolesBelowTests(HierarchyFixture):
         ).content.decode()
         self.assertIn(f'name="share_role_{self.head.role_id}"', below)
         self.assertIn("Split By Role", below)
+        self.assertIn("Include Roles Below", below)
         plain = self.client.post(url, base, HTTP_HX_REQUEST="true").content.decode()
         self.assertIn(f'name="share_{self.head.pk}"', plain)
         self.assertNotIn("share_role_", plain)
-        self.assertNotIn("Split By Role", plain)
+        self.assertIn("Include Roles Below", plain)  # the switch is offered either way
 
     def test_individual_user_shares_are_saved_as_entered(self):
         """Different amounts per user: the two reps need not get the same."""
@@ -2109,6 +2110,49 @@ class ForecastDashboardCardsTests(HierarchyFixture):
         # The open deal (50% probability) is Best Case; there is no Commit deal.
         self.assertEqual(titles["Best Case Deals"], 1)
         self.assertEqual(titles["Commit Deals"], 0)
+
+    def test_kpi_links_filter_only_by_what_the_card_counts(self):
+        from urllib.parse import parse_qs, urlparse
+
+        urls = {
+            kpi["title"]: kpi["url"] for kpi in self._generator().generate_kpi_data()
+        }
+
+        def rows(title):
+            params = parse_qs(urlparse(urls[title]).query)
+            return list(zip(params["field"], params["operator"]))
+
+        # a day is the "today" operator, not a range, and a forecast category only
+        # exists on open deals, so neither has a stage filter
+        self.assertEqual(
+            rows("Tasks Today"), [("activity_type", "exact"), ("due_datetime", "today")]
+        )
+        self.assertEqual(
+            rows("Meetings Today"),
+            [("activity_type", "exact"), ("start_datetime", "today")],
+        )
+        self.assertEqual(
+            rows("Events Today"),
+            [("activity_type", "exact"), ("start_datetime", "today")],
+        )
+        self.assertEqual(
+            rows("Best Case Deals"),
+            [("forecast_category", "exact"), ("close_date", "between")],
+        )
+
+    def test_my_task_kpis_link_to_the_models_owner_fields(self):
+        from urllib.parse import parse_qs, urlparse
+
+        from horilla.contrib.activity.models import Activity
+
+        kpis = {
+            kpi["title"]: kpi
+            for kpi in self._generator(self.superuser, "my").generate_kpi_data()
+        }
+        for title in ("Overdue Tasks", "Tasks Today"):
+            fields = parse_qs(urlparse(kpis[title]["url"]).query)["field"]
+            for owner_field in Activity.OWNER_FIELDS:
+                self.assertIn(owner_field, fields, title)
 
     def test_activity_kpis_include_tasks_and_events_today(self):
         titles = [kpi["title"] for kpi in self._generator().generate_kpi_data()]

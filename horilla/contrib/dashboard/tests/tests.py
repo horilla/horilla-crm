@@ -19,14 +19,17 @@ from login_history.models import post_login, post_logout
 from horilla.apps import apps
 from horilla.auth.models import User
 from horilla.contrib.core.models import Company, HorillaContentType
-from horilla.registry.onboarding import OnboardingSteps, build_onboarding
-from horilla.urls import reverse
-
-from .field_choice_helpers import filter_company_column
+from horilla.contrib.dashboard.field_choice_helpers import filter_company_column
 
 # Local imports
-from .forms import DashboardCreateForm, DashboardForm
-from .models import Dashboard, DashboardComponent, OnboardingState
+from horilla.contrib.dashboard.forms import DashboardCreateForm, DashboardForm
+from horilla.contrib.dashboard.models import (
+    Dashboard,
+    DashboardComponent,
+    OnboardingState,
+)
+from horilla.registry.onboarding import OnboardingSteps, build_onboarding
+from horilla.urls import reverse
 
 
 class _LoginSignalsDisabled(TestCase):
@@ -513,11 +516,12 @@ class DashboardComponentRequiredFieldsTests(_LoginSignalsDisabled):
         self.assertContains(response, "This field is required")
         self.assertEqual(self._count(), 0)
 
-    def test_a_condition_is_required(self):
-        """With a module but no condition, the form asks for one."""
+    def test_a_condition_is_not_required(self):
+        """With a module and no condition, the component saves and counts everything."""
         response = self._post()
-        self.assertContains(response, "At least one condition is required.")
-        self.assertEqual(self._count(), 0)
+        self.assertNotContains(response, "At least one condition is required.")
+        self.assertEqual(self._count(), 1)
+        self.assertEqual(DashboardComponent.objects.get().conditions.count(), 0)
 
     def test_a_condition_with_a_field_and_operator_is_enough(self):
         """A filled condition row lets the component save."""
@@ -643,8 +647,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         from django.contrib.auth.models import Permission
 
         from horilla.contrib.core.models import Role
-
-        from .utils import DefaultDashboardGenerator
+        from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
 
         self.company = Company.objects.create(
             name="Acme", email="acme@example.com", country="US"
@@ -673,7 +676,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         """A user who can view their own records of every home page model."""
         from django.contrib.auth.models import Permission
 
-        from .utils import DefaultDashboardGenerator
+        from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
 
         user = User.objects.create_user(
             username=username,
@@ -712,7 +715,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         )
 
     def _generator(self, user, scope):
-        from .utils import DefaultDashboardGenerator
+        from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
 
         return DefaultDashboardGenerator(user, self.company, scope=scope)
 
@@ -769,6 +772,86 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         self.assertEqual(kpi["value"], 3)
         self.assertEqual(titles, ["assigned", "owned", "shared"])
 
+    def _titles_behind(self, url, filter_class, model, label=str):
+        """Titles of the records the list opens for ``url`` (as the list filters them)."""
+        request = RequestFactory().get(url)
+        request.user = self.admin
+        listed = filter_class(
+            request.GET, queryset=model.objects.all(), request=request
+        )
+        return sorted(label(row) for row in listed.filter_queryset(model.objects.all()))
+
+    def _my_chart(self, key):
+        charts = self._generator(self.admin, "my").generate_chart_data()
+        return next(chart for chart in charts if chart["key"] == key)
+
+    def test_my_task_priority_bars_open_the_open_tasks_they_counted(self):
+        from horilla.contrib.activity.filters import ActivityFilter
+        from horilla.contrib.activity.models import Activity
+
+        for title, owner, priority in (
+            ("mine 1", self.admin, "high"),
+            ("mine 2", self.admin, "high"),
+            ("someone else's", self.manager, "high"),
+        ):
+            self._overdue_task(title, owner)
+            Activity.objects.filter(title=title).update(task_priority=priority)
+        # Done tasks are not counted, so the bar must not list them either
+        self._overdue_task("mine done", self.admin)
+        Activity.objects.filter(title="mine done").update(
+            task_priority="high", status="completed"
+        )
+
+        chart = self._my_chart("chart.open_tasks_by_priority")
+        self.assertEqual(chart["data"]["data"], [2])
+        titles = self._titles_behind(chart["data"]["urls"][0], ActivityFilter, Activity)
+        self.assertEqual(titles, ["mine 1", "mine 2"])
+
+    def test_my_win_loss_counts_only_my_closed_deals_and_its_slices_open_them(self):
+        from horilla_crm.opportunities.filters import OpportunityFilter
+        from horilla_crm.opportunities.models import Opportunity, OpportunityStage
+
+        won = OpportunityStage.objects.create(
+            name="Closed Won",
+            order=9,
+            probability=100,
+            stage_type="won",
+            company=self.company,
+        )
+        lost = OpportunityStage.objects.create(
+            name="Closed Lost",
+            order=10,
+            probability=0,
+            stage_type="lost",
+            company=self.company,
+        )
+        for name, owner, stage in (
+            ("won 1", self.admin, won),
+            ("won 2", self.admin, won),
+            ("lost 1", self.admin, lost),
+            ("their won", self.manager, won),
+        ):
+            Opportunity.objects.create(
+                name=name,
+                stage=stage,
+                amount=100,
+                close_date="2099-01-01",
+                owner=owner,
+                company=self.company,
+            )
+
+        chart = self._my_chart("chart.my_win_loss")
+        self.assertEqual(chart["data"]["data"], [2, 1])
+        self.assertIn("67%", str(chart["description"]))
+        won_urls, lost_urls = chart["data"]["urls"]
+        self.assertEqual(
+            self._titles_behind(won_urls, OpportunityFilter, Opportunity),
+            ["won 1", "won 2"],
+        )
+        self.assertEqual(
+            self._titles_behind(lost_urls, OpportunityFilter, Opportunity), ["lost 1"]
+        )
+
     def test_an_admin_dashboard_link_has_no_owner_filter(self):
         url = self._overdue_tasks_kpi(self.admin, "admin")["url"]
         self.assertNotIn("logic=", url)
@@ -777,12 +860,12 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
     # ---- who gets which dashboard ----
 
     def test_admin_gets_admin_and_my(self):
-        from .scopes import get_dashboard_scopes
+        from horilla.contrib.dashboard.scopes import get_dashboard_scopes
 
         self.assertEqual(get_dashboard_scopes(self.admin), ["admin", "my"])
 
     def test_a_user_who_can_view_all_records_is_an_admin_without_being_superuser(self):
-        from .scopes import get_dashboard_scopes
+        from horilla.contrib.dashboard.scopes import get_dashboard_scopes
 
         perm = self.Permission.objects.get(
             content_type__app_label="opportunities", codename="view_opportunity"
@@ -793,18 +876,18 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         )
 
     def test_user_with_subordinates_gets_manager_and_my(self):
-        from .scopes import get_dashboard_scopes
+        from horilla.contrib.dashboard.scopes import get_dashboard_scopes
 
         self.assertEqual(get_dashboard_scopes(self.manager), ["manager", "my"])
 
     def test_user_without_subordinates_only_gets_my(self):
-        from .scopes import get_dashboard_scopes
+        from horilla.contrib.dashboard.scopes import get_dashboard_scopes
 
         self.assertEqual(get_dashboard_scopes(self.rep), ["my"])
         self.assertEqual(get_dashboard_scopes(self.loner), ["my"])
 
     def test_labels_follow_the_horilla_hr_style(self):
-        from .scopes import SCOPE_LABELS
+        from horilla.contrib.dashboard.scopes import SCOPE_LABELS
 
         self.assertEqual(
             [str(SCOPE_LABELS[s]) for s in ("admin", "manager", "my")],
@@ -819,7 +902,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         return request
 
     def test_first_visit_lands_on_the_users_main_dashboard(self):
-        from .scopes import resolve_dashboard_scope
+        from horilla.contrib.dashboard.scopes import resolve_dashboard_scope
 
         self.assertEqual(
             resolve_dashboard_scope(self._request(self.admin)), ("admin", False)
@@ -832,7 +915,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         )
 
     def test_the_chosen_dashboard_is_remembered(self):
-        from .scopes import resolve_dashboard_scope
+        from horilla.contrib.dashboard.scopes import resolve_dashboard_scope
 
         self.assertEqual(
             resolve_dashboard_scope(self._request(self.admin, dashboard="my")),
@@ -847,7 +930,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         )
 
     def test_a_manager_cannot_open_the_admin_dashboard(self):
-        from .scopes import resolve_dashboard_scope
+        from horilla.contrib.dashboard.scopes import resolve_dashboard_scope
 
         scope, denied = resolve_dashboard_scope(
             self._request(self.manager, dashboard="admin")
@@ -855,7 +938,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         self.assertEqual((scope, denied), ("manager", True))
 
     def test_an_unknown_dashboard_is_ignored_quietly(self):
-        from .scopes import resolve_dashboard_scope
+        from horilla.contrib.dashboard.scopes import resolve_dashboard_scope
 
         self.assertEqual(
             resolve_dashboard_scope(self._request(self.rep, dashboard="nonsense")),
@@ -863,8 +946,8 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         )
 
     def test_a_remembered_dashboard_the_user_lost_access_to_is_dropped(self):
-        from .models import DefaultHomeScopePreference
-        from .scopes import resolve_dashboard_scope
+        from horilla.contrib.dashboard.models import DefaultHomeScopePreference
+        from horilla.contrib.dashboard.scopes import resolve_dashboard_scope
 
         DefaultHomeScopePreference.objects.create(user=self.rep, scope="admin")
         self.assertEqual(
@@ -970,22 +1053,74 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
             [
                 "kpi.open_deals",
                 "kpi.won_deals",
-                "kpi.new_leads",
                 "kpi.overdue_tasks",
                 "kpi.tasks_today",
+                "kpi.new_leads",
             ],
         )
-        # The approval, review and booking cards are only there with something in them
+        # The approval, review and booking cards, and the priority chart, are only
+        # there with something in them
         self.assertEqual(
             [c["key"] for c in bands["cards"]["cards"]],
             [
                 "chart.target_progress",
-                "table.todays_meetings",
-                "table.tasks_due",
+                "chart.my_win_loss",
                 "table.deals_closing",
-                "table.hot_leads",
+                "table.tasks_due",
+                "table.todays_meetings",
             ],
         )
+
+    def _with_registrations(self, registrations, user_scopes):
+        """The component keys of each ``(user, scope)`` with extra registrations added."""
+        from horilla.contrib.dashboard.utils import DefaultDashboardGenerator
+
+        DefaultDashboardGenerator.extra_models.extend(registrations)
+        try:
+            return [self._order(user, scope) for user, scope in user_scopes]
+        finally:
+            for registration in registrations:
+                DefaultDashboardGenerator.extra_models.remove(registration)
+
+    def test_a_component_is_shown_where_its_scopes_say(self):
+        """Without scopes a component is for Admin and Manager; ``SHARED_SCOPES`` adds
+        My; a registration scoped to ``["my"]`` is My only."""
+        from horilla.contrib.dashboard.utils import SHARED_SCOPES
+        from horilla_crm.opportunities.models import Opportunity
+
+        def kpi(key, **extra):
+            return lambda generator, model_info: {
+                "key": key,
+                "title": key,
+                "value": 1,
+                **extra,
+            }
+
+        admin, manager, my = self._with_registrations(
+            [
+                {
+                    "model": Opportunity,
+                    "name": "A",
+                    "kpi_func": kpi("kpi.test_shared", scopes=SHARED_SCOPES),
+                },
+                {"model": Opportunity, "name": "B", "kpi_func": kpi("kpi.test_team")},
+                {
+                    "model": Opportunity,
+                    "name": "C",
+                    "scopes": ["my"],
+                    "kpi_func": kpi("kpi.test_mine"),
+                },
+            ],
+            [(self.admin, "admin"), (self.manager, "manager"), (self.admin, "my")],
+        )
+
+        self.assertTrue({"kpi.test_shared", "kpi.test_team"} <= set(admin))
+        self.assertNotIn("kpi.test_mine", admin)
+        self.assertTrue({"kpi.test_shared", "kpi.test_team"} <= set(manager))
+        self.assertNotIn("kpi.test_mine", manager)
+        self.assertIn("kpi.test_shared", my)
+        self.assertIn("kpi.test_mine", my)
+        self.assertNotIn("kpi.test_team", my)
 
     def test_my_dashboard_has_no_stage_charts(self):
         keys = self._keys(self.admin, "my")
@@ -1058,7 +1193,10 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
             self.assertEqual(len(keys), len(set(keys)), scope)
 
     def test_saved_order_moves_cards_inside_their_card_group_only(self):
-        from .views.home import _apply_saved_order, _card_groups_layout
+        from horilla.contrib.dashboard.views.home import (
+            _apply_saved_order,
+            _card_groups_layout,
+        )
 
         card_groups = self._generator(self.admin, "admin").build_home_card_groups()
         default = _card_groups_layout(card_groups)
@@ -1068,7 +1206,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         self.assertEqual(got["kpis"], default["kpis"])
 
     def test_a_saved_order_with_unknown_keys_does_not_break_the_page(self):
-        from .views.home import _apply_saved_order
+        from horilla.contrib.dashboard.views.home import _apply_saved_order
 
         card_groups = self._generator(self.admin, "admin").build_home_card_groups()
         card_groups = _apply_saved_order(
@@ -1363,7 +1501,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         return {**default, group_id: list(reversed(default[group_id]))}, default
 
     def test_saving_a_layout_is_remembered_for_that_dashboard_only(self):
-        from .models import DefaultHomeLayoutOrder
+        from horilla.contrib.dashboard.models import DefaultHomeLayoutOrder
 
         swapped, _default = self._swap(self.admin, "my")
         result = self._save(self.admin, "my", swapped)
@@ -1397,7 +1535,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         self.assertFalse(response.context["user_has_custom_default_home_layout"])
 
     def test_saving_the_default_order_removes_the_custom_layout(self):
-        from .models import DefaultHomeLayoutOrder
+        from horilla.contrib.dashboard.models import DefaultHomeLayoutOrder
 
         swapped, default = self._swap(self.admin, "my")
         self._save(self.admin, "my", swapped)
@@ -1449,7 +1587,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         self.assertFalse(response.json()["success"])
 
     def test_nobody_can_save_a_layout_for_a_dashboard_they_cannot_open(self):
-        from .models import DefaultHomeLayoutOrder
+        from horilla.contrib.dashboard.models import DefaultHomeLayoutOrder
 
         swapped, _default = self._swap(self.admin, "admin")
         result = self._save(self.rep, "admin", swapped)
@@ -1457,7 +1595,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
         self.assertFalse(DefaultHomeLayoutOrder.objects.filter(user=self.rep).exists())
 
     def test_reset_removes_only_that_dashboards_layout(self):
-        from .models import DefaultHomeLayoutOrder
+        from horilla.contrib.dashboard.models import DefaultHomeLayoutOrder
 
         for scope in ("admin", "my"):
             swapped, _default = self._swap(self.admin, scope)
@@ -1488,10 +1626,10 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
 
         from django.apps import apps as django_apps
 
-        from .models import DefaultHomeLayoutOrder
+        from horilla.contrib.dashboard.models import DefaultHomeLayoutOrder
 
         migration = importlib.import_module(
-            "horilla.contrib.dashboard.migrations.0006_defaulthomescopepreference_and_more"
+            "horilla.contrib.dashboard.migrations.0002_home_scopes"
         )
         dashboard = Dashboard.objects.create(
             name="Sales", dashboard_owner=self.admin, company=self.company

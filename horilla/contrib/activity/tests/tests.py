@@ -120,10 +120,6 @@ class AllDayActivityDateTests(TestCase):
 
     def test_all_day_today_is_not_rejected_once_the_time_has_passed(self):
         """Only the day is checked for an all-day event, so today is allowed."""
-        from datetime import timedelta
-
-        from horilla.utils import timezone
-
         earlier_today = timezone.localtime().replace(hour=0, minute=1)
         today = Activity(
             activity_type="event", is_all_day=True, start_datetime=earlier_today
@@ -138,10 +134,7 @@ class AllDayActivityDateTests(TestCase):
 
     def test_the_forms_report_a_date_error_once(self):
         """A past start and an end before the start each give one error on the field."""
-        from datetime import timedelta
-
         from horilla.contrib.activity.forms import EventForm
-        from horilla.utils import timezone
 
         now = timezone.localtime()
         form = EventForm(
@@ -226,3 +219,76 @@ class ActivityEditDetailsDateTests(TestCase):
         self._edit(end_datetime=self._local(new_end))
         self.activity.refresh_from_db()
         self.assertEqual(self._local(self.activity.end_datetime), self._local(new_end))
+
+
+class ActivityChartTabTests(TestCase):
+    """Each tab of the activity page's chart view charts only that tab's activity type."""
+
+    def setUp(self):
+        from horilla.auth.models import User
+
+        self.company = Company.objects.create(
+            name="Acme", email="acme@example.com", country="US"
+        )
+        self.user = User.objects.create_superuser(
+            username="admin",
+            email="admin@example.com",
+            password="pass",
+            company=self.company,
+        )
+        # django-login-history reads request.META['HTTP_USER_AGENT'] on login,
+        # which the test client's bare request doesn't set.
+        user_logged_in.disconnect(post_login)
+        self.addCleanup(user_logged_in.connect, post_login)
+        self.client.force_login(self.user)
+        for activity_type, status, count in [
+            ("task", "completed", 3),
+            ("task", "in_progress", 2),
+            ("meeting", "scheduled", 4),
+            ("log_call", "completed", 1),
+        ]:
+            for index in range(count):
+                Activity.objects.create(
+                    subject=f"{activity_type} {index}",
+                    activity_type=activity_type,
+                    status=status,
+                    company=self.company,
+                    owner=self.user,
+                )
+
+    def _chart(self, url_name):
+        """Return (labels, data, drill urls) of the chart a tab endpoint renders."""
+        import json
+        import re
+
+        response = self.client.get(
+            reverse(f"activity:{url_name}"), HTTP_HX_REQUEST="true"
+        )
+        self.assertEqual(response.status_code, 200)
+        match = re.search(r"var config = (\{.*?\});\n", response.content.decode(), re.S)
+        config = json.loads(match.group(1))
+        return config["labels"], config["data"], config["urls"], response
+
+    def test_each_tab_charts_only_its_own_activity_type(self):
+        """The task tab counts tasks, the meeting tab meetings, and so on."""
+        labels, data, __, __ = self._chart("global_task_chart")
+        self.assertEqual(dict(zip(labels, data)), {"Completed": 3, "In Progress": 2})
+        labels, data, __, __ = self._chart("global_meeting_chart")
+        self.assertEqual(dict(zip(labels, data)), {"Scheduled": 4})
+        labels, data, __, __ = self._chart("global_call_chart")
+        self.assertEqual(dict(zip(labels, data)), {"Completed": 1})
+
+    def test_tab_controls_do_not_clash_between_tabs(self):
+        """Each chart's dropdown ids carry its own view id, so two tabs loaded in
+        one page never share an id."""
+        __, __, __, tasks = self._chart("global_task_chart")
+        __, __, __, meetings = self._chart("global_meeting_chart")
+        self.assertContains(tasks, 'id="chartTypeSelect-globaltaskchartview"')
+        self.assertContains(meetings, 'id="chartTypeSelect-globalmeetingchartview"')
+
+    def test_page_offers_the_chart_layout(self):
+        """The activity page loads the tabbed chart for layout=chart."""
+        response = self.client.get(
+            reverse("activity:activity_view") + "?layout=chart", HTTP_HX_REQUEST="true"
+        )
+        self.assertContains(response, reverse("activity:activity_chart_tabbed_view"))

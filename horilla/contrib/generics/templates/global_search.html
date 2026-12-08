@@ -20,8 +20,8 @@
                             </p>
 
                             <!-- Loading spinner -->
-                            <div id="loading-spinner" class="htmx-indicator absolute inset-x-0 top-12 z-10 flex justify-center pointer-events-none">
-                                {% spinner %}
+                            <div id="loading-spinner" class="htmx-indicator" style="z-index: 30">
+                                {% spinner centered=True %}
                             </div>
 
                             <div id="tab-content" class="bg-white rounded-lg shadow-sm flex-1 min-h-0 flex flex-col">

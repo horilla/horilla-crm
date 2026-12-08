@@ -208,7 +208,7 @@ class CallProvidersTabContent(LoginRequiredMixin, View):
 # ── Access Control Modals ────────────────────────────────────────────────────
 
 
-# @method_decorator(htmx_required, name="dispatch")
+@method_decorator(htmx_required, name="dispatch")
 class CallAccessRolesView(LoginRequiredMixin, HorillaSingleFormView):
     """Modal: select which roles can access call integration."""
 

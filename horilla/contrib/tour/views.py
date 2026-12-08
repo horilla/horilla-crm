@@ -11,6 +11,7 @@ import json
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.shortcuts import render
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext as _
 from horilla.views.generic import View
 from horilla.web import HttpResponseBadRequest, JsonResponse
@@ -68,6 +69,7 @@ def build_panel_context(user, raw_path=""):
     }
 
 
+@method_decorator(htmx_required, name="dispatch")
 class TourPanelView(LoginRequiredMixin, View):
     """
     The panel fragment opened from the profile menu: the tours for the current page

@@ -9,6 +9,7 @@ from datetime import timedelta
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.core.exceptions import ObjectDoesNotExist
 from django.utils import timezone
 
 # First party imports (Horilla)
@@ -132,7 +133,8 @@ class HorillaNotesAttachementSectionView(DetailView):
         return render(request, self.template_name, context)
 
 
-class HorillaNotesAttachementDetailView(HorillaModalDetailView):
+@method_decorator(htmx_required, name="dispatch")
+class HorillaNotesAttachementDetailView(LoginRequiredMixin, HorillaModalDetailView):
     """Detail modal for one note or attachment, opened from the expand button."""
 
     template_name = "notes_attachments_detail.html"
@@ -265,7 +267,12 @@ class HorillaNotesAttachmentCreateView(LoginRequiredMixin, FormView):
             model_name = request.GET.get("model_name")
             object_id = request.GET.get("object_id")
 
+            if not (model_name and object_id):
+                messages.error(request, _("Invalid related object."))
+                return ScriptResponse(reload=True, msgs=True, close=True)
+
             if model_name and object_id:
+                related_model = None
                 try:
                     content_type = HorillaContentType.objects.get(
                         model=model_name.lower()
@@ -283,7 +290,8 @@ class HorillaNotesAttachmentCreateView(LoginRequiredMixin, FormView):
                         return ScriptResponse(reload=True, msgs=True, close=True)
                 except (
                     HorillaContentType.DoesNotExist,
-                    related_model.DoesNotExist,
+                    ObjectDoesNotExist,
+                    AttributeError,
                     ValueError,
                 ):
                     messages.error(request, _("Invalid related object."))

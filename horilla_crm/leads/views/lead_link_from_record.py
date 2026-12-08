@@ -44,6 +44,10 @@ class ConvertedLeadSelect2View(LoginRequiredMixin, View):
 
     def get(self, request, *args, **kwargs):
         """Return a JSON response with the converted leads matching the search term."""
+        # Select2 loads this through jQuery ajax, which sends this header; opening
+        # the URL in the browser address bar does not.
+        if request.headers.get("X-Requested-With") != "XMLHttpRequest":
+            return render(request, "405.html")
         queryset = Lead.objects.filter(is_convert=True).order_by("-pk")
         term = request.GET.get("q", "").strip()
         if term:

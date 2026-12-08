@@ -29,6 +29,7 @@ from horilla.db.models import CharField, Q, TextField
 from horilla.registry.feature import FEATURE_REGISTRY, get_feature_options
 from horilla.shortcuts import redirect, render
 from horilla.urls import reverse_lazy
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.views.generic import View
 from horilla.web import HttpResponse, safe_url
 
@@ -478,6 +479,7 @@ class GlobalSearchView(LoginRequiredMixin, View):
         return htmx_attrs
 
 
+@method_decorator(htmx_required, name="dispatch")
 class GlobalSearchSuggestView(GlobalSearchView):
     """
     Live suggestions for the header search box.

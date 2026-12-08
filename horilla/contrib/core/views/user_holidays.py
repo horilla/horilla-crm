@@ -141,6 +141,12 @@ class UserHolidayListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
+@method_decorator(
+    permission_required_or_denied(
+        ["core.view_holiday", "core.view_own_holiday"], modal=True
+    ),
+    name="dispatch",
+)
 class UserHolidayDetailView(LoginRequiredMixin, HorillaModalDetailView):
     """
     detail view of page
@@ -160,3 +166,13 @@ class UserHolidayDetailView(LoginRequiredMixin, HorillaModalDetailView):
         ("specific_users", "specific_users_enable"),
         ("is_recurring", "get_recurrence_description"),
     ]
+
+    def get_queryset(self):
+        """Only the holidays that apply to the user, as in the list the modal opens from."""
+        user = self.request.user
+        return (
+            super()
+            .get_queryset()
+            .filter(Q(all_users=True) | Q(specific_users=user))
+            .distinct()
+        )

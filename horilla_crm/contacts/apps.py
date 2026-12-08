@@ -27,6 +27,10 @@ class ContactsConfig(AppLauncher):
         "tour",
     ]
 
+    report_files = [
+        "report_data/reports.json",
+    ]
+
     demo_data = [
         {
             "files": [
@@ -35,6 +39,16 @@ class ContactsConfig(AppLauncher):
             "order": 6,
             "options": [100, 200, 500, 1000],
             "default": 200,
+        },
+        {
+            # Links each demo contact to the account it works for. Rows whose
+            # contact or account was not loaded are dropped by the loader.
+            "files": [
+                (18, "load_data/contact_account_relationship.json"),
+            ],
+            "key": "contact_account_links",
+            "order": 8,
+            "configurable": False,
         },
         {
             "files": [

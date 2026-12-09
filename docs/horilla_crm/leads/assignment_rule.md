@@ -94,7 +94,7 @@ Assignment rules run from Lead's `post_save` signal (for newly created leads onl
 
 Outside an atomic block, Django runs `on_commit` callbacks immediately, so a rule keyed on a custom field used to evaluate against an empty value on **create** (before `save_m2m`). On **edit**, the prior save's custom field row already existed, so the same rule appeared to work only on edit.
 
-`LeadFormView` and `LeadsSingleFormView` (`horilla_crm/leads/views/lead_actions.py`) decorate `form_valid` with `transaction.atomic` so the signal's `on_commit` callback is deferred until after `save_m2m()` completes — create and edit then see the same custom field values.
+`LeadFormView` and `LeadsSingleFormView` (`horilla_crm/leads/views/lead_actions.py`) decorate `form_valid` with `transaction.atomic` so the signal's `on_commit` callback is deferred until after `save_m2m()` completes — create and edit then see the same custom field values. The generic `HorillaSingleFormView` and `HorillaMultiStepFormView` also run `save()` and `save_m2m()` in one atomic block, so either layer alone keeps the callback after `save_m2m()`; `tests/test_assignment_rule_timing.py` fails when both are removed.
 
 ### "Assign using rules" on the lead create forms
 
@@ -153,8 +153,9 @@ Lead tests live in the package `horilla_crm/leads/tests/` (empty `__init__.py`; 
 | `tests/tests.py` | Web-to-lead parsing/RTL, feature registration, field requirements |
 | `tests/test_form_layouts.py` | Form-layout opt-in and Lead create/edit/duplicate (skips if app missing) |
 | `tests/test_history_rtl.py` | History tab RTL / Shamsi overlays |
-| `tests/test_assignment_rule_timing.py` | Custom-field assignment on create: `TransactionTestCase` POST that asserts owner assignment when the rule matches a custom field (uses real commits so `on_commit` runs inside the request, unlike `TestCase`) |
+| `tests/test_assignment_rule_timing.py` | Custom-field assignment on create: a POST that asserts owner assignment when the rule matches a custom field, with `on_commit` run when the server would run it (`AutocommitOnCommitMixin`) |
 | `tests/test_assignment_on_forms.py` | "Assign using rules": operator table, three-valued evaluation, pools and least-loaded pick, single-step and multi-step forms, the owner preview endpoint, saving through the views (checkbox ticked/unticked, engine, notifications, audit trail) and Form Layout |
+| `tests/support.py` | `autocommit_on_commit()` / `AutocommitOnCommitMixin`: inside a `TestCase`, an `on_commit` callback runs at once outside an atomic block, otherwise when the outermost block commits, as in autocommit. Tests that save leads use it instead of `TransactionTestCase`, which empties every table and re-runs the post-migrate seeding after each test |
 
 ```bash
 python manage.py test horilla_crm.leads.tests

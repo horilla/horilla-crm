@@ -7,7 +7,7 @@ from datetime import timedelta
 from unittest import mock
 
 # Third-party imports (Django)
-from django.test import TestCase, TransactionTestCase
+from django.test import TestCase
 
 # First party imports (Horilla)
 from horilla.apps import apps
@@ -206,7 +206,7 @@ class PoolAvailabilityTests(AssignmentFixtureMixin, TestCase):
         self.assertIsNotNone(skipped[0][1])
 
 
-class EngineAvailabilityTests(ViewFixtureMixin, TransactionTestCase):
+class EngineAvailabilityTests(ViewFixtureMixin, TestCase):
     """The post-save engine and the lead form skip people who are away."""
 
     def owner_of(self, lead):

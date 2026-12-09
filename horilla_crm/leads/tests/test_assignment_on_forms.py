@@ -9,7 +9,7 @@ from unittest import mock
 # Third-party imports (Django)
 from django.contrib.auth.signals import user_logged_in, user_logged_out
 from django.db import connection
-from django.test import RequestFactory, SimpleTestCase, TestCase, TransactionTestCase
+from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.test.utils import CaptureQueriesContext
 from login_history.models import post_login, post_logout
 
@@ -52,6 +52,7 @@ from horilla_crm.leads.models import (
     LeadAssignmentRule,
     LeadStatus,
 )
+from horilla_crm.leads.tests.support import AutocommitOnCommitMixin
 
 NOT_MATCHING = "does not satisfy any active assignment rule"
 
@@ -1098,12 +1099,15 @@ class OwnerPreviewViewTests(AssignmentFixtureMixin, TestCase):
 
 
 # ---------------------------------------------------------------------------
-# Saving through the views (needs real commits for the post-save engine)
+# Saving through the views
+#
+# The post-save engine runs from transaction.on_commit(). AutocommitOnCommitMixin
+# runs those callbacks when the server would, so these stay plain TestCases.
 # ---------------------------------------------------------------------------
 
 
-class ViewFixtureMixin(AssignmentFixtureMixin):
-    """Login handling and request helpers for the view tests."""
+class ViewFixtureMixin(AutocommitOnCommitMixin, AssignmentFixtureMixin):
+    """Login handling, request helpers and server-like on_commit for the view tests."""
 
     @classmethod
     def setUpClass(cls):
@@ -1119,6 +1123,7 @@ class ViewFixtureMixin(AssignmentFixtureMixin):
 
     def setUp(self):
         """Create the company, users, and a lead stage, and log in as the admin."""
+        super().setUp()
         self.create_fixture()
         self.client.force_login(self.admin)
 
@@ -1141,7 +1146,7 @@ class ViewFixtureMixin(AssignmentFixtureMixin):
         return Lead.all_objects.get(email=email)
 
 
-class SingleFormSaveTests(ViewFixtureMixin, TransactionTestCase):
+class SingleFormSaveTests(ViewFixtureMixin, TestCase):
     """What happens to a lead saved from the single-step form."""
 
     def test_ticked_form_keeps_the_chosen_pool_member(self):
@@ -1251,7 +1256,7 @@ class SingleFormSaveTests(ViewFixtureMixin, TransactionTestCase):
 # ---------------------------------------------------------------------------
 
 
-class AssignmentMethodSaveTests(ViewFixtureMixin, TransactionTestCase):
+class AssignmentMethodSaveTests(ViewFixtureMixin, TestCase):
     """Round robin through the engine and through the lead form."""
 
     def test_engine_gives_each_person_a_turn(self):
@@ -1291,7 +1296,7 @@ class AssignmentMethodSaveTests(ViewFixtureMixin, TransactionTestCase):
         self.assertEqual(self.saved_lead().lead_owner_id, chosen.pk)
 
 
-class WizardTests(ViewFixtureMixin, TransactionTestCase):
+class WizardTests(ViewFixtureMixin, TestCase):
     """The same option on the four-step form."""
 
     def setUp(self):
@@ -1463,7 +1468,7 @@ class WizardTests(ViewFixtureMixin, TransactionTestCase):
 # ---------------------------------------------------------------------------
 
 
-class FormLayoutTests(ViewFixtureMixin, TransactionTestCase):
+class FormLayoutTests(ViewFixtureMixin, TestCase):
     """The checkbox follows the Owner field in Custom Layout."""
 
     def setUp(self):

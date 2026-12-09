@@ -6,20 +6,24 @@ Contains form classes and helpers used across the horilla.contrib.generics app.
 
 # Standard library imports
 import logging
+import os
 import re
+import zipfile
 from html import unescape
 
 # Django imports
 # Third-party imports (Django)
 from django import forms
 from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import UploadedFile
 from django.db.models.fields import Field
 from django.utils.encoding import force_str
 from django.utils.html import strip_tags
 
 from horilla.contrib.core.models import (
+    GroupByPreference,
     HorillaAttachment,
-    KanbanGroupBy,
+    KanbanPreference,
     ListColumnVisibility,
     TimelineSpanBy,
 )
@@ -52,14 +56,17 @@ class KanbanGroupByForm(forms.ModelForm):
     class Meta:
         """Meta options for KanbanGroupByForm."""
 
-        model = KanbanGroupBy
-        fields = ["model_name", "field_name", "app_label", "view_type"]
+        model = KanbanPreference
+        fields = ["model_name", "field_name", "app_label"]
         widgets = {
             "model_name": forms.HiddenInput(),
             "app_label": forms.HiddenInput(),
-            "view_type": forms.HiddenInput(),
             "field_name": HorillaSelect(),
         }
+
+    # Not stored on the model; the shared settings template posts it back so the
+    # view knows which settings (kanban or group by) are being edited.
+    view_type = forms.CharField(required=False, widget=forms.HiddenInput())
 
     def __init__(self, *args, **kwargs):
         self.request = getattr(_thread_local, "request")
@@ -67,6 +74,7 @@ class KanbanGroupByForm(forms.ModelForm):
         include_fields = kwargs.pop("include_fields", [])
         super().__init__(*args, **kwargs)
         self.fields["field_name"].label = _("Field Name")
+        self.fields["field_name"].required = True
 
         # Try to resolve model/app from data, then initial, then instance
         model_name = (
@@ -81,7 +89,7 @@ class KanbanGroupByForm(forms.ModelForm):
         )
 
         if model_name and app_label:
-            temp_instance = KanbanGroupBy(model_name=model_name, app_label=app_label)
+            temp_instance = self._meta.model(model_name=model_name, app_label=app_label)
             user = getattr(self.request, "user", None) if self.request else None
             self.fields["field_name"].choices = temp_instance.get_model_groupby_fields(
                 exclude_fields=exclude_fields,
@@ -91,12 +99,9 @@ class KanbanGroupByForm(forms.ModelForm):
         else:
             self.fields["field_name"].choices = []
 
-        view_type = (
-            self.data.get("view_type")
-            or self.initial.get("view_type")
-            or getattr(self.instance, "view_type", "kanban")
+        self.fields["view_type"].initial = (
+            self.data.get("view_type") or self.initial.get("view_type") or "kanban"
         )
-        self.fields["view_type"].initial = view_type
 
     def clean(self):
         """Validate group-by field and add field_name errors if invalid."""
@@ -106,13 +111,11 @@ class KanbanGroupByForm(forms.ModelForm):
         field_name = cleaned_data.get("field_name")
 
         # Only validate if field_name is filled
-        view_type = cleaned_data.get("view_type") or "kanban"
         if model_name and field_name:
-            temp_instance = KanbanGroupBy(
+            temp_instance = self._meta.model(
                 model_name=model_name,
                 field_name=field_name,
                 app_label=app_label,
-                view_type=view_type,
                 user=self.request.user,
             )
             try:
@@ -121,6 +124,38 @@ class KanbanGroupByForm(forms.ModelForm):
                 self.add_error("field_name", e)
 
         return cleaned_data
+
+
+class GroupByForm(KanbanGroupByForm):
+    """Form for configuring the group-by field of the Group By list view."""
+
+    class Meta:
+        """Meta options for GroupByForm."""
+
+        model = GroupByPreference
+        fields = ["model_name", "field_name", "app_label"]
+        widgets = {
+            "model_name": forms.HiddenInput(),
+            "app_label": forms.HiddenInput(),
+            "field_name": HorillaSelect(),
+        }
+
+    # One ordered multi-select: the first field is the main group, the rest nest
+    # under it. Saved as one comma-separated value.
+    field_name = forms.MultipleChoiceField(required=True, label=_("Group By"))
+
+    def clean_field_name(self):
+        selected = self.cleaned_data.get("field_name") or []
+        # The page posts the order the fields were picked in; a select's own value
+        # order follows the option order, not the pick order.
+        order = [
+            n for n in (self.data.get("field_order") or "").split(",") if n in selected
+        ]
+        names = []
+        for name in order + list(selected):
+            if name not in names:
+                names.append(name)
+        return ",".join(names)
 
 
 class TimelineSpanByForm(forms.ModelForm):
@@ -467,6 +502,69 @@ class PhoneField(forms.MultiValueField):
         return number or code
 
 
+ATTACHMENT_MAX_SIZE = 25 * 1024 * 1024  # 25 MB
+_OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+_OOXML_FOLDERS = {"docx": "word/", "xlsx": "xl/", "pptx": "ppt/"}
+_IMAGE_FORMATS = {
+    "png": {"PNG"},
+    "jpg": {"JPEG"},
+    "jpeg": {"JPEG"},
+    "gif": {"GIF"},
+    "webp": {"WEBP"},
+}
+ATTACHMENT_ALLOWED_EXTENSIONS = {
+    "pdf",
+    "doc",
+    "docx",
+    "xls",
+    "xlsx",
+    "ppt",
+    "pptx",
+    "txt",
+    "csv",
+    "zip",
+} | set(_IMAGE_FORMATS)
+
+
+def _content_matches_extension(upload, ext):
+    """Return True when the uploaded bytes really are a file of type ``ext``."""
+    upload.seek(0)
+    head = upload.read(2048)
+    upload.seek(0)
+
+    if ext == "pdf":
+        return b"%PDF-" in head
+    if ext in ("doc", "xls", "ppt"):
+        return head.startswith(_OLE_MAGIC)
+    if ext == "zip":
+        return zipfile.is_zipfile(upload)
+    if ext in _OOXML_FOLDERS:
+        try:
+            with zipfile.ZipFile(upload) as archive:
+                names = archive.namelist()
+        except zipfile.BadZipFile:
+            return False
+        finally:
+            upload.seek(0)
+        return "[Content_Types].xml" in names and any(
+            name.startswith(_OOXML_FOLDERS[ext]) for name in names
+        )
+    if ext in _IMAGE_FORMATS:
+        try:
+            from PIL import Image
+
+            with Image.open(upload) as image:
+                image.verify()
+                return image.format in _IMAGE_FORMATS[ext]
+        except Exception:
+            return False
+        finally:
+            upload.seek(0)
+    if ext in ("txt", "csv"):
+        return b"\x00" not in head
+    return False
+
+
 class HorillaAttachmentForm(forms.ModelForm):
     """Form for creating and editing attachments with title, file, and description."""
 
@@ -559,6 +657,32 @@ class HorillaAttachmentForm(forms.ModelForm):
             if not self.instance.pk:
                 file_attrs["id"] = "composerFile"
             self.fields["file"].widget = forms.FileInput(attrs=file_attrs)
+
+    def clean_file(self):
+        """Reject uploads that are too big, of a disallowed type, or not what their extension claims."""
+        upload = self.cleaned_data.get("file")
+        # Only a fresh upload is checked; False (clear) and the stored
+        # FieldFile of an unchanged entry are not UploadedFile instances.
+        if not isinstance(upload, UploadedFile):
+            return upload
+
+        if upload.size > ATTACHMENT_MAX_SIZE:
+            raise ValidationError(
+                _("File is too large. Maximum size is %(mb)s MB."),
+                code="file_too_large",
+                params={"mb": ATTACHMENT_MAX_SIZE // (1024 * 1024)},
+            )
+        ext = os.path.splitext(upload.name)[1].lstrip(".").lower()
+        if ext not in ATTACHMENT_ALLOWED_EXTENSIONS:
+            raise ValidationError(
+                _("This file type is not allowed."), code="file_type_not_allowed"
+            )
+        if not _content_matches_extension(upload, ext):
+            raise ValidationError(
+                _("The file content does not match its extension."),
+                code="file_content_mismatch",
+            )
+        return upload
 
     def clean(self):
         """In the inline composer, build the title from the note or file when left blank."""

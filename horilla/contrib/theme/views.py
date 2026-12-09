@@ -12,7 +12,7 @@ from horilla.shortcuts import get_object_or_404
 from horilla.utils.decorators import method_decorator, permission_required_or_denied
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import TemplateView, View
-from horilla.web import HttpResponse, ScriptResponse
+from horilla.web import Http404, HttpResponse, ScriptResponse
 
 # Local imports
 from .models import CompanyTheme, HorillaColorTheme
@@ -74,6 +74,12 @@ class ChangeThemeView(LoginRequiredMixin, View):
         if not theme_id:
             return self._error_response(request, _("Theme ID is required"), 400)
 
+        # Only a plain integer that fits the id column can match a theme.
+        if not (
+            theme_id.isascii() and theme_id.isdigit() and int(theme_id) <= 2**63 - 1
+        ):
+            return self._error_response(request, _("Invalid theme ID"), 400)
+
         active_company = get_active_company(request)
         if not active_company:
             return self._error_response(request, _("No active company found"), 400)
@@ -92,6 +98,8 @@ class ChangeThemeView(LoginRequiredMixin, View):
 
             return self._render_themes(request, theme)
 
+        except Http404:
+            return self._error_response(request, _("Theme not found"), 404)
         except Exception as e:
             return self._error_response(
                 request,
@@ -148,7 +156,7 @@ class ChangeThemeView(LoginRequiredMixin, View):
     def _error_response(self, request, message, status):
         """Generate an error response with appropriate message and status."""
         messages.error(request, message)
-        return ScriptResponse(reload=True)
+        return ScriptResponse(reload=True, msgs=True)
 
 
 # Permission note: "Set as Default" used to need ``theme.add_horillacolortheme``.
@@ -173,6 +181,12 @@ class SetDefaultThemeView(LoginRequiredMixin, View):
         if not theme_id:
             return self._error_response(request, _("Theme ID is required"), 400)
 
+        # Only a plain integer that fits the id column can match a theme.
+        if not (
+            theme_id.isascii() and theme_id.isdigit() and int(theme_id) <= 2**63 - 1
+        ):
+            return self._error_response(request, _("Invalid theme ID"), 400)
+
         active_company = get_active_company(request)
         if not active_company:
             return self._error_response(request, _("No active company found"), 400)
@@ -196,6 +210,8 @@ class SetDefaultThemeView(LoginRequiredMixin, View):
 
             return self._render_themes(request)
 
+        except Http404:
+            return self._error_response(request, _("Theme not found"), 404)
         except Exception as e:
             return self._error_response(
                 request,
@@ -238,4 +254,6 @@ class SetDefaultThemeView(LoginRequiredMixin, View):
     def _error_response(self, request, message, status):
         """Generate an error response with appropriate message and status."""
         messages.error(request, message)
-        return self._render_themes(request, status=status)
+        # HTMX does not swap 4xx responses, so reload the content and the
+        # messages area instead of returning the cards with an error status.
+        return ScriptResponse(reload=True, msgs=True)

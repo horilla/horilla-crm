@@ -155,15 +155,22 @@ class GetFieldValueWidgetView(LoginRequiredMixin, View):
                     break
                 except LookupError:
                     continue
-            if not target_model or not field_name:
+            if not target_model:
                 return ""
 
-            try:
-                model_field = resolve_field_path(target_model, field_name)
-            except Exception:
+            if not field_name:
+                # No field chosen yet (e.g. the module just changed): generic operators.
                 model_field = None
+                field_type = "other"
+            else:
+                try:
+                    model_field = resolve_field_path(target_model, field_name)
+                except Exception:
+                    model_field = None
 
-            if model_field is not None:
+            if not field_name:
+                pass
+            elif model_field is not None:
                 field_type = self._get_field_type_for_condition(model_field)
             else:
                 # Not a real model field (e.g. a synthetic "cf_<id>" custom field) —
@@ -641,6 +648,27 @@ class GetFieldValueWidgetView(LoginRequiredMixin, View):
         )
 
 
+def append_condition_row_reset(response, row_id, model_name, condition_model_str):
+    """Append OOB HTML to a field-choices response that clears the row's operator and value.
+
+    Every view that swaps a condition row's Field select after the module changes must
+    call this, otherwise the old operator/value stay next to an empty field.
+    """
+    widget_view = GetFieldValueWidgetView()
+    value_html = format_html(
+        '<div id="id_value_{}_container" hx-swap-oob="innerHTML">{}</div>',
+        row_id,
+        widget_view._render_text_input(row_id, ""),
+    )
+    operator_html = widget_view._get_operator_oob_html(
+        row_id, "", model_name, condition_model_str, ""
+    )
+    response.content += (
+        force_str(value_html) + force_str(operator_html or "")
+    ).encode()
+    return response
+
+
 @method_decorator(htmx_required, name="dispatch")
 class GetModelFieldChoicesView(LoginRequiredMixin, View):
     """
@@ -774,7 +802,7 @@ class GetModelFieldChoicesView(LoginRequiredMixin, View):
         htmx_context = self._build_htmx_context(
             row_id, field_name, condition_model_str, model_name
         )
-        return render(
+        response = render(
             request,
             "partials/field_select_empty.html",
             {
@@ -783,6 +811,12 @@ class GetModelFieldChoicesView(LoginRequiredMixin, View):
                 "field_choices": field_choices,
                 **htmx_context,
             },
+        )
+        # The module changed, so the old field is gone: reset this row's operator and
+        # value too, otherwise they stay behind next to an empty field (and the new
+        # select's on-load request would send them back).
+        return append_condition_row_reset(
+            response, row_id, model_name, condition_model_str
         )
 
     def _build_htmx_context(

@@ -1032,6 +1032,11 @@ def clean_condition_fields(form, cleaned_data):
                 field_val = form.data.get(f"field_{row_id}", "").strip()
                 operator_val = form.data.get(f"operator_{row_id}", "").strip()
                 value_val = form.data.get(f"value_{row_id}", "").strip()
+                if operator_val == "between" and not value_val:
+                    value_val = (
+                        form.data.get(f"value_start_{row_id}", "").strip()
+                        or form.data.get(f"value_end_{row_id}", "").strip()
+                    )
                 if (
                     field_val
                     and operator_val
@@ -1049,6 +1054,11 @@ def clean_condition_fields(form, cleaned_data):
                 if field_val:
                     operator_val = form.data.get(op_key, "").strip()
                     value_val = form.data.get(val_key, "").strip()
+                    if operator_val == "between" and not value_val:
+                        value_val = (
+                            form.data.get("value_start_0", "").strip()
+                            or form.data.get("value_end_0", "").strip()
+                        )
                     if (
                         operator_val
                         and operator_val not in _NO_VALUE_OPERATORS

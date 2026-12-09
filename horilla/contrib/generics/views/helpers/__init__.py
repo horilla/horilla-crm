@@ -9,14 +9,14 @@ from horilla.contrib.generics.views.helpers.condition_widget import (
     RemoveConditionRowView,
     GetFieldValueWidgetView,
     GetModelFieldChoicesView,
+    append_condition_row_reset,
 )
 from horilla.contrib.generics.views.helpers.detail_field import (
     _ensure_json_serializable,
     get_detail_field_defaults_no_request,
     _get_detail_field_defaults,
     DetailFieldSelectorView,
-    ResetDetailFieldsView,
-    SaveDetailFieldsView,
+    KanbanCardFieldSelectorView,
     SplitColumnSelectorView,
 )
 from horilla.contrib.generics.views.helpers.edit_field import (
@@ -29,6 +29,7 @@ from horilla.contrib.generics.views.helpers.filter_list import (
     DeleteSavedListView,
 )
 from horilla.contrib.generics.views.helpers.kanban_groupby import (
+    GroupByPreferenceSaveView,
     HorillaKanbanGroupByView,
     KanbanLoadMoreView,
     GroupByLoadMoreView,
@@ -42,7 +43,6 @@ from horilla.contrib.generics.views.helpers.timeline_settings import (
 from horilla.contrib.generics.views.helpers.list_column import (
     get_default_columns_from_view,
     ListColumnSelectFormView,
-    ResetColumnToDefaultView,
 )
 from horilla.contrib.generics.views.helpers.select2 import (
     _is_allowed_import_module_path,
@@ -68,13 +68,13 @@ __all__ = [
     "RemoveConditionRowView",
     "GetFieldValueWidgetView",
     "GetModelFieldChoicesView",
+    "append_condition_row_reset",
     # Detail Fields
     "_ensure_json_serializable",
     "get_detail_field_defaults_no_request",
     "_get_detail_field_defaults",
     "DetailFieldSelectorView",
-    "ResetDetailFieldsView",
-    "SaveDetailFieldsView",
+    "KanbanCardFieldSelectorView",
     "SplitColumnSelectorView",
     # Edit Fields
     "EditAllFieldsView",
@@ -84,6 +84,7 @@ __all__ = [
     "PinView",
     "DeleteSavedListView",
     # Kanban Group-By
+    "GroupByPreferenceSaveView",
     "HorillaKanbanGroupByView",
     "KanbanLoadMoreView",
     "GroupByLoadMoreView",
@@ -95,7 +96,6 @@ __all__ = [
     # List Column
     "get_default_columns_from_view",
     "ListColumnSelectFormView",
-    "ResetColumnToDefaultView",
     # Select2
     "_is_allowed_import_module_path",
     "HorillaSelect2DataView",

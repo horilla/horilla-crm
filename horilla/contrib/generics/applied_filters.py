@@ -41,7 +41,7 @@ FILTER_COLORS = (
 # Colour for the search row, which has no field of its own
 SEARCH_COLOR = "#6B7280"
 
-_FOREIGN_KEY_TYPES = ("ForeignKey", "OneToOneField")
+_FOREIGN_KEY_TYPES = ("ForeignKey", "OneToOneField", "ManyToManyField")
 _BOOLEAN_TYPES = ("BooleanField", "NullBooleanField")
 _DATE_TYPES = ("DateField", "DateTimeField")
 
@@ -74,7 +74,7 @@ def _field_type(field):
     if field.choices:
         return "choice"
     field_class_name = field.__class__.__name__
-    if field_class_name == "ForeignKey":
+    if field_class_name in ("ForeignKey", "ManyToManyField"):
         return "foreignkey"
     return FIELD_TYPE_MAP.get(field_class_name, "other")
 

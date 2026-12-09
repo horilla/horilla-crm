@@ -23,6 +23,7 @@ from horilla.contrib.generics.views import (
     HorillaSingleFormView,
     HorillaView,
 )
+from horilla.contrib.generics.views.helpers import append_condition_row_reset
 from horilla.contrib.mail.models import HorillaMailConfiguration, HorillaMailTemplate
 from horilla.contrib.notifications.models import NotificationTemplate
 from horilla.contrib.utils.middlewares import get_active_company
@@ -102,11 +103,9 @@ class HorillaAutomationNavbar(LoginRequiredMixin, HorillaNavView):
 
     @cached_property
     def actions(self):
-        """Add Column to List (from the generic navbar) plus Load Automation"""
+        """List Fields (from the generic navbar) plus Load Automation"""
         actions = [
-            action
-            for action in super().actions
-            if action["action"] == _("Add Column to List")
+            action for action in super().actions if action["action"] == _("List Fields")
         ]
         if self.request.user.has_perm("automations.add_horillaautomation"):
             actions.append(
@@ -417,7 +416,7 @@ class AutomationFieldChoicesView(LoginRequiredMixin, View):
             }
         )
 
-        return render(
+        response = render(
             request,
             "partials/automation_field_select_response.html",
             {
@@ -428,6 +427,9 @@ class AutomationFieldChoicesView(LoginRequiredMixin, View):
                 "hx_vals_json": hx_vals_json,
                 "field_choices": field_choices,
             },
+        )
+        return append_condition_row_reset(
+            response, row_id, model_name, condition_model_str
         )
 
 

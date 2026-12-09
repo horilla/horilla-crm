@@ -439,6 +439,28 @@ class HorillaListFilterFieldsMixin:
             model_fields.append(field_dict)
 
         if not for_export:
+            # Many-to-many fields are not in ``_meta.fields``. They filter like a
+            # ForeignKey (pick one or more records), so a list can be narrowed by
+            # e.g. an activity's assigned users or participants.
+            for field in self.model._meta.many_to_many:
+                if field.name in exclude_from_export or field.name in exclude_fields:
+                    continue
+                related_model = field.related_model
+                model_fields.append(
+                    {
+                        "name": field.name,
+                        "type": "foreignkey",
+                        "verbose_name": field.verbose_name,
+                        "choices": [],
+                        "operators": (
+                            filterset_class.get_operators_for_field("foreignkey")
+                            if has_filterset
+                            else []
+                        ),
+                        "model": related_model.__name__,
+                        "app_label": related_model._meta.app_label,
+                    }
+                )
             model_fields.extend(
                 self._get_related_model_fields(exclude_fields, has_filterset)
             )

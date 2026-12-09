@@ -21,7 +21,6 @@ from horilla.contrib.reports.views.default_reports import (
 from horilla.contrib.reports.views.export_views import ReportExportView
 from horilla.contrib.reports.views.report_crud import (
     ChangeChartTypeView,
-    ChangeChartFieldView,
     CreateReportView,
     UpdateReportView,
     MoveReportView,
@@ -30,22 +29,19 @@ from horilla.contrib.reports.views.report_crud import (
     ReportUpdateView,
     DiscardReportChangesView,
     SaveReportChangesView,
-    CloseReportPanelView,
 )
 from horilla.contrib.reports.views.report_detail import ReportDetailView
 from horilla.contrib.reports.views.report_filter_detail import ReportDetailFilteredView
 from horilla.contrib.reports.views.report_preview import (
     ToggleAggregateView,
     UpdateAggregateFunctionView,
+    UpdateTopLimitView,
     AddColumnView,
     RemoveColumnView,
     AddFilterFieldView,
-    UpdateFilterOperatorView,
-    UpdateFilterValueView,
     ApplyFiltersView,
     ReportFilterRowBodyView,
     ReportFilterRowView,
-    UpdateFilterLogicView,
     RemoveFilterView,
     ToggleRowGroupView,
     RemoveRowGroupView,
@@ -75,7 +71,6 @@ __all__ = [
     "ReportExportView",
     # report_crud
     "ChangeChartTypeView",
-    "ChangeChartFieldView",
     "CreateReportView",
     "UpdateReportView",
     "MoveReportView",
@@ -84,7 +79,6 @@ __all__ = [
     "ReportUpdateView",
     "DiscardReportChangesView",
     "SaveReportChangesView",
-    "CloseReportPanelView",
     # report_detail
     "ReportDetailView",
     # report_filter_detail
@@ -92,15 +86,13 @@ __all__ = [
     # report_preview
     "ToggleAggregateView",
     "UpdateAggregateFunctionView",
+    "UpdateTopLimitView",
     "AddColumnView",
     "RemoveColumnView",
     "AddFilterFieldView",
-    "UpdateFilterOperatorView",
-    "UpdateFilterValueView",
     "ApplyFiltersView",
     "ReportFilterRowBodyView",
     "ReportFilterRowView",
-    "UpdateFilterLogicView",
     "RemoveFilterView",
     "ToggleRowGroupView",
     "RemoveRowGroupView",

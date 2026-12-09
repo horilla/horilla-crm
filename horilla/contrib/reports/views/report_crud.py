@@ -14,7 +14,7 @@ from horilla.auth.mixins import LoginRequiredMixin, login_redirect
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.generics.views import HorillaSingleFormView
-from horilla.shortcuts import get_object_or_404, redirect, render
+from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import (
     htmx_required,
@@ -189,6 +189,15 @@ class ChangeChartTypeView(LoginRequiredMixin, HorillaSingleFormView):
                 widget=HorillaSelect(attrs={"class": "w-full p-2 border rounded"}),
             )
 
+            # Not a model field: joined with the first measure into
+            # chart_value_field ("sum__budget,sum__cost") on save.
+            chart_value_field_2 = forms.ChoiceField(
+                choices=numeric_choices,
+                label=_("Second Y-axis (compare with)"),
+                required=False,
+                widget=HorillaSelect(attrs={"class": "w-full p-2 border rounded"}),
+            )
+
             class Meta:
                 """Meta class to specify model and fields for the form."""
 
@@ -252,6 +261,11 @@ class ChangeChartTypeView(LoginRequiredMixin, HorillaSingleFormView):
             initial["chart_field_stacked"] = report.chart_field_stacked or ""
             initial["chart_value_field"] = report.chart_value_field or ""
 
+        # A second measure lives after a comma in chart_value_field
+        first, _sep, second = (initial.get("chart_value_field") or "").partition(",")
+        initial["chart_value_field"] = first.strip()
+        initial["chart_value_field_2"] = second.split(",")[0].strip()
+
         # HTMX re-render: keep the user’s current selection (e.g. chart type change)
         if self.request.method == "GET":
             for key in (
@@ -259,6 +273,7 @@ class ChangeChartTypeView(LoginRequiredMixin, HorillaSingleFormView):
                 "chart_field",
                 "chart_field_stacked",
                 "chart_value_field",
+                "chart_value_field_2",
             ):
                 val = self.request.GET.get(key)
                 if val is not None:
@@ -271,6 +286,10 @@ class ChangeChartTypeView(LoginRequiredMixin, HorillaSingleFormView):
         chart_field_value = form.cleaned_data.get("chart_field")
         chart_field_stacked_value = form.cleaned_data.get("chart_field_stacked")
         chart_value_field_value = form.cleaned_data.get("chart_value_field")
+        second_value = form.cleaned_data.get("chart_value_field_2")
+        if chart_value_field_value and second_value:
+            if second_value != chart_value_field_value:
+                chart_value_field_value = f"{chart_value_field_value},{second_value}"
 
         session_key = f"report_preview_{report.pk}"
         preview_data = self.request.session.get(session_key, {})
@@ -305,31 +324,6 @@ class ChangeChartTypeView(LoginRequiredMixin, HorillaSingleFormView):
         if pk:
             return reverse_lazy("reports:change_chart_type", kwargs={"pk": pk})
         return None
-
-
-@method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(["reports.view_report", "reports.view_own_report"]),
-    name="dispatch",
-)
-class ChangeChartFieldView(LoginRequiredMixin, HorillaSingleFormView):
-    """
-    Deprecated in favour of ChangeChartTypeView (kept for backward compatibility
-    but not used in the UI). Submits immediately to reload the report.
-    """
-
-    model = Report
-    fields = ["chart_type", "chart_field", "chart_field_stacked"]
-    modal_height = False
-    full_width_fields = ["chart_type", "chart_field", "chart_field_stacked"]
-
-    def form_valid(self, form):
-        report = get_object_or_404(Report, pk=self.kwargs["pk"])
-        for field in ["chart_type", "chart_field", "chart_field_stacked"]:
-            if field in form.cleaned_data:
-                setattr(report, field, form.cleaned_data[field])
-        report.save(update_fields=["chart_type", "chart_field", "chart_field_stacked"])
-        return ScriptResponse(reload=True, close=True)
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -662,7 +656,7 @@ class ReportUpdateView(DetailView):
         available_fields.extend(detail_virtual_fields(model_class))
 
         # Grouping/Filter tabs may also pick one level of related-field
-        # paths (e.g. "stage__stage_type"); Columns tab stays direct-only.
+        # paths (e.g. "relation__field"); Columns tab stays direct-only.
         available_grouping_fields = [
             {
                 "name": info["name"],
@@ -767,20 +761,3 @@ class SaveReportChangesView(LoginRequiredMixin, View):
 
         # Render the report_detail.html template with the full context
         return render(request, "report_detail.html", context)
-
-
-@method_decorator(
-    permission_required_or_denied(["reports.view_report", "reports.view_own_report"]),
-    name="dispatch",
-)
-class CloseReportPanelView(LoginRequiredMixin, View):
-    """View for closing the report configuration panel and returning to detail view."""
-
-    def get(self, request, pk):
-        """Close the report panel and redirect to detail view"""
-        # Clear any session data if needed
-        session_key = f"report_preview_{pk}"
-        if session_key in request.session:
-            pass
-
-        return redirect("reports:report_detail", pk=pk)

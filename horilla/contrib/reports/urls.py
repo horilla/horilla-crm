@@ -90,6 +90,11 @@ urlpatterns = [
         name="update_aggregate_function",
     ),
     path(
+        "update-top-limit/<int:pk>/",
+        views.UpdateTopLimitView.as_view(),
+        name="update_top_limit",
+    ),
+    path(
         "remove-aggregate-column/<int:pk>/",
         views.RemoveAggregateColumnView.as_view(),
         name="remove_aggregate_column",
@@ -99,16 +104,6 @@ urlpatterns = [
         "add-filter-field/<int:pk>/",
         views.AddFilterFieldView.as_view(),
         name="add_filter_field",
-    ),
-    path(
-        "update-filter-operator/<int:pk>/",
-        views.UpdateFilterOperatorView.as_view(),
-        name="update_filter_operator",
-    ),
-    path(
-        "update-filter-value/<int:pk>/",
-        views.UpdateFilterValueView.as_view(),
-        name="update_filter_value",
     ),
     path(
         "apply-filters/<int:pk>/",
@@ -131,16 +126,6 @@ urlpatterns = [
         name="remove_filter",
     ),
     path(
-        "update-filter-logic/<int:pk>/",
-        views.UpdateFilterLogicView.as_view(),
-        name="update_filter_logic",
-    ),
-    path(
-        "close-panel/<int:pk>/",
-        views.CloseReportPanelView.as_view(),
-        name="close_report_panel",
-    ),
-    path(
         "search-fields/<int:pk>/",
         views.SearchAvailableFieldsView.as_view(),
         name="search_available_fields",
@@ -149,11 +134,6 @@ urlpatterns = [
         "change-chart-type/<int:pk>/",
         views.ChangeChartTypeView.as_view(),
         name="change_chart_type",
-    ),
-    path(
-        "change-chart-field/<int:pk>/",
-        views.ChangeChartFieldView.as_view(),
-        name="change_chart_field",
     ),
     path("create-report/", views.CreateReportView.as_view(), name="create_report"),
     path(

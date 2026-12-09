@@ -1,5 +1,8 @@
-<label for="id_grouping_field" class="text-xs font-semibold text-color-600">{% trans "Grouping Field" %}</label>
-<select name="grouping_field" id="id_grouping_field" class="js-example-basic-single headselect" data-placeholder="{% trans "Select Grouping Field" %}">
+<div class="flex justify-between items-center mb-1">
+    <label for="id_grouping_field" class="text-xs font-semibold text-color-600 flex-1 min-w-0">{{ label|default:_("Grouping Field") }}</label>
+    {% include "partials/help_icon.html" with text=help_text %}
+</div>
+<select name="grouping_field" id="id_grouping_field" class="js-example-basic-single headselect" data-placeholder="{% trans "Select" %} {{ label|default:"Grouping Field" }}">
     {% for value, label in field_choices %}
         <option value="{{ value }}"{% if not value %} data-hide-in-list{% endif %} {% if current_grouping and value == current_grouping %}selected{% endif %}>
             {{ label }}

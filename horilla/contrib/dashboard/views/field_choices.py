@@ -27,13 +27,23 @@ from horilla.web import HttpResponse
 from ..field_choice_helpers import (
     add_current_metric_choice,
     filter_company_column,
+    get_column_choices,
     get_displayable_field_choices,
+    get_extra_condition_field_choices,
+    get_extra_grouping_choices,
     get_metric_choices,
+    get_sort_choices,
 )
+from ..forms import SORT_BY_HELP, DashboardCreateForm
 from ..model_lookup import resolve_model_from_module
 from ..utils import DASHBOARD_COMPONENT_FORM_PERMS
 
 logger = logging.getLogger(__name__)
+
+
+def _help_text(field_name):
+    """The hint the component form shows beside ``field_name``."""
+    return DashboardCreateForm.Meta.help_texts[field_name]
 
 
 class ExtraFieldChoicesView(View):
@@ -132,6 +142,11 @@ class ModuleFieldChoicesView(ExtraFieldChoicesView):
             if path not in default_exclude
         )
         model_fields.extend(
+            get_extra_condition_field_choices(
+                model, {name for name, _label in model_fields} | default_exclude
+            )
+        )
+        model_fields.extend(
             (name, force_str(label))
             for name, label in self.get_extra_choices(model, "condition")
             if name not in default_exclude
@@ -179,17 +194,19 @@ class ColumnFieldChoicesView(ExtraFieldChoicesView):
             )
 
         column_fields = filter_company_column(
-            self.get_displayable_choices(model, "detail"),
+            get_column_choices(model)
+            + [
+                (name, force_str(label))
+                for name, label in self.get_extra_choices(model, "detail")
+            ],
             request,
             request.GET.getlist("columns"),
         )
 
-        field_choices = [("", "Add Columns")] + column_fields
-
         return render(
             request,
             "partials/column_field_select.html",
-            {"field_choices": field_choices},
+            {"field_choices": column_fields, "help_text": _help_text("columns")},
         )
 
 
@@ -215,9 +232,18 @@ class GroupingFieldChoicesView(ExtraFieldChoicesView):
                 "partials/grouping_field_select_empty.html",
             )
 
-        grouping_fields = self.get_displayable_choices(model, "grouping")
+        # A table has no grouping: the field holds the order its rows come in
+        is_table = request.GET.get("component_type") == "table_data"
+        if is_table:
+            grouping_fields = get_sort_choices(model)
+            label = force_str(_("Sort By"))
+        else:
+            grouping_fields = self.get_displayable_choices(model, "grouping")
+            grouping_fields += get_extra_grouping_choices(model)
+            label = force_str(_("Grouping Field"))
 
-        field_choices = [("", force_str(_("Select Grouping Field")))] + grouping_fields
+        field_choices = [("", force_str(_("Select %(label)s") % {"label": label}))]
+        field_choices += grouping_fields
 
         return render(
             request,
@@ -225,6 +251,10 @@ class GroupingFieldChoicesView(ExtraFieldChoicesView):
             {
                 "field_choices": field_choices,
                 "current_grouping": current_grouping,
+                "label": label,
+                "help_text": (
+                    SORT_BY_HELP if is_table else _help_text("grouping_field")
+                ),
             },
         )
 
@@ -263,6 +293,7 @@ class SecondaryGroupingFieldChoicesView(ExtraFieldChoicesView):
             {
                 "field_choices": field_choices,
                 "current_secondary": current_secondary,
+                "help_text": _help_text("secondary_grouping"),
             },
         )
 
@@ -298,6 +329,7 @@ class MetricFieldChoicesView(ExtraFieldChoicesView):
             {
                 "field_choices": metric_choices,
                 "current_metric": current_metric or "count",
+                "help_text": _help_text("metric_type"),
             },
         )
 
@@ -316,24 +348,13 @@ class YAxisMetricFieldChoicesView(ExtraFieldChoicesView):
     def get(self, request, *args, **kwargs):
         """Method to handle GET request and return metric choices for y-axis based on the selected module."""
         component_type = (request.GET.get("component_type") or "").strip()
+        current_metric = (request.GET.get("y_axis_metric_type") or "").strip()
         # Only charts use the dedicated y-axis metric; others fall back to simple count.
         if component_type != "chart":
             metric_choices = [("count", "Count of records")]
-            current_metric = (request.GET.get("y_axis_metric_type") or "").strip()
-            return render(
-                request,
-                "partials/y_axis_metric_field_select.html",
-                {
-                    "field_choices": metric_choices,
-                    "current_metric": current_metric or "count",
-                },
-            )
-
-        module = request.GET.get("module")
-        current_metric = (request.GET.get("y_axis_metric_type") or "").strip()
-
-        model = resolve_model_from_module(module)
-        metric_choices = self.get_numeric_metric_choices(model, current_metric)
+        else:
+            model = resolve_model_from_module(request.GET.get("module"))
+            metric_choices = self.get_numeric_metric_choices(model, current_metric)
 
         return render(
             request,
@@ -341,5 +362,9 @@ class YAxisMetricFieldChoicesView(ExtraFieldChoicesView):
             {
                 "field_choices": metric_choices,
                 "current_metric": current_metric or "count",
+                "help_text": _help_text("y_axis_metric_type"),
+                # the Target Field list follows the module the same way
+                "target_choices": [c for c in metric_choices if c[0] != "count"],
+                "current_target": (request.GET.get("target_metric") or "").strip(),
             },
         )

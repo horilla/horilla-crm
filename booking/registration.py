@@ -8,7 +8,7 @@ from horilla.registry.feature import register_model_for_feature
 register_model_for_feature(
     app_label="booking",
     model_name="Booking",
-    features=["export_data", "global_search"],
+    features=["export_data", "global_search", "dashboard_component"],
     options={
         "global_search": {
             "search_fields": [

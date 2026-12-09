@@ -86,13 +86,41 @@ When creating rows from the constant, copy the entry's **`stage_type`** (the Go 
 
 Same generic/`related_obj` split as leads — see [lead stages](../leads/lead_stages.md#kanban--detail-pipeline) and [details.md](../../horilla/contrib/generics/views/details.md). Unlike leads, the closed-stage modal changes only the stage; there is no lost reason list for opportunities.
 
-`OpportunityKanbanView` and `OpportunityGroupByView` set `group_expand_fields = ("stage",)`, so every stage is listed even with no records. The **Deals by Stage** chart counts every deal that reached a stage, from the audit log (`stage_reach_counts` in `horilla_crm/funnel.py`), shows the open stages and Closed Won, and leaves Closed Lost out; see [lead stages](../leads/lead_stages.md#dashboard-funnel-horilla_crmfunnelpy).
+`OpportunityKanbanView` and `OpportunityGroupByView` set `group_expand_fields = ("stage",)`, so every stage is listed even with no records. The **Deals by Stage** chart counts every deal that reached a stage, from the audit log (`stage_reach_counts` in `horilla/contrib/dashboard/funnel.py`), shows the open stages and Closed Won, and leaves Closed Lost out; see [lead stages](../leads/lead_stages.md#dashboard-funnel-horillacontribdashboardfunnelpy) for the counting rules. Dashboard links: the **Open Deals** and **Won Deals** cards open the list filtered by the open or won stage ids, and on My Dashboard also by the viewer's own deals.
+
+### Opportunity cards (v1.20.0)
+
+`OpportunityKanbanView` (grouped by `stage`) and `OpportunityCardView` (`opportunity-card`) set `show_subtitle = False`, so a card is a bold title and icon rows from `Opportunity.FIELD_ICONS`:
+
+| View | `columns` | Rows |
+|------|-----------|------|
+| `OpportunityKanbanView` | `name`, `account`, `amount`, `close_date` | account, amount, close date (before: `name`, `amount`, `owner`, `close_date`, `expected_revenue`) |
+| `OpportunityCardView` | `name`, `owner`, `close_date`, `expected_revenue`, `stage` | owner, close date, expected revenue, stage |
+
+The stage icon is `fa-flag`; the full icon table, the `FIELD_ICONS` API and the user-selectable **Kanban Card Fields** are in [kanban_card_fields.md](../kanban_card_fields.md).
 
 The closed-stage popup preselects **Closed Won**, unless the opportunity is already Closed Lost. The stage radios are not `required`; submitting with none selected shows "Please select Closed Won or Closed Lost." and does not send the request. The reply script is appended to `document.body`, so closing the modal does not interrupt the HTMX swap.
+
+The **Won** and **Lost** pills in the popup (`opportunities/select_closed_stage.html`) are drawn with the shared status badge (`{% status_badge _("Won") variant="success" %}`, `variant="danger"` for Lost) instead of hand-written markup (`a6241a5ec`), so they use the shared padding and shades and differ slightly in size and tone from before.
 
 `email` is on both opportunity forms, after Amount.
 
 Edit Details and the opportunity forms keep **Probability** read-only. Changing **Stage** refreshes Probability from that stage, and Expected Revenue from Amount × Probability. Saving with an empty Amount clears Expected Revenue.
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+| Change | Details |
+|--------|---------|
+| Funnel module moved | `stage_reach_counts` lives in `horilla/contrib/dashboard/funnel.py` (was `horilla_crm/funnel.py`); the **Deals by Stage** chart imports it there. It is also the default funnel of report charts on `Opportunity.stage` ([crm_report_types.md](../crm_report_types.md#funnel-charts)) |
+| Home dashboard | Open Deals and Won Deals cards and the Deals Closing table are shared with My Dashboard; new **My Win / Loss** donut (My only); each stage link uses `stage_ids(model, "open" \| "won" \| "lost")` ([dashboard_registration.md](../dashboard_registration.md)) |
+| Cards | Kanban and card views: title, three icon rows, `show_subtitle = False` ([above](#opportunity-cards-v1200)) |
+| Stage conditions | "Not Equals" works on the **Stage** foreign key in filters: "Stage is not Closed Won" excludes every stage picked; see [forecast_type_tab.md](../forecast/forecast_type_tab.md#not-equals-in-lead-opportunity-and-forecast-conditions) for how forecast type conditions treat `ne` |
+| Reports | Opportunity related field `stage -> stage_type`; new report types `OpportunityContactRole`, `OpportunityTeam`, `OpportunitySplit`; `Opportunity` tracked for historical trend reports; 9 default reports ([crm_report_types.md](../crm_report_types.md)) |
+| Demo data | Contact roles (600), splits (218) and generated 12-month history ([demo_data.md](../demo_data.md)) |
+| Team permission wording | The docstring of `OpportunityTeamFormView.has_permission` no longer names another CRM; behaviour is unchanged: any authenticated user may create their own Opportunity Team and edit a team they own |
+| Tests | `horilla_crm/opportunities/tests/` ([tests.md](../tests.md)) |
 
 ---
 

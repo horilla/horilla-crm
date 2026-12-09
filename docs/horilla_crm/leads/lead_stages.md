@@ -141,6 +141,17 @@ The Converted Lead view type opens as a list (`_lead_default_layout()` resolves 
 
 The lead and opportunity navbars no longer set `exclude_kanban_fields`.
 
+### Lead cards: icons, title and three rows (v1.20.0)
+
+`LeadKanbanView` and `LeadCardView` both set `show_subtitle = False`, so the card is a bold title plus detail rows, each with the icon declared in `Lead.FIELD_ICONS`:
+
+| View | `columns` | Rows |
+|------|-----------|------|
+| `LeadKanbanView` (`Lead_Kanban`) | `title`, `email`, `contact_number`, `annual_revenue` | email, phone, annual revenue |
+| `LeadCardView` (`leads-card`) | `title`, `email`, `lead_status`, `lead_source` | email, status, source |
+
+Before `6cc13311a` the kanban listed `title`, `first_name`, `email`, `lead_source`, `industry`, `annual_revenue` and the card also `first_name`. A user can replace the kanban rows with **Kanban Card Fields** in the gear menu (saved per kanban view class on `KanbanPreference.card_fields`; up to 5 body fields). Full behaviour, the icon table for every CRM model and the `FIELD_ICONS` API: [kanban_card_fields.md](../kanban_card_fields.md).
+
 ### Converted leads are locked
 
 `Lead.is_record_locked` is true for a converted lead, and permission checks honour it.
@@ -174,7 +185,7 @@ Docs: [kanban.md](../../horilla/contrib/generics/views/kanban.md), [details.md](
 
 ---
 
-## Dashboard funnel (`horilla_crm/funnel.py`)
+## Dashboard funnel (`horilla/contrib/dashboard/funnel.py`)
 
 The **Leads by Stage** and **Deals by Stage** charts use `stage_reach_counts(queryset, stage_field, value_field=None, include_lost=False)`. It counts every record that **reached** a stage, not only those sitting in it now:
 
@@ -182,6 +193,64 @@ The **Leads by Stage** and **Deals by Stage** charts use `stage_reach_counts(que
 - A `won` record counts for every open stage and for the won stage; the won and lost stages count only records currently in them.
 - Lost records are left out of the funnel (`include_lost=False`): lost stages are not shown, but a lost record still counts for the open stages it reached (at least the first one).
 - Stages with the same name across companies are merged. Chart links filter on the first stage id of each bucket.
+
+Since `f314ab076` the function lives in `horilla/contrib/dashboard/funnel.py` (it used to be `horilla_crm/funnel.py`, which no longer exists) so the dashboard module owns it. It has three users:
+
+- the home **Leads by Stage** and **Deals by Stage** charts (`leads/dashboard.py`, `opportunities/dashboard.py` import it from the dashboard module);
+- a custom dashboard component with a **Funnel** chart on a stage field (`dashboard/views/chart.py`), which also sums a field when the Y-axis asks for it (`value_field`);
+- the **Funnel** chart type of a report: `horilla/contrib/dashboard/registration.py` calls `register_default_report_funnel(stage_reach_counts)`, which applies to every stage field (a relation to a model that has `stage_type` and `order`), so reports on `Lead.lead_status` and `Opportunity.stage` get it without a registration in the CRM apps ([crm_report_types.md](../crm_report_types.md#funnel-charts)). The default report **Leads by Status** is a funnel on `lead_status`.
+
+The stage funnel's chart links and card scopes are described in [dashboard_registration.md](../dashboard_registration.md).
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+Everything below touched the leads app this week; items already described in the body are linked.
+
+| Change | Where it is documented |
+|--------|------------------------|
+| Lead kanban and card: title plus icon rows, `show_subtitle = False`, `Lead.FIELD_ICONS` (19 icons), user-selectable card fields | [Lead cards](#lead-cards-icons-title-and-three-rows-v1200), [kanban_card_fields.md](../kanban_card_fields.md) |
+| Funnel moved to `horilla/contrib/dashboard/funnel.py`; reports use it as the default stage funnel; New Leads (7 Days) card shared with My and counted by local date | [Dashboard funnel](#dashboard-funnel-horillacontribdashboardfunnelpy), [dashboard_registration.md](../dashboard_registration.md) |
+| Lead report type related field `lead_status -> stage_type`; default Lead Folder reports (Leads by Source, Leads by Status funnel, My Open Leads, Converted Leads by Source) | [crm_report_types.md](../crm_report_types.md) |
+| **Not Equals** operator on number, date, choice, foreign key conditions | [below](#not-equals-and-lead-conditions) |
+| `Lead.IMPORT_MATCH_FIELDS` | [below](#import-match-fields) |
+| `ConvertedLeadSelect2View` is AJAX only | [below](#converted-lead-picker-is-ajax-only) |
+| Default WhatsApp bot rule "Create Lead From New WhatsApp Number" | [below](#default-whatsapp-bot-rule) |
+| Merge of public PR 123: lead tests, `support.py`, assignment-rule docs | [tests.md](../tests.md), [assignment_rule.md](assignment_rule.md) |
+| Tests moved of the other CRM apps; leads tests were already in a package | [tests.md](../tests.md) |
+
+### Not Equals and lead conditions
+
+The shared condition operator lists gained `("ne", "Not Equals")` for number, float, decimal, date, datetime, boolean, choice, foreign key and other fields (`95a1c786d`, `horilla/contrib/generics/filters.py`). For leads:
+
+- **List filters** on Lead Status, Lead Source (a choice) or Owner (a foreign key) with Not Equals exclude **every** selected value: the comma separated value is split and applied as `~Q(field__in=[...])`. With no value selected the filter does nothing. A date-time field given a date only excludes that whole day.
+- **Assignment rule conditions** are evaluated by `compare()` in `leads/assignment/evaluation.py`, which already supported `ne` as inequality of the normalised strings (`actual != expected`). It does not split a comma separated list, so for a multi-value choice only the whole text is compared. Whether the assignment condition form offers every new Not Equals entry was not checked.
+- **Scoring rules** map `ne` to `not_equals` (`normalize_scoring_operator`), unchanged.
+- Stage conditions are the typical use: "Lead Status is not Lost" is now a single Not Equals filter on the Lead Status foreign key.
+
+### Import match fields
+
+`Lead.IMPORT_MATCH_FIELDS = ("email")` (and the same for `Contact` with `("email")` and `Account` with `("name")`) was added in `b783b1e8e` to tell the data import which fields a record can be matched by when a foreign key column of another import points at a lead, contact or account (**Match by**: Name, ID, then these fields). Note that `("email")` is a plain string, not a one-element tuple (`("email",)`). `match_by_options()` in `horilla/contrib/core/views/import_data/fk_matching.py` loops `for name in getattr(related_model, "IMPORT_MATCH_FIELDS", ())`, so a plain string is iterated one character at a time and none of those characters is a field. As written, the extra Match by choices for these three models are probably never offered. This was read from the code, not run.
+
+### Converted lead picker is AJAX only
+
+`ConvertedLeadSelect2View` (`leads/views/lead_link_from_record.py`, URL name `converted_lead_select2`) returns the converted leads matching `q` for the Select2 box of the Link Records action. Since `9e3badd1c` it answers `render(request, "405.html")` unless the request carries `X-Requested-With: XMLHttpRequest` (jQuery sends it; opening the URL in the address bar does not). `LoginRequiredMixin` already applied.
+
+### Default WhatsApp bot rule
+
+`LeadsConfig.bot_rule_files = ["load_bot_rule/bot_rule.json"]` (`leads/apps.py`, `ca8933114`). The WhatsApp app's **Load Bot Rule** action (Bot Rules page) reads the files an app lists there and creates the chosen rules with their nodes and edges. Leads ships one rule, **Create Lead From New WhatsApp Number** (trigger `inbound_message`, no keywords, no cooldown, active):
+
+| Order | Node (`node_key`, type) | What it does |
+|------:|-------------------------|--------------|
+| 1 | `find-lead`, `search_record` (start) | Looks for a `leads.lead` whose `contact_number` is `{{conversation.contact_number}}` |
+| 2 | `find-contact`, `search_record` | Same on `contacts.contact` |
+| 3 | `find-account`, `search_record` | Same on `accounts.account` |
+| 4 | `create-lead`, `create_record` | Creates a lead: `title` = "WhatsApp Lead <number>", `last_name` = the conversation's contact name, `contact_number`, `lead_source` = `social_media` |
+| 5 | `welcome`, `message` | "Welcome! Thanks for contacting us. Our team will get back to you shortly." |
+| 6 | `finish`, `end` | |
+
+Each search links the found record to the conversation (`link_session_record`). Edges: a **found** result on any of the three searches goes straight to `finish` (nothing is created and no message is sent); **not found** moves on to the next search (lead, then contact, then account), and only a miss on all three reaches `create-lead`, then `welcome`, then `finish`. The WhatsApp engine's phone searches ignore more separators and compare the **last 10 digits**, so a number matches with or without the country code.
 
 ---
 
@@ -202,7 +271,7 @@ The `stage_type` change needs hand-written migrations. Lead stages: `horilla_crm
 | 5 | `RemoveField` `LeadStatus.is_final` |
 
 - `atomic = False`: the data updates and the column drop run in separate transactions. PostgreSQL refuses to `ALTER` a table that has pending trigger events from updates in the same transaction.
-- Dependencies: `leads` 0011 and `core` 0015 (`ExportSchedule`, `ImportHistory`, `FieldPermission` and `RecycleBin` live in core).
+- Dependencies: `leads` 0011 and `core` 0015 (`ExportSchedule`, `ImportHistory`, `FieldPermission` and `RecycleBin` lived in core at that point; `ExportSchedule` has since moved to the mail app, `core.0018`).
 - The reverse is `RunPython.noop`: rolling back re-adds nothing for the data, so `is_final` values are **not** restored.
 - Differences from the opportunity migration: leads also create `LostReason` and seed reasons; a surplus final lead stage becomes `open`; the lead migration adds `stage_type` itself (opportunities already had it).
 

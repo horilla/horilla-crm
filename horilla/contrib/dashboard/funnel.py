@@ -1,4 +1,4 @@
-"""Flow-based stage funnel shared by the lead and opportunity dashboards."""
+"""Flow-based stage funnel for dashboards and reports: the leads and deals charts and funnel components."""
 
 
 def stage_reach_counts(queryset, stage_field, value_field=None, include_lost=False):

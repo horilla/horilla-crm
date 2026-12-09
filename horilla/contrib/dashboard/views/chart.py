@@ -1,15 +1,14 @@
 """Views for rendering charts and KPIs in dashboard components."""
 
 # Standard library imports
+import copy
 import logging
-from urllib.parse import urlencode
 
 # Third-party imports (Django)
 from django.contrib import messages
 from django.utils.encoding import force_str
 
 from horilla.contrib.generics.views.helpers.queryset_utils import (
-    apply_conditions,
     get_queryset_for_module,
 )
 from horilla.contrib.reports.utils import resolve_report_field
@@ -26,14 +25,24 @@ from horilla.utils.html import js_json
 # First party imports (Horilla)
 from horilla.views.generic import View
 
+from ..field_choice_helpers import parse_date_bucket, parse_number_range
+from ..funnel import stage_reach_counts
 from ..model_lookup import get_model_by_name
 
 # Local imports
 from ..models import DashboardComponent
+from ..table_extras import get_component_queryset
+from ..target_charts import TARGET_CHART_TYPES, target_chart_data
 from ..utils import (
     DASHBOARD_COMPONENT_FORM_PERMS,
     annotate_component_virtual_fields,
+    apply_component_conditions,
     apply_request_date_range,
+    component_filter_url,
+    date_bucket_chart_data,
+    hide_pending_records,
+    number_range_chart_data,
+    ratio_chart_data,
 )
 from .dashboard_helper import apply_report_filters, get_kpi_data
 
@@ -83,7 +92,7 @@ class ChartPreviewView(View):
             "area",
             "sankey",
             "radar",
-        )
+        ) + TARGET_CHART_TYPES
         if (
             component_type == "chart" or (not component_type and chart_type)
         ) and chart_type in valid_chart_types:
@@ -140,10 +149,18 @@ class DashboardComponentChartView(View):
             return None
 
         try:
-            queryset = get_queryset_for_module(self.request.user, model)
-            conditions = component.conditions.all()
+            queryset = hide_pending_records(
+                get_component_queryset(self.request.user, model)
+            )
+            conditions = component.conditions.all().order_by("sequence", "pk")
 
             queryset = apply_request_date_range(queryset, model, self.request)
+
+            if component.chart_type in TARGET_CHART_TYPES:
+                return self.get_target_data(queryset, component, conditions, model)
+
+            if component.divide_by_id:
+                return self.get_ratio_data(component)
 
             # Chart types that need primary + secondary grouping → stackedData
             two_group_chart_types = [
@@ -164,6 +181,14 @@ class DashboardComponentChartView(View):
             )
 
             if component.grouping_field:
+                # A date grouped by period, or a number grouped into ranges
+                date_bucket = parse_date_bucket(model, component.grouping_field)
+                range_field = parse_number_range(model, component.grouping_field)
+                if (date_bucket or range_field) and not use_two_groupings:
+                    return self.get_bucketed_data(
+                        queryset, component, conditions, model, date_bucket, range_field
+                    )
+
                 field = resolve_report_field(model, component.grouping_field)
 
                 if use_two_groupings:
@@ -171,8 +196,15 @@ class DashboardComponentChartView(View):
                         queryset, component, conditions, field, x_axis_label, model
                     )
 
-                queryset = apply_conditions(queryset, conditions)
+                queryset = apply_component_conditions(queryset, conditions)
                 queryset = annotate_component_virtual_fields(queryset, model, component)
+
+                # A funnel of stages counts the records that reached each stage,
+                # like the Deals by Stage chart on the home page
+                if component.chart_type == "funnel" and self.is_stage_field(field):
+                    return self.get_stage_funnel_data(
+                        queryset, component, conditions, model, x_axis_label
+                    )
 
                 # Determine aggregation for Y-axis: default count, or numeric metric when configured.
                 y_metric = (component.y_axis_metric_type or "").strip()
@@ -208,6 +240,10 @@ class DashboardComponentChartView(View):
                         queryset = queryset.values(component.grouping_field).annotate(
                             value=agg_func(agg_field_name)
                         )
+
+                # "Top N": the groups with the highest value, biggest first
+                if component.row_limit:
+                    queryset = queryset.order_by("-value")[: component.row_limit]
 
                 labels = []
                 data = []
@@ -257,16 +293,13 @@ class DashboardComponentChartView(View):
                     else:
                         filter_value = item.get(component.grouping_field)
 
-                    query = urlencode(
-                        {
-                            "section": section_info["section"],
-                            "apply_filter": "true",
-                            "field": component.grouping_field,
-                            "operator": "exact",
-                            "value": filter_value,
-                        }
+                    urls.append(
+                        component_filter_url(
+                            section_info,
+                            conditions,
+                            [(component.grouping_field, "exact", filter_value)],
+                        )
                     )
-                    urls.append(f"{section_info['url']}?{query}")
 
                 return {
                     "labels": labels,
@@ -281,6 +314,111 @@ class DashboardComponentChartView(View):
         except Exception:
             return None
 
+    def get_ratio_data(self, component):
+        """A chart whose values are divided by another chart's, group by group."""
+        divisor = component.divide_by
+        own, other = copy.copy(component), copy.copy(divisor)
+        own.divide_by = other.divide_by = None  # one division only
+        return ratio_chart_data(
+            self.get_chart_data(own),
+            self.get_chart_data(other),
+            component.name,
+            divisor.name,
+        )
+
+    def get_target_data(self, queryset, component, conditions, model):
+        """A chart that compares the component's value with a target (gauge, ...)."""
+        queryset = apply_component_conditions(queryset, conditions)
+        queryset = annotate_component_virtual_fields(queryset, model, component)
+
+        def plain_chart(**changes):
+            plain = copy.copy(component)
+            plain.chart_type = "column"
+            for name, value in changes.items():
+                setattr(plain, name, value)
+            return self.get_chart_data(plain)
+
+        return target_chart_data(
+            component, queryset, conditions, self.request.user, plain_chart
+        )
+
+    def get_bucketed_data(
+        self, queryset, component, conditions, model, date_bucket, range_field
+    ):
+        """
+        A date field grouped by week, month, quarter or year (oldest first, like a trend),
+        or a number field grouped into equal ranges (value bands).
+        """
+        queryset = apply_component_conditions(queryset, conditions)
+        queryset = annotate_component_virtual_fields(queryset, model, component)
+        if date_bucket:
+            data = date_bucket_chart_data(queryset, component, conditions, *date_bucket)
+        else:
+            data = number_range_chart_data(queryset, component, conditions, range_field)
+        if not data:
+            return None
+        return {
+            **data,
+            "x_axis_label": data["labelField"],
+            "is_condition_based": conditions.exists(),
+        }
+
+    @staticmethod
+    def is_stage_field(field):
+        """Whether ``field`` points to stages: a related model with an order and a type."""
+        if not field.is_relation or not field.related_model:
+            return False
+        names = {f.name for f in field.related_model._meta.get_fields()}
+        return {"stage_type", "order"} <= names
+
+    def get_stage_funnel_data(
+        self, queryset, component, conditions, model, x_axis_label
+    ):
+        """
+        Funnel of the records that reached each stage, like the home page's Deals by
+        Stage chart: a record counts at every stage up to the one it got to.
+        Sum of a field is used when the Y-axis asks for it, a count otherwise.
+        """
+        value_field = None
+        agg_key, _sep, field_name = (component.y_axis_metric_type or "").partition("__")
+        if agg_key == "sum" and field_name:
+            value_field = field_name
+
+        rows = [
+            row
+            for row in stage_reach_counts(
+                queryset, component.grouping_field, value_field
+            )
+            if row["count"]
+        ]
+        if not rows:
+            return None
+
+        section_info = get_section_info_for_model(model)
+        return {
+            "labels": [row["name"] for row in rows],
+            "data": [
+                float(row["total"] if value_field else row["count"]) for row in rows
+            ],
+            "urls": [
+                component_filter_url(
+                    section_info,
+                    conditions,
+                    [
+                        (
+                            component.grouping_field,
+                            "exact",
+                            ",".join(str(pk) for pk in sorted(row["ids"])),
+                        )
+                    ],
+                )
+                for row in rows
+            ],
+            "labelField": component.grouping_field.replace("_", " ").title(),
+            "x_axis_label": x_axis_label,
+            "is_condition_based": conditions.exists(),
+        }
+
     def get_stacked_chart_data(
         self, queryset, component, conditions, field, x_axis_label, model
     ):
@@ -289,7 +427,7 @@ class DashboardComponentChartView(View):
         Uses Count aggregation by default, or the configured y-axis metric when set.
         """
         try:
-            queryset = apply_conditions(queryset, conditions)
+            queryset = apply_component_conditions(queryset, conditions)
             queryset = annotate_component_virtual_fields(queryset, model, component)
 
             section_info = get_section_info_for_model(model)
@@ -464,16 +602,13 @@ class DashboardComponentChartView(View):
                 ]
 
             for filter_value in original_categories:
-                query = urlencode(
-                    {
-                        "section": section_info["section"],
-                        "apply_filter": "true",
-                        "field": component.grouping_field,
-                        "operator": "exact",
-                        "value": filter_value,
-                    }
+                urls.append(
+                    component_filter_url(
+                        section_info,
+                        conditions,
+                        [(component.grouping_field, "exact", filter_value)],
+                    )
                 )
-                urls.append(f"{section_info['url']}?{query}")
 
             return {
                 "labels": category_labels,
@@ -526,8 +661,8 @@ class DashboardComponentChartView(View):
                 get_queryset_for_module(self.request.user, model), report
             )
 
-            conditions = component.conditions.all().order_by("sequence")
-            queryset = apply_conditions(queryset, conditions)
+            conditions = component.conditions.all().order_by("sequence", "pk")
+            queryset = apply_component_conditions(queryset, conditions)
             queryset = annotate_component_virtual_fields(queryset, model, component)
 
             if queryset.count() == 0:
@@ -606,16 +741,13 @@ class DashboardComponentChartView(View):
                 labels.append(label)
                 data.append(float(item["value"]) if item["value"] is not None else 0)
 
-                query = urlencode(
-                    {
-                        "section": section_info["section"],
-                        "apply_filter": "true",
-                        "field": component.grouping_field,
-                        "operator": "exact",
-                        "value": filter_value,
-                    }
+                urls.append(
+                    component_filter_url(
+                        section_info,
+                        conditions,
+                        [(component.grouping_field, "exact", filter_value)],
+                    )
                 )
-                urls.append(f"{section_info['url']}?{query}")
 
             return {
                 "labels": labels,
@@ -709,14 +841,16 @@ class DashboardComponentChartView(View):
                         {"message": "No data available"},
                     )
 
-                conditions = component.conditions.all()
+                conditions = component.conditions.all().order_by("sequence", "pk")
                 if conditions.exists():
-                    condition_text = "Conditions: " + ", ".join(
-                        [
-                            f"{cond.field} {cond.get_operator_display()} {cond.value}"
-                            for cond in conditions
-                        ]
-                    )
+                    parts = []
+                    for index, cond in enumerate(conditions):
+                        operator = cond.get_operator_display()
+                        text = f"{cond.field} {operator} {cond.value}"
+                        if index:
+                            text = f"{cond.get_logical_operator_display()} {text}"
+                        parts.append(text)
+                    condition_text = "Conditions: " + " ".join(parts)
                     chart_data["title"] = {
                         "subtext": condition_text,
                         "subtextStyle": {"fontSize": 12},

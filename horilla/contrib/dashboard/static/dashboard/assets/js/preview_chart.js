@@ -107,6 +107,47 @@
       },
       "labelField": "Sample Radar",
       "hasMultipleGroups": true
+    },
+    "gauge": {
+      "labels": ["60K of 100K target · 40K to go"],
+      "data": [60],
+      "labelField": "Sample Gauge"
+    },
+    "clustered_column": {
+      "stackedData": {
+        "categories": ["Owner A", "Owner B", "Owner C"],
+        "series": [
+          { "name": "Target", "color": "#cbd5e1", "data": [100, 80, 60] },
+          { "name": "Achieved", "color": "#60a5fa", "data": [70, 85, 30] }
+        ]
+      },
+      "labelField": "Sample Target vs Achieved",
+      "hasMultipleGroups": true
+    },
+    "multi_line": {
+      "stackedData": {
+        "categories": ["Jan", "Feb", "Mar", "Apr", "May"],
+        "series": [
+          { "name": "Achieved", "color": "#60a5fa", "data": [10, 30, 45, 70, 90] },
+          { "name": "Target (pro-rated)", "color": "#94a3b8", "dashed": true, "data": [20, 40, 60, 80, 100] }
+        ]
+      },
+      "labelField": "Sample Cumulative",
+      "hasMultipleGroups": true
+    },
+    "stacked_target": {
+      "stackedData": {
+        "categories": ["This period"],
+        "series": [
+          { "name": "Group A", "data": [40] },
+          { "name": "Group B", "data": [25] },
+          { "name": "Group C", "data": [15] }
+        ],
+        "target": 100,
+        "targetLabel": "Target"
+      },
+      "labelField": "Sample Stacked Target",
+      "hasMultipleGroups": true
     }
   };
 

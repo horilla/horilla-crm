@@ -2,9 +2,11 @@
 
 # Standard library imports
 import json
+from urllib.parse import urlencode
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.utils.html import escape
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
@@ -17,7 +19,7 @@ from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
-from horilla.web import HttpResponse
+from horilla.web import Http404, HttpResponse
 
 _MERGE_SKIP_FIELD_NAMES = frozenset(
     {
@@ -191,6 +193,13 @@ class MergeDuplicatesCompareView(LoginRequiredMixin, View):
             )
 
 
+def _is_valid_pk(value):
+    """True for a plain integer string that fits a 64-bit id column."""
+    return bool(
+        value and value.isascii() and value.isdigit() and int(value) <= 2**63 - 1
+    )
+
+
 class MergeDuplicatesSummaryView(LoginRequiredMixin, View):
     """
     View to show merge summary before final merge.
@@ -218,7 +227,14 @@ class MergeDuplicatesSummaryView(LoginRequiredMixin, View):
         # Get master record selection
         master_record_selection = request.POST.get("master_record_select", "record_1")
 
-        if not object_id or not content_type_id or not duplicate_ids:
+        # Ids that are not plain integers can never match a record.
+        duplicate_ids = [d for d in duplicate_ids if _is_valid_pk(d)]
+
+        if (
+            not _is_valid_pk(object_id)
+            or not _is_valid_pk(content_type_id)
+            or not duplicate_ids
+        ):
             messages.error(request, gettext("Missing required parameters."))
             return HttpResponse(gettext("Missing required parameters."), status=400)
 
@@ -270,7 +286,7 @@ class MergeDuplicatesSummaryView(LoginRequiredMixin, View):
                         record_index = 1
 
                 # Get the selected record and its value
-                if record_index < selected_objects.count():
+                if 0 <= record_index < selected_objects.count():
                     selected_record = list(selected_objects)[record_index]
                     try:
                         field_value = getattr(selected_record, field.name, None)
@@ -304,7 +320,7 @@ class MergeDuplicatesSummaryView(LoginRequiredMixin, View):
 
             master_record = (
                 list(selected_objects)[master_index]
-                if master_index < selected_objects.count()
+                if 0 <= master_index < selected_objects.count()
                 else list(selected_objects)[0]
             )
 
@@ -322,6 +338,9 @@ class MergeDuplicatesSummaryView(LoginRequiredMixin, View):
 
             return render(request, "duplicates/merge_summary.html", context)
 
+        except (Http404, HorillaContentType.DoesNotExist) as e:
+            messages.error(request, e)
+            return HttpResponse(str(e), status=404)
         except Exception as e:
             messages.error(
                 request,
@@ -356,7 +375,14 @@ class MergeDuplicatesView(LoginRequiredMixin, View):
         # Get master record selection
         master_record_selection = request.POST.get("master_record_select", "record_1")
 
-        if not object_id or not content_type_id or not duplicate_ids:
+        # Ids that are not plain integers can never match a record.
+        duplicate_ids = [d for d in duplicate_ids if _is_valid_pk(d)]
+
+        if (
+            not _is_valid_pk(object_id)
+            or not _is_valid_pk(content_type_id)
+            or not duplicate_ids
+        ):
             messages.error(request, gettext("Missing required parameters."))
             return self._reload_tab(request, object_id, content_type_id)
 
@@ -399,7 +425,7 @@ class MergeDuplicatesView(LoginRequiredMixin, View):
 
             master_record = (
                 list(selected_objects)[master_index]
-                if master_index < selected_objects.count()
+                if 0 <= master_index < selected_objects.count()
                 else list(selected_objects)[0]
             )
 
@@ -423,7 +449,7 @@ class MergeDuplicatesView(LoginRequiredMixin, View):
                     except ValueError:
                         record_index = 1
 
-                if record_index < selected_objects.count():
+                if 0 <= record_index < selected_objects.count():
                     source_record = list(selected_objects)[record_index]
                     try:
                         source_value = getattr(source_record, field.name, None)
@@ -542,6 +568,9 @@ class MergeDuplicatesView(LoginRequiredMixin, View):
             # Reload the tab to show updated list
             return self._reload_tab(request, object_id, content_type_id)
 
+        except (Http404, HorillaContentType.DoesNotExist) as e:
+            messages.error(request, e)
+            return self._reload_tab(request, object_id, content_type_id)
         except Exception as e:
             messages.error(
                 request,
@@ -552,8 +581,13 @@ class MergeDuplicatesView(LoginRequiredMixin, View):
     def _reload_tab(self, request, object_id, content_type_id):
         """Reload the potential duplicates tab"""
 
-        url = reverse("duplicates:potential_duplicates_tab")
-        url += f"?object_id={object_id}&content_type_id={content_type_id}"
+        # The ids come from the request: encode them for the query string and
+        # escape the whole URL for the attribute, so a crafted value cannot
+        # break out of it.
+        query = urlencode(
+            {"object_id": object_id or "", "content_type_id": content_type_id or ""}
+        )
+        url = escape(f"{reverse('duplicates:potential_duplicates_tab')}?{query}")
 
         return HttpResponse(
             f'<div hx-get="{url}" hx-trigger="load" hx-target="#inner-tab-potential-duplicates-content" hx-swap="innerHTML"></div>'

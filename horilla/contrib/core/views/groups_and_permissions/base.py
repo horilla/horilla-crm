@@ -582,8 +582,16 @@ class AssignUsersView(LoginRequiredMixin, View):
 
     def post(self, request, *args, **kwargs):
         """Handle assigning permissions to selected users."""
-        user_ids = request.POST.getlist("users")
-        permission_ids = request.POST.getlist("permissions")
+
+        def _valid_ids(values):
+            # Keep only plain integer ids that fit a 64-bit column; anything
+            # else can never match a row and would break the id__in lookup.
+            return [
+                v for v in values if v.isascii() and v.isdigit() and int(v) <= 2**63 - 1
+            ]
+
+        user_ids = _valid_ids(request.POST.getlist("users"))
+        permission_ids = _valid_ids(request.POST.getlist("permissions"))
 
         if not user_ids or not permission_ids:
             errors = {}
@@ -599,6 +607,20 @@ class AssignUsersView(LoginRequiredMixin, View):
 
         users = User.objects.filter(id__in=user_ids, is_superuser=False)
         permissions = Permission.objects.filter(id__in=permission_ids)
+
+        # Ids can be well-formed yet match nothing (deleted, superuser, ...):
+        # report that instead of a misleading "assigned 0" success.
+        errors = {}
+        if not users.exists():
+            errors["users"] = [_("Selected user(s) not found.")]
+        if not permissions.exists():
+            errors["permissions"] = [_("Selected permission(s) not found.")]
+        if errors:
+            context = {
+                "all_models": PermissionUtils.get_all_models_data(),
+                "form": {"errors": errors},
+            }
+            return render(request, self.template_name, context)
 
         try:
             for user in users:

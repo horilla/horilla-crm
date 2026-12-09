@@ -221,6 +221,10 @@ class MarkCompletedView(LoginRequiredMixin, View):
         """Handle AJAX POST request to mark activity as completed."""
         try:
             data = json.loads(request.body)
+            if not isinstance(data, dict):
+                return JsonResponse(
+                    {"status": "error", "message": "Invalid request body"}, status=400
+                )
             event_id = data.get("event_id")
             new_status = data.get("status")
 
@@ -270,5 +274,10 @@ class MarkCompletedView(LoginRequiredMixin, View):
 
         except Activity.DoesNotExist as e:
             return JsonResponse({"status": "error", "message": str(e)}, status=404)
+        except (ValueError, TypeError, OverflowError):
+            # Malformed JSON body, or an event_id/status of the wrong type.
+            return JsonResponse(
+                {"status": "error", "message": "Invalid request body"}, status=400
+            )
         except Exception as e:
             return JsonResponse({"status": "error", "message": str(e)}, status=500)

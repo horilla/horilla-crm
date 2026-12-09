@@ -174,6 +174,10 @@ class SaveCalendarPreferencesView(LoginRequiredMixin, View):
         """Handle AJAX POST request to save calendar preferences."""
         try:
             data = json.loads(request.body)
+            if not isinstance(data, dict):
+                return JsonResponse(
+                    {"status": "error", "message": "Invalid request body"}, status=400
+                )
             calendar_types = data.get("calendar_types", [])
             calendar_type = data.get("calendar_type")
             color = data.get("color")
@@ -297,6 +301,12 @@ class SaveCalendarPreferencesView(LoginRequiredMixin, View):
 
             return JsonResponse(
                 {"status": "success", "message": "Preferences saved successfully"}
+            )
+        except (ValueError, TypeError):
+            # Malformed JSON (JSONDecodeError and UnicodeDecodeError are
+            # ValueErrors) or values of the wrong type.
+            return JsonResponse(
+                {"status": "error", "message": "Invalid request body"}, status=400
             )
         except Exception as e:
             return JsonResponse({"status": "error", "message": str(e)}, status=500)

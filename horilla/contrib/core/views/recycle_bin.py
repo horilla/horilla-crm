@@ -48,6 +48,27 @@ class RecycleBinView(LoginRequiredMixin, HorillaView):
     list_url = reverse_lazy("core:recycle_bin_list_view")
 
 
+def _parse_selected_ids(raw):
+    """
+    Decode the ``selected_ids`` JSON posted by bulk actions into a list of
+    usable integer ids. Malformed JSON, a bare id (``"5"``), non-integer
+    items and ids beyond the 64-bit range are tolerated: they yield an empty
+    or reduced list instead of raising, so callers can answer "no records
+    selected".
+    """
+    try:
+        value = json.loads(raw or "[]")
+    except (TypeError, ValueError):
+        return []
+    if not isinstance(value, (list, tuple)):
+        value = [value]
+    return [
+        rid
+        for rid in value
+        if isinstance(rid, int) and not isinstance(rid, bool) and abs(rid) <= 2**63 - 1
+    ]
+
+
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(permission_required("core.view_recyclebin"), name="dispatch")
 class RecycleBinNavbar(LoginRequiredMixin, HorillaNavView):
@@ -259,7 +280,7 @@ class BulkDeleteRecycleBinView(LoginRequiredMixin, View):
         """
         Handle POST request to bulk delete RecycleBin records.
         """
-        record_ids = json.loads(request.POST.get("selected_ids", "[]"))
+        record_ids = _parse_selected_ids(request.POST.get("selected_ids"))
         if not record_ids:
             messages.error(request, _("No records selected for deletion."))
             response = HttpResponse(status=204)
@@ -329,7 +350,7 @@ class BulkRestoreRecycleView(LoginRequiredMixin, View):
         """
         Handle POST request to bulk restore RecycleBin records.
         """
-        record_ids = json.loads(request.POST.get("selected_ids", "[]"))
+        record_ids = _parse_selected_ids(request.POST.get("selected_ids"))
         if not record_ids:
             messages.error(request, _("No records selected for restoration."))
             response = HttpResponse(status=204)

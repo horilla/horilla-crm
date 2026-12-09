@@ -15,17 +15,11 @@
                     <div class="mt-1">
                         <span class="font-semibold">{% trans "Your Decision" %}:</span>
                         {% if field_status == "approved" %}
-                            <span
-                                class="px-2 py-0.5 rounded bg-green-100 text-green-700 text-xs"
-                            >{% trans "Approved" %}</span>
+                            {% status_badge _("Approved") variant="success" %}
                         {% elif field_status == "rejected" %}
-                            <span
-                                class="px-2 py-0.5 rounded bg-red-100 text-red-700 text-xs"
-                            >{% trans "Rejected" %}</span>
+                            {% status_badge _("Rejected") variant="danger" %}
                         {% else %}
-                            <span
-                                class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-xs"
-                            >{% trans "Pending" %}</span>
+                            {% status_badge _("Pending") variant="neutral" %}
                         {% endif %}
                     </div>
                 {% endif %}

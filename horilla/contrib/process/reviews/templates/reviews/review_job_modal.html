@@ -90,17 +90,11 @@
                             </div>
                             <div class="col-span-2 text-xs">
                                 {% if field.status == "approved" %}
-                                    <span
-                                        class="px-2 py-1 rounded bg-green-100 text-green-700"
-                                    >{% trans "Approved" %}</span>
+                                    {% status_badge _("Approved") variant="success" %}
                                 {% elif field.status == "rejected" %}
-                                    <span
-                                        class="px-2 py-1 rounded bg-red-100 text-red-700"
-                                    >{% trans "Rejected" %}</span>
+                                    {% status_badge _("Rejected") variant="danger" %}
                                 {% else %}
-                                    <span
-                                        class="px-2 py-1 rounded bg-gray-100 text-gray-600"
-                                    >{% trans "Pending" %}</span>
+                                    {% status_badge _("Pending") variant="neutral" %}
                                 {% endif %}
                             </div>
                             <div class="col-span-2 text-end relative">

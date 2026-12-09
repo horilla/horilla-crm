@@ -53,19 +53,9 @@
                 </span>
             {% endif %}
             {% if entry.visible %}
-                <span
-                    class="shrink-0 inline-flex items-center gap-1.5 w-20 justify-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-green-100 text-green-700"
-                >
-                    <span class="w-1.5 h-1.5 rounded-full bg-green-600"></span>
-                    {% trans "Shown" %}
-                </span>
+                {% status_badge _("Shown") variant="success" icon="dot" %}
             {% else %}
-                <span
-                    class="shrink-0 inline-flex items-center gap-1.5 w-20 justify-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-200 text-gray-500"
-                >
-                    <span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span>
-                    {% trans "Hidden" %}
-                </span>
+                {% status_badge _("Hidden") icon="dot" %}
             {% endif %}
         </li>
     {% endfor %}

@@ -45,11 +45,7 @@
                                     </div>
                                 </div>
                                 <div class="ms-4 flex items-center gap-2">
-                                    <span
-                                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800"
-                                    >
-                                        {% trans "Won" %}
-                                    </span>
+                                    {% status_badge _("Won") variant="success" %}
                                 </div>
                             </label>
                         </div>
@@ -76,11 +72,7 @@
                                     </div>
                                 </div>
                                 <div class="ms-4 flex items-center gap-2">
-                                    <span
-                                        class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800"
-                                    >
-                                        {% trans "Lost" %}
-                                    </span>
+                                    {% status_badge _("Lost") variant="danger" %}
                                 </div>
                             </label>
                         </div>

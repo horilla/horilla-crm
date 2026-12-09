@@ -247,18 +247,7 @@
                                     Google Meet
                                 </span>
                                 {% if card.is_connected %}
-                                    <span
-                                        class="inline-flex items-center gap-1 text-xs font-medium text-green-700 bg-green-100 px-2 py-0.5 rounded-full"
-                                    >
-                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                                            <path
-                                                fill-rule="evenodd"
-                                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                                clip-rule="evenodd"
-                                            />
-                                        </svg>
-                                        {% trans "Enabled" %}
-                                    </span>
+                                    {% status_badge _("Enabled") variant="success" icon="check" %}
                                 {% endif %}
                             </h3>
                             <div class="p-4 pt-3">
@@ -333,18 +322,7 @@
                                 Microsoft Teams
                             </span>
                             {% if card.is_connected %}
-                                <span
-                                    class="inline-flex items-center gap-1 text-xs font-medium text-green-700 bg-green-100 px-2 py-0.5 rounded-full"
-                                >
-                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                                        <path
-                                            fill-rule="evenodd"
-                                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                            clip-rule="evenodd"
-                                        />
-                                    </svg>
-                                    {% trans "Connected" %}
-                                </span>
+                                {% status_badge _("Connected") variant="success" icon="check" %}
                             {% endif %}
                         </h3>
                         <div class="p-4 pt-3">

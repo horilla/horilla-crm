@@ -187,6 +187,20 @@ def _rule_model_class(rule):
     return model_cls
 
 
+def _get_workflow_rule(rule_pk):
+    """
+    Return the WorkflowRule for ``rule_pk`` (with its model), or None.
+
+    ``rule_pk`` comes from the request, so anything that is not a plain
+    integer fitting the id column is treated as "no such rule" instead of
+    reaching the database lookup, where it would raise.
+    """
+    rule_pk = str(rule_pk or "")
+    if not (rule_pk.isascii() and rule_pk.isdigit() and int(rule_pk) <= 2**63 - 1):
+        return None
+    return WorkflowRule.objects.filter(pk=rule_pk).select_related("model").first()
+
+
 def _is_offered_action_type(action_type, company):
     """Whether the action picker offers ``action_type`` to ``company``."""
     return any(key == action_type for key, _label in get_action_type_choices(company))
@@ -298,11 +312,7 @@ class WorkflowActionFieldsView(LoginRequiredMixin, View):
         if not _is_offered_action_type(action, active_company):
             return HttpResponse("")
 
-        rule = (
-            WorkflowRule.objects.filter(pk=rule_pk).select_related("model").first()
-            if rule_pk
-            else None
-        )
+        rule = _get_workflow_rule(rule_pk)
         context = _action_form_context(request, rule, action)
         context.update({"action": action, "rule_pk": rule_pk})
         return render(request, "workflow_action_fields_fragment.html", context)
@@ -322,11 +332,7 @@ class WorkflowActionValueWidgetView(LoginRequiredMixin, View):
         """Return the appropriate input widget configuration for a given field on the rule's model."""
         rule_pk = request.GET.get("rule_pk", "")
         field_name = request.GET.get("field_name", "")
-        rule = (
-            WorkflowRule.objects.filter(pk=rule_pk).select_related("model").first()
-            if rule_pk
-            else None
-        )
+        rule = _get_workflow_rule(rule_pk)
         model_cls = None
         if rule and rule.model_id:
             try:
@@ -407,7 +413,7 @@ class WorkflowActionSaveView(
     """HTMX view: GET returns action selector modal; POST saves the WorkflowAction."""
 
     def _get_rule(self, rule_pk):
-        return WorkflowRule.objects.filter(pk=rule_pk).select_related("model").first()
+        return _get_workflow_rule(rule_pk)
 
     def get(self, request, rule_pk=None, pk=None):
         """Render the WorkflowAction form in a modal for creating or editing an action."""
@@ -505,7 +511,7 @@ class WorkflowTimeTriggerSaveView(
     """GET: render the time-trigger form modal. POST: save the time-trigger action."""
 
     def _get_rule(self, rule_pk):
-        return WorkflowRule.objects.filter(pk=rule_pk).select_related("model").first()
+        return _get_workflow_rule(rule_pk)
 
     def get(self, request, rule_pk=None, pk=None):
         """Render the time-trigger action form modal for create or edit."""

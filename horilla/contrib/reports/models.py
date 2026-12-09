@@ -6,23 +6,44 @@ for presentation and serialization used by the reports UI.
 
 # Standard library imports
 import json
+import logging
+from datetime import date, datetime, timedelta
+from decimal import Decimal
 
 # Third-party imports (Django)
+from django.apps import apps
 from django.conf import settings
+from django.contrib.contenttypes.models import ContentType
+from django.db.models import (
+    BooleanField,
+    DateField,
+    DateTimeField,
+    DecimalField,
+    FloatField,
+    ForeignKey,
+    IntegerField,
+    TextField,
+)
+from django.db.models.fields.json import KT
+from django.db.models.functions import Cast
 
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
 from horilla.contrib.reports.utils import (
     _virtual_fields_for,
     get_report_related_fields,
+    register_virtual_field,
     resolve_report_field,
 )
 from horilla.contrib.utils.methods import render_template
 
 # First party imports (Horilla)
-from horilla.db import models
+from horilla.db import models, transaction
+from horilla.registry.feature import register_model_for_feature
 from horilla.registry.limiters import limit_content_types
 from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
+
+logger = logging.getLogger(__name__)
 
 
 class ReportFolder(HorillaCoreModel):
@@ -36,7 +57,12 @@ class ReportFolder(HorillaCoreModel):
         on_delete=models.CASCADE,
         verbose_name=_("Folder"),
     )
-    is_favourite = models.BooleanField(default=False)
+    favourited_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name="favourite_report_folders",
+        blank=True,
+        verbose_name=_("Favourited By"),
+    )
     report_folder_owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
@@ -147,8 +173,23 @@ class Report(HorillaCoreModel):
         null=True,
         verbose_name=_("Value Field (Y-axis)"),
     )
+    chart_limit = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        verbose_name=_("Show Largest Groups"),
+        help_text=_(
+            "Keep only the largest groups of the first row group, ranked by the "
+            "first aggregate column (record count when there is none). The chart, "
+            "pivot and details all show only these groups; empty shows all."
+        ),
+    )
 
-    is_favourite = models.BooleanField(default=False)
+    favourited_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name="favourite_reports",
+        blank=True,
+        verbose_name=_("Favourited By"),
+    )
     shared_with = models.ManyToManyField(
         settings.AUTH_USER_MODEL, blank=True, related_name="shared_reports"
     )
@@ -311,7 +352,7 @@ class Report(HorillaCoreModel):
         return fields_info
 
     def get_available_grouping_fields(self):
-        """Get direct fields first, then one level of related-field paths (e.g. "stage__stage_type").
+        """Get direct fields first, then one level of related-field paths (e.g. "relation__field").
 
         Used for filter/row-group/column-group pickers, which (unlike plain
         column selection) may traverse a single forward ForeignKey/OneToOne
@@ -511,3 +552,406 @@ class Report(HorillaCoreModel):
             path="reports/actions.html",
             context={"instance": self},
         )
+
+
+class HistoricalSnapshot(models.Model):
+    """
+    The tracked values of one record in one period, for historical trend reports.
+
+    One row per record per period (month by default), written by
+    ``HistoricalTrendModel.take_snapshots``; the row of a period
+    holds the values as they stood at its end.
+    """
+
+    content_type = models.ForeignKey(
+        HorillaContentType,
+        on_delete=models.CASCADE,
+        related_name="+",
+        verbose_name=_("Model"),
+    )
+    object_id = models.PositiveBigIntegerField(verbose_name=_("Record ID"))
+    snapshot_date = models.DateField(verbose_name=_("Snapshot Date"))
+    values = models.JSONField(default=dict, verbose_name=_("Values"))
+    company = models.ForeignKey(
+        "core.Company",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name=_("Company"),
+    )
+
+    class Meta:
+        """Meta options for HistoricalSnapshot."""
+
+        verbose_name = _("Historical Snapshot")
+        verbose_name_plural = _("Historical Snapshots")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["content_type", "object_id", "snapshot_date"],
+                name="unique_snapshot_per_record_per_day",
+            )
+        ]
+        indexes = [
+            models.Index(
+                fields=["content_type", "snapshot_date"], name="hist_snap_model_date"
+            ),
+        ]
+
+    # Reports treat these rows as a time series: a line chart over two groupings
+    # draws one line per group, and the snapshot date reads as a period.
+    is_historical_trend = True
+
+    DEFAULT_RETENTION_MONTHS = 24
+    BATCH_SIZE = 1000
+
+    @classmethod
+    def granularity(cls):
+        """How long a snapshot period is: "day", "week" or "month" (the
+        ``HISTORICAL_TREND_GRANULARITY`` setting, month by default)."""
+        value = getattr(settings, "HISTORICAL_TREND_GRANULARITY", "month")
+        return value if value in ("day", "week", "month") else "month"
+
+    @classmethod
+    def period_start(cls, day=None):
+        """First day of the snapshot period `day` falls in (today by default)."""
+        # First party imports (Horilla)
+        from horilla.utils import timezone
+
+        day = day or timezone.localdate()
+        granularity = cls.granularity()
+        if granularity == "day":
+            return day
+        if granularity == "week":
+            return day - timedelta(days=day.weekday())
+        return day.replace(day=1)
+
+    @classmethod
+    def format_report_value(cls, field_name, value):
+        """Period label for the snapshot date ("Nov 2026"), None for anything else."""
+        if field_name != "snapshot_date" or not hasattr(value, "strftime"):
+            return None
+        granularity = cls.granularity()
+        if granularity == "month":
+            return value.strftime("%b %Y")
+        if granularity == "week":
+            return value.strftime("Week of %d %b %Y")
+        return value.strftime("%d %b %Y")
+
+    @classmethod
+    def prune(cls, retention_months=None, today=None):
+        """
+        Thin rows older than the retention period to one per record per month
+        (the last row of that month), so old history stays small. Month
+        granularity already keeps one row a month, so only day and week rows
+        are thinned. Returns the number of rows deleted.
+        """
+        # First party imports (Horilla)
+        from horilla.utils import timezone
+
+        months = retention_months or getattr(
+            settings, "HISTORICAL_TREND_RETENTION_MONTHS", cls.DEFAULT_RETENTION_MONTHS
+        )
+        today = today or timezone.localdate()
+        total = today.year * 12 + today.month - 1 - int(months)
+        cutoff = date(total // 12, total % 12 + 1, 1)
+
+        old_rows = cls.objects.filter(snapshot_date__lt=cutoff)
+        keep = {}
+        for pk, content_type_id, object_id, snapshot_date in old_rows.values_list(
+            "pk", "content_type_id", "object_id", "snapshot_date"
+        ).iterator(chunk_size=cls.BATCH_SIZE):
+            key = (content_type_id, object_id, snapshot_date.year, snapshot_date.month)
+            if key not in keep or snapshot_date > keep[key][1]:
+                keep[key] = (pk, snapshot_date)
+        keep_pks = {pk for pk, _date in keep.values()}
+
+        doomed = [
+            pk
+            for (pk,) in old_rows.values_list("pk").iterator(chunk_size=cls.BATCH_SIZE)
+            if pk not in keep_pks
+        ]
+        deleted = 0
+        for start in range(0, len(doomed), cls.BATCH_SIZE):
+            chunk = doomed[start : start + cls.BATCH_SIZE]
+            deleted += cls.objects.filter(pk__in=chunk).delete()[0]
+        return deleted
+
+    def __str__(self):
+        return f"{self.content_type_id}:{self.object_id} @ {self.snapshot_date}"
+
+
+class HistoricalTrendManager(models.Manager):
+    """Only the snapshot rows of the model a history proxy tracks."""
+
+    def get_queryset(self):
+        tracked = self.model.get_tracked_model()
+        queryset = super().get_queryset()
+        if tracked is None:
+            return queryset.none()
+        content_type = ContentType.objects.get_for_model(tracked)
+        return queryset.filter(content_type_id=content_type.pk)
+
+
+class HistoricalTrendModel(models.Model):
+    """
+    Abstract base of a "<Model> (Historical)" report model.
+
+    An app remembers a model's values over time by declaring a proxy of
+    ``HistoricalSnapshot`` that also extends this class::
+
+        class CompanyHistory(HistoricalTrendModel, HistoricalSnapshot):
+            tracked_model = "core.Company"
+            tracked_fields = ["annual_revenue", "no_of_employees", "hq"]
+
+            class Meta:
+                proxy = True
+
+    The proxy lives, and migrates, in the app that owns the tracked model.
+    It only shows that model's rows, becomes a report type, and its columns
+    are the tracked values as they were. This class also does the work: it
+    stores the snapshots (``take_snapshots``) and registers the report fields
+    (``register_reports``), so an app only names the model and its fields.
+
+    A foreign key is stored as its id plus its display name at the time, so an
+    old owner or status keeps the name it had.
+    """
+
+    tracked_model = None  # "app_label.ModelName"
+    tracked_fields = []  # field names; "relation__field" reads a related value
+
+    RELATED_SEPARATOR = "__"
+    LABEL_SUFFIX = "_label"  # key of the stored display name of a foreign key
+
+    objects = HistoricalTrendManager()
+
+    # Every concrete subclass, added when its class is defined (the same way an
+    # onboarding step registers itself), so no app calls a register function.
+    history_models = []
+
+    class Meta:
+        """Meta options for HistoricalTrendModel."""
+
+        abstract = True
+
+    def __init_subclass__(cls, **kwargs):
+        super().__init_subclass__(**kwargs)
+        if cls.tracked_model and cls not in HistoricalTrendModel.history_models:
+            HistoricalTrendModel.history_models.append(cls)
+
+    @classmethod
+    def get_tracked_model(cls):
+        """The tracked model class, or None when its app is not installed."""
+        try:
+            return apps.get_model(cls.tracked_model)
+        except (LookupError, ValueError):
+            return None
+
+    @classmethod
+    def history_key(cls, name):
+        """Key/report field name of a tracked field: a related value such as
+        "relation__field" becomes "relation_field" (a report field name
+        cannot hold a double underscore)."""
+        return name.replace(cls.RELATED_SEPARATOR, "_")
+
+    # ----------------------------------------------------------- snapshots
+
+    @classmethod
+    def snapshot_values(cls, instance):
+        """The tracked values of one record: ``{key: stored value}``.
+
+        ``record_name`` is the record's display name. A field with no value is
+        left out (its key is missing, which reads as empty). A foreign key
+        also stores its display name under ``<field>_label``.
+        """
+
+        def jsonable(value):
+            if isinstance(value, Decimal):
+                return str(value)
+            if isinstance(value, (datetime, date)):
+                return value.isoformat()
+            return value
+
+        values = {"record_name": str(instance)}
+        for name in cls.tracked_fields:
+            if cls.RELATED_SEPARATOR in name:
+                # A value of the related record ("relation__field")
+                relation, _sep, leaf = name.partition(cls.RELATED_SEPARATOR)
+                related = getattr(instance, relation, None)
+                value = getattr(related, leaf, None) if related is not None else None
+                if value is not None:
+                    values[cls.history_key(name)] = jsonable(value)
+                continue
+            field = instance._meta.get_field(name)
+            value = getattr(instance, field.attname)
+            if value is None:
+                continue
+            values[name] = jsonable(value)
+            if isinstance(field, ForeignKey):
+                related = getattr(instance, name, None)
+                if related is not None:
+                    values[f"{name}{cls.LABEL_SUFFIX}"] = str(related)
+        return values
+
+    @classmethod
+    def take_snapshot(cls, period):
+        """Replace this model's rows of `period` with the current values of
+        every record, whatever company it belongs to. Returns the row count."""
+        model = cls.get_tracked_model()
+        manager = getattr(model, "all_objects", None) or model._base_manager
+        relations = [
+            name.split(cls.RELATED_SEPARATOR)[0]
+            for name in cls.tracked_fields
+            if cls.RELATED_SEPARATOR in name
+            or isinstance(model._meta.get_field(name), ForeignKey)
+        ]
+        records = manager.all()
+        if relations:
+            records = records.select_related(*relations)
+
+        content_type = ContentType.objects.get_for_model(model)
+        rows = [
+            HistoricalSnapshot(
+                content_type_id=content_type.pk,
+                object_id=instance.pk,
+                snapshot_date=period,
+                values=cls.snapshot_values(instance),
+                company_id=getattr(instance, "company_id", None),
+            )
+            for instance in records.iterator(chunk_size=HistoricalSnapshot.BATCH_SIZE)
+        ]
+        with transaction.atomic():
+            HistoricalSnapshot.objects.filter(
+                content_type_id=content_type.pk, snapshot_date=period
+            ).delete()
+            HistoricalSnapshot.objects.bulk_create(
+                rows, batch_size=HistoricalSnapshot.BATCH_SIZE
+            )
+        return len(rows)
+
+    @classmethod
+    def take_snapshots(cls, snapshot_date=None):
+        """
+        Store the current values of every tracked record for the current period.
+
+        One row per record per period: the first run of a period creates the
+        rows and each later run in the same period replaces them, so the row
+        left at the end of the period holds its closing values. Returns
+        ``{"model label": rows written}``.
+        """
+        period = HistoricalSnapshot.period_start(snapshot_date)
+        written = {}
+        for history_model in HistoricalTrendModel.history_models:
+            # A report type only appears in the Module list once its content
+            # type exists; ``migrate`` normally makes it.
+            ContentType.objects.get_for_model(history_model, for_concrete_model=False)
+            model = history_model.get_tracked_model()
+            if model is None:
+                logger.warning(
+                    "Historical trend model %s is not installed",
+                    history_model.tracked_model,
+                )
+                continue
+            written[model._meta.label] = history_model.take_snapshot(period)
+        return written
+
+    # ------------------------------------------------------ report fields
+
+    @classmethod
+    def register_reports(cls):
+        """Make every history proxy a report type with a report field per
+        tracked value. Runs once when the reports app is ready, after all
+        models are loaded."""
+        for history_model in HistoricalTrendModel.history_models:
+            if history_model.get_tracked_model() is None:
+                logger.warning(
+                    "Historical trend model %s is not installed",
+                    history_model.tracked_model,
+                )
+                continue
+            history_model.register_report()
+
+    @classmethod
+    def register_report(cls):
+        """Register this proxy as a report type and each tracked value as a
+        report field reading the stored JSON, so reports can group, filter
+        and total the values as they were."""
+        model = cls.get_tracked_model()
+        app_label = cls._meta.app_label
+        name = cls.__name__
+
+        register_model_for_feature(
+            app_label=app_label, model_name=name, features=["report_choices"]
+        )
+        # The record itself, then each tracked value.
+        register_virtual_field(
+            app_label=app_label,
+            model_name=name,
+            field_name="record_name",
+            verbose_name=_("Record"),
+            annotation=cls._text("record_name"),
+            show_in_detail=True,
+        )
+        for field_name in cls.tracked_fields:
+            if cls.RELATED_SEPARATOR in field_name:
+                relation, _sep, leaf = field_name.partition(cls.RELATED_SEPARATOR)
+                relation_field = model._meta.get_field(relation)
+                leaf_field = relation_field.related_model._meta.get_field(leaf)
+                register_virtual_field(
+                    app_label=app_label,
+                    model_name=name,
+                    field_name=cls.history_key(field_name),
+                    verbose_name=f"{relation_field.verbose_name} - {leaf_field.verbose_name}".title(),
+                    annotation=cls._typed(cls.history_key(field_name), leaf_field),
+                    choices=getattr(leaf_field, "choices", None) or None,
+                )
+                continue
+            field = model._meta.get_field(field_name)
+            is_foreign_key = isinstance(field, ForeignKey)
+            register_virtual_field(
+                app_label=app_label,
+                model_name=name,
+                field_name=field_name,
+                verbose_name=str(field.verbose_name).title(),
+                annotation=(
+                    cls._text(f"{field_name}{cls.LABEL_SUFFIX}")
+                    if is_foreign_key
+                    else cls._typed(field_name, field)
+                ),
+                choices=(
+                    None if is_foreign_key else getattr(field, "choices", None) or None
+                ),
+                show_in_detail=True,
+            )
+
+    @staticmethod
+    def _text(key):
+        """The stored value under `key` as text.
+
+        Cast to a plain text column so filters (``exact``, ``contains``...)
+        compare it as text: on a bare key lookup they treat it as JSON.
+        """
+        return Cast(KT(f"values__{key}"), TextField())
+
+    @staticmethod
+    def _typed(key, field):
+        """The stored value under `key`, cast to the field's own type."""
+        expression = KT(f"values__{key}")
+        if isinstance(field, DecimalField):
+            return Cast(
+                expression,
+                DecimalField(
+                    max_digits=field.max_digits or 18,
+                    decimal_places=field.decimal_places,
+                ),
+            )
+        for field_type in (
+            FloatField,
+            IntegerField,
+            DateTimeField,
+            DateField,
+            BooleanField,
+        ):
+            if isinstance(field, field_type):
+                return Cast(expression, field_type())
+        return Cast(expression, TextField())

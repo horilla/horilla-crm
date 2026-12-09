@@ -38,7 +38,8 @@ class ReportForm(HorillaModelForm):
             "chart_field",
             "chart_field_stacked",
             "chart_value_field",
-            "is_favourite",
+            "chart_limit",
+            "favourited_by",
             "shared_with",
         ]
 
@@ -150,7 +151,8 @@ class ChangeChartReportForm(HorillaModelForm):
             "chart_field",
             "chart_field_stacked",
             "chart_value_field",
-            "is_favourite",
+            "chart_limit",
+            "favourited_by",
             "shared_with",
             "report_owner",
         ]

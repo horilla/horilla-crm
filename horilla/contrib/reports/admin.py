@@ -15,4 +15,4 @@ admin.site.register(models.ReportFolder)
 class ReportAdmin(admin.ModelAdmin):
     """Admin configuration for Report."""
 
-    filter_horizontal = ("shared_with",)
+    filter_horizontal = ("shared_with", "favourited_by")

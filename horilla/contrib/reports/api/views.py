@@ -89,7 +89,6 @@ class ReportFolderViewSet(
 
     # Filtering on key fields and common core fields
     filterset_fields = [
-        "is_favourite",
         "report_folder_owner",
         "parent",
         "company",
@@ -160,7 +159,6 @@ class ReportViewSet(SearchFilterMixin, BulkOperationsMixin, viewsets.ModelViewSe
     filterset_fields = [
         "report_owner",
         "folder",
-        "is_favourite",
         "company",
         "created_by",
         "module",

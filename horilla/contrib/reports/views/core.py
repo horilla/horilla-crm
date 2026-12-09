@@ -50,6 +50,7 @@ from ..models import Report, ReportFolder
 from ..utils import detail_virtual_fields
 from ..views.toolkit.report_helper import (
     TEMP_REPORT_FIELDS,
+    get_accessible_report_or_404,
     limit_reports_to_viewable_modules,
 )
 
@@ -277,7 +278,7 @@ class FavouriteReportsListView(LoginRequiredMixin, HorillaListView):
     def get_queryset(self):
         """Return queryset filtered to favourite reports only."""
         queryset = super().get_queryset()
-        queryset = queryset.filter(is_favourite=True)
+        queryset = queryset.filter(favourited_by=self.request.user)
         return limit_reports_to_viewable_modules(queryset, self.request.user)
 
     columns = ["name", ("module", "module_verbose_name"), "folder"]
@@ -440,7 +441,7 @@ class FavouriteReportFolderListView(LoginRequiredMixin, HorillaListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(parent=None, is_favourite=True)
+        queryset = queryset.filter(parent=None, favourited_by=self.request.user)
         return queryset
 
     @cached_property
@@ -715,13 +716,12 @@ class MarkFolderAsFavouriteView(LoginRequiredMixin, View):
             messages.error(request, str(e))
             return ScriptResponse(reload=True)
 
+        # A favourite is personal, so any user who can view the folder may star it.
         user = request.user
-        if user.has_perm("reports.change_reportfolder") or (
-            user.has_perm("reports.change_own_reportfolder")
-            and folder.report_folder_owner == user
-        ):
-            folder.is_favourite = not folder.is_favourite
-            folder.save(update_fields=["is_favourite"])
+        if user in folder.favourited_by.all():
+            folder.favourited_by.remove(user)
+        else:
+            folder.favourited_by.add(user)
 
         # The star is toggled in the browser; no need to reload the table.
         return HttpResponse("")
@@ -747,17 +747,17 @@ class MarkReportAsFavouriteView(LoginRequiredMixin, View):
     def post(self, request, pk):
         """Handle POST request to toggle report favourite status."""
         try:
-            report = get_object_or_404(Report, pk=pk)
+            report = get_accessible_report_or_404(request, pk)
         except Exception as e:
             messages.error(request, str(e))
             return ScriptResponse(reload=True)
 
+        # A favourite is personal, so any user who can view the report may star it.
         user = request.user
-        if user.has_perm("reports.change_report") or (
-            user.has_perm("reports.change_own_report") and report.report_owner == user
-        ):
-            report.is_favourite = not report.is_favourite
-            report.save(update_fields=["is_favourite"])
+        if user in report.favourited_by.all():
+            report.favourited_by.remove(user)
+        else:
+            report.favourited_by.add(user)
 
         # The star is toggled in the browser; no need to reload the table.
         return HttpResponse("")
@@ -818,7 +818,7 @@ class SearchAvailableFieldsView(DetailView):
         field_type = request.GET.get("field_type", "columns")
 
         # Get all available fields. Grouping/Filter tabs may also pick one
-        # level of related-field paths (e.g. "stage__stage_type"); the
+        # level of related-field paths (e.g. "relation__field"); the
         # Columns tab stays direct-fields-only.
         model_class = report.model_class
         if field_type in ("grouping", "filter"):

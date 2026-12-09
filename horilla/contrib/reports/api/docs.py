@@ -8,7 +8,7 @@ List all report folders with optional filtering and search capabilities.
 
 You can:
 - Search across multiple fields using the 'search' parameter
-- Filter by specific fields using query parameters (e.g., ?is_favourite=true)
+- Filter by specific fields using query parameters (e.g., ?company=1)
 - Sort results using the 'ordering' parameter (if configured globally)
 """
 

@@ -13,7 +13,7 @@ from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import Count
 from django.template.loader import render_to_string
 
-from horilla.contrib.core.models import KanbanGroupBy
+from horilla.contrib.core.models import GroupByPreference
 from horilla.contrib.core.utils import get_user_field_permission
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import FieldError
@@ -79,7 +79,7 @@ class HorillaGroupByView(HorillaListView):
         exclude_fields, include_fields = self._get_kanban_exclude_include_fields(
             view_type
         )
-        temp = KanbanGroupBy(model_name=model_name, app_label=app_label)
+        temp = GroupByPreference(model_name=model_name, app_label=app_label)
         choices = temp.get_model_groupby_fields(
             user=self.request.user,
             exclude_fields=exclude_fields,
@@ -101,7 +101,7 @@ class HorillaGroupByView(HorillaListView):
         exclude_fields, include_fields = self._get_kanban_exclude_include_fields(
             "group_by"
         )
-        temp = KanbanGroupBy(model_name=model_name, app_label=app_label)
+        temp = GroupByPreference(model_name=model_name, app_label=app_label)
         choices = temp.get_model_groupby_fields(
             user=self.request.user,
             exclude_fields=exclude_fields,
@@ -117,7 +117,7 @@ class HorillaGroupByView(HorillaListView):
         """Return the ordered list of fields to nest rows by.
 
         Priority: `group_by` GET param (comma-separated, ordered) if it has at
-        least one valid+visible field, else the saved Kanban/GroupBy
+        least one valid+visible field, else the saved Group By
         preference as a single-field list, else the first allowed field.
         Nothing is cached in the session: the page URL carries the choice.
         Invalid/hidden/duplicate field names in the GET param are dropped
@@ -155,13 +155,15 @@ class HorillaGroupByView(HorillaListView):
 
         model_name = self.model.__name__
         app_label = self.model._meta.app_label
-        default_group = KanbanGroupBy.all_objects.filter(
+        default_group = GroupByPreference.all_objects.filter(
             model_name=model_name,
             app_label=app_label,
             user=self.request.user,
-            view_type="group_by",
         ).first()
-        preferred = default_group.field_name if default_group else self.group_by_field
+        saved = _clean(default_group.field_name.split(",")) if default_group else []
+        if saved:
+            return saved
+        preferred = self.group_by_field
         if (
             preferred
             and preferred in allowed
@@ -479,6 +481,13 @@ class HorillaGroupByView(HorillaListView):
         context["app_label"] = app_label
         context["model_name"] = model_name
         context["group_by_param"] = self.group_by_param
+        context["group_by_save_url"] = reverse(
+            "generics:group_by_preference_save",
+            kwargs={
+                "app_label": self.model._meta.app_label,
+                "model_name": self.model.__name__,
+            },
+        )
         context["group_by_field_choices"] = self.get_group_by_field_choices()
 
         if not group_by_fields:

@@ -32,15 +32,15 @@ from .models import (
     DatedConversionRate,
     Department,
     DetailFieldVisibility,
-    ExportSchedule,
     FieldPermission,
     FiscalYear,
     FiscalYearInstance,
+    GroupByPreference,
     Holiday,
     HorillaAttachment,
     HorillaContentType,
     ImportHistory,
-    KanbanGroupBy,
+    KanbanPreference,
     ListColumnVisibility,
     MultipleCurrency,
     PartnerRole,
@@ -53,6 +53,7 @@ from .models import (
     Role,
     SavedFilterList,
     ShiftHour,
+    SplitViewFieldVisibility,
     TeamRole,
     TimelineSpanBy,
 )
@@ -88,7 +89,8 @@ class HorillaAdminAuthenticationForm(AdminAuthenticationForm):
 
 admin.site.login_form = HorillaAdminAuthenticationForm
 
-admin.site.register(KanbanGroupBy)
+admin.site.register(KanbanPreference)
+admin.site.register(GroupByPreference)
 admin.site.register(TimelineSpanBy)
 admin.site.register(ListColumnVisibility)
 admin.site.register(PinnedView)
@@ -111,9 +113,9 @@ admin.site.register(RecycleBinPolicy)
 admin.site.register(RecentlyViewed)
 admin.site.register(ImportHistory)
 admin.site.register(HorillaAttachment)
-admin.site.register(ExportSchedule)
 admin.site.register(FieldPermission)
 admin.site.register(DetailFieldVisibility)
+admin.site.register(SplitViewFieldVisibility)
 
 
 @admin.register(User)

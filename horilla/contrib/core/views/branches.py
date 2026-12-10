@@ -131,7 +131,7 @@ class BranchNavbar(LoginRequiredMixin, HorillaNavView):
         if self.request.user.has_perm("core.view_company"):
             return [
                 {
-                    "action": _("Add Column to List"),
+                    "action": _("List Fields"),
                     "attrs": f"""
                             hx-get="{reverse_lazy("generics:column_selector")}?app_label={self.model_app_label}&model_name={self.model_name}&url_name={self.url_name}"
                             onclick="openModal()"

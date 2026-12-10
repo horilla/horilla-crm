@@ -4,6 +4,9 @@ Kanban group-by settings view for horilla.contrib.generics.
 Form view for configuring kanban board group-by field and options.
 """
 
+# Standard library imports
+import json
+
 # Third-party imports (Django)
 from django.contrib import messages
 
@@ -11,13 +14,14 @@ from horilla.apps import apps
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
-from horilla.contrib.core.models import KanbanGroupBy
+from horilla.contrib.core.models import GroupByPreference, KanbanPreference
+from horilla.core.exceptions import ValidationError
 from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import FormView, View
-from horilla.web import ScriptResponse
+from horilla.web import HttpResponse, ScriptResponse
 
-from ...forms import KanbanGroupByForm
+from ...forms import GroupByForm, KanbanGroupByForm
 from ..groupby import HorillaGroupByView
 
 # Local imports
@@ -30,6 +34,15 @@ class HorillaKanbanGroupByView(FormView):
 
     template_name = "kanban_settings_form.html"
     form_class = KanbanGroupByForm
+
+    def _view_type(self):
+        return self.request.GET.get("view_type") or self.request.POST.get("view_type")
+
+    def get_form_class(self):
+        """Group By has its own preference model and form; everything else is Kanban."""
+        if self._view_type() == "group_by":
+            return GroupByForm
+        return KanbanGroupByForm
 
     def get_form_kwargs(self):
         """Pass model_name, app_label, exclude/include fields, and view_type to the form."""
@@ -60,11 +73,10 @@ class HorillaKanbanGroupByView(FormView):
             "view_type"
         )
         if model_name and app_label:
-            kwargs["instance"] = KanbanGroupBy(
+            kwargs["instance"] = self.get_form_class()._meta.model(
                 model_name=model_name,
                 app_label=app_label,
                 user=self.request.user,
-                view_type=view_type,
             )
         kwargs["exclude_fields"] = exclude_fields
         kwargs["include_fields"] = include_fields
@@ -75,7 +87,9 @@ class HorillaKanbanGroupByView(FormView):
                 model_name, app_label, view_type, exclude_fields, include_fields
             )
             if selected:
-                kwargs["initial"]["field_name"] = selected
+                kwargs["initial"]["field_name"] = (
+                    selected.split(",") if view_type == "group_by" else selected
+                )
         return kwargs
 
     def _get_current_group_field(
@@ -83,17 +97,21 @@ class HorillaKanbanGroupByView(FormView):
     ):
         """Return the saved group-by field, else the view's default/first allowed field."""
         view_type = view_type or "kanban"
-        saved = (
-            KanbanGroupBy.all_objects.filter(
+        saved_qs = (
+            GroupByPreference.all_objects.filter(
                 model_name=model_name,
                 app_label=app_label,
                 user=self.request.user,
-                view_type=view_type,
             )
-            .values_list("field_name", flat=True)
-            .first()
+            if view_type == "group_by"
+            else KanbanPreference.all_objects.filter(
+                model_name=model_name,
+                app_label=app_label,
+                user=self.request.user,
+            )
         )
-        choices = KanbanGroupBy(
+        saved = saved_qs.values_list("field_name", flat=True).first()
+        choices = KanbanPreference(
             model_name=model_name, app_label=app_label
         ).get_model_groupby_fields(
             user=self.request.user,
@@ -101,7 +119,7 @@ class HorillaKanbanGroupByView(FormView):
             include_fields=include_fields,
         )
         allowed = [c[0] for c in choices]
-        if saved in allowed:
+        if saved and saved.split(",")[0] in allowed:
             return saved
         try:
             model = apps.get_model(app_label=app_label, model_name=model_name)
@@ -124,15 +142,29 @@ class HorillaKanbanGroupByView(FormView):
         )
         context["group_by_view_type"] = view_type
         context["settings_title"] = (
-            _("Group By Settings") if view_type == "group_by" else _("Kanban Settings")
+            _("Group By Settings") if view_type == "group_by" else _("Kanban Group By")
         )
         return context
 
     def form_valid(self, form):
-        """Save group-by settings, set user and view_type, refresh the board without a full reload."""
+        """Save group-by settings, set user, refresh the board without a full reload."""
         form.instance.user = self.request.user  # set the user server-side
-        form.instance.view_type = form.cleaned_data.get("view_type")
         form.save()
+        if self._view_type() == "group_by":
+            # The page keeps the fields chosen with its own "Add" selectors in the
+            # URL, which win over the saved ones; load the saved list instead.
+            value = json.dumps(form.instance.field_name)
+            return ScriptResponse(
+                close=True,
+                extra=(
+                    # An old ?group_by= in the address bar would win on the next reload.
+                    "var u=new URL(location.href);u.searchParams.delete('group_by');"
+                    "history.replaceState(history.state,'',u);"
+                    f"var g=$('#groupByValue');"
+                    f"if(g.length){{g.val({value}).trigger('change');}}"
+                    "else{$('#reloadButton').click();}"
+                ),
+            )
         return ScriptResponse(close=True, reload=True)
 
 
@@ -241,3 +273,37 @@ class GroupByExpandView(LoginRequiredMixin, View):
         except Exception as e:
             messages.error(request, f"Expand failed: {str(e)}")
             return ScriptResponse(reload=True)
+
+
+class GroupByPreferenceSaveView(LoginRequiredMixin, View):
+    """Save the fields picked in the Group By page selectors as the user's preference."""
+
+    def post(self, request, app_label, model_name, *args, **kwargs):
+        """Save the posted, comma-separated ``fields`` list; invalid lists are refused."""
+        try:
+            model = apps.get_model(
+                app_label=app_label.split(".")[-1], model_name=model_name
+            )
+        except LookupError:
+            return HttpResponse(status=404)
+        if not request.user.has_perm(
+            f"{model._meta.app_label}.view_{model._meta.model_name}"
+        ):
+            return HttpResponse(status=403)
+        names = []
+        for name in (request.POST.get("fields") or "").split(","):
+            name = name.strip()
+            if name and name not in names:
+                names.append(name)
+        if not names:
+            return HttpResponse(status=400)
+        try:
+            GroupByPreference(
+                model_name=model.__name__,
+                app_label=model._meta.app_label,
+                user=request.user,
+                field_name=",".join(names),
+            ).save()
+        except ValidationError:
+            return HttpResponse(status=400)
+        return HttpResponse(status=204)

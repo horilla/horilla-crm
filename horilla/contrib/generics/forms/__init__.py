@@ -8,6 +8,7 @@ from horilla.contrib.generics.forms import HorillaModelForm, KanbanGroupByForm
 from horilla.contrib.generics.forms.constants import HORILLA_FORM_EXCLUDE
 
 from horilla.contrib.generics.forms.generics import (
+    GroupByForm,
     KanbanGroupByForm,
     TimelineSpanByForm,
     ColumnSelectionForm,
@@ -32,6 +33,7 @@ from horilla.contrib.generics.forms.single_step import HorillaModelForm
 
 __all__ = [
     # Base Forms
+    "GroupByForm",
     "KanbanGroupByForm",
     "TimelineSpanByForm",
     "ColumnSelectionForm",

@@ -1,6 +1,6 @@
 // Group-by field builder (rows of field selects above the grouped table).
 // The URL query parameter name is passed via data-group-by-param on the script tag.
-(function (groupByParam) {
+(function (groupByParam, saveUrl, csrfToken) {
   var $rows = $("#groupByRows");
   var suppressChangeHandler = false;
 
@@ -72,15 +72,24 @@
       return;
     }
     document.getElementById("groupByValue").value = values.join(",");
-    // The group-by request itself doesn't push a URL (it targets the view
-    // fragment, not the page), so mirror the choice into the page URL.
-    // A reload then forwards group_by to the fragment and keeps every level.
-    try {
-      var pageUrl = new URL(window.location.href);
-      pageUrl.searchParams.set(groupByParam, values.join(","));
-      window.history.replaceState(window.history.state, "", pageUrl.toString());
-    } catch (err) {
-      /* URL sync is best-effort */
+    // Keep Group By Settings in step with what the page shows.
+    if (saveUrl) {
+      var cookieToken = (document.cookie.match(/(?:^|; )csrftoken=([^;]*)/) || [])[1];
+      fetch(saveUrl, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "X-CSRFToken": csrfToken || cookieToken || "",
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: "fields=" + encodeURIComponent(values.join(",")),
+      }).then(function (res) {
+        if (!res.ok) {
+          console.error("Group By preference was not saved (HTTP " + res.status + ")");
+        }
+      }).catch(function (err) {
+        console.error("Group By preference was not saved", err);
+      });
     }
     htmx.trigger("#groupByValue", "change");
   }
@@ -134,4 +143,8 @@
       $("#groupByAddRow").prop("disabled", true);
     }
   });
-})(document.currentScript.dataset.groupByParam);
+})(
+  document.currentScript.dataset.groupByParam,
+  document.currentScript.dataset.saveUrl,
+  document.currentScript.dataset.csrfToken
+);

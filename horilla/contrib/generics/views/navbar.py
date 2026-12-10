@@ -507,7 +507,7 @@ class HorillaNavView(TemplateView):
 
             # Pull branch: layout-specific actions (kanban / group_by / list + quick filters)
             kanban_settings_action = {
-                "action": _("Kanban Settings"),
+                "action": _("Kanban Group By"),
                 "attrs": f"""
                     hx-get="{reverse_lazy("generics:create_kanban_group")}?model={self.model_name}&app_label={self.model_app_label}&exclude_fields={self.exclude_kanban_fields}&view_type=kanban"
                     onclick="openModal()"
@@ -515,10 +515,11 @@ class HorillaNavView(TemplateView):
                     hx-swap="innerHTML"
                     """,
             }
-            group_by_settings_action = {
-                "action": _("Group By Settings"),
+            kanban_card_fields_action = {
+                "action": _("Kanban Card Fields"),
                 "attrs": f"""
-                    hx-get="{reverse_lazy("generics:create_kanban_group")}?model={self.model_name}&app_label={self.model_app_label}&exclude_fields={self.exclude_kanban_fields}&view_type=group_by"
+                    hx-get="{reverse_lazy('generics:kanban_card_field_selector')}?app_label={self.model_app_label}&model_name={self.model_name}"
+                    hx-vals='js:{{view_key: kanbanActiveViewKey()}}'
                     onclick="openModal()"
                     hx-target="#modalBox"
                     hx-swap="innerHTML"
@@ -537,7 +538,7 @@ class HorillaNavView(TemplateView):
                 if exclude_list:
                     column_selector_base_url += "&exclude=" + ",".join(exclude_list)
             add_column_action = {
-                "action": _("Add Column to List"),
+                "action": _("List Fields"),
                 "attrs": f"""
                     hx-get="{column_selector_base_url}"
                     hx-include="#active-list-url-name"
@@ -547,7 +548,7 @@ class HorillaNavView(TemplateView):
                     """,
             }
             split_column_action = {
-                "action": _("Add Column to Split View"),
+                "action": _("Split View Fields"),
                 "attrs": f"""
                     hx-get="{reverse_lazy('generics:split_column_selector')}?app_label={self.model_app_label}&model_name={self.model_name}"
                     onclick="openModal()"
@@ -574,6 +575,7 @@ class HorillaNavView(TemplateView):
 
             if layout == "kanban":
                 actions.append(kanban_settings_action)
+                actions.append(kanban_card_fields_action)
             elif layout == "timeline" and timeline_settings_action:
                 actions.append(timeline_settings_action)
             elif layout == "list":
@@ -582,7 +584,4 @@ class HorillaNavView(TemplateView):
                     actions.append(add_quick_filter_action)
             elif layout == "split_view":
                 actions.append(split_column_action)
-            elif layout == "group_by":
-                if getattr(self, "group_by_url", None):
-                    actions.append(group_by_settings_action)
         return actions

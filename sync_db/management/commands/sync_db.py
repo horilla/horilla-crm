@@ -206,12 +206,14 @@ class Command(LogMixin, BaseCommand):
         self.warn("Updating app_label fields...")
 
         MODELS = [
-            ("core", "KanbanGroupBy"),
+            ("core", "KanbanPreference"),
+            ("core", "GroupByPreference"),
             ("core", "TimelineSpanBy"),
             ("core", "QuickFilter"),
             ("core", "ImportHistory"),
             ("core", "ListColumnVisibility"),
             ("core", "DetailFieldVisibility"),
+            ("core", "SplitViewFieldVisibility"),
         ]
 
         total_updates = 0

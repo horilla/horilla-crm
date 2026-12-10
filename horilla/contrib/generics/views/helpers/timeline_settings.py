@@ -1,5 +1,5 @@
 """
-Timeline settings persisted per user (TimelineSpanBy), KanbanGroupBy-style FormView.
+Timeline settings persisted per user (TimelineSpanBy), KanbanPreference-style FormView.
 """
 
 # Standard library imports

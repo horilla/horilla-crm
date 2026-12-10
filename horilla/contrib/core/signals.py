@@ -41,6 +41,7 @@ from .models import (
     ListColumnVisibility,
     MultipleCurrency,
     Role,
+    SplitViewFieldVisibility,
 )
 from .services.fiscal_year_service import FiscalYearService
 from .utils import fetch_exchange_rates_bulk, get_user_field_permission
@@ -455,7 +456,8 @@ _raw_load_state = threading.local()
 
 
 def _get_raw_load_state():
-    """Return (creating if needed) the thread-local state used to batch raw-load permission provisioning."""
+    """Return (creating if needed) the thread-local state used to batch
+    raw-load permission provisioning."""
     if not hasattr(_raw_load_state, "user_pks"):
         _raw_load_state.user_pks = set()
         _raw_load_state.role_pks = set()
@@ -805,11 +807,13 @@ def ensure_role_view_own_permissions(sender, instance, created, **kwargs):
 
                 if created:
                     print(
-                        f"✓ Assigned {len(missing_perm_ids)} view_own permissions to new role '{instance.role_name}'"
+                        f"✓ Assigned {len(missing_perm_ids)} view_own permissions "
+                        f"to new role '{instance.role_name}'"
                     )
                 else:
                     print(
-                        f"✓ Updated {len(missing_perm_ids)} view_own permissions for role '{instance.role_name}'"
+                        f"✓ Updated {len(missing_perm_ids)} view_own permissions "
+                        f"for role '{instance.role_name}'"
                     )
 
                 if members.exists():
@@ -1094,10 +1098,14 @@ def clear_column_visibility_cache_on_permission_change(sender, instance, **kwarg
                             )
 
                     # Clear cache for this entry
-                    cache_key = f"visible_columns_{entry.user.id}_{entry.app_label}_{entry.model_name}_{entry.context}_{entry.url_name}"
+                    cache_key = (
+                        f"visible_columns_{entry.user.id}_{entry.app_label}"
+                        f"_{entry.model_name}_{entry.context}_{entry.url_name}"
+                    )
                     cache.delete(cache_key)
 
-                # Update DetailFieldVisibility: remove hidden fields from header_fields and details_fields
+                # Update DetailFieldVisibility: remove hidden fields from
+                # header_fields and details_fields
                 meta_model_name = getattr(model._meta, "model_name", model_name.lower())
                 detail_visibility_entries = DetailFieldVisibility.all_objects.filter(
                     user=user, app_label=app_label
@@ -1145,6 +1153,24 @@ def clear_column_visibility_cache_on_permission_change(sender, instance, **kwarg
                             detail_entry.save(
                                 update_fields=["header_fields", "details_fields"]
                             )
+
+                    # Split-view field selections must drop the hidden field too
+                    for split_entry in SplitViewFieldVisibility.all_objects.filter(
+                        user=user, app_label=app_label
+                    ).filter(Q(model_name=model_name) | Q(model_name=meta_model_name)):
+                        kept = [
+                            item
+                            for item in (split_entry.details_fields or [])
+                            if (
+                                item[1]
+                                if isinstance(item, (list, tuple)) and len(item) >= 2
+                                else item
+                            )
+                            not in (field_name, f"get_{field_name}_display")
+                        ]
+                        if len(kept) != len(split_entry.details_fields or []):
+                            split_entry.details_fields = kept
+                            split_entry.save(update_fields=["details_fields"])
 
                 elif current_permission != "hidden":
                     try:
@@ -1347,7 +1373,10 @@ def clear_list_column_cache_for_model(content_type, affected_users=None):
             visibility_queryset = visibility_queryset.filter(user_id__in=affected_users)
 
         for visibility in visibility_queryset:
-            cache_key = f"visible_columns_{visibility.user.id}_{app_label}_{model_name}_{visibility.context}_{visibility.url_name}"
+            cache_key = (
+                f"visible_columns_{visibility.user.id}_{app_label}"
+                f"_{model_name}_{visibility.context}_{visibility.url_name}"
+            )
             cache.delete(cache_key)
 
     except Exception as e:

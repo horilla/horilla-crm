@@ -39,6 +39,11 @@ urlpatterns = [
         name="group_by_expand",
     ),
     path(
+        "group-by-preference/<str:app_label>/<str:model_name>/",
+        views.helpers.GroupByPreferenceSaveView.as_view(),
+        name="group_by_preference_save",
+    ),
+    path(
         "create-kanban-group/",
         views.helpers.HorillaKanbanGroupByView.as_view(),
         name="create_kanban_group",
@@ -55,7 +60,7 @@ urlpatterns = [
     ),
     path(
         "reset-columns-to-default/",
-        views.helpers.ResetColumnToDefaultView.as_view(),
+        views.helpers.ListColumnSelectFormView.as_view(reset_only=True),
         name="reset_columns_to_default",
     ),
     path(
@@ -65,7 +70,7 @@ urlpatterns = [
     ),
     path(
         "save-detail-fields/",
-        views.helpers.SaveDetailFieldsView.as_view(),
+        views.helpers.DetailFieldSelectorView.as_view(),
         name="save_detail_fields",
     ),
     path(
@@ -74,8 +79,13 @@ urlpatterns = [
         name="split_column_selector",
     ),
     path(
+        "kanban-card-field-selector/",
+        views.helpers.KanbanCardFieldSelectorView.as_view(),
+        name="kanban_card_field_selector",
+    ),
+    path(
         "reset-detail-fields/",
-        views.helpers.ResetDetailFieldsView.as_view(),
+        views.helpers.DetailFieldSelectorView.as_view(reset_only=True),
         name="reset_detail_fields",
     ),
     path(

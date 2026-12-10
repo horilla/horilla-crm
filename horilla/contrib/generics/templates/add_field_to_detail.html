@@ -26,7 +26,7 @@
         }
 
         .field-list-box {
-            height: 200px !important;
+            height: 240px !important;
         }
     }
 
@@ -38,14 +38,14 @@
         }
 
         .field-list-box {
-            height: 240px !important;
+            height: 280px !important;
         }
     }
 
     /* Desktop: full layout */
     @media (min-width: 1100px) {
         .field-list-box {
-            height: 300px !important;
+            height: 340px !important;
         }
     }
 
@@ -106,10 +106,8 @@
                         <div class="section-columns-grid grid grid-cols-2 gap-2 sm:gap-4">
                             <!-- Available -->
                             <div class="min-w-0">
-                                <h4 class="text-xs sm:text-sm font-semibold text-center pb-2 sm:pb-3 truncate">
-                                    {% trans "Available Fields" %}
-                                </h4>
                                 <div class="field-list-box border border-[#e5e5e5] rounded-[10px] overflow-hidden flex flex-col">
+                                    <h4 class="flex-shrink-0 text-xs sm:text-sm font-semibold text-center py-2.5 border-b border-[#e5e5e5] truncate">{% trans "Available Fields" %}</h4>
                                     <div class="flex-shrink-0 p-2 sm:p-4 sm:pb-2">
                                         <input
                                             type="search"
@@ -143,10 +141,8 @@
 
                             <!-- Visible -->
                             <div class="min-w-0">
-                                <h4 class="text-xs sm:text-sm font-semibold text-center pb-2 sm:pb-3 truncate">
-                                    {% trans "Visible Fields" %}
-                                </h4>
                                 <div class="field-list-box border border-[#e5e5e5] rounded-[10px] overflow-hidden flex flex-col">
+                                    <h4 class="flex-shrink-0 text-xs sm:text-sm font-semibold text-center py-2.5 border-b border-[#e5e5e5] truncate">{% trans "Visible Fields" %}</h4>
                                     <div class="flex-shrink-0 p-2 sm:p-4 sm:pb-2">
                                         <input
                                             type="search"
@@ -187,10 +183,8 @@
                         <div class="section-columns-grid grid grid-cols-2 gap-2 sm:gap-4">
                             <!-- Available -->
                             <div class="min-w-0">
-                                <h4 class="text-xs sm:text-sm font-semibold text-center pb-2 sm:pb-3 truncate">
-                                    {% trans "Available Fields" %}
-                                </h4>
                                 <div class="field-list-box border border-[#e5e5e5] rounded-[10px] overflow-hidden flex flex-col">
+                                    <h4 class="flex-shrink-0 text-xs sm:text-sm font-semibold text-center py-2.5 border-b border-[#e5e5e5] truncate">{% trans "Available Fields" %}</h4>
                                     <div class="flex-shrink-0 p-2 sm:p-4 sm:pb-2">
                                         <input
                                             type="search"
@@ -224,10 +218,8 @@
 
                             <!-- Visible -->
                             <div class="min-w-0">
-                                <h4 class="text-xs sm:text-sm font-semibold text-center pb-2 sm:pb-3 truncate">
-                                    {% trans "Visible Fields" %}
-                                </h4>
                                 <div class="field-list-box border border-[#e5e5e5] rounded-[10px] overflow-hidden flex flex-col">
+                                    <h4 class="flex-shrink-0 text-xs sm:text-sm font-semibold text-center py-2.5 border-b border-[#e5e5e5] truncate">{% trans "Visible Fields" %}</h4>
                                     <div class="flex-shrink-0 p-2 sm:p-4 sm:pb-2">
                                         <input
                                             type="search"
@@ -262,8 +254,9 @@
                 </div>
             </div>
 
+                            <div class="px-3 sm:px-4">{% error_box error extra_attr="data-field-error" %}</div>
             <!-- Footer actions -->
-            <div class="flex flex-wrap justify-end gap-2 px-3 py-2 sm:px-4 sm:py-3 border-t border-[#e5e5e5]">
+            <div class="flex flex-wrap justify-end gap-2 px-3 py-2 sm:px-4 sm:py-3">
                 {% if has_custom_visibility %}
                     <button
                         type="button"

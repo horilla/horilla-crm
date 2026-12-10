@@ -5,12 +5,13 @@ saved filters, pinned views, and quick filters in the Horilla platform.
 
 # Django imports
 # Standard library imports
-import logging
 
 # Third-party imports (Django)
 from django.conf import settings
 
 from horilla.apps import apps
+from horilla.contrib.core.models.group_by_mixin import GroupByFieldsMixin
+from horilla.contrib.core.models.user_preference import UserViewPreference
 from horilla.contrib.utils.middlewares import _thread_local
 from horilla.core.exceptions import ValidationError
 from horilla.db import models
@@ -20,153 +21,79 @@ from horilla.registry.permission_registry import permission_exempt_model
 from horilla.utils import timezone
 from horilla.utils.translation import gettext_lazy as _
 
-logger = logging.getLogger(__name__)
-
 
 @permission_exempt_model
-class KanbanGroupBy(models.Model):
+class KanbanPreference(GroupByFieldsMixin, UserViewPreference):
     """
-    Model to store user preferences for grouping in Kanban and Group By views.
-    view_type separates settings: 'kanban' for kanban board, 'group_by' for group-by list.
+    Model to store user preferences for the Kanban view: the field the board is
+    grouped by and the fields shown on its cards.
     """
 
-    VIEW_TYPE_CHOICES = [
-        ("kanban", _("Kanban")),
-        ("group_by", _("Group By")),
-    ]
-
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.PROTECT,
-        verbose_name=_("Column User"),
-        related_name="kanban_column",
-    )
-    model_name = models.CharField(
-        max_length=100,
-        help_text=_("Name of the model (e.g., 'User') to group by."),
-    )
-    app_label = models.CharField(max_length=100)
-    view_type = models.CharField(
-        max_length=20,
-        choices=VIEW_TYPE_CHOICES,
-        default="kanban",
-        help_text=_("Whether this setting is for Kanban view or Group By view."),
-    )
+    # Blank when the user only customised the card fields: the view's default
+    # group then applies.
     field_name = models.CharField(
         max_length=100,
+        blank=True,
+        default="",
         help_text=_(
             "Name of the field that can be used for grouping (ChoiceField or ForeignKey)."
         ),
     )
-    all_objects = models.Manager()
-
-    def get_model_groupby_fields(
-        self, exclude_fields=None, include_fields=None, user=None
-    ):
-        """
-        Retrieve valid fields for grouping in the selected model.
-        When user is provided, excludes fields with 'hidden' (don't show) permission.
-        """
-        if exclude_fields is None:
-            exclude_fields = []
-        # Always exclude country from kanban/group_by choices across all models
-        exclude_fields = list(exclude_fields) + ["country"]
-        # The company field is only offered when "all companies" is enabled.
-        request = getattr(_thread_local, "request", None)
-        session = getattr(request, "session", None)
-        if session is not None and not session.get("show_all_companies", False):
-            exclude_fields.append("company")
-
-        try:
-            model = apps.get_model(app_label=self.app_label, model_name=self.model_name)
-            choices = []
-
-            for field in model._meta.get_fields():
-                if field.name in exclude_fields:
-                    continue
-
-                if include_fields is not None and field.name not in include_fields:
-                    continue
-
-                # Fields that cannot be edited (editable=False) are not offered
-                # for grouping.
-                if not getattr(field, "editable", True):
-                    continue
-
-                if isinstance(field, models.CharField) and field.choices:
-                    choices.append((field.name, field.verbose_name or field.name))
-                elif isinstance(field, models.ForeignKey):
-                    choices.append((field.name, field.verbose_name or field.name))
-
-            if user and choices:
-                # Local imports
-                from ..utils import filter_hidden_fields
-
-                field_names = [c[0] for c in choices]
-                allowed = filter_hidden_fields(user, model, field_names)
-                choices = [c for c in choices if c[0] in allowed]
-
-            return choices
-        except (LookupError, ValueError) as e:
-            logger.error(
-                "Error retrieving model groupby fields for %s.%s: %s",
-                self.app_label,
-                self.model_name,
-                e,
-            )
-            return []
-
-    def clean(self):
-        """
-        Validate that the field_name is a valid ChoiceField or ForeignKey in the selected model.
-        Respects field-level permissions when user is available from request.
-        """
-        request = getattr(_thread_local, "request", None)
-        user = getattr(request, "user", None) if request else None
-        choices = self.get_model_groupby_fields(user=user)
-        if not self.field_name:
-            return
-
-        if not any(self.field_name == choice[0] for choice in choices):
-            raise ValidationError(
-                f"'{self.field_name}' is not a valid ChoiceField or ForeignKey in model '{self.model_name}'."
-            )
+    # Fields shown on the cards, per kanban view class (a page can have several,
+    # e.g. one per tab): {"ViewClassName": [[verbose_name, field_name], ...]}.
+    # A view with no entry uses its own columns.
+    card_fields = models.JSONField(default=dict, blank=True)
 
     def save(self, *args, **kwargs):
-        """
-        Run validation before saving.
-        Override the unique constraint by deleting existing entries.
-        """
-        self.clean()
-        request = getattr(_thread_local, "request")
-        existing = KanbanGroupBy.all_objects.filter(
-            model_name=self.model_name,
-            app_label=self.app_label,
-            user=request.user,
-            view_type=self.view_type,
-        )
-
-        # Delete them before saving this one
-        if existing.exists():
-            existing.delete()
-
+        """Changing the group field must not drop the saved card fields."""
+        if not self.card_fields:
+            request = getattr(_thread_local, "request", None)
+            if request is not None:
+                previous = (
+                    type(self)
+                    .all_objects.filter(
+                        model_name=self.model_name,
+                        app_label=self.app_label,
+                        user=request.user,
+                    )
+                    .values_list("card_fields", flat=True)
+                    .first()
+                )
+                self.card_fields = previous or {}
         super().save(*args, **kwargs)
-
-    def __str__(self):
-        return f"{self.model_name} by {self.field_name}"
 
     class Meta:
         """
-        Meta options for the KanbanGroupBy model.
+        Meta options for the KanbanPreference model.
         """
 
-        unique_together = ("model_name", "app_label", "user", "view_type")
+        unique_together = ("model_name", "app_label", "user")
+
+
+@permission_exempt_model
+class GroupByPreference(GroupByFieldsMixin, UserViewPreference):
+    """Model to store user preferences for grouping in the Group By list view."""
+
+    field_name = models.CharField(
+        max_length=100,
+        help_text=_(
+            "Field used for grouping (ChoiceField or ForeignKey); sub-group fields "
+            "follow it, comma-separated, in order."
+        ),
+    )
+
+    class Meta:
+        """
+        Meta options for the GroupByPreference model.
+        """
+
+        unique_together = ("model_name", "app_label", "user")
 
 
 @permission_exempt_model
 class TimelineSpanBy(models.Model):
     """
-    Per-user persisted timeline bar start/end date fields (like KanbanGroupBy for grouping).
+    Per-user persisted timeline bar start/end date fields (like KanbanPreference for grouping).
     """
 
     user = models.ForeignKey(

@@ -13,9 +13,9 @@
             <form
                 id="fieldSelectorForm"
                 method="post"
-                hx-post="{% url 'generics:split_column_selector' %}"
-                hx-target="body"
-                hx-swap="beforeend"
+                hx-post="{{ selector_url }}"
+                hx-target="{{ form_target|default:'body' }}"
+                hx-swap="{{ form_swap|default:'beforeend' }}"
                 data-available-link-class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 items-center gap-2 cursor-move"
                 data-visible-link-class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] items-center gap-2 cursor-move"
             >
@@ -33,16 +33,13 @@
                             </ul>
                         </div>
                     {% endif %}
-                    {% if error %}
-                        <div class="text-red-500 text-sm mb-4">{{ error }}</div>
-                    {% endif %}
-                    {% modal_header _('Select Fields to Display in Split View') %}
+                    {% modal_header modal_title %}
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 h-[300px] md:h-auto overflow-hidden overflow-y-auto">
                         <!-- Available Fields -->
                         <div class="mt-4">
-                            <h2 class="text-sm font-semibold text-center pb-3">{% trans "Available Fields" %}</h2>
-                            <div class="border-[1px] border-[solid] border-[#e5e5e5] rounded-[10px] h-[300px] overflow-hidden flex flex-col">
+                            <div class="border-[1px] border-[solid] border-[#e5e5e5] rounded-[10px] h-[340px] overflow-hidden flex flex-col">
+                                <h2 class="flex-shrink-0 text-sm font-semibold text-center py-2.5 border-b border-[#e5e5e5]">{% trans "Available Fields" %}</h2>
                                 <div class="flex-shrink-0 p-4 pb-2">
                                     <input
                                         type="search"
@@ -53,12 +50,13 @@
                                     >
                                 </div>
                                 <ul class="flex-1 overflow-y-auto p-4 pt-2" id="availableFields">
-                                    {% for verbose_name, field_name in available_fields %}
+                                    {% for verbose_name, field_name, icon, slot in available_fields %}
                                         <li
                                             data-field-name="{{ field_name }}"
                                             data-verbose-name="{% trans verbose_name %}"
+                                            data-icon="{{ icon }}"
                                         >
-                                            <div class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
+                                            <div class="hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] mb-1 items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span>{% if slot %}<span data-slot-badge class="inline-flex h-4 shrink-0 items-center justify-center rounded-full border border-primary-600 bg-white px-1.5 pt-px text-[9px] font-medium leading-none text-primary-600">{{ slot }}</span>{% endif %}{% if icon %}<i class="fa-solid {{ icon }} text-xs shrink-0 text-primary-600 ms-auto" data-field-icon></i>{% endif %}</div>
                                         </li>
                                     {% endfor %}
                                 </ul>
@@ -66,8 +64,13 @@
                         </div>
                         <!-- Visible Fields -->
                         <div class="mt-4">
-                            <h2 class="text-sm font-semibold text-center pb-3">{% trans "Visible Fields" %}</h2>
-                            <div class="border-[1px] border-[solid] border-[#e5e5e5] rounded-[10px] h-[300px] overflow-hidden flex flex-col">
+                            <div class="border-[1px] border-[solid] border-[#e5e5e5] rounded-[10px] h-[340px] overflow-hidden flex flex-col">
+                                <h2 class="flex-shrink-0 text-sm font-semibold text-center py-2.5 border-b border-[#e5e5e5]">
+                                {% trans "Visible Fields" %}
+                                {% if max_visible %}
+                                    <span id="visibleFieldCount" class="ms-1 text-xs font-normal text-gray-500 select-none" data-label="{% trans 'Body' %}"></span>
+                                {% endif %}
+                            </h2>
                                 <div class="flex-shrink-0 p-4 pb-2">
                                     <input
                                         type="search"
@@ -77,13 +80,14 @@
                                         autocomplete="off"
                                     >
                                 </div>
-                                <ul class="flex gap-2 flex-col flex-1 overflow-y-auto p-4 pt-2" id="visibleFields">
-                                    {% for verbose_name, field_name in visible_fields %}
+                                <ul class="flex gap-2 flex-col flex-1 overflow-y-auto p-4 pt-2" id="visibleFields" data-slot-labels="{{ slot_labels }}" data-max-visible="{{ max_visible }}">
+                                    {% for verbose_name, field_name, icon, slot in visible_fields %}
                                         <li
                                             data-field-name="{{ field_name }}"
                                             data-verbose-name="{% trans verbose_name %}"
+                                            data-icon="{{ icon }}"
                                         >
-                                            <div class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span></div>
+                                            <div class="bg-primary-300 hover:border-primary-600 transition duration-300 hover:text-primary-600 px-[10px] py-[8px] w-full flex text-[#333] border-[1px] border-[solid] border-[#dddddd] rounded-[5px] text-[.8rem] items-center gap-2 cursor-move"><i class="fa-solid fa-grip-vertical text-xs shrink-0"></i><span>{% trans verbose_name %}</span>{% if slot %}<span data-slot-badge class="inline-flex h-4 shrink-0 items-center justify-center rounded-full border border-primary-600 bg-white px-1.5 pt-px text-[9px] font-medium leading-none text-primary-600">{{ slot }}</span>{% endif %}{% if icon %}<i class="fa-solid {{ icon }} text-xs shrink-0 text-primary-600 ms-auto" data-field-icon></i>{% endif %}</div>
                                         </li>
                                     {% endfor %}
                                 </ul>
@@ -92,19 +96,22 @@
                     </div>
                 </div>
                 <input type="hidden" name="app_label" value="{{ app_label }}">
-                <input type="hidden" name="model_name" value="{{ model_name }}">
-                <input type="hidden" name="url_name" value="{{url_name}}">
+                <input type="hidden" name="model_name" value="{{ model_name_value|default:model_name }}">
+                {% if url_name %}<input type="hidden" name="url_name" value="{{ url_name }}">{% endif %}
+                {% if exclude_fields %}<input type="hidden" name="exclude" value="{{ exclude_fields }}">{% endif %}
+                <input type="hidden" name="view_key" value="{{ view_key }}">
                 <select name="visible_fields" multiple class="hidden">
-                    {% for verbose_name, field_name in visible_fields %}
+                    {% for verbose_name, field_name, icon, slot in visible_fields %}
                         <option value="{{ field_name }}" selected>{{ verbose_name }}</option>
                     {% endfor %}
                 </select>
+                                    <div class="px-3 sm:px-4">{% error_box error extra_attr="data-field-error" %}</div>
                 <div class="flex justify-end gap-2 px-3 py-2 sm:px-4 sm:py-3">
                     {% if has_custom_visibility %}
                         <button
                             type="button"
-                            hx-post="{% url 'generics:split_column_selector' %}"
-                            hx-vals='{"app_label": "{{ app_label }}", "model_name": "{{ model_name }}", "url_name": "{{ url_name }}", "reset": "1"}'
+                            hx-post="{{ reset_url|default:selector_url }}"
+                            hx-vals='{% if reset_vals %}{{ reset_vals }}{% else %}{"app_label": "{{ app_label }}", "model_name": "{{ model_name }}", "view_key": "{{ view_key }}", "reset": "1"}{% endif %}'
                             hx-target="#modalBox"
                             hx-swap="innerHTML"
                             class="outline outline-1 outline-offset-[-1px] outline-primary-600 rounded-md hover:bg-primary-300 transition duration-300 text-primary-600 text-sm px-4 py-2"

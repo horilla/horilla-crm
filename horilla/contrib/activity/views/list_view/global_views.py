@@ -15,6 +15,7 @@ from horilla.utils.decorators import (
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports (Horilla)
+from ...type_fields import ACTIVITY_TYPE_EXCLUDED_FIELDS
 from .mixins import GlobalTypeListMixin
 
 
@@ -40,24 +41,7 @@ class GlobalTaskListView(GlobalTypeListMixin, LoginRequiredMixin, HorillaListVie
     ]
     # Activity is shared across Task/Meeting/Call/Event views; keep the other
     # types' exclusive fields out of this view's "Available Fields" picker.
-    exclude_columns = [
-        "start_datetime",
-        "end_datetime",
-        "location",
-        "is_online",
-        "meeting_provider",
-        "meeting_url",
-        "is_all_day",
-        "meeting_host",
-        "mail_template",
-        "google_event_id",
-        "call_duration_display",
-        "call_duration_seconds",
-        "call_type",
-        "call_purpose",
-        "recipient_email",
-        "external_participants",
-    ]
+    exclude_columns = ACTIVITY_TYPE_EXCLUDED_FIELDS["task"]
 
     def get_search_url(self):
         """Return the search URL for the global task list."""
@@ -87,16 +71,7 @@ class GlobalMeetingListView(GlobalTypeListMixin, LoginRequiredMixin, HorillaList
     ]
     # Activity is shared across Task/Meeting/Call/Event views; keep the other
     # types' exclusive fields out of this view's "Available Fields" picker.
-    exclude_columns = [
-        "task_priority",
-        "due_datetime",
-        "call_duration_display",
-        "call_duration_seconds",
-        "call_type",
-        "call_purpose",
-        "recipient_email",
-        "external_participants",
-    ]
+    exclude_columns = ACTIVITY_TYPE_EXCLUDED_FIELDS["meeting"]
 
     def get_search_url(self):
         """Return the search URL for the global meeting list."""
@@ -126,20 +101,7 @@ class GlobalCallListView(GlobalTypeListMixin, LoginRequiredMixin, HorillaListVie
     ]
     # Activity is shared across Task/Meeting/Call/Event views; keep the other
     # types' exclusive fields out of this view's "Available Fields" picker.
-    exclude_columns = [
-        "task_priority",
-        "due_datetime",
-        "start_datetime",
-        "end_datetime",
-        "location",
-        "is_online",
-        "meeting_provider",
-        "meeting_url",
-        "is_all_day",
-        "meeting_host",
-        "mail_template",
-        "google_event_id",
-    ]
+    exclude_columns = ACTIVITY_TYPE_EXCLUDED_FIELDS["log_call"]
 
     def get_search_url(self):
         """Return the search URL for the global call list."""
@@ -169,22 +131,7 @@ class GlobalEventListView(GlobalTypeListMixin, LoginRequiredMixin, HorillaListVi
     ]
     # Activity is shared across Task/Meeting/Call/Event views; keep the other
     # types' exclusive fields out of this view's "Available Fields" picker.
-    exclude_columns = [
-        "task_priority",
-        "due_datetime",
-        "call_duration_display",
-        "call_duration_seconds",
-        "call_type",
-        "call_purpose",
-        "recipient_email",
-        "external_participants",
-        "is_online",
-        "meeting_provider",
-        "meeting_url",
-        "meeting_host",
-        "mail_template",
-        "google_event_id",
-    ]
+    exclude_columns = ACTIVITY_TYPE_EXCLUDED_FIELDS["event"]
 
     def get_search_url(self):
         """Return the search URL for the global event list."""

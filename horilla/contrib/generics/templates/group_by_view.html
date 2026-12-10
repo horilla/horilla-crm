@@ -99,8 +99,10 @@
             </div>
         </template>
         <script
-            src="{% static 'generics/assets/js/group_by_builder.js' %}"
+            src="{% static 'generics/assets/js/group_by_builder.js' %}?v=5"
             data-group-by-param="{{ group_by_param }}"
+            data-save-url="{{ group_by_save_url }}"
+            data-csrf-token="{{ csrf_token }}"
         ></script>
     {% endif %}
 

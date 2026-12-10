@@ -13,7 +13,7 @@ what the views need, without touching them:
   save the value when a Kanban card is moved (``persist_group_value()``).
 - ``CustomFieldKanbanSettingsExtension`` (``_inherit_view``): lists the fields
   in the Kanban / Group By settings form and saves the choice, because
-  ``KanbanGroupBy.save()`` only accepts real model fields.
+  ``KanbanPreference.save()`` only accepts real model fields.
 
 Only Single Choice fields can group (a Multiple Choice value belongs to
 several columns at once).
@@ -25,7 +25,11 @@ import logging
 from django.apps import apps as django_apps
 from django.db.models import Case, CharField, OuterRef, Subquery, Value, When
 
-from horilla.contrib.core.models import HorillaContentType, KanbanGroupBy
+from horilla.contrib.core.models import (
+    GroupByPreference,
+    HorillaContentType,
+    KanbanPreference,
+)
 from horilla.contrib.field_management.models import CustomFieldValue
 from horilla.contrib.field_management.utils.custom_fields import (
     custom_field_form_name,
@@ -349,7 +353,7 @@ class CustomFieldKanbanSettingsExtension(ViewExtension):
         return form
 
     def post(self, request, *args, **kwargs):
-        """``KanbanGroupBy`` only accepts real fields, so ``cf_*`` is stored directly."""
+        """The preference models only accept real fields, so ``cf_*`` is stored directly."""
         name = request.POST.get("field_name")
         model = _settings_model(request.POST)
         if not is_custom_field_name(name) or model is None:
@@ -364,10 +368,21 @@ class CustomFieldKanbanSettingsExtension(ViewExtension):
             "model_name": model.__name__,
             "app_label": model._meta.app_label,
             "user": request.user,
-            "view_type": view_type,
         }
-        KanbanGroupBy.all_objects.filter(**lookup).delete()
-        KanbanGroupBy.all_objects.bulk_create(
-            [KanbanGroupBy(field_name=name, **lookup)]
+        preference_model = (
+            GroupByPreference if view_type == "group_by" else KanbanPreference
+        )
+        extra = {}
+        if preference_model is KanbanPreference:
+            # Keep the user's card fields when only the group field changes.
+            extra["card_fields"] = (
+                preference_model.all_objects.filter(**lookup)
+                .values_list("card_fields", flat=True)
+                .first()
+                or {}
+            )
+        preference_model.all_objects.filter(**lookup).delete()
+        preference_model.all_objects.bulk_create(
+            [preference_model(field_name=name, **lookup, **extra)]
         )
         return ScriptResponse(close=True, reload=True)

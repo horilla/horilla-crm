@@ -128,7 +128,7 @@ class CadenceRecordNavbar(LoginRequiredMixin, CadenceRecordMixin, HorillaNavView
         """Only the column option applies to this list."""
         return [
             {
-                "action": _("Add Column to List"),
+                "action": _("List Fields"),
                 "attrs": f"""
                     hx-get="{reverse('generics:column_selector')}?app_label=cadences&model_name=CadenceEnrollment"
                     hx-include="#active-list-url-name"

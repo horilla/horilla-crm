@@ -423,7 +423,15 @@ class ActivityCreateView(LoginRequiredMixin, HorillaSingleFormView):
             tab_id = TAB_MAP.get(activity_type)
             if tab_id:
                 self.return_response = ScriptResponse(
-                    extra=f"htmx.trigger('#{tab_id}','click');", close=True
+                    # The kanban layout names its tab buttons ``tab-kanban-*``;
+                    # refresh whichever tab set is on the page.
+                    extra=(
+                        f"var t=document.querySelector('#tab-kanban-{tab_id[4:]}')"
+                        f"||document.querySelector('#{tab_id}');"
+                        "if(t){htmx.trigger(t,'click');}"
+                        "else{$('#reloadButton').click();}"
+                    ),
+                    close=True,
                 )
             else:
                 self.return_response = ScriptResponse(reload=True, close=True)

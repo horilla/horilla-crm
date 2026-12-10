@@ -26,7 +26,8 @@ from horilla.contrib.core.models.activity import (
 )
 from horilla.contrib.core.models.attachments import HorillaAttachment
 from horilla.contrib.core.models.filters import (
-    KanbanGroupBy,
+    KanbanPreference,
+    GroupByPreference,
     TimelineSpanBy,
     SavedFilterList,
     PinnedView,
@@ -50,7 +51,6 @@ from horilla.contrib.core.models.import_export import (
     HorillaImport,
     ImportHistory,
     HorillaExport,
-    ExportSchedule,
 )
 from horilla.contrib.core.models.recyclebin import (
     RecycleBin,
@@ -70,6 +70,7 @@ from horilla.contrib.core.models.user import (
 from horilla.contrib.core.models.visibility import (
     ListColumnVisibility,
     DetailFieldVisibility,
+    SplitViewFieldVisibility,
 )
 
 __all__ = [
@@ -85,7 +86,8 @@ __all__ = [
     "RecentlyViewedManager",
     "RecentlyViewed",
     "HorillaAttachment",
-    "KanbanGroupBy",
+    "KanbanPreference",
+    "GroupByPreference",
     "TimelineSpanBy",
     "SavedFilterList",
     "PinnedView",
@@ -103,7 +105,6 @@ __all__ = [
     "HorillaImport",
     "ImportHistory",
     "HorillaExport",
-    "ExportSchedule",
     "RecycleBin",
     "RecycleBinPolicy",
     "HorillaSettings",
@@ -115,4 +116,5 @@ __all__ = [
     "FieldPermission",
     "ListColumnVisibility",
     "DetailFieldVisibility",
+    "SplitViewFieldVisibility",
 ]

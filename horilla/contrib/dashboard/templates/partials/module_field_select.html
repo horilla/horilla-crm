@@ -2,7 +2,7 @@
     name="{{ field_name }}"
     id="{{ field_id }}"
     class="js-example-basic-single headselect"
-    hx-get="{% url 'generics:get_field_value_widget' %}"
+    hx-get="{% url 'dashboard:get_condition_value_widget' %}"
     hx-target="#id_value_{{ row_id }}_container"
     hx-swap="innerHTML"
     hx-include="[name='{{ field_name }}'],#id_value_{{ row_id }},[name='module']"

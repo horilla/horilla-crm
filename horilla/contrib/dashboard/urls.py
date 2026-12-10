@@ -58,6 +58,11 @@ urlpatterns = [
         name="get_secondary_grouping_field_choices",
     ),
     path(
+        "get-condition-value-widget/",
+        views.DashboardFieldValueWidgetView.as_view(),
+        name="get_condition_value_widget",
+    ),
+    path(
         "get-metric-field-choices/",
         views.MetricFieldChoicesView.as_view(),
         name="get_metric_field_choices",

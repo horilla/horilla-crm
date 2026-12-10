@@ -47,6 +47,10 @@ from horilla.contrib.dashboard.views.field_choices import (
     YAxisMetricFieldChoicesView,
 )
 
+from horilla.contrib.dashboard.views.condition_widget import (
+    DashboardFieldValueWidgetView,
+)
+
 from horilla.contrib.dashboard.views.chart import (
     ChartPreviewView,
     DashboardComponentChartView,

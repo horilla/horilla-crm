@@ -9,6 +9,7 @@ from urllib.parse import urlencode, urlparse
 # Third-party imports (Django)
 import pandas as pd
 from django.contrib import messages
+from django.core.exceptions import FieldDoesNotExist
 from django.utils.encoding import force_str
 
 # First party imports (Horilla)
@@ -34,6 +35,7 @@ from ..utils import (
     annotate_virtual_fields,
     build_report_filter_q,
     coerce_virtual_filter_value,
+    get_report_funnel,
     get_virtual_field,
     is_duration_virtual_field,
     resolve_report_field,
@@ -45,6 +47,30 @@ from ..views.toolkit.report_helper import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+# Chart types that can draw one series per measure
+MULTI_MEASURE_CHART_TYPES = ("bar", "column", "line")
+
+
+def parse_chart_value_specs(raw):
+    """
+    Split a report's chart value field into ``[(metric, field), ...]``.
+
+    The field holds one measure ("sum__amount", or a plain field name meaning
+    sum) or several separated by commas ("sum__budget_cost,sum__actual_cost").
+    """
+    specs = []
+    for part in str(raw or "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "__" in part:
+            metric, field = part.split("__", 1)
+            specs.append((metric.lower() or "sum", field))
+        else:
+            specs.append(("sum", part))
+    return specs
 
 
 @method_decorator(
@@ -167,16 +193,7 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
         # Ensure selected Y-axis (value) field is present in the DataFrame so
         # chart_value_field can be aggregated instead of just counts.
         raw_value = getattr(temp_report, "chart_value_field", None)
-        value_field = None
-        if raw_value:
-            if "__" in raw_value:
-                # New style: "metric__fieldname"
-                _, f = raw_value.split("__", 1)
-                value_field = f
-            else:
-                # Backward compatibility: plain field name
-                value_field = raw_value
-        if value_field:
+        for _metric, value_field in parse_chart_value_specs(raw_value):
             fields.append(value_field)
 
         # Remove duplicates while preserving order
@@ -284,6 +301,13 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
 
         queryset = base_queryset
 
+        # "Show Top N": keep only the largest groups everywhere (chart, pivot
+        # and details), so the three parts of the report agree.
+        df, queryset, record_count, top_note = self._apply_top_limit(
+            df, queryset, temp_report, record_count
+        )
+        context["top_limit_note"] = top_note
+
         context["panel_open"] = bool(preview_data)
         context["hierarchical_data"] = []
         context["pivot_columns"] = []
@@ -357,7 +381,11 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
             self.sort_pivot_table(context, pivot_sort_field, pivot_sort_direction)
 
         chart_data = self.generate_chart_data(
-            df, temp_report, fk_cache, record_count=record_count
+            df,
+            temp_report,
+            fk_cache,
+            record_count=record_count,
+            queryset=queryset,
         )
         if chart_data.get("stacked_data"):
 
@@ -398,7 +426,12 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
                 if virtual_field.show_in_detail:
                     columns.append((virtual_field.verbose_name, col))
                 continue
-            field = model_class._meta.get_field(col)
+            try:
+                field = model_class._meta.get_field(col)
+            except FieldDoesNotExist:
+                # e.g. a related path ("relation__field"): not a column of
+                # this model's table, so leave it out rather than fail the page
+                continue
             verbose_name = field.verbose_name
             if field.choices:
                 columns.append((verbose_name, f"get_{col}_display"))
@@ -483,7 +516,9 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
         )
         return context
 
-    def generate_chart_data(self, df, report, fk_cache=None, record_count=None):
+    def generate_chart_data(
+        self, df, report, fk_cache=None, record_count=None, queryset=None
+    ):
         """Generate chart-friendly labels and datasets for the given DataFrame and report configuration."""
         chart_data = {
             "labels": [],
@@ -513,18 +548,10 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
         # column instead of using record counts. Supports metric+field
         # configuration like "sum__amount", "avg__amount", etc.
         raw_value = getattr(report, "chart_value_field", None)
-        metric = "sum"
-        value_field = None
-        if raw_value:
-            if "__" in raw_value:
-                m, f = raw_value.split("__", 1)
-                if f in df.columns:
-                    value_field = f
-                    metric = m.lower() or "sum"
-            elif raw_value in df.columns:
-                # Backward compatibility: plain field name implies sum
-                value_field = raw_value
-                metric = "sum"
+        value_specs = [
+            (m, f) for m, f in parse_chart_value_specs(raw_value) if f in df.columns
+        ]
+        metric, value_field = value_specs[0] if value_specs else ("sum", None)
         has_value_field = bool(value_field)
 
         total_groups = len(report.row_groups_list) + len(report.column_groups_list)
@@ -537,7 +564,7 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
                 chart_data["label_field"] = "Records"
                 chart_data["urls"] = [section_info["url"]]
 
-            elif (
+            elif chart_data["has_multiple_groups"] and (
                 report.chart_type
                 in [
                     "stacked_vertical",
@@ -546,11 +573,19 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
                     "sankey",
                     "radar",
                 ]
-                and chart_data["has_multiple_groups"]
+                or (
+                    # A trend over time split by a second group: one line per group
+                    report.chart_type == "line"
+                    and getattr(model_class, "is_historical_trend", False)
+                )
             ):
                 chart_data.update(
                     self._generate_stacked_chart_data(df, report, model_class, fk_cache)
                 )
+                if report.chart_type == "line" and (
+                    chart_data.get("stacked_data") or {}
+                ).get("series"):
+                    chart_data["type"] = "multi_line"
 
             else:
                 chart_field = None
@@ -578,7 +613,57 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
                 ):
                     chart_field = report.chart_field
 
-                if chart_field:
+                if (
+                    chart_field
+                    and len(value_specs) > 1
+                    and report.chart_type in MULTI_MEASURE_CHART_TYPES
+                ):
+                    chart_data.update(
+                        self._multi_measure_chart_data(
+                            df,
+                            report,
+                            chart_field,
+                            value_specs,
+                            model_class,
+                            section_info,
+                            fk_cache,
+                        )
+                    )
+                    return chart_data
+
+                funnel_rows = None
+                if chart_field and report.chart_type == "funnel":
+                    funnel_rows = self._stage_funnel_rows(
+                        queryset, chart_field, model_class, value_field, metric
+                    )
+
+                if funnel_rows:
+                    drillable_chart_field = self._drillable_field(
+                        chart_field, model_class
+                    )
+                    urls = []
+                    for row in funnel_rows:
+                        params = {"section": section_info["section"]}
+                        if drillable_chart_field:
+                            params.update(
+                                {
+                                    "apply_filter": "true",
+                                    "field": drillable_chart_field,
+                                    "operator": "exact",
+                                    "value": sorted(row["ids"])[0],
+                                }
+                            )
+                        urls.append(f"{section_info['url']}?{urlencode(params)}")
+                    chart_data["labels"] = [row["name"] for row in funnel_rows]
+                    chart_data["data"] = [
+                        float(row["total"] if value_field else row["count"])
+                        for row in funnel_rows
+                    ]
+                    chart_data["label_field"] = self.get_verbose_name(
+                        chart_field, model_class
+                    )
+                    chart_data["urls"] = urls
+                elif chart_field:
                     if has_value_field:
                         if metric == "avg":
                             grouped_series = df.groupby(chart_field)[value_field].mean()
@@ -590,6 +675,8 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
                             grouped_series = df.groupby(chart_field)[value_field].sum()
                     else:
                         grouped_series = df.groupby(chart_field).size()
+
+                    grouped_series = self._limit_top_groups(grouped_series, report)
 
                     display_labels = []
                     display_count = {}
@@ -646,6 +733,166 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
             chart_data["error"] = f"Error generating chart data: {str(e)}"
 
         return chart_data
+
+    def _apply_top_limit(self, df, queryset, report, record_count):
+        """
+        Restrict the report to its `chart_limit` largest groups.
+
+        The groups are those of the first row (else column, else chart) field,
+        ranked by the report's first aggregate column (else the chart's first
+        measure, else the record count).
+        The data frame behind the chart and pivot and the queryset behind the
+        details table are cut to the same groups. Returns the (possibly
+        unchanged) data frame, queryset and record count, plus a note
+        ``{"limit", "shown", "total", "field"}`` for the page, or None.
+        """
+        limit = getattr(report, "chart_limit", None)
+        if not limit or df.empty or report.chart_type in ("line", "funnel", "area"):
+            return df, queryset, record_count, None
+        field = next(
+            (
+                f
+                for f in (
+                    list(report.row_groups_list)
+                    + list(report.column_groups_list)
+                    + [report.chart_field]
+                )
+                if f and f in df.columns
+            ),
+            None,
+        )
+        if field is None:
+            return df, queryset, record_count, None
+        # Rank by the report's first aggregate column (what the pivot shows),
+        # else the chart's first measure, else the record count.
+        measure = next(
+            (
+                (agg.get("aggfunc", "sum"), agg["field"])
+                for agg in report.aggregate_columns_dict
+                if agg.get("field") in df.columns
+                and agg.get("aggfunc", "sum") != "count"
+            ),
+            None,
+        ) or next(
+            (
+                (m, f)
+                for m, f in parse_chart_value_specs(
+                    getattr(report, "chart_value_field", None)
+                )
+                if f in df.columns
+            ),
+            None,
+        )
+        if measure:
+            metric, value_field = measure
+            agg = {"avg": "mean", "min": "min", "max": "max"}.get(metric, "sum")
+            ranked = df.groupby(field)[value_field].agg(agg)
+        else:
+            ranked = df.groupby(field).size()
+        total = len(ranked)
+        if total <= int(limit):
+            return df, queryset, record_count, None
+        keys = list(ranked.sort_values(ascending=False).head(int(limit)).index)
+        try:
+            queryset = queryset.filter(**{f"{field}__in": keys})
+        except Exception:
+            logger.exception("Could not limit the report details to the top groups")
+            return df, queryset, record_count, None
+        df = df[df[field].isin(keys)]
+        note = {
+            "limit": int(limit),
+            "shown": len(keys),
+            "total": total,
+            "field": self.get_verbose_name(field, report.model_class),
+        }
+        return df, queryset, len(df), note
+
+    def _limit_top_groups(self, grouped_series, report):
+        """Keep the `chart_limit` largest groups (largest first) when the report
+        asks for a top N. Time series and funnels keep every group in order."""
+        limit = getattr(report, "chart_limit", None)
+        if not limit or report.chart_type in ("line", "funnel", "area"):
+            return grouped_series
+        return grouped_series.sort_values(ascending=False).head(int(limit))
+
+    def _multi_measure_chart_data(
+        self, df, report, chart_field, value_specs, model_class, section_info, fk_cache
+    ):
+        """
+        One series per measure over the same categories, for reports whose chart
+        value field lists several measures ("sum__budget,sum__cost"). Bar and
+        column become a clustered column, line becomes a multi line.
+        """
+        agg_names = {"avg": "mean", "min": "min", "max": "max"}
+        frames = []
+        series = []
+        for metric, field in value_specs:
+            grouped = df.groupby(chart_field)[field].agg(agg_names.get(metric, "sum"))
+            frames.append(grouped)
+            label = self.get_verbose_name(field, model_class)
+            if metric != "sum":
+                label = f"{label} ({metric})"
+            series.append({"name": label, "values": grouped})
+        index = self._limit_top_groups(frames[0], report).index
+        labels = []
+        seen = {}
+        for key in index:
+            info = self.get_display_value(key, chart_field, model_class, fk_cache)
+            base = info["display"] if isinstance(info, dict) else str(info)
+            seen[base] = seen.get(base, 0) + 1
+            labels.append(base if seen[base] == 1 else f"{base} ({seen[base]})")
+        drillable = self._drillable_field(chart_field, model_class)
+        urls = []
+        for key in index:
+            params = {"section": section_info["section"]}
+            if drillable:
+                params.update(
+                    {
+                        "apply_filter": "true",
+                        "field": drillable,
+                        "operator": "exact",
+                        "value": key if key is not None else "",
+                    }
+                )
+            urls.append(f"{section_info['url']}?{urlencode(params)}")
+        chart_type = "multi_line" if report.chart_type == "line" else "clustered_column"
+        return {
+            "type": chart_type,
+            "labels": labels,
+            "data": [float(v) for v in series[0]["values"].values],
+            "urls": urls,
+            "label_field": self.get_verbose_name(chart_field, model_class),
+            "stacked_data": {
+                "categories": labels,
+                "series": [
+                    {
+                        "name": item["name"],
+                        "data": [
+                            float(v)
+                            for v in item["values"].reindex(index).fillna(0).values
+                        ],
+                    }
+                    for item in series
+                ],
+            },
+        }
+
+    def _stage_funnel_rows(
+        self, queryset, chart_field, model_class, value_field, metric
+    ):
+        """
+        Rows from the funnel registered for this field (see
+        ``register_report_funnel``), or None so the plain grouping is used.
+        """
+        builder = get_report_funnel(model_class, chart_field)
+        if queryset is None or builder is None or (value_field and metric != "sum"):
+            return None
+        try:
+            rows = builder(queryset, chart_field, value_field)
+        except Exception:
+            logger.exception("Could not build the stage funnel for a report")
+            return None
+        return [r for r in rows if r["count"]]
 
     def _drillable_field(self, field_name, model_class):
         """Return field_name if it's a real field the CRM list view can
@@ -794,18 +1041,14 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
 
             try:
                 # Support metric + field configuration for stacked charts as well.
-                raw_value = getattr(report, "chart_value_field", None)
-                metric = "sum"
-                value_field = None
-                if raw_value:
-                    if "__" in raw_value:
-                        m, f = raw_value.split("__", 1)
-                        if f in df.columns:
-                            value_field = f
-                            metric = m.lower() or "sum"
-                    elif raw_value in df.columns:
-                        value_field = raw_value
-                        metric = "sum"
+                specs = [
+                    (m, f)
+                    for m, f in parse_chart_value_specs(
+                        getattr(report, "chart_value_field", None)
+                    )
+                    if f in df.columns
+                ]
+                metric, value_field = specs[0] if specs else ("sum", None)
 
                 if value_field and value_field in df.columns:
                     aggfunc = "sum"
@@ -974,18 +1217,14 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
 
         if fallback_field:
             try:
-                raw_value = getattr(report, "chart_value_field", None)
-                metric = "sum"
-                value_field = None
-                if raw_value:
-                    if "__" in raw_value:
-                        m, f = raw_value.split("__", 1)
-                        if f in df.columns:
-                            value_field = f
-                            metric = m.lower() or "sum"
-                    elif raw_value in df.columns:
-                        value_field = raw_value
-                        metric = "sum"
+                specs = [
+                    (m, f)
+                    for m, f in parse_chart_value_specs(
+                        getattr(report, "chart_value_field", None)
+                    )
+                    if f in df.columns
+                ]
+                metric, value_field = specs[0] if specs else ("sum", None)
 
                 if value_field and value_field in df.columns:
                     if metric == "avg":

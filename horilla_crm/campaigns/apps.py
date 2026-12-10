@@ -29,14 +29,26 @@ class CampaignsConfig(AppLauncher):
     # The file alternates between the two demo companies, so any even count is split
     # evenly between them (20 gives 10 and 10). Company 2 has 50 campaigns, so 100 is the
     # largest count that is still even.
-    demo_data = {
-        "files": [
-            (6, "load_data/campaign.json"),
-        ],
-        "order": 4,
-        "options": [10, 20, 50, 100],
-        "default": 20,
-    }
+    demo_data = [
+        {
+            "files": [
+                (6, "load_data/campaign.json"),
+            ],
+            "order": 4,
+            "options": [10, 20, 50, 100],
+            "default": 20,
+        },
+        {
+            # Leads and contacts in each campaign. Loads after the leads and
+            # contacts; the campaign totals are worked out from these rows.
+            "files": [
+                (39, "load_data/campaign_member.json"),
+            ],
+            "key": "campaign_members",
+            "order": 8,
+            "configurable": False,
+        },
+    ]
 
     report_files = [
         "report_data/reports.json",

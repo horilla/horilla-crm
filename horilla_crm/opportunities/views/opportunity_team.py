@@ -239,7 +239,7 @@ class OpportunityTeamFormView(
         """
         Any authenticated user may create their own Opportunity Team, and may
         edit a team they own, without needing an admin-granted permission -
-        mirrors Salesforce, where every user manages their own Opportunity Team.
+        every user manages their own Opportunity Team.
         """
         if super().has_permission():
             return True

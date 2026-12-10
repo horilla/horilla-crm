@@ -7,6 +7,7 @@ from horilla.contrib.cadences.registration import register_cadence_tab
 from horilla.contrib.mail.actions import register_incoming_mail_action
 
 # First party imports (Horilla)
+from horilla.contrib.reports.utils import register_report_related_fields
 from horilla.registry.feature import register_model_for_feature
 from horilla.utils.translation import gettext_lazy as _
 
@@ -72,4 +73,19 @@ register_incoming_mail_action(
     icon="assets/icons/add_as_contact.svg",
     permission="contacts.add_contact",
     already_exists_check=contact_already_exists_for_mail,
+)
+
+# Contact account relationships: one row per contact-account link
+register_model_for_feature(
+    app_label="contacts",
+    model_name="ContactAccountRelationship",
+    features=["report_choices"],
+)
+register_report_related_fields(
+    "contacts",
+    "contactaccountrelationship",
+    {
+        "contact": ["first_name", "last_name", "email"],
+        "account": ["name", "industry", "annual_revenue", "account_type"],
+    },
 )

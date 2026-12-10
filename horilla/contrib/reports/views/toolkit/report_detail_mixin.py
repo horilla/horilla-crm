@@ -884,6 +884,13 @@ class ReportDetailDataMixin:
         Optimized to use pre-loaded cache to avoid N+1 queries.
         """
         try:
+            # A report model can label its own values (e.g. a snapshot date as
+            # the period it stands for).
+            formatter = getattr(model_class, "format_report_value", None)
+            if callable(formatter):
+                label = formatter(field_name, value)
+                if label is not None:
+                    return {"display": label, "id": value, "composite_key": label}
             field = resolve_report_field(model_class, field_name)
             if hasattr(field, "related_model") and field.related_model:
                 if fk_cache and field_name in fk_cache:

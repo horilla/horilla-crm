@@ -48,7 +48,7 @@ if (filterPanelEl && !filterPanelEl.dataset.panelInit) setTimeout(function () {
 }, 0);
 // Show only the value widget that fits the chosen operator.
 (function () {
-    var noValue = ["isnull", "isnotnull", "today", "yesterday", "this_week", "this_month", "this_year", "this_fiscal_period", "this_fiscal_quarter", "this_fiscal_year"];
+    var noValue = ["isnull", "isnotnull", "today", "yesterday", "this_week", "this_month", "this_year", "this_fiscal_period", "this_fiscal_quarter", "this_fiscal_year", "last_7_days", "last_30_days", "last_90_days", "next_7_days", "next_30_days", "next_90_days", "last_week", "next_week", "last_month", "next_month", "this_quarter", "last_quarter", "next_quarter", "last_year", "next_year", "is_me"];
     $(document).off("change.reportFilter").on("change.reportFilter", "#report-filter-form .report-filter-operator", function () {
         var op = $(this).val();
         var box = $(this).closest(".rf-row").find(".report-filter-values");

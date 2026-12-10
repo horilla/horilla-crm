@@ -38,6 +38,38 @@ class OpportunitiesConfig(AppLauncher):
             "default": 250,
         },
         {
+            # Contacts on each deal and the revenue credit split between reps,
+            # so the joined and salesperson reports have rows. They load after
+            # the opportunities, contacts and users they point at.
+            "files": [
+                (37, "load_data/opportunity_contact_role.json"),
+            ],
+            "key": "opportunity_contact_roles",
+            "order": 8,
+            "configurable": False,
+            "prepare": "horilla_crm.opportunities.demo.prepare_contact_roles",
+        },
+        {
+            "files": [
+                (38, "load_data/opportunity_split.json"),
+            ],
+            "key": "opportunity_splits",
+            "order": 8,
+            "configurable": False,
+            "prepare": "horilla_crm.opportunities.demo.prepare_splits",
+        },
+        {
+            # Twelve months of deal history for the historical trend reports,
+            # worked out from the loaded opportunities (the file itself is empty).
+            "files": [
+                (41, "load_data/opportunity_history.json"),
+            ],
+            "key": "opportunity_history",
+            "order": 9,
+            "configurable": False,
+            "prepare": "horilla_crm.opportunities.demo.generate_opportunity_history",
+        },
+        {
             "files": [
                 (27, "load_data/big_deal_alert.json"),
             ],

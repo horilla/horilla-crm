@@ -1,0 +1,75 @@
+[
+    {
+        "model": "reports.reportfolder",
+        "pk": 1,
+        "fields": {
+            "name": "Default Reports",
+            "parent": null
+        }
+    },
+    {
+        "model": "reports.reportfolder",
+        "pk": 7,
+        "fields": {
+            "name": "Activity Folder",
+            "parent": 1
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Activities by Type",
+            "module": {
+                "app_label": "activity",
+                "model": "activity"
+            },
+            "folder": 7,
+            "selected_columns": "subject,activity_type,status,owner,start_datetime,due_datetime",
+            "row_groups": "activity_type",
+            "column_groups": "",
+            "aggregate_columns": "",
+            "filters": "",
+            "chart_type": "pie",
+            "chart_field": null,
+            "chart_field_stacked": null
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "My Open Tasks",
+            "module": {
+                "app_label": "activity",
+                "model": "activity"
+            },
+            "folder": 7,
+            "selected_columns": "subject,activity_type,status,owner,start_datetime,due_datetime,task_priority",
+            "row_groups": "status",
+            "column_groups": "",
+            "aggregate_columns": "",
+            "filters": "{\"activity_type\": {\"value\": \"task\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"activity_type\"}, \"owner\": {\"value\": \"\", \"operator\": \"is_me\", \"logic\": \"and\", \"original_field\": \"owner\"}, \"status\": {\"value\": \"completed\", \"operator\": \"ne\", \"logic\": \"and\", \"original_field\": \"status\"}}",
+            "chart_type": "bar",
+            "chart_field": null,
+            "chart_field_stacked": null
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Tasks Due in the Next 7 Days",
+            "module": {
+                "app_label": "activity",
+                "model": "activity"
+            },
+            "folder": 7,
+            "selected_columns": "subject,activity_type,status,owner,start_datetime,due_datetime,task_priority",
+            "row_groups": "task_priority",
+            "column_groups": "",
+            "aggregate_columns": "",
+            "filters": "{\"activity_type\": {\"value\": \"task\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"activity_type\"}, \"status\": {\"value\": \"completed\", \"operator\": \"ne\", \"logic\": \"and\", \"original_field\": \"status\"}, \"due_datetime\": {\"value\": \"\", \"operator\": \"next_7_days\", \"logic\": \"and\", \"original_field\": \"due_datetime\"}}",
+            "chart_type": "column",
+            "chart_field": null,
+            "chart_field_stacked": null
+        }
+    }
+]

@@ -1,0 +1,5670 @@
+[
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 1,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 2,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "16740.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 2,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 2,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "11160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 3,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 8,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "21120.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 4,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 8,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "14080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 5,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 15,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "57660.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 6,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 15,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "38440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 7,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 24,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "36300.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 8,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 24,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "24200.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 9,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 28,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "18960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 10,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 28,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "12640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 11,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 30,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "20820.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 12,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 30,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "13880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 13,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 36,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "10620.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 14,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 36,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "7080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 15,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 43,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "18540.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 16,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 43,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "12360.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 17,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 90,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "9960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 18,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 90,
+      "user": 5,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "6640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 19,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 116,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "13980.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 20,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 116,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "9320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 21,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 129,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "7620.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 22,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 129,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "5080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 23,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 131,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "21240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 24,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 131,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "14160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 25,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 132,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "19860.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 26,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 132,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "13240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 27,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 133,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "6240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 28,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 133,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 29,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 136,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "37620.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 30,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 136,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "25080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 31,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 144,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "30480.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 32,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 144,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "20320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 33,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 152,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "19080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 34,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 152,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "12720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 35,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 156,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "6480.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 36,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 156,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 37,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 162,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "2940.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 38,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 162,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "1960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 39,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 173,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "7380.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 40,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 173,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 41,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 182,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "35520.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 42,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 182,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "23680.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 43,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 198,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "38580.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 44,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 198,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "25720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 45,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 210,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "47220.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 46,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 210,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "31480.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 47,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 231,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "13320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 48,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 231,
+      "user": 5,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "8880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 49,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 234,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "9060.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 50,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 234,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "6040.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 51,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 240,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "19680.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 52,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 240,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "13120.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 53,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 273,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "21660.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 54,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 273,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "14440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 55,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 274,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "21540.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 56,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 274,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "14360.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 57,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 276,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "18840.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 58,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 276,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "12560.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 59,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 288,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "1980.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 60,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 288,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "1320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 61,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 290,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "10680.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 62,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 290,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "7120.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 63,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 292,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "17220.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 64,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 292,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "11480.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 65,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 296,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "28440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 66,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 296,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "18960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 67,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 315,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "10980.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 68,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 315,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "7320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 69,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 324,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "6600.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 70,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 324,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4400.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 71,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 329,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "22920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 72,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 329,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "15280.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 73,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 341,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "40620.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 74,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 341,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "27080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 75,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 343,
+      "user": 5,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "26760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 76,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 343,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "17840.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 77,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 361,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "12660.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 78,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 361,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "8440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 79,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 371,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "4140.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 80,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 371,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "2760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 81,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 381,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "7200.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 82,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 381,
+      "user": 5,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4800.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 83,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 384,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "8100.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 84,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 384,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "5400.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 85,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 387,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "43200.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 86,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 387,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "28800.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 87,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 392,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "9420.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 88,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 392,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "6280.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 89,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 401,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "15720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 90,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 401,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "10480.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 91,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 423,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "80880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 92,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 423,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "53920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 93,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 441,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "3180.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 94,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 441,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "2120.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 95,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 446,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "7800.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 96,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 446,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "5200.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 97,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 448,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "26760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 98,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 448,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "17840.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 99,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 463,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "71760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 100,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 463,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "47840.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 101,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 465,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "13860.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 102,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 465,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "9240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 103,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 486,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "7380.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 104,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 486,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 105,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 490,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "16080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 106,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 490,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "10720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 107,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 492,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "8460.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 108,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 492,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "5640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 109,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 530,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "12900.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 110,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 530,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "8600.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 111,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 537,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "32880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 112,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 537,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "21920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 113,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 542,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "137880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 114,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 542,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "91920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 115,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 550,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "4920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 116,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 550,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "3280.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 117,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 553,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "19680.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 118,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 553,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "13120.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 119,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 564,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "109920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 120,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 564,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "73280.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 121,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 566,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "3480.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 122,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 566,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "2320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 123,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 573,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "83340.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 124,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 573,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "55560.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 125,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 581,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "158340.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 126,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 581,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "105560.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 127,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 595,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "42240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 128,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 595,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "28160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 129,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 614,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "6420.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 130,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 614,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4280.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 131,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 637,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "19380.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 132,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 637,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "12920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 133,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 638,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "3360.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 134,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 638,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "2240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 135,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 642,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "5640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 136,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 642,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "3760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 137,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 645,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "16440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 138,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 645,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "10960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 139,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 655,
+      "user": 5,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "49020.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 140,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 655,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "32680.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 141,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 666,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "5700.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 142,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 666,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "3800.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 143,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 702,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "17100.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 144,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 702,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "11400.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 145,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 704,
+      "user": 8,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "11880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 146,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 704,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "7920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 147,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 714,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "34200.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 148,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 714,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "22800.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 149,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 715,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "2160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 150,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 715,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "1440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 151,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 718,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "3660.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 152,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 718,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "2440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 153,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 723,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "33120.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 154,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 723,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "22080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 155,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 729,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "38760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 156,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 729,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "25840.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 157,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 739,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "22980.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 158,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 739,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "15320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 159,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 752,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "78300.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 160,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 752,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "52200.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 161,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 755,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "26340.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 162,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 755,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "17560.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 163,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 758,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "16680.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 164,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 758,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "11120.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 165,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 769,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "32400.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 166,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 769,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "21600.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 167,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 780,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "9960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 168,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 780,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "6640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 169,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 797,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "9960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 170,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 797,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "6640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 171,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 803,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "18900.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 172,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 803,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "12600.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 173,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 823,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "166320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 174,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 823,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "110880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 175,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 829,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "14400.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 176,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 829,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "9600.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 177,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 830,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "35580.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 178,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 830,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "23720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 179,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 831,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "9960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 180,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 831,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "6640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 181,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 846,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "26760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 182,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 846,
+      "user": 5,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "17840.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 183,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 855,
+      "user": 19,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "4380.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 184,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 855,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "2920.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 185,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 862,
+      "user": 23,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "34080.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 186,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 862,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "22720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 187,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 872,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "1860.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 188,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 872,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "1240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 189,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 873,
+      "user": 1,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "23580.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 190,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 873,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "15720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 191,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 875,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "5580.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 192,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 875,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "3720.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 193,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 907,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "9240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 194,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 907,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "6160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 195,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 919,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "5040.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 196,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 919,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "3360.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 197,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 931,
+      "user": 22,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "17820.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 198,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 931,
+      "user": 25,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "11880.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 199,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 947,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "6780.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 200,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 947,
+      "user": 21,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "4520.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 201,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 957,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "4740.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 202,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 957,
+      "user": 18,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "3160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 203,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 958,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "36000.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 204,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 958,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "24000.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 205,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 963,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "16440.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 206,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 963,
+      "user": 15,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "10960.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 207,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 964,
+      "user": 24,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "40980.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 208,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 2,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 964,
+      "user": 4,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "27320.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 209,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 973,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "5280.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 210,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 973,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "3520.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 211,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 974,
+      "user": 13,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "4140.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 212,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 974,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "2760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 213,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 978,
+      "user": 17,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "30240.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 214,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 978,
+      "user": 20,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "20160.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 215,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 981,
+      "user": 10,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "14640.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 216,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 981,
+      "user": 14,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "9760.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 217,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 993,
+      "user": 7,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "60.00",
+      "split_amount": "24540.00"
+    }
+  },
+  {
+    "model": "opportunities.opportunitysplit",
+    "pk": 218,
+    "fields": {
+      "is_active": true,
+      "additional_info": null,
+      "company": 1,
+      "created_at": {
+        "relative_days": -3,
+        "time": "09:30"
+      },
+      "updated_at": {
+        "relative_days": 0,
+        "time": "09:30"
+      },
+      "created_by": 1,
+      "updated_by": 1,
+      "opportunity": 993,
+      "user": 11,
+      "split_type": {
+        "label": "Revenue"
+      },
+      "split_percentage": "40.00",
+      "split_amount": "16360.00"
+    }
+  }
+]

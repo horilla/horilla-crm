@@ -31,8 +31,8 @@ def _html_to_text(value):
 def lead_warning_for_mail(incoming_mail, request):
     """
     Inbox action warning: if this sender already has a Contact, say so (with
-    a link) without blocking "Add as Lead" - mirrors how Salesforce/HubSpot/
-    Zoho warn rather than block when creating a Lead for someone already a
+    a link) without blocking "Add as Lead" - it warns rather than blocks
+    when creating a Lead for someone already a
     Contact, since a genuinely new inquiry from an existing customer is a
     normal, allowed case.
     """

@@ -30,6 +30,7 @@ TEMP_REPORT_FIELDS = (
     "chart_field",
     "chart_field_stacked",
     "chart_value_field",
+    "chart_limit",
 )
 
 

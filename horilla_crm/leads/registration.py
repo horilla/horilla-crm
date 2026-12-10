@@ -9,12 +9,15 @@ from horilla.contrib.mail.actions import register_incoming_mail_action
 from horilla.contrib.mail.fetch_hooks import register_incoming_mail_fetch_hook
 
 # First party imports (Horilla)
+from horilla.contrib.reports.utils import register_report_related_fields
 from horilla.registry.feature import register_model_for_feature
 from horilla.utils.translation import gettext_lazy as _
 
-# Local imports
 from .models import EmailToLeadConfig, Lead
 from .utils import create_lead_from_email, lead_warning_for_mail
+
+# Local imports
+
 
 register_model_for_feature(
     app_label="leads",
@@ -163,3 +166,6 @@ register_incoming_mail_fetch_hook(
     create_record=_create_record,
     is_duplicate_message=_is_duplicate_message,
 )
+
+# The Lost Leads reports filter on the lead stage type
+register_report_related_fields("leads", "lead", {"lead_status": ["stage_type"]})

@@ -24,7 +24,7 @@
                 "model": "lead"
             },
             "folder": 2,
-            "selected_columns": "title,first_name,last_name,lead_company,lead_status,annual_revenue",
+            "selected_columns": "title,first_name,last_name,lead_company,lead_source,lead_status,annual_revenue",
             "row_groups": "lead_source",
             "column_groups": "",
             "aggregate_columns": "",
@@ -43,12 +43,12 @@
                 "model": "lead"
             },
             "folder": 2,
-            "selected_columns": "title,first_name,last_name,lead_company,lead_source,annual_revenue",
+            "selected_columns": "title,first_name,last_name,lead_company,lead_source,lead_status,annual_revenue",
             "row_groups": "lead_status",
             "column_groups": "",
             "aggregate_columns": "",
             "filters": "",
-            "chart_type": "donut",
+            "chart_type": "funnel",
             "chart_field": null,
             "chart_field_stacked": null
         }
@@ -56,17 +56,17 @@
     {
         "model": "reports.report",
         "fields": {
-            "name": "Leads by Owner",
+            "name": "My Open Leads",
             "module": {
                 "app_label": "leads",
                 "model": "lead"
             },
             "folder": 2,
-            "selected_columns": "title,first_name,last_name,lead_status,lead_source,annual_revenue",
-            "row_groups": "lead_owner",
+            "selected_columns": "title,first_name,last_name,lead_company,lead_source,lead_status,annual_revenue",
+            "row_groups": "lead_status",
             "column_groups": "",
-            "aggregate_columns": "[{\"field\": \"annual_revenue\", \"aggfunc\": \"sum\"}]",
-            "filters": "",
+            "aggregate_columns": "",
+            "filters": "{\"lead_owner\": {\"value\": \"\", \"operator\": \"is_me\", \"logic\": \"and\", \"original_field\": \"lead_owner\"}, \"is_convert\": {\"value\": \"False\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"is_convert\"}}",
             "chart_type": "bar",
             "chart_field": null,
             "chart_field_stacked": null
@@ -81,7 +81,7 @@
                 "model": "lead"
             },
             "folder": 2,
-            "selected_columns": "title,first_name,last_name,lead_company,lead_owner,converted_at",
+            "selected_columns": "title,first_name,last_name,lead_company,lead_source,lead_status,annual_revenue,converted_at",
             "row_groups": "lead_source",
             "column_groups": "",
             "aggregate_columns": "",

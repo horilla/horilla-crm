@@ -24,71 +24,75 @@
                 "model": "opportunity"
             },
             "folder": 3,
-            "selected_columns": "name,account,amount,expected_revenue,probability,close_date,owner",
+            "selected_columns": "name,account,amount,stage,close_date,owner",
             "row_groups": "stage",
             "column_groups": "",
             "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
-            "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
+            "filters": "",
             "chart_type": "funnel",
             "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
         }
     },
     {
         "model": "reports.report",
         "fields": {
-            "name": "Pipeline by Owner",
+            "name": "My Open Opportunities",
             "module": {
                 "app_label": "opportunities",
                 "model": "opportunity"
             },
             "folder": 3,
-            "selected_columns": "name,account,stage,amount,expected_revenue,close_date",
+            "selected_columns": "name,account,amount,stage,close_date,owner",
+            "row_groups": "stage",
+            "column_groups": "",
+            "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
+            "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}, \"owner\": {\"value\": \"\", \"operator\": \"is_me\", \"logic\": \"and\", \"original_field\": \"owner\"}}",
+            "chart_type": "bar",
+            "chart_field": null,
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Open Pipeline by Owner",
+            "module": {
+                "app_label": "opportunities",
+                "model": "opportunity"
+            },
+            "folder": 3,
+            "selected_columns": "name,account,amount,stage,close_date,owner",
             "row_groups": "owner",
             "column_groups": "",
             "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
             "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
             "chart_type": "bar",
             "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
         }
     },
     {
         "model": "reports.report",
         "fields": {
-            "name": "Opportunities Closing This Month",
+            "name": "Closing Next 30 Days",
             "module": {
                 "app_label": "opportunities",
                 "model": "opportunity"
             },
             "folder": 3,
-            "selected_columns": "name,account,owner,amount,probability,close_date",
-            "row_groups": "stage",
+            "selected_columns": "name,account,amount,stage,close_date,owner",
+            "row_groups": "owner",
             "column_groups": "",
             "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
-            "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}, \"close_date\": {\"value\": \"\", \"operator\": \"this_month\", \"logic\": \"and\", \"original_field\": \"close_date\"}}",
+            "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}, \"close_date\": {\"value\": \"\", \"operator\": \"next_30_days\", \"logic\": \"and\", \"original_field\": \"close_date\"}}",
             "chart_type": "column",
             "chart_field": null,
-            "chart_field_stacked": null
-        }
-    },
-    {
-        "model": "reports.report",
-        "fields": {
-            "name": "Sales Forecast",
-            "module": {
-                "app_label": "opportunities",
-                "model": "opportunity"
-            },
-            "folder": 3,
-            "selected_columns": "name,account,amount,expected_revenue,close_date,owner",
-            "row_groups": "forecast_category",
-            "column_groups": "",
-            "aggregate_columns": "[{\"field\": \"expected_revenue\", \"aggfunc\": \"sum\"}]",
-            "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
-            "chart_type": "column",
-            "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
         }
     },
     {
@@ -100,14 +104,15 @@
                 "model": "opportunity"
             },
             "folder": 3,
-            "selected_columns": "name,account,owner,amount,close_date",
+            "selected_columns": "name,account,amount,stage,close_date,owner",
             "row_groups": "close_month",
             "column_groups": "",
             "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
             "filters": "{\"stage__stage_type\": {\"value\": \"won\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
             "chart_type": "line",
             "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
         }
     },
     {
@@ -119,52 +124,75 @@
                 "model": "opportunity"
             },
             "folder": 3,
-            "selected_columns": "name,account,amount,close_date,stage",
+            "selected_columns": "name,account,amount,stage,close_date,owner",
             "row_groups": "stage",
             "column_groups": "",
             "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
             "filters": "{\"stage__stage_type\": {\"value\": \"won,lost\", \"operator\": \"in\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
             "chart_type": "donut",
             "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
         }
     },
     {
         "model": "reports.report",
         "fields": {
-            "name": "Revenue by Salesperson",
-            "module": {
-                "app_label": "opportunities",
-                "model": "opportunitysplit"
-            },
-            "folder": 3,
-            "selected_columns": "opportunity,user,split_percentage,split_amount",
-            "row_groups": "user",
-            "column_groups": "",
-            "aggregate_columns": "[{\"field\": \"split_amount\", \"aggfunc\": \"sum\"}]",
-            "filters": "",
-            "chart_type": "bar",
-            "chart_field": null,
-            "chart_field_stacked": null
-        }
-    },
-    {
-        "model": "reports.report",
-        "fields": {
-            "name": "Open Opportunity Aging",
+            "name": "Opportunities by Lead Source",
             "module": {
                 "app_label": "opportunities",
                 "model": "opportunity"
             },
             "folder": 3,
-            "selected_columns": "name,account,owner,amount,created_at,close_date",
-            "row_groups": "stage",
+            "selected_columns": "name,account,amount,stage,close_date,owner",
+            "row_groups": "lead_source",
             "column_groups": "",
-            "aggregate_columns": "[{\"field\": \"days_open\", \"aggfunc\": \"avg\"}]",
-            "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
-            "chart_type": "bar",
+            "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
+            "filters": "",
+            "chart_type": "pie",
             "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Pipeline Trend",
+            "module": {
+                "app_label": "opportunities",
+                "model": "opportunityhistory"
+            },
+            "folder": 3,
+            "selected_columns": "snapshot_date,record_name,amount,stage,owner,close_date",
+            "row_groups": "snapshot_date",
+            "column_groups": "",
+            "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
+            "filters": "{\"stage_stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage_stage_type\"}}",
+            "chart_type": "line",
+            "chart_field": null,
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Pipeline by Stage Over Time",
+            "module": {
+                "app_label": "opportunities",
+                "model": "opportunityhistory"
+            },
+            "folder": 3,
+            "selected_columns": "snapshot_date,record_name,amount,stage,owner,close_date",
+            "row_groups": "snapshot_date",
+            "column_groups": "stage",
+            "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
+            "filters": "{\"stage_stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage_stage_type\"}}",
+            "chart_type": "line",
+            "chart_field": null,
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__amount"
         }
     }
 ]

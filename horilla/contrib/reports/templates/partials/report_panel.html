@@ -122,7 +122,7 @@
                 </div>
 
                 <h3 class="text-sm font-semibold mb-1 flex-shrink-0">{% trans "Selected Columns" %}</h3>
-                <div class="custom-scroll h-[calc(50vh-200px)] overflow-hidden overflow-y-auto bg-white rounded-md p-2" style="border:1px solid rgba(0,0,0,.1)">
+                <div class="custom-scroll flex-1 min-h-0 overflow-hidden overflow-y-auto bg-white rounded-md p-2" style="border:1px solid rgba(0,0,0,.1)">
                     {% for column in report.selected_columns_list %}
                         <button
                             class="mb-1 bg-primary-200 text-primary-600 rounded-md px-1.5 py-2 text-xs font-medium w-full text-start relative before:content-['-'] before:end-2 before:absolute before:text-xl before:top-0 before:bottom-0 before:m-auto"
@@ -231,7 +231,7 @@
                 </div>
 
                 <h3 class="text-sm font-semibold mb-1 flex-shrink-0">{% trans "Grouped Columns" %}</h3>
-                <div class="custom-scroll h-[calc(50vh-200px)] overflow-hidden overflow-y-auto bg-white rounded-md p-2" style="border:1px solid rgba(0,0,0,.1)">
+                <div class="custom-scroll flex-1 min-h-0 overflow-hidden overflow-y-auto bg-white rounded-md p-2" style="border:1px solid rgba(0,0,0,.1)">
                     {% if report.row_groups_list or report.column_groups_list or report.aggregate_columns_dict %}
                     {% if report.row_groups_list %}
                     <h3 class="text-sm font-semibold mb-1">{% trans "Row Groups" %}</h3>
@@ -334,6 +334,34 @@
                                 </div>
                             </div>
                         {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% if report.row_groups_list or report.column_groups_list %}
+                    <h3 class="text-sm font-semibold mb-1 flex items-center justify-between">
+                        {% trans "Show Largest Groups" %}
+                        <span class="ms-1 inline-flex cursor-pointer text-[#a19e9e] flex-shrink-0" title="{% trans "Keeps only the largest groups of the first row group, ranked by the first aggregate column (record count when there is none). The chart, pivot and details all show only these groups." %}" aria-label="{% trans "Keeps only the largest groups of the first row group, ranked by the first aggregate column (record count when there is none). The chart, pivot and details all show only these groups." %}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 20 20"><path fill="currentColor" d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32M9 11V9h2v6H9zm0-6h2v2H9z"/></svg>
+                        </span>
+                    </h3>
+                    <div class="mb-3">
+                        <div id="aggregate-container" class="w-full h-auto">
+                        <select
+                            class="js-example-basic-single w-full h-full"
+                            hx-post="{% url 'reports:update_top_limit' report.pk %}"
+                            hx-trigger="change"
+                            hx-target="#report-content"
+                            hx-select="#report-content"
+                            hx-select-oob="#nav-actions"
+                            hx-indicator="#loading-indicator"
+                            hx-swap="outerHTML"
+                            name="chart_limit"
+                        >
+                            <option value="">{% trans "All groups" %}</option>
+                            {% for n in "1,3,5,10,15,20,25,50"|split:"," %}
+                                <option value="{{ n }}" {% if report.chart_limit|stringformat:"s" == n %}selected{% endif %}>{% trans "Top" %} {{ n }}</option>
+                            {% endfor %}
+                        </select>
+                        </div>
                     </div>
                     {% endif %}
                     {% else %}

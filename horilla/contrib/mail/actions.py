@@ -38,8 +38,8 @@ def register_incoming_mail_action(
     - warning_check: optional callable(incoming_mail, request) -> str | None.
       Lets the registering app surface a non-blocking warning in the confirm
       step (e.g. "this sender already has a Contact, create a Lead anyway?")
-      without preventing the action - mirrors how Salesforce/HubSpot/Zoho
-      warn rather than block when creating a Lead for someone already a
+      without preventing the action - it warns rather than blocks when
+      creating a Lead for someone already a
       Contact. mail only ever renders the returned string, it never inspects
       what the warning is about.
     """

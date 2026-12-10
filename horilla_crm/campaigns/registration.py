@@ -6,7 +6,10 @@ Feature registration for Campaigns app.
 
 # First party imports (Horilla)
 from horilla.contrib.cadences.registration import register_cadence_tab
-from horilla.contrib.reports.utils import register_virtual_field
+from horilla.contrib.reports.utils import (
+    register_report_related_fields,
+    register_virtual_field,
+)
 from horilla.db.models import Case, ExpressionWrapper, F, FloatField, Value, When
 from horilla.registry.feature import register_model_for_feature
 from horilla.utils.translation import gettext_lazy as _
@@ -69,4 +72,26 @@ register_virtual_field(
         default=Value(0.0),
         output_field=FloatField(),
     ),
+)
+
+# Campaign members: one row per lead or contact in a campaign
+register_model_for_feature(
+    app_label="campaigns",
+    model_name="CampaignMember",
+    features=["report_choices"],
+)
+register_report_related_fields(
+    "campaigns",
+    "campaignmember",
+    {
+        "campaign": ["campaign_name", "status", "campaign_type", "start_date"],
+        "lead": [
+            "first_name",
+            "last_name",
+            "lead_company",
+            "lead_source",
+            "is_convert",
+        ],
+        "contact": ["first_name", "last_name", "email", "contact_source"],
+    },
 )

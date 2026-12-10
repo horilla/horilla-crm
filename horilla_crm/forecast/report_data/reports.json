@@ -1,0 +1,59 @@
+[
+    {
+        "model": "reports.reportfolder",
+        "pk": 1,
+        "fields": {
+            "name": "Default Reports",
+            "parent": null
+        }
+    },
+    {
+        "model": "reports.reportfolder",
+        "pk": 8,
+        "fields": {
+            "name": "Forecast Folder",
+            "parent": 1
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Forecast vs Target by Owner",
+            "module": {
+                "app_label": "forecast",
+                "model": "forecast"
+            },
+            "folder": 8,
+            "selected_columns": "name,forecast_type,owner,target_amount,commit_amount,closed_amount,status",
+            "row_groups": "owner",
+            "column_groups": "",
+            "aggregate_columns": "[{\"field\": \"target_amount\", \"aggfunc\": \"sum\"}, {\"field\": \"commit_amount\", \"aggfunc\": \"sum\"}, {\"field\": \"closed_amount\", \"aggfunc\": \"sum\"}]",
+            "filters": "",
+            "chart_type": "column",
+            "chart_field": null,
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__target_amount,sum__commit_amount,sum__closed_amount",
+            "chart_limit": 10
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Forecast vs Target Trend",
+            "module": {
+                "app_label": "forecast",
+                "model": "forecasthistory"
+            },
+            "folder": 8,
+            "selected_columns": "snapshot_date,record_name,owner,target_amount,commit_amount,closed_amount,status",
+            "row_groups": "snapshot_date",
+            "column_groups": "",
+            "aggregate_columns": "[{\"field\": \"target_amount\", \"aggfunc\": \"sum\"}, {\"field\": \"commit_amount\", \"aggfunc\": \"sum\"}, {\"field\": \"closed_amount\", \"aggfunc\": \"sum\"}]",
+            "filters": "",
+            "chart_type": "line",
+            "chart_field": null,
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__target_amount,sum__commit_amount,sum__closed_amount"
+        }
+    }
+]

@@ -114,3 +114,25 @@ register_virtual_field(
 register_report_related_fields(
     "opportunities", "opportunity", {"stage": ["stage_type"]}
 )
+
+# Opportunity contact roles: one row per contact on a deal, with the deal's
+# and the contact's fields alongside
+register_model_for_feature(
+    app_label="opportunities",
+    model_name="OpportunityContactRole",
+    features=["report_choices"],
+)
+register_report_related_fields(
+    "opportunities",
+    "opportunitycontactrole",
+    {
+        "opportunity": [
+            "name",
+            "amount",
+            "close_date",
+            "expected_revenue",
+            "probability",
+        ],
+        "contact": ["first_name", "last_name", "email"],
+    },
+)

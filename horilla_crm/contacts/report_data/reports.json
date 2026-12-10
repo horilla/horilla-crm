@@ -1,0 +1,37 @@
+[
+    {
+        "model": "reports.reportfolder",
+        "pk": 1,
+        "fields": {
+            "name": "Default Reports",
+            "parent": null
+        }
+    },
+    {
+        "model": "reports.reportfolder",
+        "pk": 6,
+        "fields": {
+            "name": "Contact Folder",
+            "parent": 1
+        }
+    },
+    {
+        "model": "reports.report",
+        "fields": {
+            "name": "Contacts by Source",
+            "module": {
+                "app_label": "contacts",
+                "model": "contact"
+            },
+            "folder": 6,
+            "selected_columns": "title,first_name,last_name,email,contact_source",
+            "row_groups": "contact_source",
+            "column_groups": "",
+            "aggregate_columns": "",
+            "filters": "",
+            "chart_type": "pie",
+            "chart_field": null,
+            "chart_field_stacked": null
+        }
+    }
+]

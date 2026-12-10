@@ -45,8 +45,8 @@ from .toolkit.report_helper import (
     user_can_access_report,
 )
 
-# Common IANA zone -> full display name, matched to how Salesforce labels
-# its own report exports (e.g. "India Standard Time/IST"). Falls back to the
+# Common IANA zone -> full display name, matched to the label
+# style used in report exports (e.g. "India Standard Time/IST"). Falls back to the
 # raw IANA zone name for anything not in this curated list.
 TIMEZONE_DISPLAY_NAMES = {
     "Asia/Kolkata": "India Standard Time",
@@ -308,11 +308,27 @@ class ReportExportView(ReportPreviewMixin, LoginRequiredMixin, View):
         "this_fiscal_period": "is this fiscal period",
         "this_fiscal_quarter": "is this fiscal quarter",
         "this_fiscal_year": "is this fiscal year",
+        "last_7_days": "is in the last 7 days",
+        "last_30_days": "is in the last 30 days",
+        "last_90_days": "is in the last 90 days",
+        "next_7_days": "is in the next 7 days",
+        "next_30_days": "is in the next 30 days",
+        "next_90_days": "is in the next 90 days",
+        "last_week": "was last week",
+        "next_week": "is next week",
+        "last_month": "was last month",
+        "next_month": "is next month",
+        "this_quarter": "is this quarter",
+        "last_quarter": "was last quarter",
+        "next_quarter": "is next quarter",
+        "last_year": "was last year",
+        "next_year": "is next year",
+        "is_me": "is me",
     }
 
     def _build_filters_sentences(self, filters_summary):
-        """Turn each filter into a plain-English sentence (e.g. Salesforce's
-        'Filtered By' recap: 'Stage: is one of Closed Won, Closed Lost')."""
+        """Turn each filter into a plain-English sentence (e.g. a
+        'Filtered By' recap: 'Status: is one of Active, Archived')."""
         sentences = []
         for filt in filters_summary:
             phrase = self.OPERATOR_PHRASES.get(filt["operator"], filt["operator"])
@@ -347,7 +363,7 @@ class ReportExportView(ReportPreviewMixin, LoginRequiredMixin, View):
             return ZoneInfo("UTC")
 
     def _get_export_timestamp(self):
-        """Format 'now' in the exporting user's timezone with a Salesforce-style
+        """Format 'now' in the exporting user's timezone with a
         'Full Timezone Name/ABBR' suffix (e.g. 'India Standard Time/IST')."""
         zone = self._get_export_timezone()
         now = datetime.now(zone)
@@ -394,7 +410,7 @@ class ReportExportView(ReportPreviewMixin, LoginRequiredMixin, View):
         """Build a generic KPI summary: total records + each aggregate's overall value.
 
         The per-row `data` dict holds one already-aggregated value per group
-        (e.g. one avg/sum per stage) — combining those into a single overall
+        (e.g. one avg/sum per group) — combining those into a single overall
         number must reapply the same aggregate function, not always sum them
         (summing per-group averages would produce a meaningless total).
         """
@@ -612,7 +628,7 @@ class ReportExportView(ReportPreviewMixin, LoginRequiredMixin, View):
         )
         row += 2
 
-        # Filtered by (plain text, Salesforce "Filtered By" style)
+        # Filtered by (plain text, "Filtered By" style)
         filters_summary = detail_context.get("filters_summary") or []
         if filters_summary:
             ws.cell(row=row, column=1, value="Filtered By").font = bold

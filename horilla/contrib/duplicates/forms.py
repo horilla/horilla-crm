@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 
 class MatchingRuleForm(HorillaModelForm):
     """
-    Form for MatchingRule with condition fields for criteria (like Salesforce)
+    Form for MatchingRule with condition fields for criteria
     """
 
     htmx_field_filter = {

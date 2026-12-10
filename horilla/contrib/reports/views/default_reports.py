@@ -6,6 +6,7 @@ from pathlib import Path
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.contrib.contenttypes.models import ContentType
 
 from horilla.apps import apps
 
@@ -42,6 +43,8 @@ class LoadDefaultReportsModalView(LoginRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
 
         all_reports = []
+        groups = {}
+        existing_names = set(Report.objects.values_list("name", flat=True))
 
         # Iterate through all installed apps
         for app_config in apps.get_app_configs():
@@ -58,22 +61,40 @@ class LoadDefaultReportsModalView(LoginRequiredMixin, TemplateView):
                             with open(json_path, "r", encoding="utf-8") as f:
                                 data = json.load(f)
 
-                                reports = [
-                                    {
-                                        "name": entry["fields"]["name"],
-                                        "folder": entry["fields"].get("folder"),
-                                        "module": app_config.verbose_name
-                                        or app_config.label,
-                                        "app_label": app_config.label,
-                                        "source_file": report_file,
-                                    }
-                                    for entry in data
-                                    if entry["model"] == "reports.report"
-                                ]
-                                all_reports.extend(reports)
+                            folder_names = {
+                                entry["pk"]: entry["fields"]["name"]
+                                for entry in data
+                                if entry["model"] == "reports.reportfolder"
+                            }
+                            for entry in data:
+                                if entry["model"] != "reports.report":
+                                    continue
+                                fields = entry["fields"]
+                                if fields["name"] in existing_names:
+                                    continue
+                                group = folder_names.get(fields.get("folder")) or (
+                                    app_config.verbose_name or app_config.label
+                                )
+                                report = {
+                                    "name": fields["name"],
+                                    "folder": fields.get("folder"),
+                                    "group": group,
+                                    "chart_type": (
+                                        fields.get("chart_type") or ""
+                                    ).replace("_", " "),
+                                    "module": app_config.verbose_name
+                                    or app_config.label,
+                                    "app_label": app_config.label,
+                                    "source_file": report_file,
+                                }
+                                all_reports.append(report)
+                                groups.setdefault(group, []).append(report)
                         except Exception as e:
                             print(f"Error loading {json_path}: {e}")
 
+        context["report_groups"] = [
+            {"name": name, "reports": items} for name, items in groups.items()
+        ]
         context["reports"] = all_reports
         return context
 
@@ -164,6 +185,8 @@ class CreateSelectedDefaultReportsView(LoginRequiredMixin, View):
                 if app_label and model_name:
                     module_ct = module_lookup.get((app_label, model_name))
                     if module_ct is None:
+                        module_ct = self._ensure_content_type(app_label, model_name)
+                    if module_ct is None:
                         print(
                             f"HorillaContentType not found for {app_label}.{model_name}"
                         )
@@ -187,6 +210,8 @@ class CreateSelectedDefaultReportsView(LoginRequiredMixin, View):
                     chart_type=report_data.get("chart_type", ""),
                     chart_field=report_data.get("chart_field", ""),
                     chart_field_stacked=report_data.get("chart_field_stacked", ""),
+                    chart_value_field=report_data.get("chart_value_field", ""),
+                    chart_limit=report_data.get("chart_limit"),
                 )
                 created_reports.append(report_name)
 
@@ -205,6 +230,23 @@ class CreateSelectedDefaultReportsView(LoginRequiredMixin, View):
             messages.info(self.request, _("No reports were processed"))
 
         return ScriptResponse(reload=True, close=True)
+
+    @staticmethod
+    def _ensure_content_type(app_label, model_name):
+        """Create the content type for an installed model that has none yet.
+
+        Content types are normally created by ``migrate``. A model added since
+        the last migrate (for example a historical trend model) would otherwise
+        make its default reports fail to load.
+        """
+        try:
+            model = apps.get_model(app_label, model_name)
+        except LookupError:
+            return None
+        ContentType.objects.get_for_model(model, for_concrete_model=False)
+        return HorillaContentType.objects.filter(
+            app_label=app_label, model=model_name
+        ).first()
 
     def _ensure_folder(self, folder_data, folder_lookup, request):
         """Create folder and parent if not exists."""

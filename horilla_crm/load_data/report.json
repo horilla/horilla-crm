@@ -12,7 +12,6 @@
       "company": 1,
       "name": "Lead Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 1
     }
   },
@@ -29,7 +28,6 @@
       "company": 1,
       "name": "Opportunity Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 1
     }
   },
@@ -46,7 +44,6 @@
       "company": 1,
       "name": "Account Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 1
     }
   },
@@ -63,7 +60,6 @@
       "company": 1,
       "name": "Campaign Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 1
     }
   },
@@ -85,15 +81,14 @@
         "model": "lead"
       },
       "folder": 1,
-      "selected_columns": "title,first_name,last_name,lead_company,lead_status,annual_revenue",
+      "selected_columns": "title,first_name,last_name,lead_company,lead_source,lead_status,annual_revenue",
       "row_groups": "lead_source",
       "column_groups": "",
       "aggregate_columns": "",
       "filters": "",
       "chart_type": "pie",
       "chart_field": null,
-      "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_field_stacked": null
     }
   },
   {
@@ -114,15 +109,15 @@
         "model": "opportunity"
       },
       "folder": 2,
-      "selected_columns": "name,account,amount,expected_revenue,probability,close_date,owner",
+      "selected_columns": "name,account,amount,stage,close_date,owner",
       "row_groups": "stage",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
-      "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
+      "filters": "",
       "chart_type": "funnel",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "sum__amount"
     }
   },
   {
@@ -143,7 +138,7 @@
         "model": "opportunity"
       },
       "folder": 2,
-      "selected_columns": "name,account,owner,amount,close_date",
+      "selected_columns": "name,account,amount,stage,close_date,owner",
       "row_groups": "close_month",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
@@ -151,7 +146,7 @@
       "chart_type": "line",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "sum__amount"
     }
   },
   {
@@ -172,7 +167,7 @@
         "model": "account"
       },
       "folder": 3,
-      "selected_columns": "name,account_type,account_owner,annual_revenue,billing_state",
+      "selected_columns": "name,account_type,industry,annual_revenue,account_owner",
       "row_groups": "industry",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"annual_revenue\", \"aggfunc\": \"sum\"}]",
@@ -180,7 +175,7 @@
       "chart_type": "bar",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "sum__annual_revenue"
     }
   },
   {
@@ -201,7 +196,7 @@
         "model": "campaign"
       },
       "folder": 4,
-      "selected_columns": "campaign_name,budget_cost,actual_cost,value_won_opportunities,roi_percentage",
+      "selected_columns": "campaign_name,status,campaign_type,start_date,budget_cost,actual_cost,roi_percentage",
       "row_groups": "campaign_type",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"roi_percentage\", \"aggfunc\": \"avg\"}, {\"field\": \"actual_cost\", \"aggfunc\": \"sum\"}, {\"field\": \"value_won_opportunities\", \"aggfunc\": \"sum\"}]",
@@ -209,7 +204,7 @@
       "chart_type": "bar",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "avg__roi_percentage"
     }
   },
   {
@@ -225,7 +220,6 @@
       "company": 2,
       "name": "Lead Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 8
     }
   },
@@ -242,7 +236,6 @@
       "company": 2,
       "name": "Opportunity Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 8
     }
   },
@@ -259,7 +252,6 @@
       "company": 2,
       "name": "Account Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 8
     }
   },
@@ -276,7 +268,6 @@
       "company": 2,
       "name": "Campaign Folder",
       "parent": null,
-      "is_favourite": false,
       "report_folder_owner": 8
     }
   },
@@ -298,15 +289,14 @@
         "model": "lead"
       },
       "folder": 5,
-      "selected_columns": "title,first_name,last_name,lead_company,lead_status,annual_revenue",
+      "selected_columns": "title,first_name,last_name,lead_company,lead_source,lead_status,annual_revenue",
       "row_groups": "lead_source",
       "column_groups": "",
       "aggregate_columns": "",
       "filters": "",
       "chart_type": "pie",
       "chart_field": null,
-      "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_field_stacked": null
     }
   },
   {
@@ -327,15 +317,15 @@
         "model": "opportunity"
       },
       "folder": 6,
-      "selected_columns": "name,account,amount,expected_revenue,probability,close_date,owner",
+      "selected_columns": "name,account,amount,stage,close_date,owner",
       "row_groups": "stage",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
-      "filters": "{\"stage__stage_type\": {\"value\": \"open\", \"operator\": \"exact\", \"logic\": \"and\", \"original_field\": \"stage__stage_type\"}}",
+      "filters": "",
       "chart_type": "funnel",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "sum__amount"
     }
   },
   {
@@ -356,7 +346,7 @@
         "model": "opportunity"
       },
       "folder": 6,
-      "selected_columns": "name,account,owner,amount,close_date",
+      "selected_columns": "name,account,amount,stage,close_date,owner",
       "row_groups": "close_month",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"amount\", \"aggfunc\": \"sum\"}]",
@@ -364,7 +354,7 @@
       "chart_type": "line",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "sum__amount"
     }
   },
   {
@@ -385,7 +375,7 @@
         "model": "account"
       },
       "folder": 7,
-      "selected_columns": "name,account_type,account_owner,annual_revenue,billing_state",
+      "selected_columns": "name,account_type,industry,annual_revenue,account_owner",
       "row_groups": "industry",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"annual_revenue\", \"aggfunc\": \"sum\"}]",
@@ -393,7 +383,7 @@
       "chart_type": "bar",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "sum__annual_revenue"
     }
   },
   {
@@ -414,7 +404,7 @@
         "model": "campaign"
       },
       "folder": 8,
-      "selected_columns": "campaign_name,budget_cost,actual_cost,value_won_opportunities,roi_percentage",
+      "selected_columns": "campaign_name,status,campaign_type,start_date,budget_cost,actual_cost,roi_percentage",
       "row_groups": "campaign_type",
       "column_groups": "",
       "aggregate_columns": "[{\"field\": \"roi_percentage\", \"aggfunc\": \"avg\"}, {\"field\": \"actual_cost\", \"aggfunc\": \"sum\"}, {\"field\": \"value_won_opportunities\", \"aggfunc\": \"sum\"}]",
@@ -422,7 +412,7 @@
       "chart_type": "bar",
       "chart_field": null,
       "chart_field_stacked": null,
-      "is_favourite": false
+      "chart_value_field": "avg__roi_percentage"
     }
   }
 ]

@@ -1,6 +1,14 @@
 [
     {
         "model": "reports.reportfolder",
+        "pk": 1,
+        "fields": {
+            "name": "Default Reports",
+            "parent": null
+        }
+    },
+    {
+        "model": "reports.reportfolder",
         "pk": 4,
         "fields": {
             "name": "Account Folder",
@@ -16,52 +24,36 @@
                 "model": "account"
             },
             "folder": 4,
-            "selected_columns": "name,account_type,account_owner,annual_revenue,billing_state",
+            "selected_columns": "name,account_type,industry,annual_revenue,account_owner",
             "row_groups": "industry",
             "column_groups": "",
             "aggregate_columns": "[{\"field\": \"annual_revenue\", \"aggfunc\": \"sum\"}]",
             "filters": "",
             "chart_type": "bar",
             "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__annual_revenue"
         }
     },
     {
         "model": "reports.report",
         "fields": {
-            "name": "Top Accounts by Revenue",
+            "name": "Top 10 Accounts by Revenue",
             "module": {
                 "app_label": "accounts",
                 "model": "account"
             },
             "folder": 4,
-            "selected_columns": "name,account_type,industry,account_owner,annual_revenue",
+            "selected_columns": "name,account_type,industry,annual_revenue,account_owner",
             "row_groups": "name",
             "column_groups": "",
             "aggregate_columns": "[{\"field\": \"annual_revenue\", \"aggfunc\": \"sum\"}]",
             "filters": "{\"annual_revenue\": {\"value\": \"0\", \"operator\": \"gt\", \"logic\": \"and\", \"original_field\": \"annual_revenue\"}}",
             "chart_type": "bar",
             "chart_field": null,
-            "chart_field_stacked": null
-        }
-    },
-    {
-        "model": "reports.report",
-        "fields": {
-            "name": "New Accounts by Month",
-            "module": {
-                "app_label": "accounts",
-                "model": "account"
-            },
-            "folder": 4,
-            "selected_columns": "name,account_type,account_source,industry,created_at",
-            "row_groups": "created_at",
-            "column_groups": "",
-            "aggregate_columns": "",
-            "filters": "",
-            "chart_type": "line",
-            "chart_field": null,
-            "chart_field_stacked": null
+            "chart_field_stacked": null,
+            "chart_value_field": "sum__annual_revenue",
+            "chart_limit": 10
         }
     }
 ]

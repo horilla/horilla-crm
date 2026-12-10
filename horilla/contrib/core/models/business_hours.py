@@ -272,7 +272,7 @@ class BusinessHour(BusinessHourDayMixin, HorillaCoreModel):
     def get_card_different_hours_week_rows(self):
         """
         For custom + different timing: one row per weekday (Mon→Sun) with hours
-        or \"Closed\" (Zoho-style business days block).
+        or \"Closed\" (a business days block).
         """
         if (
             self.business_hour_type != "custom"

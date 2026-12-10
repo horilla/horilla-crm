@@ -24,6 +24,8 @@ class ReportsConfig(AppLauncher):
     url_module = "horilla.contrib.reports.urls"
     url_namespace = "reports"
 
+    celery_schedule_module = "celery_schedules"
+
     auto_import_modules = [
         "registration",
         "signals",

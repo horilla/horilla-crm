@@ -292,6 +292,7 @@
                             <div class="[box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] bg-white rounded-lg p-3 flex flex-col overflow-hidden min-h-0">
                                 <div class="flex items-center gap-3 mb-3">
                                     <h3 class="text-sm font-semibold">{% trans "Detail Table" %}</h3>
+                                    {% if top_limit_note %}<span class="text-xs text-dark-400">{% blocktrans with shown=top_limit_note.shown total=top_limit_note.total field=top_limit_note.field %}Top {{ shown }} of {{ total }} {{ field }}{% endblocktrans %}</span>{% endif %}
                                     <span
                                         id="pivot-filter-badge"
                                         class="items-center gap-1.5 bg-primary-300 border border-primary-500 text-primary-600 text-xs font-medium px-2.5 py-1 rounded-full"
@@ -348,6 +349,7 @@
                         >
                             <div class="flex items-center mb-3">
                                 <h3 class="text-sm font-semibold">{% trans "Pivot Table" %}</h3>
+                                    {% if top_limit_note %}<span class="text-xs text-dark-400">{% blocktrans with shown=top_limit_note.shown total=top_limit_note.total field=top_limit_note.field %}Top {{ shown }} of {{ total }} {{ field }}{% endblocktrans %}</span>{% endif %}
                             </div>
                             <div
                                 id="pivot-table-wrap"
@@ -365,7 +367,7 @@
                             id="chart-container"
                         >
                             <div class="flex justify-between">
-                                <h3 class="text-sm font-semibold mb-3">{% trans "Report Chart" %}</h3>
+                                <h3 class="text-sm font-semibold mb-3">{% trans "Report Chart" %}{% if top_limit_note %}<span class="ml-2 text-xs font-normal text-dark-400">{% blocktrans with shown=top_limit_note.shown total=top_limit_note.total field=top_limit_note.field %}Top {{ shown }} of {{ total }} {{ field }}{% endblocktrans %}</span>{% endif %}</h3>
                                 <div class="flex items-start gap-1">
                                     <div class="relative dropdown-wrapper">
                                         <button

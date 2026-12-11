@@ -12,6 +12,7 @@ from decimal import Decimal
 
 from django.contrib.auth.models import Permission
 from django.core.cache import cache
+from django.db import DEFAULT_DB_ALIAS, router
 
 # Third-party imports (Django)
 from django.dispatch import Signal, receiver
@@ -334,83 +335,78 @@ def sync_company_currency_to_default_multiple(sender, instance, created, **kwarg
     Company.objects.filter(pk=instance.pk).update(currency=instance.currency)
 
 
-def add_custom_permissions(sender, **kwargs):
+def _custom_permissions_for(model, export_models):
     """
-    Add custom permissions for models
-    that define default Django permissions.
+    Return the (codename, name) pairs of Horilla's own permissions for a model:
+    view/change/add/delete "own" for models with Django's default permissions,
+    export and export_own for models registered for export.
     """
+    opts = model._meta
+    # Skip models that don't use default permissions
+    if opts.default_permissions == ():
+        return []
+
+    all_defaults = opts.default_permissions == ("add", "change", "delete", "view")
+    custom_perms = []
+    for prefix, option, label in (
+        ("view_own", "view_own", "Can view own"),
+        ("change_own", "change_own", "Can change own"),
+        ("add_own", "create_own", "Can create own"),
+        ("delete_own", "delete_own", "Can delete own"),
+    ):
+        if all_defaults or option in opts.default_permissions:
+            custom_perms.append((prefix, f"{label} {opts.verbose_name_raw}"))
+
+    if model in export_models:
+        custom_perms.append(("export", f"Can export {opts.verbose_name_raw}"))
+        custom_perms.append(("export_own", f"Can export own {opts.verbose_name_raw}"))
+
+    return [(f"{prefix}_{opts.model_name}", name) for prefix, name in custom_perms]
+
+
+def add_custom_permissions(sender, using=DEFAULT_DB_ALIAS, **kwargs):
+    """
+    Add custom permissions for the sending app's models.
+
+    post_migrate is sent once for every installed app that has a models
+    module, so like Django's create_permissions this handles only
+    ``sender``'s models: one content type lookup, one query for the
+    permissions that already exist, and one bulk insert per app.
+    """
+    if getattr(sender, "models_module", None) is None:
+        return
+    if not router.allow_migrate_model(using, Permission):
+        return
+
     from horilla.registry.feature import FEATURE_REGISTRY
 
     export_models = FEATURE_REGISTRY.get("export_models", [])
 
-    for model in apps.get_models():
-        opts = model._meta
+    wanted = {
+        model: perms
+        for model in sender.get_models()
+        if (perms := _custom_permissions_for(model, export_models))
+    }
+    if not wanted:
+        return
 
-        # Skip models that don't use default permissions
-        if opts.default_permissions == ():
-            continue
+    content_types = HorillaContentType.objects.db_manager(using).get_for_models(*wanted)
+    existing = set(
+        Permission.objects.using(using)
+        .filter(content_type__in=set(content_types.values()))
+        .values_list("content_type", "codename")
+    )
 
-        content_type = HorillaContentType.objects.get_for_model(model)
-
-        add_view_own = (
-            "view_own" in opts.default_permissions
-            or opts.default_permissions == ("add", "change", "delete", "view")
-        )
-
-        add_change_own = (
-            "change_own" in opts.default_permissions
-            or opts.default_permissions == ("add", "change", "delete", "view")
-        )
-
-        add_create_own = (
-            "create_own" in opts.default_permissions
-            or opts.default_permissions == ("add", "change", "delete", "view")
-        )
-
-        add_delete_own = (
-            "delete_own" in opts.default_permissions
-            or opts.default_permissions == ("add", "change", "delete", "view")
-        )
-
-        add_export = model in export_models
-        add_export_own = add_export
-
-        custom_perms = []
-
-        if add_view_own:
-            custom_perms.append(("view_own", f"Can view own {opts.verbose_name_raw}"))
-
-        if add_change_own:
-            custom_perms.append(
-                ("change_own", f"Can change own {opts.verbose_name_raw}")
+    new_perms = []
+    for model, perms in wanted.items():
+        content_type = content_types[model]
+        for codename, name in perms:
+            if (content_type.pk, codename) in existing:
+                continue
+            new_perms.append(
+                Permission(codename=codename, name=name, content_type=content_type)
             )
-
-        if add_create_own:
-            custom_perms.append(("add_own", f"Can create own {opts.verbose_name_raw}"))
-
-        if add_delete_own:
-            custom_perms.append(
-                ("delete_own", f"Can delete own {opts.verbose_name_raw}")
-            )
-
-        if add_export:
-            custom_perms.append(("export", f"Can export {opts.verbose_name_raw}"))
-
-        if add_export_own:
-            custom_perms.append(
-                ("export_own", f"Can export own {opts.verbose_name_raw}")
-            )
-
-        for code_prefix, name in custom_perms:
-            codename = f"{code_prefix}_{opts.model_name}"
-            if not Permission.objects.filter(
-                codename=codename, content_type=content_type
-            ).exists():
-                Permission.objects.create(
-                    codename=codename,
-                    name=name,
-                    content_type=content_type,
-                )
+    Permission.objects.using(using).bulk_create(new_perms)
 
 
 post_migrate.connect(add_custom_permissions)

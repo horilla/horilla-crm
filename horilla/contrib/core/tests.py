@@ -17,15 +17,21 @@ from zoneinfo import ZoneInfo
 import environ
 
 # Third-party imports (Django)
-from django.contrib.auth.models import AnonymousUser
+from django.apps import apps
+from django.contrib.auth.models import AnonymousUser, Permission
 from django.contrib.auth.signals import user_logged_in
+from django.contrib.contenttypes.models import ContentType
 from django.contrib.sessions.backends.signed_cookies import SessionStore
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.db import connection
+from django.db.models import F, Value
+from django.db.models.functions import Concat
 from django.http import QueryDict
 from django.test import RequestFactory, SimpleTestCase, TestCase
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _
@@ -44,7 +50,13 @@ from horilla.contrib.core.forms.company import (
 from horilla.contrib.core.forms.shift_hour import ShiftHourForm
 from horilla.contrib.core.forms.users import UserFormClass, UserFormSingle
 from horilla.contrib.core.management.commands import wait_for_db
-from horilla.contrib.core.models import BusinessHour, Company, Holiday
+from horilla.contrib.core.models import (
+    BusinessHour,
+    Company,
+    Holiday,
+    HorillaContentType,
+)
+from horilla.contrib.core.signals import add_custom_permissions
 from horilla.contrib.core.views.holiday import HolidayDetailView, HolidayNavbar
 from horilla.contrib.core.views.import_data.base import ImportDataView
 from horilla.contrib.core.views.user_holidays import UserHolidayDetailView
@@ -1985,3 +1997,122 @@ class HolidayImportWindowTests(TestCase):
         names = self.modules()
         self.assertIn("Holiday", names)
         self.assertIn("Company", names)
+
+
+class AddCustomPermissionsTests(TestCase):
+    """add_custom_permissions runs once per app on post_migrate."""
+
+    OWN_PERMS = (
+        ("view_own", "Can view own"),
+        ("change_own", "Can change own"),
+        ("add_own", "Can create own"),
+        ("delete_own", "Can delete own"),
+    )
+
+    @staticmethod
+    def _app_configs():
+        # The app configs emit_post_migrate_signal sends post_migrate for.
+        return [c for c in apps.get_app_configs() if c.models_module is not None]
+
+    def _expected(self, models):
+        """The (content type id, codename, name) rows the handler must create."""
+        export_models = FEATURE_REGISTRY.get("export_models", [])
+        rows = set()
+        for model in models:
+            opts = model._meta
+            if opts.default_permissions == ():
+                continue
+            ct_id = HorillaContentType.objects.get_for_model(model).pk
+            name = opts.verbose_name_raw
+            all_defaults = opts.default_permissions == (
+                "add",
+                "change",
+                "delete",
+                "view",
+            )
+            prefixes = [
+                (prefix, label)
+                for prefix, label in self.OWN_PERMS
+                if all_defaults
+                or prefix.replace("add_", "create_") in opts.default_permissions
+            ]
+            if model in export_models:
+                prefixes += [("export", "Can export"), ("export_own", "Can export own")]
+            for prefix, label in prefixes:
+                rows.add((ct_id, f"{prefix}_{opts.model_name}", f"{label} {name}"))
+        return rows
+
+    def _custom_rows(self, expected):
+        codenames = {codename for _, codename, _ in expected}
+        return set(
+            Permission.objects.filter(codename__in=codenames).values_list(
+                "content_type_id", "codename", "name"
+            )
+        )
+
+    @staticmethod
+    def _hide(codenames):
+        """Rename the permissions out of the way, so the handler finds them missing.
+
+        One UPDATE, where delete() would send the delete signals for each row.
+        """
+        Permission.objects.filter(codename__in=codenames).update(
+            codename=Concat(Value("hidden_"), F("codename"))
+        )
+
+    def _send(self, app_config):
+        add_custom_permissions(
+            sender=app_config, app_config=app_config, using="default", apps=apps
+        )
+
+    def test_every_app_together_creates_the_same_permission_set(self):
+        expected = self._expected(apps.get_models())
+        self._hide({codename for _, codename, _ in expected})
+        self.assertEqual(self._custom_rows(expected), set())
+
+        for app_config in self._app_configs():
+            self._send(app_config)
+
+        self.assertEqual(self._custom_rows(expected), expected)
+
+    def test_a_call_handles_only_the_sending_apps_models(self):
+        core = apps.get_app_config("core")
+        core_rows = self._expected(core.get_models())
+        other, other_rows = next(
+            (config, rows)
+            for config in self._app_configs()
+            if config is not core and (rows := self._expected(config.get_models()))
+        )
+        self._hide({c for _, c, _ in core_rows | other_rows})
+
+        self._send(core)
+
+        self.assertEqual(self._custom_rows(core_rows), core_rows)
+        self.assertEqual(self._custom_rows(other_rows), set(), other.label)
+
+    def test_query_count_per_call_does_not_grow_with_models_or_apps(self):
+        # Every permission exists already (the test database was migrated).
+        # Each call reads the app's content types and its existing permissions
+        # once, so it costs the same few queries whatever the number of
+        # installed apps and models. Before, every call checked each custom
+        # permission of every model in the project one query at a time.
+        for app_config in self._app_configs():
+            ContentType.objects.clear_cache()
+            HorillaContentType.objects.clear_cache()
+            with CaptureQueriesContext(connection) as ctx:
+                self._send(app_config)
+            with self.subTest(app=app_config.label):
+                self.assertLessEqual(len(ctx.captured_queries), 2)
+
+    def test_a_missing_permission_is_recreated_once(self):
+        core = apps.get_app_config("core")
+        Permission.objects.filter(codename="view_own_company").delete()
+
+        self._send(core)
+        self._send(core)
+
+        perm = Permission.objects.get(codename="view_own_company")
+        self.assertEqual(
+            perm.content_type_id, HorillaContentType.objects.get_for_model(Company).pk
+        )
+        self.assertEqual(perm.name, f"Can view own {Company._meta.verbose_name_raw}")

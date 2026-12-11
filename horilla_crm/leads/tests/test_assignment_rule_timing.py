@@ -4,24 +4,27 @@ Regression test for the Lead assignment-rule / custom-field save-ordering race.
 Custom field values are written by ``form.save_m2m()``, which the Lead create
 views call *after* ``instance.save()``. The assignment-rule engine is wired to
 ``Lead``'s ``post_save`` signal via ``transaction.on_commit()``. Outside an
-atomic block, Django runs ``on_commit`` callbacks immediately, so without the
-``transaction.atomic`` wrap on ``LeadFormView``/``LeadsSingleFormView``
-``form_valid`` (see ``horilla_crm/leads/views/lead_actions.py``), a rule
-keyed on a custom field would always evaluate against an empty value on
+atomic block, Django runs ``on_commit`` callbacks immediately, so the two calls
+must share one atomic block. The generic form views open one around them, and
+``LeadFormView``/``LeadsSingleFormView`` wrap ``form_valid`` in another (see
+``horilla_crm/leads/views/lead_actions.py``); either is enough. With neither, a
+rule keyed on a custom field would always evaluate against an empty value on
 create -- never matching -- even though the same rule matches correctly once
 the lead is later edited (by which point the custom field row exists).
 
-``TransactionTestCase`` (not ``TestCase``) is required: ``TestCase`` wraps
-every test in an outer atomic block, so Django defers *all*
-``transaction.on_commit()`` callbacks to test teardown (where they're rolled
-back and never run) regardless of any nested ``atomic()`` in the view under
-test -- it can't distinguish "ran immediately" from "ran after form_valid()".
-``TransactionTestCase`` uses real commits, reproducing the autocommit timing
-production actually sees.
+A plain ``TestCase`` can not see the race: it wraps every test in an outer
+atomic block, so Django holds *all* ``transaction.on_commit()`` callbacks until
+the test ends (and then drops them), whatever the view under test does, and
+``captureOnCommitCallbacks(execute=True)`` only runs them after the request.
+``AutocommitOnCommitMixin`` (``support.py``) runs each callback when the server
+would: at once outside an atomic block, otherwise when the outermost block
+commits. That is the timing a ``TransactionTestCase`` gets from real commits,
+without emptying every table and re-running the post-migrate seeding after
+each test.
 """
 
 from django.contrib.auth.signals import user_logged_in, user_logged_out
-from django.test import TransactionTestCase
+from django.test import TestCase
 from login_history.models import post_login, post_logout
 
 from horilla.auth.models import User
@@ -36,9 +39,10 @@ from horilla_crm.leads.models import (
     LeadAssignmentRule,
     LeadStatus,
 )
+from horilla_crm.leads.tests.support import AutocommitOnCommitMixin
 
 
-class LeadAssignmentRuleCustomFieldTimingTests(TransactionTestCase):
+class LeadAssignmentRuleCustomFieldTimingTests(AutocommitOnCommitMixin, TestCase):
     """A custom-field-keyed rule must win over a manual pick on create, not just on edit."""
 
     @classmethod
@@ -59,6 +63,7 @@ class LeadAssignmentRuleCustomFieldTimingTests(TransactionTestCase):
 
     def setUp(self):
         """Create a company, a superuser, a manual-pick user, a rule-target user, a lead status, a custom field definition, and an assignment rule keyed on that custom field."""
+        super().setUp()
         self.company = Company.objects.create(
             name="Acme", email="acme@example.com", country="US"
         )

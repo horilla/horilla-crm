@@ -1,0 +1,91 @@
+<div class="p-5 bg-white rounded-lg shadow-md">
+    {% modal_header _("Load Bot Rule") %}
+    {% if bot_rules %}
+        <form
+            id="load-bot-rule-form"
+            hx-post="{% url 'whatsapp:create_selected_bot_rules' %}"
+            hx-target="#modalBox"
+            hx-swap="innerHTML"
+        >
+            <div class="mb-4">
+                <label for="id_bot_rule_account" class="block text-sm mb-1">
+                    {% trans "WhatsApp Account" %} <span class="text-red-500">*</span>
+                </label>
+                <select
+                    name="account"
+                    id="id_bot_rule_account"
+                    class="js-example-basic-single headselect w-full"
+                    data-placeholder="{% trans 'Select account' %}"
+                    required>
+                    <option value="" data-hide-in-list>---------</option>
+                    {% for account in accounts %}
+                        <option value="{{ account.pk }}">{{ account }}</option>
+                    {% endfor %}
+                </select>
+                {% if not accounts %}
+                    <p class="text-xs text-amber-600 mt-1">
+                        {% trans "Add a WhatsApp account to load bot rules." %}
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="mb-2 p-2">
+                <label class="flex items-center text-sm font-semibold text-primary-600">
+                    <input
+                        type="checkbox"
+                        id="bot-rule-master-select-all"
+                        class="bg-[#E9EDF7] w-4 h-4 rounded-sm accent-[#e54f38] me-2"
+                        onchange="toggleAllBotRules(this)"
+                    >
+                    {% trans "Select All" %}
+                </label>
+            </div>
+
+            <div class="max-h-[300px] overflow-y-auto custom-scroll">
+                <div class="grid grid-cols-1 gap-2">
+                    {% for bot_rule in bot_rules %}
+                        <div class="border border-primary-300 rounded-lg p-2 hover:border-primary-600 transition-colors">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input
+                                    class="w-3 h-3 mt-1 border border-[#cfcfcf] rounded-sm accent-[#e54f38] bot-rule-checkbox"
+                                    type="checkbox"
+                                    name="selected_bot_rules"
+                                    value="{{ bot_rule.name }}"
+                                    onchange="updateBotRuleSelectAll()"
+                                >
+                                <span class="flex-1">
+                                    <span class="block text-sm">{{ bot_rule.name }}</span>
+                                    {% if bot_rule.description %}
+                                        <span class="block text-xs text-gray-500">{{ bot_rule.description }}</span>
+                                    {% endif %}
+                                </span>
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mt-4 flex justify-end space-x-2">
+                {% btn _("Create") type="submit" %}
+            </div>
+        </form>
+    {% else %}
+        <p class="text-sm text-gray-500 text-center py-4">{% trans "No default bot rules found." %}</p>
+    {% endif %}
+</div>
+
+<script>
+    function toggleAllBotRules(selectAllCheckbox) {
+      document.querySelectorAll('.bot-rule-checkbox').forEach(checkbox => {
+        checkbox.checked = selectAllCheckbox.checked;
+      });
+    }
+
+    function updateBotRuleSelectAll() {
+      const checkboxes = Array.from(document.querySelectorAll('.bot-rule-checkbox'));
+      const selectAllCheckbox = document.getElementById('bot-rule-master-select-all');
+      if (!selectAllCheckbox) return;
+      selectAllCheckbox.checked = checkboxes.every(checkbox => checkbox.checked);
+      selectAllCheckbox.indeterminate = false;
+    }
+</script>

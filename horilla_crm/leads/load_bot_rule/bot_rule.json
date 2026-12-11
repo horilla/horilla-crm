@@ -1,0 +1,92 @@
+[
+    {
+        "model": "whatsapp.whatsappbotrule",
+        "fields": {
+            "name": "Create Lead From New WhatsApp Number",
+            "description": "On every inbound message, look for the sender's number on a lead, then a contact, then an account. If none has it, create a lead, link it to the conversation and send a welcome message.",
+            "trigger_type": "inbound_message",
+            "trigger_keywords": "",
+            "retrigger_cooldown_value": 0,
+            "retrigger_cooldown_unit": "minutes",
+            "is_active": true
+        },
+        "nodes": [
+            {
+                "node_key": "find-lead",
+                "node_type": "search_record",
+                "is_start": true,
+                "order": 1,
+                "config": {
+                    "content_type": {"app_label": "leads", "model": "lead"},
+                    "filters": {"contact_number": "{{conversation.contact_number}}"},
+                    "found_branch_handle": "found",
+                    "not_found_branch_handle": "not_found",
+                    "link_session_record": true
+                }
+            },
+            {
+                "node_key": "find-contact",
+                "node_type": "search_record",
+                "order": 2,
+                "config": {
+                    "content_type": {"app_label": "contacts", "model": "contact"},
+                    "filters": {"contact_number": "{{conversation.contact_number}}"},
+                    "found_branch_handle": "found",
+                    "not_found_branch_handle": "not_found",
+                    "link_session_record": true
+                }
+            },
+            {
+                "node_key": "find-account",
+                "node_type": "search_record",
+                "order": 3,
+                "config": {
+                    "content_type": {"app_label": "accounts", "model": "account"},
+                    "filters": {"contact_number": "{{conversation.contact_number}}"},
+                    "found_branch_handle": "found",
+                    "not_found_branch_handle": "not_found",
+                    "link_session_record": true
+                }
+            },
+            {
+                "node_key": "create-lead",
+                "node_type": "create_record",
+                "order": 4,
+                "config": {
+                    "content_type": {"app_label": "leads", "model": "lead"},
+                    "field_mapping": {
+                        "title": "WhatsApp Lead {{conversation.contact_number}}",
+                        "last_name": "{{conversation.contact_name}}",
+                        "contact_number": "{{conversation.contact_number}}",
+                        "lead_source": "social_media"
+                    },
+                    "link_session_record": true
+                }
+            },
+            {
+                "node_key": "welcome",
+                "node_type": "message",
+                "order": 5,
+                "config": {
+                    "body": "Welcome! Thanks for contacting us. Our team will get back to you shortly."
+                }
+            },
+            {
+                "node_key": "finish",
+                "node_type": "end",
+                "order": 6,
+                "config": {}
+            }
+        ],
+        "edges": [
+            {"source": "find-lead", "handle": "found", "target": "finish"},
+            {"source": "find-lead", "handle": "not_found", "target": "find-contact"},
+            {"source": "find-contact", "handle": "found", "target": "finish"},
+            {"source": "find-contact", "handle": "not_found", "target": "find-account"},
+            {"source": "find-account", "handle": "found", "target": "finish"},
+            {"source": "find-account", "handle": "not_found", "target": "create-lead"},
+            {"source": "create-lead", "handle": "", "target": "welcome"},
+            {"source": "welcome", "handle": "", "target": "finish"}
+        ]
+    }
+]

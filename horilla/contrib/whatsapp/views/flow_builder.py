@@ -82,6 +82,7 @@ class WhatsAppBotRuleNavbar(LoginRequiredMixin, HorillaNavView):
     filter_option = False
     reload_option = False
     border_enabled = False
+    enable_actions = True
 
     @cached_property
     def new_button(self):
@@ -94,6 +95,25 @@ class WhatsAppBotRuleNavbar(LoginRequiredMixin, HorillaNavView):
                 "attrs": {"id": "whatsapp-bot-rule-create"},
             }
         return None
+
+    @cached_property
+    def actions(self):
+        """Actions menu: only Load Bot Rule (the generic import/export/column items do not apply here)."""
+        actions = []
+        if self.request.user.has_perm("whatsapp.add_whatsappbotrule"):
+            actions.append(
+                {
+                    "action": _("Load Bot Rule"),
+                    "attrs": f"""
+                            id="whatsapp-bot-rule-load"
+                            hx-get="{reverse_lazy("whatsapp:load_bot_rule")}"
+                            hx-on:click="openModal();"
+                            hx-target="#modalBox"
+                            hx-swap="innerHTML"
+                            """,
+                }
+            )
+        return actions
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -152,13 +172,14 @@ class WhatsAppBotRuleListView(LoginRequiredMixin, HorillaListView):
     ]
 
     def no_record_add_button(self):
-        """Return the add button configuration when there are no records."""
+        """Return the Load Bot Rule button configuration when there are no records."""
         if self.request.user.has_perm("whatsapp.add_whatsappbotrule"):
             return {
-                "url": f"""{reverse_lazy("whatsapp:whatsapp_bot_rule_create_view")}""",
+                "url": f"""{reverse_lazy("whatsapp:load_bot_rule")}""",
                 "target": "#modalBox",
                 "onclick": "openModal();",
-                "attrs": {"id": "whatsapp-bot-rule-create"},
+                "attrs": {"id": "whatsapp-bot-rule-load"},
+                "title": _("Load Bot Rule"),
             }
         return None
 

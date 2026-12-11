@@ -33,6 +33,9 @@
     var COLUMN_WIDTH = 320;
     var ROW_HEIGHT = 150;
     var CANVAS_PADDING = 40;
+    // A target further than this from its source (one column gap is 130px)
+    // is a column-skipping edge and gets drawn from the source's bottom.
+    var SKIP_EDGE_MIN_GAP = 200;
 
     function getDiagramData() {
         var el = document.getElementById("flow-diagram-data");
@@ -141,6 +144,18 @@
                         return acc + row[parentPk];
                     }, 0);
                     target = sum / parents.length;
+                    // An edge that jumps over one or more columns (e.g. a
+                    // "found" branch straight to the shared end node) would
+                    // run in a straight line behind every node in between,
+                    // hidden under the boxes and under the other edges on
+                    // that row. Drop the node onto its own row so that edge
+                    // curves down into view instead.
+                    var hasSkipEdge = parents.some(function (parentPk) {
+                        return rank[parentPk] < col - 1;
+                    });
+                    if (hasSkipEdge) {
+                        target += 1;
+                    }
                 } else {
                     target = pksInColumn.indexOf(pk);
                 }
@@ -256,6 +271,21 @@
                 return;
             }
 
+            // An edge that jumps over columns (e.g. "found" going straight to
+            // a shared end node) leaves from the BOTTOM of its source and
+            // enters the target from the left, so it has its own start point
+            // and doesn't run behind the boxes in between or on top of the
+            // side-to-side "not_found" edge.
+            var isSkip = b.x - a.x > SKIP_EDGE_MIN_GAP;
+            if (isSkip) {
+                var sourceEl = canvas.querySelector('[data-node-pk="' + edges[0].source + '"]');
+                var sourceRect = sourceEl.getBoundingClientRect();
+                a = {
+                    x: sourceRect.left - canvasRect.left + sourceRect.width / 2,
+                    y: sourceRect.bottom - canvasRect.top,
+                };
+            }
+
             edges.forEach(function (edge, index) {
                 // Center the set of lanes on the natural midline
                 // (offset 0 for a single edge; symmetric spread
@@ -271,6 +301,14 @@
                 var c1y = a.y + laneOffset;
                 var c2x = a.x + (b.x - a.x) * 0.65;
                 var c2y = b.y + laneOffset;
+                if (isSkip) {
+                    // Drop straight down from the node's bottom, then sweep
+                    // across and into the target's left side.
+                    c1x = a.x + laneOffset;
+                    c1y = a.y + Math.max(40, (b.y - a.y) * 0.8);
+                    c2x = b.x - Math.max(60, (b.x - a.x) * 0.3);
+                    c2y = b.y;
+                }
                 var d =
                     "M" + a.x + "," + a.y +
                     " C" + c1x + "," + c1y + " " + c2x + "," + c2y + " " + b.x + "," + b.y;
@@ -290,7 +328,9 @@
                         y: mt * mt * mt * a.y + 3 * mt * mt * t * c1y + 3 * mt * t * t * c2y + t * t * t * b.y,
                     };
                 }
-                var labelPoint = bezierPoint(0.5);
+                // Column-skipping curves bunch together near the target, so label them
+                // just below their own node, where each curve is clearly apart.
+                var labelPoint = bezierPoint(isSkip ? 0.25 : 0.5);
                 var midX = labelPoint.x;
                 var midY = labelPoint.y;
 

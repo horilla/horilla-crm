@@ -1,18 +1,14 @@
 /**
  * WhatsApp conversation panel (Activity tab > WhatsApp).
  *
- * Loaded by templates/whatsapp_inbox/conversation_panel.html. Settings come
+ * Loaded from the base template (js_files in apps.py). Settings come
  * from data attributes on the panel root (#tab-whatsapp-content):
  *   data-conversation-id  data-item-url (ends in /0/)  data-sync-url
- * The script re-runs every time the panel is (re)rendered, so everything is
+ * The panel is set up again every time it is (re)rendered, so everything is
  * looked up fresh from this render's root.
  */
 (function () {
-  var script = document.currentScript;
-  var root =
-    (script && script.closest && script.closest('#tab-whatsapp-content')) ||
-    document.getElementById('tab-whatsapp-content');
-  if (!root || !root.dataset.conversationId) { return; }
+ function initPanel(root) {
 
   var HEADERS = { 'HX-Request': 'true', 'X-Requested-With': 'XMLHttpRequest' };
   var NEAR_BOTTOM_PX = 80;
@@ -204,6 +200,117 @@
     };
   }
 
+  // ---------------------------------------------------------------- voice notes
+  // Record with the microphone, then put the recording into the attachment
+  // input and submit the form: the server converts it to ogg/opus for WhatsApp.
+  function initVoiceRecorder(form, fileInput) {
+    var toggle = document.getElementById('whatsapp-record-toggle');
+    if (!toggle) { return; }
+    var cancel = document.getElementById('whatsapp-record-cancel');
+    var timer = document.getElementById('whatsapp-record-timer');
+    var timeLabel = document.getElementById('whatsapp-record-time');
+    var iconMic = document.getElementById('whatsapp-record-icon-mic');
+    var iconStop = document.getElementById('whatsapp-record-icon-stop');
+    var recorder = null;
+    var stream = null;
+    var chunks = [];
+    var startedAt = 0;
+    var tick = null;
+    var discard = false;
+
+    function setRecording(on) {
+      iconMic.classList.toggle('hidden', on);
+      iconStop.classList.toggle('hidden', !on);
+      timer.classList.toggle('hidden', !on);
+      timer.classList.toggle('flex', on);
+      cancel.classList.toggle('hidden', !on);
+      cancel.classList.toggle('flex', on);
+      toggle.title = on ? toggle.dataset.titleStop : toggle.dataset.titleRecord;
+      toggle.classList.toggle('bg-red-50', on);
+    }
+
+    function release() {
+      clearInterval(tick);
+      tick = null;
+      if (stream) {
+        stream.getTracks().forEach(function (track) { track.stop(); });
+        stream = null;
+      }
+      recorder = null;
+      setRecording(false);
+    }
+
+    function pickMimeType() {
+      var candidates = ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+      for (var i = 0; i < candidates.length; i++) {
+        if (MediaRecorder.isTypeSupported(candidates[i])) { return candidates[i]; }
+      }
+      return '';
+    }
+
+    function extensionFor(type) {
+      if (type.indexOf('ogg') !== -1) { return 'ogg'; }
+      if (type.indexOf('mp4') !== -1) { return 'm4a'; }
+      return 'webm';
+    }
+
+    function start() {
+      if (!navigator.mediaDevices || !window.MediaRecorder) {
+        alert(toggle.dataset.errorUnsupported);
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (mic) {
+        stream = mic;
+        chunks = [];
+        discard = false;
+        var mimeType = pickMimeType();
+        recorder = mimeType ? new MediaRecorder(mic, { mimeType: mimeType }) : new MediaRecorder(mic);
+        recorder.addEventListener('dataavailable', function (evt) {
+          if (evt.data && evt.data.size) { chunks.push(evt.data); }
+        });
+        recorder.addEventListener('stop', function () {
+          var type = (recorder && recorder.mimeType) || mimeType || 'audio/webm';
+          var wasDiscarded = discard;
+          release();
+          if (wasDiscarded || !chunks.length) { return; }
+          var blob = new Blob(chunks, { type: type });
+          var file = new File([blob], 'voice-note.' + extensionFor(type), { type: type.split(';')[0] });
+          var transfer = new DataTransfer();
+          transfer.items.add(file);
+          fileInput.files = transfer.files;
+          form.requestSubmit();
+        });
+        recorder.start();
+        startedAt = Date.now();
+        timeLabel.textContent = '0:00';
+        tick = setInterval(function () {
+          var seconds = Math.floor((Date.now() - startedAt) / 1000);
+          timeLabel.textContent = Math.floor(seconds / 60) + ':' + ('0' + (seconds % 60)).slice(-2);
+        }, 250);
+        setRecording(true);
+      }).catch(function (err) {
+        release();
+        var reason = err && err.name ? ' (' + err.name + ')' : '';
+        alert(toggle.dataset.errorDenied + reason);
+      });
+    }
+
+    toggle.addEventListener('click', function () {
+      if (recorder && recorder.state === 'recording') {
+        recorder.stop();
+      } else {
+        start();
+      }
+    });
+
+    cancel.addEventListener('click', function () {
+      if (recorder && recorder.state === 'recording') {
+        discard = true;
+        recorder.stop();
+      }
+    });
+  }
+
   // ---------------------------------------------------------------- message box
   function initComposer() {
     var form = document.getElementById('whatsapp-send-message-form');
@@ -227,6 +334,38 @@
 
     fileInput.addEventListener('change', function (evt) { showPreview(evt.target.files[0]); });
 
+    initVoiceRecorder(form, fileInput);
+
+    // One row to start with. While the text fits on one line the buttons sit
+    // beside it; once it wraps, the text takes the full width and the buttons
+    // drop to a row underneath, on the right (no empty space above them). The
+    // box then grows up to 3 lines and scrolls (the scrollbar is hidden).
+    // It goes back to one row only when the box is emptied, so it can't flip
+    // back and forth as the width changes.
+    var MAX_LINES = 3;
+    var row = document.getElementById('whatsapp-composer-row');
+    function autosize() {
+      if (!box.offsetParent) { return; } // not laid out yet (hidden tab): leave the height alone
+      var style = window.getComputedStyle(box);
+      var lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.5 || 20;
+      var padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      var maxHeight = lineHeight * MAX_LINES + padding;
+      box.style.height = 'auto';
+      if (row) {
+        if (!box.value) {
+          row.dataset.expanded = '';
+        } else if (box.scrollHeight > lineHeight + padding + 2) {
+          row.dataset.expanded = '1';
+        }
+        box.style.height = 'auto'; // measure again at the new width
+      }
+      box.style.height = Math.min(box.scrollHeight, maxHeight) + 'px';
+      box.style.overflowY = box.scrollHeight > maxHeight ? 'auto' : 'hidden';
+    }
+    box.style.minHeight = '0';
+    box.addEventListener('input', autosize);
+    autosize();
+
     // Feel instant: clear the box the moment a send starts (the request already
     // has its text / file), show the new bubble straight away, and put everything
     // back if the send fails.
@@ -234,6 +373,7 @@
       if (evt.target !== form) { return; }
       saved = { text: box.value, files: Array.prototype.slice.call(fileInput.files || []) };
       box.value = '';
+      autosize();
       fileInput.value = '';
       showPreview(null);
       setTimeout(function () { if (window.__waSyncNew) { window.__waSyncNew(); } }, 250);
@@ -243,9 +383,11 @@
       if (evt.target !== form) { return; }
       if (evt.detail.successful) {
         form.reset();
+        autosize();
         showPreview(null);
       } else if (saved) {
         box.value = saved.text;
+        autosize();
         if (saved.files.length) {
           var transfer = new DataTransfer();
           saved.files.forEach(function (f) { transfer.items.add(f); });
@@ -271,4 +413,21 @@
   initRealtime();
   initScrollKeeper();
   initComposer();
+ }
+
+ // Loaded once from the base template (registered through js_files in apps.py), so a
+ // hard refresh reloads it like any other script. The panel itself arrives later through
+ // HTMX, so set it up whenever a fresh #tab-whatsapp-content appears.
+ function bootPanel() {
+   var root = document.getElementById('tab-whatsapp-content');
+   if (!root || !root.dataset.conversationId || root.__waReady) { return; }
+   root.__waReady = true;
+   initPanel(root);
+ }
+ document.addEventListener('htmx:load', bootPanel);
+ if (document.readyState === 'loading') {
+   document.addEventListener('DOMContentLoaded', bootPanel);
+ } else {
+   bootPanel();
+ }
 })();

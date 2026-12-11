@@ -34,6 +34,12 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.web import Http404, HttpResponse, JsonResponse
 
 # Local imports
+from ..audio import (
+    AudioConversionError,
+    convert_to_voice_note,
+    is_audio,
+    needs_conversion,
+)
 from ..forms import WhatsAppSendMessageForm
 from ..models import (
     MESSAGE_DIRECTION_OUT,
@@ -531,10 +537,30 @@ class WhatsAppSendMessageView(LoginRequiredMixin, FormView):
         body = form.cleaned_data.get("body")
         attachment_file = form.cleaned_data.get("attachment")
 
+        # Voice recordings (webm from the browser) and other audio Meta rejects
+        # are converted to ogg/opus so they go out as a playable voice note.
+        if attachment_file and needs_conversion(attachment_file.content_type):
+            try:
+                attachment_file = convert_to_voice_note(attachment_file)
+            except AudioConversionError as exc:
+                logger.warning("Voice note conversion failed: %s", exc)
+                messages.error(
+                    self.request,
+                    _("This audio could not be prepared for WhatsApp. Try again."),
+                )
+                return HttpResponse(status=400)
+
+        if attachment_file and is_audio(attachment_file.content_type):
+            message_type = "audio"
+        elif attachment_file:
+            message_type = "document"
+        else:
+            message_type = "text"
+
         message = WhatsAppMessage.objects.create(
             conversation=conversation,
             direction=MESSAGE_DIRECTION_OUT,
-            message_type="document" if attachment_file else "text",
+            message_type=message_type,
             body=body,
             sent_by=self.request.user,
             company=conversation.company,

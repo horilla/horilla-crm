@@ -7,6 +7,7 @@ from horilla.urls import path
 
 # Local imports
 from . import views
+from .load_bot_rule import CreateSelectedBotRulesView, LoadBotRuleModalView
 
 app_name = "whatsapp"
 
@@ -152,6 +153,16 @@ urlpatterns = [
         name="whatsapp_start_bot_rule_view",
     ),
     # Bot Rule builder urls
+    path(
+        "whatsapp-load-bot-rule/",
+        LoadBotRuleModalView.as_view(),
+        name="load_bot_rule",
+    ),
+    path(
+        "whatsapp-create-selected-bot-rules/",
+        CreateSelectedBotRulesView.as_view(),
+        name="create_selected_bot_rules",
+    ),
     path(
         "whatsapp-bot-rule-view/",
         views.WhatsAppBotRuleView.as_view(),

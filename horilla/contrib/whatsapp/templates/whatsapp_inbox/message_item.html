@@ -30,6 +30,10 @@
                     <a href="{{ attachment.file.url }}" target="_blank" class="block mt-1 -mx-0.5">
                         <img src="{{ attachment.file.url }}" class="max-w-full max-h-56 rounded-md object-cover" alt="{{ attachment.file.name }}">
                     </a>
+                {% elif attachment.mime_type|slice:":6" == "audio/" %}
+                    <audio controls preload="none" src="{{ attachment.file.url }}" class="mt-1 h-10 w-full min-w-[220px] max-w-full">
+                        <a href="{{ attachment.file.url }}" target="_blank" class="underline">{{ attachment.file.name }}</a>
+                    </audio>
                 {% else %}
                     <div class="mt-1 flex items-center gap-2 rounded-md bg-black/5 px-2 py-1.5 text-xs">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="shrink-0 text-color-500">

@@ -18,6 +18,10 @@ class LeadsConfig(AppLauncher):
     url_module = "horilla_crm.leads.urls"
     url_namespace = "leads"
 
+    # Default WhatsApp bot rules offered by "Load Bot Rule" (see
+    # horilla.contrib.whatsapp.load_bot_rule).
+    bot_rule_files = ["load_bot_rule/bot_rule.json"]
+
     auto_import_modules = [
         "registration",
         "view_extensions",

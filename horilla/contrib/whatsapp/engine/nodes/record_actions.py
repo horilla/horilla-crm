@@ -99,6 +99,12 @@ def _phone_normalized_field_mapping(model_cls, field_mapping):
     return resolved
 
 
+# Characters ignored when comparing stored phone numbers, and how many trailing
+# digits (the national number) a phone search compares.
+_PHONE_SEPARATORS = ("+", " ", "-", "(", ")", ".", "/")
+_PHONE_MATCH_DIGITS = 10
+
+
 def _digits_only_phone_filters(model_cls, filters):
     """
     Return (queryset, rewritten_filters) so a phone-like filter matches
@@ -118,16 +124,20 @@ def _digits_only_phone_filters(model_cls, filters):
         if field_name not in _PHONE_FIELD_NAMES or not isinstance(value, str):
             continue
         annotation_name = f"_{field_name}_digits"
-        queryset = queryset.annotate(
-            **{
-                annotation_name: Replace(
-                    Replace(field_name, Value("+"), Value("")),
-                    Value(" "),
-                    Value(""),
-                )
-            }
-        )
-        rewritten[annotation_name] = "".join(ch for ch in value if ch.isdigit())
+        stripped = field_name
+        for separator in _PHONE_SEPARATORS:
+            stripped = Replace(stripped, Value(separator), Value(""))
+        queryset = queryset.annotate(**{annotation_name: stripped})
+        digits = "".join(ch for ch in value if ch.isdigit())
+        if len(digits) > _PHONE_MATCH_DIGITS:
+            # Compare the national number only, so "7558020259" matches
+            # "+91 7558020259" and "917558020259" regardless of country code.
+            rewritten[f"{annotation_name}__endswith"] = digits[-_PHONE_MATCH_DIGITS:]
+        elif len(digits) == _PHONE_MATCH_DIGITS:
+            rewritten[f"{annotation_name}__endswith"] = digits
+        else:
+            # Too short to match on a national number safely.
+            rewritten[annotation_name] = digits
         del rewritten[field_name]
     return queryset, rewritten
 

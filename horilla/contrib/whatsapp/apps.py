@@ -18,6 +18,8 @@ class WhatsappConfig(AppLauncher):
     label = "whatsapp"
     verbose_name = _("Whatsapp")
 
+    js_files = "whatsapp/assets/js/whatsapp_panel.js"
+
     url_prefix = "whatsapp/"
     url_module = "horilla.contrib.whatsapp.urls"
     url_namespace = "whatsapp"

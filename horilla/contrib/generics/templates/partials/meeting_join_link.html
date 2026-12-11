@@ -1,10 +1,12 @@
+{% load i18n %}
+<span class="inline-flex items-center gap-2 align-middle h-4 leading-4">
 <a
     href="{{ meeting_url }}"
     target="_blank"
     rel="noopener noreferrer"
-    class="inline-flex items-center gap-1 text-xs font-medium text-primary-600 hover:text-primary-800 hover:underline"
+    class="inline-flex items-center gap-1.5 font-medium leading-4 text-primary-600 hover:text-primary-800 hover:underline"
 >
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -14,3 +16,16 @@
     </svg>
     {% trans "Join" %}
 </a>
+<button
+    type="button"
+    title="{% trans 'Copy meeting URL' %}"
+    aria-label="{% trans 'Copy meeting URL' %}"
+    data-url="{{ meeting_url }}"
+    onclick="(function(b){var u=b.dataset.url;var done=function(){var i=b.innerHTML;b.innerHTML='<span class=\'text-xs text-green-600\'>{% trans 'Copied' %}</span>';setTimeout(function(){b.innerHTML=i;},1500);};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(done);}else{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done();}})(this)"
+    class="inline-flex items-center text-gray-500 hover:text-primary-600"
+>
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+    </svg>
+</button>
+</span>

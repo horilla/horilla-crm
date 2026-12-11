@@ -4,6 +4,7 @@
         {% has_any_actions_for_queryset dropdown_actions queryset as rows_show_actions_col %}
     {% endif %}
 {% endif %}
+{% if columns %}
 {% for data in queryset %}
     {% with row_attrs=col_attrs|lookup:columns.0.1 %}
         {% if row_attrs|get_item:'hx-get' and not row_attrs.is_draggable and not row_attrs.sort_url and not raw_attrs and row_attrs.row_click != False %}
@@ -285,3 +286,4 @@
         }
     });
 </script>
+{% endif %}

@@ -217,3 +217,18 @@ def _fetch_currency_api(base_currency, target_currencies):
             if result:
                 return result
     return {}
+
+
+@register_provider("allratestoday", "AllRatesToday (ECB)", priority=30)
+def _fetch_allratestoday(base_currency, target_currencies):
+    """
+    European Central Bank reference rates from a Frankfurter v1 compatible
+    endpoint (no key). Only used when picked as the rate source; not part of
+    the automatic chain.
+    """
+    data = fetch_json(
+        "https://allratestoday.com/api/compat/frankfurter/latest",
+        params={"from": base_currency.upper(), "to": ",".join(target_currencies)},
+    )
+    rates = data.get("rates") if isinstance(data, dict) else None
+    return dict(rates) if isinstance(rates, dict) else {}

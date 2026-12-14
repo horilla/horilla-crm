@@ -7,12 +7,15 @@ from functools import cached_property
 # Third-party imports (Django)
 from django import forms
 from django.contrib import messages
+from django.template.loader import render_to_string
 from django.views.decorators.http import require_POST
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin, login_redirect
 from horilla.contrib.core.models import HorillaContentType
+from horilla.contrib.core.utils import get_allowed_user_ids
 from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
+from horilla.contrib.generics.templatetags.horilla_tags.components import error_box
 from horilla.contrib.generics.views import HorillaSingleFormView
 from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse_lazy
@@ -368,7 +371,8 @@ class CreateReportView(LoginRequiredMixin, HorillaSingleFormView):
                 choices = [
                     (field["name"], f"{field['verbose_name']}") for field in fields
                 ]
-            except HorillaContentType.DoesNotExist:
+            except (HorillaContentType.DoesNotExist, ValueError, TypeError):
+                # Missing or non-numeric module id: the form already reports it
                 choices = []
 
         form.fields["selected_columns"].choices = choices
@@ -490,6 +494,21 @@ class MoveFolderView(LoginRequiredMixin, HorillaSingleFormView):
     modal_height = False
     full_width_fields = ["parent"]
 
+    def has_permission(self):
+        """Folders follow the Report permissions: change_report, or change_own_report on an owned folder."""
+        user = self.request.user
+        if getattr(user, "is_superuser", False) or user.has_perm(
+            "reports.change_report"
+        ):
+            return True
+        pk = self.kwargs.get("pk")
+        folder = ReportFolder.objects.filter(pk=pk).first() if pk else None
+        return bool(
+            folder
+            and user.has_perm("reports.change_own_report")
+            and folder.report_folder_owner_id in get_allowed_user_ids(user)
+        )
+
     @cached_property
     def form_url(self):
         """Return the form URL for moving a folder to a different parent folder."""
@@ -566,6 +585,7 @@ class GetModuleColumnsHTMXView(LoginRequiredMixin, View):
     def get_columns_widget_html(self, module_id):
         """Generate HTML for the select widget with choices based on module"""
         choices = []
+        error_html = ""
 
         if module_id:
             try:
@@ -576,8 +596,15 @@ class GetModuleColumnsHTMXView(LoginRequiredMixin, View):
                 choices = [
                     (field["name"], f"{field['verbose_name']}") for field in fields
                 ]
-            except HorillaContentType.DoesNotExist:
+            except (HorillaContentType.DoesNotExist, ValueError, TypeError):
                 choices = []
+                error_html = render_to_string(
+                    "components/_error_box.html",
+                    error_box(
+                        _('The selected module "%(module)s" is invalid.')
+                        % {"module": str(module_id)[:50]}
+                    ),
+                )
 
         widget = forms.SelectMultiple(
             attrs={
@@ -593,7 +620,10 @@ class GetModuleColumnsHTMXView(LoginRequiredMixin, View):
         field = forms.MultipleChoiceField(
             choices=choices, widget=widget, required=False
         )
-        return field.widget.render("selected_columns", None, attrs=widget.attrs)
+        return (
+            field.widget.render("selected_columns", None, attrs=widget.attrs)
+            + error_html
+        )
 
 
 @method_decorator(

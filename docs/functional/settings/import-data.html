@@ -90,7 +90,12 @@
                     <ol class="steps">
                         <li>Choose the <strong>Module</strong>.</li>
                         <li>Enter an <strong>Import Name</strong>, for example "Q4 2025 Lead Import".</li>
-                        <li>Upload the data file. CSV, XLS and XLSX files are supported.</li>
+                        <li>
+                            Upload the data file. CSV and XLSX files are supported, in any letter case of the extension.
+                            Older <code>.xls</code> files are not offered. A file can be up to 10 MB and 10,000 rows.
+                            CSV files saved by Excel, with a byte order mark or Windows-1252 encoding, are read
+                            correctly.
+                        </li>
                         <li>Click <strong>Next</strong> once the file has been validated.</li>
                     </ol>
                     <figure>
@@ -105,8 +110,8 @@
                     <h3 id="map-fields">1.4 Map fields</h3>
                     <p>
                         <strong>Purpose:</strong> match the columns in the file to CRM fields. The step shows a list of
-                        fields; click a field to open its card on the side. The card asks “Which column in your file
-                        has the …?”, shows an <strong>Example from File</strong> and has a
+                        fields; click a field to open its card on the side. The card asks “Which column in your file has
+                        the …?”, shows an <strong>Example from File</strong> and has a
                         <strong>Fallback Value</strong>, used when the file has nothing for the field (the cell is
                         empty, a value has no match, or no column is selected).
                     </p>
@@ -140,6 +145,10 @@
                         </table>
                     </div>
                     <ul>
+                        <li>
+                            The <strong>Field</strong> and <strong>Excel Column</strong> headings have help icons that
+                            explain them.
+                        </li>
                         <li>Fields marked with <code>*</code> are required.</li>
                         <li>Fields whose names match are mapped automatically.</li>
                         <li>Fields shown as <strong>Not Mapped</strong> need manual mapping or a fallback value.</li>
@@ -148,8 +157,54 @@
                             emails. Number, date, email, URL, yes/no, relation and required fields are still checked.
                         </li>
                         <li>
-                            If a number in the file cannot be read, the fallback value is used. The row fails only
-                            when no fallback is set or the fallback is not a number.
+                            If a number in the file cannot be read, the fallback value is used. The row fails only when
+                            no fallback is set or the fallback is not a number.
+                        </li>
+                    </ul>
+                    <h4 id="value-reading">How values are read</h4>
+                    <p>
+                        Values are read the way the create form reads them, so the same text gives the same result.
+                    </p>
+                    <ul>
+                        <li>
+                            A date, time or date-time is read in your date, time and date-time format, then the
+                            company's, then ISO. A value that carries its own time zone offset keeps it.
+                        </li>
+                        <li>
+                            Numbers accept <code>1,234.50</code>, <code>1.234,50</code> and <code>12,34,567.89</code>.
+                            <code>5.0</code> reads as 5.
+                        </li>
+                        <li>
+                            An empty Excel cell stays empty, instead of becoming the word &ldquo;nan&rdquo;.
+                        </li>
+                        <li>
+                            Text in any script, such as Malayalam, Arabic or Chinese, is matched as written.
+                        </li>
+                        <li>
+                            Fields with choices work for any field type, and a blank cell never clears a value a record
+                            already has.
+                        </li>
+                    </ul>
+                    <h4 id="match-by">Match by (relation fields)</h4>
+                    <p>
+                        A relation column, such as the owner of a lead or the account of a contact, has a
+                        <strong>Match by</strong> choice on the mapping step.
+                    </p>
+                    <ul>
+                        <li><strong>Name</strong> (the default) matches the record's name.</li>
+                        <li>
+                            <strong>ID</strong> matches the record's ID, so a file of IDs needs no value-by-value
+                            mapping.
+                        </li>
+                        <li>
+                            Some models offer more, such as a user by username or email, a contact or lead by email, or
+                            an account by name. A model that lists nothing offers only Name and ID.
+                        </li>
+                        <li>Changing the choice maps the column's values again.</li>
+                        <li>
+                            A value that matches no record is an error, also when the field can be empty. An empty cell
+                            is still allowed. A name shared by two records is an error that asks you to match by ID or
+                            another unique value.
                         </li>
                     </ul>
                     <h4 id="value-mapping">Value mapping for choice and relation fields</h4>
@@ -206,9 +261,33 @@
                     </div>
                     <p>
                         When updating, <strong>How should existing records be found?</strong> is required. Pick the
-                        fields that identify a record, such as Email; a row updates an existing record when these
-                        fields have the same values. Rows with no match are skipped when only updating. Click
+                        fields that identify a record, such as Email; a row updates an existing record when these fields
+                        have the same values. Rows with no match are skipped when only updating. Click
                         <strong>Next</strong> to continue.
+                    </p>
+                    <ul>
+                        <li>
+                            Updating needs the <strong>change</strong> permission as well as add. If the import is
+                            refused, the review page shows why.
+                        </li>
+                        <li>
+                            An update finds records only in the active company and never moves a record to another
+                            company. Text is matched without regard to case.
+                        </li>
+                        <li>A row that repeats another row of the file is reported when you only create records.</li>
+                        <li>
+                            <strong>Time zone of the dates and times in your file</strong> appears on this step only
+                            when a date-time field is mapped. Choose <strong>UTC</strong> (the default, since files from
+                            other systems are usually UTC), <strong>My time zone</strong>, or any other. The times are
+                            stored as UTC. Dates without a time are not shifted. The active company's time zone is used
+                            for company-level defaults.
+                        </li>
+                    </ul>
+                    <p>
+                        Each record is saved like the create form saves it, so workflow rules, history and custom save
+                        logic run, and values are checked for length, email, URL and choices. A bad row shows a clear
+                        message. The company's field requirement settings are enforced, and only fields the mapping step
+                        offers can be set.
                     </p>
                     <figure>
                         <img
@@ -246,7 +325,10 @@
                             <strong>Import completed with some errors</strong> or
                             <strong>No records were imported</strong>.
                         </li>
-                        <li>Counts of <strong>Records Created</strong>, <strong>Records Updated</strong> and <strong>Errors</strong>, with <strong>Rows imported</strong> out of the total.</li>
+                        <li>
+                            Counts of <strong>Records Created</strong>, <strong>Records Updated</strong> and <strong
+                            >Errors</strong>, with <strong>Rows imported</strong> out of the total.
+                        </li>
                         <li>
                             <strong>Errors encountered</strong>: the first few errors, each cut short. The full text is
                             in the error report, which you can download with <strong>Download Error Report</strong>.
@@ -254,9 +336,9 @@
                         <li><strong>Import details</strong>: file, module, import action, who imported and when.</li>
                     </ul>
                     <p>
-                        One bad row no longer fails the whole import: if the bulk save fails, rows are saved one by
-                        one and only the failing rows are skipped and listed as “Database error”. A file with no data
-                        rows is rejected at upload, and an import that reads zero rows is recorded as failed.
+                        One bad row no longer fails the whole import: if the bulk save fails, rows are saved one by one
+                        and only the failing rows are skipped and listed as “Database error”. A file with no data rows
+                        is rejected at upload, and an import that reads zero rows is recorded as failed.
                     </p>
                     <p>
                         Under <strong>What next?</strong> you can click <strong>Import More Data</strong> to start

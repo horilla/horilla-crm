@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.12"
+__version__ = "1.11.13"
 __module_name__ = _("Workflow")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,13 @@ __description__ = _(
     "scheduled relative to record or rule dates."
 )
 __icon__ = "assets/icons/automation.svg"
+
+__1_11_13__ = _(
+    "Each action is described on the rule page without opening its edit "
+    "form. A malformed rule id no longer causes a server error in the "
+    "workflow action and time trigger views, and date conditions support "
+    "Not Equals."
+)
 
 __1_11_12__ = _(
     "Actions and time triggers follow the add, change and delete "

@@ -3,13 +3,20 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.16"
+__version__ = "1.11.17"
 __module_name__ = "Duplicate Control"
 __release_date__ = ""
 __description__ = _(
     "Module for detecting potential duplicate records and supporting merge workflows."
 )
 __icon__ = "duplicates/assets/icons/clone.svg"
+
+__1_11_17__ = _(
+    "Malformed ids and unknown records no longer cause a server error in "
+    "the merge summary and merge, and the reloaded tab no longer writes "
+    "unescaped request values into the page. Duplicate rules read the "
+    "shared Not Equals and report filters."
+)
 
 __1_11_16__ = _(
     "A merge needs change access to every record and is blocked on locked "

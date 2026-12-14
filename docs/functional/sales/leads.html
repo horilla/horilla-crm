@@ -82,8 +82,8 @@
                             moves only after you save a reason.
                         </li>
                         <li>
-                            Clicking anywhere on a card, list row or card-view item opens the record. Links, buttons
-                            and the card menu keep their own action.
+                            Clicking anywhere on a card, list row or card-view item opens the record. Links, buttons and
+                            the card menu keep their own action.
                         </li>
                     </ul>
                     <figure>
@@ -91,6 +91,29 @@
                         <figcaption>Kanban view, with one column per lead stage.</figcaption>
                     </figure>
 
+                    <h4 id="kanban-card-fields">Choosing what a card shows</h4>
+                    <ul>
+                        <li>
+                            Each card shows a header, a sub title and up to <strong>5</strong> body fields, each with a
+                            small icon. Open the gear menu and click <strong>Kanban Card Fields</strong> to pick the
+                            body fields. A
+                            <strong>Body: x / 5</strong> counter shows how many are chosen. Fields hidden by field
+                            permissions are not offered. The choice is saved for you only, and dates and times follow
+                            your own format.
+                        </li>
+                        <li>
+                            A save with fewer fields than a card needs (a header and one more) is refused, with the
+                            reason shown in the dialog.
+                        </li>
+                        <li>
+                            Each column has a button that <strong>folds</strong> it. The open columns use the width it
+                            frees. Filters stay applied when you switch to another layout.
+                        </li>
+                        <li>
+                            Cards are compact, the three-dot menu sits in the corner of the card, and it stays above the
+                            cards below so the last action, such as Delete, can be clicked.
+                        </li>
+                    </ul>
                     <h3 id="card-view">3. Card View</h3>
                     <p><strong>Purpose:</strong> scan leads as compact summary cards.</p>
                     <ul>
@@ -122,6 +145,10 @@
                         <figcaption>Group By view.</figcaption>
                     </figure>
 
+                    <p>
+                        Pick several fields to group by. They are applied in order and saved for you, so the page opens
+                        the same way next time. Change them with the selectors on the page.
+                    </p>
                     <h3 id="chart-view">5. Chart View</h3>
                     <p><strong>Purpose:</strong> analyse lead data graphically.</p>
                     <ul>
@@ -164,7 +191,8 @@
                     <h3 id="create-lead">8. Creating a New Lead</h3>
                     <p><strong>Purpose:</strong> capture and store the information of a new lead.</p>
                     <p>
-                        Click <strong>New</strong> on the Leads page to open the lead creation form. <strong>Title</strong>
+                        Click <strong>New</strong> on the Leads page to open the lead creation form. <strong
+                        >Title</strong>
                         is required. The other lead fields can be left blank. The form offers two entry modes, and you
                         can switch between them at any time while filling it in.
                     </p>
@@ -207,13 +235,14 @@
                     <ul>
                         <li>Open the detail view by clicking a lead from any of the views above.</li>
                         <li>
-                            The detail view brings together related lists, <strong>Activities</strong>, <strong
-                            >Notes and Attachments</strong> and <strong>History</strong>. Notes and files are a stream:
+                            The detail view brings together related lists, <strong>Activities</strong>, <strong>Notes
+                                and Attachments</strong> and <strong>History</strong>. Notes and files are a stream:
                             write in the box at the top, edit a note in place, and pin an entry. <strong>All</strong>,
                             <strong>Notes</strong> and <strong>Files</strong> filter the stream.
                         </li>
                         <li>
-                            Lead conversion, or marking the lead as lost, can be started from the <strong>Closed</strong>
+                            Lead conversion, or marking the lead as lost, can be started from the <strong
+                            >Closed</strong>
                             pill at the end of the progress bar on this page.
                         </li>
                         <li>
@@ -241,8 +270,8 @@
                             the last pill in the progress bar. The <strong>Select Closed Stage</strong> dialog asks
                             whether the lead is converted or <strong>Lost</strong>. Choose the conversion to continue
                             with the form below. Choose <strong>Lost</strong> and enter a <strong>Lost reason</strong>
-                            to mark the lead as lost. The reasons are a list kept for your company under
-                            Settings &rarr; Lead &rarr; Lost Reasons.
+                            to mark the lead as lost. The reasons are a list kept for your company under Settings &rarr;
+                            Lead &rarr; Lost Reasons.
                         </li>
                         <li>
                             <strong>From the Actions menu:</strong> in List, Card, Kanban or Group By view, click
@@ -312,6 +341,21 @@
                         <li>
                             An assignment rule leaves out a user who is unavailable. The lead is offered to someone
                             still available in that rule.
+                        </li>
+                        <li>
+                            <strong>List Fields</strong>, <strong>Split View Fields</strong> and <strong>Kanban Card
+                                Fields</strong> in the gear menu open the same field picker. Each view needs a minimum:
+                            1 field for the list, 2 for a card, 5 for the split view. Removing every field is refused,
+                            so the list can no longer break.
+                        </li>
+                        <li>
+                            List filters offer <strong>Not Equals</strong> (a choice or relation field excludes every
+                            selected value) and can filter on many-to-many fields. Long multi-select values fold into a
+                            &ldquo;+n&rdquo; pill. Lead Stage options show even for users with view-own access only.
+                        </li>
+                        <li>
+                            A converted lead can be created from a booking: when someone outside the company books a
+                            meeting, a lead is created for them if none exists.
                         </li>
                         <li>
                             Create forms can be trimmed by a <a href="../settings/field-management.html"

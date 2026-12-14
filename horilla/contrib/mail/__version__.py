@@ -3,13 +3,24 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.19"
+__version__ = "1.11.20"
 __module_name__ = "Mail"
 __release_date__ = ""
 __description__ = _(
     "Module for managing incoming and outgoing emails through mail servers and Outlook."
 )
 __icon__ = "assets/icons/icon1.svg"
+
+__1_11_20__ = _(
+    "Scheduled exports move here from the core app. A schedule is sent "
+    "through a chosen outgoing mail server, records whether its last run "
+    "succeeded or failed with the error, and existing schedules, "
+    "permissions and recycle bin rows are kept by migrations 0011 to 0014. "
+    "The Export page gets its Schedule button and list from the mail app, "
+    "and the process-scheduled-exports task runs from the mail app. The "
+    "Outlook secret is labelled Client Secret on the mail configuration "
+    "form."
+)
 
 __1_11_19__ = _(
     "Mails to wrong addresses are marked Bounced, incoming subjects are "

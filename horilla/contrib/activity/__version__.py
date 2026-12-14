@@ -2,13 +2,24 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.23"
+__version__ = "1.11.24"
 __module_name__ = "Activity"
 __release_date__ = ""
 __description__ = _(
     "Module for tracking and managing activities such as tasks,calls, events, and emails."
 )
 __icon__ = "activity/assets/icons/activity-red.svg"
+
+__1_11_24__ = _(
+    "The Activities page has a Chart layout with a tab for Tasks, Meetings,"
+    " Calls and Events. Each Kanban tab offers only the card fields of its "
+    "own type, the meeting card shows the host, and saving an activity "
+    "edited from a card refreshes the tab. Exports include display columns "
+    "such as Status, Related To and Meeting Link. Home components carry "
+    "keys and scopes, with an Owner column on Admin and Manager, an Open "
+    "Tasks by Priority chart whose bars open the matching tasks, and Tasks "
+    "Today counts every task due today. Default activity reports are added."
+)
 
 __1_11_23__ = _(
     "Activities listed on a record follow that record's access, and anyone "

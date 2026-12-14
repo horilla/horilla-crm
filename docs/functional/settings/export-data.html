@@ -90,6 +90,8 @@
                         file. The mail goes only to the user who created the schedule, at that user's email address.
                         There is no separate recipient field. A schedule is skipped when that user no longer has
                         permission to view exports. Custom fields defined for the module are included with the export.
+                        Scheduled exports are part of the <strong>Mail</strong> app, and the file is sent through the
+                        outgoing mail server you choose on the schedule.
                     </p>
                     <figure>
                         <img
@@ -121,6 +123,17 @@
                             </thead>
                             <tbody>
                                 <tr>
+                                    <td>Mail Server</td>
+                                    <td>Always &ndash; required</td>
+                                    <td>
+                                        Dropdown of the active outgoing mail servers of your company, plus servers that
+                                        belong to no company. The saved server is preselected, otherwise the company's
+                                        primary server, otherwise the oldest one. A server of another company is
+                                        refused. If no outgoing server exists, a popup tells you to add one in Mail
+                                        Configuration first.
+                                    </td>
+                                </tr>
+                                <tr>
                                     <td>Frequency</td>
                                     <td>Always &ndash; required</td>
                                     <td>
@@ -143,9 +156,9 @@
                                     <td>Day of Month</td>
                                     <td>Monthly &ndash; required</td>
                                     <td>
-                                        Dropdown listing <code>1</code> to <code>31</code>. A help icon says the
-                                        export runs on this day every month and is skipped in months without it, for
-                                        example the 31st in April.
+                                        Dropdown listing <code>1</code> to <code>31</code>. A help icon says the export
+                                        runs on this day every month and is skipped in months without it, for example
+                                        the 31st in April.
                                     </td>
                                 </tr>
                                 <tr>
@@ -195,6 +208,32 @@
                         Existing schedules are listed in a table that shows the details of each schedule together with
                         its execution status.
                     </p>
+                    <ul>
+                        <li>
+                            The list and detail show the <strong>Mail Server</strong> and the outcome of the last run,
+                            <strong>Success</strong> or <strong>Failed</strong>. A failed run shows its error text, such
+                            as an unreachable server, and the date of the last attempt. Before this release a failure
+                            was written only to the log.
+                        </li>
+                        <li>
+                            Schedules created before this release keep working. They were given the company's primary
+                            outgoing server (otherwise its oldest active one, otherwise a server with no company). If
+                            none existed, open the schedule and choose a server.
+                        </li>
+                    </ul>
+                    <h4 id="export-columns">What a file contains</h4>
+                    <ul>
+                        <li>
+                            Table columns that are calculated, such as <strong>Status</strong>, <strong>Related
+                                To</strong> and <strong>Meeting Link</strong>, are exported instead of dropped.
+                        </li>
+                        <li>A related record is exported by its name instead of its username.</li>
+                        <li>
+                            If a bulk export fails, a clear message is shown instead of an error page. Selecting a
+                            single record also works.
+                        </li>
+                        <li>The Schedule button works however many columns are selected.</li>
+                    </ul>
                     <figure>
                         <img
                             src="../assets/shots/export-schedule-list.png"

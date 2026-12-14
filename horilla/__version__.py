@@ -2,13 +2,42 @@
 
 from django.utils.translation import gettext_lazy as _
 
-__version__ = "1.19.0"
+__version__ = "1.20.0"
 __module_name__ = _("Core System")
 __release_date__ = ""
 __description__ = _(
     "Core system providing authentication, configuration, utilities, and platform-level services."
 )
 __icon__ = "assets/icons/logo.png"
+
+__1_20_0__ = _(
+    "Home: the default home page is split into Admin, Manager and My "
+    "dashboards, each with its own saved layout, a dashboard switch, stable"
+    " component keys, forecast target charts (Target Progress, Target vs "
+    "Achieved, Cumulative Achievement, Forecast Coverage), upcoming "
+    "bookings and pending approval and review tables. Dashboards: custom "
+    "components take OR conditions, relative dates and date windows, date "
+    "and number groupings, Top N, funnels, Divide By, a Current User "
+    "condition and target charts that read their target from a field. "
+    "Reports: funnel charts, Top N, Is Me and date operators, joined report"
+    " types, historical trend reports, a curated set of 33 default reports "
+    "and personal favourites. Lists, Kanban and cards: choose the fields on"
+    " Kanban cards (up to five, with field icons), save several Group By "
+    "fields, one shared field picker for list, split view, detail and "
+    "Kanban, a Not Equals operator, many-to-many filters, fold and unfold "
+    "Kanban columns, more compact cards, and a Chart layout on Activities. "
+    "Import reads dates, times and numbers like the create form, matches "
+    "foreign keys by name, ID or a model field, asks for the file's time "
+    "zone and no longer changes records it should not. Scheduled exports "
+    "move to the mail app and are sent through a chosen mail server. "
+    "Bookings gain One-to-One team booking and optional confirmation. "
+    "WhatsApp gains voice notes and default bot rules. A generic events "
+    "system lets modules talk without importing each other. The forecast "
+    "table reads like a Group By view. Malformed ids no longer cause server"
+    " errors in many views, and several pages now require login and an HTMX"
+    " request. Upgrade: core migrations 0017 to 0019 and mail migrations "
+    "0011 to 0014 are hand-written."
+)
 
 __1_19_0__ = _(
     "Permissions: every list, tab, link and settings page checks the "

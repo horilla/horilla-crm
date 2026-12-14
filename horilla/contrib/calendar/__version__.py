@@ -8,11 +8,17 @@ application registry and UI.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.15"
+__version__ = "1.11.16"
 __module_name__ = "Calendar"
 __release_date__ = ""
 __description__ = _("Module for managing calendar events and schedules.")
 __icon__ = "assets/icons/calendar-red.svg"
+
+__1_11_16__ = _(
+    "Saving calendar preferences or marking an activity as completed with a"
+    " malformed request body answers with a 400 error instead of a server "
+    "error. Select-all checkboxes no longer show the half-selected dash."
+)
 
 __1_11_15__ = _(
     "The calendar shows dates and times in the user's own format. Anyone "

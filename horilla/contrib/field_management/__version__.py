@@ -5,7 +5,7 @@ Version information for the field settings app.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.5"
+__version__ = "1.0.6"
 __module_name__ = "Field Management"
 __release_date__ = ""
 __description__ = _(
@@ -14,6 +14,13 @@ __description__ = _(
     "and in what order, per company."
 )
 __icon__ = "field_management/assets/icons/field-requirement.svg"
+
+__1_0_6__ = _(
+    "Custom field columns are added to scheduled exports through the mail "
+    "app's export provider. Custom fields can be used in the saved Group By"
+    " fields, the import applies the company's field requirements, and "
+    "status pills use the shared badge."
+)
 
 __1_0_5__ = _(
     "A Boolean custom field type is available, and custom field "

@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.15"
+__version__ = "1.11.16"
 __module_name__ = _("Booking")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,22 @@ __description__ = _(
     "confirmation, reminder, reschedule, and cancellation emails."
 )
 __icon__ = "/assets/icons/calendar.svg"
+
+__1_11_16__ = _(
+    "A booking page can be Group or One-to-One. One-to-One gives each "
+    "booking to one free participant, assigned automatically (Least Booked "
+    "or Rotate) or by hand from an inline Assigned To dropdown. Pages can "
+    "require confirmation by the assigned member or the host, auto cancel "
+    "pending bookings after a set time, and choose whether pending bookings"
+    " block the slot. The meeting link uses the assigned person's own Zoom,"
+    " Meet or Teams account, each page sends its mail through its own "
+    "outgoing mail server, and the cancel form can include the reason in "
+    "the customer's email. Bookings are created under a lock so two "
+    "visitors cannot take the same time. A new booking is announced as the "
+    "meeting.scheduled event, and the app no longer imports the CRM. The "
+    "home dashboard lists upcoming bookings, and the status dropdown and "
+    "cancel checkbox use the shared style."
+)
 
 __1_11_15__ = _(
     "A booking's status changes inline from the list and the detail page, a"

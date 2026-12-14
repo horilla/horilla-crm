@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.18"
+__version__ = "1.11.19"
 __module_name__ = _("Calls Integration")
 __release_date__ = ""
 __description__ = _(
@@ -12,6 +12,12 @@ __description__ = _(
     "mapping, and company-level access control."
 )
 __icon__ = "assets/fontawesome/svgs/solid/phone.svg"
+
+__1_11_19__ = _(
+    "A call log is authorized by its own record, so a request cannot pick "
+    "another record to pass the check. The call access roles view requires "
+    "login and an HTMX request."
+)
 
 __1_11_18__ = _(
     "Caller ID is required in My Settings, and each provider card shows its"

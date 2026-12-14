@@ -164,18 +164,90 @@
                         <li><strong>Table Columns</strong></li>
                         <li><strong>KPI Icon</strong></li>
                         <li><strong>Condition-Based Filtering</strong></li>
+                        <li><strong>Row Limit</strong> and <strong>Sort By</strong> for tables and charts</li>
+                        <li><strong>Divide By</strong> for column, bar, line and area charts</li>
+                        <li><strong>Target Field</strong> for the target chart types</li>
                     </ul>
                     <p>
-                        A component needs a module, at least one condition, a grouping field for a chart (a second one
-                        for stacked, radar, heatmap and sankey charts) and the columns for a table. KPIs need neither a
-                        grouping nor columns. Required fields carry a red star, and the errors are listed in a summary
-                        with links to each field.
+                        A component needs a module, a grouping field for a chart (a second one for stacked, radar,
+                        heatmap and sankey charts) and the columns for a table. KPIs need neither a grouping nor
+                        columns. Required fields carry a red star, and the errors are listed in a summary with links to
+                        each field.
                     </p>
                     <p>
                         Components follow the permissions of the dashboard they sit on: adding, editing, moving or
                         deleting a component needs the matching dashboard permission, or the own-record permission on
                         your own dashboard. Folder lists show only the folders, dashboards and reports you may view.
                     </p>
+
+                    <h4 id="component-conditions">Conditions</h4>
+                    <ul>
+                        <li>
+                            Conditions are optional. Without any, a component counts every record you can see.
+                        </li>
+                        <li>
+                            Each condition after the first has <strong>AND</strong> or <strong>OR</strong>, which says
+                            how it joins the conditions before it, from left to right, like the filter rows of a list.
+                        </li>
+                        <li>
+                            Date conditions can use relative dates (Today, Yesterday, This Week, Month and Year, and the
+                            fiscal period, quarter and year), <strong>Between</strong>, or a date window that needs no
+                            value: Next 7 Days, Next 30 Days, Last 7 Days, Last 30 Days, Last 6 Months, In the Past and
+                            Up to Next 7 Days.
+                        </li>
+                        <li>
+                            A user field can be set to <strong>Current User</strong> (for example, Owner is Current
+                            User), so whoever opens the dashboard sees their own records.
+                        </li>
+                        <li>The <strong>Not Equals</strong> operator is available on most field types.</li>
+                    </ul>
+
+                    <h4 id="component-grouping">Grouping, limits and funnels</h4>
+                    <ul>
+                        <li>
+                            A date can be grouped by week, month, quarter or year, oldest first, with every period in
+                            between listed. A number can be grouped into five equal ranges. A chart can also group by a
+                            field of a related record.
+                        </li>
+                        <li>Each bar or slice opens the list for its period or range.</li>
+                        <li>
+                            <strong>Row Limit</strong> shows only the first rows of a table in its order. On a chart it
+                            keeps the Top N groups with the highest value, biggest first. A table's grouping field is
+                            now <strong>Sort By</strong>, and each plain column can be sorted both ways.
+                        </li>
+                        <li>
+                            A funnel on a stage field counts every record that reached each stage, like the Deals by
+                            Stage chart on the home page.
+                        </li>
+                        <li>
+                            <strong>Divide By</strong> divides each group's value by the same group in another chart on
+                            the dashboard, to show a ratio.
+                        </li>
+                        <li>Tables can show number fields (amount, revenue) as columns.</li>
+                        <li>
+                            Review jobs, bookings and forecast targets can be the module of a component. Records that
+                            wait for an approval or review are left out, as in the lists.
+                        </li>
+                    </ul>
+
+                    <h4 id="component-target-charts">Target charts</h4>
+                    <p>
+                        Four chart types draw a value against a target: <strong>Gauge</strong>, <strong>Clustered
+                            Column</strong> (target and value per owner), <strong>Multi Line</strong> (a running total
+                        against a target that rises evenly) and <strong>Stacked Target</strong>.
+                    </p>
+                    <ul>
+                        <li>
+                            Opportunity components use the forecast target of the current period, so you can leave the
+                            Target Field empty.
+                        </li>
+                        <li>
+                            Any module can use them by choosing a <strong>Target Field</strong>: a metric of the same
+                            records, such as the sum of Budget Cost for Actual Cost. A module with no targets of its own
+                            must set one, otherwise saving shows &ldquo;Pick a target field: this module has no targets
+                            of its own&rdquo;. The Target Field is shown only for these four chart types.
+                        </li>
+                    </ul>
 
                     <h3 id="component-preview">1.6 Component Preview &amp; Management</h3>
                     <p><strong>Purpose:</strong> preview and manage dashboard components.</p>
@@ -194,7 +266,7 @@
                         <li>Components can be reordered.</li>
                         <li>KPIs are reordered separately.</li>
                         <li>The chosen order persists, saved per user and per dashboard.</li>
-                        <li>The layout can be reset, which reverts to the system default order.</li>
+                        <li>The layout can be reset, which reverts to the default order of that dashboard.</li>
                     </ul>
                     <figure>
                         <img
@@ -248,6 +320,31 @@
                     <ul>
                         <li>A default dashboard can act as the home page.</li>
                     </ul>
+                    <h4 id="home-dashboards">Admin, Manager and My dashboards</h4>
+                    <p>
+                        The system default home page is three dashboards, one for each kind of user, with a switch next
+                        to the date range filter.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Admin</strong> is for a user who can view all records of a model the home page
+                            reports on, or a superuser. It shows the whole company.
+                        </li>
+                        <li>
+                            <strong>Manager</strong> is for a user who can only view their own records but has
+                            subordinates. It shows their team.
+                        </li>
+                        <li>
+                            <strong>My</strong> is for everyone and shows only the records you own. An admin can switch
+                            between Admin and My, a manager between Manager and My, and anyone else only has My.
+                        </li>
+                        <li>The dashboard you opened last is remembered, and dropped if you lose access to it.</li>
+                        <li>
+                            Opening a dashboard you may not see shows an error message and falls back to your own.
+                        </li>
+                        <li>Records waiting for approval or review are not counted on any dashboard.</li>
+                        <li>The Get Started setup card shows only on the Admin dashboard.</li>
+                    </ul>
                     <figure>
                         <img
                             src="../assets/shots/dashboards-home.png"
@@ -258,9 +355,37 @@
                     </figure>
                     <ul>
                         <li>
-                            The home page tiles count only the records you may view. The system default home page shows Open Deals, Won Deals, Overdue Tasks, Meetings Today
-                            and New Leads, then the stage funnel, won revenue by month, deals closing soon, open tasks
-                            and tasks due this week.
+                            The home page tiles count only the records you may view. The Admin and Manager dashboards
+                            show Open Deals, Won Deals, Overdue Tasks, Meetings Today and New Leads, then the stage
+                            funnel, won revenue by month, deals closing soon, open tasks and tasks due this week, with
+                            an Owner column on the task and deal tables.
+                        </li>
+                        <li>
+                            <strong>My Dashboard</strong> lists, in order: Open Deals, Won Deals, Overdue Tasks, Tasks
+                            Today and New Leads; then the Pending Approvals, Pending Reviews and Upcoming Bookings
+                            tables; Target Progress; Today's Meetings, Tasks Due and Deals Closing; Open Tasks by
+                            Priority; and a <strong>My Win / Loss</strong> donut that shows the deals you closed, won
+                            against lost, with your won rate. Each bar and slice opens the matching records.
+                        </li>
+                        <li>
+                            <strong>Pending Approvals</strong> lists approvals waiting for your decision, and
+                            <strong>Pending Reviews</strong> the review jobs assigned to you, with the same Respond and
+                            Review actions as My Jobs. <strong>Upcoming Bookings</strong> lists your pending and
+                            confirmed bookings from now on, soonest first. These tables are left out when empty.
+                        </li>
+                        <li>
+                            The forecast charts follow the Forecast Type of the period's targets: <strong>Target
+                                Progress</strong> (a gauge of closed revenue against the target, the company's on Admin
+                            and Manager and your own on My), <strong>Target vs Achieved</strong> (each owner's target
+                            and what they closed, up to 10 owners), <strong>Cumulative Achievement vs Target</strong>
+                            and
+                            <strong>Forecast Coverage</strong> (Closed Won, Commit and Best Case against the target).
+                            They are left out when the period has no target.
+                        </li>
+                        <li>
+                            Tasks Today counts every task due today. Commit Deals and Best Case Deals no longer filter
+                            by stage. A card link opens the records the card counted, and one broken component no longer
+                            takes the page down.
                         </li>
                     </ul>
                     <figure>
@@ -272,8 +397,15 @@
                         <figcaption>System default home page.</figcaption>
                     </figure>
                     <ul>
-                        <li>The default home layout ordering is saved per user.</li>
-                        <li>The default home layout can be reset.</li>
+                        <li>
+                            The layout is saved per user and per dashboard, by component, so adding or removing a
+                            component does not move your cards. Cards move inside their group (the KPI cards, or the
+                            charts and tables), not out of it.
+                        </li>
+                        <li>
+                            Reset removes only the layout of the dashboard being shown. Layouts saved before this
+                            release were saved by position and start again from the default.
+                        </li>
                         <li>The home page loads dynamically.</li>
                         <li>Configuration is user-specific.</li>
                         <li>

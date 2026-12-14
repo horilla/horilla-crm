@@ -57,7 +57,12 @@
                             <strong>Title</strong>, <strong>Description</strong> and a <strong>Slug</strong> used in the
                             public URL.
                         </li>
-                        <li><strong>Host</strong> and optional <strong>Participants</strong>.</li>
+                        <li><strong>Host</strong> and <strong>Participants</strong> (at least one is required).</li>
+                        <li>
+                            <strong>Meeting Type</strong>: <strong>Group</strong> or <strong>One-to-One</strong>, with
+                            an assignment mode, optional confirmation and an <strong>Outgoing Mail Server</strong>. See
+                            <a href="#team-booking">One-to-One team booking</a>.
+                        </li>
                         <li>
                             <strong>Business Hour</strong> and <strong>Shift Hours</strong>. Break windows inside a
                             shift are not offered as slots.
@@ -131,7 +136,25 @@
                                 </tr>
                                 <tr>
                                     <td>Participants</td>
-                                    <td>Other people on the meeting. Filter narrows the list.</td>
+                                    <td>
+                                        Other people on the meeting. Filter narrows the list. At least one is required,
+                                        for Group and One-to-One pages, and the label carries a star.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Meeting Type</td>
+                                    <td>
+                                        <strong>Group</strong> (the host and participants join, one booking per time) or
+                                        <strong>One-to-One</strong> (each booking goes to one free participant). The
+                                        fields for assignment and confirmation appear only when they apply.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Outgoing Mail Server</td>
+                                    <td>
+                                        Server every booking mail of this page is sent through. Required on new pages.
+                                        An older page that has none keeps using the company's primary outgoing server.
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Advance Notice (minutes)</td>
@@ -178,6 +201,86 @@
                     </p>
                 </section>
 
+                <section id="team-booking">
+                    <h2>One-to-One team booking</h2>
+                    <p>
+                        On a <strong>One-to-One</strong> page each booking goes to one free participant, so a time stays
+                        open until everyone is taken. Availability is counted per person: someone who is unavailable or
+                        already booked is skipped.
+                    </p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Setting</th>
+                                    <th>Behaviour</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Assignment Mode</td>
+                                    <td>
+                                        <strong>Automatic</strong> picks the person with <strong>Least Booked</strong>
+                                        (fewest bookings in the last 30 days) or by <strong>Rotate</strong>.
+                                        <strong>Manual</strong> leaves the booking unassigned until a user with the
+                                        Change Booking permission chooses a free person from the <strong>Assigned
+                                            To</strong> dropdown. The person is emailed.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Require Confirmation</td>
+                                    <td>
+                                        Off by default, so existing pages behave as before. When on, a new booking waits
+                                        as <strong>Pending</strong> until it is confirmed.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Confirmed By</td>
+                                    <td>The <strong>Assigned Member</strong> or the <strong>Page Host</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td>Auto Cancel After Hours</td>
+                                    <td>
+                                        A pending booking is cancelled after this many hours. 0 means never. A task
+                                        checks every 15 minutes.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Pending Bookings Block The Slot</td>
+                                    <td>Whether a pending booking keeps its time from being booked by someone else.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul>
+                        <li>
+                            A person with a pending or confirmed booking cannot be removed from a One-to-One page.
+                        </li>
+                        <li>
+                            Without confirmation a booking is confirmed at once, unless the person it is with has not
+                            connected the page's meeting provider. It then waits as Pending.
+                        </li>
+                        <li>
+                            The meeting link is made with the assigned person's own Zoom, Google Meet or Microsoft Teams
+                            account (the host's when nobody is assigned), with no fallback to another account. An online
+                            page must name a meeting provider, and confirming is refused until the person has connected
+                            it.
+                        </li>
+                        <li>
+                            <strong>Max Bookings Per Day</strong> counts each person's own bookings on a One-to-One page
+                            and stays a page limit on a Group page.
+                        </li>
+                        <li>
+                            Emails: a &ldquo;request received&rdquo; mail (no link) for a pending booking, an approval
+                            request to whoever confirms, an assignment mail, and the meeting link to the assigned person
+                            when someone else confirms. Reminders are skipped for pending online bookings with no link.
+                        </li>
+                        <li>
+                            Two visitors cannot take the same time or person: the time is checked again under a lock
+                            when a booking is created or rescheduled.
+                        </li>
+                    </ul>
+                </section>
                 <section id="availability">
                     <h2>Availability</h2>
                     <p>
@@ -226,7 +329,16 @@
                     <p>
                         The visitor picks a day from the date strip, then a free slot. The booking stores the booker's
                         name, email, start and end, timezone, answers, status and, for an online meeting, the meeting
-                        URL. A confirmed booking can create the related meeting activity.
+                        URL. A confirmed booking can create the related meeting activity. A pending booking shows
+                        <strong>Request received</strong> on the confirmation page.
+                    </p>
+                    <p>
+                        A new booking is announced to the CRM as a <code>meeting.scheduled</code> event. The Leads app
+                        listens to it: it finds a lead or contact by email, creates a lead when there is none, and
+                        creates the meeting activity. The booking app itself no longer depends on the CRM. The meeting
+                        record follows the booking: cancelled when the booking is cancelled, completed when it is
+                        completed, and scheduled again when a cancelled or completed booking is brought back. Meetings
+                        you changed by hand are left alone.
                     </p>
                 </section>
 

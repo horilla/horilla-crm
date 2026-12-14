@@ -46,7 +46,8 @@
                         period range. <strong>All Users</strong> includes <strong>My Forecast</strong> and the other
                         users you can view. The period range defaults to the fiscal year, for example Period 1 (Jan
                         2026) through Period 12 (Dec 2026). Choose a beginning period and an ending period to narrow the
-                        table.
+                        table. The filter and the table open on the <strong>current fiscal quarter</strong>. When no
+                        period is in progress, they show the whole year.
                     </p>
                     <figure>
                         <img
@@ -69,7 +70,9 @@
                     </p>
                     <p>
                         <strong>Chart Analysis</strong> opens a chart of the figures in the current tab, using the same
-                        user and period range.
+                        user and period range. It shows clustered columns for target against actual, lines for the trend
+                        over several periods, and, for a single period, a stacked bar against the target and a donut of
+                        the category share.
                     </p>
 
                     <h3 id="forecast-table">1.2 Table inside the tab</h3>
@@ -83,7 +86,11 @@
                             count.
                         </dd>
                         <dt>Achievement</dt>
-                        <dd>Closed value against the target, with a progress bar and the percentage achieved.</dd>
+                        <dd>
+                            Closed value against the target on one line, with a bar and the percentage achieved. The
+                            colour is red under 50%, amber from 50% to 99%, and green from 100%. A figure above target
+                            shows 100% and the Gap shows the amount over target. A row with no target shows a dash.
+                        </dd>
                         <dt>Gap</dt>
                         <dd>The difference between target and achievement, and that difference as a percentage.</dd>
                         <dt>Closed</dt>
@@ -103,6 +110,36 @@
                         <strong>Open Pipeline</strong> value opens the opportunities that make up that figure. The same
                         action is available on the total row, a period row, and a user row.
                     </p>
+                    <h4 id="forecast-group-by-layout">Group By layout</h4>
+                    <p>The table is laid out like a Group By view.</p>
+                    <ul>
+                        <li>
+                            Each period is a card whose header row holds the period totals. Under it, each role is a
+                            nested strip with its team totals and an &ldquo;N in team&rdquo; label. The help icon beside
+                            it shows the own and below-team target, and a warning shows when the role's target needs
+                            attention.
+                        </li>
+                        <li>
+                            A pill on a role strip shows or hides just that role's users. <strong>Expand All</strong>
+                            and <strong>Collapse All</strong> open or close every level. Roles of an open period start
+                            open.
+                        </li>
+                        <li>
+                            Amounts use the default currency from <strong>Currency Management</strong>: its code or
+                            symbol, position and rounding, and your number format. The table shows whole numbers, and
+                            the exact amount shows on hover. Trend tooltips, the deals popup totals and the Chart
+                            Analysis amounts use the same format.
+                        </li>
+                        <li>
+                            Trend arrows also show on role rows. The first period shown is compared with the period
+                            before it, even when that period is outside the filter.
+                        </li>
+                        <li>
+                            Clicking a figure on a role row opens the deals of everyone in that role and the roles below
+                            it. The <strong>Best Case</strong> tab of the deals popup lists only best case deals, and
+                            commit deals are listed under <strong>Committed</strong>.
+                        </li>
+                    </ul>
                 </section>
 
                 <section id="forecast-types">
@@ -207,14 +244,14 @@
                         </li>
                         <li>
                             For a user target, fill the user, period, forecast type, and amount. Click <strong>+ Add
-                            More</strong> for another user.
+                                More</strong> for another user.
                         </li>
                         <li>For a role target, choose the role, the period, the forecast type, and the one total.</li>
                         <li>Click <strong>Save</strong>.</li>
                     </ol>
                     <p>
-                        Which users you can set targets for follows the forecast target permissions. With only the
-                        view own permission you can set targets for users in the roles below yours, not for yourself.
+                        Which users you can set targets for follows the forecast target permissions. With only the view
+                        own permission you can set targets for users in the roles below yours, not for yourself.
                     </p>
                     <div class="warning">
                         <span class="label">Warning</span>

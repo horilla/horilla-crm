@@ -8,11 +8,27 @@ application registry and UI.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.16"
+__version__ = "1.11.17"
 __module_name__ = "Dashboards"
 __release_date__ = ""
 __description__ = _("Module for building and customizing interactive dashboards.")
 __icon__ = "dashboard/assets/icons/icon6.svg"
+
+__1_11_17__ = _(
+    "The default home page is split into Admin, Manager and My dashboards, "
+    "with a dashboard switch, a remembered choice, a layout saved per "
+    "dashboard by component key, and scopes that say where each component "
+    "appears. Custom components take optional AND and OR conditions, "
+    "relative dates, date windows, date and number groupings, Top N and Row"
+    " Limit, funnels that count every record that reached a stage, a "
+    "Current User condition, number columns in tables, Divide By, and "
+    "Gauge, Clustered Column, Multi Line and Stacked Target charts with a "
+    "target from a provider or a Target Field. Modules add table columns, "
+    "row actions and own records through register_table_extras. Home card "
+    "links open the records the card counted, one broken component no "
+    "longer takes the page down, and a missing dashboard answers with a "
+    "message."
+)
 
 __1_11_16__ = _(
     "Components follow the dashboard's permissions and the own-record "

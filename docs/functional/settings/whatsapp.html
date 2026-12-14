@@ -147,25 +147,43 @@
                         conversation, the current node and any variables. A delayed step can resume later.
                     </p>
                     <p>
-                        The bot rule builder opens from the rule name. It has the Horilla navbar with a back button,
-                        the rule name as title, a <strong>Nodes</strong> / <strong>Diagram</strong> layout switch and
-                        an <strong>Add Node</strong> button. Users who can view bot rules can open it read-only: the
-                        Add Node button and the edit and delete icons are hidden. The change permission on the bot rule
-                        is enough to add, edit and delete its nodes and edges. A rule has only one start node, and an
-                        edge that would close a loop in the flow is refused. In permission and settings lists the
-                        models are named with the WhatsApp prefix, such as WhatsApp Account and WhatsApp Bot Rule.
+                        The bot rule builder opens from the rule name. It has the Horilla navbar with a back button, the
+                        rule name as title, a <strong>Nodes</strong> / <strong>Diagram</strong> layout switch and an
+                        <strong>Add Node</strong> button. Users who can view bot rules can open it read-only: the Add
+                        Node button and the edit and delete icons are hidden. The change permission on the bot rule is
+                        enough to add, edit and delete its nodes and edges. A rule has only one start node, and an edge
+                        that would close a loop in the flow is refused. In permission and settings lists the models are
+                        named with the WhatsApp prefix, such as WhatsApp Account and WhatsApp Bot Rule.
                     </p>
                 </section>
 
+                <section id="load-bot-rules">
+                    <h2>Load default bot rules</h2>
+                    <p>
+                        Apps can ship ready-made bot rules. On the <strong>Bot Rules</strong> page, click <strong>Load
+                            Bot Rule</strong>, tick the rules you want in the dialog and confirm. Each is created with
+                        its nodes and edges, ready to edit. The Leads app ships one that creates a lead for a new
+                        WhatsApp number.
+                    </p>
+                </section>
                 <section id="chats">
                     <h2>Chats</h2>
                     <ul>
+                        <li>
+                            <strong>Voice notes.</strong> In a conversation, click the microphone to record, then stop
+                            to send, or cancel. A timer shows the length. A received audio message plays inside the
+                            chat. Recordings the WhatsApp service does not accept (webm or wav) are converted to a
+                            playable voice note before they are sent, which needs <code>ffmpeg</code> on the server.
+                        </li>
                         <li>
                             A conversation linked to a CRM record follows that record's access. Someone who cannot see
                             the record cannot open the chat.
                         </li>
                         <li>A conversation with no live record needs the WhatsApp conversation permission.</li>
-                        <li>The API uses the same model permissions and stays inside the caller's company.</li>
+                        <li>
+                            The API uses the same model permissions and stays inside the caller's company. An API client
+                            cannot create a WhatsApp record in, or move one to, another company.
+                        </li>
                         <li>An empty inbox uses the shared empty state.</li>
                     </ul>
                 </section>

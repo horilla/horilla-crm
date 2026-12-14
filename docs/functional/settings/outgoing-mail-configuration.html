@@ -48,9 +48,9 @@
                         </li>
                         <li>
                             The row buttons are Refresh Token and Login (Outlook servers), Send Test Mail, Edit and
-                            Delete. Edit and Delete show disabled for users without the change or delete permission,
-                            and the <strong>Actions</strong> column is hidden when no row has a button the user can
-                            use. Adding a server needs the add permission on mail servers.
+                            Delete. Edit and Delete show disabled for users without the change or delete permission, and
+                            the <strong>Actions</strong> column is hidden when no row has a button the user can use.
+                            Adding a server needs the add permission on mail servers.
                         </li>
                         <li>Use the search box to locate a specific configuration.</li>
                         <li>
@@ -226,6 +226,12 @@
                     <ul>
                         <li>Configure at least one mail server before trying to send email from the CRM.</li>
                         <li>Designate one configuration as the Primary Mail Server for default operations.</li>
+                        <li>
+                            Keep at least one active outgoing server for your company. <a href="export-data.html"
+                            >Scheduled exports</a> and <a href="booking-pages.html">booking pages</a> each choose the
+                            outgoing server they send through. A scheduled export records whether its last run succeeded
+                            or failed.
+                        </li>
                         <li>For Outlook, complete the Azure AD app registration and permissions beforehand.</li>
                         <li>
                             For Gmail and similar providers, use app-specific passwords rather than the regular account

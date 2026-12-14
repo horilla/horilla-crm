@@ -2,11 +2,28 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.27"
+__version__ = "1.11.28"
 __module_name__ = "CRM"
 __release_date__ = ""
 __description__ = _("CRM module for managing leads, contacts, and opportunities.")
 __icon__ = "assets/icons/icon2.svg"
+
+__1_11_28__ = _(
+    "The forecast table is laid out like a Group By view, opens on the "
+    "current quarter, uses the Currency Management format and shows trends "
+    "on role rows. Forecast charts follow the Forecast Type of the period's"
+    " targets, and Chart Analysis uses the Horilla chart library. Home "
+    "components are registered with keys and scopes, with Target Progress, "
+    "Target vs Achieved, Cumulative Achievement and Forecast Coverage "
+    "charts and a My Win / Loss donut. Funnel, report type and historical "
+    "trend registrations are added, with OpportunityHistory and "
+    "ForecastHistory proxy models in their own apps. Kanban and card views "
+    "show a header, a sub title and chosen fields with field icons, and the"
+    " demo contacts are linked to their accounts. Leads react to the "
+    "meeting.scheduled event instead of importing the booking app. A "
+    "malformed forecast type id no longer causes a server error, and "
+    "forecast targets offer only users of the active company."
+)
 
 __1_11_27__ = _(
     "Leads and Opportunities: stage_type (open, won, lost) replaces "

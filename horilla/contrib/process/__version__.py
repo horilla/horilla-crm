@@ -5,13 +5,22 @@ Version information for the Process Builder
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.17"
+__version__ = "1.11.18"
 __module_name__ = "Process Builder"
 __release_date__ = ""
 __description__ = _(
     "Module for managing the process, including approval processes and review processes."
 )
 __icon__ = "assets/icons/process-management.svg"
+
+__1_11_18__ = _(
+    "Pending Approvals and Pending Reviews tables appear on the home "
+    "dashboard with Respond and Review actions, and approvals waiting for "
+    "the user are offered to every user. The pending record filters are "
+    "public so dashboard counts match the lists. The approval Record column"
+    " is labelled Record, and Review uses its own icon. Date conditions "
+    "support Not Equals, and status pills use the shared badge."
+)
 
 __1_11_17__ = _(
     "The Approval Instance and Review Job permissions open approval and "

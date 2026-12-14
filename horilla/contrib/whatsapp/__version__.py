@@ -4,7 +4,7 @@ Version information for the whatsapp app
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 __module_name__ = "Whatsapp"
 __description__ = _(
     "WhatsApp Business messaging for records, with company accounts, "
@@ -12,6 +12,16 @@ __description__ = _(
     "automation delivery channel."
 )
 __icon__ = "whatsapp/assets/icons/whatsapp.svg"
+
+__1_0_3__ = _(
+    "Agents record and send voice notes from the conversation panel, audio "
+    "messages play in the chat, and webm and wav audio is converted to "
+    "ogg/opus with ffmpeg. A Load Bot Rule action loads the default bot "
+    "rules apps provide, and Leads ships a default rule that creates a lead"
+    " for a new WhatsApp number. API clients can no longer create or move "
+    "WhatsApp records into another company, and the meeting join link has a"
+    " copy button."
+)
 
 __1_0_2__ = _(
     "The Bot Rule builder is rebuilt with the Horilla navbar and layout "

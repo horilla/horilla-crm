@@ -5,13 +5,18 @@ Version information for the cadences app
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.14"
+__version__ = "1.11.15"
 __module_name__ = "Cadences"
 __release_date__ = ""
 __description__ = _(
     "Module for managing cadence workflows and runtime activity sequences."
 )
 __icon__ = "cadences/assets/icons/cadence.svg"
+
+__1_11_15__ = _(
+    "The record tab list action is renamed List Fields to match the shared "
+    "field picker."
+)
 
 __1_11_14__ = _(
     "Cadence enrolment and the Cadences tab follow the record's access like"

@@ -3,13 +3,26 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.19"
+__version__ = "1.11.20"
 __module_name__ = "Reports"
 __release_date__ = ""
 __description__ = _(
     "Module for creating and customizing reports across all system modules."
 )
 __icon__ = "reports/assets/icons/icon5.svg"
+
+__1_11_20__ = _(
+    "Funnel charts follow the registered stage field. A report can chart a "
+    "second measure, keep only its largest groups with Show Largest Groups,"
+    " and filter with Is Me and week, month, quarter, year and next 30 days"
+    " operators. Apps register joined report types, and an abstract "
+    "HistoricalTrendModel with a daily snapshot job turns a tracked model "
+    "into a Historical report type. Default reports are cut to 33 and the "
+    "Select Default Reports dialog groups them by folder with search. "
+    "Favourites are personal to each user, and the filter row pages need "
+    "the report permission and an HTMX request. Five unused views are "
+    "removed."
+)
 
 __1_11_19__ = _(
     "Report and folder actions follow the own-record permissions, and chart"

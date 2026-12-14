@@ -15,6 +15,7 @@ from horilla.contrib.core.models import (
     Quarter,
     Role,
 )
+from horilla.contrib.reports.models import HistoricalSnapshot, HistoricalTrendModel
 
 # First party imports (Horilla)
 from horilla.db import models
@@ -665,3 +666,26 @@ class ForecastTargetUser(HorillaCoreModel):
 
     def __str__(self):
         return f"{self.user.get_full_name()} - {self.forecast_target.name}"
+
+
+class ForecastHistory(HistoricalTrendModel, HistoricalSnapshot):
+    """Report type that shows how forecast values moved over time."""
+
+    tracked_model = "forecast.Forecast"
+    tracked_fields = [
+        "target_amount",
+        "pipeline_amount",
+        "best_case_amount",
+        "commit_amount",
+        "closed_amount",
+        "owner",
+        "status",
+        "period",
+    ]
+
+    class Meta:
+        """Meta options for ForecastHistory."""
+
+        proxy = True
+        verbose_name = _("Forecast (Historical)")
+        verbose_name_plural = _("Forecasts (Historical)")

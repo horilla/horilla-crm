@@ -68,8 +68,7 @@ class ReportsListTour(Tour):
         Step(
             title=_("Load Default Reports"),
             body=_(
-                "Adds ready-made reports, such as Leads by Source or Sales "
-                "Forecast, so you do not have to start from scratch."
+                "Adds ready-made reports so you do not have to start from " "scratch."
             ),
             # The gear and the menu it opens are lit together.
             target=GEAR_MENU,

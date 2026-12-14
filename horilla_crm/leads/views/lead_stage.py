@@ -1,5 +1,8 @@
 """Lead Stage Views"""
 
+# Standard library imports
+import logging
+
 # Third-party imports (Django)
 from django.contrib import messages
 
@@ -41,6 +44,9 @@ class LeadsStageView(LoginRequiredMixin, HorillaView):
     view_id = "leads-status-view"
     nav_url = reverse_lazy("leads:lead_stage_nav_view")
     list_url = reverse_lazy("leads:lead_stage_list_view")
+
+
+logger = logging.getLogger(__name__)
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -277,6 +283,12 @@ class UpdateLeadStageOrderView(LoginRequiredMixin, View):
                     {"status": "error", "message": "No IDs provided"}, status=400
                 )
 
+            # Reject ids that are not plain numbers within the database integer range
+            if not all(i.isascii() and i.isdigit() and len(i) <= 18 for i in ids):
+                return JsonResponse(
+                    {"status": "error", "message": "Invalid IDs"}, status=400
+                )
+
             with transaction.atomic():
                 # Get all statuses at once for efficiency
                 statuses = {str(s.id): s for s in LeadStatus.objects.filter(id__in=ids)}
@@ -303,7 +315,11 @@ class UpdateLeadStageOrderView(LoginRequiredMixin, View):
             return JsonResponse({"status": "success"})
 
         except Exception as e:
-            return JsonResponse({"status": "error", "message": str(e)}, status=500)
+            logger.error("Error updating lead stage order: %s", e)
+            return JsonResponse(
+                {"status": "error", "message": "Could not update the stage order"},
+                status=500,
+            )
 
     def _ensure_final_stages_last(self, company):
         """

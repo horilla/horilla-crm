@@ -48,6 +48,12 @@ class UpdateOpportunityStageOrderView(LoginRequiredMixin, View):
                     {"status": "error", "message": "No IDs provided"}, status=400
                 )
 
+            # Reject ids that are not plain numbers within the database integer range
+            if not all(i.isascii() and i.isdigit() and len(i) <= 18 for i in ids):
+                return JsonResponse(
+                    {"status": "error", "message": "Invalid IDs"}, status=400
+                )
+
             with transaction.atomic():
                 statuses = {
                     str(s.id): s for s in OpportunityStage.objects.filter(id__in=ids)
@@ -90,7 +96,10 @@ class UpdateOpportunityStageOrderView(LoginRequiredMixin, View):
 
         except Exception as e:
             logger.error("Error updating opportunity stage order: %s", e)
-            return JsonResponse({"status": "error", "message": str(e)}, status=500)
+            return JsonResponse(
+                {"status": "error", "message": "Could not update the stage order"},
+                status=500,
+            )
 
     def _ensure_final_stages_last(self, company):
         """

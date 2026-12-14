@@ -445,7 +445,8 @@ class BinPolicyView(LoginRequiredMixin, View):
             raw_days = request.POST.get("days", "30")
             try:
                 days = int(raw_days)
-                if days < 1:
+                # Upper bound keeps the value inside the database integer range
+                if days < 1 or days > 36500:
                     raise ValueError
             except (TypeError, ValueError):
                 messages.error(request, _("Enter a valid retention period in days."))

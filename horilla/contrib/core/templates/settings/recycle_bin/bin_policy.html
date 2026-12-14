@@ -26,6 +26,7 @@
                         id="id_days"
                         name="days"
                         min="1"
+                        max="36500"
                         value="{{ days|default:30 }}"
                         placeholder="{% trans 'Days' %}"
                         {% if not can_change_recyclebinpolicy or no_expiry %}

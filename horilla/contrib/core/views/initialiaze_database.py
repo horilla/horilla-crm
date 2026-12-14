@@ -256,6 +256,16 @@ class InitializeCompanyFormView(
         return response
 
 
+def _get_role(role_id):
+    """Return the Role with this id, or None for a missing, non-numeric or out of range id."""
+    if not role_id:
+        return None
+    try:
+        return Role.objects.filter(id=role_id).first()
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
 class InitializeRoleView(LoginRequiredMixin, View, ProgressStepsMixin):
     """
     View to handle the initial role setup process.
@@ -276,7 +286,7 @@ class InitializeRoleView(LoginRequiredMixin, View, ProgressStepsMixin):
 
         edit_role = None
         if edit_role_id:
-            edit_role = Role.objects.filter(id=edit_role_id).first()
+            edit_role = _get_role(edit_role_id)
 
         if request.session.get("db_password") == settings.DB_INIT_PASSWORD:
             context = {
@@ -306,18 +316,14 @@ class InitializeRoleView(LoginRequiredMixin, View, ProgressStepsMixin):
         edit_role_id = request.POST.get("edit_role_id")
 
         if delete_role_id:
-            role_to_delete = Role.objects.filter(id=delete_role_id).first()
+            role_to_delete = _get_role(delete_role_id)
             if role_to_delete:
                 role_to_delete.delete()
 
         elif role_name and description:
-            parent_role = (
-                Role.objects.filter(id=parent_role_id).first()
-                if parent_role_id
-                else None
-            )
+            parent_role = _get_role(parent_role_id)
             if edit_role_id:
-                role = Role.objects.filter(id=edit_role_id).first()
+                role = _get_role(edit_role_id)
                 if role:
                     role.role_name = role_name
                     role.description = description

@@ -249,7 +249,7 @@ class ActivityRelatedToTabTests(TestCase):
         def related_columns():
             context = self.client.get(url, params, **headers).context
             return tuple(
-                {tuple(f) for f in context[key] if "related" in f[1]}
+                {tuple(f[:2]) for f in context[key] if "related" in f[1]}
                 for key in ("visible_fields", "available_fields")
             )
 

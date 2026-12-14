@@ -26,8 +26,12 @@ class CampaignDemoDataTests(SimpleTestCase):
 
     @staticmethod
     def config():
-        """The campaigns demo_data configuration."""
-        return apps.get_app_config("campaigns").demo_data
+        """The campaigns demo_data configuration that offers the campaign counts."""
+        return next(
+            entry
+            for entry in apps.get_app_config("campaigns").demo_data
+            if "options" in entry
+        )
 
     def split(self, count):
         """How many of the first ``count`` rows belong to each company."""

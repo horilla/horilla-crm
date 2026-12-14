@@ -1,7 +1,7 @@
 <button
     class="text-primary-600 hover:text-primary-800 text-sm flex items-center gap-2 pb-3"
     hx-get="{% url 'core:add_user_to_roles_view' %}"
-    hx-vals='{"role_id": {{ role.id }}}'
+    hx-vals='{"role_id": {{ role.id }}, "source": "members"}'
     hx-target="#modalBox"
     hx-swap="innerHTML"
     hx-on:click="openModal()"

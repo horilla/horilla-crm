@@ -160,7 +160,12 @@ class AddUserToRole(LoginRequiredMixin, HorillaSingleFormView):
         """
         initial = super().get_initial()
         role_id = self.request.GET.get("role_id")
-        role = Role.objects.filter(pk=role_id).first()  # Get the first object or None
+        try:
+            role = Role.objects.filter(
+                pk=role_id
+            ).first()  # Get the first object or None
+        except (ValueError, TypeError):
+            role = None
         if role:
             initial["role"] = role
         return initial
@@ -176,6 +181,16 @@ class AddUserToRole(LoginRequiredMixin, HorillaSingleFormView):
                 f"Successfully assigned {len(users)} user(s) to the role '{form.cleaned_data['role']}'."
             ),
         )
+        if self.request.GET.get("source") == "members":
+            # Opened from the role members tab: reload only that list so the
+            # selected role and tab stay as they are.
+            role_id = form.cleaned_data["role"].pk
+            return ScriptResponse(
+                close=True,
+                extra=HxTriggerResponse.build_js(
+                    id=f"#role-members-{role_id} #reloadButton"
+                ),
+            )
         return ScriptResponse(reload=True, close=True)
 
 
@@ -270,7 +285,7 @@ class RoleUsersListView(LoginRequiredMixin, HorillaListView):
                 "img_class": "w-4 h-4",
                 "permission": "core.delete_role",
                 "attrs": f"""
-                hx-post="{{get_delete_user_from_role}}"
+                hx-post="{{get_delete_user_from_role}}?source=modal"
                 hx-target="#deleteModeBox"
                 hx-swap="innerHTML"
                 hx-trigger="confirmed"
@@ -368,6 +383,13 @@ class DeleteUserFromRole(LoginRequiredMixin, View):
         user.save()
 
         messages.success(request, f"{user.username} removed from role")
+
+        if request.GET.get("source") != "modal":
+            # Opened from the role members tab: reload that list only
+            return HxTriggerResponse(
+                id=f"#role-members-{role_id} #reloadButton",
+                extra="closeDeleteModeModal();",
+            )
 
         # Keep the View Users modal open and just refresh its list
         list_url = (

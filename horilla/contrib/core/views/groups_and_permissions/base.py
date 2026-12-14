@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth.models import Permission
 from django.core.paginator import Paginator
+from django.db import DataError
 
 from horilla.apps import apps
 
@@ -411,7 +412,7 @@ class RoleMembersView(LoginRequiredMixin, TemplateView):
                 "src": "assets/icons/a4.svg",
                 "img_class": "w-4 h-4",
                 "attrs": f"""
-                    hx-post="{{get_delete_user_from_role}}"
+                    hx-post="{{get_delete_user_from_role}}?source=members"
                     hx-target="#deleteModeBox"
                     hx-swap="innerHTML"
                     hx-trigger="confirmed"
@@ -532,7 +533,14 @@ class UpdateRolePermissionsView(LoginRequiredMixin, View):
 
         try:
             permission = Permission.objects.get(id=perm_id)
-        except Permission.DoesNotExist:
+        except (
+            Permission.DoesNotExist,
+            ValueError,
+            TypeError,
+            OverflowError,
+            DataError,
+        ):
+            # Missing, non-numeric (e.g. "abc") or too-large permission id.
             return JsonResponse({"success": False, "message": "Permission not found"})
 
         members = User.objects.filter(role=role)

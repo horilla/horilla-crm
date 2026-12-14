@@ -10,6 +10,7 @@ from django import forms
 
 # First-party imports (Horilla)
 from horilla.auth.models import User
+from horilla.contrib.generics.forms.form_class_mixin import guard_model_choice_overflow
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import ValidationError
 from horilla.urls import reverse_lazy
@@ -72,7 +73,12 @@ class AddUsersToRoleForm(forms.Form):
         role = self.initial.get("role")
         if not isinstance(role, Role):
             role_id = self.data.get("role") or role
-            role = Role.objects.filter(pk=role_id).first() if role_id else None
+            try:
+                role = Role.objects.filter(pk=role_id).first() if role_id else None
+            except (ValueError, TypeError):
+                # Invalid input (e.g. "abc"): let the form field report it
+                # as a normal validation error instead of a server error.
+                role = None
         company = (role.company if role else None) or get_active_company(self.request)
         if company:
             self.fields["users"].queryset = User.objects.filter(company=company)
@@ -85,6 +91,11 @@ class AddUsersToRoleForm(forms.Form):
         role = getattr(obj, "role", None)
         label = str(obj)
         return f"{label} ({role})" if role else f"{label} ({_('No role')})"
+
+    def full_clean(self):
+        """Report out of range ids as an invalid choice instead of a 500."""
+        guard_model_choice_overflow(self)
+        super().full_clean()
 
     def clean(self):
         """Ensure no user is already assigned to the selected role."""
@@ -175,6 +186,11 @@ class AddSuperUsersForm(forms.Form):
             if field_name in self.fields:
                 self.fields[field_name].widget = forms.HiddenInput()
                 self.fields[field_name].widget.attrs.update({"class": "hidden-input"})
+
+    def full_clean(self):
+        """Report out of range ids as an invalid choice instead of a 500."""
+        guard_model_choice_overflow(self)
+        super().full_clean()
 
     def clean(self):
         """Ensure selected users are not already superusers."""

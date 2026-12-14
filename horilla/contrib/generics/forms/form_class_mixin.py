@@ -59,6 +59,41 @@ def apply_horilla_form_meta_exclude(meta) -> None:
     meta.exclude = merged
 
 
+def guard_model_choice_overflow(form):
+    """
+    Make the model choice fields of a bound form report an id too large for the
+    database integer type as a normal "Select a valid choice" error, not a 500.
+
+    Call it before validation (``full_clean``) so it also covers fields a form
+    builds or replaces during its own ``__init__``.
+    """
+    if not form.is_bound:
+        return
+    for field in form.fields.values():
+        if getattr(field, "_overflow_guarded", False):
+            continue
+        if isinstance(field, forms.ModelMultipleChoiceField):
+            method_name = "_check_values"
+        elif isinstance(field, forms.ModelChoiceField):
+            method_name = "to_python"
+        else:
+            continue
+        original = getattr(field, method_name)
+
+        def guarded(value, *args, _field=field, _original=original, **kwargs):
+            try:
+                return _original(value, *args, **kwargs)
+            except OverflowError:
+                raise ValidationError(
+                    _field.error_messages["invalid_choice"],
+                    code="invalid_choice",
+                    params={"value": value},
+                )
+
+        setattr(field, method_name, guarded)
+        field._overflow_guarded = True
+
+
 class HorillaFormMixin:
     """
     Mixin with shared logic for HorillaModelForm and HorillaMultiStepForm:
@@ -80,6 +115,11 @@ class HorillaFormMixin:
     """
 
     boolean_labels = {}
+
+    def full_clean(self):
+        """Guard the model choice fields against out of range ids before validating."""
+        guard_model_choice_overflow(self)
+        super().full_clean()
 
     def __getitem__(self, name):
         """

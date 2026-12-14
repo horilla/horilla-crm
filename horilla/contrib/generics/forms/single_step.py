@@ -342,6 +342,11 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
                                         for obj in queryset
                                         if obj.pk not in all_values
                                     ]
+                            except (ValueError, TypeError, OverflowError):
+                                # A non-numeric or out of range submitted id is bad
+                                # input, not a server error: the field's own
+                                # validation reports it to the user.
+                                initial_choices = []
                             except Exception as e:
                                 logger.error(
                                     "Error fetching choices for %s: %s",

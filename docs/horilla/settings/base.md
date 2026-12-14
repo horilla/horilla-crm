@@ -81,8 +81,25 @@ It supports two modes:
 - If `DATABASE_URL` is set: uses `env.db()`
 - Else: uses individual env vars with sqlite defaults (`DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, etc.)
 
+The sqlite default file is `BASE_DIR/db.sqlite3` (`DB_NAME`, committed default). A developer can point `DB_NAME` at another file in `.env` or `local_settings.py` instead of editing `base.py`.
+
 Also sets:
 - `CONN_MAX_AGE` based on `DB_CONN_MAX_AGE` (default `60`)
+
+## 📥 Optional settings read with defaults
+
+These are not defined in `base.py`. The code reads them with `getattr(settings, NAME, default)`, so a deployment can set them in `local_settings.py` or the environment-driven settings module:
+
+| Setting | Default | Used by |
+|---------|---------|---------|
+| `IMPORT_MAX_FILE_SIZE_MB` | `10` | Import step 1: an upload larger than this is refused with "The file is larger than N MB. Split it and import it in parts." |
+| `IMPORT_MAX_ROWS` | `10000` | Import step 4: a file with more data rows raises an error asking to split it |
+
+See [core app: Import wizard](../contrib/core/core_app.md#import-wizard-viewsimport_data). The import also keeps at most 2000 distinct values per column for the value mapping screen (`MAX_UNIQUE_VALUES` in `step1.py`, not a setting).
+
+## 🔔 Settings entry point in the UI (v1.20.0)
+
+The Settings page is opened from the **Settings** item in the sidebar (`templates/components/sidebar.html`, shown with `core.can_view_horilla_settings`), not from the header. See [main section menu](../menu/main_section_menu.md#settings-item-v1200).
 
 ## 🔌 Channels (`CHANNEL_LAYERS`)
 

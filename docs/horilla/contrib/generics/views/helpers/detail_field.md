@@ -6,14 +6,15 @@ This module handles **user-specific detail view field visibility**:
 
 - open field-selector modal,
 - compute defaults for header/details sections,
-- save selected field order,
-- reset to defaults.
+- save selected field order (refusing a save with too few fields),
+- reset to defaults,
+- host the shared `FieldSelectorView` base and the split view and kanban card pickers (see [field_selector.md](field_selector.md)).
 
 It integrates with:
 
 - `HorillaDetailView` registry,
 - `HorillaDetailSectionView` defaults,
-- `DetailFieldVisibility` persistence model,
+- `DetailFieldVisibility` persistence model (a `UserViewPreference` subclass, see [field_selector.md](field_selector.md#models-that-store-a-selection)),
 - field-level permission filtering (`filter_hidden_fields`).
 
 ---
@@ -65,12 +66,19 @@ If no registered detail view, falls back to model fields excluding `HorillaDetai
 ## View: `DetailFieldSelectorView`
 
 ```python
-class DetailFieldSelectorView(LoginRequiredMixin, View):
+@method_decorator(htmx_required, name="dispatch")
+class DetailFieldSelectorView(FieldSelectorView):
 ```
 
 Template: `add_field_to_detail.html`
 
-Route: `horilla_generics:detail_field_selector`
+Routes (the same class serves all three):
+
+- `generics:detail_field_selector` (open the modal, `GET`)
+- `generics:save_detail_fields` (save, `POST`)
+- `generics:reset_detail_fields` (`as_view(reset_only=True)`, `POST`)
+
+Class settings: `requires_url_name = True`, `modal_title = "Detail Fields"`, `form_selector = "#detailFieldSelectorForm"`, `min_header_fields = 3`, `min_details_fields = 5`. `_saved_response()` and `_reset_response()` both return `ScriptResponse(extra="closeContentModal();", reload=True)`.
 
 ### Request expectations (`GET`)
 
@@ -115,15 +123,9 @@ Returns inline HTML error snippets (status 200) for missing/invalid model parame
 
 ---
 
-## View: `SaveDetailFieldsView`
+## Saving (`DetailFieldSelectorView.form_valid`)
 
-```python
-class SaveDetailFieldsView(LoginRequiredMixin, View):
-```
-
-Route: `horilla_generics:save_detail_fields`
-
-Method: `POST`
+`SaveDetailFieldsView` no longer exists: the shared view saves and resets, and the URL name `save_detail_fields` points at `DetailFieldSelectorView`. `post()` (inherited from `FieldSelectorView`) resolves the model (`400` if unknown), reads `url_name` (`400` if missing) and calls `form_valid`.
 
 ### Expected POST
 
@@ -135,63 +137,48 @@ Method: `POST`
 
 ### Flow
 
-1. validate and resolve model.
-2. normalize `model_name` (strip dotted model path suffix).
-3. filter submitted names through `filter_hidden_fields`.
-4. map field names to verbose labels.
+1. normalise `model_name` (`_scope_names`: strip quotes and a dotted `app.` prefix).
+2. **Minimum check.** If the header has fewer than `min_header_fields` or the details fewer than `min_details_fields`, the context is rebuilt and, per section, `required = min(minimum, fields the section offers)`. A section below its requirement is reported (`"Header needs at least 3 fields."`, `"Details needs at least 5 fields."`, joined in one message) and **nothing is saved**: `_empty_selection_response` redraws the open modal with each section as submitted (an emptied section stays empty, `_show_empty`) and the message in the error box above Save, targeting `#detailFieldSelectorForm`. Before this check, emptying only the header or only the details saved an empty list, which the dialog read as "nothing saved" and showed the full defaults.
+3. filter the submitted names through `filter_hidden_fields`.
+4. map names to verbose labels.
 5. compute defaults via `_get_detail_field_defaults(...)`.
-6. `get_or_create` visibility row with defaults.
-7. store submitted lists after `_ensure_json_serializable`.
-8. save row.
-9. return `ScriptResponse(extra="closeContentModal();", reload=True)`.
+6. `get_or_create` the `DetailFieldVisibility` row with those defaults.
+7. store the submitted lists after `_ensure_json_serializable` and save.
+8. return `_saved_response()`.
 
 ---
 
-## View: `ResetDetailFieldsView`
+## Reset
 
-```python
-class ResetDetailFieldsView(LoginRequiredMixin, View):
-```
+`ResetDetailFieldsView` no longer exists. `reset_detail_fields` is `DetailFieldSelectorView.as_view(reset_only=True)`.
 
-Route: `horilla_generics:reset_detail_fields`
-
-Method: `POST`
-
-### Expected POST
-
-- `app_label`
-- `model_name`
-- `url_name`
-
-### Flow
-
-Deletes matching `DetailFieldVisibility` rows for user+model+url and returns the same close-and-reload `ScriptResponse`.
-
-Effect: next selector/open/render uses computed defaults.
+Expected POST: `app_label`, `model_name`, `url_name`. `_reset_selection` deletes the user's `DetailFieldVisibility` rows for that model and `url_name` and returns the same close-and-reload `ScriptResponse`. Effect: the next selector open or render uses computed defaults.
 
 ---
 
 ## View: `SplitColumnSelectorView`
 
 ```python
-class SplitColumnSelectorView(LoginRequiredMixin, View):
+class SplitColumnSelectorView(FieldSelectorView):
+    visibility_model = SplitViewFieldVisibility
+    fields_attr = "details_fields"
+    selector_url_name = "generics:split_column_selector"
+    modal_title = _("Split View Fields")
+    min_visible = 5
 ```
 
-Template: `add_column_to_split.html` · Route: `generics:split_column_selector` · HTMX-only
+Template `field_selector_modal.html` · Route `generics:split_column_selector` · HTMX-only.
 
-Per-user selection and order of the fields shown in the **split view's detail
-panel**. Stored in the same `DetailFieldVisibility` table (only
-`details_fields` is used) under the fixed `url_name` `SPLIT_VISIBILITY_URL_NAME`
-(from `views/details.py`).
+Per-user selection and order of the fields shown in the **split view's detail panel**. It now has its own table, `SplitViewFieldVisibility` (one row per user, app label and model), instead of borrowing `DetailFieldVisibility` rows with `url_name="split_view"`; `HorillaDetailView.get_split_field_visibility()` reads the new table.
 
-- `GET` (`app_label`, `model_name`): lists selectable model fields (editable,
-  minus base/`excluded_fields`/`split_excluded_fields`/`pipeline_field` of the
-  registered detail view, minus fields hidden by `filter_hidden_fields`, plus
-  custom-field definitions when `field_management` is installed). Shows the saved
-  list, or all fields when nothing is saved. Bad model returns an inline error.
-- `POST`: saves the posted `visible_fields` (order kept, unknown names dropped)
-  and returns `ScriptResponse(extra="closeModal();", reload=True)`. With `reset`
-  it deletes the row and closes/reloads. Bad model returns `400`.
+- `GET` (`app_label`, `model_name`): lists selectable model fields (editable, minus base/`excluded_fields`/`split_excluded_fields`/`pipeline_field` of the registered detail view, minus fields hidden by `filter_hidden_fields`, plus custom-field definitions when `field_management` is installed). Shows the saved list, or all fields when nothing is saved. Bad model returns an inline error.
+- `POST`: saves the posted `visible_fields` (order kept, unknown names dropped) and returns `ScriptResponse(extra="closeModal();", reload=True)`. A save with fewer than 5 fields (or fewer than the model offers, if smaller) is refused with "Select at least 5 fields to display." With `reset` it deletes the row and closes/reloads. Bad model returns `400`.
+
+---
+
+## View: `KanbanCardFieldSelectorView`
+
+Picks the fields shown on kanban cards; stored in `KanbanPreference.card_fields` under the kanban view class name. Full description in [field_selector.md](field_selector.md#kanbancardfieldselectorview).
 
 ---
 
@@ -219,6 +206,7 @@ for the specific detail URL context (`url_name` scoped visibility).
 The selector modal:
 
 - posts to `save_detail_fields`,
+- shows a refusal message in the shared error box (`{% error_box error extra_attr="data-field-error" %}`) above the buttons; the footer no longer has a top border,
 - keeps hidden ordered inputs for selected header/details fields,
 - supports moving fields between available/visible columns and reordering by drag and drop (SortableJS, `initDetailSelectorSortable()` in `static/assets/js/global.js`; initialised again after htmx swaps). Items are plain rows with a grip icon, not links with arrow and move up/down buttons; the hidden inputs and the placeholder row are kept in sync as items move,
 - has reset button posting to `reset_detail_fields`.
@@ -266,6 +254,8 @@ details_fields=email
 
 Server stores ordered pairs in `DetailFieldVisibility` for current user and reloads detail content.
 
+If only two `header_fields` were posted, the response instead redraws the modal with "Header needs at least 3 fields." and saves nothing.
+
 ---
 
 ## Example 3: reset to defaults
@@ -304,9 +294,21 @@ If provided, selector respects `allowed_field_names` to constrain what users can
 - `pipeline_field` is auto-excluded from both header and details selector to prevent duplication with pipeline UI.
 - Visibility is scoped by `url_name`, so the same model can have different field layouts on different detail routes.
 - Hidden field permissions are enforced in both selector population and save stage.
+- The minimums (`min_header_fields`, `min_details_fields`) are class settings of `DetailFieldSelectorView`.
 
 ---
 
 ## Summary
 
 `detail_field.py` is the field-layout customization layer for detail pages: it computes smart defaults from detail view classes, persists per-user field order by URL context, and exposes HTMX endpoints to save/reset layouts safely under permission constraints.
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `DetailFieldSelectorView` is now a `FieldSelectorView` and also serves the save and reset routes; `SaveDetailFieldsView` and `ResetDetailFieldsView` were removed (URL names unchanged).
+- A save with a header under 3 fields or details under 5 fields is refused and nothing is saved; the modal is redrawn with the message.
+- `SplitColumnSelectorView` stores into the new `SplitViewFieldVisibility` table and needs at least 5 fields.
+- `KanbanCardFieldSelectorView` added (kanban card fields, up to 5 body fields).
+- `DetailFieldVisibility` now inherits `UserViewPreference` (`related_name="%(class)s_set"`, `CASCADE`).
+- See [field_selector.md](field_selector.md) for the shared contract.

@@ -7,6 +7,7 @@
 - **Incoming mail**: messages fetched from IMAP/Outlook mailboxes are persisted as **`IncomingMail`** rows and browsable in the **Inbox** screen, with pluggable "convert this email into a record" actions contributed by other apps (e.g. CRM's `leads`/`contacts`) — see [Incoming mail / Inbox](#incoming-mail--inbox-incomingmail-actionspy-fetch_hookspy) below.
 - **Reusable HTML templates** via **`HorillaMailTemplate`** (seeded from `load_template/template.json` on install).
 - **Celery** tasks in `tasks.py` for async send and for the incoming-mail fetch/prune jobs; **`scheduler`** module for periodic mail jobs.
+- **Scheduled exports** (`ExportSchedule`): recurring exports of the Export page, emailed to the owner through a chosen outgoing mail server. Moved here from the core app in v1.20.0 — see [Scheduled exports](#scheduled-exports-exportschedule).
 - **REST API** at `mail/` for mobile/integrations.
 
 **Architectural constraint**: this app never imports `horilla_crm` (or any other app that wants to act on incoming mail). Cross-app behavior is contributed *into* `mail` via two plain-list callback registries (`actions.py`, `fetch_hooks.py`), the same pattern `horilla/contrib/process/integration.py` uses elsewhere — `mail` only ever calls through the registered callables, it never imports the apps that register them.
@@ -21,7 +22,7 @@
 |---------|--------|
 | `url_prefix` | `mail/` |
 | `url_namespace` | `mail` |
-| `auto_import_modules` | `registration`, `signals`, **`scheduler`**, `menu` |
+| `auto_import_modules` | `registration`, `signals`, **`scheduler`**, `menu`, **`view_extensions`** |
 | `celery_schedule_module` | `celery_schedules` |
 | `template_files` | `["load_template/template.json"]` |
 | API | `mail/` include → `horilla.contrib.mail.api.urls` |
@@ -35,6 +36,13 @@ register_feature("mail_template", "mail_template_models")
 ```
 
 Models that expose themselves under **`mail_template_models`** can be selected when building mail templates with merge fields / loops (see mail template editor views).
+
+It also registers two HTML fragments on the core Export page through `register_html` (`horilla/registry/asset_registry.py`), so core does not depend on mail for scheduling:
+
+```text
+register_html("inject_html/schedule_button.html",  slot="export_actions", page="export")
+register_html("inject_html/schedule_section.html", slot="export_footer",  page="export")
+```
 
 ---
 
@@ -247,6 +255,135 @@ The decorator lets in a user with `mail.add_horillamailtemplate` or `mail.change
 - Preview renders **`rendered_subject` / `rendered_body`** when present, otherwise a fresh render; HTML is passed through **`sanitize_html`** before display.
 - Access checks ensure the user can only preview drafts/messages they are allowed to see (IDOR guard on the mail row).
 - Template-error / XSS false positives surface via `mail_preview_error.html` rather than treating safe content as blocked.
+
+---
+
+## Scheduled exports (`ExportSchedule`)
+
+**Changed in v1.20.0 (week of 2026-12-07, commit `abf7b33dc`).** Scheduled exports used to live in `horilla.contrib.core` (model, views, URLs, Celery tasks, email code). They only exist to email a file, so the whole feature moved into this app. Core no longer knows about `ExportSchedule`; the Export page gets its Schedule button and its list of scheduled exports from mail through the html registry and a view extension, so core behaves the same when mail is not installed.
+
+### Model (`models.py`, table `mail_exportschedule`)
+
+`ExportSchedule(HorillaCoreModel)` — same fields as the old core model plus delivery and status fields.
+
+| Field | Type / notes |
+|-------|--------------|
+| `user` | FK to `AUTH_USER_MODEL`, `CASCADE`, `related_name="export_schedules"` |
+| `modules` | `JSONField`, list of model class names, e.g. `["Employee", "Department"]` |
+| `fields` | `JSONField(default=dict, blank=True)`, `{model_name: [field_name, ...]}`; an empty or missing entry exports all exportable fields of that model |
+| `export_format` | `csv`, `xlsx` or `pdf` (max length 5) |
+| `frequency` | `daily`, `weekly`, `monthly`, `yearly` |
+| `day_of_month` | `PositiveSmallIntegerField`, null — monthly |
+| `weekday` | `CharField(9)`, choices `DAY_CHOICES`, null — weekly |
+| `start_date`, `end_date` | `DateField`, null; a schedule is active from `start_date` through `end_date` (open ended when null) |
+| `yearly_day_of_month`, `yearly_month` | `PositiveSmallIntegerField`, null; month choices 1-12 — yearly |
+| `last_run` | `DateField`, null — last **successful** run |
+| `mail_server` | **New.** FK to `HorillaMailConfiguration`, `on_delete=SET_NULL`, null/blank, `limit_choices_to={"mail_channel": "outgoing"}`, `related_name="export_schedules"` |
+| `last_status` | **New.** `success` / `failed`, null |
+| `last_error` | **New.** `TextField(blank=True, default="")` — error text of the last failed run |
+| `last_attempt` | **New.** `DateField`, null — date of the last run attempt, success or failure |
+
+`mail_server` is nullable only so existing rows migrate safely; `clean()` makes it mandatory for every create or edit.
+
+Model helpers:
+
+- `is_usable_mail_server(server, company)` (staticmethod): true only for an **active outgoing** server whose `company_id` is `None` (global) or the schedule's company.
+- `clean()`: raises `ValidationError({"mail_server": "Select a mail server."})` when none is set, and `"Invalid mail server selected."` when it is not usable. It is deliberately **not** called from `save()`: the Celery task saves with `update_fields` after every run, which must keep working for legacy schedules still waiting for a server.
+- Display helpers used by the list and detail views (`PROPERTY_LABELS` maps `module_names_display` to "Modules", `last_executed` to "Last Executed On", `frequency_display` to "Schedule Details"):
+  - `mail_server_display()` returns the server's `from_email`, or "Not set".
+  - `last_status_display()` returns "Success", `-` when never run, or for a failure a `<span title="<last_error>">Failed</span>` so the error shows as a tooltip.
+  - `module_names_display()` returns the modules' verbose names comma-separated (ignores anything that is not a list).
+  - `last_executed()` returns `last_run` or "Not run yet".
+  - `frequency_display()` returns "Every day", "Every Monday", "Day 5 of every month", `d/m` for yearly (or "Yearly"), plus a "From: ... to ..." line.
+- URL helpers: `get_detail_url()` -> `mail:schedule_export_detail_view`, `get_edit_url()` -> `mail:schedule_modal`, `get_delete_url()` -> `mail:schedule_export_delete`.
+
+The admin registers `ExportSchedule` (`mail/admin.py`).
+
+### Migrations
+
+Run `migrate` once. `mail.0011`-`0014` and `core.0019` ship together, and core needs `0017` and `0018` first.
+
+| Migration | Purpose |
+|-----------|---------|
+| `mail/0011_exportschedule` | Adds the model to mail's migration **state** only, still on table `core_exportschedule`; no database operation |
+| `mail/0012_exportschedule_mail_server_status` | Adds `mail_server`, `last_status`, `last_error`, `last_attempt` (nullable or defaulted) |
+| `mail/0013_exportschedule_table_and_content_type` | `AlterModelTable` to `mail_exportschedule` (renamed in place, ids kept); moves the `django_content_type` row from `core` to `mail` in place so role, group, user and field permissions and notifications keep pointing at it; re-points `RecycleBin.model_name` from `core.exportschedule` to `mail.exportschedule` so restoring a deleted schedule still works. Reversible |
+| `mail/0014_populate_exportschedule_mail_server` | Data migration: gives each schedule without a server the company's primary outgoing server, else the company's oldest active outgoing server, else a global one (primary first, then oldest), else leaves it empty. Schedules that already have a server are untouched, so running twice changes nothing. Separate on purpose (PostgreSQL pending trigger events). Declares `run_before = [("core", "0019_remove_exportschedule")]` |
+| `core/0019_remove_exportschedule` | `SeparateDatabaseAndState` / `DeleteModel` — removes the model from core's state only, no table dropped. Core does not depend on mail; without mail it just removes the model from state |
+
+Permission codenames are unchanged, but the permission strings change from `core.view_exportschedule` to `mail.view_exportschedule` (and so on).
+
+### Wiring into the Export page
+
+- Core's `export/export_view.html` renders the `export_actions` slot beside the Export button and the `export_footer` slot below the form (both slots are documented in `horilla/registry/asset_registry.py`). When nothing is registered for `export_footer`, the Quick Tips panel is shown — the page without mail.
+- `templates/inject_html/schedule_button.html`: the **Schedule** button, `hx_post` to `mail:schedule_modal`, target `#modalBox`, `hx_include="[name=module], [name=export_format], [name^='expo_']"` so the selection travels in a POST body (a long column list would break a URL; fixed in `9c78771ea`).
+- `templates/inject_html/schedule_section.html`: the Scheduled Exports list with its reload button (`#reloadScheduleListButton`).
+- `view_extensions.py`: `ExportViewExtension` (`_inherit_view = "horilla.contrib.core.views.export_data.ExportView"`) adds `scheduled_exports` — `ExportSchedule.objects.filter(user=request.user).order_by("-created_at")` — to the page context. `apps.py` loads `view_extensions` at startup.
+- `field_management/extensions/custom_fields_view.py` now extends `horilla.contrib.mail.export_schedule_provider.ScheduleExportProvider` to add `cf_` columns.
+
+### URLs (namespace `mail`, prefix `mail/`)
+
+| Name | Path | View |
+|------|------|------|
+| `schedule_modal` | `schedule-modal/` | `ExportScheduleModalView` |
+| `schedule_create` | `schedule-create/` | `ExportScheduleCreateView` |
+| `schedule_export_list` | `schedule-export-list/` | `ScheduleExportListView` |
+| `schedule_export_delete` | `schedule-export-delete/<int:pk>/` | `ScheduleExportDeleteView` |
+| `schedule_export_detail_view` | `schedule-export-detail-view/<int:pk>/` | `ScheduleExportDetailView` |
+
+These replace the five `core:schedule_*` routes, which are removed.
+
+### Views (`views/export_schedule.py`)
+
+All five views are `htmx_required` and need `core.can_view_horilla_export` (`permission_required_or_denied`; the delete view uses `modal=True`).
+
+- **`ExportScheduleModalView`**: `GET ?id=<pk>` opens a saved schedule (only the user's own: `ExportSchedule.objects.get(pk=..., user=request.user)`; otherwise an error message "Schedule not found." and a script that closes the modal and clicks `#reloadScheduleListButton`). `POST` opens a new one from the Export page selection (`module`, `export_format`, `expo_<Model>_field`, optional `frequency`, default `daily`; default format `xlsx`). With no module the response is "Please select at least one module before scheduling." plus a reload/close script, a GET carrying `module` parameters still opens a new schedule. The company is the schedule's own company when editing, else `get_active_company(request)`. The mail server dropdown comes from `build_mail_server_context`; when **no outgoing server exists** the response is the popup `export_schedule/schedule_mail_config_popup.html` instead of the modal. Otherwise `export_schedule/schedule_modal.html` renders with `schedule_modules` (from `build_schedule_modules_context`), weekdays, days 1-31 and months.
+- **`ExportScheduleCreateView.post`**: creates, or updates when `schedule_id` is posted (again only the user's own; company is then the schedule's company). Validation, collected into `field_errors`:
+  - `start_date` required, `YYYY-MM-DD`, not in the past ("Start date cannot be in the past.", "Invalid date format.").
+  - `end_date` optional, not before `start_date` ("End date must be after start date.").
+  - weekly requires `weekday`; monthly requires `day_of_month`; yearly requires both `yearly_day_of_month` and `yearly_month` (this one is a non-field error).
+  - `mail_server` must be a digit id; the server is looked up with `HorillaMailConfiguration.all_objects` (not limited to the company's servers) and run through `ExportSchedule(company=company, mail_server=server).clean()`, so another company's server, an inactive or an incoming one reports "Invalid mail server selected." and a missing one "Select a mail server.".
+  - On success an edit saves the modules, fields, frequency fields, dates and `mail_server`, **sets `last_attempt = None`** (a saved edit gets a fresh attempt even if it failed today) and `updated_by`, then answers with a script that closes the modal and clicks `#reloadScheduleListButton`, `#reloadButton` and `#reloadMessagesButton`. Messages: "Scheduled export created successfully." / "Scheduled export updated successfully.".
+  - On any error it re-renders `schedule_modal.html` with `field_errors` / `non_field_error`, the posted selection and the posted server preselected. A failed edit keeps editing the same schedule (`schedule` and `schedule_id` stay set), so a retry updates it instead of creating a duplicate. If no outgoing server exists at that point the popup is rendered.
+- **`ScheduleExportListView`** (`HorillaListView`, `view_id="Schedule_Export_List"`): columns Modules, Export Format, Frequency, Schedule Details, Mail Server, Last Executed On (`last_run`), Last Status. Clicking the Modules cell opens the detail modal with `?instance_ids=` from the session's ordered ids; actions Edit (`{get_edit_url}?id={id}`) and Delete.
+- **`ScheduleExportDeleteView`** (`HorillaSingleDeleteView`): after delete answers with a script that clicks `#reloadScheduleListButton`, closes the detail modal and reloads messages.
+- **`ScheduleExportDetailView`** (`HorillaModalDetailView`, title "Scheduled Export Details"): queryset is `ExportSchedule.all_objects.filter(user=request.user)` narrowed to the session's ordered ids. Body shows Modules, Export Format, Frequency, the field matching the frequency (weekday / day of month / yearly month + day), start and end dates, Mail Server, Last Executed On, Last Status, and **Last Error only when the last run failed**. Edit and Delete actions.
+
+### Engine (`export_schedule_provider.py`)
+
+- `ScheduleExportProvider(View)`: the extension seam. Default `get_extra_fields(model)` returns `[]`, default `export_model_data(...)` calls the module-level `export_model_data`. Apps extend it with `_inherit_view` (Custom Fields adds `cf_` columns). It is never dispatched through `as_view()`. `get_schedule_export_provider()` returns an instance with extensions applied (`resolve_view_class`).
+- `build_schedule_modules_context(module_names, saved_fields)`: builds the column picker. Unknown model names are skipped; each field carries `name`, `label`, `checked` (checked when there is no saved selection for the module or the name is in it); extra fields from the provider are appended; each module has `all_checked`.
+- `generate_export_files(module_names, export_format, user=None, fields_by_model=None)`: for each model gets the queryset through core's `get_export_queryset(user, model)`; a model the user may not export is skipped (warning logged); a model that raises is logged and skipped. Returns a list of `(filename, BytesIO)`.
+- `export_model_data(model, export_format, ...)` builds `<Model>_export.csv|xlsx|pdf` through core's streaming helpers (`stream_export_to_csv`, `stream_export_to_xlsx`, `stream_export_to_pdf`); an unknown format returns `(None, None)`. `get_content_type(format)` maps to `text/csv`, the OOXML spreadsheet type, `application/pdf`, else `application/octet-stream`.
+- The generic helpers (`get_export_queryset`, `iter_export_rows`, `is_exportable_field`, `get_model_by_name`, the stream functions) stay in `horilla.contrib.core.views.export_data` and are unchanged.
+
+### Mail server selection (`export_schedule_utils.py`)
+
+- `ExportMailError`: raised when no server can send, or the send is not accepted.
+- `get_outgoing_mail_servers(company)`: active `mail_channel="outgoing"` servers of the company plus global (company-less) ones, ordered `-is_primary, created_at, pk`. Uses `all_objects` on purpose because the default manager hides global servers from a request with a company and the task has no request.
+- `get_default_export_mail_server(company)`: company primary, else company oldest, else global primary, else global oldest; `None` when none.
+- `resolve_export_mail_server(company, preferred=None)`: the saved server if still usable, else the default.
+- `build_mail_server_context(company, saved_server=None, posted_id=None)`: returns `mail_servers` and `selected_mail_server_id`; preselection order is the posted id, the saved server (if still usable), then the default.
+
+### Celery tasks (`export_schedule_tasks.py`)
+
+`mail/tasks.py` imports the three tasks, because Celery autodiscovery only imports `tasks.py`. Task names changed to the `horilla.contrib.mail.tasks.` prefix:
+
+- `process_scheduled_exports` — beat entry `process-scheduled-exports` in `mail/celery_schedules.py`, **every 10 seconds** (the core beat entry was removed). Selects schedules with `start_date <= today` and `end_date` null or `>= today`. A schedule with `last_status == "failed"` and `last_attempt == today` is **not retried** the same day; otherwise `should_run_schedule` decides and `execute_scheduled_export.delay(id)` is queued. Returns `"Processed N schedules"`.
+- `should_run_schedule(schedule, current_date, current_weekday)`: never run -> `check_frequency_match`. Otherwise daily needs at least 1 day since `last_run`; weekly needs at least 7 days and today's weekday equal to `weekday`; monthly needs a later calendar month than `last_run` and today's day equal to `day_of_month`; yearly needs a later year and today's day/month equal to the yearly fields. `check_frequency_match` is the first-run check (daily always true; weekly/monthly/yearly match the configured day). Note a month shorter than `day_of_month` (e.g. 31) never matches.
+- `execute_scheduled_export(schedule_id)`: returns silently if the schedule is gone; skips (no email, no status) if the owner no longer has `core.can_view_horilla_export`; builds files with `generate_export_files`; if none were generated it only logs an error and returns (status unchanged); otherwise calls `send_export_email(... mail_server=schedule.mail_server)` and on success saves `last_run`, `last_attempt` = today, `last_status="success"`, `last_error=""`. Any exception goes to `record_export_failure`.
+- `record_export_failure(schedule, error)`: stores `last_status="failed"`, `last_error` (the message, or the exception class name), `last_attempt` = today, leaving `last_run` alone so the schedule is not counted as done, then creates a notification for the owner "Scheduled export failed: <message>" (through `horilla.contrib.notifications.methods.create_notification`). Bookkeeping errors are logged and never mask the original error.
+- `send_export_email(user, export_format, export_files, modules, company=None, mail_server=None)`: resolves the server with `resolve_export_mail_server`; if none, raises `ExportMailError("No outgoing mail server is available. Open the schedule and select a mail server.")` (the backend would otherwise fall back to localhost and drop the mail). Sets `_thread_local.from_mail_id = server.pk`, opens a `HorillaDefaultMailBackend` connection with `fail_silently=False`, sends an HTML mail "Scheduled Export - <timestamp>" to `user.email`. One file is attached as is; several are zipped into `export_<format>_<timestamp>.zip`. A falsy `send()` result raises `ExportMailError("The mail server did not accept the email (...)")`. Thread-local `request` and `from_mail_id` are always cleaned up.
+- `cleanup_old_schedules`: deletes schedules whose `end_date` is more than 30 days in the past and returns `"Deleted N expired schedules"`. Not given a beat entry in the changed files.
+
+### Upgrade notes
+
+- URL names `core:schedule_*` are now `mail:schedule_*`; Celery task names are now `horilla.contrib.mail.tasks.*`; permission strings are `mail.view_exportschedule` etc. Update anything that used the old names.
+- A schedule that still has no mail server after `0014` stays empty until an admin picks one on its page; its runs are recorded as failed until then.
+
+### Tests
+
+`horilla/contrib/mail/test_export_schedule.py` (moved from `core/tests/test_export_schedule_mail.py` and extended) covers the server rules (required; company and global outgoing pass; other company, incoming and inactive rejected; partial save without a server), default server choice, resolving a saved server, the `0014` data migration (primary, oldest, per company, global fallback, stays empty, existing choice kept, idempotent), the modal (preselection, saved server on edit, popup without a server, closed modal with no module, GET opens a new schedule) and create/edit (saves the server, requires one, rejects another company's server, keeps the same schedule after a failed edit, allows a retry).
 
 ---
 

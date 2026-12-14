@@ -65,6 +65,7 @@ Opt-in helpers that let a record list another record's activities, notes and ema
 ### Methods (`methods.py`)
 
 - Server-side helpers shared across views (pagination, export, HTMX fragment selection).
+- `get_field_icon(model, field_name)`: the icon a model declares in `FIELD_ICONS` for kanban and card cards (see [methods.md](methods.md#get_field_icon)).
 
 ---
 
@@ -74,6 +75,19 @@ Opt-in helpers that let a record list another record's activities, notes and ema
 
 - Generic CRUD/list endpoints used when apps reuse stock patterns.
 - **Select2** JSON endpoints under paths like `/generics/{app}/{model}/select2/` (see `views/helpers/select2.md`).
+
+The per-user view setting endpoints are:
+
+| Name | Path | What it does |
+|------|------|--------------|
+| `column_selector`, `reset_columns_to_default` | `column-selector/`, `reset-columns-to-default/` | **List Fields** picker and its reset |
+| `detail_field_selector`, `save_detail_fields`, `reset_detail_fields` | `detail-field-selector/`, `save-detail-fields/`, `reset-detail-fields/` | detail view field picker, save, reset |
+| `split_column_selector` | `split-column-selector/` | **Split View Fields** picker |
+| `kanban_card_field_selector` | `kanban-card-field-selector/` | **Kanban Card Fields** picker |
+| `create_kanban_group` | `create-kanban-group/` | **Kanban Group By** form |
+| `group_by_preference_save` | `group-by-preference/<app_label>/<model_name>/` | saves the Group By page selectors |
+
+All pickers run on one `FieldSelectorView` ([views/helpers/field_selector.md](views/helpers/field_selector.md)); the settings live in per-user tables that inherit `UserViewPreference` (`ListColumnVisibility`, `DetailFieldVisibility`, `SplitViewFieldVisibility`, `KanbanPreference`, `GroupByPreference`).
 
 Reverse names always use namespace **`generics:`**—confirm exact names in `horilla/contrib/generics/urls.py`.
 
@@ -129,6 +143,7 @@ When debugging odd form/tab behavior, inspect `horilla.extension.view.registry.V
 - Forms: [forms/](forms/generics.md)
 - Date/time formatter: [formatting/datetime.md](formatting/datetime.md)
 - Filters: [filters.md](filters.md)
+- Field pickers and per-user view settings: [views/helpers/field_selector.md](views/helpers/field_selector.md)
 
 ---
 
@@ -136,3 +151,10 @@ When debugging odd form/tab behavior, inspect `horilla.extension.view.registry.V
 
 - Core permissions & models: [../core/core_app.md](../core/core_app.md)
 - Duplicates integration: [../duplicates/duplicates.md](../duplicates/duplicates.md)
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- One shared field picker (`FieldSelectorView`) for list, detail, split view and kanban card fields; user view settings moved into their own tables; kanban card fields and several group by fields are saved per user; "Not Equals" and many-to-many filters; kanban and card cards with field icons; checked uploads for notes and attachments; clearer bulk export failures. See each module's "Changes in v1.20.0" section.

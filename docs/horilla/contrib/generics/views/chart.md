@@ -52,6 +52,7 @@ class HorillaChartView(HorillaListView):
 | `exclude_chart_fields` / `include_chart_fields` | `""` / `None` | limit X-axis dimension fields; fall back to `exclude_kanban_fields` / `include_kanban_fields` when unset |
 | `exclude_chart_numeric_fields` / `include_chart_numeric_fields` | `""` / `None` | limit Y-axis numeric fields |
 | `chart_numeric_metrics` | `None` | per-field allowed aggregates, e.g. `{"amount": ["avg", "min", "max"]}`; unlisted fields allow all |
+| `chart_card_height_class` | `"h-[calc(100vh_-_230px)]"` | Tailwind height class of the chart card (like the kanban's `height_kanban`), so a chart inside a tab can sit under the tab bar. Exposed as the `chart_card_height_class` context key; the template falls back to the same default. |
 | `chart_technical_numeric_fields` | `latitude, longitude, sequence, order, position, rank, version` | numeric names never offered on the Y-axis (also any `*_id`) |
 
 ---
@@ -107,7 +108,7 @@ Y-axis metric choices (`CHART_METRIC_CHOICES`):
 
 `get_group_by_field()` chooses in order:
 1. valid request value from `chart_group_by_param`
-2. saved `KanbanGroupBy` preference (`view_type="group_by"`) if valid
+2. saved `GroupByPreference` (Group By page) if valid. The chart compares the saved `field_name` as one value, so only a single-field preference matches; a preference with several comma separated fields is not in the dimension list and the chart falls through to the next step
 3. first legacy allowed group_by field
 4. first visible dimension choice
 
@@ -260,3 +261,12 @@ What happens:
 - It keeps the same filtering/search semantics and builds chart payloads on top.
 - Use `chart_group_by`, `chart_stack_by`, and `chart_y_field` query params to drive chart output.
 - `chart_view.html` is fully HTMX-compatible and keeps URL state in sync via `chart_push_url`.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- The saved group by is read from `GroupByPreference` (the `KanbanGroupBy` table and its `view_type` were replaced).
+- `chart_card_height_class` added (the Activities chart tabs set `h-[calc(100vh_-_350px)]`; the generic default is unchanged).
+- `chart_view.html` ids now include the view id so two chart tabs on one page do not share elements: `loading-indicator-<view_id>`, `chartGroupBySelect-<slug>`, `chartValueFieldSelect-<slug>`, `chartStackBySelect-<slug>`, `chartTypeSelect-<slug>` (`<slug>` is `view_id|slugify`), and the `hx-include` lists use the same ids. The reload button's indicator is `#loading-indicator-<view_id>`.

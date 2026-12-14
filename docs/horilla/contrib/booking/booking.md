@@ -223,6 +223,17 @@ from booking.views.public import (
 
 `status_col` is excluded from column sorting in `BookingListView`.
 
+**Styling of the status dropdown (changed in v1.20.0, commit `be0ee34e5`).** The dropdown had no sizing of its own: it came out at the wrong height and width in the list and looked oversized in the detail modal. `partials/booking_status_col.html` now starts with a `<style>` block and both wrappers (the read-only `<div>` and the editable `<form>`) carry the class `booking-status-wrap`:
+
+| Where | Rule |
+|-------|------|
+| everywhere | `.booking-status-wrap { width: 100%; min-width: 130px; }`; the select2 container is `display: block; width: 100%`; the select2 box is 32px high with `font-size: 0.8rem`, 6px radius, rendered text `line-height: 30px`, weight 500 and 10px inline-start padding, arrow `top: 3px` |
+| inside the detail modal (`#detailModalBox .booking-status-wrap`) | a compact 26px box (`line-height` and arrow height 24px, `font-size: 0.75rem`) with `margin-top` and `margin-bottom` of `-6px` so it fits a detail row |
+
+All select2 rules use `!important` to beat the library's own styles. Behaviour (the POST to `booking:booking_status`, `in_detail` value, read-only variant with `disabled aria-disabled="true"`) is unchanged.
+
+**Cancel form checkbox.** In `partials/booking_cancel_reason_form.html` the `send_reason` checkbox ("Include this reason in the email to the customer", checked by default) now uses the standard checkbox classes `w-4 h-4 text-primary-600 bg-gray-100 border-gray-300 rounded focus:ring-primary-600 cursor-pointer shrink-0` instead of `rounded border-dark-50`. Its value is read by `BookingStatusUpdateView`: `include_reason = request.POST.get("send_reason") == "on"`, so an unchecked box keeps the reason out of the cancellation email (`send_status_change_email(booking, "cancelled", include_reason=...)`, run in a background thread together with the cancel and reschedule links).
+
 ---
 
 ## URL Patterns (`booking/urls.py`, `app_name = "booking"`)

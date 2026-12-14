@@ -53,6 +53,10 @@ Common GET params:
 - `model_name` (or inferred via content type `model`)
 - `condition_model` (used to decide whether to emit operator OOB swap)
 
+### No field chosen yet
+
+When the module has just changed there is no field. `get` then returns the generic operator list (`field_type = "other"`, no model field) instead of an empty string, as long as a target model can be resolved; the value widget is a plain text input. Previously a missing `field_name` returned `""`.
+
 ### Model resolution behavior
 
 If `model_name` is missing, it tries:
@@ -165,6 +169,30 @@ Returns rendered partial:
 
 - `partials/field_select_empty.html`
 
+The empty-select response (module changed, so the old field is gone) is passed through `append_condition_row_reset(...)`, so the row's operator and value are reset in the same response.
+
+---
+
+## `append_condition_row_reset(response, row_id, model_name, condition_model_str)`
+
+Module-level helper exported from `views/helpers/__init__.py`. It appends out-of-band HTML to a field-choices response that clears the row's operator and value:
+
+- `<div id="id_value_<row_id>_container" hx-swap-oob="innerHTML">` with a plain text input (`_render_text_input(row_id, "")`),
+- the operator select from `_get_operator_oob_html(row_id, "", model_name, condition_model_str, "")` (generic operators, no field).
+
+It returns the same `response` with the content extended. **Every view that swaps a condition row's Field select after the module changes must call it**, otherwise the old operator and value stay next to an empty field (and the new select's on-load request would send them back). `GetModelFieldChoicesView` and the Automations field choices view (`automations/views.py`) call it; any other condition field view can too.
+
+```python
+response = render(request, "partials/field_select_empty.html", {...})
+return append_condition_row_reset(response, row_id, model_name, condition_model_str)
+```
+
+---
+
+## Chips: one line and the "+n" pill (`static/assets/js/global.js`)
+
+Multi-selects in filter and condition rows (`.filterMultiSelect`, `.conditionMultiSelect`) used to wrap their chips onto several lines. `collapseSelectChips(select)` keeps them on one line: it measures the Select2 container (minus `CHIP_CLEAR_WIDTH = 28` for the clear button and `CHIP_PILL_WIDTH = 44` kept for the pill), shows as many chips as fit (at least one), hides the rest with `display: none !important` (theme CSS sets `display` on chips) and appends a `+n` pill (`li.select2-selection__choice.more-chip`) whose `title` lists the hidden names. While the dropdown is open the container has the `select2-container--open` class and every chip is shown, so any of them can still be removed. It runs on `change`, `select2:select`, `select2:unselect`, `select2:open` and `select2:close`, and again 50 ms and 400 ms after every `htmx:afterSettle` because Select2 may initialise after the swap settles.
+
 ---
 
 ## Where it is used
@@ -247,3 +275,12 @@ Backend resolves selected content type and returns allowed field options.
 ## Summary
 
 `condition_widget.py` is the dynamic glue for condition-row UX: it adapts both field options and value/operator widgets in real time based on selected model field type, while keeping responses HTMX-friendly and reusable across many forms. For a field that isn't a real model column, it defers to the [condition-field extension registry](../../forms/condition_fields.md#condition-field-extension-registry) rather than falling straight back to a plain text input.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `append_condition_row_reset` added; `GetModelFieldChoicesView` clears the row's operator and value after a module change.
+- `GetFieldValueWidgetView` returns generic operators when no field is chosen yet.
+- Many-to-many fields use the foreign key operators and value picker (see [filters.md](../../filters.md#many-to-many-fields)).

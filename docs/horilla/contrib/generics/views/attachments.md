@@ -84,7 +84,7 @@ Each card has `obj`, `foreign`, `can_edit`, `can_delete`, `can_pin`, and `kind` 
 
 ## `HorillaNotesAttachementDetailView`
 
-A `HorillaModalDetailView` for `HorillaAttachment` (`generics:notes_attachment_view`, `template_name = "notes_attachments_detail.html"`), opened from the Expand button in a card's hover actions.
+`@htmx_required` and `LoginRequiredMixin` (added in v1.20.0: the note detail can no longer be opened as a plain page or by an anonymous user). A `HorillaModalDetailView` for `HorillaAttachment` (`generics:notes_attachment_view`, `template_name = "notes_attachments_detail.html"`), opened from the Expand button in a card's hover actions.
 
 - a missing entry returns a script that reloads messages and closes the modal
 - the parent record must pass `check_record_access`, otherwise `403.html`
@@ -111,6 +111,8 @@ A `HorillaModalDetailView` for `HorillaAttachment` (`generics:notes_attachment_v
 
 Create reads `model_name` and `object_id` from the query string. Edit loads `HorillaAttachment` by `pk`. A missing row returns a script that reloads messages and closes the modal.
 
+**Related record is required on create.** `dispatch` first checks `model_name and object_id`: when either is missing it queues "Invalid related object." and returns `ScriptResponse(reload=True, msgs=True, close=True)`. Before this check was added, a create request without them skipped the related-record permission check and then failed in `form_valid` (it reads `model_name.lower()`) with a 500. The lookup also starts with `related_model = None` and treats `HorillaContentType.DoesNotExist`, `ObjectDoesNotExist` (a missing related record of any model), `AttributeError` (a content type with no model class) and `ValueError` as "Invalid related object." (the old handler named `related_model.DoesNotExist`, which raised `NameError` when `related_model` was never set).
+
 `GET` with `pk` and `view` cancels an in-place edit and renders `partials/notes_entry_bubble.html` unchanged.
 
 ### `form_valid`
@@ -126,6 +128,20 @@ Query string for the composer:
 ```
 
 `model_name` is resolved with `HorillaContentType.objects.get(model=model_name.lower())`.
+
+---
+
+## Uploaded file checks (`HorillaAttachmentForm.clean_file`)
+
+The form used to accept any file under any name, so a text file renamed `.xlsx` was stored as a spreadsheet and opened as a broken file, and nothing limited size or type. `clean_file` (in `forms/generics.py`, see [generics.md](../forms/generics.md#uploaded-file-checks)) now rejects:
+
+| Check | Error |
+|-------|-------|
+| size over 25 MB (`ATTACHMENT_MAX_SIZE`) | "File is too large. Maximum size is 25 MB." |
+| extension not in `pdf, doc, docx, xls, xlsx, ppt, pptx, txt, csv, zip, png, jpg, jpeg, gif, webp` | "This file type is not allowed." |
+| content does not match the extension | "The file content does not match its extension." |
+
+Only a fresh upload (`UploadedFile`) is checked. Saving an entry whose stored file is unchanged, or clearing the file (`False`), skips the check, so older entries still save. The errors show next to the file input in the composer and the inline editor.
 
 ---
 
@@ -160,3 +176,12 @@ Inherits `HorillaSingleDeleteView` with `check_delete_permission = False`. `disp
 - Uploaded files are served by `protected_media` with `xframe_options_sameorigin`, so Horilla's own pages can frame them for the PDF first-page hover preview.
 - The stream uses theme utility classes and colour tokens in light and dark mode instead of fixed hex colours. Create and edit still refuse a user who cannot change that parent.
 - All of these views require HTMX (`htmx_required`).
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Uploaded files are checked for size, extension and real content (`clean_file`).
+- A create request without `model_name` or `object_id` answers "Invalid related object." and closes the modal; the permission check can no longer be skipped by leaving them out.
+- The note detail view requires login and HTMX (`9e3badd1c`).

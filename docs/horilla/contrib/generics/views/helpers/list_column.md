@@ -7,9 +7,9 @@ This module manages **per-user list column visibility and ordering**.
 It provides:
 
 1. utility to resolve default columns from the view class by URL name,
-2. modal form view to select visible columns,
-3. endpoint to save column selection,
-4. endpoint to reset columns to defaults.
+2. modal view to select visible columns (a `FieldSelectorView`, see [field_selector.md](field_selector.md)),
+3. the save of the column selection (the same view, on POST),
+4. the reset to defaults (the same view mounted with `reset_only=True`).
 
 Persistence is handled with `ListColumnVisibility` scoped by user/model/context/url.
 
@@ -65,13 +65,35 @@ Used to compare current selected columns against view defaults so UI can detect 
 ## View: `ListColumnSelectFormView`
 
 ```python
-class ListColumnSelectFormView(LoginRequiredMixin, FormView):
+@method_decorator(htmx_required, name="dispatch")
+class ListColumnSelectFormView(FieldSelectorView):
 ```
 
 - HTMX-only (`@htmx_required`)
-- template: `add_column_to_list.html`
-- form: `ColumnSelectionForm`
-- route: `generics:column_selector`
+- template: `field_selector_modal.html` (shared with the split view and kanban card pickers; the old `add_column_to_list.html` was removed)
+- `modal_title = "List Fields"`, `selector_url_name = "generics:column_selector"`, `min_visible = 1` (inherited)
+- routes: `generics:column_selector` (open and save) and `generics:reset_columns_to_default` (`as_view(reset_only=True)`)
+
+It is no longer a `FormView` and no longer uses `ColumnSelectionForm`. The model lookup, the scope, the save/reset routing and the refusal of an empty save come from `FieldSelectorView`; this class keeps the list-specific parts: `ListColumnVisibility` storage keyed by `path_context` and `url_name`, the removed custom columns, the session key and the cache key. The names `get_context_data` and `form_valid` are kept because the Field Management custom fields extension wraps them.
+
+Overridden hooks:
+
+| Hook | Behaviour |
+|------|-----------|
+| `_load_scope` | also reads `path_context` from the referrer |
+| `_saved_row` | the user's `ListColumnVisibility` for model, `context` and `url_name` |
+| `_scope_model_name` | model name as posted (rows are keyed by it) |
+| `_build_all_fields` | one helper that returns `(all_fields, model_fields, view_exclude_columns)`; it used to be repeated in `get_context_data` and `form_valid` |
+| `_clean_selection` | labels the posted names but, unlike the other pickers, keeps names that are not model fields (view columns, `cf_*` custom columns) |
+| `_save_selection` | stores the columns, tracks `removed_custom_fields`, updates the session key and clears the cache key |
+| `_reset_selection` | deletes the row, the session key and the cache key |
+| `_saved_response` | `ScriptResponse(reload=True, close=True)` |
+
+The picker context is converted to the generic `(label, name, icon, slot)` rows and supplies its own `selector_url`, `form_target="#fieldSelectorForm"`, `form_swap="outerHTML"`, `model_name_value` (`app_label.model_name`), `reset_url` (`generics:reset_columns_to_default`) and `reset_vals`.
+
+### Minimum
+
+A save with no columns is refused (`min_visible = 1`): the modal is redrawn with the fields as submitted, the `exclude` setting is kept, and "Select at least one field to display." appears above Save. Previously an empty list was saved and the next list load failed with a 500, because the row template reads the first column. As a second guard, `list_view_rows.html` and `card_view_cards.html` now render rows only `{% if columns %}`, so a list with no visible fields shows no rows instead of failing.
 
 ### Permission check (`dispatch`)
 
@@ -79,7 +101,7 @@ For `url_name=related_list_content`, a non-superuser needs `<app>.view_<model>`
 for the posted/queried model; otherwise an error message is shown and
 `ScriptResponse(msgs=True, reload=True, close=True)` is returned.
 
-### `get_form_kwargs`
+### Scope
 
 Reads:
 
@@ -89,7 +111,7 @@ Reads:
 - referrer-derived `path_context`
 - current user
 
-Passes these into `ColumnSelectionForm`, which also sanitizes any bound `visible_fields` POST data against the rebuilt choice list before the modal is rendered.
+(Handled by `_load_scope` and `get_context_data` now; there is no form class.)
 
 ### `get_context_data` (main selector builder)
 
@@ -117,9 +139,9 @@ Context also includes `app_label`, `model_name`, `url_name`, `exclude_fields`, a
 
 ---
 
-## Saving: `form_valid`
+## Saving: `form_valid` / `_save_selection`
 
-Triggered by POST to `column_selector`.
+Triggered by POST to `column_selector`; `FieldSelectorView.form_valid` calls `_clean_selection`, the minimum check, then `_save_selection`.
 
 ### Input
 
@@ -152,14 +174,11 @@ Triggered by POST to `column_selector`.
 
 ---
 
-## Reset: `ResetColumnToDefaultView`
+## Reset
 
-```python
-class ResetColumnToDefaultView(LoginRequiredMixin, View):
-```
+`ResetColumnToDefaultView` was removed. The route `generics:reset_columns_to_default` is `ListColumnSelectFormView.as_view(reset_only=True)`.
 
 - HTMX-only
-- route: `horilla_generics:reset_columns_to_default`
 - method: `POST`
 
 ### Behavior
@@ -171,7 +190,7 @@ class ResetColumnToDefaultView(LoginRequiredMixin, View):
 5. clears cache key.
 6. returns `ScriptResponse(reload=True, close=True)`.
 
-On exception: returns 500 with inline error HTML.
+An unknown model returns `400`; a missing `url_name` is not required for the list picker (it is for the detail picker).
 
 ---
 
@@ -196,7 +215,7 @@ This prevents collisions where the same model appears in different screens (or o
 
 So after save/reset, triggering `#reloadButton` causes list view to re-render using updated column visibility/order.
 
-The selector modals (`add_column_to_list.html`, and `add_column_to_split.html` for the split view) render each item as a plain row with a grip icon. Items are dragged between the Available and Visible lists and reordered in the Visible list with SortableJS (`initColumnSelectorSortable()` in `static/assets/js/global.js`, initialised again after htmx swaps); the hidden select that is posted is kept in sync. There are no add, remove, or move up/down buttons.
+The selector modal (`field_selector_modal.html`, shared by the list, split view and kanban card pickers) renders each item as a plain row with a grip icon. Items are dragged between the Available and Visible lists and reordered in the Visible list with SortableJS (`initColumnSelectorSortable()` in `static/assets/js/global.js`, initialised again after htmx swaps); the hidden select that is posted is kept in sync. There are no add, remove, or move up/down buttons.
 
 ---
 
@@ -208,7 +227,7 @@ The selector modals (`add_column_to_list.html`, and `add_column_to_split.html` f
   hx-target="#modalBox"
   hx-swap="innerHTML"
   onclick="openModal()">
-  Add Column to List
+  List Fields
 </button>
 ```
 
@@ -278,3 +297,13 @@ Those fields remain unavailable even if visible by permissions.
 ## Summary
 
 `list_column.py` is the column-visibility control layer for list UIs: it computes defaults from real view classes, tracks per-user context-specific selections, and safely persists/resets column order while respecting field permissions and cache/session consistency.
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `ListColumnSelectFormView` is a `FieldSelectorView` (not a `FormView`) on the shared `field_selector_modal.html`; `add_column_to_list.html` and `ResetColumnToDefaultView` were removed (the reset URL now mounts the same view with `reset_only=True`).
+- The gear menu action is named **List Fields** (was "Add Column to List").
+- Saving with no columns is refused; list and card rows render only when there are columns.
+- `ListColumnVisibility` inherits `UserViewPreference` (`related_name="%(class)s_set"`, `on_delete=CASCADE`).
+- Kanban boards no longer read `ListColumnVisibility`: `HorillaKanbanView.list_column_visibility = False`, they use the view's own `columns` or the user's saved card fields.

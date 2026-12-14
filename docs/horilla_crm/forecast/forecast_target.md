@@ -72,6 +72,19 @@ The number of open condition rows is tracked in `request.session["condition_row_
 
 The target amount shows a help icon with fixed text; it no longer changes with the forecast type. `UpdateTargetHelpTextView` is still routed (`update_target_help_text`) but nothing in the form calls it.
 
+The view still has to survive a hand-made request. It answers a **POST**: `row_id` comes from the query string (default `"0"`) and the type id from `forcasts_type`, `forcasts_type_<row_id>` or `forcasts_type_0` in the form data. It looks the `ForecastType` up and picks the help text from it: "Enter the quantity" for a quantity-based type, "Enter the revenue amount" for a revenue-based one, otherwise the default text ("Enter the target amount"). Since `ab49667c3` the lookup is wrapped as
+
+```python
+try:
+    forecast_type = ForecastType.objects.get(id=forecast_type_id)
+    ...
+except (ForecastType.DoesNotExist, ValueError, OverflowError):
+    # Unknown or malformed id: keep the default help text.
+    pass
+```
+
+so an id that is not a number (`forcasts_type=abc`) or too large for the database (an integer past the column's range raises `OverflowError`) keeps the default help text, the same as an id that does not exist, instead of ending in a server error (HTTP 500).
+
 ### Forecast type form
 
 `ForecastTypeFormView` (create and edit) has no view-level permission decorator. The form view derives the permission from the URL: adding needs the add permission (or add own), editing needs the change permission (or change own on an owned record); superusers are always allowed. The form lists `name`, `is_active`, `forecast_type`, `description`; **Active** follows the name, and forecast type and description span the full width.
@@ -97,13 +110,33 @@ The forecast dashboard shell (`forecast_view.html`) uses the same `activate_comp
 4. A role change still goes through `ToggleRoleBasedView`, which narrows the user list.
 5. `check_duplicate_instance()` rejects a second target with the same `(assigned_to, period, forecast_type)`.
 
-On the Forecast page, an expanded period shows a row per role (`build_period_role_rows` in `views/core/helpers.py`, template `forecast_role_row.html`). A role row opens the roles under it and the people in that role. A manager sees their own role and the roles below it, not peers or the roles above. A single role in scope gets no role rows.
+On the Forecast page, an expanded period shows a row per role (`build_period_role_rows` in `views/core/helpers.py`, template `forecast_role_row.html`). A role row opens the roles under it and the people in that role. A manager sees their own role and the roles below it, not peers or the roles above. A single role in scope gets no role rows. The table itself (Group By layout, achievement colours, trends, deals popup) is documented in [forecast_type_tab.md](forecast_type_tab.md).
+
+### How targets show on the forecast table (v1.20.0)
+
+- A role row's target is the **rolled-up** target of the role and the roles below it. `build_period_role_rows` also sets `row.own_target = role_targets.get((period.id, node["id"])) or 0` (the role's own users) and `row.below_target = target - row.own_target`; a role with roles below it shows the split in a help icon as `Own target: X + Team below: Y`.
+- The **role split table** in Create Forecast Target (`forecast_target/whole_role_section.html`) shows **"Own target + Team below"** under a role that has roles below it, so a manager's rolled-up figure can be read the same way.
+- The **Role Targets** table above the target list (`forecast_target_view.html`) is refreshed together with the list after an edit, a delete or a role total change, instead of keeping the old totals.
+- The role-total warning pill on the table (`Role target <total> · now <current>`) appears when `role_row.role_target.matches` is false: the total entered for the role (`role_drift`) no longer equals the sum of its users' targets.
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+| Commit | Change |
+|--------|--------|
+| `263d0c53f` | Forecast table redesign: Group By cards, nested role strips, current fiscal quarter default, achievement bar colours, Currency Management amounts, trends on role rows, role figures open deals of the role and below, Best Case popup tab lists only `best_case`, Chart Analysis on the Horilla chart library, "Own target + Team below" in the role split, Role Targets table refreshed with the list, faster execution. Full description in [forecast_type_tab.md](forecast_type_tab.md) |
+| `263d0c53f` | Forecast type conditions accept `exact`, `ne`, `isnull`, `isnotnull` (mapped to the calculator's `equals`, `not_equals`, `is_empty`, `is_not_empty`); before, `ne` silently matched the value |
+| `ab49667c3` | `UpdateTargetHelpTextView`: malformed or oversized `forecast_type` id keeps the default help text ([Target help text](#target-help-text)) |
+| `f314ab076` | `ForecastTarget` registered for the `dashboard_component` feature; the forecast app registers a target provider for Opportunity components ([dashboard_registration.md](../dashboard_registration.md#forecast-target-provider-for-target-charts-forecastdashboardpy)) |
+| `01585e4c0` | `Forecast` becomes a report type, `Forecast` is tracked for historical trend reports, two default reports ([crm_report_types.md](../crm_report_types.md)) |
+| `3cda0afaf` | Forecast tests moved to `horilla_crm/forecast/tests/` ([tests.md](../tests.md)) |
 
 ---
 
 ## Forecast type conditions on fields that aren't model columns
 
-`ForecastCalculator.build_single_condition_query` (`forecast/utils.py`) asks `get_extension_condition_q(Opportunity, field, operator, value)` first; when an extension owns the field (e.g. an Opportunity custom field) the returned `Q` is used, otherwise the operator map filters the model column. The forecast type form lists extension fields through the generic condition builders ([condition_fields.md](../../horilla/contrib/generics/forms/condition_fields.md#conditionfieldprovider-extension-seam)).
+`ForecastCalculator.build_single_condition_query` (`forecast/utils.py`) asks `get_extension_condition_q(Opportunity, field, operator, value)` first; when an extension owns the field (e.g. an Opportunity custom field) the returned `Q` is used, otherwise the operator map filters the model column. Before the operator map, the shared lookup names are translated: `exact` to `equals`, `ne` to `not_equals`, `isnull` to `is_empty` and `isnotnull` to `is_not_empty` (see [forecast_type_tab.md](forecast_type_tab.md#forecast-type-conditions-forecastcalculatorbuild_single_condition_query)). The forecast type form lists extension fields through the generic condition builders ([condition_fields.md](../../horilla/contrib/generics/forms/condition_fields.md#conditionfieldprovider-extension-seam)).
 
 ---
 

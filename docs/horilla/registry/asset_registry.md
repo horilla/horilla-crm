@@ -38,6 +38,9 @@ Allowed slots:
 - `head_end`
 - `body_start`
 - `body_end`
+- `export_actions` and `export_footer` (page-level slots on the Export page; register with `page="export"`)
+
+The allowed slots are the set `INJECT_ALLOWED_SLOTS` in `horilla/registry/asset_registry.py`; the two export slots were added in v1.20.0 (`abf7b33dc`) as the first page-level slots. Other values raise `ValueError("Invalid slot '<slot>'. Allowed slots: [...]")`.
 
 Behavior:
 - Validates slot name
@@ -47,7 +50,9 @@ Behavior:
 
 ### `get_registered_html(slot, page="base")`
 
-Returns template paths for a slot/page, sorted by priority.
+Returns template paths for a slot/page, sorted by priority. A fragment is returned when its registered `page` equals the requested page or is `"*"`. The sort looks the priority up with the requested page in the key, so a fragment registered with `page="*"` and asked for under another page name sorts with the default priority `50`.
+
+Without any registration the result is an empty list, which is what makes `{% for ... %}{% empty %}` fallbacks work (see the Export page below). The `load_registered_html` tag (`generics/templatetags/horilla_tags/asset_tags.py`) takes `(slot, page="base")` and simply returns `get_registered_html(slot, page)`.
 
 ---
 
@@ -131,6 +136,36 @@ register_html(
 ```
 
 These fragments are injected in `index.html` at matching slot blocks (`head_start`, `head_end`, `body_start`, `body_end`).
+
+Page-level slots are rendered by the page's own template with the page name, for example the Export page (`core/export/export_view.html`):
+
+```python
+register_html("inject_html/schedule_button.html", slot="export_actions", page="export")
+register_html("inject_html/schedule_section.html", slot="export_footer", page="export")
+```
+
+```django
+{% load_registered_html "export_footer" "export" as export_footer_html %}
+{% for tpl in export_footer_html %}{% include tpl %}{% empty %}...default...{% endfor %}
+```
+
+### The Export page slots (v1.20.0)
+
+`core/templates/export/export_view.html` renders two page-level slots, both with page `"export"`:
+
+| Slot | Where | Registered by default |
+|------|-------|-----------------------|
+| `export_actions` | beside the Export button, in the button row under the form | `mail`: `inject_html/schedule_button.html`, an `hx-post` Schedule button (`id="scheduleBtn"`) that posts `[name=module], [name=export_format], [name^='expo_']` to `mail:schedule_modal` |
+| `export_footer` | below the form | `mail`: `inject_html/schedule_section.html`, the Scheduled Exports list with its reload button |
+
+The template loops `{% for tpl in export_footer_html %}{% include tpl %}{% empty %}` and shows the **Quick Tips** panel in the `empty` branch. So with the mail app installed the page shows the Scheduled Exports list, and without it the Quick Tips panel, with no code in core that knows about `ExportSchedule`. The list itself needs `scheduled_exports` in the context, which `mail/view_extensions.py` adds with an `_inherit_view` extension of `ExportView` (see [view extensions](../extension/view/inherit.md)). Both fragments are `{% include %}`d into the page, so they can use its context (`request`, `scheduled_exports`).
+
+Another app can add its own button or panel the same way:
+
+```python
+# my_app/registration.py
+register_html("my_app/export_extra_button.html", slot="export_actions", page="export", priority=60)
+```
 
 ---
 

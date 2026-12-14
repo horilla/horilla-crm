@@ -705,11 +705,13 @@ Several Horilla models **persist field names as strings** in the database (visib
 | Model | Location | Notes |
 |-------|----------|--------|
 | `ListColumnVisibility` | [`horilla/contrib/core/models/visibility.py`](../horilla/contrib/core/models/visibility.py) (~L16) | List column visibility |
-| `DetailFieldVisibility` | [`horilla/contrib/core/models/visibility.py`](../horilla/contrib/core/models/visibility.py) (~L62) | Detail field visibility |
+| `DetailFieldVisibility` | [`horilla/contrib/core/models/visibility.py`](../horilla/contrib/core/models/visibility.py) | Detail field visibility (`header_fields`, `details_fields`) |
+| `SplitViewFieldVisibility` | [`horilla/contrib/core/models/visibility.py`](../horilla/contrib/core/models/visibility.py) | Split view detail panel fields (`details_fields`); replaces the old `DetailFieldVisibility` rows with `url_name="split_view"` |
 | `FieldPermission` | [`horilla/contrib/core/models/user.py`](../horilla/contrib/core/models/user.py) (~L342) | Per-field permissions |
-| `SavedFilterList`, `KanbanGroupBy`, `TimelineSpanBy`, `QuickFilter` | [`horilla/contrib/core/models/filters.py`](../horilla/contrib/core/models/filters.py) | Saved filters / group-by / span-by |
+| `SavedFilterList`, `KanbanPreference`, `GroupByPreference`, `TimelineSpanBy`, `QuickFilter` | [`horilla/contrib/core/models/filters.py`](../horilla/contrib/core/models/filters.py) | Saved filters, kanban group field and card fields (`KanbanPreference.field_name`, `card_fields`), Group By fields (`GroupByPreference.field_name`, comma separated), span-by. `KanbanPreference` was `KanbanGroupBy` before v1.20.0 |
 | `RecycleBin` | [`horilla/contrib/core/models/recyclebin.py`](../horilla/contrib/core/models/recyclebin.py) (~L25) | Archived JSON snapshot of records |
-| `ImportHistory`, `ExportSchedule` | [`horilla/contrib/core/models/import_export.py`](../horilla/contrib/core/models/import_export.py) | Import/export field mappings & schedules |
+| `ImportHistory` | [`horilla/contrib/core/models/import_export.py`](../horilla/contrib/core/models/import_export.py) | Import field mappings |
+| `ExportSchedule` | [`horilla/contrib/mail/models.py`](../horilla/contrib/mail/models.py) | Scheduled exports, emailed through a mail server (table `mail_exportschedule`) |
 | `HorillaAutomation`, `AutomationCondition` | [`horilla/contrib/automations/models.py`](../horilla/contrib/automations/models.py) | Automation triggers & conditions |
 | `WorkflowCondition`, `WorkflowTimeTriggerAction` | [`horilla/contrib/workflow/models.py`](../horilla/contrib/workflow/models.py) | Workflow conditions & time-trigger actions |
 | `CadenceCondition` | [`horilla/contrib/cadences/models.py`](../horilla/contrib/cadences/models.py) | Cadence conditions |
@@ -753,5 +755,78 @@ __icon__ = "keys/assets/icons/icon3.svg"
 Shared files that are not owned by one app stay in the project `static/` directory. Those paths do not get an app-name prefix.
 
 ---
+
+## Tests live in a `tests` package
+
+Since v1.20.0 (`955ceee4f`, `3cda0afaf`, `404a46316`, 2026-12-08) every app keeps its tests in `<app>/tests/` with an `__init__.py`, as the leads and core apps do, so the test runner and pylint find them in one place. Moved apps: core, activity, calendar, dashboard, reports, accounts, campaigns, contacts, forecast and opportunities (`tests.py`, `test_tour.py` and the other `test_*.py` files). Module names did not change, so a test is still addressed as, for example, `horilla_crm.opportunities.tests.test_onboarding` or `horilla.contrib.core.tests.tests`.
+
+```text
+horilla/contrib/core/tests/
+├── __init__.py
+├── tests.py
+├── test_auth_limits.py
+├── test_availability.py
+├── test_export_models.py
+├── test_onboarding.py
+└── test_protected_media.py
+```
+
+Rules that follow from the move:
+
+| Rule | Why |
+|------|-----|
+| Use absolute imports for the app's own code (`from horilla.contrib.core.models import ...`), never `from .models import ...` | A relative import now looks inside `tests/` |
+| Paths built from `__file__` count one folder more: the project root is four parents up, and app data such as `load_data/campaign.json` is read from the folder above the tests | The test file is one level deeper |
+| Give every test class and test method a one-line docstring | Pylint reports missing docstrings on tests |
+| A class that exists only to register itself (for example on a registry) carries `# pylint: disable=unused-variable` when the test reads it back from the registry instead of by name | Pylint sees it as unused |
+| A test for a feature that lives in another app goes with that app: the scheduled export tests moved from `core/tests/test_export_schedule_mail.py` to `horilla/contrib/mail/test_export_schedule.py` | Core no longer knows about `ExportSchedule` |
+
+---
+
+## Ids and selections that come from the request
+
+Bulk actions and forms post ids as text. A value that is not a number, a single id where a list was expected, or an id beyond the 64-bit column range must never reach `id__in`, where it ends in a 500 error. Clean the ids first and answer with the view's normal "nothing selected" message.
+
+```python
+# core/views/recycle_bin.py (4cda3a2e3): JSON list posted as selected_ids
+def _parse_selected_ids(raw):
+    """Malformed JSON, a bare id ("5"), non-integers (booleans too) and
+    ids over 2**63 - 1 yield an empty or reduced list instead of raising."""
+
+# core/views/groups_and_permissions/base.py (457fc2d0a): POST getlist("users") / ("permissions")
+def _valid_ids(values):
+    return [v for v in values if v.isascii() and v.isdigit() and int(v) <= 2**63 - 1]
+```
+
+If the ids are well formed but match nothing (deleted record, excluded superuser), report that instead of a success message: `AssignUsersView` shows "Selected user(s) not found." or "Selected permission(s) not found." and no longer claims "assigned 1 permission(s) to 0 user(s)".
+
+---
+
+## Views that are only fragments
+
+A view that returns a fragment for HTMX (modals, search suggestions, panels) uses `@method_decorator(htmx_required, name="dispatch")` from `horilla.utils.decorators`, together with `LoginRequiredMixin`. A direct visit in the address bar then renders `405.html` instead of a bare fragment; a signed-out user is sent to login first (`htmx_required(login=True)` by default). `htmx_required` renders the 405 page with `render(request, "405.html")`, so its HTTP status is 200; the real 405 status comes from `Horilla405Middleware` for a disallowed method.
+
+Applied in v1.20.0 (`9e3badd1c`): the note and attachment detail (`HorillaNotesAttachementDetailView`, now also `LoginRequiredMixin`, so a signed-out user is redirected to login), the header search suggestions (`GlobalSearchSuggestView`), the product tour panel (`TourPanelView`) and the call access roles modal (`CallAccessRolesView`).
+
+A Select2 ajax source cannot use it, because jQuery ajax does not send `HX-Request`. `ConvertedLeadSelect2View` instead requires `X-Requested-With: XMLHttpRequest` (which jQuery ajax sends) and renders `405.html` otherwise, so the JSON is not shown in the address bar.
+
+---
+
+## Model attributes read by generic features
+
+Generic features look for optional class attributes on a model. They sit next to `OWNER_FIELDS` and `CURRENCY_FIELDS` and are plain Python values, not model fields.
+
+| Attribute | Read by | Value |
+|-----------|---------|-------|
+| `IMPORT_MATCH_FIELDS` | import wizard, [Match by](horilla/contrib/core/core_app.md#match-by-for-foreign-key-columns-fk_matchingpy) | tuple of field names a foreign key column can be matched by, besides name and ID |
+| `IMPORT_UNIQUE_FIELDS` | import step 4 | tuple of fields whose combination must be unique (a duplicate row is skipped) |
+| `IMPORT_BULK_CREATE` | import step 4 | `True` keeps `bulk_create`/`bulk_update`; the default saves each record with `save()` |
+| `FIELD_ICONS` | `get_field_icon(model, field_name)` in `generics/methods.py`, the `field_icon` filter | `{"field": "fa-icon"}`; kanban and card views show the icon instead of the "Label:" text |
+| `EXPORT_COLUMN_ALIASES` | list export, `HorillaBulkExportMixin._match_selected_columns` | `{"display_column": "plain_text_attribute"}` for columns that are display methods |
+
+**A single-item tuple needs a trailing comma.** `IMPORT_MATCH_FIELDS = ("email")` is the string `"email"`; the import iterates it character by character and offers no extra match option. Write `("email",)`.
+
+---
+
 
 _Add further rule sections here as `## <Topic>` (e.g. Views, Migrations). See also [Avoid direct Django usage](#avoid-direct-django-usage)._

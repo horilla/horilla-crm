@@ -108,6 +108,18 @@ All URLs are namespaced under `scoring_rules:`.
 
 The condition form stores Django-lookup operators (`gte`, `lte`, `ne`, `icontains`, `istartswith`, `iendswith`, …). `normalize_scoring_operator` maps them to the evaluator names (`greater_than_equal`, `not_equals`, `contains`, …) and is used by both `ScoringCondition.evaluate` and `build_query_from_conditions`. Dates support `equals`/`not_equals`/`greater_than(_equal)`/`less_than(_equal)`/`between`; numbers also support `between` (`"low,high"`).
 
+### Not Equals (`ne`) in v1.20.0
+
+The shared condition operator lists (`horilla/contrib/generics/filters.py`) now offer **Not Equals** (`ne`) for number, float, decimal, date, datetime, boolean, choice, foreign key and other fields (`95a1c786d`). A scoring condition picks its operator from `OPERATOR_CHOICES` (`horilla.utils.choices`) and `ne` was already handled by scoring, so no scoring code changed. What it does:
+
+| Field kind | Evaluation (`ScoringCondition.evaluate`) | Queryset (`build_query_from_conditions`) |
+|------------|-------------------------------------------|------------------------------------------|
+| Text, number, choice | `_evaluate_text_operator`: `field_value != value` (string comparison) | `~Q(field__exact=value)` |
+| Foreign key | compared by the stored value text | `~Q(field_id__exact=value)` |
+| Date / datetime | `_evaluate_date_comparison`: parsed with `parse_date` / `parse_datetime`; when the value parses, true if the field is empty or differs; when it does not parse, the string forms are compared | |
+
+The scoring condition holds a **single** value: unlike list filters, `ne` does not split a comma separated list, so "Stage is not A, B" is not expressed in one scoring condition (add two conditions joined with AND). Whether the scoring condition form offers Not Equals for every new field type was not checked.
+
 A condition's `logical_operator` joins it to the **next** condition (not the previous one), in both `ScoringCriterion.evaluate` and the queryset builder, matching the form and detail page. The detail page shows readable values (`get_condition_value_display`) instead of raw pks.
 
 ---

@@ -240,18 +240,13 @@ Make sure your template has `id="ticketDetailPane"` and your detail view underst
 
 ---
 
-## Add Column to Split View
+## Split View Fields
 
-The split panel's fields are per user, the same idea as the detail field
-selector. `SplitColumnSelectorView` (`views/helpers/detail_field.py`, template
-`add_column_to_split.html`) adds, removes and reorders the fields shown in the
-right-hand panel. The navbar action is **Add Column to Split View**.
+The split panel's fields are per user, the same idea as the detail field selector. `SplitColumnSelectorView` (`views/helpers/detail_field.py`, template `field_selector_modal.html`, a `FieldSelectorView`) adds, removes and reorders the fields shown in the right-hand panel. The navbar action is **Split View Fields** (was "Add Column to Split View"; `add_column_to_split.html` was removed).
 
-A missing `app_label` or `model_name` returns no model (the selector does not
-guess). Selectable fields follow the detail view's excludes
-(`base_excluded_fields`, `excluded_fields`, `split_excluded_fields`,
-`pipeline_field`) and drop fields the user cannot see. Custom fields (`cf_*`)
-are appended when Field Management is installed.
+The selection is stored in its own table, `SplitViewFieldVisibility` (`user`, `app_label`, `model_name`, `details_fields`), not in `DetailFieldVisibility` rows with `url_name="split_view"` as before; `HorillaDetailView.get_split_field_visibility()` returns the user's `SplitViewFieldVisibility` row. A save with fewer than 5 fields is refused and nothing is saved. Hiding a field through field permissions also removes it from the saved selection. See [field_selector.md](helpers/field_selector.md).
+
+A missing `app_label` or `model_name` returns no model (the selector does not guess). Selectable fields follow the detail view's excludes (`base_excluded_fields`, `excluded_fields`, `split_excluded_fields`, `pipeline_field`) and drop fields the user cannot see. Custom fields (`cf_*`) are appended when Field Management is installed.
 
 ---
 
@@ -291,3 +286,10 @@ Set `split_view_permission`, `split_view_own_permission`, `split_view_owner_fiel
 ## Summary
 
 `HorillaSplitView` is a thin but powerful adapter over `HorillaListView`: it keeps list filtering/sorting/permissions intact while converting first-column interactions into HTMX detail-panel loads. Most implementation effort in subclasses is just choosing columns, permissions, and any domain-specific queryset tweaks.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Split view fields moved to `SplitViewFieldVisibility`; the picker is the shared `FieldSelectorView` with a minimum of 5 fields; action renamed **Split View Fields**.

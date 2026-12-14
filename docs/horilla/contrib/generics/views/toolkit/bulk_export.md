@@ -38,7 +38,7 @@ Behavior contract:
 
 - returns `None` when export is not requested (missing IDs or format)
 - returns `HttpResponse` download on success
-- returns error `HttpResponse` (400/500) on invalid payload or runtime failure
+- returns a `RefreshResponse` (after queuing an error message) on invalid payload, unknown format, unexpected failure or no matching records; `403` when the user may not export the model; `400` when there are no table columns to export
 
 Internal steps:
 
@@ -48,7 +48,13 @@ Internal steps:
 
 If `record_ids` JSON is malformed:
 
-- returns `400` with `"Invalid JSON data for record_ids"`.
+- queues the error message "Invalid data for the selected records." and returns `RefreshResponse(self.request)`.
+
+After decoding, the ids are normalised before they reach the query:
+
+- **A single selected record** can arrive as a bare id such as `"5"`, which `json.loads` turns into the integer `5`; `id__in` needs an iterable and used to fail. A value that is not a list, tuple or set is now wrapped into a one-item list.
+- **Oversized ids**: an integer with `abs(id) > 2**63 - 1` can never match a row and makes the database driver raise `OverflowError`, so such ids are dropped up front. If every id is dropped the export reports "No matching records found to export."
+
 
 ---
 
@@ -72,11 +78,11 @@ High-level stages:
 ### Queryset
 
 ```python
-queryset = self.model.objects.filter(id__in=record_ids)
+allowed_queryset = get_export_queryset(user, self.model)
+queryset = allowed_queryset.filter(id__in=record_ids)
 ```
 
-Important note: this method uses `self.model.objects` directly, not `self.get_queryset()`.
-So selection scope should already be validated by caller/UI flow.
+The permission-checked export queryset (`core.views.export_data.get_export_queryset`) is used, not `self.get_queryset()`. When it returns `None` the user may not export the model and the response is `403` ("You do not have permission to export this data").
 
 Rows are built by iterating `self.get_export_objects(queryset)` (default: the
 queryset itself). Override via [`MixinExtension`](../../../../extension/mixin/inherit.md)
@@ -313,13 +319,20 @@ Document title (PDF metadata/title line):
 
 ### Input errors
 
-- invalid `record_ids` JSON => `400`
-- invalid `export_format` => `400`
-- missing table columns in fallback mode => `400`
+The list used to answer every problem with a plain text 400 or 500 page, so the user saw a blank error page or nothing at all. Now each case queues a translated error message with `messages.error(self.request, ...)` and returns `RefreshResponse(self.request)` (`horilla.web`): for an HTMX request it is a `200` with `HX-Refresh: true`, so the download extension reloads the page and the message is shown; for any other request it redirects (302) back to the same path instead of returning a bare 400. A first version used a private `_error_response` helper with a hand-built 400 plus `HX-Refresh`; it was replaced by `RefreshResponse` (the detail view already used it the same way).
+
+| Case | Message |
+|------|---------|
+| `record_ids` is not valid JSON | "Invalid data for the selected records." |
+| `export_format` is not `csv`, `xlsx` or `pdf` | "Invalid export format specified." |
+| the export finds no matching records (empty `data`, instead of producing an empty file) | "No matching records found to export." |
+| any unexpected exception | "An error occurred during export." |
+
+Still answered directly: no permission => `403`; missing table columns in fallback mode => `400` ("No table columns defined for export").
 
 ### Runtime errors
 
-- any exception in export pipeline => logs error and returns `500` with generic message
+- any exception in export pipeline => logged with the full traceback (`exc_info=True`), then "An error occurred during export." and a `RefreshResponse`
 
 ### Field-level extraction errors
 
@@ -431,3 +444,13 @@ Result:
 ## Summary
 
 `bulk_export.py` is a full export subsystem that transforms selected model rows into CSV/XLSX/PDF with field-aware rendering, user-aware time formatting, and resilient fallback behavior. It is designed to be reusable by generic list views while remaining extensible for project-specific export requirements.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Export errors queue a message and answer with `RefreshResponse` (page reload with the message) instead of a bare 400/500.
+- A single selected id is wrapped into a list; ids beyond the 64-bit range are dropped.
+- An export with no matching records reports "No matching records found to export.".
+- Unexpected errors are logged with the traceback.

@@ -193,32 +193,56 @@ No manual context passing is needed in individual views — `main_section_menu` 
 The `main_section_menu` context variable is consumed in `sidebar.html`. Each item is checked against `has_section_perm_url` — a template tag that resolves the first URL in the section that the user has permission to access. Items where the user has no accessible URL are silently skipped.
 
 ```django
-{# templates/sidebar.html #}
-
-{% load static i18n horilla_tags %}
+{# templates/components/sidebar.html #}
 
 <nav class="relative space-y-2">
     {% for item in main_section_menu %}
         {% has_section_perm_url request.user item.section as perm_url %}
         {% if perm_url %}
-            <a href="{{ perm_url }}?section={{ item.section }}"
+            <a href="{{ item.url|default:perm_url }}?section={{ item.section }}"
                class="nav-link"
                id="{{ item.section }}"
                title="{{ item.name }}"
                aria-label="{{ item.name }}"
-               data-tooltip-placement="right">
-                <img src="{% static item.icon %}" alt="" class="w-5 h-5" />
+               data-tooltip-placement="{% if LANGUAGE_BIDI %}left{% else %}right{% endif %}"
+               {% for attr, value in item.attrs.items %}{{ attr }}="{{ value }}" {% endfor %}>
+                <span class="nav-link-icon w-5 h-5"
+                      style="--icon-url: url('{% static item.icon %}')"></span>
+                <span class="nav-link-label">{{ item.name }}</span>
             </a>
         {% endif %}
     {% endfor %}
+    {% has_perm "core.can_view_horilla_settings" as view_global_settings %}
+    {% if view_global_settings %}
+        <a href="{% url 'core:settings_view' %}" class="nav-link" id="settings" ...>
+            <span class="nav-link-icon w-5 h-5"
+                  style="--icon-url: url('{% static 'assets/icons/settings.svg' %}')"></span>
+            <span class="nav-link-label">{% trans "Settings" %}</span>
+        </a>
+    {% endif %}
 </nav>
 ```
 
 Each `<a>` receives:
-- `href` — the first permitted URL in the section, with `?section=<section>` appended
-- `id` — the `section` identifier, used for active-state highlighting
-- `title` / `aria-label` — the item's `name` for tooltip and accessibility
-- The icon as a small SVG image
+- `href` - `item.url` when the class sets one, otherwise the first permitted URL in the section, with `?section=<section>` appended
+- `id` - the `section` identifier, used for active-state highlighting
+- `title` / `aria-label` - the item's `name` for tooltip and accessibility
+- the `attrs` dict as extra HTML attributes (for example the HTMX section-switching attributes)
+- the icon as a CSS mask (`--icon-url`) on `.nav-link-icon`, so it takes the link colour, plus a `.nav-link-label`
+
+### Settings item (v1.20.0)
+
+**Settings is a fixed item of the sidebar, not a registered section.** It is written directly in `sidebar.html` after the `main_section_menu` loop, so it always sits below the last registered section (My Jobs in a full install). Before v1.20.0 it was first a header button and then a round floating button above the Quick actions "+" button; both are removed (the `.settings-fab` rules in `style.css` / `rtl.css` and the header button are gone).
+
+| Aspect | Behaviour |
+|--------|-----------|
+| Visibility | Only when `{% has_perm "core.can_view_horilla_settings" %}` is true |
+| Link | `{% url 'core:settings_view' %}` with no `?section=`; the element has `id="settings"` and class `nav-link`, so it looks and hovers like the section items |
+| Icon | `static/assets/icons/settings.svg`, a single solid gear on a 60x60 viewBox, drawn through `--icon-url` like the other icons |
+| Active state | `SidebarManager.syncSettingsNavLink()` in `static/assets/js/global.js` marks `nav a.nav-link#settings` active (`bg-primary-600 hover:bg-primary-800`, clearing the other links) whenever the page contains `#settings-sidebar`. It runs after the sidebar is initialised and after each `htmx:afterSwap` / `htmx:afterSettle` handler that re-applies the active section, so the item stays highlighted while moving between settings pages (settings URLs carry no `section` parameter) |
+| Not a section | `setActiveNavLink($link, "settings")` returns before writing `activeNavLinkId` / `currentActiveSection` to `localStorage`, so other pages never restore Settings as the current section |
+
+Because it is not registered, an app cannot reorder or remove the Settings item through `main_section_menu`; apps add their own pages to Settings with [`@settings_menu.register`](settings_menu.md).
 
 > **Note:** `get_main_section_menu` returns **all** sections; the `{% has_section_perm_url %}` tag is solely responsible for hiding sections the user cannot access. This keeps permission logic in one place and out of Python.
 

@@ -49,6 +49,16 @@ register_feature("approvals", "approval_models", auto_register_all=False)
 - **`ApprovalDetailVisibilityExtension`** (`MixinExtension` on `HorillaDetailView.dispatch`) blocks the detail view while a record has an active **pending** approval. The user is sent back to the list with a message. The pending approver is not exempt from that block; they act from the Approvals screen, and can use Edit Details without the change permission. Rejected records stay hidden from lists and are not blocked on the detail view by this extension.
 - Approval and review details show condition values with `get_condition_value_display`.
 
+### Dashboard components (week of 2026-12-07, commits `870d19e34`, `e7fdab2ff`)
+
+`approvals/dashboard.py` and `reviews/dashboard.py` feed the home dashboard and the custom dashboard components:
+
+- `pending_approvals_of(user, queryset)` (approvals): the approvals in `queryset` that wait for `user`'s decision — `status="pending"`, `is_active=True`, and the user matches an approver of a still-open step (`get_pending_user_steps` + `user_matches_approver_step`: named user, role, record owner or delegate). Only the user's own count, even for an admin who may see every pending approval in My Jobs. `create_pending_approvals_table` uses it (returns `None` when nothing is pending) with the same Respond action as `ApprovalJobListView.actions`.
+- The home cards are registered with `"scopes": ["my"]` and `"own_data": True` for Pending Approvals, and with orders `0.1` (approvals) and `0.2` (reviews) instead of 90 and 91, so they sort first. The review table now reads `ReviewJob.objects` (company scoped) instead of `ReviewJob.all_objects`.
+- `register_table_extras(...)` (`horilla.contrib.dashboard.table_extras`): lets a dashboard **table component** show extra columns and actions for a model. For `ApprovalInstance`: column `("content_object", "Record")`, the Respond action, and `own_records=pending_approvals_of` so the table lists what waits for whoever opens the dashboard (a user need not be allowed to view every approval). For `ReviewJob`: column `("record", "Record")` and the Review button of `ReviewJobListView.actions`.
+- `ApprovalInstance` and `ReviewJob` are registered for the `dashboard_component` feature (`register_model_for_feature(..., features=["dashboard_component"])`) in each app's `registration.py`.
+- The Approved, Rejected and Pending pills in `review_job_modal.html` and `review_job_field_modal.html` now use the shared `{% status_badge %}` (green, red, gray) instead of hand-written markup (commit `a6241a5ec`).
+
 ### Permissions
 
 - **Rules follow the approval process.** `ApprovalProcessRule`, `ApprovalStep` and `ApprovalDecision` are `@permission_exempt_model`, so their own add/change/delete permissions do not exist. Adding a rule (navbar button, compose form, field/action fragment views) needs `approvals.add_approvalrule`; editing needs `approvals.change_approvalrule`; deleting a rule from the process detail needs `approvals.delete_approvalrule` (`ApprovalProcessRuleDeleteView` sets `check_delete_permission = False`). `ApprovalProcessRuleComposeView.permission_required` is a property that picks add or change by `pk`.

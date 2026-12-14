@@ -195,6 +195,38 @@ Marks `title` as required in `__init__` (the model leaves it blank for other typ
 | `AcivityKanbanView` | All-type activity kanban (backward compatible); groups by `status` |
 | `AllActivityKanbanTabbedView` | Tabbed kanban — one activity type per tab |
 
+The chart layout is described in [Chart views](#chart-views-viewscorepy--added-in-v1200-week-of-2026-12-07).
+
+## Chart views (`views/core.py`) — added in v1.20.0 (week of 2026-12-07)
+
+The Activities page now offers a **Chart** layout next to List and Kanban (commit `327198427`). It is built the same way as the tabbed kanban: one tab per activity type, one chart per tab.
+
+| Piece | Detail |
+|-------|--------|
+| `ActivityView` / `ActivityNavbar` | Both gained `chart_url = reverse_lazy("activity:activity_chart_tabbed_view")`, so the layout switcher shows Chart (it loads with `?layout=chart`) |
+| `AllActivityChartTabbedView` | `HorillaTabView`, `template_name = "activity_type_tab_view.html"` (same card shell as the list and kanban tabs), `view_id = "activity-chart-type-tabs"`. Tabs `chart-tasks`, `chart-meetings`, `chart-calls`, `chart-events` load `global_task_chart`, `global_meeting_chart`, `global_call_chart`, `global_event_chart` |
+| `_make_type_chart_view(activity_type, view_id)` | Factory (like the per-type kanban views) that builds a `HorillaChartView` subclass at import time. `model = Activity`, `filterset_class = ActivityFilter`, `group_by_field = "status"`, `chart_card_height_class = "h-[calc(100vh_-_350px)]"` (fits under the tab bar), `get_queryset()` adds `.filter(activity_type=<type>)`, `search_url` -> `activity:activity_tabbed_view`, `main_url` -> `activity:activity_view`. Class name, qualname and `view_id` are set to `view_id` |
+| `GlobalTaskChartView`, `GlobalMeetingChartView`, `GlobalCallChartView`, `GlobalEventChartView` | `activity_type` values `task`, `meeting`, `log_call`, `event` |
+
+All five views require `htmx_required` and `activity.view_activity` or `activity.view_own_activity` (`permission_required_or_denied`) plus login.
+
+URLs (namespace `activity`):
+
+| Name | Path |
+|------|------|
+| `activity_chart_tabbed_view` | `activity-chart-tabbed-view/` |
+| `global_task_chart` | `global-task-chart/` |
+| `global_meeting_chart` | `global-meeting-chart/` |
+| `global_call_chart` | `global-call-chart/` |
+| `global_event_chart` | `global-event-chart/` |
+
+Supporting changes in the generic chart view (`horilla/contrib/generics`):
+
+- `HorillaChartView.chart_card_height_class` (default `"h-[calc(100vh_-_230px)]"`, the full-page height) is passed to the template as `chart_card_height_class`, like `HorillaKanbanView.height_kanban`. A chart inside another view such as a tab overrides it.
+- `chart_view.html` now gives its controls, loading indicator and actions button ids that include the view id (for example `chartTypeSelect-globaltaskchartview`, `chartTypeSelect-globalmeetingchartview`). Previously fixed ids clashed when two tabs were loaded into one page, so a control in one tab could pick up the other tab's element. The `hx-include` lists and the select2/htmx setup use the same ids.
+
+Default chart: activities of that type counted per `status`. For example with 3 completed and 2 in-progress tasks the task tab shows `{"Completed": 3, "In Progress": 2}`, and the meeting tab ignores them.
+
 ### `AcivityKanbanView.update_kanban_item` override
 
 The generic kanban POST handler normally re-renders `partials/kanban_blocks.html` inline. Activities override this because the view registry maps **Activity → one kanban class for all types**, while tabbed UIs each show a single `activity_type`.
@@ -312,6 +344,28 @@ All four views extend **`HorillaSingleFormView`** with **`ActivityOwnerPermissio
 | Field map | `ACTIVITY_FIELD_MAP` drives visible fields per `activity_type` |
 | Calendar mode | `?view=calendar` drops `log_call` and `email` from type choices; pre-fills datetimes |
 | Meeting branch | `is_online` partial POST re-renders form; `generate_meeting_url()` + invites on save |
+
+---
+
+## Home dashboard components (`dashboard.py`)
+
+The module registers two entries in `DefaultDashboardGenerator.extra_models` (home page cards): an "Activities" card (order 2) with KPIs `activity_kpi_cards`, charts `create_tasks_by_owner_chart` and `create_task_priority_chart`, and table `open_tasks_table_func` (key `table.tasks_due`); and a second entry (order 6, so it sorts after leads, campaigns and accounts) with `upcoming_meetings_table_func` (key `table.todays_meetings`). Open statuses are `not_started`, `scheduled`, `in_progress`, `waiting`, `deferred`.
+
+Changes in the week of 2026-12-07 (dashboard commits `1fe240f76`, `e7fdab2ff`, `870d19e34`):
+
+- Each KPI card, the priority chart and both tables carry `scopes: SHARED_SCOPES` (`["admin", "manager", "my"]`, imported from `horilla.contrib.dashboard.utils`), so they appear on all three home dashboards instead of the fixed "My Dashboard" list. The owner chart returns `None` for the `my` scope (one person split by person is a single bar).
+- KPI links use `generator.list_url(...)` and open the records the card counted. "Tasks Today" now counts all tasks due today (`qs.filter(activity_type="task", due_datetime__date=today)`, not only open ones) and links with the `("due_datetime", "today", "")` condition; meetings and events today use `("start_datetime", "today", "")`; Overdue Tasks links with `due_datetime lt <today>` on open tasks.
+- The priority chart passes `url_for` so each bar opens the open tasks of that priority, and `scopes=SHARED_SCOPES`.
+- `ActivityFilter.filter_queryset` now ends with `.distinct()`, because filtering on owner, assignees or participants joins many-to-many tables and would repeat an activity once per match.
+
+## Model additions (`models.py`)
+
+- `Activity.FIELD_ICONS`: field name (or display method such as `get_start_date`, `get_meeting_url_display`, `call_duration_display`) to a Font Awesome icon, used beside values on kanban and card views (for example `due_datetime` -> `fa-clock`, `assigned_to` -> `fa-user-check`, `location` -> `fa-location-dot`).
+- `Activity.EXPORT_COLUMN_ALIASES`: maps the list-view HTML display columns to plain-text attributes used on export: `status_col` -> `get_status_display`, `related_object_col` -> `related_object`, `meeting_link_col` -> `get_meeting_url_display`. This is what lets the export keep Status, Related To and Meeting Link columns (commit `6be1e52f5`).
+
+## Tests
+
+The tests moved from `horilla/contrib/activity/` into the package `horilla/contrib/activity/tests/` (`__init__.py`, `tests.py`, `test_tour.py`; commit `404a46316`), as the lead app does. Two tests no longer re-import `timedelta` and `timezone` locally (pylint `redefined-outer-name`). `tests.py` holds `ActivityHistoryCreateRowTests`, `AllDayActivityDateTests`, `ActivityEditDetailsDateTests` and the new `ActivityChartTabTests`, which checks that each tab counts only its own type, that dropdown ids carry the view id so tabs do not clash, and that `activity:activity_view?layout=chart` contains the `activity_chart_tabbed_view` URL.
 
 ---
 

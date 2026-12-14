@@ -96,6 +96,46 @@ Both rule forms use **`HorillaModelForm`** with **`fields = "__all__"`** and exp
 
 ---
 
+## Merge summary and merge: id handling and escaping (changed in v1.20.0, commit `0037b6d5c`)
+
+`MergeDuplicatesSummaryView` (`duplicates:merge_duplicates_summary`, `merge-duplicates-summary/`) and `MergeDuplicatesView` (`duplicates:merge_duplicates`, `merge-duplicates/`) in `views/merge/merge_flow.py` read `object_id`, `content_type_id`, the repeated `duplicate_ids`, the per-field `row_user_select*` choices and `master_record_select` (default `record_1`) from the POST body. They used the ids in lookups unchecked, so a non-numeric value, a missing record or content type, or a negative choice such as `record_-5` ended in a 500, and `_reload_tab` wrote the posted ids into an `hx-get` attribute unencoded.
+
+**Id validation.** A module-level helper decides what counts as an id:
+
+```python
+def _is_valid_pk(value):
+    """True for a plain integer string that fits a 64-bit id column."""
+    return bool(value and value.isascii() and value.isdigit() and int(value) <= 2**63 - 1)
+```
+
+- `object_id` and `content_type_id` must pass `_is_valid_pk`.
+- `duplicate_ids` are filtered to the valid ones; invalid entries are silently dropped.
+- If a required id is invalid, or no duplicate id is left, both views answer with the existing message "Missing required parameters.": the summary returns it as `HttpResponse(..., status=400)` (plus a `messages.error`), the merge adds the message and reloads the Potential Duplicates tab.
+
+**Unknown records.** `(Http404, HorillaContentType.DoesNotExist)` is now caught before the generic handler:
+
+| View | Result for a valid-looking id that does not exist |
+|------|----------------------------------------------------|
+| summary | `messages.error` with the exception message and `HttpResponse(str(e), status=404)` (instead of "Error loading merge summary" and a 500) |
+| merge | `messages.error` with the exception message and the tab reload (instead of "Error merging duplicates") |
+
+Any other exception still goes to the generic handlers as before.
+
+**Record choice bounds.** The index for the master record (`master_record_select`, `record_<n>`) and for each field (`row_user_select*`) is used only when `0 <= index < selected_objects.count()`. The master index defaults to 1 (a non-numeric `record_<n>` also gives 1); an out-of-range or negative master index now uses the first selected record (`selected_objects[0]`) instead of failing on a negative list index. A per-field choice outside the range is not applied: the summary leaves that field out of its rows, and the merge does not copy a value for it. This applies to both views.
+
+**Escaping in `_reload_tab(request, object_id, content_type_id)`.** The reload response is `<div hx-get="<url>" hx-trigger="load" hx-target="#inner-tab-potential-duplicates-content" hx-swap="innerHTML"></div>`. The URL is now built as
+
+```python
+query = urlencode({"object_id": object_id or "", "content_type_id": content_type_id or ""})
+url = escape(f"{reverse('duplicates:potential_duplicates_tab')}?{query}")
+```
+
+so the ids are percent-encoded for the query string and the whole URL is HTML-escaped for the attribute; a crafted id such as `1"><script>` can no longer break out of it. Note `_reload_tab` is also used on the invalid-id path, so it receives the raw (possibly invalid) values and must be safe with them.
+
+The permission check from above (`lacks_merge_access`, `NO_MERGE_PERMISSION_MESSAGE`) is unchanged. `forms.py` only had a docstring wording change this week.
+
+---
+
 ## Typical flows
 
 1. Admin defines a **matching rule** for Lead email + phone.

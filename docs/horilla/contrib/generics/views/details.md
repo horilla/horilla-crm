@@ -4,7 +4,7 @@
 
 This module provides:
 
-1. **`HorillaDetailView`** — Full-page (and split-panel) **object detail** with header/body fields, **pipeline** (choices or FK stages), **badges**, **breadcrumbs**, **prev/next** from list session, **field permissions**, **`DetailFieldVisibility`**, and **HTMX pipeline updates**.
+1. **`HorillaDetailView`** — Full-page (and split-panel) **object detail** with header/body fields, **pipeline** (choices or FK stages), **badges**, **breadcrumbs**, **prev/next** from list session, **field permissions**, **`DetailFieldVisibility`** (split panel: **`SplitViewFieldVisibility`**), and **HTMX pipeline updates**.
 2. **`HorillaModalDetailView`** — **Modal-style** detail (`single_detail_view.html`) with **session-backed ID lists** for **previous/next** navigation within a filtered set.
 
 ### Extension resolution (`_inherit_detail`)
@@ -424,3 +424,10 @@ Template loops `detail_fields` and uses **`{% display_field_value obj field %}`*
 |-------|-------------|
 | `HorillaDetailView` | Standard **record detail** with pipeline, breadcrumbs, list navigation, permissions, and optional **split** fragment. |
 | `HorillaModalDetailView` | **Modal** detail with **session-based** prev/next over a list of IDs. |
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `get_split_field_visibility()` returns the user's `SplitViewFieldVisibility` row (the module constant `SPLIT_VISIBILITY_URL_NAME` and the `DetailFieldVisibility` rows with `url_name="split_view"` are gone). See [helpers/field_selector.md](helpers/field_selector.md).

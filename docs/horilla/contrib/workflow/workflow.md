@@ -135,6 +135,55 @@ Conditions, actions, time triggers and scheduled executions are `@permission_exe
 
 ---
 
+## Rule page: what each action does (changed in v1.20.0, commit `a33ae356c`)
+
+`WorkflowRuleDetailView` (`views/core.py`, URL name `workflow:workflow_rule_detail_view`) used to list each action by its type only ("Send Email", "Assign Task") and each time trigger by its delay; the template, recipients, task or field value were visible only in the edit form. Every action now shows small **label / value chips** under its title.
+
+`WorkflowRuleDetailView._enrich_actions(actions_qs, model_cls=None, time_trigger=False)` is a classmethod called from `get_context_data` for `actions` and `time_trigger_actions` (the latter with `time_trigger=True`). It sets `action.detail_rows`, a list of `{"label", "value"}` dicts; empty values are skipped. Ids stored in `action_config` are collected first and fetched **once per table** (mail templates through `HorillaMailTemplate.all_objects`, notification templates through `NotificationTemplate.all_objects`, users through `User`), so a rule with many actions does not query per action.
+
+| Action | Chips (label: source) |
+|--------|-----------------------|
+| `update_field` | **Field**: verbose name of `config.field`; **Value**: `_update_value_label` — the choice label, or the related record's `str()` for a many-to-one field, otherwise the stored value |
+| `assign_task` | **Task Title**; **Due**: `"<due_in_days> day(s) after <basis>"` (default 1 day, default basis `rule_trigger_date`; basis labels Rule Trigger Date, Record Submission Date, Record Update Date, or a field's verbose name), e.g. "2 day(s) after Rule Trigger Date"; **Priority** and **Status** (labels from `Activity.TASK_PRIORITY_CHOICES` / `STATUS_CHOICES`, else a humanized value); **Description** |
+| `email`, `notification`, or a registered delivery channel | **Template** (title, or the raw id when not found); **To**; **Also Send To** (email and channels, from `also_send_to`) or **Also Notify** (notification, from `also_notify_to`); **Custom Message** for a notification |
+| any time trigger | an extra first chip **Runs**: `"<delay> <unit> <direction> <trigger field>"`, e.g. "3 Days After Rule Trigger Date" (trigger field `rule_trigger_date` shows as Rule Trigger Date, else the field's verbose name). The repeat setting still shows under the title |
+
+Helpers:
+
+- `_recipient_label(path, model_cls)`: `instance.owner.email` is shown by the verbose names of the fields along the path ("Owner Email"); `self` is shown as "Self (User who triggered)"; a path that cannot be followed falls back to its words, title-cased.
+- `_update_value_label(model_cls, field_name, value)`: see above; returns the value unchanged on any lookup failure.
+- `_template_kind(action_type)`: which template model `template_id` points to — mail for `email`, notification for `notification`, otherwise the channel's `get_channel_template_kind(get_action_channel(action_type))`, so registered channels are covered too.
+
+Template: the action rows moved into one partial, `templates/partials/workflow_action_row.html`, used for both actions and time triggers (it needs `action`, `is_time_trigger`, `can_change`, `can_delete`). It has an icon per action type (time trigger, email, notification, update field, assign task, other), the chips (each with a `title="label: value"` tooltip and a truncated value), and Edit / Delete buttons shown only to users who may change or delete (the time trigger variants use `workflow_time_trigger_edit_view` / `workflow_time_trigger_delete_view`, actions use `workflow_action_edit_view` / `workflow_action_delete_view`). This removed the two duplicated copies of the markup from `workflow_rule_detail_view.html`.
+
+Tests: `RulePageActionDetailTests` in `horilla/contrib/workflow/tests.py` checks the assign-task chips (title, "2 day(s) after Rule Trigger Date", High, Not Started), a notification's recipient ("Self (User who triggered)") and message, and a time trigger's "3 Days After Rule Trigger Date".
+
+---
+
+## Malformed rule ids (changed in v1.20.0, commit `4ee1af32d`)
+
+The action and time-trigger views took a rule id from the request (the posted `rule` field, or `rule_pk` from the URL or query string) and looked it up with `WorkflowRule.objects.filter(pk=...)`. A non-numeric value raised `ValueError` inside the lookup and ended in a 500, although the save views already answer "Workflow rule not found." when no rule is found.
+
+`views/fragments.py` now has `_get_workflow_rule(rule_pk)`:
+
+```python
+rule_pk = str(rule_pk or "")
+if not (rule_pk.isascii() and rule_pk.isdigit() and int(rule_pk) <= 2**63 - 1):
+    return None
+return WorkflowRule.objects.filter(pk=rule_pk).select_related("model").first()
+```
+
+Anything that is not a plain ASCII integer that fits the id column (letters, signs, spaces, non-ASCII digits, numbers above 2^63-1, empty) is "no such rule" and never reaches the database. It is used by:
+
+| View | Effect of a malformed id |
+|------|--------------------------|
+| `WorkflowActionSaveView._get_rule` (GET and POST) | GET: error message "Workflow rule not found." and a script that closes the modal and reloads; POST: the same message and a script that closes the modal and shows messages |
+| `WorkflowTimeTriggerSaveView._get_rule` | GET: HTTP 404 with the text "Workflow rule not found."; POST: error message "Workflow rule not found." with a close-and-show-messages script |
+| `WorkflowActionFieldsView` (`workflow_action_fields_view`, `rule_pk` in the query string) | treated as no rule; the fragment renders without model-specific fields |
+| `WorkflowActionValueWidgetView` (`workflow_action_value_widget_view`) | treated as no rule (no model class is resolved) |
+
+---
+
 ## Conditions on fields that aren't model columns
 
 `evaluate_workflow_condition` calls `evaluate_extension_condition` first (see [condition_fields.md](../generics/forms/condition_fields.md#conditionfieldprovider-extension-seam)); when an extension owns the field its value is compared as text with the workflow's `_compare_string_operator`, otherwise the model field is read as before. The condition field dropdown comes from the generic condition builders, which include extension fields. Rule detail pages show those values with `get_condition_value_display`.

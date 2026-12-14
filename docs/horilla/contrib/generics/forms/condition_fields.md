@@ -336,7 +336,7 @@ Per-field validation for condition forms (when condition model exists):
 - validates `ChoiceField` values against current valid choices list
 - adds form errors for invalid choices instead of raising
 - adds a form error when a row has a field but no operator ("Operator is required when a field is selected.") and the reverse, a row with an operator or value but no field ("Field is required when an operator or value is given."); a fully empty row is still ignored
-- requires a value when field and operator are set, except for value-less operators (`isnull`, `isnotnull`, `is_empty`, `is_not_empty`, `today`, `yesterday`, `this_week`, `this_month`, `this_year`, `this_fiscal_period`, `this_fiscal_quarter`, `this_fiscal_year`)
+- requires a value when field and operator are set, except for value-less operators (`isnull`, `isnotnull`, `is_empty`, `is_not_empty`, `today`, `yesterday`, `this_week`, `this_month`, `this_year`, `this_fiscal_period`, `this_fiscal_quarter`, `this_fiscal_year`). For `between`, the single `value_<id>` is usually empty because the widget posts `value_start_<id>` and `value_end_<id>`, so a `between` row with no `value_<id>` takes `value_start_<id>` or, failing that, `value_end_<id>` as its value (row 0 reads `value_start_0` / `value_end_0`). Before v1.20.0 the Between operator always showed "Value is required when a field and operator are selected" even with both dates filled; now the message appears only when both ends are empty.
 
 This protects against stale/tampered select values.
 
@@ -397,3 +397,11 @@ def clean(self):
 ## Summary
 
 `condition_fields.py` is the dynamic condition-row engine for Horilla forms. It provides end-to-end helpers for condition field generation, HTMX interaction, model-aware choice loading, submission parsing, and validation, enabling flexible rule-builder UIs with minimal repetitive form code. Its [condition-field extension registry](#condition-field-extension-registry) is also how optional apps (e.g. `custom_fields`) plug synthetic, non-column fields into that same rule-builder machinery without generics/core ever importing them by name.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `clean_condition_fields` accepts the Between start or end value as the row's value.
+- Condition rows are kept intact when the single form returns an error or is reloaded: see [single_form_builder.md](../views/toolkit/single_form_builder.md#keeping-condition-rows-on-errors-and-reloads).

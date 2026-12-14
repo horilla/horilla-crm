@@ -35,18 +35,19 @@ So symbols from those modules become available under `horilla_generics.views.hel
 
 ### Condition and filter builders
 
-- dynamic condition-row widgets
+- dynamic condition-row widgets (including `append_condition_row_reset`)
 - saved filter list helpers (save/delete/pin style flows)
 
 ### Detail-field customization
 
-- detail field selector/save/reset views for per-user detail layout
+- detail field selector view for per-user detail layout (`DetailFieldSelectorView`, which also serves save and reset; `SaveDetailFieldsView` and `ResetDetailFieldsView` were removed)
+- the shared `FieldSelectorView` family: `DetailFieldSelectorView`, `SplitColumnSelectorView`, `KanbanCardFieldSelectorView` (see [field_selector.md](field_selector.md))
 - inline field edit/cancel/update helper endpoints
 
 ### List/grid presentation helpers
 
-- list column selector and reset helpers
-- kanban/group-by settings + load-more helper views
+- list column selector (`ListColumnSelectFormView`, also the reset route; `ResetColumnToDefaultView` was removed)
+- kanban/group-by settings, `GroupByPreferenceSaveView` and load-more helper views
 - timeline settings persistence helpers
 
 ### Async field data helpers
@@ -96,3 +97,10 @@ The package index keeps imports shorter and centralizes the helper public surfac
 ## Summary
 
 `horilla_generics/views/helpers/__init__.py` is a helper-API aggregator: it bundles condition/detail/list/timeline/select2 helper endpoints into one import surface used by `horilla_generics` URL wiring.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Exports added: `KanbanCardFieldSelectorView`, `GroupByPreferenceSaveView`, `append_condition_row_reset`. Exports removed: `ResetDetailFieldsView`, `SaveDetailFieldsView`, `ResetColumnToDefaultView`.

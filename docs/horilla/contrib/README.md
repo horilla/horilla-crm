@@ -2,6 +2,25 @@
 
 This tree mirrors **`horilla/contrib/`** Django apps. Each subfolder holds documentation for that app.
 
+## Recent updates (7–14 Dec 2026, v1.20.0)
+
+Changes to the core, menu, registry, utils and settings docs this week. Other apps document their own changes on their own pages.
+
+| Topic | Doc |
+|-------|-----|
+| Scheduled exports moved from core to the mail app: `mail:schedule_*` URLs, `mail.*exportschedule` permissions, a mail server per schedule, migrations `mail.0011`-`0014` and `core.0019` | [core/core_app.md](core/core_app.md#scheduled-export-moved-to-the-mail-app) · [../registry/asset_registry.md](../registry/asset_registry.md#the-export-page-slots-v1200) · [../extension/view/inherit.md](../extension/view/inherit.md) |
+| Schedule modal opens with POST; export writes a related record by its name; display-method columns export through `EXPORT_COLUMN_ALIASES` | [core/core_app.md](core/core_app.md#export-cell-values-viewsexport_datapy) |
+| Import: dates, times and numbers read like the create form, time zone of the file, Match by (name, ID or a listed field), `change` permission for update imports, active-company boundary, mapped-field whitelist, file size and row limits | [core/core_app.md](core/core_app.md#import-wizard-viewsimport_data) · [settings/base.md](../settings/base.md) · [utils/text.md](../utils/text.md) |
+| Settings is a sidebar item below My Jobs (no header or floating button) | [menu/main_section_menu.md](../menu/main_section_menu.md#settings-item-v1200) · [menu/floating_menu.md](../menu/floating_menu.md) · [menu/header_menu.md](../menu/header_menu.md) |
+| HTMX-only views answer a direct visit with the 405 page; note detail needs login | [core/core_app.md](core/core_app.md#htmx-only-views-and-the-405-page) · [utils/decorators.md](../utils/decorators.md) |
+| Recycle bin bulk restore and delete, and assign permissions, no longer fail on malformed ids | [core/core_app.md](core/core_app.md#recycle-bin-bulk-actions-viewsrecycle_binpy) |
+| Custom permissions are created once per app on `post_migrate` (public PR 124) | [core/core_app.md](core/core_app.md#custom-permissions-on-migrate-signalspy) |
+| Per-user view preference models and migrations `core.0017` / `0018` | [core/models.md](core/models.md#per-user-view-preference-models) |
+| `FIELD_ICONS`, `show_subtitle`, `show_avatar` on kanban and card views | [core/core_app.md](core/core_app.md#field-icons-and-kanban-cards) · [core/user_model.md](core/user_model.md) |
+| "Not Equals" operator | [core/core_app.md](core/core_app.md#not-equals-operator-filters-and-rules) |
+| Tests live in each app's `tests/` package; rules for ids, HTMX-only views and model attributes | [../../coding_rule.md](../../coding_rule.md) |
+| Persian (`fa`) translation catalogs (public PR 122) | [core/core_app.md](core/core_app.md#translations-persian-fa) |
+
 ## Recent updates (14–20 Nov 2026, v1.18.1)
 
 Platform version is **1.18.1** ([core/horilla.md](core/horilla.md)). Module versions stay on their own lines.
@@ -112,6 +131,7 @@ Also in this release: recycle bin **No expiry**; edit and delete dated exchange 
 | **field_management** (field requirements) | [field_management/field_requirements.md](field_management/field_requirements.md) |
 | **field_management** (form layouts) | [field_management/form_layouts.md](field_management/form_layouts.md) |
 | **generics** | [generics/generics_app.md](generics/generics_app.md) · [generics/views/views_init.md](generics/views/views_init.md) · … |
+| **holiday** (model lives in core) | [holiday/holiday.md](holiday/holiday.md) |
 | **keys** | [keys/keys.md](keys/keys.md) · [keys/default_shortcut_registration.md](keys/default_shortcut_registration.md) |
 | **mail** | [mail/mail.md](mail/mail.md) |
 | **mobile** (optional, off by default) | [mobile/mobile.md](mobile/mobile.md) |

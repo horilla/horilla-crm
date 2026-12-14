@@ -86,7 +86,7 @@ Same shape as `ZoomOAuthConfig` plus `tenant_id` (Azure AD tenant or `"common"`)
 
 ### Admin views (Settings → Integrations)
 
-**`MeetingIntegrationSettingsView`** — permission-gated (`meeting.change_meetingintegrationsetting`). GET renders the toggle + access panel. Enabled and disabled states use `{% status_badge %}`. POST handles two paths: `is_meeting_enabled=true/false` toggles the integration (disabling clears **all** OAuth credentials for every company user via `_clear_meeting_credentials()`); `access_type=all` immediately sets open access.
+**`MeetingIntegrationSettingsView`** — permission-gated (`meeting.change_meetingintegrationsetting`). GET renders the toggle + access panel. Enabled and disabled states use `{% status_badge %}`. Since v1.20.0 (commit `a6241a5ec`) the Google Meet "Enabled" and Microsoft Teams "Connected" pills in `meeting_user_settings.html` also use `{% status_badge _("Enabled") variant="success" icon="check" %}` instead of hand-written markup, like the Zoom one. POST handles two paths: `is_meeting_enabled=true/false` toggles the integration (disabling clears **all** OAuth credentials for every company user via `_clear_meeting_credentials()`); `access_type=all` immediately sets open access.
 
 **`MeetingAccessRolesView`** / **`MeetingAccessUsersView`** — both extend `HorillaSingleFormView`. On `form_valid`: update `access_type`, sync the M2M, find users losing access, and call `_clear_meeting_credentials()` on them. Return `<script>closeModal(); location.reload();</script>`.
 
@@ -152,6 +152,10 @@ Guest / connected email display prefers Graph `mail`, then `otherMails`, then UP
 5. **Google Meet:** User connects Google Calendar first (My Settings → Google Calendar). Then My Settings → Meeting → Google Meet → Enable creates a `UserMeetingConfig` row. Link generation uses a throwaway calendar event to obtain the `hangoutLink`.
 
 ---
+
+## Meeting join link partial (v1.20.0, commit `ca8933114`)
+
+Meeting links shown on records use `horilla/contrib/generics/templates/partials/meeting_join_link.html`. It now wraps the Join link and a **copy button** (title and aria-label "Copy meeting URL", `data-url="{{ meeting_url }}"`) in an inline flex span. The button copies the URL with `navigator.clipboard.writeText` in a secure context, otherwise through a temporary textarea and `document.execCommand('copy')`, and shows "Copied" for 1.5 seconds. The Join link icon is 16px (`w-4 h-4`) and the text no longer forces `text-xs`.
 
 ## Related documentation
 

@@ -54,3 +54,31 @@ No `warning_check` is registered for the Contact action (unlike the Lead action'
 
 - **Two people sharing an inbox address**: `find_duplicate_contact` matching on email alone means a shared mailbox (e.g. `support@company.com` used by multiple people) will be treated as the same Contact across different senders' names. Not handled specially — flagged as a known limitation of email-based dedup, not a bug.
 - **CC-recipient contacts**: not processed; see [Mail to Lead / Contact](../leads/mail_to_lead.md#edge-cases--deliberately-out-of-scope).
+
+---
+
+## Contact model and app changes in v1.20.0 (week of 2026-12-07)
+
+These apply to the Contact model and app in general, not only to mail to contact.
+
+### Registration (`contacts/registration.py`) in full
+
+`Contact` is registered with `all=True` and the features `duplicate_models`, `approval_models`, `reviews_models`, `scoring`, `workflow_models`, `activity_related_models`, `field_requirements`, `custom_fields_models`, `form_layouts`, `custom_calendar_models`, `mobile`, `cadences_models`, plus `global_search` options (search fields `title`, `first_name`, `last_name`, `email`, `contact_number`, `secondary_contact_number`, `address_city`, owner first and last name). It also registers the cadence tab (`contact_cadences_tab`), `register_callable_model("contacts", "Contact", "contact_number")` and the **Add as Contact** inbox action described above.
+
+New in `01585e4c0`: `ContactAccountRelationship` is a report type (`report_choices`), with related fields `contact -> first_name, last_name, email` and `account -> name, industry, annual_revenue, account_type` ([crm_report_types.md](../crm_report_types.md)). `ContactsConfig` gained `report_files = ["report_data/reports.json"]`, which ships one default report, **Contacts by Source** (pie, `contacts.contact`, Contact Folder).
+
+### Kanban and card (`6cc13311a`, `88c0da0f8`, `edf5c3d1e`)
+
+- `Contact.FIELD_ICONS` declares an icon per field (21 fields: `get_account_name`, `email`, `contact_number`, `birth_date`, `contact_owner`, `title`, `first_name`, `last_name`, `secondary_contact_number`, `address_country`, `address_state`, `address_city`, `address_zip`, `parent_contact`, `contact_source`, `description`, `assistant`, `assistant_contact_number`, `languages`, `is_primary`, `contact_score`).
+- Two new methods: `get_full_name()` (= `str(self)`) and `get_account_name()` (name of the first linked account through `account_relationships`, else `""`). They are the first two kanban columns: `("Name", "get_full_name")` and `("Account", "get_account_name")`.
+- `ContactKanbanView` (grouped by `contact_source`) shows the name as the title, then account, email and phone; `ContactCardView` (`contact-card`) keeps `first_name`, `title`, `email`, `contact_number`, `birth_date`. Both set `show_subtitle = False`.
+- Details: [kanban_card_fields.md](../kanban_card_fields.md).
+
+### Import and demo data
+
+- `Contact.IMPORT_MATCH_FIELDS = ("email")` for **Match by** in imports whose foreign key column points at a contact. It is a plain string, not a tuple, so as written it is probably ignored (see [lead stages: import match fields](../leads/lead_stages.md#import-match-fields)).
+- Demo data links 1,715 of the 2,000 demo contacts to the account named in their description ([demo_data.md](../demo_data.md)). `get_account_name` showed an en dash for every contact on a fresh demo database before this.
+
+### Tests
+
+Contact tests moved into `horilla_crm/contacts/tests/` ([tests.md](../tests.md)): `tests.py` has `ContactOnThePhoneTests`, `ContactStateLabelTests`, `ContactBirthDateAndScoreTests` and `ContactEditDetailsValidationTests`; `test_tour.py` the tour tests.

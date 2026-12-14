@@ -53,17 +53,29 @@ Apps that contribute **Get started** steps add `"onboarding"` to their own `auto
 - **`component_type`** — `chart` | `table_data` | `kpi`.
 - **`reports`** optional FK to **`Report`** — when set, chart/table can reuse saved report definition.
 - **`module`** — `HorillaContentType` limited by **`dashboard_component_models`** for ad-hoc components not tied to a `Report`.
-- Metric and grouping fields (`metric_type`, `grouping_field`, `y_axis_metric_type`, `columns`, …).
+- Metric and grouping fields (`metric_type`, `grouping_field`, `secondary_grouping`, `y_axis_metric_type`, `columns`, …).
+- **`chart_type`** — `CHART_TYPES` now also holds the four target charts `gauge`, `clustered_column`, `multi_line` and `stacked_target` (see [target_charts.md](target_charts.md)).
+- **`grouping_field`** is more than a field name: on a chart it can be `<date field>:<week|month|quarter|year>` or `<number field>:range`, and a table stores its default order in it as `<field>:<asc|desc>` (see [conditions_and_groupings.md](conditions_and_groupings.md)).
+- **`row_limit`** — `PositiveIntegerField`, `MinValueValidator(1)`, optional. On a table it keeps the first N rows of the current order; on a chart ("Top N") it keeps the N groups with the highest value, biggest first.
+- **`divide_by`** — `ForeignKey("self", SET_NULL, null, related_name="divisor_of")`. For column, bar, line and area charts: each group's value is divided by the same group's value in another chart of the same dashboard.
+- **`target_metric`** — `CharField(100)`, optional, labelled "Target Field". A metric key such as `sum__budget_cost`; the target of a target chart is that aggregate over the same (condition-filtered) records.
 - **`component_owner`** + **`OWNER_FIELDS`**.
 - Marked `@permission_exempt_model`: a component has no add/change/delete permissions of its own and follows the permissions of its dashboard (see [Permissions](#permissions)).
 
 ### `ComponentCriteria`
 
-- Child rows describing AND/OR filter lines for a component (linked FK from `DashboardComponent`).
+- Child rows describing the filter lines of a component (FK `component`, `related_name="conditions"`), read in `("sequence", "pk")` order.
+- **`operator`** — choices are `OPERATOR_CHOICES` plus `RELATIVE_DATE_OPERATOR_CHOICES` (Today, Yesterday, This Week/Month/Year, three fiscal periods, and the date windows Next 7 Days, Next 30 Days, Last 7 Days, Last 30 Days, Last 6 Months, In the Past, Up to Next 7 Days).
+- **`logical_operator`** — `and` (default) or `or`, `max_length=3`: how this row joins the ones before it, left to right; the first row's value is ignored.
+- **`value`** may hold the Current User marker `__me__` for a user field. See [conditions_and_groupings.md](conditions_and_groupings.md).
 
 ### `DefaultHomeLayoutOrder`
 
-- Plain `models.Model` (not `HorillaCoreModel`) for ordering keys on default home (see model fields).
+- Plain `models.Model` (not `HorillaCoreModel`) for ordering keys on default home (see model fields). Fields: `user`, `dashboard` (null for the default home), `scope` (`admin`, `manager` or `my`; empty for a custom dashboard) and `order` (JSON). One row per `(user, dashboard, scope)`, and one per `(user, scope)` when `dashboard` is null.
+
+### `DefaultHomeScopePreference`
+
+- Plain `models.Model`: `user` (`OneToOneField`) and `scope`, the home dashboard the user last switched to (`resolve_dashboard_scope` in `scopes.py`).
 
 ### `OnboardingState`
 
@@ -90,9 +102,24 @@ Apps that contribute **Get started** steps add `"onboarding"` to their own `auto
 - **Conditions**: `ComponentCriteria` via `condition_fields` on the view
 - Changing **component type** to table loads that module's table columns into the form
 
-Required fields: the form marks `module` required, `grouping_field` for a chart, `secondary_grouping` for the chart types in `TWO_GROUP_CHART_TYPES` (stacked vertical/horizontal, radar, heatmap, sankey) and `columns` for a table (`_require_fields_for_component_type()`, which runs last and skips hidden fields). `clean()` adds "At least one condition is required." when no complete condition row is given; condition errors are kept in `condition_errors` and shown beside the rows, the rest in `other_non_field_errors`, and `error_summary_count` counts failing fields plus the conditions. KPIs need neither a grouping nor columns. The template sets `novalidate`, marks required labels with an asterisk and lists the errors as links to each field.
+Required fields: the form marks `module` required, `grouping_field` for a chart, `secondary_grouping` for the chart types in `TWO_GROUP_CHART_TYPES` (stacked vertical/horizontal, radar, heatmap, sankey) and `columns` for a table (`_require_fields_for_component_type()`, which runs last and skips hidden fields). **Conditions are optional**: with none, the component counts every record the user can see (the old "At least one condition is required." message is gone). Condition errors are kept in `condition_errors` and shown beside the rows, the rest in `other_non_field_errors`, and `error_summary_count` counts failing fields plus the conditions. KPIs need neither a grouping nor columns.
 
-Table column choices go through `filter_company_column()` (`field_choice_helpers.py`), which drops the Company columns unless `show_all_companies` is on in the session, as the list views do; a Company column already saved or sent in `columns` stays selectable. `ColumnFieldChoicesView` uses the same helper.
+Field visibility by type (all in `__init__`; hidden fields are also cleared on GET):
+
+| Field | Shown for |
+|-------|-----------|
+| `chart_type`, `y_axis_metric_type` | chart |
+| `secondary_grouping` | `TWO_GROUP_CHART_TYPES` |
+| `target_metric` | `TARGET_CHART_TYPES` (`gauge`, `clustered_column`, `multi_line`, `stacked_target`) |
+| `divide_by` | `RATIO_CHART_TYPES` = `column`, `bar`, `line`, `area`; its queryset is the other chart components of the same dashboard, minus the component being edited |
+| `grouping_field` | chart (hidden for `gauge`: one dial, nothing to group by) and table (relabelled **Sort By**, choices from `get_sort_choices`) |
+| `row_limit` | chart (relabelled **Top N**) and table |
+| `columns` | table |
+| `icon`, `metric_type` | KPI |
+
+Extra validation: `clean()` calls `_accept_extra_condition_fields()` (extra condition fields such as `lead_status__probability` pass the generic "not one of the available fields" check), `_accept_date_windows()` (the generic "Value is required" error is dropped for rows whose operator is in `NO_VALUE_CONDITION_OPERATORS`, i.e. the date windows) and `_require_target()` (a target chart on a module without a target provider and with no Target Field fails with "Pick a target field: this module has no targets of its own"). The condition rows post to `dashboard:get_condition_value_widget` (`_use_dashboard_widget_view`). A module is offered to a user who has `view_` or `view_own_` permission **or** whose model registered `own_records` through [`register_table_extras`](table_extras.md) (`has_own_records`). The template sets `novalidate`, marks required labels with an asterisk and lists the errors as links to each field.
+
+Table column choices come from `get_column_choices(model)`: the groupable fields, the model's **number fields** (amount, revenue; charts still never group by plain numbers) and the extra columns a module registered with [`register_table_extras`](table_extras.md), plus `get_extra_choices(model, "detail")`. They go through `filter_company_column()` (`field_choice_helpers.py`), which drops the Company columns unless `show_all_companies` is on in the session, as the list views do; a Company column already saved or sent in `columns` stays selectable. `ColumnFieldChoicesView` uses the same helper.
 
 Core audit fields are auto-excluded via **`HORILLA_FORM_EXCLUDE`**; do not duplicate them in `Meta.exclude`.
 
@@ -101,6 +128,7 @@ Core audit fields are auto-excluded via **`HORILLA_FORM_EXCLUDE`**; do not dupli
 ## Views and templates
 
 - **Home** — one template, `home/home.html`, serves both the dynamic default home (`is_default_home=True`) and a dashboard used as home; `default_home.html` no longer exists. The shipped tiles come from each app's `dashboard.py` (`kpi_func`, charts, and tables on `DefaultDashboardGenerator.extra_models`): Open Deals and Won Deals (counts), Overdue Tasks, Meetings Today, New Leads, the stage funnel, won revenue by month, deals closing soon, open tasks, and tasks due this week. The date range control is the shared `components/date_range_filter.html`, with named presets (Created Today, Created Yesterday, Created This Week, Created This Month), a custom range, and All Time. Start Date and End Date use `id_date_from` and `id_date_to`. An empty chart on the home page still shows its title. "Set to Default" only shows for a layout that differs from the template default (KPIs by index, then two charts per table); saving an order equal to the default deletes the stored `DefaultHomeLayoutOrder`, and the save response returns `is_custom`.
+- **Home dashboards (scopes)** — the default home is built for one of three scopes (Admin, Manager, My); each registered component says where it appears. See [default_dashboard_generator.md](default_dashboard_generator.md#home-dashboards-scopes-and-where-a-component-appears). The Get started guide is only added to the context on the Admin scope (`views/home.py`).
 - **Get started guide** — included in the default home only (`home/onboarding.html`); see below.
 - **Home tiles** — `DefaultDashboardGenerator.get_queryset()` filters each model to the primary keys returned by `get_viewable_queryset(user, model)`, the rule the list views use: the view permission gives every record of the active company, the view-own permission gives the user's own records, those of users under them in the role hierarchy and records shared with them, and neither gives none. The tile numbers match the list the tile opens.
 - **Dashboard detail** — `dashboard_detail_view.html` uses the generic navbar (`dashboard_detail_nav_actions.html`). Other partials live under `templates/` / `templates/home/`.
@@ -117,13 +145,17 @@ Five focused views handle state mutations for dashboards.
 | `DashboardFavoriteToggleView` | `View` | POST (GET → 403) | Adds or removes the current user from `Dashboard.favourited_by` M2M (needs the same change permission as above) |
 | `DashboardCreateFormView` | `HorillaSingleFormView` | GET+POST | Create/update `Dashboard`. Initial `company` is `get_active_company()` |
 | `DashboardDeleteView` | `HorillaSingleDeleteView` | POST | Deletes dashboard and redirects |
-| `ResetDashboardLayoutOrderView` | `View` | POST | Clears `DefaultHomeLayoutOrder` rows for the current user, resetting home tile ordering |
+| `ResetDashboardLayoutOrderView` | `View` | POST | Deletes the current user's `DefaultHomeLayoutOrder` for that dashboard. Needs `change_dashboard` or `change_own_dashboard` (either, not both) |
 
 **Default toggle logic** — `DashboardDefaultToggleView` saves through `Dashboard.save()`, which already clears any other default, so only one default dashboard exists per user per company. It returns only that row's switch (`is_default_col()`) plus a script that clicks `#reloadMessagesButton` to show the messages; the other Default switches in the list clear in the browser.
 
 **Favorite toggle** — responds only to POST (returns HTTP 403 for GET). Checks M2M membership before deciding add vs. remove, and answers with an empty response; the star (`text-primary-600`) is switched in the browser after a successful request. `DashboardFolderFavoriteView` works the same way and needs `change_dashboardfolder`, or `change_own_dashboardfolder` with ownership.
 
-**Reload** — the create/delete/reset views still return a response containing `<script>$('#reloadButton').click();</script>` to refresh the list.
+**Reload** — the create/delete views still return a response containing `<script>$('#reloadButton').click();</script>` to refresh the list.
+
+**Reset layout and missing dashboards** — `ResetDashboardLayoutOrderView` queues the result with `messages.success` ("Dashboard layout reset to default order.") or `messages.error`, then returns `ScriptResponse(reload=True)`, so the message shows **after the page reloads** instead of being lost with the swapped fragment. A failure is logged (`logger.exception`) and answered with the plain "Could not reset the dashboard layout." text, not the raw exception. A dashboard that no longer exists (reset, default toggle, favourite toggle) answers with an error message ("%(model)s matching query does not exist." for reset, "This dashboard no longer exists." for the toggles) and a reload, not a 404. `DashboardFavoriteToggleView` also refuses a user who fails `user_can_change_dashboard` (message plus reload).
+
+**Active company** — the home page, its saved layout (`_get_default_home_layout`), `Dashboard.get_default_dashboard`, and the dashboards created from a report or chart view (`ReportToDashboardForm`, `ChartViewToDashboardForm`) use `get_active_company()` instead of `user.company`, so they follow the company the user switched to.
 
 ---
 
@@ -213,9 +245,56 @@ Rendering reads the same fields from the reports engine's virtual fields (see [r
 
 ---
 
+## Component conditions, groupings and extension points
+
+The component form and chart/table views were extended in v1.20.0; the details live in their own pages:
+
+| Topic | Page |
+|-------|------|
+| OR conditions, relative dates and date windows, Between, multi-value Equals, Current User, grouping by date period / number range / related field, Top N, Sort By, funnels, Divide By, list links | [conditions_and_groupings.md](conditions_and_groupings.md) |
+| Gauge, Clustered Column, Multi Line and Stacked Target charts, Target Field, `register_target_provider` | [target_charts.md](target_charts.md) |
+| `register_table_extras`: extra table columns, row actions, `own_records` | [table_extras.md](table_extras.md) |
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+| Commit | Change |
+|--------|--------|
+| `389990f8e` | `DefaultDashboardGenerator.list_url` and `filtered_list_url(..., any_of=)` so home cards and chart bars open the records they counted (My Dashboard adds an owner filter across all owner fields, joined by OR). Home page, layout, default-dashboard lookup and report/chart-view dashboards use `get_active_company`. KPIs, charts and tables are built through one `_collect`; a registration that raises is logged with its model and skipped, so one broken component no longer takes the page down. `always_chart` registration flag; charts are no longer cut to the first 8 registrations. `stage_ids` moved into `dashboard/utils.py`. The dashboard default and favourite toggles share `user_can_change_dashboard`. |
+| `0507d6268` | `ResetDashboardLayoutOrderView` queues its message and reloads (message shows after reload); a missing dashboard answers with a message, not a 404. |
+| `e7fdab2ff` | Each home component carries its own `scopes` (`TEAM_SCOPES`, `SHARED_SCOPES`); `DefaultDashboardGenerator.my_components` is removed. `build_grouped_chart(url_for=, scopes=)`, `build_table_context(scopes=)`. New My Win / Loss donut. |
+| `f314ab076` | Optional conditions with per-row AND/OR, relative dates, Between, multi-value Equals, related-field conditions; date and number groupings; `row_limit` (Top N / table limit) and Sort By; stage funnels; the four target charts and `register_target_provider`; `Review jobs`, `bookings` and `ForecastTarget` become `dashboard_component` models. `horilla_crm/funnel.py` moved to `dashboard/funnel.py`. New modules `field_choice_helpers.py` and `target_charts.py`. |
+| `e20ed0569` | `target_metric` (Target Field): any module can use the target charts. `Target` no longer needs a period; `metric_aggregate` split from `component_aggregate`. |
+| `4c5638903` | Date windows (`WINDOW_DATE_OPERATORS`), `DashboardFieldValueWidgetView` (`dashboard:get_condition_value_widget`), `divide_by` (Divide By) and `ratio_chart_data`; target charts with a Target Field name their series by field. Fix for dashboard tables past the first page and removal of the undefined `bindEventHandlers()` call in `dashboard_detail_view.js` (stated in the commit message; the JS is not documented further here). |
+| `870d19e34` | Current User condition value (`CURRENT_USER = "__me__"`), number columns in table components, `table_extras.py` (`register_table_extras`), approvals and review jobs register columns, row actions and own records. The operator select refetches its value box from the dashboard widget view for every field. |
+| `3cda0afaf` | Tests moved into the `horilla/contrib/dashboard/tests/` package (see below). |
+
+Migrations are gitignored in this repository: after pulling, run `python manage.py makemigrations dashboard` to pick up `row_limit`, `divide_by`, `target_metric`, `ComponentCriteria.logical_operator`, the new chart types and operators.
+
+---
+
+## Tests
+
+`horilla/contrib/dashboard/tests/` is a package (`__init__.py` says "Dashboard test package."):
+
+| File | Covers |
+|------|--------|
+| `tests.py` | Onboarding per company and builder rules, component description and required fields (a condition is **not** required), default-toggle hint, `HomeDashboardScopeTests` (scopes rule on all three dashboards, My links list the counted records, My Win / Loss, layout order, personal job cards) |
+| `test_conditions.py` | `ApplyConditionsLogicTests` (AND/OR joining, first row ignored, skipped rows), `SpecialConditionTests`, `ComponentFilterUrlTests`, `WindowDateOperatorTests` (the windows, Last 6 Months = this month plus five before, open-ended windows) |
+| `test_component_form.py` | `ComponentFormOrConditionsTests`, `StageFunnelTests`, `DateBucketTests`, `TargetChartTests` (Target Field on all four chart types, the missing-target message), plus the Current User, number-column, table-extras and Divide By tests |
+| `test_tour.py` | The dashboards guided tour |
+
+Run with `python manage.py test horilla.contrib.dashboard`.
+
+---
+
 ## Related documentation
 
 - Default dashboard generator (fallback when no default dashboard): [default_dashboard_generator.md](default_dashboard_generator.md)
+- Conditions and groupings: [conditions_and_groupings.md](conditions_and_groupings.md)
+- Target charts: [target_charts.md](target_charts.md)
+- Table extras: [table_extras.md](table_extras.md)
 - Onboarding steps registry (how apps add steps): [../../registry/onboarding.md](../../registry/onboarding.md)
 - Reports model: [../reports/reports.md](../reports/reports.md)
 - Generics chart view: [../generics/views/chart.md](../generics/views/chart.md)

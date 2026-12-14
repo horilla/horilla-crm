@@ -210,6 +210,29 @@ class Meta:
 
 ---
 
+### 🔗 12. Import matching and card icons (v1.20.0)
+
+Two class attributes of `HorillaUser` (`horilla/contrib/core/models/user.py`) are read by generic features:
+
+```python
+class HorillaUser(AbstractUser):
+    # Besides the name and ID, a data import can find a user by these
+    IMPORT_MATCH_FIELDS = ("username", "email")
+
+    # Icons shown beside values on kanban and card views
+    FIELD_ICONS = {"role": "fa-user-shield", "email": "fa-envelope",
+                   "contact_number": "fa-phone", "city": "fa-location-dot", ...}
+```
+
+| Attribute | Effect |
+|-----------|--------|
+| `IMPORT_MATCH_FIELDS` | In the import wizard, a column that points at a user (Owner, Assigned To, ...) gets a **Match by** choice: Name (default), ID, Username, Email. The related model is asked with `match_by_options(related_model)`; an option is dropped when it only repeats `str(user)` for a sample of users. A name shared by two users is an error that tells the importer to match by ID or another unique value. See [core app: Import wizard](core_app.md#match-by-for-foreign-key-columns-fk_matchingpy) |
+| `FIELD_ICONS` | Font Awesome icon per field (role, email, phone, city, last login, username, the name fields, staff and superuser flags, join date, profile, country, state, zip code, department, language, time zone, currency, the date, time and number formats, groups). `get_field_icon(HorillaUser, "email")` returns `"fa-envelope"`; a field with no entry returns `""` and the card shows its label instead |
+
+The user kanban (`UserKanbanView`) shows the full name (`get_full_name`) as the title, the role as the subtitle, and email, phone and city with their icons, with the profile photo or initials (`show_avatar = True`). A user exported through any foreign key column (Owner, Created By, Assigned To) is written as `str(user)`, the full name the list shows, no longer the username (`f0071cb81`).
+
+---
+
 ## ⚠️ Important Guidelines
 
 ### ❌ Never do this:

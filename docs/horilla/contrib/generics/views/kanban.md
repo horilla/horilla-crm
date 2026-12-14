@@ -7,7 +7,9 @@
 It provides:
 
 - grouping into columns by a selected field (Choice or ForeignKey),
-- per-user persisted group-by preference via `KanbanGroupBy` (`view_type="kanban"`),
+- per-user persisted group-by preference via `KanbanPreference.field_name`,
+- per-user choice of the fields shown on the cards (`KanbanPreference.card_fields`, one selection per kanban view class),
+- field icons on cards (`FIELD_ICONS` declared on the model),
 - drag/drop item move across columns with permission checks,
 - optional drag/drop column reorder (ForeignKey groups with related `order` field),
 - column-level pagination ("load more"),
@@ -31,7 +33,12 @@ It provides:
 | `MAX_EMPTY_COLUMNS_RELATED` | `100` | Above this many related records, a foreign-key grouping lists only the records that have cards (unless the field is in `group_expand_fields`). |
 | `filterset_module` | `filters` | Filter module convention used by list base class. |
 | `kanban_attrs` | `None` | Per-card HTMX attrs (often includes `{get_detail_url}` patterns). |
-| `height_kanban` | `None` | Optional board height class/style passed to template. |
+| `height_kanban` | `None` | Optional board height class/style passed to template. The special value `"fit"` makes each column fill the window from its top edge down (see [Fitted height](#fitted-height-height_kanban--fit)). |
+| `show_subtitle` | `True` | `False` for cards with no subtitle: only the title is shown and the icon rows start at the 2nd column. |
+| `show_avatar` | `False` | `True` shows the profile photo (`item.profile`) or the initials of the title on each card (the user kanban). |
+| `list_column_visibility` | `False` | Kanban cards no longer read the per-user saved **list** columns; they use the view's own `columns` (or the user's saved card fields). A change to a view's default columns reaches everyone. |
+| `exclude_kanban_fields` / `include_kanban_fields` | `""` / `None` | Limit the fields offered by "Kanban Group By". |
+| `exclude_kanban_card_fields` (optional) | not set | Names hidden from the "Kanban Card Fields" picker (read with `getattr`; no view in the repository sets it). `exclude_columns` also hides fields there. |
 | `kanban_order_by` | `-updated_at` | Item order inside each column; falls back to `-id` if model has no `updated_at`. |
 
 ### View registry
@@ -132,22 +139,43 @@ Returns 400 for invalid shape or unsupported field type, 500 for server errors.
 
 ## Group-by field selection
 
-Same pattern as group-by view, but scoped to kanban settings (`view_type="kanban"`):
+Same pattern as group-by view, but scoped to kanban settings:
 
 - `_get_kanban_exclude_include_fields()`
-- `_get_allowed_group_by_fields()`
+- `_get_allowed_group_by_fields()` (uses `KanbanPreference.get_model_groupby_fields`, from `GroupByFieldsMixin`)
 - `_is_field_visible_for_group_by()`
 - `get_group_by_field()`
 
 Priority:
 
-1. saved `KanbanGroupBy` value for current user/model/app with `view_type="kanban"`;
+1. saved `KanbanPreference.field_name` for current user/model/app (a blank value, as left by the card field picker, counts as nothing saved);
 2. class fallback `group_by_field`;
 3. first allowed visible field.
 
 Never returns a hidden field.
 
-Result is cached on the request instance as **`_group_by_field_cache`** so `get_context_data` / load-more do not re-query `KanbanGroupBy` repeatedly.
+Result is cached on the request instance as **`_group_by_field_cache`** so `get_context_data` / load-more do not re-query `KanbanPreference` repeatedly.
+
+The `view_type` column of the old `KanbanGroupBy` table is gone: the Group By page has its own `GroupByPreference` table (see [groupby.md](groupby.md)).
+
+---
+
+## Card fields (`_get_columns`, `_card_value`)
+
+Cards used to show the view's fixed `columns`. Now a user can pick them (**Kanban Card Fields** in the gear menu, `KanbanCardFieldSelectorView`, see [field_selector.md](helpers/field_selector.md#kanbancardfieldselectorview)).
+
+`HorillaKanbanView._get_columns()`:
+
+1. reads the user's `KanbanPreference` row for the model (`model_name=self.model.__name__`);
+2. takes `card_fields[self.__class__.__name__]`, a list of `[verbose_name, field_name]` pairs (the dict has one entry per kanban view class, so each tab of the Activities page has its own; a composed extension class is stored under its own name, `<Target>Extended`);
+3. when there is no usable selection, returns `super()._get_columns()` (the view's `columns`);
+4. otherwise drops fields the user may not see (`filter_hidden_fields`) and returns the rest in the saved order.
+
+`_card_value(value)` formats the text on a card: `None` -> `"–"`; otherwise `format_datetime_value(value, user=..., company=get_active_company(request))` (from `templatetags/horilla_tags/_shared.py`), so dates and times use the user's formats, falling back to `str(value)`.
+
+Both card builders (`get_context_data` and `load_more_items`) now add `"icon": get_field_icon(self.model, field_name)` and `"value": self._card_value(value)` to every entry of `item.display_columns`, and add `show_avatar` and `show_subtitle` to the context.
+
+The kanban picker allows at most 5 body fields after the header (and sub title). The first column is the title, the second the subtitle (unless `show_subtitle` is `False`), the rest are icon rows.
 
 ---
 
@@ -197,12 +225,12 @@ Subclasses (e.g. CRM leads) may read attributes on `related_obj` **without re-qu
 
 ### Card display fields
 
-`filtered_columns = self._get_columns()` (already field-permission filtered by list base).
+`filtered_columns = self._get_columns()` (the user's saved card fields for this view class, else the view's `columns`; field-permission filtered).
 
 For each card:
 
 - `item.can_drag` set by `can_user_modify_item`.
-- `item.display_columns` built excluding the current group field.
+- `item.display_columns` built excluding the current group field; each entry is `{"name", "label", "icon", "value"}`.
 - Supports:
   - direct field values,
   - `get_<field>_display()` for choice fields,
@@ -241,7 +269,7 @@ Routes in `horilla_generics/urls.py`:
 - `update-kanban-item/<app_label>/<model_name>/` -> `update_kanban_item`
 - `update-kanban-column-order/<app_label>/<model_name>/` -> `update_kanban_column_order`
 - `kanban-load-more/<app_label>/<model_name>/` -> helper view delegating to `load_more_items`
-- `create-kanban-group/` -> kanban/group-by settings form (`HorillaKanbanGroupByView`)
+- `create-kanban-group/` -> kanban/group-by settings form (`HorillaKanbanGroupByView`, menu name **Kanban Group By**)
 
 Templates:
 
@@ -249,6 +277,9 @@ Templates:
 - `partials/kanban_blocks.html`
 - `partials/kanban_items.html`
 - `kanban_settings_form.html`
+- `field_selector_modal.html` (the Kanban Card Fields picker)
+
+Other routes used by the board: `kanban-card-field-selector/` (`generics:kanban_card_field_selector`, card fields) and `group-by-preference/` (Group By page, not the kanban).
 
 ---
 
@@ -263,7 +294,8 @@ class LeadKanbanView(LoginRequiredMixin, HorillaKanbanView):
     search_url = reverse_lazy("leads:leads_list")
     main_url = reverse_lazy("leads:leads_view")
     group_by_field = "lead_status"
-    columns = ["title", "first_name", "email", "lead_source", "industry"]
+    show_subtitle = False
+    columns = ["title", "email", "contact_number", "annual_revenue"]
     actions = LeadListView.actions
 ```
 
@@ -288,9 +320,69 @@ See also [lead stages](../../../../horilla_crm/leads/lead_stages.md#kanban--deta
 
 The board never calls `Model._meta.get_field()` directly for the grouping field: `get_context_data`, `load_more_items`, `update_kanban_item` and `update_kanban_column_order` call `self.get_group_field(group_by)` (see [list.md](list.md#extension-hooks-for-fields-that-arent-model-columns)). A Choice-style field returned by an override gets the same column handling as a `choices` model field, and after a card move `item.save()` is followed by `persist_group_value(item, group_by)` so the new value can be stored outside the model table.
 
-`_get_allowed_group_by_fields()` is the place to add such a field to the settings dropdown, and the settings form (`KanbanGroupBy.save()` accepts only real fields) needs its own handling in the extension that supplies the field.
+`_get_allowed_group_by_fields()` is the place to add such a field to the settings dropdown, and the settings form (`GroupByFieldsMixin.save()` accepts only real fields) needs its own handling in the extension that supplies the field.
 
 `_inherit_kanban` cannot target the shared `HorillaKanbanView` base, so an extension that applies to every board registers one `KanbanExtension` per concrete kanban view (from a pre-compose hook, once all views are imported).
+
+---
+
+## Card layout
+
+`partials/kanban_items.html` (and `partials/card_view_cards.html` for the card view) draw each card:
+
+- **Title**: the first column, bold (`text-sm font-semibold text-gray-900`), a `card-open-title` link when `kanban_attrs` carry `hx-*` attributes.
+- **Subtitle**: the second column, small grey text, only when `show_subtitle` is true and the card has more than one column.
+- **Icon rows**: `item.display_columns|detail_columns:show_subtitle`. A column that has an `icon` shows it in a soft circle (`w-5 h-5 rounded-full bg-primary-300 text-primary-600`, glyph `text-[9px]`); a column without a declared icon keeps its `Label:` text. Rows truncate with ellipsis.
+- **Tooltips**: the title, subtitle and each row have `title="Label: value"` with the full value.
+- **Avatar** (`show_avatar`): a `w-8 h-8` circle with `item.profile.url` or the initials of the title.
+- **Compact**: card padding `px-3 py-2`, header `mb-2`, row spacing `mb-0.5`, title column `pe-6` when the card has actions so it does not run under the menu.
+
+Cards per module (title plus three rows):
+
+| Kanban | Title | Rows |
+|--------|-------|------|
+| Lead | title | email, phone, annual revenue |
+| Account | name | phone, industry, annual revenue |
+| Contact | full name (`get_full_name`) | account (`get_account_name`, first linked account), email, phone |
+| Campaign | campaign name | type, start date, expected revenue |
+| Opportunity | name | account, amount, close date |
+| Task | subject | related record, priority, due date |
+| Meeting | subject | related record, start date, host |
+| Call | subject | related record, call type, call duration |
+| Event | subject | related record, start date, location |
+| User | full name | email, phone, city (role is the subtitle; `show_avatar = True`) |
+
+The Lead, Account, Contact, Campaign, Opportunity and per-type activity kanbans (and the Lead, Account, Campaign and Opportunity card views) set `show_subtitle = False`, so their first column is the title and the next three columns are the icon rows.
+
+### Field icons (`FIELD_ICONS`)
+
+Each model with a kanban view declares an icon per field:
+
+```python
+class Account(...):
+    CURRENCY_FIELDS = ["annual_revenue"]
+    FIELD_ICONS = {"account_number": "fa-hashtag", "industry": "fa-industry"}   # name -> Font Awesome class
+```
+
+See [methods.md](../methods.md#get_field_icon). A field with no icon keeps its text label.
+
+### Open menu above the next card
+
+The three-dot menu is drawn inside the card and is taller than it, and a hovered card has its own stacking layer (`hover:-translate-y-1`), so the next card used to paint over the last action (Delete on the Leads board). The card wrapper is now `relative ... hover:z-20 focus-within:z-20` and `.card-item-menu` has `z-index: 50` with a white background (`static/assets/css/style.css`). The button sits at the card's top-right corner (`top: 0.375rem; right: 0.25rem`, mirrored in `rtl.css`), the dropdown is wider with larger text.
+
+### Column header
+
+`kanban_blocks.html` wraps the column header in `sticky top-0 z-10 bg-white` so cards scrolling under the header no longer show through the translucent `bg-surface`; the inner header keeps `bg-surface`.
+
+### Fitted height (`height_kanban = "fit"`)
+
+With `height_kanban = "fit"` the column gets the class `kanban-fit` instead of a height class, and `kanban_view.html` adds a script that sets each `.kanban-block.kanban-fit` height to `window.innerHeight - block top - 32` (minimum 250px) on load, on `resize` and after every `htmx:afterSettle` (bound once with `window.__kanbanFitBound`). The user kanban uses it.
+
+### Folding columns (`toggleKanbanFold`)
+
+Open columns share the free width of the board: `flex-1 basis-[250px] min-w-[250px] max-w-[450px]`, so they widen when a neighbour is folded (up to 450px, never under 250px). A folded column is a 56px strip. The fold styling is Tailwind classes on the column (`[&.kanban-folded]:...`) and its parts (`group-[.kanban-folded]/kanban:...` on header, title, count, button, icons and cards area); the plain class names `kanban-block`, `kanban-folded`, `kanban-fold-btn`, `kanban-fold-icon` stay because `global.js` toggles and finds them. The old fold block in `style.css` (with `!important` widths that would have defeated the animation) was removed. Both normal columns and link columns carry the same classes.
+
+`toggleKanbanFold(ev, btn)` measures every column before and after the toggle (FLIP) and animates each one from its old box to its new one for `KANBAN_FOLD_DURATION_MS = 500` ms with `ease`; the folded column also animates its width. The animation is skipped under `prefers-reduced-motion: reduce`. The folded keys are stored by `getKanbanFolded()`; a column that was folded in the saved state is folded straight away on load (`applyKanbanFold`).
 
 ---
 
@@ -298,5 +390,17 @@ The board never calls `Model._meta.get_field()` directly for the grouping field:
 
 - `kanban_order_by` accepts a string or tuple/list; useful for stable secondary ordering.
 - Item updates and column reordering do not rebuild the board; they return a message that is swapped into `#messages-container`.
-- Group-by preferences are shared infrastructure with GroupBy view but separated by `view_type` (`kanban` vs `group_by`).
+- Group-by preferences live in `KanbanPreference` (kanban) and `GroupByPreference` (Group By page), two tables sharing `GroupByFieldsMixin`.
 - Do **not** bake CRM fields like `stage_type` into `HorillaKanbanView`; attach **`related_obj`** and let product subclasses decide.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Users choose the fields on the cards (**Kanban Card Fields**, up to 5 body fields) and the choice is saved per kanban view class in `KanbanPreference.card_fields`.
+- `KanbanGroupBy` was renamed `KanbanPreference` (no `view_type`); the gear action "Kanban Settings" is now **Kanban Group By**.
+- Cards show a field icon from the model's `FIELD_ICONS`, a bold title and three detail rows; `show_subtitle`, `show_avatar` and `height_kanban = "fit"` added; kanban views no longer read the saved list columns.
+- Compact cards, opaque sticky column header, menu in the card corner, open menu above the next card.
+- Open columns use the width a folded column frees and the fold is animated (500 ms).
+- Dates and times on cards use the user's formats (`_card_value`).

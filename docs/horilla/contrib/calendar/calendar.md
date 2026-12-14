@@ -212,6 +212,21 @@ These optimizations target the calendar shell and its AJAX event request. Use
 `python manage.py check` and inspect both `/calendar/calendar-view/` and
 `/calendar/calendar-events/` when changing related-object loading.
 
+## Malformed request bodies (changed in v1.20.0, week of 2026-12-07)
+
+Both JSON endpoints read the body with `json.loads(request.body)`. They used to answer any parsing failure with a 500 from the catch-all handler. Commit `07f411c32` makes them answer a clear **400** `{"status": "error", "message": "Invalid request body"}`:
+
+| Endpoint (URL name) | View | 400 cases |
+|---------------------|------|-----------|
+| `calendar:mark_completed` (`mark-completed/`) | `MarkCompletedView.post` (`views/calendar_events.py`) | body is not valid JSON (for example form-encoded; `JSONDecodeError` and `UnicodeDecodeError` are `ValueError`s); JSON that is not an object (a list or a number); `event_id` or `status` of the wrong type or a number too large for the database (`ValueError`, `TypeError`, `OverflowError`) |
+| `calendar:save_calendar_preferences` (`calendar-save-preference/`) | `SaveCalendarPreferencesView.post` | not valid JSON; JSON that is not an object; values of the wrong type (`ValueError`, `TypeError`) |
+
+Unchanged behaviour of `MarkCompletedView`: missing `event_id` or `status` returns 400 "Missing event_id or status"; an unknown status returns 400 "Invalid status"; a missing activity returns 404 (message from `Activity.DoesNotExist`); no `can_change_activity` or no `readwrite` field permission on `status` returns 403; any other unexpected exception still returns 500 with the exception text.
+
+## Tests
+
+The calendar tests moved to the package `horilla/contrib/calendar/tests/` (`__init__.py`, `tests.py`, `test_tour.py`; commit `3cda0afaf`). Because they no longer sit next to the app code, `tests.py` uses absolute imports (`horilla.contrib.calendar.models` and so on) instead of relative ones such as `from .models`.
+
 ---
 
 ## Views package

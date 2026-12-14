@@ -6,7 +6,7 @@
 
 It includes forms/widgets for:
 
-- Kanban/GroupBy configuration
+- Kanban/GroupBy configuration (`KanbanGroupByForm`, `GroupByForm`)
 - Timeline span settings
 - List column selection
 - Saved filter list naming
@@ -22,6 +22,7 @@ This module holds forms and form fields. The widgets they use (`HorillaSelect`, 
 ## Form classes at a glance
 
 - `KanbanGroupByForm` (`ModelForm`)
+- `GroupByForm` (`KanbanGroupByForm` subclass, several ordered fields)
 - `TimelineSpanByForm` (`ModelForm`)
 - `ColumnSelectionForm` (`Form`)
 - `SaveFilterListForm` (`Form`)
@@ -39,35 +40,48 @@ Widgets (`PasswordInputWithEye`, `RowFieldWidget`, `CustomFileInput`, `CheckboxG
 
 ## `KanbanGroupByForm`
 
-Backs persisted group-by settings for kanban/group-by views.
+Backs the persisted group-by setting of the kanban board.
 
 Model:
 
-- `horilla_core.models.KanbanGroupBy`
+- `horilla.contrib.core.models.KanbanPreference` (renamed from `KanbanGroupBy`; the `view_type` column is gone)
 
 Fields:
 
 - `model_name` (hidden)
 - `app_label` (hidden)
-- `view_type` (hidden)
-- `field_name` (select, a `HorillaSelect`; see `widgets.md`), labelled "Field Name"
+- `view_type` (hidden, **not a model field**: a declared `CharField(required=False)` that the shared settings template posts back so the view knows which settings are edited; initial value from data, initial or `"kanban"`)
+- `field_name` (select, a `HorillaSelect`; see `widgets.md`), labelled "Field Name", now `required = True`
 
 ### Dynamic choice loading
 
 In `__init__`:
 
 - resolves model/app from posted data, initial values, or instance
-- builds available group fields via:
-  - `KanbanGroupBy(...).get_model_groupby_fields(...)`
+- builds available group fields via `self._meta.model(model_name=..., app_label=...).get_model_groupby_fields(...)` (so a subclass with another model uses that model's mixin)
 - respects `exclude_fields` / `include_fields` passed in kwargs
 - uses thread-local request user for permission-aware filtering.
 
 ### Validation
 
-`clean()` instantiates temp `KanbanGroupBy` and calls model `clean()`:
+`clean()` instantiates a temp instance of `self._meta.model` and calls model `clean()`:
 
 - adds error to `field_name` if invalid
-- ensures selected group-by field is legal for target model/view type.
+- ensures selected group-by field is legal for the target model.
+
+---
+
+## `GroupByForm`
+
+```python
+class GroupByForm(KanbanGroupByForm):
+    class Meta:
+        model = GroupByPreference
+        fields = ["model_name", "field_name", "app_label"]
+    field_name = forms.MultipleChoiceField(required=True, label=_("Group By"))
+```
+
+Form for the Group By list view's settings. One ordered multi-select: the first field is the main group, the rest nest under it. `clean_field_name` returns one comma separated string. A select's value order follows the option order, not the pick order, so the settings template posts the hidden `field_order` (comma separated names in pick order); the result is the names of `field_order` that are selected, in that order, followed by any other selected names, without duplicates. `GroupByFieldsMixin.clean()` then validates every comma separated name.
 
 ---
 
@@ -259,6 +273,25 @@ The Notes and Attachments tab builds the form with `inline=True`:
 - `file` is a hidden `FileInput`; when the entry already has a file, a hidden `remove_file` field is added
 - `clean()` stores `None` for a blank title; a blank title needs a note or a file, otherwise `description` gets "Write a note or attach a file to log it."
 
+### Uploaded file checks
+
+`clean_file()` (module-level helpers `ATTACHMENT_MAX_SIZE`, `ATTACHMENT_ALLOWED_EXTENSIONS`, `_content_matches_extension`) validates a new upload before it is stored:
+
+- **Size**: 25 MB (`25 * 1024 * 1024`) or less, else `ValidationError("File is too large. Maximum size is %(mb)s MB.", code="file_too_large")`.
+- **Extension** (lower case, from the file name): one of `pdf, doc, docx, xls, xlsx, ppt, pptx, txt, csv, zip, png, jpg, jpeg, gif, webp`, else "This file type is not allowed." (`file_type_not_allowed`).
+- **Content** must match the extension, else "The file content does not match its extension." (`file_content_mismatch`). The first 2048 bytes are read and the stream is rewound afterwards:
+
+| Extension | Rule |
+|-----------|------|
+| `pdf` | `%PDF-` appears in the first 2048 bytes |
+| `doc`, `xls`, `ppt` | starts with the OLE header `D0 CF 11 E0 A1 B1 1A E1` |
+| `zip` | `zipfile.is_zipfile()` |
+| `docx`, `xlsx`, `pptx` | a real zip containing `[Content_Types].xml` and an entry under `word/`, `xl/` or `ppt/` respectively |
+| `png`, `jpg`, `jpeg`, `gif`, `webp` | opens with Pillow, `verify()` passes, and the format is `PNG`, `JPEG`, `JPEG`, `GIF`, `WEBP` respectively |
+| `txt`, `csv` | no NUL byte in the first 2048 bytes |
+
+Only a new upload is checked: `False` (clear) and the stored `FieldFile` of an unchanged entry are not `UploadedFile` instances and are returned as they are.
+
 **Durable XSS control** is on the model: `HorillaAttachment.save()` runs `sanitize_plain_text(title)` and `sanitize_html(description)` — see [attachments.md](../views/attachments.md#xss-sanitization-on-save).
 
 ### Shared rich text widget (`forms/rich_text.py`)
@@ -269,7 +302,7 @@ The Notes and Attachments tab builds the form with `inline=True`:
 
 ## Thread-local request usage
 
-Some forms (`KanbanGroupByForm`, `TimelineSpanByForm`) use:
+Some forms (`KanbanGroupByForm`, `GroupByForm`, `TimelineSpanByForm`) use:
 
 - `horilla_utils.middlewares._thread_local`
 
@@ -281,9 +314,9 @@ to access current request/user in form init/validation for permission-aware choi
 
 Common consumers:
 
-- `views/helpers/kanban_groupby.py` -> `KanbanGroupByForm`
+- `views/helpers/kanban_groupby.py` -> `KanbanGroupByForm` / `GroupByForm`
 - `views/helpers/timeline_settings.py` -> `TimelineSpanByForm`
-- `views/helpers/list_column.py` -> `ColumnSelectionForm`
+- `ColumnSelectionForm` is no longer used by `views/helpers/list_column.py` (the list picker is now a `FieldSelectorView`); the Field Management custom-field extension still wraps it
 - `views/helpers/filter_list.py` -> `SaveFilterListForm`
 - history views/tabs -> `HorillaHistoryForm`
 - attachment views -> `HorillaAttachmentForm`
@@ -305,3 +338,10 @@ Common consumers:
 ## Summary
 
 `generics.py` is the form utility backbone for many Horilla generic view features. It combines configuration forms, selection/filter helpers, reusable widgets, and attachment/history utilities with runtime-aware initialization and validation tailored to dynamic HTMX-driven interfaces.
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `KanbanGroupByForm` now targets `KanbanPreference` and has no `view_type` model field; `GroupByForm` added; `field_name` required.
+- `HorillaAttachmentForm.clean_file` added (size, extension, content checks).

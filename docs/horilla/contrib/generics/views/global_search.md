@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`GlobalSearchView` is a **login-required** cross-model search UI. It:
+`GlobalSearchView` is a **login-required** cross-model search UI (HTMX only since v1.20.0: the search suggestions can no longer be opened as a plain page; the template `global_search.html` was adjusted with it). It:
 
 - reads **which models** participate from the **feature registry** (`global_search_models`);
 - builds **per-model search field lists** and **display columns** from the model's **`global_search` feature options** (falling back to the first five **CharField** / **TextField** fields);

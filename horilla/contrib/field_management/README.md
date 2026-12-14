@@ -48,7 +48,7 @@ fields that aren't model columns.
 | Filter Records panel | `FilterExtension` + mixin (`custom_fields_filter.py`, `custom_fields_mixin.py`) | filter composition |
 | Detail header / Details tab, inline edit, Edit Details | `DetailExtension`, `DetailSectionExtension`, `ViewExtension` (`custom_fields_detail.py`, `custom_fields_view.py`) | `ExtraFieldsProvider` |
 | Export (modal, writer) | `ViewExtension` (`custom_fields_view.py`) | `ExportView.get_available_models` / `export_model_data` |
-| Scheduled export (modal + emailed file) | `ViewExtension` on `ScheduleExportProvider` (`custom_fields_view.py`) | `get_extra_fields`, `export_model_data` |
+| Scheduled export (modal + emailed file) | `ViewExtension` on `ScheduleExportProvider` (now in the Mail app, `mail/export_schedule_provider.py`) (`custom_fields_view.py`) | `get_extra_fields`, `export_model_data` |
 | Import → Download Template | `ViewExtension` (`custom_fields_import.py`) | `get_model_fields` on the import views |
 | Quick filters | `ListExtension` (`custom_fields_quick_filter.py`) | `get_extra_quick_filter_fields`, `get_extra_quick_filter_choices`, `apply_extra_quick_filter` |
 | Kanban, Group By, Chart (Single Choice) | `ListExtension` + one `KanbanExtension` per kanban view (`custom_fields_group_by.py`) | `get_group_field`, `persist_group_value` |

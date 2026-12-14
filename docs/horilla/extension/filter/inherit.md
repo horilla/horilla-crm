@@ -205,6 +205,17 @@ class LeadFilterExtension(FilterExtension):
 
 ---
 
+## Operators and field types you get for free (v1.20.0)
+
+The operator dropdown of each filter row is built from `OPERATOR_CHOICES` on `HorillaFilterSet` (via `get_operators_for_field`), so a composed filterset inherits these without any hook:
+
+- **Not Equals** (`ne`) for number, float, decimal, date, datetime, boolean, choice, foreign key and other fields (text already had it). On choice and foreign key fields it excludes every picked value (`~Q(field__in=[...])`) and does nothing when nothing is picked.
+- **Many-to-many fields** are listed by `_get_model_fields()` (as `foreignkey` fields) and filter like a foreign key; the queryset is made `.distinct()` when one is used. `exclude_append` hides a many-to-many field from the dropdown the same way as any other field (the list skips names in `Meta.exclude`).
+
+Details and examples: [filters](../../contrib/generics/filters.md#ne-not-equals).
+
+---
+
 ## Declared filters and methods
 
 ```python
@@ -389,3 +400,10 @@ No edits to `horilla_crm/leads/filters.py` or `LeadListView.filterset_class`.
 - [spec.md](./spec.md) — technical specification
 - [../inherit.md](../inherit.md) — extension system index
 - [../list/inherit.md](../list/inherit.md) — list columns, bulk update, quick filters
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Composed filtersets inherit the "Not Equals" operator and many-to-many filtering from `HorillaFilterSet`. The extension package (`horilla/extension/filter/`) did not change.

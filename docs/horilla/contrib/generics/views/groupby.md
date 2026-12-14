@@ -6,7 +6,7 @@
 
 It extends `HorillaListView` and adds:
 
-- per-user group field preference via `KanbanGroupBy` (`view_type="group_by"`);
+- per-user group field preference via `GroupByPreference` (several ordered fields, saved from the page selectors);
 - permission-aware fallback when the preferred group field is hidden;
 - grouping for **choice fields** and **foreign keys**;
 - per-group pagination with "load more" AJAX rows;
@@ -51,7 +51,7 @@ This is used by `GroupByLoadMoreView` helper to instantiate the right group-by s
 
 ### 1) Allowed field list
 
-`_get_allowed_group_by_fields()` asks `KanbanGroupBy.get_model_groupby_fields(...)` using optional class attrs:
+`_get_allowed_group_by_fields()` asks `GroupByPreference.get_model_groupby_fields(...)` (from `GroupByFieldsMixin`) using optional class attrs:
 
 - `exclude_kanban_fields` (CSV string)
 - `include_kanban_fields` (list/iterable)
@@ -66,15 +66,18 @@ It returns only field names that can appear in settings for this view.
 
 So hidden fields are never used for grouping.
 
-### 3) Effective field (`get_group_by_field`)
+### 3) Effective fields (`get_group_by_fields`, `get_group_by_field`)
 
-Priority:
+`get_group_by_fields()` returns the **ordered list** of fields to nest rows by (first = main group, the rest nest under it). Priority:
 
-1. user preference from `KanbanGroupBy` (`view_type="group_by"`);
-2. class fallback `self.group_by_field`;
-3. first allowed+visible field.
+1. the `group_by` GET parameter (`group_by_param`, comma separated), cleaned: unknown, hidden and duplicate names are dropped rather than rejecting the list; with "all companies" on, `company` is moved to the front;
+2. the user's saved `GroupByPreference` (comma separated `field_name`), cleaned the same way and returned as the whole list (it used to be a single field read from `KanbanGroupBy` with `view_type="group_by"`);
+3. class fallback `self.group_by_field` (if allowed and visible);
+4. first allowed+visible field.
 
-If none are visible/allowed, returns `None` and the UI shows an error in context.
+`get_group_by_field()` returns the first of those (kept for callers that need one field). If none are visible/allowed, the list is empty and the UI shows an error in context.
+
+The page keeps the saved preference in step with its selectors: `context["group_by_save_url"]` is `reverse("generics:group_by_preference_save", kwargs={"app_label", "model_name"})` and `group_by_view.html` passes it, with the CSRF token, to `group_by_builder.js` (`?v=5`). Each change of the selectors posts the comma list to [`GroupByPreferenceSaveView`](helpers/kanban_groupby.md#4-groupbypreferencesaveview); the choice is no longer mirrored into the address bar, and the old "Group By Settings" gear action was removed. Because the saved list is read when the URL has no `group_by`, the next visit shows every saved level.
 
 ---
 
@@ -116,7 +119,8 @@ High-level behavior:
 | Key | Meaning |
 |-----|---------|
 | `grouped_items` | Ordered dict-like mapping for template sections. |
-| `group_by_field` | Field name currently used for grouping. |
+| `group_by_field` | Field name currently used for grouping (the first one when several are saved). |
+| `group_by_save_url` | POST URL that saves the selector choice as the user's preference. |
 | `group_by_label` | Field verbose name for header text. |
 | `queryset` | Base queryset for current request. |
 | `total_records_count` | Total row count before group page slicing. |
@@ -219,4 +223,13 @@ and the helper `GroupByLoadMoreView` resolves model + subclass from `_view_regis
 
 - Grouping is intentionally limited to **choice/FK** fields for predictable section labels.
 - Hidden field permissions are enforced for group-by selection, preventing accidental exposure via saved preferences.
-- This view shares "group-by preference" storage with Kanban infrastructure (`KanbanGroupBy`) but isolates it using `view_type="group_by"`.
+- Group By has its own table, `GroupByPreference`, separate from the kanban's `KanbanPreference` (they used to share one table split by `view_type`). Both inherit `GroupByFieldsMixin` for the list of groupable fields and the validation (see [field_selector.md](helpers/field_selector.md#models-that-store-a-selection)).
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Saved group by now lives in `GroupByPreference` and keeps **every** field in order (comma separated), instead of one `KanbanGroupBy` row with `view_type="group_by"`.
+- Changing the selectors on the page saves the list through `group-by-preference/`; nothing is kept in the address bar any more.
+- The "Group By Settings" gear action was removed from the Group By layout.
+- `chart.py` reads `GroupByPreference` too (see [chart.md](chart.md)).

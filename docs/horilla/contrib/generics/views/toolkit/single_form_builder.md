@@ -232,9 +232,21 @@ Used when condition field options depend on selected target model.
 
 ---
 
+## `_condition_source(view)`
+
+Returns the request data that carries condition rows:
+
+- `request.POST` on a POST (submit);
+- `request.GET` on a GET when the form is reloaded through HTMX with the whole form included (for example when the trigger changes) and at least one key looks like `<condition field>_<digits>`;
+- otherwise `None`.
+
+`get_submitted_condition_data`, `_build_submitted_value_widgets` and `build_condition_context` all call it, so POST errors and HTMX GET reloads are handled by the same code.
+
+---
+
 ## `get_submitted_condition_data(view)`
 
-Parses POST data into row-based structure keyed by row id.
+Parses the `_condition_source` data (POST, or an HTMX GET reload) into row-based structure keyed by row id.
 
 Input pattern expected:
 
@@ -242,7 +254,7 @@ Input pattern expected:
 
 Special handling:
 
-- for `value` field, supports multivalue input via `getlist` and joins with commas.
+- for `value` field, supports multivalue input via `getlist` and joins with commas (the source's `getlist`/`get`, so it works for GET reloads too).
 
 Output shape:
 
@@ -329,6 +341,18 @@ Adds:
 - `condition_row_count`
 - pre-rendered value widget HTML snippets (`value_widget_html_<row_id>`) for existing rows
 
+### Keeping condition rows on errors and reloads
+
+Before v1.20.0 the condition rows lost data in several cases: the Between operator showed "Value is required" with both dates filled, the value widget disappeared when the form came back with an error or the trigger was changed, and changing the module left the old operator and value next to an empty field. Now `build_condition_context` first calls `_build_submitted_value_widgets(view, context)`:
+
+1. It reads the rows from `_condition_source(view)`; with no source or no `submitted_condition_data` it does nothing (returns `False`).
+2. It resolves the module's model name (`form.model_name`, else the content type field, else the posted `model_name`, else `view.model`).
+3. **On an HTMX GET reload** (module or trigger changed) rows whose `field` is not one of the new module's fields are removed: row `"0"` is cleared (every key except `logical_operator` set to `""`), other rows are deleted. The valid fields come from `form.condition_field_choices["field"]`, or, when the form does not carry them yet, `get_model_field_choices(None, model_name)` plus `get_extension_field_choices_for_model_name(model_name)`.
+4. For every remaining row with a field it rebuilds the value widget with `GetFieldValueWidgetView._get_value_widget_html(field, model_name, row_id, value, operator)`; for `between` it first merges `value_start_<id>` and `value_end_<id>` into `"start,end"`. The HTML is stored as `value_widget_html_<row_id>`, so multi-select chips and Between dates survive an error.
+5. When it returns `True` the rows came from the submitted data, so `build_condition_context` **skips** replacing them with the saved `existing_conditions` of an edited record (editing a record no longer replaces what was typed with the saved conditions). `condition_row_count` is computed from the submitted rows whenever `_condition_source` is not `None`.
+
+When the module changes, the first row is cleared server side by `append_condition_row_reset` (see [condition_widget.md](../helpers/condition_widget.md#append_condition_rowresetresponse-row_id-model_name-condition_model_str)) and the rows added earlier are removed by `global.js` (below).
+
 Widget HTML generation uses `GetFieldValueWidgetView._get_value_widget_html(...)` to hydrate value controls based on selected field type.
 
 If not in edit-with-conditions mode, still computes `condition_row_count` from submitted data/session.
@@ -404,3 +428,11 @@ This enables model-specific condition field choices while adding rows.
 ## Summary
 
 `single_form_builder.py` is the dynamic engine for single-form rendering and condition management in Horilla generics. It combines runtime form-class creation, robust readonly enforcement, HTMX condition-row rendering, and replace-all condition persistence into a reusable toolkit used by `HorillaSingleFormView`.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `_condition_source` added; condition rows and value widgets are rebuilt from submitted data on a POST error or an HTMX GET reload, stale rows are cleared or dropped after a module change, and saved conditions no longer overwrite what was typed.
+- `static/assets/js/global.js`: on `htmx:afterSwap` of `#id_field_0_container`, every `.condition-row` except `#condition-row-0` inside the same `#condition-fields-container` is removed (they point at fields of the old module).

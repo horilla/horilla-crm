@@ -90,6 +90,18 @@ Renders `components/_status_badge.html`. `variant` is `success`, `danger`, `warn
 
 Used on the calls, meeting, and Google Calendar integration settings, opportunity splits, team selling, and the Zoom pill in meeting user settings.
 
+Six more templates drew their own pill markup and now use the tag (v1.20.0, `a6241a5ec`), so the same status looks the same on every page and a change to the pill is made once:
+
+| Template | Pills |
+|----------|-------|
+| `meeting/meeting_user_settings.html` | Google Meet "Enabled", Microsoft Teams "Connected" (green, check icon, like Zoom) |
+| `reviews/review_job_modal.html`, `reviews/review_job_field_modal.html` | Approved (success), Rejected (danger), Pending (neutral) |
+| `opportunities/select_closed_stage.html` | Won (success), Lost (danger) |
+| `common/message_fragment.html` | the `badge` (danger) and `success_badge` (success) variants returned by the stage message fragment |
+| `form_layouts/partials/layout_view_list.html` | Shown (success, `dot`), Hidden (neutral, `dot`); no fixed width any more |
+
+The pills now use the shared padding and shades, so they are slightly different in size and tone from the hand-written ones. The import mapping pills (Mapped, Auto Mapped, Not Mapped) are not changed: they use the primary colour and `import_wizard.js` rewrites their classes and finds the unmapped ones by class name.
+
 ## `{% breadcrumb_nav %}`
 
 Renders `components/_breadcrumbs.html`. The name is `breadcrumb_nav` so it does not hide the `breadcrumbs` variable the views already put in the context.

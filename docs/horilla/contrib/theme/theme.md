@@ -41,6 +41,26 @@ The Theme page follows the Company Theme permissions only; no permission on `Hor
 
 `theme_cards.html` shows the choose form and the Set as Default button only with `change_companytheme`.
 
+## Theme id validation and error responses (changed in v1.20.0, commit `45751c9d8`)
+
+`ChangeThemeView` (`theme:change_theme`, `change-theme/`) and `SetDefaultThemeView` (`theme:set_default_theme`, `set-default/`) both read `theme_id` from the POST body. They used to pass it straight to `get_object_or_404`, so a non-numeric value raised `ValueError` and an unknown theme raised `Http404` that the catch-all `except Exception` turned into a 500-style error message. The error text also did not show at once.
+
+Order of checks in both views (each failure calls `_error_response(request, message, status)`):
+
+| Check | Message |
+|-------|---------|
+| `theme_id` missing or empty | "Theme ID is required" (400) |
+| `theme_id` not a plain ASCII integer that fits the id column: `theme_id.isascii() and theme_id.isdigit() and int(theme_id) <= 2**63 - 1` fails (letters, signs, spaces, non-ASCII digits, huge numbers) | "Invalid theme ID" (400) |
+| no active company (`get_active_company`) | "No active company found" (400) |
+| `get_object_or_404(HorillaColorTheme, pk=theme_id)` raises `Http404` (valid number, no such theme) | "Theme not found" (404) |
+| any other exception | the exception text (`ChangeThemeView`) or "An error occurred while setting the default theme: <error>" (`SetDefaultThemeView`) (500) |
+
+`Http404` is now imported from `horilla.web` and caught before the generic handler, so a missing theme is no longer reported as a generic error.
+
+**Error response.** Both views' `_error_response` now do `messages.error(request, message)` and return `ScriptResponse(reload=True, msgs=True)`, which reloads the content **and the messages area**. Before, `ChangeThemeView` reloaded the content only, and `SetDefaultThemeView` re-rendered the theme cards with an error status, which HTMX does not swap, so the message appeared only after a manual page reload. The `status` value passed to `_error_response` is not used by the response any more; it only documents the failure class.
+
+Example: posting `theme_id=abc` or `theme_id=99999999999999999999` shows "Invalid theme ID"; posting `theme_id=424242` with no such theme shows "Theme not found".
+
 ## Theme Models (`models.py`)
 
 ### `HorillaColorTheme`

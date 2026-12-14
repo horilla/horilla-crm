@@ -51,6 +51,14 @@ the user has **at least one** of the permissions in perm_list (any-of semantics;
 If **perm is missing or empty**, that floating action **never appears** (even for superusers), with the current implementation.
 Optional: items may be a **callable** items(request) that returns a dict. If you use that, note that perm is read from the initial items **before** the callable runs—so for callable items, put permission logic inside the returned dict or adjust the implementation.
 ---
+## Settings is not a floating action (v1.20.0)
+
+For a short time (2026-12-07) Settings was a second round button (`.settings-fab`) stacked above the Quick actions "+" button, and before that a button in the header. Both are gone. Settings is now an ordinary item of the sidebar `<nav>`, below the last registered section, and the Quick actions button is unchanged. The floating menu therefore only carries the entries apps register with `@floating_menu.register`; do not register Settings here. See [Settings item in main_section_menu.md](main_section_menu.md#settings-item-v1200).
+
+The `.settings-fab` rules (including the right-to-left ones in `static/assets/css/rtl.css`) were removed; `[dir="rtl"] .floating-menu` still moves the Quick actions button to the right edge.
+
+---
+
 ## Context processor
 **File:** horilla/context_processors.py
 get_floating_menu is imported from horilla.menu.floating_menu and exposed under the key **floating_menu**:

@@ -90,7 +90,7 @@ The table below lists context keys and where they come from, plus an example val
 | `custom_layouts` | `getattr(self, "custom_layouts", None) or {}` | `{"hierarchy": {"url": "/roles/hierarchy/", "icon": "assets/icons/hierarchy.svg", "label": "Hierarchy"}}` |
 | `all_layouts` | `self.get_all_layouts(context)` — ordered list merging the 6 built-in layout types (whichever have a non-empty URL) with every `custom_layouts` entry; each item is `{"key", "url", "icon", "icon_width", "label"}` | `[{"key": "list", ...}, {"key": "hierarchy", ...}]` |
 | `effective_layout_icon` | icon of the `all_layouts` entry whose `key == effective_layout`, else `"assets/icons/l3.svg"` | `"assets/icons/l2.svg"` |
-| `actions` | computed `@cached_property actions` (only if `enable_actions=True`) | `[{"action": "Add Column to List", ...}, ...]` |
+| `actions` | computed `@cached_property actions` (only if `enable_actions=True`) | `[{"action": "List Fields", ...}, ...]` |
 | `new_button` | `self.new_button` OR `{}` | `{"url": "/leads/create?new=true", "attrs": {...}}` |
 | `second_button` | `self.second_button` OR `{}` | `{}` |
 | `model_name` | `self.model_name` | `"Lead"` |
@@ -268,11 +268,11 @@ If `enable_actions=True`, navbar.py computes actions only when the current user 
 - `can_create_perm = f"{model_app_label}.add_{model_name.lower()}"`
 
 Actions are also dependent on effective `layout` (from GET `layout` or `default_layout`):
-- `layout="kanban"` → “Kanban Settings”
-- `layout="group_by"` (and `group_by_url` exists) → “Group By Settings”
+- `layout="kanban"` → “Kanban Group By” and “Kanban Card Fields” (the latter opens `generics:kanban_card_field_selector` with `hx-vals='js:{view_key: kanbanActiveViewKey()}'` so a tabbed page posts the visible tab's view class name)
+- `layout="group_by"` → no action: the “Group By Settings” action was removed because the page saves its own selector choice (see [groupby.md](groupby.md))
 - `layout="timeline"` (and timeline settings modal URL could be built) → “Timeline settings”
-- `layout="split_view"` → “Add Column to Split View” (per-user field selection via `generics:split_column_selector`)
-- `layout="list"` → “Add Column to List” and (optionally) “Add Quick Filter” (its `hx-get` drops `remove_filter` / `clear_all_filters` and does not push the URL)
+- `layout="split_view"` → “Split View Fields” (was “Add Column to Split View”; per-user field selection via `generics:split_column_selector`)
+- `layout="list"` → “List Fields” (was “Add Column to List”) and (optionally) “Add Quick Filter” (its `hx-get` drops `remove_filter` / `clear_all_filters` and does not push the URL)
 
 This built-in branching only recognizes the fixed built-in layout keys — it does not automatically add an actions entry for a `custom_layouts` key. `RoleNavbar` shows the alternative pattern: it overrides `get_context_data()` directly to toggle `search_option`/`filter_option` off whenever `effective_layout != "list"`, rather than adding a case to this branching.
 
@@ -287,3 +287,11 @@ To use `HorillaNavView` in your own navbar:
 - optionally set `custom_layouts` (+ matching `default_layout`) to add a page-specific layout type beyond the built-ins
 - optionally set `enable_actions=True` and permissions-based settings keys (`exclude_kanban_fields`, `column_selector_exclude_fields`, etc.)
 - optionally define `custom_view_type` to extend the view dropdown
+
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+Gear menu action names are now **List Fields**, **Split View Fields**, **Kanban Group By** and **Kanban Card Fields**. Code that looked the list action up by its old label must use the new one (the automations list was updated: `automations/views.py` finds its action by `"List Fields"`). Other callers renamed the same way: `cadences/views/record_tab.py`, `core/views/branches.py`, `customer_role.py`, `departments.py`, `partner_role.py`, `team_role.py`.

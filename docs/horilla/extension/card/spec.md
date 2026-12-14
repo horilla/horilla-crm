@@ -47,6 +47,10 @@ Extend existing `HorillaCardView` subclasses (e.g. `LeadCardView`) from extensio
 | `table_width` | `False` |
 | `enable_quick_filters`, `filterset_class`, `view_id`, … | Same as list |
 
+### Rendering attributes that are not overridable (v1.20.0)
+
+`show_subtitle` (default `True`) and `show_avatar` (default `False`) are plain class attributes of `HorillaCardView` read by `card_view_cards.html`; they are not in `_SCALAR_OVERRIDE_KEYS` of `horilla/extension/card/metaclass.py`, so an extension class cannot merge them. Field icons come from the model's `FIELD_ICONS`, not from the extension.
+
 ### Methods
 
 Callable attributes on the extension class become mixins; override `get_queryset`, `col_attrs`, `render_to_response`, etc. with `super()`.

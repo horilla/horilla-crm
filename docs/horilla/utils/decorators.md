@@ -178,6 +178,14 @@ Behavior:
 - if request is not HTMX (`request.headers["HX-Request"] != "true"`) → render `405.html`
 - else → run the view
 
+Details (`horilla/utils/decorators/wrapper.py`):
+
+- The 405 page is rendered with `render(request, "405.html")`, so its HTTP status is **200**. The real 405 status comes from `Horilla405Middleware`, which renders the same template for a view that returns `HttpResponseNotAllowed`.
+- On a class-based view, `@method_decorator(htmx_required, name="dispatch")` wraps `dispatch`, so it runs before the class's own `LoginRequiredMixin`. With the default `login=True` it already sends a signed-out user to `login_redirect(request)`, so the mixin is a second, harmless check; keep it for views where the decorator might later be changed to `login=False`.
+- A Select2 ajax source cannot be HTMX only (jQuery ajax does not send `HX-Request`). `ConvertedLeadSelect2View` checks `request.headers.get("X-Requested-With") == "XMLHttpRequest"` instead and renders `405.html` otherwise.
+
+Views protected this way in v1.20.0 (`9e3badd1c`): `HorillaNotesAttachementDetailView` (also gets `LoginRequiredMixin`), `GlobalSearchSuggestView`, `TourPanelView`, `CallAccessRolesView`.
+
 ### 🧪 Usage example (no-args form)
 
 ```python

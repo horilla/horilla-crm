@@ -113,6 +113,7 @@ Per field metadata example:
   - full static choices for specific bulk-update user-field trigger path
   - ensures currently selected value is included even if not in first page
 - operator options come from `filterset_class.get_operators_for_field(...)`
+- **many-to-many fields** are appended (filter path only, `for_export=False`): each `model._meta.many_to_many` field not in `export_exclude`/`exclude_fields` becomes `{"name", "type": "foreignkey", "verbose_name", "choices": [], "operators": <foreignkey operators>, "model": related_model.__name__, "app_label": related_model._meta.app_label}`. They are not in `_meta.fields`, so before v1.20.0 they could not be filtered at all (for example an activity's assigned users or participants). The record choices load through the Select2 endpoint (`choices` is empty)
 - optional property/callable fields are appended when `include_properties=True` and model declares `PROPERTY_LABELS`
 This method is a central metadata provider for multiple UI features.
 ---
@@ -203,3 +204,10 @@ class LeadDetailView(RecentlyViewedMixin, DetailView):
 ---
 ## Summary
 `horilla_generics/mixins.py` is the infrastructure layer for list UX in Horilla generics. It unifies per-user column persistence, field-aware filter metadata generation, dynamic filter fragment handlers, and filter-state URL management, while also providing a reusable recently-viewed tracking mixin for object views.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- `_get_model_fields` lists many-to-many fields as `foreignkey` filter fields; see [filters.md](filters.md#many-to-many-fields).

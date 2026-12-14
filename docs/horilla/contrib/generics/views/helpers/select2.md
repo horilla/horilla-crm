@@ -51,7 +51,7 @@ Before any queryset is built, the view returns an empty result (`{"results": [],
 
 When the user has no view access and got in through the form, the filter class is ignored and only a queryset resolved from the form is used.
 
-A form or filter queryset of a model with `OWNER_FIELDS` (other than the user model) is passed through `filter_viewable_queryset(user, model, queryset)` unless the form scoped it itself (`get_select2_queryset` returned a queryset): `view_<model>` keeps all rows, `view_own` keeps rows owned by the user or their subordinates. The same rule applies to the fallback `model.objects.all()`.
+A form or filter queryset of a model with `OWNER_FIELDS` (other than the user model) is passed through `filter_viewable_queryset(user, model, queryset)` unless the form scoped it itself (`get_select2_queryset` returned a queryset): `view_<model>` keeps all rows, `view_own` keeps rows owned by the user or their subordinates. The same rule applies to the fallback `model.objects.all()`, but only for an **owned model**: one with `OWNER_FIELDS` or a subclass of the user model (`is_owned_model`). A user who only has `view_own_<model>` therefore still gets every option of reference data that has no owner (lead stages, reasons...), so a Sales Representative with only `view_own_leadstatus` no longer sees "No results found" when filtering a list by Lead Stage. Before v1.20.0 every model without `view_<model>` was narrowed by ownership, which left such models empty.
 
 A form class can also define `get_select2_label(obj, field_name)` to change the text of an option.
 
@@ -283,3 +283,10 @@ Front-end initialization is in `static/assets/js/global.js`.
 ## Summary
 
 `select2.py` is the generic, secure Select2 data service for Horilla forms: it combines model lookup, owner-aware queryset sourcing from filter/form classes, optional dependency/company constraints, and efficient search/pagination JSON output.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- The fallback queryset applies the "view own" ownership narrowing only to models with owner fields and to the user model; models without an owner are offered to anyone who may view them (`13b3f3b2a`).

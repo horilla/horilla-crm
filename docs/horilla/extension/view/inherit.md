@@ -180,12 +180,32 @@ Plain functions have no method to override, so some features expose a small **pr
 |--------|-----------|---------|
 | `ConditionFieldProvider` (`generics/forms/condition_fields.py`) | `owns`, `get_choices`, `get_label`, `get_value`, `get_widget_info`, `build_condition_q` | Condition fields that aren't model columns — dropdowns, rule engines, queryset filters |
 | `ReportFieldProvider` (`reports/utils.py`) | `get_virtual_fields(model)` | Report / dashboard virtual fields supplied per request |
-| `ScheduleExportProvider` (`core/views/export_data.py`) | `get_extra_fields(model)`, `export_model_data(...)` | Extra columns in scheduled exports |
+| `ScheduleExportProvider` (`mail/export_schedule_provider.py`) | `get_extra_fields(model)`, `export_model_data(...)` | Extra columns in scheduled exports |
 | `ExtraFieldChoicesView` (`dashboard/views/field_choices.py`, base class) | `get_extra_choices(model, purpose)` | Dashboard picker views |
 | `AutomationFieldChoicesView`, `GetModelFieldChoicesView` | `get_extra_field_choices(model)` | Condition field dropdowns |
 | `ModelFieldsModalView` (`core/views/groups_and_permissions/base.py`) | `get_extra_permission_fields(model, existing_permissions)` | Field-permission modal entries |
 | `HorillaFieldSelectionView` | `get_context_data` (append to `model_fields`) | "Insert Fields" in mail / notification templates |
 | `HorillaKanbanGroupByView` | `get_form`, `post` | Kanban / Group By settings |
+
+`ScheduleExportProvider` moved with the scheduled export feature (`abf7b33dc`, 2026-12-14): its module is `horilla.contrib.mail.export_schedule_provider`, so an extension targets `"horilla.contrib.mail.export_schedule_provider.ScheduleExportProvider"`. Custom Fields (`field_management/extensions/custom_fields_view.py`) already points there. The old path `core/views/export_data.py` no longer defines it. `get_schedule_export_provider()` in the same module resolves the composed class.
+
+### Extending a core page from another app: `ExportView`
+
+Core does not know about scheduled exports. `horilla/contrib/mail/view_extensions.py` adds the signed-in user's schedules to core's Export page with a plain `ViewExtension` (the module is listed in `mail/apps.py` so it is imported at startup):
+
+```python
+class ExportViewExtension(ViewExtension):
+    _inherit_view = "horilla.contrib.core.views.export_data.ExportView"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["scheduled_exports"] = ExportSchedule.objects.filter(
+            user=self.request.user
+        ).order_by("-created_at")
+        return context
+```
+
+The extension supplies data only; the markup comes from fragments registered in the `export_actions` and `export_footer` slots of the [asset registry](../../registry/asset_registry.md#the-export-page-slots-v1200). The two together let an app add UI to a core page without editing the core template, and the page works unchanged when the app is not installed.
 
 List-based views (`HorillaListView` and its kanban, group-by and chart subclasses) use `_inherit_list` / `_inherit_kanban` with the hooks in [list.md](../../contrib/generics/views/list.md#extension-hooks-for-fields-that-arent-model-columns).
 

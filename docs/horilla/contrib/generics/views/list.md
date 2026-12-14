@@ -83,7 +83,7 @@ Subclasses usually set:
 | `header_attrs` | Per-header HTML attrs (width/style/id). |
 | `col_attrs` | Per-cell attrs (often first column HTMX detail link). The reserved key `row_click` is not rendered onto the element; set it to `False` to stop the row (or card) from opening the record when clicked outside the link. |
 | `table_width`, `table_class`, `table_height_as_class` | Table layout/height styling switches. |
-| `list_column_visibility` | Enables column visibility controls UI. |
+| `list_column_visibility` | Enables column visibility controls UI and reading the user's saved list columns (`ListColumnVisibility`). Default `True`; `HorillaKanbanView` sets it to `False` so cards use the view's own columns. |
 | `raw_attrs` | Pass-through HTML attrs for template consumers. |
 
 ### Sorting
@@ -589,3 +589,13 @@ An override that groups by such a field also has to make the grouping column ava
 - `owner_filtration=False` should be used only when visibility is enforced elsewhere.
 - Sorting by non-DB/computed properties is intentionally blocked in `_apply_sorting`.
 - The class is HTMX-first; many UI interactions expect partial responses and query-state persistence.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- The gear menu actions are **List Fields**, **Split View Fields**, **Kanban Group By** and **Kanban Card Fields**; the list picker is a `FieldSelectorView` and refuses to save an empty column list ([list_column.md](helpers/list_column.md), [field_selector.md](helpers/field_selector.md)).
+- `partials/list_view_rows.html` renders rows only when the view has columns (`{% if columns %}`), so a list with no visible fields shows no rows instead of a 500.
+- Filtering: "Not Equals" for more field types and many-to-many fields ([../filters.md](../filters.md)).
+- Bulk export failures show a message and reload the page ([toolkit/bulk_export.md](toolkit/bulk_export.md)).

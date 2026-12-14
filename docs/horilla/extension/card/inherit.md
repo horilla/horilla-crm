@@ -142,6 +142,22 @@ class LeadCardExtension(CardExtension):
 
 ---
 
+## How the card draws the columns you add (v1.20.0)
+
+`partials/card_view_cards.html` draws the first column as the bold **title**, the second as an optional **subtitle**, and every other column as an **icon row**:
+
+| Topic | Behaviour |
+|-------|-----------|
+| Row icon | A row shows the Font Awesome icon the **model** declares in `FIELD_ICONS` (`data|field_icon:cell.1`); a column with no entry keeps its `Label:` text. An injected column such as `industry_code` therefore shows a label until the model's `FIELD_ICONS` has an entry for it. |
+| `columns_insert` position | Index 0 is the title and index 1 the subtitle (unless the view sets `show_subtitle = False`, when index 1 is already an icon row). Inserting after the first column changes the subtitle. |
+| `show_subtitle`, `show_avatar` | Class attributes of `HorillaCardView` (defaults `True` / `False`). They are **not** in the card scalar override keys (`paginate_by`, `bulk_select_option`, `table_class`, `table_width`, ... ), so an extension cannot change them. |
+| Compact layout | Cards are tighter (`px-3 py-2`) and the open menu is drawn above the next card; no extension change is needed. |
+| No columns | If the composed view ends up with no visible columns the card partial renders nothing instead of failing. |
+
+See [card view](../../contrib/generics/views/card.md#card-layout-partialscard_view_cardshtml).
+
+---
+
 ## Bootstrap and resolution
 
 | When | What |
@@ -204,3 +220,10 @@ Open Leads → switch layout to **Card** in the navbar → `industry_code` appea
 - [spec.md](./spec.md)
 - [../inherit.md](../inherit.md)
 - [../list/inherit.md](../list/inherit.md)
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Card layout: bold title, optional subtitle, icon rows from the model's `FIELD_ICONS`, compact spacing. The extension package (`horilla/extension/card/`) did not change.

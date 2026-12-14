@@ -35,6 +35,8 @@ class HorillaCardView(HorillaListView):
     bulk_select_option = False
     table_class = False
     table_width = False
+    show_subtitle = True   # False: only the title, the detail rows start at the 2nd column
+    show_avatar = False    # True: show the initials circle on each card
 ```
 
 ### 🎯 What it changes vs `HorillaListView`
@@ -47,6 +49,48 @@ class HorillaCardView(HorillaListView):
   - `paginate_by = 24` (how many cards per page)
   - disables bulk/table styling flags (`bulk_select_option=False`, `table_class=False`, `table_width=False`)
 - A card opens its record when clicked anywhere (`partials/card_view_cards.html`), using the `hx-get` attributes of the title column's `col_attrs`. Clicks on links, buttons, inputs and the card menu are ignored. A `row_click` key set to `False` in `col_attrs` turns this off; the key is never rendered onto the element.
+
+---
+
+## Card layout (`partials/card_view_cards.html`)
+
+A card has a bold **title** (the first column), an optional grey **subtitle** (the second column) and then one **detail row** per remaining column. The layout was made compact so more records fit on the screen and every column of the card is rendered in the same way as on the kanban cards (see [kanban.md](kanban.md#card-layout)).
+
+### Options
+
+| Attribute | Default | Effect |
+|-----------|---------|--------|
+| `show_subtitle` | `True` | `False` for cards that have no subtitle: only the title is shown and the detail rows start at the 2nd column. The Lead card sets it to `False`. |
+| `show_avatar` | `False` | `True` shows an initials circle (`w-8 h-8`) before the title. |
+
+`HorillaCardView.get_context_data` adds `show_avatar` and `show_subtitle` to the list context. The card view no longer shows the initials circle by default.
+
+### Field icons
+
+A model can declare an icon for each field next to `CURRENCY_FIELDS`:
+
+```python
+class Lead(...):
+    FIELD_ICONS = {
+        "email": "fa-envelope",
+        "contact_number": "fa-phone",
+        "annual_revenue": "fa-money-bill-wave",
+    }
+```
+
+A detail row shows the icon in a soft circle (`w-5 h-5 rounded-full bg-primary-300 text-primary-600`, glyph `text-[9px]`) instead of the "Label:" text; a field with no declared icon keeps its label. The template gets the icon with the `field_icon` filter (`data|field_icon:cell.1`), which calls `get_field_icon(model, field_name)` ([methods.md](../methods.md#get_field_icon)). Hovering the title, the subtitle or a row shows `Label: full value` in a `title` tooltip. Values longer than 20 characters are cut with `truncatechars:20`.
+
+### Compact spacing
+
+Card padding is `px-3 py-2` (was 20px on every side), the card has no bottom margin (the grid already has a gap), `card_view.html` uses `gap-3 p-3` for the grid (was 4), the header has no bottom padding and `mb-2`, text lines use `mb-0.5` with a tight line height, and the title column gets `pe-6` when the card has actions so a long title does not run under the three-dot menu. The menu button sits at the card's top-right corner (`.card-item-menu-btn` in `static/assets/css/style.css`: `top: 0.375rem; right: 0.25rem`; mirrored to the left in `rtl.css`) and its dropdown is wider with larger text.
+
+### Open menu above the next card
+
+Each card lifts on hover (`hover:-translate-y-1`), which gives it its own stacking layer, so the card below used to be painted over the end of the open menu and the last action (for example Delete) could not be clicked. The card now carries `hover:z-20 focus-within:z-20`, and `.card-item-menu` has `z-index: 50` with a white background and shadow in `style.css`.
+
+### No columns
+
+`partials/card_view_cards.html` (and `partials/list_view_rows.html`) wrap the row loop in `{% if columns %}`: a view with no visible columns renders no cards instead of failing on the first column. See [field_selector.md](helpers/field_selector.md).
 
 ---
 
@@ -240,3 +284,14 @@ Once you route this view and load it in your pages:
   - `template_name = "card_view.html"`
   - `paginate_by = 24`
   - HTMX “load more” partial rendering when a page query param is present.
+
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Compact cards (`b1cc711ef`): smaller padding, grid gap, avatar and line spacing; title keeps clear of the menu.
+- Field icons from `FIELD_ICONS`, bold title, optional subtitle (`show_subtitle`) and avatar (`show_avatar`), tooltips with `Label: value`.
+- Open card menu is drawn above the next card (`hover:z-20 focus-within:z-20`).
+- Rows render only when the view has columns.

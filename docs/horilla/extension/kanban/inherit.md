@@ -254,7 +254,7 @@ Attributes defined on `HorillaKanbanView` beyond the list base:
 |------|------|-------------|-------------|
 | `exclude_kanban_fields_append` | `list[str]` | `exclude_kanban_fields` | Append field names to CSV exclude string (settings / group-by UI) |
 | `kanban_order_by` | scalar | `kanban_order_by` | Order within column, e.g. `"-updated_at"` |
-| `height_kanban` | scalar | `height_kanban` | CSS height class for board |
+| `height_kanban` | scalar | `height_kanban` | CSS height class for board, or `"fit"` to fill the window from the column top |
 | `group_by_field` | scalar | `group_by_field` | **Use with care** — changes pipeline column; prefer method override |
 
 ### Not merged in v1 (override via methods)
@@ -282,6 +282,24 @@ Composer behavior:
 ```
 
 Skip duplicates; preserve order (base fields first, then extensions).
+
+---
+
+## Card fields, icons and the saved selection (v1.20.0)
+
+Kanban cards no longer always show the view's fixed `columns`. How the extension hooks interact with the new per-user card fields:
+
+| Topic | Behaviour |
+|-------|-----------|
+| Default card fields | `columns_insert` / `columns_append` change the composed class's `columns`, which are the **defaults**: a user with no saved selection sees them. |
+| Saved card fields | A user who picked fields in **Kanban Card Fields** has them stored in `KanbanPreference.card_fields["<view class name>"]`. `HorillaKanbanView._get_columns()` returns that saved list instead of `columns`, so an injected column does not appear for that user until they add it (or use "Reset to Default"). |
+| Key | The key is `self.__class__.__name__` of the class that renders. A composed class is named `<Target>Extended` (for example `LeadKanbanViewExtended`), and the picker receives the same name as `view_key` (the page's `data-class-name`), so saving and reading agree. |
+| Hide from the picker | `exclude_columns_append` merges into `exclude_columns`, one of the attributes the picker reads (`excluded_fields_attrs = ("exclude_kanban_card_fields", "exclude_columns")`), so the field is not offered on cards. `exclude_kanban_fields_append` limits the **Kanban Group By** dropdown instead. |
+| Saved list columns | `list_column_visibility` is a merged scalar key but the kanban default is now `False`: boards ignore `ListColumnVisibility`, so a changed `columns` default reaches everyone. |
+| Icons | A card row shows `get_field_icon(model, field_name)`, read from the model's `FIELD_ICONS`; a column with no entry keeps its `Label:` text. See [generics methods](../../contrib/generics/methods.md#get_field_icon). |
+| Not merged | `show_subtitle` and `show_avatar` are **not** in the scalar override keys, so an extension cannot change them; the target view's values apply. |
+
+`height_kanban` accepts the value `"fit"` (columns fill the window); see [kanban view](../../contrib/generics/views/kanban.md#fitted-height-height_kanban--fit).
 
 ---
 
@@ -582,3 +600,10 @@ List table and kanban board stay in sync by duplicating `columns_insert` in `lis
 - [models/inherit.md](../models/inherit.md) — `_inherit`
 - [kanban.md](../../contrib/generics/views/kanban.md) — core `HorillaKanbanView` behavior
 - [coding_rule.md](../../../coding_rule.md) — naming rules (`KanbanExtension`)
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Per-user kanban card fields (`KanbanPreference.card_fields`) override `columns`; the model `FIELD_ICONS` supply the icons; `show_subtitle` / `show_avatar` are view attributes that extensions cannot merge. See [Card fields, icons and the saved selection](#card-fields-icons-and-the-saved-selection-v1200). The extension package itself (`horilla/extension/kanban/`) did not change.

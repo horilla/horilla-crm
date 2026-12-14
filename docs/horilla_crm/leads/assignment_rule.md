@@ -135,6 +135,10 @@ How it works:
 
   `via` is `"form"` (checkbox ticked) or `"auto"` (engine). Only the latest assignment is kept. Query with `Lead.objects.filter(additional_info__assignment__rule_id=3)`. A lead whose owner was picked by hand has no `assignment` key.
 
+### Not Equals and the shared operator list (v1.20.0)
+
+`95a1c786d` added **Not Equals** (`ne`) to the shared condition operator lists (number, date, datetime, boolean, choice, foreign key, other). Assignment rule evaluation did not change: `compare()` in `leads/assignment/evaluation.py` already treated `ne` as `actual != expected` on the normalised strings (a foreign key is its pk as text, `normalise()`), and when a `ne` criterion fails the "does not satisfy" reason reads `"%(field)s is %(value)s"` (`_FAILURE_TEXT["ne"]`, the opposite of the `exact` text `"%(field)s is not %(value)s"`). The list filters split a comma separated value for Not Equals on choices and foreign keys; assignment rules do **not**, so one criterion compares one value.
+
 Limitations:
 
 - Sub-roles of a role target are not expanded (same as the engine).

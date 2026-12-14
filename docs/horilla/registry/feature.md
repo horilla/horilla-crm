@@ -141,6 +141,7 @@ Sources are merged option by option; later ones win:
 |---------|--------|---------|
 | `global_search` | `search_fields` | Lookups searched with `icontains`: `"name"`, `"owner__first_name"` or `("Label", "lookup")`. Default: first 5 text fields. |
 | `global_search` | `columns` | Columns in the results table: `"field"` or `("Label", "field")`, direct fields only. Default: the direct fields of `search_fields`. |
+| `import_data` | `exclude_fields` | Extra field names left out of the import mapping screen and refused by step 4, added to the shared `IMPORT_EXCLUDED_FIELDS` (`id`, `created_at`, `updated_at`, `is_active`, `additional_info`, `company`, `created_by`, `updated_by`, `history`). Read by `get_import_excluded_fields(model)` in `core/views/import_data/base.py` |
 
 See [global search](../contrib/generics/views/global_search.md).
 ```

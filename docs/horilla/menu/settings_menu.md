@@ -14,6 +14,8 @@ The `horilla.menu.settings_menu` module provides:
 
 It is the standard way for any Horilla app to add a collapsible group of links to the **Settings** sidebar without modifying core templates.
 
+**Where users open it (v1.20.0):** the Settings page (`core:settings_view`) is reached from the **Settings** item in the main sidebar, shown below the last section (My Jobs) to users with `core.can_view_horilla_settings`. It is no longer a header button or a floating button. While any page that renders `#settings-sidebar` is open, the sidebar item is highlighted by `SidebarManager.syncSettingsNavLink()` (see [main_section_menu.md](main_section_menu.md#settings-item-v1200)). Groups registered here fill that page's own `#settings-sidebar`.
+
 **Note:** Code examples below use **explicit arguments** (including optional ones) so the full call shape is visible at a glance.
 
 ---

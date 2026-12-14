@@ -251,7 +251,19 @@ Returns updated `calls/call_status_modal.html`; includes auto-close logic when t
 
 ### Record access for calls
 
-`views/call_log.py` `record_or_calllog_permission_required(perm, change=False, modal=False)` is the `dispatch` decorator for `ClickToCallView` and `CancelCallView` (`calls.add_calllog`, `change=True`) and for `CallStatusView` and `CallLogDetailView` (`calls.view_calllog`). A superuser passes. Otherwise the record comes from `_call_record()` (`model_name` / `object_id` or `related_model_name` / `related_object_id` in the request, or the call log's own related object for a `pk`). With `change=True` the user needs change access to it (`check_record_change_access`), otherwise view access (`check_record_access`); no call-log permission is needed. A call that belongs to no record needs `perm`. A refused user gets `403.html` (as a modal when `modal=True`). The rows in `ObjectCallLogView` are always clickable.
+`views/call_log.py` `record_or_calllog_permission_required(perm, change=False, modal=False)` is the `dispatch` decorator for `ClickToCallView` and `CancelCallView` (`calls.add_calllog`, `change=True`, `modal=True`) and for `CallStatusView` and `CallLogDetailView` (`calls.view_calllog`). A superuser passes (so does a request that is not authenticated: the decorator hands it on, and `LoginRequiredMixin` then redirects). Otherwise the record comes from `_call_record(request, kwargs)`. With `change=True` the user needs change access to it (`check_record_change_access`), otherwise view access (`check_record_access`); either that or the call-log permission `perm` lets the request through (`user.has_perm(perm)`). A call that belongs to no record therefore needs `perm`. A refused user gets `403.html` (status 403, as a modal when `modal=True`). The rows in `ObjectCallLogView` are always clickable.
+
+**`_call_record` — the record is chosen by the call log, never by the request (changed in v1.20.0, commit `285865279`).** The record used to be read from `model_name` / `object_id` (or the `related_` forms) in the request first, and from the call log only when those were missing. A user could therefore open or change a call log they were not allowed to see by naming, in the request, a record they could access. Now:
+
+| Situation | Record used |
+|-----------|-------------|
+| URL addresses a call log (`kwargs["pk"] is not None`) | Always `CallLog.all_objects.filter(pk=pk).first().get_related_object()`. Nothing in the request is read. A `pk` that matches no call log gives `None`, so only the call-log permission can grant access. |
+| No `pk` (create flows such as click-to-call) | `model_name` / `object_id` from the GET query, else from the POST or GET data, including `related_model_name` / `related_object_id`. The model is found with `HorillaContentType.objects.get(model=model_name.lower())` and the record with `pk=int(object_id)` |
+| Any error while resolving (unknown model, non-numeric id, ...) | `None`, so the call-log permission decides |
+
+The `pk` test is `is not None`, so a falsy `pk` can no longer fall through to the request values. Example: a user who may change lead 5 but not call log 9 (which belongs to lead 7) requests a call log view for `pk=9` with `?model_name=Lead&object_id=5` added; the check runs against lead 7, so the request gets 403 unless they hold `calls.view_calllog`.
+
+Related: the call access roles modal (`CallAccessRolesView` in `views/core.py`, form `CallAccessRolesForm`, `permission_required = "calls.change_callintegrationsetting"`) answers only HTMX requests again (`htmx_required` re-enabled in commit `9e3badd1c`); a direct visit shows the 405 page.
 
 ### Per-user settings (`views/core.py`) — My Settings → Calls
 

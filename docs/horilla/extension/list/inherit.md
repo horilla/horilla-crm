@@ -244,6 +244,14 @@ Set directly on the extension class (last extension by priority wins):
 
 ---
 
+## List Fields picker and the new operators (v1.20.0)
+
+- The gear menu action **List Fields** (was "Add Column to List") is now the shared `FieldSelectorView` (see [field selector](../../contrib/generics/views/helpers/field_selector.md)). `columns_insert` / `columns_append` and `exclude_columns_append` still decide what the picker offers: the view's `columns` come first and `exclude_columns` scopes the model-field fallback (`get_view_exclude_columns`). Saving an empty selection is now refused.
+- Filter operators come from `HorillaFilterSet`, not from the list extension: "Not Equals" (`ne`) is offered for number, date, choice, foreign key and boolean fields, and many-to-many fields are filterable (see [filters](../../contrib/generics/filters.md)). A `FilterExtension` or a custom `filterset_class` that subclasses `HorillaFilterSet` gets both without changes.
+- Kanban boards do not read `ListColumnVisibility` any more (`HorillaKanbanView.list_column_visibility = False`), so `_inherit_list` column changes never reach a board; use `_inherit_kanban`.
+
+---
+
 ## Method overrides
 
 Extension contributions become **mixins** in the composed class MRO. Standard Django CBV patterns apply.
@@ -544,3 +552,10 @@ Quick filters (navbar) are separate — use `exclude_quick_filter_fields_append 
 - [nav/inherit.md](../nav/inherit.md) — `_inherit_nav` (implemented)
 - [models/inherit.md](../models/inherit.md) — `_inherit` (implemented)
 - [horilla-app-dependencies.md](../../../horilla-app-dependencies.md) — app load order
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- Gear action renamed **List Fields**; picker runs on `FieldSelectorView`; no change to `horilla/extension/list/`.

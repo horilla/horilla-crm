@@ -160,6 +160,13 @@ These support related-list cards/actions in detail templates.
   - resolves verbose name via dynamic model lookup
   - falls back to humanized field name on errors
   - currently uses placeholder app label `"your_app_name"` in lookup logic (important caveat)
+- `field_icon(obj, field_name)` -> the Font Awesome class the model of `obj` declares for `field_name` in `FIELD_ICONS`, or `""` (calls `generics.methods.get_field_icon(obj.__class__, field_name)`). The card view draws it in place of the "Label:" text.
+- `detail_columns(columns, show_subtitle=True)` -> the columns shown as icon rows: `columns[2:]` when the subtitle is shown, else `columns[1:]` (the first column is always the title). Used by `partials/kanban_items.html` as `item.display_columns|detail_columns:show_subtitle`.
+
+```django
+{% with icon=data|field_icon:"email" %}{% if icon %}<i class="fa-solid {{ icon }}"></i>{% endif %}{% endwith %}
+```
+
 ---
 ## Group 9: Extension-supplied fields
 - `extension_field(instance, field_name)` -> value of a field contributed by another app (e.g. a user-defined custom field) as text, resolved by the condition-field provider/extension that owns `field_name`; empty string when no app owns it or it can't be resolved

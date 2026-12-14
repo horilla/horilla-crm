@@ -118,6 +118,12 @@ class ProductTours:
 
 ---
 
+## What is not in the header (v1.20.0)
+
+`header_menu` only fills the **account dropdown**. The Settings shortcut (a cog button next to the theme toggle, guarded by `core.can_view_horilla_settings`) was removed from `templates/components/header.html`; Settings is now a fixed item in the sidebar below My Jobs, see [main_section_menu.md](main_section_menu.md#settings-item-v1200). Entries registered with `@header_menu.register` are unaffected.
+
+---
+
 ## Context processor
 
 `get_header_menu` is called inside `menu_context_processor` and exposed as `header_menu`:

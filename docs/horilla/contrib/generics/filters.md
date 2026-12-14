@@ -28,11 +28,13 @@ This matches user expectations for text fields where blank string is common.
 ## `OPERATOR_CHOICES`
 Defines allowed operators per abstract field type:
 - `text`: `icontains`, `exact`, `ne`, starts/ends with, empty checks
-- `number`/`float`/`decimal`: equality/comparisons + `between` + empty checks
-- `date`/`datetime`: equality/order + `between` + relative-date operators (`today`, `yesterday`, `this_week`, `this_month`, `this_year`, `this_fiscal_period`, `this_fiscal_quarter`, `this_fiscal_year`) + empty checks
-- `boolean`: `exact`
-- `choice` / `foreignkey`: `exact` (multiple comma-separated values become `__in`) + empty checks
-- `other`: fallback (`exact`, `icontains`, empty checks)
+- `number`/`float`/`decimal`: `exact`, `ne` (Not Equals), comparisons + `between` + empty checks
+- `date`/`datetime`: `exact`, `ne` (Not Equals), order + `between` + relative-date operators (`today`, `yesterday`, `this_week`, `this_month`, `this_year`, `this_fiscal_period`, `this_fiscal_quarter`, `this_fiscal_year`) + empty checks
+- `boolean`: `exact`, `ne`
+- `choice` / `foreignkey`: `exact` and `ne` (multiple comma-separated values become `__in` / are all excluded) + empty checks
+- `other`: fallback (`exact`, `ne`, `icontains`, empty checks)
+
+Before v1.20.0 only `text` offered `ne`; the other types offered only "Equals", so a rule such as "stage is not Won" or "amount is not 0" could not be written. The label is `_("Not Equals")` for the code `"ne"` in every list. The `foreignkey` list is also what many-to-many fields use (see [Many-to-many fields](#many-to-many-fields)).
 Labels are lazily translated (`gettext_lazy`). `RELATIVE_DATE_OPERATORS` lists the value-less relative-date operators. The map is consumed by UI metadata builders and filter execution logic.
 ---
 ## `HorillaFilterSet`
@@ -99,10 +101,21 @@ Behavior:
 - datetime fields filter on `__date` / `__date__gte`+`__date__lte`; date fields on the field directly
 ## generic operators (e.g. `exact`, `icontains`, `gt`)
 - reads `value[i]`
-- `exact` on a choice/foreign-key field splits the value on commas: one value -> `exact`, several -> `__in`
+- `exact` on a choice/foreign-key/many-to-many field splits the value on commas: one value -> `exact`, several -> `__in`
 - a bare date against a datetime field uses `field__date__<operator>`
 - boolean-converts when relevant
 - applies dynamic lookup `Q(**{f"{field}__{operator}": value})`
+---
+### Many-to-many fields
+
+A many-to-many field (for example an activity's assigned users or participants) can now be used in the list filter. It filters like a `ForeignKey` (pick one or more records):
+
+- `HorillaListFilterFieldsMixin._get_model_fields` (see [mixins.md](mixins.md)) lists the model's `_meta.many_to_many` fields with `"type": "foreignkey"`, the `foreignkey` operators and the related model's `model` / `app_label` (used by the record picker) (skipped when `for_export` is true and for names in `exclude_fields`).
+- `_build_row_q` treats `ManyToManyField` like `ForeignKey` for `exact` (one value -> `__exact`, several -> `__in`) and `ne` (`~Q(field__in=...)`).
+- When any filtered field is a `ManyToManyField` (`resolve_field_path(...)`), `filter_queryset` calls `.distinct()` after applying the combined `Q`: a many-to-many match joins the other table, so a record with several matching related rows would otherwise be listed once per row.
+- `applied_filters.py`: `_FOREIGN_KEY_TYPES` now includes `ManyToManyField`, and `_field_type` returns `"foreignkey"` for it, so the applied-filters bar shows the chosen records like a foreign key.
+- `user_picker._is_choice_or_fk` also returns true for `ManyToManyField`.
+
 ---
 ### Error behavior
 Per-condition exceptions are caught and logged:
@@ -219,3 +232,12 @@ Together they provide a dynamic, operator-driven filtering UX.
 ---
 ## Summary
 `horilla_generics/filters.py` is the core generic filtering engine for Horilla. It standardizes operator choices by field type, executes robust multi-condition filtering with range/empty semantics, and provides smart search behavior that supports both general text queries and full-name split matching.
+
+
+---
+
+## Changes in v1.20.0 (week of 2026-12-07)
+
+- "Not Equals" (`ne`) added to the number, float, decimal, date, datetime, boolean, choice, foreign key and other operator lists; for choice and foreign key fields it excludes every picked value.
+- Many-to-many fields can be filtered (listed, filtered like a foreign key, results made distinct, shown in the applied filters bar).
+- The reference-data options of list filters (Select2) are no longer narrowed for models without an owner; see [select2.md](views/helpers/select2.md).

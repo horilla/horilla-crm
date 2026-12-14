@@ -354,6 +354,49 @@ def full_histories(self)
 
 ---
 
+## Per-user view preference models
+
+Added in v1.20.0 (`edf5c3d1e`, 2026-12-10). The list column, detail field, split view, kanban and group by settings each repeated the same fields, and the split view and group by only worked by borrowing rows of the detail field and kanban tables. Each setting now has its own table behind one shared abstract base.
+
+| Model | File | Stores | Unique key |
+|-------|------|--------|------------|
+| `UserViewPreference` (abstract) | `models/user_preference.py` | `user` (FK to `AUTH_USER_MODEL`, `on_delete=CASCADE`, `related_name="%(class)s_set"`), `model_name`, `app_label`, `all_objects = models.Manager()` | |
+| `ListColumnVisibility` | `models/visibility.py` | `url_name`, `visible_fields`, `context`, `removed_custom_fields` | `user, app_label, model_name, context, url_name` |
+| `DetailFieldVisibility` | `models/visibility.py` | `url_name` (default `""`), `header_fields`, `details_fields` (`[[verbose_name, field_name], ...]`) | `user, app_label, model_name, url_name` |
+| `SplitViewFieldVisibility` | `models/visibility.py` | `details_fields` of the split view's detail panel; replaces the `DetailFieldVisibility` rows with `url_name="split_view"` | `user, app_label, model_name` |
+| `KanbanPreference` (was `KanbanGroupBy`) | `models/filters.py` | `field_name` (group field, blank when the user only changed card fields), `card_fields` (`{"ViewClassName": [[verbose_name, field_name], ...]}`, one entry per kanban view class, so each tab of the Activities page has its own); `view_type` was removed | `model_name, app_label, user` |
+| `GroupByPreference` | `models/filters.py` | `field_name`: the Group By fields in order, comma separated (the first is the group, the rest are sub-groups) | `model_name, app_label, user` |
+
+Behaviour worth knowing:
+
+- Because the user foreign key is now `CASCADE`, a user with saved views can be deleted (before it was `PROTECT`).
+- `GroupByFieldsMixin` (`models/group_by_mixin.py`, shared by `KanbanPreference` and `GroupByPreference`) decides which fields can be grouped by: `get_model_groupby_fields(exclude_fields=None, include_fields=None, user=None)` offers `CharField`s with choices and `ForeignKey`s that are `editable`, always leaves out `country`, leaves out `company` unless `show_all_companies` is on in the session, and with a `user` drops fields hidden by field permissions (`filter_hidden_fields`). `clean()` validates every comma separated name in `field_name` against those choices (using the user of the thread-local request). `save()` runs `clean()` and deletes the user's existing row for the same model and app first, so a save replaces the previous choice.
+- `KanbanPreference.save()` keeps the saved `card_fields` when only the group field changes (it copies them from the user's previous row when `card_fields` is empty).
+- Field permissions: when a field is hidden for a user, the signal that already cleaned `ListColumnVisibility` and `DetailFieldVisibility` also removes it from `SplitViewFieldVisibility.details_fields` (it matches the field name and `get_<field>_display`).
+- Migrations: `core.0017_user_view_preferences` (step 1) creates `SplitViewFieldVisibility` and `GroupByPreference`, renames `KanbanGroupBy` to `KanbanPreference`, adds `card_fields` and copies the old `split_view` and `group_by` rows into the new tables, deleting nothing. `core.0018_cleanup_user_view_preferences` (step 2, its own transaction because PostgreSQL refuses to alter a table written to in the same transaction) deletes the copied rows, drops `view_type` from the unique key and removes the column; reversing it restores the old rows. `core.0019_remove_exportschedule` needs both first.
+- The models are registered in the admin and with `@permission_exempt_model`.
+
+The kanban card field picker, the group by endpoint and the shared `FieldSelectorView` are generics views, see [generics docs](../generics/generics_app.md).
+
+---
+
+## Model class attributes read by generic features
+
+Besides fields, a model can declare plain class attributes that generic features read. Core and the apps use these:
+
+| Attribute | Example | Meaning |
+|-----------|---------|---------|
+| `OWNER_FIELDS` | `Holiday.OWNER_FIELDS = ["specific_users"]` | Fields that decide "own" access |
+| `IMPORT_UNIQUE_FIELDS` | `MultipleCurrency.IMPORT_UNIQUE_FIELDS = ("company_id", "currency")` | A data import skips a row whose combination already exists |
+| `IMPORT_MATCH_FIELDS` | `HorillaUser.IMPORT_MATCH_FIELDS = ("username", "email")` | Extra fields a foreign key column of an import file can be matched by |
+| `IMPORT_BULK_CREATE` | not set in core | `True` keeps the fast bulk insert in the import instead of one `save()` per row |
+| `FIELD_ICONS` | `HorillaUser.FIELD_ICONS = {"email": "fa-envelope", ...}` | Font Awesome icon per field on kanban and card views |
+| `EXPORT_COLUMN_ALIASES` | `Activity` | Plain-text attribute to export for a display-method column |
+
+See [core app: import wizard](core_app.md#import-wizard-viewsimport_data) and [field icons](core_app.md#field-icons-and-kanban-cards). A one-item tuple needs a trailing comma (`("email",)`).
+
+---
+
 # ⚠️ Important Guidelines
 
 ## ❌ Avoid

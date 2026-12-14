@@ -436,13 +436,17 @@ class CallUserSettingsView(LoginRequiredMixin, View):
         """Save the user's agent mapping for the submitted provider."""
         provider_id = request.POST.get("provider_id")
         action = request.POST.get("action", "save")
-        provider = (
-            CallProvider.objects.filter(
-                pk=provider_id, status=CallProvider.STATUS_ACTIVE
+        try:
+            provider = (
+                CallProvider.objects.filter(
+                    pk=provider_id, status=CallProvider.STATUS_ACTIVE
+                )
+                .exclude(provider_type=CallProvider.PROVIDER_MOCK)
+                .first()
             )
-            .exclude(provider_type=CallProvider.PROVIDER_MOCK)
-            .first()
-        )
+        except (ValueError, TypeError):
+            # Non-numeric provider id: treat it like a provider that doesn't exist
+            provider = None
 
         if not provider:
             messages.error(

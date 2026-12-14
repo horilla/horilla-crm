@@ -6,6 +6,7 @@ from django import forms
 # First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.generics.forms import HorillaModelForm
+from horilla.contrib.generics.forms.form_class_mixin import guard_model_choice_overflow
 from horilla.contrib.generics.forms.widgets import PasswordInputWithEye
 from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
@@ -248,6 +249,11 @@ class CallAccessRolesForm(forms.Form):
         _pop_single_form_view_kwargs(self, kwargs)
         super().__init__(*args, **kwargs)
 
+    def full_clean(self):
+        """Report out of range ids as an invalid choice instead of a 500."""
+        guard_model_choice_overflow(self)
+        super().full_clean()
+
 
 class CallAccessUsersForm(forms.Form):
     """Modal form: select which users can access call integration (Select2)."""
@@ -278,6 +284,11 @@ class CallAccessUsersForm(forms.Form):
     def __init__(self, *args, **kwargs):
         _pop_single_form_view_kwargs(self, kwargs)
         super().__init__(*args, **kwargs)
+
+    def full_clean(self):
+        """Report out of range ids as an invalid choice instead of a 500."""
+        guard_model_choice_overflow(self)
+        super().full_clean()
 
 
 class CallLogForm(HorillaModelForm):

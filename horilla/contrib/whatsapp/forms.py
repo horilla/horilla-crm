@@ -150,7 +150,12 @@ class WhatsAppTemplateForm(HorillaModelForm):
             or (request.GET.get("account") if request is not None else None)
             or self.instance.account_id
         )
-        account = accounts.filter(pk=picked).first() if picked else None
+        try:
+            account = accounts.filter(pk=picked).first() if picked else None
+        except (ValueError, TypeError):
+            # Non-numeric account id: fall back to the default account; the
+            # account field's own validation reports a bad submitted value.
+            account = None
         account = account or accounts.first()
         if account:
             self.initial["account"] = account.pk
@@ -1197,15 +1202,15 @@ class WhatsAppBotRuleEdgeForm(HorillaModelForm):
     def __init__(self, *args, flow=None, source_node=None, **kwargs):
         super().__init__(*args, **kwargs)
         request = getattr(self, "request", None)
-        flow = (
-            flow
-            or getattr(self.instance, "flow", None)
-            or (
-                WhatsAppBotRule.objects.filter(pk=request.GET.get("flow")).first()
-                if request
-                else None
-            )
-        )
+        if not flow:
+            flow = getattr(self.instance, "flow", None)
+        if not flow and request:
+            try:
+                flow = WhatsAppBotRule.objects.filter(
+                    pk=request.GET.get("flow")
+                ).first()
+            except (ValueError, TypeError):
+                flow = None
         if flow:
             self.fields["source_node"].queryset = flow.nodes.all()
             self.fields["target_node"].queryset = flow.nodes.all()

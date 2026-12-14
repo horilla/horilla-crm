@@ -779,7 +779,9 @@ class ActivityCreateForm(OwnerQuerysetMixin, HorillaModelForm):
                         if saved_choice is not None:
                             rendered_choices = [saved_choice]
                     self.fields["object_id"].choices = choices
-            except HorillaContentType.DoesNotExist:
+            except (HorillaContentType.DoesNotExist, ValueError, TypeError):
+                # Missing or non-numeric content type: the form's own validation
+                # reports it, so just leave the related object choices empty.
                 object_id_attrs["data-url"] = ""
                 self.fields["object_id"].choices = []
         else:

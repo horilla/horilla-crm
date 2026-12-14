@@ -982,31 +982,6 @@ urlpatterns = [
     ),
     # Export
     path("export-view/", views.ExportView.as_view(), name="export_view"),
-    path(
-        "schedule-modal/",
-        views.ExportScheduleModalView.as_view(),
-        name="schedule_modal",
-    ),
-    path(
-        "schedule-create/",
-        views.ExportScheduleCreateView.as_view(),
-        name="schedule_create",
-    ),
-    path(
-        "schedule-export-list/",
-        views.ScheduleExportListView.as_view(),
-        name="schedule_export_list",
-    ),
-    path(
-        "schedule-export-delete/<int:pk>/",
-        views.ScheduleExportDeleteView.as_view(),
-        name="schedule_export_delete",
-    ),
-    path(
-        "schedule-export-detail-view/<int:pk>/",
-        views.ScheduleExportDetailView.as_view(),
-        name="schedule_export_detail_view",
-    ),
     # Version info urls
     path(
         "version-info-view/",

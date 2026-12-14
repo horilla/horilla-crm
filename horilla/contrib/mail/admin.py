@@ -5,6 +5,7 @@ from django.contrib import admin
 
 # Local imports
 from .models import (
+    ExportSchedule,
     HorillaMail,
     HorillaMailAttachment,
     HorillaMailConfiguration,
@@ -19,3 +20,4 @@ admin.site.register(HorillaMail)
 admin.site.register(HorillaMailAttachment)
 admin.site.register(HorillaMailTemplate)
 admin.site.register(IncomingMail)
+admin.site.register(ExportSchedule)

@@ -1,0 +1,49 @@
+{# Shown instead of the schedule modal when no outgoing mail server exists (same popup as the cadence email follow-up). #}
+<div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" id="scheduleModal">
+    <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full mx-4 overflow-hidden">
+        <div class="px-5 pt-5">
+            {% modal_header _("Mail Configuration Required") %}
+        </div>
+        <div class="px-5 py-6 text-center">
+            <div class="mb-4 flex justify-center">
+                <div class="w-16 h-16 rounded-full bg-primary-100 border-2 border-primary-400 flex items-center justify-center">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="34"
+                        height="34"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#DC2626"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </div>
+            </div>
+            <h4 class="text-lg font-semibold text-gray-900 mb-2">
+                {% trans "Cannot schedule export" %}
+            </h4>
+            <p class="text-sm text-gray-600 mb-5 leading-relaxed">
+                {% trans "Configure outgoing mail to receive scheduled exports by email." %}
+            </p>
+            {% if perms.mail.add_horillamailconfiguration %}
+                <a
+                    href="{% url 'mail:mail_server_view' %}"
+                    class="inline-flex items-center justify-center px-4 py-2 bg-primary-600 text-white font-medium rounded-lg transition-colors duration-200 shadow-sm hover:shadow-md"
+                >
+                    {% trans "Configure" %}
+                </a>
+            {% else %}
+                <div class="bg-gray-50 border border-dark-50 rounded-lg px-4 py-3">
+                    <p class="text-sm text-gray-600">
+                        {% trans "Please contact your administrator to configure outgoing mail settings." %}
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>

@@ -1,6 +1,6 @@
 <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" id="scheduleModal">
     <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-5 relative max-h-[85vh] overflow-y-auto">
-        <form hx-post="{% url 'core:schedule_create' %}" hx-target="#scheduleModal" hx-swap="outerHTML">
+        <form hx-post="{% url 'mail:schedule_create' %}" hx-target="#scheduleModal" hx-swap="outerHTML">
             {% include "messages.html" %}
             {% csrf_token %}
 
@@ -284,6 +284,26 @@
                     <div class="bg-primary-100 text-primary-600 px-4 py-2 rounded mb-4 mt-2">
                         <p class="text-sm">{{ field_errors.end_date }}</p>
                     </div>
+                {% endif %}
+            </div>
+
+            <!-- Mail server -->
+            <div class="mb-6">
+                <label class="block text-xs font-medium text-gray-700 mb-1">{% trans "Send via mail server" %} <span class="text-red-500">*</span></label>
+                <select name="mail_server" required class="js-example-basic-single headselect w-full">
+                    {% for server in mail_servers %}
+                        <option value="{{ server.pk }}" {% if server.pk == selected_mail_server_id %}selected{% endif %}>
+                            {{ server.from_email }} {% if server.is_primary %} ({% trans "Primary" %}){% endif %}
+                        </option>
+                    {% endfor %}
+                </select>
+                {% if field_errors.mail_server %}
+                    <div class="bg-primary-100 text-primary-600 px-4 py-2 rounded mb-4 mt-2">
+                        <p class="text-sm">{{ field_errors.mail_server }}</p>
+                    </div>
+                {% endif %}
+                {% if schedule and not schedule.mail_server_id %}
+                    <p class="text-xs text-gray-600 mt-1">{% trans "No mail server is set for this schedule. Choose one to resume sending." %}</p>
                 {% endif %}
             </div>
 

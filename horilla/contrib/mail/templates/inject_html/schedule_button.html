@@ -1,0 +1,2 @@
+{% url 'mail:schedule_modal' as btn_hx_post_url %}
+{% btn _("Schedule") variant="outline" sizing="text-sm px-5 py-2" extra_class="bg-white" type="button" id="scheduleBtn" hx_post=btn_hx_post_url hx_target="#modalBox" hx_push_url="false" hx_on_click="openModal();" hx_include="[name=module], [name=export_format], [name^='expo_']" %}

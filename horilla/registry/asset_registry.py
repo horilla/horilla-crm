@@ -30,6 +30,9 @@ INJECT_ALLOWED_SLOTS = {
     "head_end",
     "body_start",
     "body_end",
+    # Page-level slots (registered with a ``page`` other than "base")
+    "export_actions",
+    "export_footer",
 }
 
 
@@ -88,6 +91,8 @@ def register_html(
             - head_end
             - body_start
             - body_end
+            - export_actions (Export page, beside the Export button)
+            - export_footer (Export page, below the form)
 
     priority : int, optional
         Load order priority within the slot.

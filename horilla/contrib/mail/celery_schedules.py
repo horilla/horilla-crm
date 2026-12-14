@@ -12,6 +12,10 @@ from datetime import timedelta
 from celery.schedules import crontab
 
 HORILLA_BEAT_SCHEDULE = {
+    "process-scheduled-exports": {
+        "task": "horilla.contrib.mail.tasks.process_scheduled_exports",
+        "schedule": timedelta(seconds=10),
+    },
     "process-scheduled-mails-every-minute": {
         "task": "horilla.contrib.mail.tasks.process_scheduled_mails",
         "schedule": timedelta(seconds=10),

@@ -28,6 +28,14 @@ from celery import shared_task
 from django.core.files.base import ContentFile
 
 from horilla.auth.models import User
+
+# Scheduled export tasks live in their own module; importing them here is what
+# registers them with Celery (autodiscovery only imports tasks.py).
+from horilla.contrib.mail.export_schedule_tasks import (  # pylint: disable=unused-import
+    cleanup_old_schedules,
+    execute_scheduled_export,
+    process_scheduled_exports,
+)
 from horilla.contrib.mail.fetch_hooks import (
     any_hook_reports_duplicate,
     resolve_fetch_hook_for_mailbox,

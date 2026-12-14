@@ -28,6 +28,7 @@ class MailConfig(AppLauncher):
         "signals",
         "menu",
         "onboarding",
+        "view_extensions",
     ]
 
     celery_schedule_module = "celery_schedules"

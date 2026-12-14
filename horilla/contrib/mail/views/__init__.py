@@ -38,6 +38,13 @@ from horilla.contrib.mail.views.outgoing_mail import (
     MailServerDeleteView,
 )
 from horilla.contrib.mail.views.mail_config_detail import MailConfigDetailView
+from horilla.contrib.mail.views.export_schedule import (
+    ExportScheduleModalView,
+    ExportScheduleCreateView,
+    ScheduleExportListView,
+    ScheduleExportDeleteView,
+    ScheduleExportDetailView,
+)
 from horilla.contrib.mail.views.mail_history import (
     MailHistoryView,
     MailHistoryNavbar,
@@ -53,6 +60,12 @@ from horilla.contrib.mail.views.inbox import (
 )
 
 __all__ = [
+    # Scheduled export views
+    "ExportScheduleModalView",
+    "ExportScheduleCreateView",
+    "ScheduleExportListView",
+    "ScheduleExportDeleteView",
+    "ScheduleExportDetailView",
     # Mail template views
     "MailTemplateView",
     "MailTemplateNavbar",

@@ -264,7 +264,9 @@ class CustomFieldScheduleExportProviderExtension(ViewExtension):
     is their extension seam (same pattern as ``ExtraFieldsProvider``).
     """
 
-    _inherit_view = "horilla.contrib.core.views.export_data.ScheduleExportProvider"
+    _inherit_view = (
+        "horilla.contrib.mail.export_schedule_provider.ScheduleExportProvider"
+    )
 
     def get_extra_fields(self, model):
         """Append the model's custom fields to the schedule column picker."""

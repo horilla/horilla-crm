@@ -10,15 +10,17 @@ from datetime import timedelta
 from django.conf import settings
 from django.template import engines
 
+# First-party imports (Horilla)
+from horilla.apps import apps
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
 from horilla.contrib.utils.methods import sanitize_html, sanitize_plain_text
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 from horilla.core.exceptions import ValidationError
-
-# First-party imports (Horilla)
 from horilla.db import models
 from horilla.registry.limiters import limit_content_types
 from horilla.urls import reverse_lazy
+from horilla.utils.choices import DAY_CHOICES
+from horilla.utils.html import format_html
 from horilla.utils.translation import gettext_lazy as _
 from horilla.utils.upload import upload_path
 
@@ -653,7 +655,8 @@ class DeletedIncomingMessageId(models.Model):
     deleted_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.message_id
+        """Return the tombstoned message id."""
+        return str(self.message_id)
 
     class Meta:
         """Meta options for the deleted-message tombstone model."""
@@ -823,3 +826,235 @@ class HorillaMailTemplate(HorillaCoreModel):
         """Override save to ensure clean() is called for validation."""
         self.full_clean()
         return super().save(*args, **kwargs)
+
+
+class ExportSchedule(HorillaCoreModel):
+    """
+    Model to store export schedules for users.
+    """
+
+    FREQUENCY_CHOICES = (
+        ("daily", _("Daily")),
+        ("weekly", _("Weekly")),
+        ("monthly", _("Monthly")),
+        ("yearly", _("Yearly")),
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="export_schedules",
+    )
+    modules = models.JSONField(
+        help_text=_("List of model names, e.g. ['Employee', 'Department']"),
+        verbose_name=_("Modules"),
+    )
+    fields = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text=_(
+            "Dict of {model_name: [field_name, ...]}. Empty/missing entries "
+            "export all exportable fields for that model."
+        ),
+        verbose_name=_("Fields"),
+    )
+    export_format = models.CharField(
+        max_length=5,
+        choices=[("csv", _("CSV")), ("xlsx", _("Excel")), ("pdf", _("PDF"))],
+        verbose_name=_("Export Format"),
+    )
+    frequency = models.CharField(
+        max_length=10, choices=FREQUENCY_CHOICES, verbose_name=_("Frequency")
+    )
+
+    # ---- monthly / weekly specifics ----
+    day_of_month = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        help_text=_("1-31 for monthly"),
+        verbose_name=_("Day of Month"),
+    )
+    weekday = models.CharField(
+        max_length=9,
+        null=True,
+        blank=True,
+        choices=DAY_CHOICES,
+        verbose_name=_("Day of Week"),
+    )
+
+    start_date = models.DateField(null=True, blank=True, verbose_name=_("Start Date"))
+    end_date = models.DateField(null=True, blank=True, verbose_name=_("End Date"))
+
+    # Yearly
+    yearly_day_of_month = models.PositiveSmallIntegerField(
+        null=True, blank=True, verbose_name=_("Day of Month")
+    )
+    yearly_month = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        choices=[(i, i) for i in range(1, 13)],
+        verbose_name=_("Month"),
+    )
+
+    last_run = models.DateField(
+        null=True, blank=True, verbose_name=_("Last Executed On")
+    )
+
+    # ---- delivery ----
+    # Nullable at the database level so existing rows migrate safely; clean()
+    # makes it required whenever a schedule is created or updated.
+    mail_server = models.ForeignKey(
+        HorillaMailConfiguration,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        limit_choices_to={"mail_channel": "outgoing"},
+        related_name="export_schedules",
+        verbose_name=_("Mail Server"),
+        help_text=_("Outgoing mail server used to email the exported file."),
+    )
+    last_status = models.CharField(
+        max_length=10,
+        null=True,
+        blank=True,
+        choices=[("success", _("Success")), ("failed", _("Failed"))],
+        verbose_name=_("Last Status"),
+    )
+    last_error = models.TextField(blank=True, default="", verbose_name=_("Last Error"))
+    last_attempt = models.DateField(
+        null=True, blank=True, verbose_name=_("Last Attempted On")
+    )
+
+    class Meta:
+        """
+        Meta options for the ExportSchedule model.
+        """
+
+        verbose_name = _("Export Schedule")
+        verbose_name_plural = _("Export Schedules")
+
+    PROPERTY_LABELS = {
+        "module_names_display": "Modules",
+        "last_executed": "Last Executed On",
+        "frequency_display": "Schedule Details",
+    }
+
+    def __str__(self):
+        return f"{self.user} – {self.frequency} – {self.export_format}"
+
+    @staticmethod
+    def is_usable_mail_server(server, company):
+        """
+        Return True when ``server`` can send this company's scheduled exports:
+        an active outgoing server that belongs to the company or is global.
+        """
+        return bool(
+            server
+            and server.mail_channel == "outgoing"
+            and server.is_active
+            and server.company_id in (None, getattr(company, "pk", None))
+        )
+
+    def clean(self):
+        """
+        Require a usable mail server.
+
+        Kept out of ``save()`` on purpose: the scheduled task saves the row
+        with ``update_fields`` after every run, and that must keep working for
+        legacy schedules that are still waiting for a mail server.
+        """
+        super().clean()
+        if not self.mail_server:
+            raise ValidationError({"mail_server": _("Select a mail server.")})
+        if not self.is_usable_mail_server(self.mail_server, self.company):
+            raise ValidationError({"mail_server": _("Invalid mail server selected.")})
+
+    def mail_server_display(self):
+        """Return the mail server's label, or a prompt when none is set."""
+        server = self.mail_server
+        if server is None:
+            return _("Not set")
+        return server.from_email
+
+    def last_status_display(self):
+        """Return the last run status; a failure shows the error as a tooltip."""
+        if self.last_status == "failed":
+            return format_html(
+                '<span class="text-primary-600 font-medium" title="{}">{}</span>',
+                self.last_error,
+                _("Failed"),
+            )
+        if self.last_status == "success":
+            return _("Success")
+        return "-"
+
+    def module_names_display(self):
+        """Return the module verbose names as a comma-separated string."""
+        labels = []
+        # ``modules`` is a JSONField, so guard against anything but a list.
+        module_names = self.modules if isinstance(self.modules, list) else []
+        for name in module_names:
+            model = next((m for m in apps.get_models() if m.__name__ == name), None)
+            labels.append(str(model._meta.verbose_name) if model else str(name))
+        return ", ".join(labels)
+
+    def last_executed(self):
+        """Return formatted last run date"""
+        if self.last_run:
+            return self.last_run
+        return _("Not run yet")
+
+    def get_detail_url(self):
+        """
+        This method to get detail url
+        """
+        return reverse_lazy("mail:schedule_export_detail_view", kwargs={"pk": self.pk})
+
+    def get_edit_url(self):
+        """
+        This method to get edit url
+        """
+        return reverse_lazy("mail:schedule_modal")
+
+    def get_delete_url(self):
+        """
+        This method to get delete url
+        """
+
+        return reverse_lazy("mail:schedule_export_delete", kwargs={"pk": self.pk})
+
+    def frequency_display(self):
+        """Return formatted frequency and date."""
+
+        if self.frequency == "daily":
+            text = _("Every day")
+
+        elif self.frequency == "weekly":
+            weekday = self.get_weekday_display() if self.weekday else ""
+            text = _("Every") + " " + weekday.capitalize()
+
+        elif self.frequency == "monthly" and self.day_of_month:
+            text = _("Day") + f" {self.day_of_month} " + _("of every month")
+
+        elif self.frequency == "yearly":
+            if self.yearly_day_of_month and self.yearly_month:
+                text = f"{self.yearly_day_of_month}/{self.yearly_month}"
+            else:
+                text = _("Yearly")
+        else:
+            text = ""
+
+        if self.start_date:
+            if self.end_date:
+                return format_html(
+                    "{}<br><span class='text-xs text-gray-500'>From: {} to {}</span>",
+                    text,
+                    self.start_date.strftime("%d %b %Y"),
+                    self.end_date.strftime("%d %b %Y"),
+                )
+            return format_html(
+                "{}<br><span class='text-xs text-gray-500'>From: {}</span>",
+                text,
+                self.start_date.strftime("%d %b %Y"),
+            )
+        return format_html("{}", text)

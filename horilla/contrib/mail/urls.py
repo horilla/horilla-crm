@@ -268,4 +268,30 @@ urlpatterns = [
         views.InboxDeleteView.as_view(),
         name="inbox_delete_view",
     ),
+    # Scheduled exports
+    path(
+        "schedule-modal/",
+        views.ExportScheduleModalView.as_view(),
+        name="schedule_modal",
+    ),
+    path(
+        "schedule-create/",
+        views.ExportScheduleCreateView.as_view(),
+        name="schedule_create",
+    ),
+    path(
+        "schedule-export-list/",
+        views.ScheduleExportListView.as_view(),
+        name="schedule_export_list",
+    ),
+    path(
+        "schedule-export-delete/<int:pk>/",
+        views.ScheduleExportDeleteView.as_view(),
+        name="schedule_export_delete",
+    ),
+    path(
+        "schedule-export-detail-view/<int:pk>/",
+        views.ScheduleExportDetailView.as_view(),
+        name="schedule_export_detail_view",
+    ),
 ]

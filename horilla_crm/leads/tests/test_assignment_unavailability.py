@@ -234,7 +234,7 @@ class EngineAvailabilityTests(ViewFixtureMixin, TestCase):
         condition = self.make_rule(
             roles=[self.sales_role], assignment_method="round_robin"
         )
-        first, second, third = self.sales
+        _first, second, third = self.sales
         condition.last_assigned_user = second
         condition.save()
         mark_away([second], self.company)

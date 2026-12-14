@@ -358,6 +358,8 @@ class OwnerReassignmentTests(AssignmentFixtureMixin, TestCase):
         from horilla.contrib.generics.views.detail_tabs import HorillaDetailSectionView
 
         class ScoreSection(HorillaDetailSectionView):
+            """Section with a class-level list."""
+
             non_editable_fields = ["contact_score"]
 
         self.assertEqual(ScoreSection().get_non_editable_fields(), ["contact_score"])
@@ -374,10 +376,15 @@ class OwnerReassignmentTests(AssignmentFixtureMixin, TestCase):
 
         path = "horilla_crm.leads.views.detail_tabs.LeadsDetailTab"
 
-        class ExtraLockedField(DetailSectionExtension):
+        class ExtraLockedField(
+            DetailSectionExtension
+        ):  # pylint: disable=unused-variable
+            """Registers itself on class creation."""
+
             _inherit_detail_section = path
 
             def get_non_editable_fields(self):
+                """Append one more locked field."""
                 fields = super().get_non_editable_fields()
                 fields.append("my_field")
                 return fields

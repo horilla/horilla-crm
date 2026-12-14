@@ -237,7 +237,9 @@ class ConvertedLeadHistoryTests(TestCase):
         self.assertIn("Lead note", response.content.decode())
 
     def test_deleting_contact_keeps_lead_and_its_history(self):
-        """Deleting the contact does not delete the lead or its history rows, even if the lead is converted to that contact."""
+        """Deleting the contact does not delete the lead or its history rows, even if the lead is
+        converted to that contact.
+        """
         self._convert()
         self.contact.delete()
         self.lead.refresh_from_db()
@@ -253,10 +255,8 @@ class ConvertedLeadHistoryTests(TestCase):
             self.client.get(url, HTTP_HX_REQUEST="true").content.decode(),
         )
         self._convert()
-        self.assertNotIn(
-            "Edit Details",
-            self.client.get(url, HTTP_HX_REQUEST="true").content.decode(),
-        )
+        response = self.client.get(url, HTTP_HX_REQUEST="true")
+        self.assertNotIn("Edit Details", response.content.decode())
 
     def test_converted_lead_inline_edit_is_refused(self):
         """The inline edit form is not rendered for a converted lead, even for a superuser."""
@@ -271,7 +271,9 @@ class ConvertedLeadHistoryTests(TestCase):
         self.assertNotIn("<form", response.content.decode())
 
     def test_contact_history_does_not_include_lead_history(self):
-        """The lead's history is not copied to the contact; the contact's history is only its own rows and the lead's rows."""
+        """The lead's history is not copied to the contact; the contact's history is only its own
+        rows and the lead's rows.
+        """
         self._convert()
         models = {entry._meta.model_name for entry in self.contact.full_histories}
         self.assertNotIn("historicallead", models)
@@ -298,7 +300,9 @@ class ConvertedLeadHistoryTests(TestCase):
         self.assertNotIn("Related To", self._task_list())
 
     def test_pill_link_carries_the_contact_as_breadcrumb_referrer(self):
-        """The pill link to the lead's detail view carries the contact as a referrer, so the user can return to the contact."""
+        """The pill link to the lead's detail view carries the contact as a referrer, so the user
+        can return to the contact.
+        """
         self._convert()
         html = self._task_list()
         self.assertIn("referrer_model=contact", html)
@@ -357,7 +361,9 @@ class ConvertedLeadHistoryTests(TestCase):
     def test_account_history_comes_from_its_contacts_without_a_stored_account_link(
         self,
     ):
-        """A converted lead linked to a contact that is linked to an account shows on the account's history."""
+        """A converted lead linked to a contact that is linked to an account shows on the account's
+        history.
+        """
         account = Account.objects.create(
             name="Acme Ltd", account_owner=self.admin, company=self.company
         )

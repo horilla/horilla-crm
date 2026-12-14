@@ -386,7 +386,9 @@ class FieldRequirementModelTests(TestCase):
         _activate_company(self.company)
 
     def tearDown(self):
-        """Clear the thread-local request so that the next test does not see the previous test's company."""
+        """Clear the thread-local request so that the next test does not see the previous test's
+        company.
+        """
         if hasattr(_thread_local, "request"):
             del _thread_local.request
         super().tearDown()
@@ -506,13 +508,17 @@ class FieldRequirementResolverTests(TestCase):
         _activate_company(self.company_a)
 
     def tearDown(self):
-        """Clear the thread-local request so that the next test does not see the previous test's company."""
+        """Clear the thread-local request so that the next test does not see the previous test's
+        company.
+        """
         if hasattr(_thread_local, "request"):
             del _thread_local.request
         super().tearDown()
 
     def _create(self, company, field_name, is_required, **kwargs):
-        """Create a FieldRequirement row for the given company and field, with optional extra kwargs."""
+        """Create a FieldRequirement row for the given company and field, with optional extra
+        kwargs.
+        """
         return FieldRequirement.objects.create(
             content_type=self.lead_ct,
             field_name=field_name,
@@ -704,7 +710,9 @@ class FieldRequirementViewTests(TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Disconnect the login/logout signals so django-login-history does not KeyError on test client requests."""
+        """Disconnect the login/logout signals so django-login-history does not KeyError on test
+        client requests.
+        """
         super().setUpClass()
         # django-login-history reads request.META['HTTP_USER_AGENT'] on
         # login/logout. Django's test client builds a bare HttpRequest, so
@@ -916,7 +924,9 @@ class LeadFieldRequirementFormExtensionTests(TestCase):
     """Tests that stored overrides actually change Lead forms."""
 
     def setUp(self):
-        """Create a company, user, and LeadStatus for the tests. Activate the company so that the form resolver sees it. Register the form extensions and apply them to the Lead forms."""
+        """Create a company, user, and LeadStatus for the tests. Activate the company so that the
+        form resolver sees it. Register the form extensions and apply them to the Lead forms.
+        """
         self.company = Company.objects.create(
             name="Acme",
             email="acme@example.com",
@@ -946,13 +956,17 @@ class LeadFieldRequirementFormExtensionTests(TestCase):
         apply_form_extensions(force=True)
 
     def tearDown(self):
-        """Clear the thread-local request so that the next test does not see the previous test's company."""
+        """Clear the thread-local request so that the next test does not see the previous test's
+        company.
+        """
         if hasattr(_thread_local, "request"):
             del _thread_local.request
         super().tearDown()
 
     def _override(self, field_name, is_required, *, company=None):
-        """Create a FieldRequirement row for the given field and requirement, scoped to the given company or self.company."""
+        """Create a FieldRequirement row for the given field and requirement, scoped to the given
+        company or self.company.
+        """
         return FieldRequirement.objects.create(
             content_type=self.lead_ct,
             field_name=field_name,

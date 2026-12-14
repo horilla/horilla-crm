@@ -815,7 +815,9 @@ class OwnerPreviewViewTests(AssignmentFixtureMixin, TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Disconnect the login history signals, which need HTTP_USER_AGENT that the test client does not provide."""
+        """Disconnect the login history signals, which need HTTP_USER_AGENT that the test client
+        does not provide.
+        """
         super().setUpClass()
         _disconnect_login_history()
 
@@ -1111,7 +1113,9 @@ class ViewFixtureMixin(AutocommitOnCommitMixin, AssignmentFixtureMixin):
 
     @classmethod
     def setUpClass(cls):
-        """Disconnect the login history signals, which need HTTP_USER_AGENT that the test client does not provide."""
+        """Disconnect the login history signals, which need HTTP_USER_AGENT that the test client
+        does not provide.
+        """
         super().setUpClass()
         _disconnect_login_history()
 

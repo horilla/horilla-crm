@@ -62,7 +62,9 @@ class LeadAssignmentRuleCustomFieldTimingTests(AutocommitOnCommitMixin, TestCase
         super().tearDownClass()
 
     def setUp(self):
-        """Create a company, a superuser, a manual-pick user, a rule-target user, a lead status, a custom field definition, and an assignment rule keyed on that custom field."""
+        """Create a company, a superuser, a manual-pick user, a rule-target user, a lead status, a
+        custom field definition, and an assignment rule keyed on that custom field.
+        """
         super().setUp()
         self.company = Company.objects.create(
             name="Acme", email="acme@example.com", country="US"
@@ -116,7 +118,9 @@ class LeadAssignmentRuleCustomFieldTimingTests(AutocommitOnCommitMixin, TestCase
         self.client.force_login(self.admin)
 
     def tearDown(self):
-        """Clear the thread-local request so that the next test does not see the previous test's company."""
+        """Clear the thread-local request so that the next test does not see the previous test's
+        company.
+        """
         if hasattr(_thread_local, "request"):
             del _thread_local.request
         super().tearDown()

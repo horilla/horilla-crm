@@ -37,6 +37,123 @@ date and open a fresh Unreleased above it.
 ### Security      — vulnerabilities fixed; link the advisory and credit the reporter
 -->
 
+## [1.20.0] — 2026-12-14
+
+### Breaking
+
+- Scheduled exports moved from the core app to the mail app. `ExportSchedule`
+  is now `horilla.contrib.mail.models.ExportSchedule`, the urls are
+  `mail:schedule_*` instead of `core:schedule_*`, and the Celery tasks are
+  `horilla.contrib.mail.tasks.*`. Run `python manage.py migrate` before using
+  this release. Mail migrations `0011` to `0014` and core migration `0019` are
+  hand-written: they rename the table in place, move the content type and the
+  recycle bin rows, and give each schedule a default mail server, so no
+  schedule or permission is lost.
+- The per-user view settings moved into their own tables. Core migrations
+  `0017` and `0018` are hand-written: they copy the saved split view fields
+  and Group By choices into `SplitViewFieldVisibility` and
+  `GroupByPreference` before the old rows are removed. `KanbanGroupBy` is now
+  `KanbanPreference` and has no `view_type`.
+- Saved home page layouts are dropped, because they were keyed by position.
+  Report and folder favourites are now personal, and existing users start with
+  an empty Favourites list.
+- Extensions: `register_historical_trend` is replaced by an abstract
+  `HistoricalTrendModel` proxy declared in the app's own `models.py`.
+  `DefaultDashboardGenerator.my_components` is removed in favour of component
+  `scopes`. The `booking_submitted` signal is removed in favour of the
+  `meeting.scheduled` event. `Report.is_favourite` and
+  `ReportFolder.is_favourite` are replaced by `favourited_by`.
+
+### Added
+
+- Admin, Manager and My home dashboards, with a dashboard switch, a remembered
+  choice, a layout saved per dashboard by component key, and `scopes` on each
+  component. My Dashboard has Pending Approvals, Pending Reviews and Upcoming
+  Bookings tables, target progress and a My Win / Loss chart.
+- Forecast charts on the home page that follow the Forecast Type: Target
+  Progress, Target vs Achieved, Cumulative Achievement vs Target and Forecast
+  Coverage.
+- Dashboard components with optional AND and OR conditions, relative dates and
+  date windows, a Current User condition, date and number groupings, Top N and
+  Row Limit, funnels, Divide By, number columns, and Gauge, Clustered Column,
+  Multi Line and Stacked Target charts with a target from a provider or a
+  Target Field.
+- Reports: funnel charts, a second chart measure, Show Largest Groups, the Is
+  Me operator and week, month, quarter and year operators, joined report types,
+  historical trend reports with a daily snapshot job, and a curated set of 33
+  default reports grouped by folder.
+- Kanban card fields chosen by each user (up to 5, with field icons), several
+  saved Group By fields, fold and unfold for Kanban columns, and a Chart layout
+  on the Activities page.
+- A Not Equals operator for number, date, choice, foreign key and other
+  conditions, and filters on many-to-many fields.
+- Import: Match by (Name, ID or a model's `IMPORT_MATCH_FIELDS`) for foreign
+  keys, and a time zone choice for the file's dates.
+- One-to-One team booking with automatic or manual assignment, optional
+  confirmation, auto cancel, a mail server per booking page, and meeting links
+  from the assigned person's own account.
+- WhatsApp voice notes, a Load Bot Rule action for default bot rules, and a
+  default bot rule that creates a lead for a new number.
+- A generic events system in core (`emit`, `on_event`, `capture_events` and
+  the `list_events` command). Leads react to `meeting.scheduled`.
+- AllRatesToday (ECB) as an exchange rate source that can be picked as the rate
+  source. It is not part of the automatic fallback.
+- `register_target_provider`, `register_table_extras`, `register_report_funnel`
+  and `FIELD_ICONS` for extensions.
+
+### Changed
+
+- Scheduled exports are sent through a chosen outgoing mail server and record
+  whether the last run succeeded or failed.
+- The import reads dates, times and numbers like the create form, saves each
+  record with `save()`, checks values like a form, needs the change permission
+  for updates, and is limited to 10 MB and 10000 rows.
+- The forecast table is laid out like a Group By view, opens on the current
+  quarter, and uses the Currency Management format.
+- The list, split view, Kanban card and detail field pickers share one
+  `FieldSelectorView`, and refuse to save fewer fields than each view needs.
+- Kanban and card view cards are more compact and show a title with three
+  relevant rows.
+- Settings sits in the sidebar below My Jobs instead of a floating button.
+- Report and folder favourites are personal to each user.
+- Home cards open the records they counted. Tasks Today counts every task due
+  today.
+- Records waiting for approval or review are left out of dashboard counts.
+
+### Removed
+
+- Five report views that nothing in the interface called.
+- The Group By Settings action on the Group By layout.
+- `SaveDetailFieldsView`, `ResetDetailFieldsView` and `ResetColumnToDefaultView`
+  (the URL names stay and point at the shared views).
+
+### Fixed
+
+- Malformed ids no longer cause a server error in the recycle bin bulk actions,
+  permission assignment, the duplicate merge, workflow actions and time
+  triggers, theme changes, the forecast target help text, and the calendar
+  preferences.
+- A failed bulk export shows a message, and a single selected record no longer
+  crashes it. The Schedule button works with a long column selection.
+- Exports include display columns such as Status and Related To, and a related
+  record is exported by name.
+- Removing every field in the List Fields dialog no longer breaks the list.
+- Imports no longer shift date-times into UTC, save Excel empty cells as
+  "nan", lose the first column of an Excel CSV, or change records they should
+  not.
+- A holiday no longer requires Created By and Updated By.
+- Lead Stage options show in list filters for users with only view own access.
+
+### Security
+
+- The note detail, search suggestions, tour panel, call access roles and
+  converted lead list need login and an HTMX request.
+- A call log is authorized by its own record.
+- WhatsApp API clients cannot create or move records into another company.
+- The report filter row pages need the report permission and an HTMX request.
+- Uploads to notes and attachments are checked, and the My Holidays detail is
+  limited to the holidays that apply to the user.
+
 ## [1.19.0] — 2026-12-04
 
 ### Breaking

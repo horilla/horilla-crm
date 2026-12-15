@@ -4825,3 +4825,6 @@ msgstr "پیام صوتی به صفحه امن (https) و مرورگری نیا�
 
 msgid "This audio could not be prepared for WhatsApp. Try again."
 msgstr "این صدا برای واتساپ آماده نشد. دوباره تلاش کنید."
+
+msgid "Search Anything..."
+msgstr "جستجو در همه‌چیز..."

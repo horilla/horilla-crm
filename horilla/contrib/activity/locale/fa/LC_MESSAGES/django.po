@@ -567,4 +567,4 @@ msgid "Events Today"
 msgstr "رویدادهای امروز"
 
 msgid "Tasks Today"
-msgstr "کارهای امروز"
+msgstr "وظایف امروز"

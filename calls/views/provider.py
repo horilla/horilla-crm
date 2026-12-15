@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from django.contrib import messages
+from django.db import DataError
 from django.views.decorators.csrf import csrf_exempt
 
 # First party imports (Horilla)
@@ -134,7 +135,21 @@ class CallProviderFieldsView(LoginRequiredMixin, View):
         """Return the fields for the selected provider type, for an HTMX swap."""
         provider_type = request.GET.get("provider_type", "")
         pk = request.GET.get("pk") or request.GET.get("id")
-        instance = CallProvider.objects.filter(pk=pk).first() if pk else None
+        instance = None
+        if pk:
+            # A pk was supplied (edit mode): it must be valid and exist.
+            try:
+                instance = CallProvider.objects.filter(pk=pk).first()
+            except (ValueError, TypeError, OverflowError, DataError):
+                instance = None
+            if instance is None:
+                messages.error(request, _("Call provider not found."))
+                response = ScriptResponse(msgs=True, close=True)
+                # The trigger uses hx-swap="none", which would discard this
+                # script; append it to <body> instead so it actually runs.
+                response["HX-Retarget"] = "body"
+                response["HX-Reswap"] = "beforeend"
+                return response
         form = CallProviderForm(instance=instance)
         visible_fields = set(self.PROVIDER_FIELDS.get(provider_type, []))
         return render(
@@ -233,21 +248,42 @@ class TwilioTwiMLView(View):
     Twilio POSTs here when the call is answered; we reply with <Dial> to bridge
     the call to the destination number.
 
-    This endpoint is CSRF-exempt — Twilio calls it from its servers.
-    The To number is validated to contain only phone-safe characters before
-    being embedded in the XML response.
+    This endpoint is CSRF-exempt and unauthenticated — Twilio/SignalWire call it
+    from their servers. Every request must carry a valid provider signature
+    (keyed by the provider's Auth Token / Signing Key, which covers the URL and
+    all POST params including ``To``). Unknown providers and bad signatures get
+    the same empty 403, so the endpoint reveals nothing about other tenants'
+    providers and cannot be used to bridge calls on someone else's account.
+    The To number is additionally limited to phone-safe characters before being
+    embedded in the XML response.
     """
+
+    SIGNED_PROVIDER_TYPES = ("twilio", "signalwire")
 
     def post(self, request, provider_pk, *args, **kwargs):
         """
         Answer Twilio's POST with TwiML that bridges the call to the
         destination number.
         """
+        # The request carries no tenant context, so the unscoped manager is
+        # required here; the signature check below is what proves ownership.
+        provider = CallProvider.all_objects.filter(
+            pk=provider_pk, provider_type__in=self.SIGNED_PROVIDER_TYPES
+        ).first()
+        try:
+            authentic = bool(provider) and get_adapter(provider).validate_webhook(
+                request
+            )
+        except Exception:
+            logger.exception("TwiML signature validation failed")
+            authentic = False
+        if not authentic:
+            return HttpResponse(status=403)
+
         to_raw = request.POST.get("To", "")
         to_safe = re.sub(r"[^\d+\-\(\)\s]", "", to_raw)
-        provider = CallProvider.all_objects.filter(pk=provider_pk).first()
         record_attrs = ""
-        if provider and provider.recording_enabled:
+        if provider.recording_enabled:
             webhook_url = request.build_absolute_uri(
                 reverse_lazy(
                     "calls:provider_webhook",

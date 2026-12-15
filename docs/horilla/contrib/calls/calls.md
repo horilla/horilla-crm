@@ -203,7 +203,7 @@ Credentials stored via `EncryptedCharField` are decrypted via `_decrypt()` / `se
 
 **`CallProviderListView`** — HTMX list of configured providers (columns: name, type, status, test). Row actions check `calls.view_callprovider` (Test Connection), `calls.change_callprovider` (Edit) and `calls.delete_callprovider` (Delete).
 
-**`CallProviderFieldsView`** — returns provider-specific credential fields as an HTMX fragment when the provider type dropdown changes.
+**`CallProviderFieldsView`** — returns provider-specific credential fields as an HTMX fragment when the provider type dropdown changes. In edit mode it loads the provider from the `pk` query parameter; a `pk` that is not a number, is too large for the database, or matches no provider adds "Call provider not found." and returns a `ScriptResponse` that closes the modal (`HX-Retarget: body`, `HX-Reswap: beforeend`, because the fields trigger uses `hx-swap="none"`). The user settings post treats a non-numeric `provider_id` like a provider that no longer exists, and `CallAccessRolesForm` / `CallAccessUsersForm` (plain forms) call `guard_model_choice_overflow` in `full_clean`, so an out of range role or user id is "Select a valid choice".
 
 **`CallProviderFormView`** — handles both create and update of a `CallProvider` (add or change permission). Detects `pk` in URL kwargs to switch between modes. `CallProviderForm` makes `api_secret` required ("Enter the auth token / API secret.") when adding a provider that is not the Mock type; editing keeps the stored secret when the field is left blank.
 
@@ -213,7 +213,7 @@ Credentials stored via `EncryptedCharField` are decrypted via `_decrypt()` / `se
 
 **`CallProviderStatusUpdateView`** — inline status toggle from the provider list (active / inactive / testing). Returns updated `status_col()` fragment.
 
-**`TwilioTwiMLView`** — CSRF-exempt, returns `<Response><Dial>...</Dial></Response>` XML for Twilio/SignalWire outbound bridging.
+**`TwilioTwiMLView`** — CSRF-exempt, returns `<Response><Dial>...</Dial></Response>` XML for Twilio/SignalWire outbound bridging. Only `twilio` and `signalwire` providers are accepted, and the request must carry a valid provider signature (`X-Twilio-Signature` / `X-SignalWire-Signature`). An unknown provider, a provider with no verification key and a bad signature all get the same empty **403**.
 
 **`ProviderWebhookView`** — CSRF-exempt. Routes incoming webhooks to the correct provider adapter. A provider with no verification key, or a request whose signature does not validate, gets **403** and is not applied. Recording URLs must be `https`. A webhook does not overwrite the duration or recording of a call that has already finished. A valid payload upserts the matching `CallLog`, pushes a `call_status` message to the caller's calls group, and triggers the Activity signal path. The mock provider rejects every webhook. Twilio signs with the Auth Token; Telnyx and SignalWire need the webhook secret, and an active provider saved without that key returns 403 until it is set.
 

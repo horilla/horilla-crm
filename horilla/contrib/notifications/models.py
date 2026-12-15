@@ -12,10 +12,12 @@ from horilla.core.exceptions import ValidationError
 # First-party (Horilla)
 from horilla.db import models
 from horilla.registry.limiters import limit_content_types
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
 
 
+@permission_exempt_model
 class Notification(models.Model):
     """
     Model representing a notification for a user.
@@ -83,6 +85,7 @@ class Notification(models.Model):
         ordering = ["-created_at"]
 
 
+@permission_exempt_model
 class NotificationSoundPreference(models.Model):
     """Per-user preference for notification sound (mute/unmute)."""
 

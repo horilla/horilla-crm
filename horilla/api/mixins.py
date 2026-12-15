@@ -131,7 +131,35 @@ class SearchFilterMixin:
             and request is not None
             and action in getattr(self, "list_actions", ("list",))
         ):
-            queryset = scope_queryset_to_permission(queryset, request.user, "view")
+            permission_model = getattr(self, "permission_model", None)
+            parent_field = getattr(self, "permission_parent_field", None)
+            own_field = getattr(self, "own_records_field", None)
+            if own_field:
+                # Personal records: a user only ever lists their own rows.
+                queryset = queryset.filter(**{own_field: request.user})
+            elif parent_field:
+                # Child records follow the access to the record they belong to.
+                parent_model = queryset.model._meta.get_field(
+                    parent_field
+                ).related_model
+                queryset = queryset.filter(
+                    **{
+                        f"{parent_field}__in": scope_queryset_to_permission(
+                            parent_model.objects.all(), request.user, "view"
+                        )
+                    }
+                )
+            elif permission_model is not None:
+                # Supporting model: follows the permission model's global view
+                # permission (it has no ownership rule of its own).
+                meta = permission_model._meta
+                if not (
+                    request.user.is_superuser
+                    or request.user.has_perm(f"{meta.app_label}.view_{meta.model_name}")
+                ):
+                    queryset = queryset.none()
+            else:
+                queryset = scope_queryset_to_permission(queryset, request.user, "view")
 
         # Apply search if search parameter is provided
         search_term = self.request.query_params.get("search", None)

@@ -146,7 +146,7 @@ def assign_conversation(conversation):
     Assign the conversation to a human agent for follow-up.
 
     v1 simplification: simple round-robin over users who can change WhatsApp
-    conversations. Reusing horilla_crm's Lead assignment rules directly is a
+    accounts (the main WhatsApp permission). Reusing horilla_crm's Lead assignment rules directly is a
     natural follow-up once this flow is validated end-to-end.
     """
     if conversation.assigned_to:
@@ -157,7 +157,7 @@ def assign_conversation(conversation):
     User = get_user_model()
     candidates = User.objects.filter(
         company=conversation.company,
-        groups__permissions__codename="change_whatsappconversation",
+        groups__permissions__codename="change_whatsappaccount",
     ).distinct()
     agent = candidates.order_by("?").first()
     if agent:

@@ -26,6 +26,7 @@ from django.db.models import (
 )
 from django.db.models.fields.json import KT
 from django.db.models.functions import Cast
+from django.utils.functional import lazy
 
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
 from horilla.contrib.reports.utils import (
@@ -34,18 +35,27 @@ from horilla.contrib.reports.utils import (
     register_virtual_field,
     resolve_report_field,
 )
-from horilla.contrib.utils.methods import render_template
+from horilla.contrib.utils.methods import format_date_pattern, render_template
 
 # First party imports (Horilla)
 from horilla.db import models, transaction
 from horilla.registry.feature import register_model_for_feature
 from horilla.registry.limiters import limit_content_types
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
 
 logger = logging.getLogger(__name__)
 
 
+def _title_lazy_eval(template, *parts):
+    return template.format(*parts).title()
+
+
+_title_lazy = lazy(_title_lazy_eval, str)
+
+
+@permission_exempt_model
 class ReportFolder(HorillaCoreModel):
     """Model representing a folder for organizing reports."""
 
@@ -92,25 +102,25 @@ class ReportFolder(HorillaCoreModel):
         """
         return reverse_lazy("reports:report_folder_detail", kwargs={"pk": self.pk})
 
-    def actions(self):
-        """
-        This method for get custom column for action.
-        """
-
+    def _row_actions(self, move):
+        """The row actions of the folder; ``move`` offers the Move button."""
         return render_template(
-            path="reports/folder_actions.html",
-            context={"instance": self},
+            path="reports/object_actions.html",
+            context={
+                "instance": self,
+                "kind": "folder",
+                "owner": self.report_folder_owner,
+                "move": move,
+            },
         )
+
+    def actions(self):
+        """Row actions in the folder lists (no Move button)."""
+        return self._row_actions(move=False)
 
     def actions_detail(self):
-        """
-        This method for get custom column for action.
-        """
-
-        return render_template(
-            path="reports/folder_actions_detail.html",
-            context={"instance": self},
-        )
+        """Row actions on the page of a folder (with the Move button)."""
+        return self._row_actions(move=True)
 
 
 class Report(HorillaCoreModel):
@@ -534,26 +544,23 @@ class Report(HorillaCoreModel):
             return False
 
     def actions(self):
-        """
-        This method for get custom column for action.
-        """
-
+        """Row actions of a report in the lists."""
         return render_template(
-            path="reports/actions.html",
-            context={"instance": self},
+            path="reports/object_actions.html",
+            context={
+                "instance": self,
+                "kind": "report",
+                "owner": self.report_owner,
+                "move": True,
+            },
         )
 
     def actions_detail(self):
-        """
-        This method for get custom column for action.
-        """
-
-        return render_template(
-            path="reports/actions.html",
-            context={"instance": self},
-        )
+        """Row actions of a report on the page of a folder (the same as in the lists)."""
+        return self.actions()
 
 
+@permission_exempt_model
 class HistoricalSnapshot(models.Model):
     """
     The tracked values of one record in one period, for historical trend reports.
@@ -633,10 +640,12 @@ class HistoricalSnapshot(models.Model):
             return None
         granularity = cls.granularity()
         if granularity == "month":
-            return value.strftime("%b %Y")
+            return format_date_pattern(value, "%b %Y")
         if granularity == "week":
-            return value.strftime("Week of %d %b %Y")
-        return value.strftime("%d %b %Y")
+            return _("Week of %(date)s") % {
+                "date": format_date_pattern(value, "%d %b %Y")
+            }
+        return format_date_pattern(value, "%d %b %Y")
 
     @classmethod
     def prune(cls, retention_months=None, today=None):
@@ -685,6 +694,13 @@ class HistoricalTrendManager(models.Manager):
     """Only the snapshot rows of the model a history proxy tracks."""
 
     def get_queryset(self):
+        """
+        The snapshot rows of the tracked model only.
+
+        Narrows ``HistoricalSnapshot`` to the content type of the model that
+        this history proxy tracks. Returns an empty queryset when that model's
+        app is not installed.
+        """
         tracked = self.model.get_tracked_model()
         queryset = super().get_queryset()
         if tracked is None:
@@ -901,7 +917,9 @@ class HistoricalTrendModel(models.Model):
                     app_label=app_label,
                     model_name=name,
                     field_name=cls.history_key(field_name),
-                    verbose_name=f"{relation_field.verbose_name} - {leaf_field.verbose_name}".title(),
+                    verbose_name=_title_lazy(
+                        "{} - {}", relation_field.verbose_name, leaf_field.verbose_name
+                    ),
                     annotation=cls._typed(cls.history_key(field_name), leaf_field),
                     choices=getattr(leaf_field, "choices", None) or None,
                 )
@@ -912,7 +930,7 @@ class HistoricalTrendModel(models.Model):
                 app_label=app_label,
                 model_name=name,
                 field_name=field_name,
-                verbose_name=str(field.verbose_name).title(),
+                verbose_name=_title_lazy("{}", field.verbose_name),
                 annotation=(
                     cls._text(f"{field_name}{cls.LABEL_SUFFIX}")
                     if is_foreign_key

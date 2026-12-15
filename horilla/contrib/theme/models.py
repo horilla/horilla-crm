@@ -14,6 +14,7 @@ from horilla.registry.permission_registry import permission_exempt_model
 from horilla.utils.translation import gettext_lazy as _
 
 
+@permission_exempt_model
 class HorillaColorTheme(models.Model):
     """
     Model to store predefined color themes for Horilla

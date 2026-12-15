@@ -259,6 +259,7 @@ class PinnedView(models.Model):
         indexes = [models.Index(fields=["user", "model_name"])]
 
 
+@permission_exempt_model
 class QuickFilter(models.Model):
     """Store user's quick filter preferences for list views"""
 

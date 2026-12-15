@@ -7,27 +7,19 @@ from horilla.contrib.core.models import HorillaCoreModel, Role
 
 # First party imports (Horilla)
 from horilla.db import models
+from horilla.registry.permission_registry import permission_exempt_model
+from horilla.utils.choices import (
+    ACCESS_ALL,
+    ACCESS_CHOICES,
+    ACCESS_ROLES,
+    ACCESS_USERS,
+    MEETING_PROVIDER_CHOICES,
+)
 from horilla.utils.translation import gettext_lazy as _
 
 PROVIDER_ZOOM = "zoom"
 PROVIDER_GOOGLE_MEET = "google_meet"
 PROVIDER_MS_TEAMS = "ms_teams"
-
-MEETING_PROVIDER_CHOICES = [
-    (PROVIDER_ZOOM, _("Zoom")),
-    (PROVIDER_GOOGLE_MEET, _("Google Meet")),
-    (PROVIDER_MS_TEAMS, _("Microsoft Teams")),
-]
-
-ACCESS_ALL = "all"
-ACCESS_ROLES = "roles"
-ACCESS_USERS = "users"
-
-ACCESS_CHOICES = [
-    (ACCESS_ALL, _("All Users")),
-    (ACCESS_ROLES, _("Specific Roles")),
-    (ACCESS_USERS, _("Specific Users")),
-]
 
 
 class MeetingIntegrationSetting(HorillaCoreModel):
@@ -193,6 +185,7 @@ class MeetingIntegrationSetting(HorillaCoreModel):
         invalidate_company_setting(self.CACHE_NAMESPACE, company_id)
 
 
+@permission_exempt_model
 class UserMeetingConfig(HorillaCoreModel):
     """
     Per-user personal meeting room / link for a given provider.
@@ -228,6 +221,7 @@ class UserMeetingConfig(HorillaCoreModel):
         return f"{self.user} – {self.get_provider_display()}"
 
 
+@permission_exempt_model
 class ZoomOAuthConfig(HorillaCoreModel):
     """Per-user Zoom OAuth credentials and token."""
 
@@ -269,6 +263,7 @@ class ZoomOAuthConfig(HorillaCoreModel):
         return f"Zoom – {self.user}"
 
 
+@permission_exempt_model
 class MicrosoftTeamsOAuthConfig(HorillaCoreModel):
     """Per-user Microsoft Teams OAuth credentials and token."""
 

@@ -11,11 +11,7 @@ from horilla.contrib.generics.views import (
     HorillaSingleFormView,
 )
 from horilla.urls import reverse_lazy
-from horilla.utils.decorators import (
-    htmx_required,
-    method_decorator,
-    permission_required_or_denied,
-)
+from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.functional import cached_property
 from horilla.utils.translation import gettext as _
 from horilla.web import HxTriggerResponse, ScriptResponse
@@ -46,6 +42,19 @@ class CustomCalendarFormView(LoginRequiredMixin, HorillaSingleFormView):
     view_id = "customcalendar-form-view"
     modal_height = False
     return_response = ScriptResponse(reload=True, close=True)
+    # Every user manages their own calendars: no model permission is needed,
+    # access is limited to calendars the user owns instead.
+    skip_permission_check = True
+
+    def get_object_or_error_response(self, request):
+        """Resolve the calendar only among the current user's own calendars."""
+        pk = self.kwargs.get(self.get_pk_key())
+        if pk and not CustomCalendar.objects.filter(pk=pk, user=request.user).exists():
+            return None, ScriptResponse(reload=True, close=True)
+        obj, error_response = super().get_object_or_error_response(request)
+        if error_response is not None:
+            error_response = ScriptResponse(reload=True, close=True)
+        return obj, error_response
 
     @cached_property
     def form_url(self):
@@ -55,14 +64,6 @@ class CustomCalendarFormView(LoginRequiredMixin, HorillaSingleFormView):
             return reverse_lazy("calendar:custom_calendar_update", kwargs={"pk": pk})
         return reverse_lazy("calendar:custom_calendar_create")
 
-    def get_object_or_error_response(self, request):
-        """Return calendar-aware reload script when the custom calendar pk is not found."""
-        obj, error_response = super().get_object_or_error_response(request)
-        if error_response is not None:
-            error_response = ScriptResponse(reload=True, close=True)
-
-        return obj, error_response
-
     def form_valid(self, form):
         if not form.instance.pk:
             form.instance.user = self.request.user
@@ -70,14 +71,16 @@ class CustomCalendarFormView(LoginRequiredMixin, HorillaSingleFormView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("calendar.delete_customcalendar"),
-    name="dispatch",
-)
 class CustomCalendarDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """View to handle deletion of custom calendar records."""
 
     model = CustomCalendar
+    # Users delete their own calendars without a model permission.
+    check_delete_permission = False
+
+    def get_queryset(self):
+        """Limit deletion to the current user's own calendars."""
+        return CustomCalendar.objects.filter(user=self.request.user)
 
     def get_post_delete_response(self):
         return HxTriggerResponse()

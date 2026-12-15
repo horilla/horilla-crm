@@ -54,6 +54,7 @@ from ..models import (
     WhatsAppTemplate,
     normalize_whatsapp_number,
 )
+from ..registration import resolve_record_phone
 from ..services import WhatsAppAPIError, WhatsAppCloudAPIClient
 
 logger = logging.getLogger(__name__)
@@ -96,8 +97,8 @@ def _can_access_conversation(user, conversation, change=False, request=None):
     Linked conversations defer to the related record's access rules, or to the
     access the user was given by opening a record that shares the phone number
     (see ``remember_conversation_grant``). Conversations with no live related
-    record (never linked, or the record was deleted) fall back to the
-    model-level WhatsAppConversation permission instead of being open to every
+    record (never linked, or the record was deleted) fall back to the main
+    WhatsApp permission (WhatsAppAccount) instead of being open to every
     authenticated user.
     """
     if request is not None and session_has_conversation_grant(
@@ -110,7 +111,7 @@ def _can_access_conversation(user, conversation, change=False, request=None):
         return check(user, related_object)
     if getattr(user, "is_superuser", False):
         return True
-    meta = WhatsAppConversation._meta
+    meta = WhatsAppAccount._meta
     codename = "change" if change else "view"
     return user.has_perm(f"{meta.app_label}.{codename}_{meta.model_name}")
 
@@ -198,12 +199,8 @@ def _deliver_message(message_id, attachment_id=None):
 
 
 def _resolve_phone_number(record):
-    """Return the first usable phone number found on a CRM record."""
-    for field_name in ("contact_number", "phone", "secondary_phone"):
-        value = getattr(record, field_name, None)
-        if value:
-            return value
-    return None
+    """Return the phone number for a CRM record, or for the related record it offers."""
+    return resolve_record_phone(record)
 
 
 def _company_accounts(record):

@@ -13,7 +13,13 @@ from horilla.urls import reverse_lazy
 
 # First party imports (Horilla)
 from horilla.utils import timezone
-from horilla.utils.choices import OPERATOR_CHOICES
+from horilla.utils.choices import (
+    ACCESS_ALL,
+    ACCESS_CHOICES,
+    ACCESS_ROLES,
+    ACCESS_USERS,
+    OPERATOR_CHOICES,
+)
 from horilla.utils.translation import gettext_lazy as _
 
 # Activity types the calendar shows (the same ones as its standard calendars).
@@ -35,6 +41,7 @@ def default_activity_types():
     return ",".join(value for value, _label in calendar_activity_type_choices())
 
 
+@permission_exempt_model
 class UserCalendarPreference(HorillaCoreModel):
     """Model to store user calendar preferences."""
 
@@ -76,6 +83,7 @@ class UserCalendarPreference(HorillaCoreModel):
             - {self.color} (Selected: {self.is_selected})"
 
 
+@permission_exempt_model
 class UserAvailability(HorillaCoreModel):
     """Model to store user availability periods."""
 
@@ -131,6 +139,7 @@ class UserAvailability(HorillaCoreModel):
     )
 
 
+@permission_exempt_model
 class CustomCalendar(HorillaCoreModel):
     """User-defined calendar showing the activities of a module's records (optionally filtered)."""
 
@@ -199,17 +208,6 @@ class CustomCalendarCondition(HorillaCoreModel):
 
     def __str__(self):
         return f"{self.custom_calendar_id} - {self.field} {self.operator} {self.value}"
-
-
-ACCESS_ALL = "all"
-ACCESS_ROLES = "roles"
-ACCESS_USERS = "users"
-
-ACCESS_CHOICES = [
-    (ACCESS_ALL, _("All Users")),
-    (ACCESS_ROLES, _("Specific Roles")),
-    (ACCESS_USERS, _("Specific Users")),
-]
 
 
 class GoogleIntegrationSetting(HorillaCoreModel):
@@ -370,6 +368,7 @@ class GoogleIntegrationSetting(HorillaCoreModel):
         return f"Google Integration ({status})"
 
 
+@permission_exempt_model
 class GoogleCalendarConfig(HorillaCoreModel):
     """Stores per-user Google OAuth2 credentials and access token."""
 

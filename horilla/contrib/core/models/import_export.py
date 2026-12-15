@@ -10,6 +10,7 @@ from horilla.contrib.utils.methods import render_template
 
 # First party imports (Horilla)
 from horilla.db import models
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -34,6 +35,7 @@ class HorillaImport(models.Model):
         verbose_name = _("Global Import")
 
 
+@permission_exempt_model
 class ImportHistory(HorillaCoreModel):
     """
     Model to track the history of data imports.

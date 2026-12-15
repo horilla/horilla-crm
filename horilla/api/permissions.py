@@ -75,7 +75,22 @@ class HorillaModelPermissions(permissions.BasePermission):
         if user.is_superuser:
             return True
 
-        model = view.get_queryset().model
+        # Personal records (own_records_field) need no model permission: the
+        # queryset and object checks limit them to the user's own rows.
+        if getattr(view, "own_records_field", None):
+            return True
+        # Child records (permission_parent_field) follow the access to the
+        # record they belong to: the list is scoped to the parent's viewable
+        # rows and each object is checked against its parent. Bulk actions
+        # skip those per-object checks, so they stay superuser-only.
+        parent_field = getattr(view, "permission_parent_field", None)
+        if parent_field:
+            if getattr(view, "action", None) in ("bulk_update", "bulk_delete"):
+                return False
+            return self._parent_has_any(user, view, parent_field, request)
+        # A ViewSet whose model has no permissions of its own (a supporting
+        # model) names the model whose permissions it follows.
+        model = getattr(view, "permission_model", None) or view.get_queryset().model
         app_label = model._meta.app_label
         model_name = model._meta.model_name
 
@@ -112,9 +127,49 @@ class HorillaModelPermissions(permissions.BasePermission):
             return has_any("add")
         return True
 
+    @staticmethod
+    def _parent_has_any(user, view, parent_field, request):
+        """List/create gate for child records: the user needs some access to the parent model."""
+        parent_model = (
+            view.get_queryset().model._meta.get_field(parent_field).related_model
+        )
+        meta = parent_model._meta
+        action = "view" if request.method in permissions.SAFE_METHODS else "change"
+        return any(
+            user.has_perm(f"{meta.app_label}.{action}{own}_{meta.model_name}")
+            for own in ("", "_own")
+        )
+
     def has_object_permission(self, request, view, obj):
         """Check view/change/delete (+ _own via OWNER_FIELDS) for a specific object."""
         user = request.user
+        own_field = getattr(view, "own_records_field", None)
+        if own_field:
+            return user.is_superuser or getattr(obj, f"{own_field}_id", None) == user.pk
+        parent_field = getattr(view, "permission_parent_field", None)
+        if parent_field:
+            parent = getattr(obj, parent_field, None)
+            if user.is_superuser:
+                return True
+            if parent is None:
+                return False
+            if request.method in permissions.SAFE_METHODS:
+                return check_record_access(user, parent)
+            if request.method == "DELETE":
+                return check_record_change_access(user, parent)
+            return check_record_change_access(user, parent)
+        permission_model = getattr(view, "permission_model", None)
+        if permission_model is not None:
+            if user.is_superuser:
+                return True
+            if request.method in permissions.SAFE_METHODS:
+                action = "view"
+            elif request.method == "DELETE":
+                action = "delete"
+            else:
+                action = "change"
+            meta = permission_model._meta
+            return user.has_perm(f"{meta.app_label}.{action}_{meta.model_name}")
         if request.method in permissions.SAFE_METHODS:
             return check_record_access(user, obj)
         if request.method == "DELETE":

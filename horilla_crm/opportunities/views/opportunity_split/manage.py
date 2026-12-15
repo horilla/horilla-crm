@@ -34,13 +34,11 @@ from horilla_crm.opportunities.views.opportunity_split.settings import (
 
 def can_manage_splits(user, opportunity):
     """
-    Same rule as the other related tabs: superuser, the global
-    add_opportunitysplit permission, or change access on the opportunity
-    (change_opportunity, or change_own_opportunity on a record the user owns).
+    Same rule as the other related tabs: superuser, or change access on the
+    opportunity (change_opportunity, or change_own_opportunity on a record the
+    user owns).
     """
-    if getattr(user, "is_superuser", False) or user.has_perm(
-        "opportunities.add_opportunitysplit"
-    ):
+    if getattr(user, "is_superuser", False):
         return True
     return opportunity is not None and check_record_change_access(user, opportunity)
 

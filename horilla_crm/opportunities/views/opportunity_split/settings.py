@@ -26,16 +26,10 @@ from horilla_crm.opportunities.models import (
     OpportunitySplitType,
 )
 
-# Split types are a supporting model of Opportunity Splits, so the Split Settings
-# page follows the Opportunity Split permissions and needs none of its own.
-SPLIT_SETTINGS_VIEW_PERMS = ["opportunities.view_opportunitysplit"]
-SPLIT_SETTINGS_CHANGE_PERM = "opportunities.change_opportunitysplit"
-# Changing the page's own settings (Enable Opportunity Split, who can be added):
-# the split permission, or the opportunity settings permission as before.
-SPLIT_SETTINGS_CHANGE_PERMS = [
-    SPLIT_SETTINGS_CHANGE_PERM,
-    "opportunities.change_opportunitysettings",
-]
+# The Split Settings page follows the Opportunity Settings permissions.
+SPLIT_SETTINGS_VIEW_PERMS = ["opportunities.view_opportunitysettings"]
+SPLIT_SETTINGS_CHANGE_PERM = "opportunities.change_opportunitysettings"
+SPLIT_SETTINGS_CHANGE_PERMS = [SPLIT_SETTINGS_CHANGE_PERM]
 
 
 class TeamSellingRequiredMixin:

@@ -461,6 +461,10 @@ class ForecastTarget(HorillaCoreModel):
     Supports period-based targets only.
     """
 
+    # A target belongs to the user it is assigned to (and their superiors), which
+    # is what the "own" permissions (view_own_forecasttarget, ...) are based on.
+    OWNER_FIELDS = ["assigned_to"]
+
     # User Assignment
     assigned_to = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -668,6 +672,7 @@ class ForecastTargetUser(HorillaCoreModel):
         return f"{self.user.get_full_name()} - {self.forecast_target.name}"
 
 
+@permission_exempt_model
 class ForecastHistory(HistoricalTrendModel, HistoricalSnapshot):
     """Report type that shows how forecast values moved over time."""
 

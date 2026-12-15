@@ -13,11 +13,16 @@ from django.template import engines
 # First-party imports (Horilla)
 from horilla.apps import apps
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
-from horilla.contrib.utils.methods import sanitize_html, sanitize_plain_text
+from horilla.contrib.utils.methods import (
+    format_date_pattern,
+    sanitize_html,
+    sanitize_plain_text,
+)
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 from horilla.core.exceptions import ValidationError
 from horilla.db import models
 from horilla.registry.limiters import limit_content_types
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils.choices import DAY_CHOICES
 from horilla.utils.html import format_html
@@ -631,6 +636,7 @@ class IncomingMail(HorillaCoreModel):
 TOMBSTONE_RELEVANCE_WINDOW = timedelta(days=7)
 
 
+@permission_exempt_model
 class DeletedIncomingMessageId(models.Model):
     """
     A permanent, minimal record of a Message-ID the user explicitly deleted
@@ -665,6 +671,7 @@ class DeletedIncomingMessageId(models.Model):
         verbose_name_plural = _("Deleted Incoming Message IDs")
 
 
+@permission_exempt_model
 class HorillaMailAttachment(HorillaCoreModel):
     """
     Each email can have multiple attachments.
@@ -1049,12 +1056,12 @@ class ExportSchedule(HorillaCoreModel):
                 return format_html(
                     "{}<br><span class='text-xs text-gray-500'>From: {} to {}</span>",
                     text,
-                    self.start_date.strftime("%d %b %Y"),
-                    self.end_date.strftime("%d %b %Y"),
+                    format_date_pattern(self.start_date, "%d %b %Y"),
+                    format_date_pattern(self.end_date, "%d %b %Y"),
                 )
             return format_html(
                 "{}<br><span class='text-xs text-gray-500'>From: {}</span>",
                 text,
-                self.start_date.strftime("%d %b %Y"),
+                format_date_pattern(self.start_date, "%d %b %Y"),
             )
         return format_html("{}", text)

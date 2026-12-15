@@ -772,6 +772,22 @@ class OpportunityContactRole(HorillaCoreModel):
         verbose_name_plural = _("Opportunity Contact Roles")
         unique_together = ("contact", "opportunity")
 
+    def _related_records(self):
+        """The two records this role joins; either may manage it."""
+        return [r for r in (self.opportunity, self.contact) if r is not None]
+
+    def is_change_granted(self, user):
+        """owner_method hook: the user may change the opportunity or the contact."""
+        from horilla.contrib.generics.views.details import check_record_change_access
+
+        return any(check_record_change_access(user, r) for r in self._related_records())
+
+    def is_delete_granted(self, user):
+        """owner_method hook: the user may remove items under the opportunity or the contact."""
+        from horilla.contrib.generics.views.details import check_child_delete_access
+
+        return any(check_child_delete_access(user, r) for r in self._related_records())
+
     def __str__(self):
         return f"{self.contact} - {self.opportunity} ({self.role})"
 
@@ -783,6 +799,7 @@ ACCESS_LEVEL_CHOICES = [
 ]
 
 
+@permission_exempt_model
 class OpportunityTeam(HorillaCoreModel):
     """Represents a team assigned to manage opportunities."""
 
@@ -831,6 +848,7 @@ class OpportunityTeam(HorillaCoreModel):
         return str(self.team_name)
 
 
+@permission_exempt_model
 class OpportunityTeamMember(HorillaCoreModel):
     """Represents a member of an opportunity team with a specific role and access level."""
 
@@ -886,6 +904,17 @@ class OpportunityTeamMember(HorillaCoreModel):
         )
 
         return parent_has_granted_access(self, "opportunity", user, action)
+
+    def is_change_granted(self, user):
+        """owner_method hook: the user may change the opportunity the member is on."""
+        from horilla.contrib.generics.views.details import check_record_change_access
+
+        return self.opportunity is not None and check_record_change_access(
+            user, self.opportunity
+        )
+
+    # Removing a member needs the same access as editing one.
+    is_delete_granted = is_change_granted
 
     def get_edit_url(self):
         """
@@ -1298,7 +1327,7 @@ class OpportunitySplitType(HorillaCoreModel):
                     kwargs={"pk": self.pk},
                 ),
                 # Greyed out for users who lack it (the toggle endpoint needs it).
-                "change_permission": "opportunities.change_opportunitysplit",
+                "change_permission": "opportunities.change_opportunitysettings",
             },
         )
 
@@ -1310,6 +1339,7 @@ class OpportunitySplitType(HorillaCoreModel):
         return not self.totals_100_percent
 
 
+@permission_exempt_model
 class OpportunitySplit(HorillaCoreModel):
     """
     Represents credit splits for each Opportunity.
@@ -1385,6 +1415,7 @@ class OpportunitySplit(HorillaCoreModel):
         )
 
 
+@permission_exempt_model
 class OpportunityHistory(HistoricalTrendModel, HistoricalSnapshot):
     """Report type that shows how opportunity values moved over time."""
 

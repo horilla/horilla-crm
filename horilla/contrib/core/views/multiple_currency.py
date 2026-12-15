@@ -1081,7 +1081,7 @@ class ConversionRateFormView(LoginRequiredMixin, FormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.add_datedconversionrate", modal=True),
+    permission_required_or_denied("core.change_multiplecurrency", modal=True),
     name="dispatch",
 )
 class DatedConversionRateFormView(LoginRequiredMixin, FormView):
@@ -1147,7 +1147,7 @@ class DatedConversionRateFormView(LoginRequiredMixin, FormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.view_datedconversionrate"),
+    permission_required_or_denied("core.view_multiplecurrency"),
     name="dispatch",
 )
 class DatedCurrencyListView(LoginRequiredMixin, HorillaListView):
@@ -1156,6 +1156,9 @@ class DatedCurrencyListView(LoginRequiredMixin, HorillaListView):
     """
 
     model = DatedConversionRate
+    # Dated rates follow the Multiple Currency permissions (the page is already
+    # gated above), so no separate view filter on the rate model.
+    owner_filtration = False
     view_id = "dated-currency-list-view"
     bulk_select_option = False
     search_url = reverse_lazy("core:dated_currency_list_view")
@@ -1187,7 +1190,7 @@ class DatedCurrencyListView(LoginRequiredMixin, HorillaListView):
             "action": "Edit",
             "src": "assets/icons/edit.svg",
             "img_class": "w-4 h-4 flex gap-4",
-            "permission": "core.change_datedconversionrate",
+            "permission": "core.change_multiplecurrency",
             "attrs": """
                         hx-get="{get_edit_url}"
                         hx-target="#modalBox"
@@ -1199,7 +1202,7 @@ class DatedCurrencyListView(LoginRequiredMixin, HorillaListView):
             "action": "Delete",
             "src": "assets/icons/a4.svg",
             "img_class": "w-4 h-4",
-            "permission": "core.delete_datedconversionrate",
+            "permission": "core.change_multiplecurrency",
             "attrs": """
                             hx-post="{get_delete_url}"
                             hx-target="#modalBox"
@@ -1288,7 +1291,7 @@ class CurrencyDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.change_datedconversionrate", modal=True),
+    permission_required_or_denied("core.change_multiplecurrency", modal=True),
     name="dispatch",
 )
 class DatedConversionRateEditView(LoginRequiredMixin, HorillaSingleFormView):
@@ -1297,6 +1300,7 @@ class DatedConversionRateEditView(LoginRequiredMixin, HorillaSingleFormView):
     """
 
     model = DatedConversionRate
+    permission_required = "core.change_multiplecurrency"
     form_title = _("Update Dated Conversion Rate")
     modal_height = False
     fields = ["conversion_rate", "company"]
@@ -1330,7 +1334,7 @@ class DatedConversionRateEditView(LoginRequiredMixin, HorillaSingleFormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.delete_datedconversionrate", modal=True),
+    permission_required_or_denied("core.change_multiplecurrency", modal=True),
     name="dispatch",
 )
 class DatedConversionRateDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
@@ -1339,6 +1343,8 @@ class DatedConversionRateDeleteView(LoginRequiredMixin, HorillaSingleDeleteView)
     """
 
     model = DatedConversionRate
+    # Gated by core.change_multiplecurrency above, not a rate-model permission.
+    check_delete_permission = False
 
     def get(self, request, *args, **kwargs):
         """If the rate is already gone, just refresh the list."""

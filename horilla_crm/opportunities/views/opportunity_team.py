@@ -692,11 +692,10 @@ class OpportunityMemberUpdateView(
         """
         Anyone who can change the parent Opportunity (owner, granted
         edit/owner-level team access, or an admin) may edit a team member's
-        role/access level - OpportunityTeamMember has no OWNER_FIELDS of its
-        own, so the generic change_own_opportunityteammember fallback can
-        never resolve; ownership lives on the opportunity it belongs to.
+        role/access level. No OpportunityTeamMember permission is needed:
+        ownership lives on the opportunity the member belongs to.
         """
-        if super().has_permission():
+        if getattr(self.request.user, "is_superuser", False):
             return True
         pk = self.kwargs.get("pk")
         if not pk:
@@ -814,12 +813,6 @@ class OpportunityMembersDeleteView(
             obj.opportunity and check_record_change_access(user, obj.opportunity)
         ):
             return obj
-        app_label = self.model._meta.app_label
-        model_name = self.model._meta.model_name
-        if user.has_perm(f"{app_label}.delete_{model_name}") or user.has_perm(
-            f"{app_label}.delete_own_{model_name}"
-        ):
-            return obj
         raise PermissionDenied(
             _("You don't have permission to delete this %(model)s.")
             % {"model": force_str(self.model._meta.verbose_name)}
@@ -899,9 +892,7 @@ class AddDefaultTeamView(
         to it, without needing a separate admin-granted permission.
         """
         user = self.request.user
-        if getattr(user, "is_superuser", False) or user.has_perm(
-            "opportunities.add_opportunityteammember"
-        ):
+        if getattr(user, "is_superuser", False):
             return True
         opp_id = self.request.GET.get("id") or self.request.GET.get("opportunity_id")
         if not opp_id:
@@ -1019,7 +1010,7 @@ class AddOpportunityMemberView(
         edit/owner-level team access, or an admin) may add members to its
         team, without needing a separate admin-granted permission.
         """
-        if super().has_permission():
+        if getattr(self.request.user, "is_superuser", False):
             return True
         opp_id = self.request.GET.get("id")
         if not opp_id:

@@ -8,15 +8,19 @@ from datetime import date, datetime, timedelta
 from decimal import ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, ROUND_UP, Decimal
 from functools import lru_cache
 
+from babel.numbers import get_currency_name
+
 # Third-party imports (Django)
 from dateutil.relativedelta import relativedelta
 
 # First party imports (Horilla)
 from django.core.exceptions import ValidationError
+from django.utils.translation import get_language
 from djmoney.settings import CURRENCY_CHOICES
 
 from horilla.contrib.utils.methods import render_template
 from horilla.db import models
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils.choices import DAY_CHOICES, MONTH_CHOICES
 from horilla.utils.translation import gettext_lazy as _
@@ -56,6 +60,24 @@ def currency_symbol(code):
     except Exception:
         pass
     return code
+
+
+def localized_currency_name(code):
+    """Name of a currency in the active language.
+
+    The English names come from djmoney. For other languages the name comes
+    from the CLDR data bundled with Babel, falling back to the English name
+    when Babel has none.
+    """
+    english = dict(CURRENCY_CHOICES).get(code, code)
+    language = (get_language() or "en").replace("_", "-").split("-")[0]
+    if language == "en":
+        return english
+    try:
+        name = get_currency_name(code, locale=language)
+    except Exception:  # unknown locale or code
+        return english
+    return name if name and name != code else english
 
 
 class MultipleCurrency(HorillaCoreModel):
@@ -100,6 +122,10 @@ class MultipleCurrency(HorillaCoreModel):
 
     def __str__(self):
         return str(self.currency)
+
+    def get_currency_display(self):
+        """Currency name in the active language (replaces the English-only default)."""
+        return localized_currency_name(self.currency)
 
     IMPORT_UNIQUE_FIELDS = ("company_id", "currency")
 
@@ -398,6 +424,7 @@ class MultipleCurrency(HorillaCoreModel):
         return reverse_lazy("core:delete_currency", kwargs={"pk": self.pk})
 
 
+@permission_exempt_model
 class DatedConversionRate(HorillaCoreModel):
     """
     Model to store dated conversion rates for a currency and company.
@@ -786,6 +813,7 @@ class FiscalYear(HorillaCoreModel):
         ]
 
 
+@permission_exempt_model
 class FiscalYearInstance(HorillaCoreModel):
     """
     Represents an actual fiscal year instance based on configuration
@@ -814,6 +842,7 @@ class FiscalYearInstance(HorillaCoreModel):
         verbose_name_plural = _("Fiscal Year Instances")
 
 
+@permission_exempt_model
 class Quarter(HorillaCoreModel):
     """
     Represents a quarter within a fiscal year
@@ -843,6 +872,7 @@ class Quarter(HorillaCoreModel):
         verbose_name_plural = _("Quarters")
 
 
+@permission_exempt_model
 class Period(HorillaCoreModel):
     """
     Represents a period within a quarter

@@ -22,6 +22,7 @@ from django.utils.dateparse import parse_date, parse_datetime
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
 from horilla.core.exceptions import FieldDoesNotExist, ValidationError
 from horilla.db import models
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils import timezone
 from horilla.utils.translation import gettext_lazy as _
@@ -462,6 +463,7 @@ class CustomFieldDefinition(HorillaCoreModel):
         return [c.strip() for c in self.choices.split(",") if c.strip()]
 
 
+@permission_exempt_model
 class CustomFieldValue(HorillaCoreModel):
     """
     Stores the value of a custom field for a specific object instance.

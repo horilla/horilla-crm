@@ -5,9 +5,11 @@ from urllib.parse import urlencode
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.template.loader import render_to_string
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
+from horilla.contrib.generics.templatetags.horilla_tags.components import error_box
 from horilla.contrib.generics.views import (
     HorillaRelatedListSectionView,
     HorillaSingleDeleteView,
@@ -28,7 +30,7 @@ from horilla.utils.decorators import (
 from horilla.utils.functional import cached_property  # type: ignore
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
-from horilla.web import HxTriggerResponse, ScriptResponse
+from horilla.web import HttpResponse, HxTriggerResponse, ScriptResponse
 from horilla_crm.contacts.models import ContactAccountRelationship
 from horilla_crm.opportunities.models import (
     Opportunity,
@@ -128,9 +130,10 @@ class OpportunityRelatedLists(LoginRequiredMixin, HorillaRelatedListSectionView)
                                 "action": "edit",
                                 "src": "/assets/icons/edit.svg",
                                 "img_class": "w-4 h-4",
-                                "permission": "opportunities.change_opportunitycontactrole",
-                                "own_permission": "opportunities.change_own_opportunitycontactrole",
-                                "owner_field": "created_by",
+                                # Follows the opportunity the contact is listed on.
+                                "permission": "opportunities.change_opportunity",
+                                "own_permission": "opportunities.change_own_opportunity",
+                                "owner_method": "is_change_granted",
                                 "intermediate_model": "OpportunityContactRole",
                                 "intermediate_field": "contact",
                                 "parent_field": "opportunity",
@@ -146,7 +149,9 @@ class OpportunityRelatedLists(LoginRequiredMixin, HorillaRelatedListSectionView)
                                 "action": "Delete",
                                 "src": "assets/icons/a4.svg",
                                 "img_class": "w-4 h-4",
-                                "permission": "opportunities.delete_opportunitycontactrole",
+                                "permission": "opportunities.change_opportunity",
+                                "own_permission": "opportunities.change_own_opportunity",
+                                "owner_method": "is_delete_granted",
                                 "intermediate_model": "OpportunityContactRole",
                                 "intermediate_field": "contact",
                                 "parent_field": "opportunity",
@@ -220,7 +225,9 @@ class OpportunityRelatedLists(LoginRequiredMixin, HorillaRelatedListSectionView)
                         "action": "Edit",
                         "src": "/assets/icons/edit.svg",
                         "img_class": "w-4 h-4",
-                        "permission": "opportunities.change_opportunityteammember",
+                        "permission": "opportunities.change_opportunity",
+                        "own_permission": "opportunities.change_own_opportunity",
+                        "owner_method": "is_change_granted",
                         "attrs": """
                                     hx-get="{get_edit_url}"
                                     hx-target="#modalBox"
@@ -233,7 +240,9 @@ class OpportunityRelatedLists(LoginRequiredMixin, HorillaRelatedListSectionView)
                         "action": "Delete",
                         "src": "assets/icons/a4.svg",
                         "img_class": "w-4 h-4",
-                        "permission": "opportunities.delete_opportunityteammember",
+                        "permission": "opportunities.change_opportunity",
+                        "own_permission": "opportunities.change_own_opportunity",
+                        "owner_method": "is_change_granted",
                         "attrs": """
                                     hx-post="{get_delete_url}"
                                     hx-target="#deleteModeBox"
@@ -502,6 +511,25 @@ class SelectClosedStageView(LoginRequiredMixin, View):
             context,
         )
 
+    @staticmethod
+    def _stage_error_response(stage_id):
+        """Swap an error box into the form (a 4xx response would not be swapped)."""
+        response = HttpResponse(
+            render_to_string(
+                "components/_error_box.html",
+                error_box(
+                    _('The selected stage "%(stage)s" is invalid.')
+                    % {"stage": str(stage_id)[:50]},
+                    size="sm",
+                    extra_attr="id",
+                    attr_value="stage-error",
+                ),
+            )
+        )
+        response["HX-Retarget"] = "#stage-error"
+        response["HX-Reswap"] = "outerHTML"
+        return response
+
     def post(self, request, *args, **kwargs):
         """Handle the selection of closed won or closed lost."""
         opportunity = get_object_or_404(Opportunity, pk=kwargs.get("pk"))
@@ -510,6 +538,9 @@ class SelectClosedStageView(LoginRequiredMixin, View):
         if not stage_id:
             messages.error(request, _("Please select a stage"))
             return ScriptResponse(msgs=True, reload=True, status=400)
+
+        if not str(stage_id).isdigit():
+            return self._stage_error_response(stage_id)
 
         try:
             stage = OpportunityStage.objects.get(pk=stage_id)

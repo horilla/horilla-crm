@@ -171,6 +171,8 @@ class WhatsAppConversationViewSet(
         "account", "content_type", "assigned_to", "company"
     )
     serializer_class = WhatsAppConversationSerializer
+    # No permissions of its own: follows the main WhatsApp (account) permissions.
+    permission_model = WhatsAppAccount
     permission_classes = [
         permissions.IsAuthenticated,
         IsCompanyMember,
@@ -222,6 +224,8 @@ class WhatsAppMessageViewSet(
         "conversation", "template", "sent_by", "company"
     )
     serializer_class = WhatsAppMessageSerializer
+    # No permissions of its own: follows the main WhatsApp (account) permissions.
+    permission_model = WhatsAppAccount
     permission_classes = [
         permissions.IsAuthenticated,
         IsCompanyMember,
@@ -277,6 +281,8 @@ class WhatsAppAttachmentViewSet(
         "message", "company", "created_by"
     )
     serializer_class = WhatsAppAttachmentSerializer
+    # No permissions of its own: follows the main WhatsApp (account) permissions.
+    permission_model = WhatsAppAccount
     permission_classes = [
         permissions.IsAuthenticated,
         IsCompanyMember,

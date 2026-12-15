@@ -464,6 +464,9 @@ class ImportHistoryView(LoginRequiredMixin, HorillaListView):
     """View to display import history records"""
 
     model = ImportHistory
+    # Gated by core.can_view_horilla_import above; the history has no
+    # permissions of its own, so no row-level view filter on the model.
+    owner_filtration = False
     view_id = "import-history"
     search_url = reverse_lazy("core:import_history_view")
     main_url = reverse_lazy("core:import_history_view")

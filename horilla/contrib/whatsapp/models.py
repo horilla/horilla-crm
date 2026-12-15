@@ -19,6 +19,7 @@ from horilla.contrib.mail.fields import EncryptedCharField
 # First party imports (Horilla)
 from horilla.db import models
 from horilla.registry.limiters import limit_content_types
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
 from horilla.utils.upload import upload_path
@@ -252,6 +253,7 @@ def normalize_whatsapp_number(contact_number):
     return re.sub(r"\D", "", contact_number)
 
 
+@permission_exempt_model
 class WhatsAppConversation(HorillaCoreModel):
     """
     A single WhatsApp conversation thread with a contact number, optionally
@@ -592,6 +594,7 @@ class WhatsAppFlow(HorillaCoreModel):
         )
 
 
+@permission_exempt_model
 class WhatsAppMessage(HorillaCoreModel):
     """
     A single inbound or outbound WhatsApp message within a conversation.
@@ -689,6 +692,7 @@ class WhatsAppMessage(HorillaCoreModel):
         )
 
 
+@permission_exempt_model
 class WhatsAppAttachment(HorillaCoreModel):
     """
     A file/image/document attached to a WhatsApp message.
@@ -893,6 +897,7 @@ class WhatsAppBotRule(HorillaCoreModel):
         )
 
 
+@permission_exempt_model
 class WhatsAppBotRuleNode(HorillaCoreModel):
     """
     A single step in a WhatsAppBotRule: a message, question, condition, CRM
@@ -1242,6 +1247,7 @@ class WhatsAppBotRuleNode(HorillaCoreModel):
         super().save(*args, **kwargs)
 
 
+@permission_exempt_model
 class WhatsAppBotRuleEdge(HorillaCoreModel):
     """
     A directed connection between two WhatsAppBotRuleNodes. `source_handle`
@@ -1284,6 +1290,7 @@ class WhatsAppBotRuleEdge(HorillaCoreModel):
         return f"{self.source_node.node_key}{handle} -> {self.target_node.node_key}"
 
 
+@permission_exempt_model
 class WhatsAppBotRuleSession(HorillaCoreModel):
     """
     Tracks one contact's progress through a WhatsAppBotRule: which node it is
@@ -1378,6 +1385,7 @@ class WhatsAppBotRuleSession(HorillaCoreModel):
         return session, True
 
 
+@permission_exempt_model
 class WhatsAppScheduledResume(HorillaCoreModel):
     """
     A scheduled resumption of a WhatsAppBotRuleSession paused at a `wait`

@@ -216,7 +216,6 @@
                                 </div>
                                 <span class="p-3 text-sm">{% trans "My Calendars" %}</span>
                             </div>
-                            {% if perms.calendar.add_customcalendar %}
                                 <button
                                     type="button"
                                     class="shrink-0 w-8 h-8 flex items-center justify-center text-primary-600 ps-2"
@@ -229,7 +228,6 @@
                                 >
                                     <i class="fa-solid fa-plus text-sm"></i>
                                 </button>
-                            {% endif %}
                         </div>
                         <div>
                             {% for calendar in calendars %}
@@ -364,7 +362,6 @@
                                                         data-calendar-type="custom_{{ cc.id }}"
                                                     >
                                                 </li>
-                                                {% if perms.calendar.change_customcalendar %}
                                                     <li>
                                                         <button
                                                             type="button"
@@ -377,8 +374,6 @@
                                                             {% trans "Edit" %}
                                                         </button>
                                                     </li>
-                                                {% endif %}
-                                                {% if perms.calendar.delete_customcalendar %}
                                                     <li>
                                                         <button
                                                             type="button"
@@ -392,7 +387,6 @@
                                                             {% trans "Delete" %}
                                                         </button>
                                                     </li>
-                                                {% endif %}
                                             </ul>
                                         </div>
                                     </div>

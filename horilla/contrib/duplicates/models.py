@@ -9,6 +9,7 @@ from horilla.contrib.utils.methods import render_template
 # First party imports (Horilla)
 from horilla.core.exceptions import ValidationError
 from horilla.db import models
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 from horilla.utils.choices import OPERATOR_CHOICES
 from horilla.utils.translation import gettext_lazy as _
@@ -51,6 +52,7 @@ class MatchingRule(HorillaCoreModel):
         return f"{self.name} ({self.content_type.model})"
 
 
+@permission_exempt_model
 class MatchingRuleCriteria(HorillaCoreModel):
     """
     Individual criteria/conditions for a matching rule
@@ -256,6 +258,7 @@ class DuplicateRule(HorillaCoreModel):
     alert_message_on_edit_display.short_description = _("Alert Message (Edit)")
 
 
+@permission_exempt_model
 class DuplicateRuleCondition(HorillaCoreModel):
     """
     Defines optional conditions that a record must meet for the duplicate rule to run

@@ -17,6 +17,7 @@ from django_countries.fields import CountryField
 from horilla.contrib.utils.methods import render_template
 from horilla.core.exceptions import ValidationError
 from horilla.db import models
+from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
 
 # First party imports (Horilla)
@@ -368,6 +369,7 @@ class HorillaUserProfile(models.Model):
         verbose_name = _("User Profile")
 
 
+@permission_exempt_model
 class FieldPermission(models.Model):
     """
     Model to store field-level permissions for users and roles

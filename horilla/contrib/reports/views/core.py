@@ -12,10 +12,12 @@ from urllib.parse import urlencode
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.core.exceptions import PermissionDenied
 from django.views.decorators.http import require_POST
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin, login_redirect
+from horilla.contrib.core.utils import get_allowed_user_ids
 from horilla.contrib.generics.views import (
     HorillaListView,
     HorillaNavView,
@@ -64,12 +66,28 @@ REPORT_ACTION_PERMS = [
     "reports.delete_report",
     "reports.delete_own_report",
 ]
+# Folders have no permissions of their own: they follow the Report permissions.
 REPORT_FOLDER_ACTION_PERMS = [
-    "reports.change_reportfolder",
-    "reports.change_own_reportfolder",
-    "reports.delete_reportfolder",
-    "reports.delete_own_reportfolder",
+    "reports.change_report",
+    "reports.change_own_report",
+    "reports.delete_report",
+    "reports.delete_own_report",
 ]
+
+
+def viewable_folders(user):
+    """
+    Report folders ``user`` may view, following the Report permissions:
+    ``view_report`` sees every folder, ``view_own_report`` only the folders
+    owned by the user or a subordinate role.
+    """
+    if user.has_perm("reports.view_report"):
+        return ReportFolder.objects.all()
+    if not user.has_perm("reports.view_own_report"):
+        return ReportFolder.objects.none()
+    return ReportFolder.objects.filter(
+        report_folder_owner__in=list(get_allowed_user_ids(user))
+    )
 
 
 @method_decorator(htmx_required, name="dispatch")
@@ -159,8 +177,8 @@ class ReportNavbar(LoginRequiredMixin, HorillaNavView):
     def second_button(self):
         """Return the configuration for the 'New Folder' button when permitted."""
         if self.request.user.has_perm(
-            "reports.add_reportfolder"
-        ) or self.request.user.has_perm("reports.add_own_reportfolder"):
+            "reports.add_report"
+        ) or self.request.user.has_perm("reports.add_own_report"):
             return {
                 "title": _("New Folder"),
                 "url": f"""{reverse_lazy("reports:create_folder")}?pk={self.request.GET.get("pk", "")}""",
@@ -194,6 +212,7 @@ class ReportsListView(LoginRequiredMixin, HorillaListView):
         """Add page title to the template context."""
         context = super().get_context_data(**kwargs)
         context["title"] = "Reports"
+        context["sidebar_active"] = "all_reports"
         return context
 
     def no_record_add_button(self):
@@ -252,7 +271,7 @@ class FavouriteReportsListView(LoginRequiredMixin, HorillaListView):
     """List view for displaying user's favourite reports."""
 
     model = Report
-    template_name = "favourite_report_list_view.html"
+    template_name = "report_list_view.html"
     view_id = "favourite-reports-list"
     filterset_class = ReportFilter
     search_url = reverse_lazy("reports:favourite_reports_list_view")
@@ -273,6 +292,7 @@ class FavouriteReportsListView(LoginRequiredMixin, HorillaListView):
         """Set page title to 'Favourite Reports'."""
         context = super().get_context_data(**kwargs)
         context["title"] = "Favourite Reports"
+        context["sidebar_active"] = "reports"
         return context
 
     def get_queryset(self):
@@ -322,6 +342,25 @@ class CreateFolderView(LoginRequiredMixin, HorillaSingleFormView):
     full_width_fields = ["name", "parent", "report_folder_owner"]
     hidden_fields = ["parent", "report_folder_owner"]
 
+    def has_permission(self):
+        """Folders follow the Report permissions (add / change, or their own variants)."""
+        user = self.request.user
+        if getattr(user, "is_superuser", False):
+            return True
+        pk = self.kwargs.get("pk")
+        if not pk:
+            return user.has_perm("reports.add_report") or user.has_perm(
+                "reports.add_own_report"
+            )
+        if user.has_perm("reports.change_report"):
+            return True
+        folder = ReportFolder.objects.filter(pk=pk).first()
+        return bool(
+            folder
+            and user.has_perm("reports.change_own_report")
+            and folder.report_folder_owner_id in get_allowed_user_ids(user)
+        )
+
     def get_form(self, form_class=None):
         """Limit form to name field when updating an existing folder (pk in URL)."""
         form = super().get_form(form_class)
@@ -347,16 +386,15 @@ class CreateFolderView(LoginRequiredMixin, HorillaSingleFormView):
 
 
 @method_decorator(
-    permission_required_or_denied(
-        ["reports.view_reportfolder", "reports.view_own_reportfolder"]
-    ),
+    permission_required_or_denied(["reports.view_report", "reports.view_own_report"]),
     name="dispatch",
 )
 class ReportFolderListView(LoginRequiredMixin, HorillaListView):
     """List view for displaying report folders."""
 
-    template_name = "report_folder_detail.html"
+    template_name = "report_list_view.html"
     model = ReportFolder
+    owner_filtration = False
     view_id = "folder-list-view"
     filterset_class = ReportFolderFilter
     search_url = reverse_lazy("reports:report_folder_list")
@@ -367,7 +405,9 @@ class ReportFolderListView(LoginRequiredMixin, HorillaListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(parent=None)
+        queryset = queryset.filter(
+            parent=None, pk__in=viewable_folders(self.request.user)
+        )
         return queryset
 
     @cached_property
@@ -379,8 +419,8 @@ class ReportFolderListView(LoginRequiredMixin, HorillaListView):
         query_string = urlencode(query_params)
         attrs = {}
         if self.request.user.has_perm(
-            "reports.view_reportfolder"
-        ) or self.request.user.has_perm("reports.view_own_reportfolder"):
+            "reports.view_report"
+        ) or self.request.user.has_perm("reports.view_own_report"):
             attrs = {
                 "hx-get": f"{{get_detail_view_url}}?{query_string}",
                 "hx-target": "#mainContent",
@@ -401,6 +441,8 @@ class ReportFolderListView(LoginRequiredMixin, HorillaListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = "Folders"
+        context["sidebar_active"] = "all_folders"
+        context["folder_page"] = True
         return context
 
     @cached_property
@@ -420,8 +462,9 @@ class ReportFolderListView(LoginRequiredMixin, HorillaListView):
 class FavouriteReportFolderListView(LoginRequiredMixin, HorillaListView):
     """List view for displaying user's favourite report folders."""
 
-    template_name = "favourite_folder_list.html"
+    template_name = "report_list_view.html"
     model = ReportFolder
+    owner_filtration = False
     view_id = "favourite-folder-list-view"
     filterset_class = ReportFolderFilter
     search_url = reverse_lazy("reports:favourite_folder_list_view")
@@ -441,7 +484,11 @@ class FavouriteReportFolderListView(LoginRequiredMixin, HorillaListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        queryset = queryset.filter(parent=None, favourited_by=self.request.user)
+        queryset = queryset.filter(
+            parent=None,
+            favourited_by=self.request.user,
+            pk__in=viewable_folders(self.request.user),
+        )
         return queryset
 
     @cached_property
@@ -453,8 +500,8 @@ class FavouriteReportFolderListView(LoginRequiredMixin, HorillaListView):
         query_string = urlencode(query_params)
         attrs = {}
         if self.request.user.has_perm(
-            "reports.view_reportfolder"
-        ) or self.request.user.has_perm("reports.view_own_reportfolder"):
+            "reports.view_report"
+        ) or self.request.user.has_perm("reports.view_own_report"):
             attrs = {
                 "hx-get": f"{{get_detail_view_url}}?{query_string}&source=favourites",
                 "hx-target": "#mainContent",
@@ -475,6 +522,8 @@ class FavouriteReportFolderListView(LoginRequiredMixin, HorillaListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = "Favourite Folders"
+        context["sidebar_active"] = "folders"
+        context["folder_page"] = True
         return context
 
 
@@ -485,8 +534,9 @@ class FavouriteReportFolderListView(LoginRequiredMixin, HorillaListView):
 class ReportFolderDetailView(LoginRequiredMixin, HorillaListView):
     """Detail view for displaying reports within a specific folder."""
 
-    template_name = "report_folder_detail.html"
+    template_name = "report_list_view.html"
     model = ReportFolder
+    owner_filtration = False
     view_id = "report-folder-detail-view"
     filterset_class = ReportFolderFilter
     bulk_select_option = False
@@ -510,9 +560,7 @@ class ReportFolderDetailView(LoginRequiredMixin, HorillaListView):
 
     def _viewable_folders(self, folder_id):
         """The folder's sub-folders the user may view (all, or their own)."""
-        return get_viewable_queryset(self.request.user, ReportFolder).filter(
-            parent__id=folder_id
-        )
+        return viewable_folders(self.request.user).filter(parent__id=folder_id)
 
     def _viewable_reports(self, folder_id):
         """The folder's reports the user may view: by record (all or own) and module."""
@@ -525,8 +573,8 @@ class ReportFolderDetailView(LoginRequiredMixin, HorillaListView):
     def _has_row_action(user, obj):
         """Whether any change or delete action shows on this row for ``user``."""
         if isinstance(obj, ReportFolder):
-            plain = ("reports.change_reportfolder", "reports.delete_reportfolder")
-            own = ("reports.change_own_reportfolder", "reports.delete_own_reportfolder")
+            plain = ("reports.change_report", "reports.delete_report")
+            own = ("reports.change_own_report", "reports.delete_own_report")
             owner = obj.report_folder_owner_id
         else:
             plain = ("reports.change_report", "reports.delete_report")
@@ -609,6 +657,8 @@ class ReportFolderDetailView(LoginRequiredMixin, HorillaListView):
         title = ReportFolder.objects.filter(id=folder_id).first()
         context["title"] = title.name if title else "All Folders"
         context["pk"] = folder_id
+        context["sidebar_active"] = "all_folders"
+        context["folder_page"] = True
 
         for folder in folders:
             folder.item_type = "Folder"
@@ -695,9 +745,7 @@ class ReportFolderDetailView(LoginRequiredMixin, HorillaListView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
-        ["reports.view_reportfolder", "reports.view_own_reportfolder"]
-    ),
+    permission_required_or_denied(["reports.view_report", "reports.view_own_report"]),
     name="dispatch",
 )
 class MarkFolderAsFavouriteView(LoginRequiredMixin, View):
@@ -782,6 +830,23 @@ class FolderDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """View for deleting report folders."""
 
     model = ReportFolder
+    # Folders follow the Report permissions, checked in get_object below.
+    check_delete_permission = False
+
+    def get_object(self, queryset=None):
+        """Allow delete_report, or delete_own_report on a folder the user owns."""
+        obj = super().get_object(queryset)
+        user = self.request.user
+        if (
+            getattr(user, "is_superuser", False)
+            or user.has_perm("reports.delete_report")
+            or (
+                user.has_perm("reports.delete_own_report")
+                and obj.report_folder_owner_id in get_allowed_user_ids(user)
+            )
+        ):
+            return obj
+        raise PermissionDenied(_("You don't have permission to delete this folder."))
 
     def get_post_delete_response(self):
         return HxTriggerResponse()

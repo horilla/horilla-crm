@@ -3,7 +3,6 @@
 # Third-party imports (Django)
 from django.conf import settings
 
-from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.models import HorillaContentType, HorillaCoreModel
 from horilla.contrib.mail.models import HorillaMailConfiguration, HorillaMailTemplate
 from horilla.contrib.utils.methods import render_template
@@ -15,7 +14,11 @@ from horilla.db.models import Q
 from horilla.registry.limiters import limit_content_types
 from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
-from horilla.utils.choices import OPERATOR_CHOICES
+from horilla.utils.choices import (
+    ACTIVITY_STATUS_CHOICES,
+    OPERATOR_CHOICES,
+    TASK_PRIORITY_CHOICES,
+)
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -149,7 +152,7 @@ class CadenceFollowUp(HorillaCoreModel):
     #: The built-in types. ``followup_type`` also takes registered channel keys.
     FOLLOWUP_TYPE_CHOICES = list(BUILTIN_FOLLOWUP_TYPES)
     PREVIOUS_STATUS_CHOICES = tuple(
-        list(Activity.STATUS_CHOICES) + [("overdue", _("Overdue"))]
+        list(ACTIVITY_STATUS_CHOICES) + [("overdue", _("Overdue"))]
     )
     DO_THIS_UNIT_CHOICES = [
         ("immediately", _("Immediately")),
@@ -233,14 +236,14 @@ class CadenceFollowUp(HorillaCoreModel):
     )
     task_status = models.CharField(
         max_length=20,
-        choices=Activity.STATUS_CHOICES,
+        choices=ACTIVITY_STATUS_CHOICES,
         null=True,
         blank=True,
         verbose_name=_("Status"),
     )
     task_priority = models.CharField(
         max_length=20,
-        choices=Activity.TASK_PRIORITY_CHOICES,
+        choices=TASK_PRIORITY_CHOICES,
         null=True,
         blank=True,
         verbose_name=_("Priority"),

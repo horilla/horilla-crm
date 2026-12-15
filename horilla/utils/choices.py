@@ -163,6 +163,68 @@ SHORT_TO_DAY_PREFIX = {
     "sun": "sunday",
 }
 
+# Activity.status
+ACTIVITY_STATUS_CHOICES = [
+    ("not_started", _("Not Started")),
+    ("scheduled", _("Scheduled")),
+    ("in_progress", _("In Progress")),
+    ("waiting", _("Waiting on Someone")),
+    ("completed", _("Completed")),
+    ("cancelled", _("Cancelled")),
+    ("deferred", _("Deferred")),
+]
+
+# Access type for meetings, calendars and call integration settings
+ACCESS_ALL = "all"
+ACCESS_ROLES = "roles"
+ACCESS_USERS = "users"
+
+ACCESS_CHOICES = [
+    (ACCESS_ALL, _("All Users")),
+    (ACCESS_ROLES, _("Specific Roles")),
+    (ACCESS_USERS, _("Specific Users")),
+]
+
+# Lead.lead_source and Account.account_source
+LEAD_SOURCE_CHOICES = [
+    ("website", _("Website")),
+    ("referral", _("Referral")),
+    ("event", _("Event")),
+    ("campaign", _("Campaign")),
+    ("phone", _("Phone")),
+    ("email", _("Email")),
+    ("social_media", _("Social Media")),
+    ("partner", _("Partner")),
+    ("other", _("Other")),
+]
+
+# Lead.industry and Account.industry
+INDUSTRY_CHOICES = [
+    ("finance", _("Finance")),
+    ("healthcare", _("Healthcare")),
+    ("manufacturing", _("Manufacturing")),
+    ("agriculture", _("Agriculture")),
+    ("construction", _("Construction")),
+    ("banking", _("Banking")),
+    ("education", _("Education")),
+    ("insurance", _("Insurance")),
+    ("other", _("Other")),
+]
+
+# Activity.meeting_provider, Meeting.provider and Booking meeting provider
+MEETING_PROVIDER_CHOICES = [
+    ("zoom", _("Zoom")),
+    ("google_meet", _("Google Meet")),
+    ("ms_teams", _("Microsoft Teams")),
+]
+
+# Activity.task_priority
+TASK_PRIORITY_CHOICES = [
+    ("high", _("High")),
+    ("medium", _("Medium")),
+    ("low", _("Low")),
+]
+
 OPERATOR_CHOICES = [
     ("exact", _("Equals")),
     ("ne", _("Not Equals")),

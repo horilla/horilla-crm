@@ -14,14 +14,9 @@ from horilla.contrib.utils.methods import render_template
 # First party imports (Horilla)
 from horilla.db import models
 from horilla.urls import reverse
+from horilla.utils.choices import MEETING_PROVIDER_CHOICES
 from horilla.utils.translation import gettext_lazy as _
 from horilla.utils.urls import build_absolute_url as build_public_booking_url
-
-MEETING_PROVIDER_CHOICES = [
-    ("zoom", _("Zoom")),
-    ("google_meet", _("Google Meet")),
-    ("ms_teams", _("Microsoft Teams")),
-]
 
 BOOKING_STATUS_CHOICES = [
     ("pending", _("Pending")),
@@ -300,8 +295,6 @@ class BookingPage(HorillaCoreModel):
         ),
     )
 
-    OWNER_FIELDS = ["host"]
-
     class Meta:
         """Meta options for BookingPage."""
 
@@ -470,11 +463,7 @@ class Booking(HorillaCoreModel):
             editable = True
         elif not user.is_authenticated:
             editable = False
-        elif (
-            user.has_perm("booking.change_booking")
-            or user.has_perm("booking.change_own_booking")
-            or self.assigned_to_id == user.pk
-        ):
+        elif user.has_perm("booking.change_booking") or self.assigned_to_id == user.pk:
             editable = True
         elif self.can_be_decided_by(user):
             editable = True

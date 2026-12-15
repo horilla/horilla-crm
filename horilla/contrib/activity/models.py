@@ -22,6 +22,11 @@ from horilla.db import models
 from horilla.registry.limiters import limit_content_types
 from horilla.urls import reverse_lazy
 from horilla.utils import timezone
+from horilla.utils.choices import (
+    ACTIVITY_STATUS_CHOICES,
+    MEETING_PROVIDER_CHOICES,
+    TASK_PRIORITY_CHOICES,
+)
 from horilla.utils.translation import gettext_lazy as _
 
 
@@ -41,29 +46,13 @@ class Activity(HorillaCoreModel):
         ("task", _("Task")),
         ("log_call", _("Call")),
     ]
-    STATUS_CHOICES = [
-        ("not_started", _("Not Started")),
-        ("scheduled", _("Scheduled")),
-        ("in_progress", _("In Progress")),
-        ("waiting", _("Waiting on Someone")),
-        ("completed", _("Completed")),
-        ("cancelled", _("Cancelled")),
-        ("deferred", _("Deferred")),
-    ]
-    TASK_PRIORITY_CHOICES = [
-        ("high", _("High")),
-        ("medium", _("Medium")),
-        ("low", _("Low")),
-    ]
+    STATUS_CHOICES = ACTIVITY_STATUS_CHOICES
+    TASK_PRIORITY_CHOICES = TASK_PRIORITY_CHOICES
     CALL_TYPE_CHOICES = [
         ("inbound", _("Inbound")),
         ("outbound", _("Outbound")),
     ]
-    MEETING_PROVIDER_CHOICES = [
-        ("zoom", _("Zoom")),
-        ("google_meet", _("Google Meet")),
-        ("ms_teams", _("Microsoft Teams")),
-    ]
+    MEETING_PROVIDER_CHOICES = MEETING_PROVIDER_CHOICES
 
     # Common fields from GeneralActivity
     subject = models.CharField(max_length=100, verbose_name=_("Subject"))

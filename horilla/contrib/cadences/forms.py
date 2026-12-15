@@ -9,7 +9,6 @@ from django.conf import settings
 # First party imports (Horilla)
 from horilla.apps import apps
 from horilla.auth.models import User
-from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.mail.models import HorillaMailConfiguration, HorillaMailTemplate
@@ -17,6 +16,7 @@ from horilla.contrib.utils.middlewares import get_active_company
 from horilla.core.exceptions import ValidationError
 from horilla.db import models as horilla_models
 from horilla.urls import reverse, reverse_lazy
+from horilla.utils.choices import ACTIVITY_STATUS_CHOICES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -744,7 +744,7 @@ class CadenceFollowUpForm(HorillaModelForm):
             ]
             return [c for c in choices if c[0] not in used_statuses]
         if previous_type == "task":
-            choices = list(Activity.STATUS_CHOICES)
+            choices = list(ACTIVITY_STATUS_CHOICES)
             return [c for c in choices if c[0] not in used_statuses]
         if previous_type and not is_builtin_followup_type(previous_type):
             # A channel message only reaches "sent"; nothing reports it later.

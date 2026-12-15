@@ -8,13 +8,13 @@ from urllib.parse import urlparse
 from django.utils.html import escape
 
 from horilla.auth.mixins import LoginRequiredMixin
-from horilla.contrib.activity.models import Activity
 from horilla.contrib.generics.views import HorillaNavView
 from horilla.contrib.generics.views.details import HorillaDetailView
 from horilla.db.models import Count
 
 # First party imports (Horilla)
 from horilla.urls import reverse, reverse_lazy
+from horilla.utils.choices import ACTIVITY_STATUS_CHOICES
 from horilla.utils.decorators import (
     htmx_required,
     method_decorator,
@@ -109,7 +109,7 @@ class CadenceDetailView(LoginRequiredMixin, HorillaDetailView):
         if previous_type == "call":
             return {"scheduled", "completed", "overdue", "cancelled"}
         if previous_type == "task":
-            return {key for key, _ in Activity.STATUS_CHOICES}
+            return {key for key, _ in ACTIVITY_STATUS_CHOICES}
         return {
             "scheduled",
             "completed",

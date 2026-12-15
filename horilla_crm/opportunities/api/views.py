@@ -30,6 +30,7 @@ from horilla_crm.opportunities.api.serializers import (
 from horilla_crm.opportunities.models import (
     DefaultOpportunityMember,
     Opportunity,
+    OpportunitySettings,
     OpportunityStage,
     OpportunityTeam,
     OpportunityTeamMember,
@@ -107,6 +108,8 @@ class OpportunityTeamViewSet(
         IsCompanyMember,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    permission_model = OpportunitySettings
     scope_list_to_view_permission = True
     search_fields = ["team_name"]
     filterset_fields = ["owner", "company"]
@@ -134,6 +137,8 @@ class OpportunityTeamMemberViewSet(
         IsCompanyMember,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    permission_parent_field = "opportunity"
     scope_list_to_view_permission = True
     search_fields = ["user__first_name", "user__last_name", "team_role"]
     filterset_fields = [
@@ -157,6 +162,8 @@ class DefaultOpportunityMemberViewSet(
         IsCompanyMember,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    permission_model = OpportunitySettings
     scope_list_to_view_permission = True
     search_fields = ["user__first_name", "user__last_name", "team_role"]
     filterset_fields = [

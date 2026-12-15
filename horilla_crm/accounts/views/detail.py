@@ -9,6 +9,9 @@ Handles the account detail page, its tabs, hierarchy and notes/attachments.
 from functools import cached_property
 from urllib.parse import urlencode
 
+# Third-party imports (Django)
+from django.contrib import messages
+
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.activity.views import HorillaActivitySectionView
@@ -21,7 +24,7 @@ from horilla.contrib.generics.views import (
     HorillaNotesAttachementSectionView,
     HorillaRelatedListSectionView,
 )
-from horilla.shortcuts import get_object_or_404, render
+from horilla.shortcuts import render
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import (
     htmx_required,
@@ -31,6 +34,7 @@ from horilla.utils.decorators import (
 from horilla.utils.html import escapejs
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
+from horilla.web import ScriptResponse
 
 # Local imports
 from horilla_crm.accounts.models import Account, PartnerAccountRelationship
@@ -274,9 +278,10 @@ class AccountRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
                         "actions": [
                             (
                                 {
-                                    "permission": "contacts.change_contactaccountrelationship",
-                                    "own_permission": "contacts.change_own_contactaccountrelationship",
-                                    "owner_field": "created_by",
+                                    # Follows the account the contact is listed on.
+                                    "permission": "accounts.change_account",
+                                    "own_permission": "accounts.change_own_account",
+                                    "owner_method": "is_change_granted",
                                     "intermediate_model": "ContactAccountRelationship",
                                     "intermediate_field": "contact",
                                     "parent_field": "account",
@@ -293,7 +298,12 @@ class AccountRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
                             ),
                             (
                                 {
-                                    "permission": "contacts.delete_contactaccountrelationship",
+                                    "permission": "accounts.change_account",
+                                    "own_permission": "accounts.change_own_account",
+                                    "owner_method": "is_delete_granted",
+                                    "intermediate_model": "ContactAccountRelationship",
+                                    "intermediate_field": "contact",
+                                    "parent_field": "account",
                                     "action": "Delete",
                                     "src": "assets/icons/a4.svg",
                                     "img_class": "w-4 h-4",
@@ -584,7 +594,18 @@ class AccountHierarchyView(LoginRequiredMixin, View):
         account_id = request.GET.get("id")
         if not account_id:
             return render(request, "403.html", {"modal": True})
-        account = get_object_or_404(Account, pk=account_id)
+        account = (
+            Account.objects.filter(pk=account_id).first()
+            if str(account_id).isdigit()
+            else None
+        )
+        if account is None:
+            messages.error(
+                request,
+                _('The selected account "%(account)s" is invalid.')
+                % {"account": str(account_id)[:50]},
+            )
+            return ScriptResponse(close=True, msgs=True)
         root_account = _get_root_account(account)
         root = _build_account_tree(root_account)
         return render(

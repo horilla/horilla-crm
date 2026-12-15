@@ -7,6 +7,11 @@ Includes the contact detail page, its tabs, hierarchy and notes/attachments.
 from functools import cached_property
 from urllib.parse import urlencode
 
+# Third-party imports (Django)
+from django.contrib import messages
+from django.db import DataError
+from django.http import Http404
+
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.activity.views import HorillaActivitySectionView
@@ -29,6 +34,7 @@ from horilla.utils.decorators import (
 from horilla.utils.html import escapejs
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
+from horilla.web import ScriptResponse
 
 # Local imports
 from horilla_crm.contacts.models import Contact, ContactAccountRelationship
@@ -468,9 +474,10 @@ class ContactRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
                                 "action": _("Edit"),
                                 "src": "assets/icons/edit.svg",
                                 "img_class": "w-4 h-4",
-                                "permission": "contacts.change_contactaccountrelationship",
-                                "own_permission": "contacts.change_own_contactaccountrelationship",
-                                "owner_field": "created_by",
+                                # Follows the contact the account is listed on.
+                                "permission": "contacts.change_contact",
+                                "own_permission": "contacts.change_own_contact",
+                                "owner_method": "is_change_granted",
                                 "intermediate_model": "ContactAccountRelationship",
                                 "intermediate_field": "account",
                                 "parent_field": "contact",
@@ -486,7 +493,12 @@ class ContactRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView):
                                     "action": "Delete",
                                     "src": "assets/icons/a4.svg",
                                     "img_class": "w-4 h-4",
-                                    "permission": "contacts.delete_contactaccountrelationship",
+                                    "permission": "contacts.change_contact",
+                                    "own_permission": "contacts.change_own_contact",
+                                    "owner_method": "is_delete_granted",
+                                    "intermediate_model": "ContactAccountRelationship",
+                                    "intermediate_field": "account",
+                                    "parent_field": "contact",
                                     "attrs": """
                                         hx-post="{get_delete_related_accounts_url}"
                                         hx-target="#deleteModeBox"
@@ -607,7 +619,12 @@ class ContactHierarchyView(LoginRequiredMixin, View):
         contact_id = request.GET.get("id")
         if not contact_id:
             return render(request, "403.html", {"modal": True})
-        contact = get_object_or_404(Contact, pk=contact_id)
+        try:
+            contact = get_object_or_404(Contact, pk=contact_id)
+        except (Http404, ValueError, TypeError, OverflowError, DataError):
+            # Missing, non-numeric (e.g. "abc") or oversized contact id.
+            messages.error(request, _("Contact not found."))
+            return ScriptResponse(msgs=True, close=True)
         root_contact = _get_root_contact(contact)
         root = _build_contact_tree(root_contact)
         return render(

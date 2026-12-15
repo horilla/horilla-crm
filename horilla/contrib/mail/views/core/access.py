@@ -4,8 +4,9 @@ Access rule for the mail views used from a record's Email tab.
 Mail linked to a record (a lead, contact, opportunity, ...) is sent, scheduled
 and edited under the permissions of that record: anyone who may change the
 record may send mail from it, with no mail-model permission needed, just as
-the WhatsApp tab works. Mail that is not linked to a record still needs the
-mail model's own permissions.
+the WhatsApp tab works. A mail-model permission does not open a record the
+user may not change. Mail that is not linked to a record still needs the mail
+model's own permissions.
 """
 
 from functools import wraps
@@ -42,8 +43,9 @@ def _linked_record(request, kwargs):
 
 def record_or_mail_permission_required(perms):
     """
-    ``dispatch`` decorator: allow superusers, anyone who may change the record
-    the mail is linked to, or anyone holding one of the mail model ``perms``.
+    ``dispatch`` decorator: allow superusers. For mail linked to a record, only
+    anyone who may change that record; for mail not linked to a record, anyone
+    holding one of the mail model ``perms``.
     """
 
     def decorator(view_func):
@@ -54,8 +56,10 @@ def record_or_mail_permission_required(perms):
             if not user.is_authenticated or user.is_superuser:
                 return view_func(request, *args, **kwargs)
             record = _linked_record(request, kwargs)
-            if record is not None and check_record_change_access(user, record):
-                return view_func(request, *args, **kwargs)
+            if record is not None:
+                if check_record_change_access(user, record):
+                    return view_func(request, *args, **kwargs)
+                return render(request, "403.html", status=403)
             if any(user.has_perm(perm) for perm in perms):
                 return view_func(request, *args, **kwargs)
             return render(request, "403.html", status=403)

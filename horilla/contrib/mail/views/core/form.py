@@ -11,7 +11,7 @@ from horilla.apps import apps
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.views.details import check_record_access
+from horilla.contrib.generics.views.details import check_record_change_access
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
 from horilla.core.exceptions import ValidationError
 from horilla.shortcuts import render
@@ -49,7 +49,7 @@ class HorillaMailFormView(LoginRequiredMixin, TemplateView):
                 ct = HorillaContentType.objects.get(model=model_name.lower())
                 model_class = apps.get_model(ct.app_label, ct.model)
                 related_obj = model_class.objects.get(pk=object_id)
-                return check_record_access(user, related_obj)
+                return check_record_change_access(user, related_obj)
             except Exception:
                 pass
         # Fallback: draft pk in URL kwargs — look up parent via draft's content_type
@@ -62,7 +62,7 @@ class HorillaMailFormView(LoginRequiredMixin, TemplateView):
                         draft.content_type.app_label, draft.content_type.model
                     )
                     related_obj = model_class.objects.get(pk=draft.object_id)
-                    return check_record_access(user, related_obj)
+                    return check_record_change_access(user, related_obj)
             except Exception:
                 pass
         return False
@@ -329,7 +329,7 @@ class HorillaMailFormView(LoginRequiredMixin, TemplateView):
                         return HxTriggerResponse(extra="closehorillaModal();")
 
             if (
-                not request.user.has_perm("mail.add_horillamail")
+                not request.user.is_superuser
                 and content_type
                 and form_data.get("object_id")
             ):
@@ -338,7 +338,7 @@ class HorillaMailFormView(LoginRequiredMixin, TemplateView):
                         content_type.app_label, content_type.model
                     )
                     related_obj = model_class.objects.get(pk=form_data["object_id"])
-                    if not check_record_access(request.user, related_obj):
+                    if not check_record_change_access(request.user, related_obj):
                         return render(request, "403.html", status=403)
                 except Exception:
                     return render(request, "403.html", status=403)

@@ -23,7 +23,6 @@ logger = logging.getLogger(__name__)
     record_or_mail_permission_required(
         [
             "mail.change_horillamail",
-            "mail.change_own_horillamail",
         ]
     ),
     name="dispatch",
@@ -65,7 +64,6 @@ class AddEmailView(LoginRequiredMixin, View):
     record_or_mail_permission_required(
         [
             "mail.change_horillamail",
-            "mail.change_own_horillamail",
         ]
     ),
     name="dispatch",
@@ -108,7 +106,6 @@ class RemoveEmailView(LoginRequiredMixin, View):
     record_or_mail_permission_required(
         [
             "mail.view_horillamail",
-            "mail.view_own_horillamail",
         ]
     ),
     name="dispatch",

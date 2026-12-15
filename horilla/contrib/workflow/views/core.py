@@ -235,6 +235,9 @@ class WorkflowRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
             obj_id = int(str(obj).split("?")[0].strip())
         except (TypeError, ValueError):
             return None
+        if obj_id < 0:
+            # The URL pattern only accepts digits, so a negative id can't be reversed.
+            return None
         return {
             "url": f"{reverse('workflow:workflow_rule_update_view', kwargs={'pk': obj_id})}?new=true&obj={obj_id}",
             "title": mark_safe(
@@ -581,6 +584,8 @@ class WorkflowTimeTriggerHistoryView(LoginRequiredMixin, HorillaListView):
     """List view showing all ScheduledWorkflowExecution history for a rule's time triggers."""
 
     model = ScheduledWorkflowExecution
+    # Gated by workflow.view_workflowrule above; executions have no permissions of their own.
+    owner_filtration = False
     template_name = "workflow_tt_history_modal.html"
     view_id = "workflow-tt-history-list"
     filterset_class = ScheduledWorkflowExecutionFilter

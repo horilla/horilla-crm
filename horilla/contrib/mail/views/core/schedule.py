@@ -15,7 +15,6 @@ from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.views import HorillaSingleDeleteView
 from horilla.contrib.generics.views.details import (
     check_child_delete_access,
-    check_record_access,
     check_record_change_access,
 )
 from horilla.contrib.utils.middlewares import _thread_local, get_active_company
@@ -35,6 +34,11 @@ from .access import record_or_mail_permission_required
 logger = logging.getLogger(__name__)
 
 
+def _invalid_pk_message(pk):
+    """Message for a draft mail id that is not a number."""
+    return _('The selected mail "%(mail)s" is invalid.') % {"mail": str(pk)[:50]}
+
+
 @method_decorator(htmx_required, name="dispatch")
 class HorillaMailtDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """
@@ -46,10 +50,12 @@ class HorillaMailtDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
     def _can_delete_mail(self, request, pk):
         user = request.user
-        if user.is_superuser or user.has_perm("mail.delete_horillamail"):
+        if user.is_superuser:
             return True
         try:
             mail = HorillaMail.objects.get(pk=pk)
+            if not (mail.content_type and mail.object_id):
+                return user.has_perm("mail.delete_horillamail")
             if mail.content_type and mail.object_id:
                 model_class = apps.get_model(
                     mail.content_type.app_label, mail.content_type.model
@@ -118,7 +124,6 @@ class HorillaMailtDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     record_or_mail_permission_required(
         [
             "mail.add_horillamail",
-            "mail.add_own_horillamail",
         ]
     ),
     name="dispatch",
@@ -160,10 +165,12 @@ class ScheduleMailView(LoginRequiredMixin, View):
         pk=None,
         is_reschedule=False,
         scheduled_at="",
+        invalid_pk=False,
     ):
         """Render error response with form context."""
         non_field_errors = {k: v for k, v in errors.items() if k != "schedule_datetime"}
         context = {
+            "invalid_pk": invalid_pk,
             "model_name": model_name,
             "object_id": object_id,
             "pk": pk,
@@ -194,18 +201,32 @@ class ScheduleMailView(LoginRequiredMixin, View):
                 request, errors, pk=pk, is_reschedule=True, scheduled_at=scheduled_at
             )
 
-        if not request.user.has_perm("mail.add_horillamail"):
-            if draft_mail.created_by != request.user:
-                errors["non_field_error"] = _(
-                    "You do not have permission to reschedule this mail."
+        if draft_mail.content_type and draft_mail.object_id:
+            # A mail under a record is rescheduled by whoever may change it.
+            try:
+                related = apps.get_model(
+                    draft_mail.content_type.app_label, draft_mail.content_type.model
+                ).objects.get(pk=draft_mail.object_id)
+                allowed = request.user.is_superuser or check_record_change_access(
+                    request.user, related
                 )
-                return self._render_error_response(
-                    request,
-                    errors,
-                    pk=pk,
-                    is_reschedule=True,
-                    scheduled_at=scheduled_at,
-                )
+            except Exception:
+                allowed = False
+        else:
+            allowed = request.user.has_perm("mail.add_horillamail") or (
+                draft_mail.created_by == request.user
+            )
+        if not allowed:
+            errors["non_field_error"] = _(
+                "You do not have permission to reschedule this mail."
+            )
+            return self._render_error_response(
+                request,
+                errors,
+                pk=pk,
+                is_reschedule=True,
+                scheduled_at=scheduled_at,
+            )
 
         schedule_at, validation_errors = self._validate_schedule_datetime(scheduled_at)
         if validation_errors:
@@ -255,7 +276,8 @@ class ScheduleMailView(LoginRequiredMixin, View):
     ):
         """Get existing draft mail or create a new one."""
         draft_mail = None
-        if pk:
+        # pk comes from the query string and can be empty or the text "None"
+        if pk and str(pk).isdigit():
             try:
                 draft_mail = HorillaMail.objects.get(
                     pk=pk,
@@ -316,6 +338,20 @@ class ScheduleMailView(LoginRequiredMixin, View):
         pk = request.GET.get("pk")
         is_reschedule = False
 
+        if str(pk) in ("None", "null"):
+            pk = ""
+        if pk and not str(pk).isdigit():
+            return self._render_error_response(
+                request,
+                {"non_field_error": _invalid_pk_message(pk)},
+                model_name,
+                object_id,
+                "",
+                is_reschedule,
+                scheduled_at,
+                invalid_pk=True,
+            )
+
         company = get_active_company(request)
         setattr(_thread_local, "from_mail_id", from_mail_id)
 
@@ -352,11 +388,7 @@ class ScheduleMailView(LoginRequiredMixin, View):
                     scheduled_at,
                 )
 
-        if (
-            content_type
-            and object_id
-            and not request.user.has_perm("mail.add_horillamail")
-        ):
+        if content_type and object_id and not request.user.is_superuser:
             try:
                 model_class = apps.get_model(content_type.app_label, content_type.model)
                 related_obj = model_class.objects.get(pk=object_id)
@@ -457,7 +489,6 @@ class ScheduleMailView(LoginRequiredMixin, View):
     record_or_mail_permission_required(
         [
             "mail.add_horillamail",
-            "mail.add_own_horillamail",
         ]
     ),
     name="dispatch",
@@ -476,11 +507,7 @@ class ScheduleMailModallView(LoginRequiredMixin, View):
         is_reschedule = bool(kwargs.get("pk"))
         scheduled_at_formatted = ""
 
-        if (
-            not request.user.has_perm("mail.add_horillamail")
-            and model_name
-            and object_id
-        ):
+        if model_name and object_id and not request.user.is_superuser:
             try:
                 ct = HorillaContentType.objects.get(model=model_name.lower())
                 model_class = apps.get_model(ct.app_label, ct.model)
@@ -490,6 +517,15 @@ class ScheduleMailModallView(LoginRequiredMixin, View):
             except Exception:
                 return render(request, "403.html", status=403)
 
+        non_field_errors = []
+        invalid_pk = False
+        # The compose form treats an empty, "None" or "null" pk as "no draft yet"
+        if str(pk) in ("None", "null"):
+            pk = ""
+        if pk and not str(pk).isdigit():
+            non_field_errors.append(_invalid_pk_message(pk))
+            invalid_pk = True
+            pk = ""
         if pk:
             mail = get_object_or_404(HorillaMail, pk=pk)
             if mail.scheduled_at:
@@ -503,6 +539,8 @@ class ScheduleMailModallView(LoginRequiredMixin, View):
             "pk": pk,
             "is_reschedule": is_reschedule,
             "scheduled_at": scheduled_at_formatted,
+            "non_field_errors": non_field_errors,
+            "invalid_pk": invalid_pk,
         }
 
         return render(request, "schedule_mail_form.html", context)

@@ -76,6 +76,8 @@ class UserCalendarPreferenceViewSet(
         IsCompanyMember,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    own_records_field = "user"
     scope_list_to_view_permission = True
 
     # Enable search across common fields
@@ -143,6 +145,8 @@ class UserAvailabilityViewSet(
         IsCompanyMember,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    own_records_field = "user"
     scope_list_to_view_permission = True
     list_actions = ("list", "current")
 

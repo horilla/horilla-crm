@@ -45,6 +45,10 @@ class LoginHistoryDisplayExtension(HorillaCoreModel):
         "is_login_icon": "Is Active",
     }
 
+    def is_owned_by(self, user):
+        """A history row belongs to the user who logged in (enables the "own" permissions)."""
+        return getattr(self, "user_id", None) == getattr(user, "pk", None)
+
     def user_status(self):
         """Return 'Login' or 'Logout' based on is_logged_in status."""
         if self.is_logged_in is True:

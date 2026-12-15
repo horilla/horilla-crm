@@ -119,6 +119,9 @@ class ReviewProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
             process_pk = int(pk)
         except (TypeError, ValueError):
             return None
+        if process_pk < 0:
+            # The URL patterns only accept digits, so a negative id can't be reversed.
+            return None
 
         return {
             "url": reverse(
@@ -141,6 +144,9 @@ class ReviewProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
         try:
             process_pk = int(pk)
         except (TypeError, ValueError):
+            return None
+        if process_pk < 0:
+            # The URL patterns only accept digits, so a negative id can't be reversed.
             return None
 
         return {
@@ -205,8 +211,6 @@ class ReviewProcessListView(LoginRequiredMixin, HorillaListView):
             "hx-push-url": "true",
             "hx-select": "#review-process-detail-view",
             "permission": "reviews.view_reviewprocess",
-            "own_permission": "reviews.view_own_reviewprocess",
-            "owner_field": "owner",
         }
         return [
             {

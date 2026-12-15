@@ -32,11 +32,11 @@ def _linked_record(request):
 
 def record_or_permission_required(perms):
     """
-    ``dispatch`` decorator: allow superusers, anyone holding one of ``perms``, or
-    anyone who may change the record the request names (``model_name`` and
-    ``object_id``). The "Insert Fields" button on a record's mail form therefore
-    works for the record's owner with no mail permission, while the mail and
-    notification-template pages, which name no record, keep their permissions.
+    ``dispatch`` decorator: allow superusers. When the request names a record
+    (``model_name`` and ``object_id``) only anyone who may change that record is
+    allowed, so the "Insert Fields" button on a record's mail form works with no
+    mail permission and a mail permission does not open a record. The mail and
+    notification-template pages, which name no record, need one of ``perms``.
     """
 
     def decorator(view_func):
@@ -48,10 +48,12 @@ def record_or_permission_required(perms):
             # Anonymous users are sent to login by LoginRequiredMixin.
             if not user.is_authenticated or user.is_superuser:
                 return view_func(request, *args, **kwargs)
-            if any(user.has_perm(perm) for perm in perms):
-                return view_func(request, *args, **kwargs)
             record = _linked_record(request)
-            if record is not None and check_record_change_access(user, record):
+            if record is not None:
+                if check_record_change_access(user, record):
+                    return view_func(request, *args, **kwargs)
+                return render(request, "403.html", status=403)
+            if any(user.has_perm(perm) for perm in perms):
                 return view_func(request, *args, **kwargs)
             return render(request, "403.html", status=403)
 
@@ -65,7 +67,6 @@ def record_or_permission_required(perms):
     record_or_permission_required(
         [
             "mail.view_horillamail",
-            "mail.view_own_horillamail",
             "notifications.change_notificationtemplate",
             "notifications.view_notificationtemplate",
         ]

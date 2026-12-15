@@ -7,7 +7,9 @@ from functools import cached_property, reduce
 from operator import or_
 
 # Third-party imports (Django)
+from django.db import DataError
 from django.db.models.functions import Concat
+from django.http import Http404
 
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.activity.models import Activity
@@ -28,6 +30,7 @@ from horilla.utils.translation import gettext_lazy as _
 
 # First party imports (Horilla)
 from horilla.views.generic import TemplateView
+from horilla.web import RedirectResponse
 
 # Local imports
 from ..models import Cadence, CadenceFollowUp
@@ -96,6 +99,17 @@ def get_cadence_email_queryset(cadence, user):
     )
 
 
+def _get_requested_cadence(request):
+    """Return the cadence named by ?cadence_pk=, or None if absent, invalid or missing."""
+    cadence_pk = request.GET.get("cadence_pk")
+    if not cadence_pk:
+        return None
+    try:
+        return Cadence.objects.filter(pk=cadence_pk).first()
+    except (ValueError, TypeError, OverflowError, DataError):
+        return None
+
+
 @method_decorator(
     permission_required_or_denied(["cadences.view_cadence"]), name="dispatch"
 )
@@ -105,10 +119,18 @@ class CadenceReportView(LoginRequiredMixin, TemplateView):
     template_name = "cadence_report/cadence_report_view.html"
 
     def get(self, request, *args, **kwargs):
-        """Validate cadence_pk when present; raise 404 if the cadence is not accessible."""
+        """Validate cadence_pk when present; go back to the list if the cadence is not accessible."""
         cadence_pk = request.GET.get("cadence_pk")
         if cadence_pk:
-            get_object_or_404(Cadence, pk=cadence_pk)
+            try:
+                get_object_or_404(Cadence, pk=cadence_pk)
+            except (Http404, ValueError, TypeError, OverflowError, DataError):
+                # Missing, non-numeric or oversized id: back to the list with an error.
+                return RedirectResponse(
+                    request,
+                    reverse_lazy("cadences:cadence_view"),
+                    message=_("Cadence not found."),
+                )
         return super().get(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -183,8 +205,7 @@ class CadenceTaskTabView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         """Provide current cadence context for task tab."""
         context = super().get_context_data(**kwargs)
-        cadence_pk = self.request.GET.get("cadence_pk")
-        cadence = Cadence.objects.filter(pk=cadence_pk).first() if cadence_pk else None
+        cadence = _get_requested_cadence(self.request)
         context["cadence"] = cadence
 
         task_stats = {
@@ -229,6 +250,8 @@ class CadenceTaskListView(LoginRequiredMixin, HorillaListView):
     """Follow-up analytics list for cadence task report tab."""
 
     model = CadenceFollowUp
+    # Gated by cadences.view_cadence above; follow-ups have no permissions of their own.
+    owner_filtration = False
     view_id = "cadence-task-followup-analytics-list-view"
     bulk_select_option = False
     bulk_update_option = False
@@ -252,8 +275,7 @@ class CadenceTaskListView(LoginRequiredMixin, HorillaListView):
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
-        cadence_pk = self.request.GET.get("cadence_pk")
-        cadence = Cadence.objects.filter(pk=cadence_pk).first() if cadence_pk else None
+        cadence = _get_requested_cadence(self.request)
         if not cadence:
             return CadenceFollowUp.objects.none()
         triggered_followup_ids = list(
@@ -321,8 +343,7 @@ class CadenceCallTabView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         """Provide current cadence context for call tab."""
         context = super().get_context_data(**kwargs)
-        cadence_pk = self.request.GET.get("cadence_pk")
-        cadence = Cadence.objects.filter(pk=cadence_pk).first() if cadence_pk else None
+        cadence = _get_requested_cadence(self.request)
         context["cadence"] = cadence
 
         call_stats = {
@@ -359,6 +380,8 @@ class CadenceCallListView(LoginRequiredMixin, HorillaListView):
     """Follow-up analytics list for cadence call report tab."""
 
     model = CadenceFollowUp
+    # Gated by cadences.view_cadence above; follow-ups have no permissions of their own.
+    owner_filtration = False
     view_id = "cadence-call-followup-analytics-list-view"
     bulk_select_option = False
     bulk_update_option = False
@@ -383,8 +406,7 @@ class CadenceCallListView(LoginRequiredMixin, HorillaListView):
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
-        cadence_pk = self.request.GET.get("cadence_pk")
-        cadence = Cadence.objects.filter(pk=cadence_pk).first() if cadence_pk else None
+        cadence = _get_requested_cadence(self.request)
         if not cadence:
             return CadenceFollowUp.objects.none()
         triggered_followup_ids = list(
@@ -456,8 +478,7 @@ class CadenceEmailTabView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         """Provide current cadence context for email tab."""
         context = super().get_context_data(**kwargs)
-        cadence_pk = self.request.GET.get("cadence_pk")
-        cadence = Cadence.objects.filter(pk=cadence_pk).first() if cadence_pk else None
+        cadence = _get_requested_cadence(self.request)
         context["cadence"] = cadence
 
         email_stats = {
@@ -508,6 +529,8 @@ class CadenceEmailListView(LoginRequiredMixin, HorillaListView):
     """Follow-up analytics list for cadence email report tab."""
 
     model = CadenceFollowUp
+    # Gated by cadences.view_cadence above; follow-ups have no permissions of their own.
+    owner_filtration = False
     view_id = "cadence-email-followup-analytics-list-view"
     bulk_select_option = False
     bulk_update_option = False
@@ -532,8 +555,7 @@ class CadenceEmailListView(LoginRequiredMixin, HorillaListView):
         return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
-        cadence_pk = self.request.GET.get("cadence_pk")
-        cadence = Cadence.objects.filter(pk=cadence_pk).first() if cadence_pk else None
+        cadence = _get_requested_cadence(self.request)
         if not cadence:
             return CadenceFollowUp.objects.none()
         triggered_followup_ids = list(

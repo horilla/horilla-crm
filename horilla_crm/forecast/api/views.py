@@ -282,6 +282,8 @@ class ForecastTargetUserViewSet(
         IsCompanyMember,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    permission_model = ForecastTarget
     scope_list_to_view_permission = True
 
     search_fields = [

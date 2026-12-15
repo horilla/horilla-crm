@@ -314,17 +314,21 @@ class AssignmentRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
     def new_button(self):
         """Add Condition button."""
         user = self.request.user
-        if not (
-            user.has_perm("leads.change_leadassignmentrule")
-            or user.has_perm("leads.add_leadassignmentcondition")
-        ):
+        if not user.has_perm("leads.change_leadassignmentrule"):
             return None
         pk = self.request.GET.get("pk")
         if not pk:
             return None
+        try:
+            rule_pk = int(pk)
+        except (TypeError, ValueError):
+            return None
+        if rule_pk < 0:
+            # The URL patterns only accept digits, so a negative id can't be reversed.
+            return None
         return {
             "url": reverse(
-                "leads:assignment_condition_create", kwargs={"rule_pk": int(pk)}
+                "leads:assignment_condition_create", kwargs={"rule_pk": rule_pk}
             ),
             "title": _("Add Condition"),
             "attrs": {"id": "assignment-condition-add"},
@@ -338,8 +342,15 @@ class AssignmentRuleDetailNavbar(LoginRequiredMixin, HorillaNavView):
         pk = self.request.GET.get("pk")
         if not pk:
             return None
+        try:
+            rule_pk = int(pk)
+        except (TypeError, ValueError):
+            return None
+        if rule_pk < 0:
+            # The URL patterns only accept digits, so a negative id can't be reversed.
+            return None
         return {
-            "url": reverse("leads:lead_assignment_update", kwargs={"pk": int(pk)}),
+            "url": reverse("leads:lead_assignment_update", kwargs={"pk": rule_pk}),
             "title": _("Edit Rule"),
             "attrs": {"id": "assignment-rule-edit"},
         }
@@ -502,10 +513,7 @@ class ToggleNotifyMethodFieldView(LoginRequiredMixin, TemplateView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied(
-        ["leads.delete_leadassignmentcondition", "leads.change_leadassignmentrule"],
-        modal=True,
-    ),
+    permission_required_or_denied("leads.change_leadassignmentrule", modal=True),
     name="dispatch",
 )
 class AssignmentConditionDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
@@ -513,7 +521,7 @@ class AssignmentConditionDeleteView(LoginRequiredMixin, HorillaSingleDeleteView)
 
     model = LeadAssignmentCondition
     # The permission is decided by the decorator above (the rule's change
-    # permission, or the condition's own delete permission).
+    # permission).
     check_delete_permission = False
 
     def get_post_delete_response(self):

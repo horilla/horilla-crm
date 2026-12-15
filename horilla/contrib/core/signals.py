@@ -48,6 +48,11 @@ from .utils import fetch_exchange_rates_bulk, get_user_field_permission
 
 logger = logging.getLogger(__name__)
 
+from horilla.registry.permission_registry import (  # noqa: E402
+    PERMISSION_PROTECTED_APPS,
+    is_permission_exempt,
+    supports_own_permissions,
+)
 
 # Fired after a company default currency changes; listeners bulk-update MoneyField amounts.
 company_currency_changed = Signal()
@@ -343,9 +348,12 @@ def _custom_permissions_for(model, export_models):
     export and export_own for models registered for export.
     """
     opts = model._meta
-    # Skip models that don't use default permissions
-    if opts.default_permissions == ():
+    # Skip models that don't use default permissions (this includes models
+    # marked @permission_exempt_model) and exempt models set by name.
+    if opts.default_permissions == () or is_permission_exempt(model):
         return []
+
+    has_own = supports_own_permissions(model)
 
     all_defaults = opts.default_permissions == ("add", "change", "delete", "view")
     custom_perms = []
@@ -355,14 +363,109 @@ def _custom_permissions_for(model, export_models):
         ("add_own", "create_own", "Can create own"),
         ("delete_own", "delete_own", "Can delete own"),
     ):
+        if not has_own:
+            # "Own" permissions only mean something for models with owners.
+            continue
         if all_defaults or option in opts.default_permissions:
             custom_perms.append((prefix, f"{label} {opts.verbose_name_raw}"))
 
     if model in export_models:
         custom_perms.append(("export", f"Can export {opts.verbose_name_raw}"))
-        custom_perms.append(("export_own", f"Can export own {opts.verbose_name_raw}"))
+        if has_own:
+            custom_perms.append(
+                ("export_own", f"Can export own {opts.verbose_name_raw}")
+            )
 
     return [(f"{prefix}_{opts.model_name}", name) for prefix, name in custom_perms]
+
+
+def _switch_off_default_permissions_for_exempt_models():
+    """
+    Stop Django creating add/change/delete/view permissions for exempt models.
+
+    ``@permission_exempt_model`` already does this for the model it decorates.
+    This covers the rest of the exempt models (those named in
+    ``PERMISSION_EXEMPT_MODELS`` and extension classes), so no permission rows
+    are created for them either. It runs once the app registry is ready, before
+    Django's post_migrate hook creates permissions. Protected apps keep theirs.
+    """
+    for model in apps.get_models():
+        if model._meta.app_label in PERMISSION_PROTECTED_APPS:
+            continue
+        if is_permission_exempt(model):
+            model._meta.default_permissions = ()
+
+
+_switch_off_default_permissions_for_exempt_models()
+
+
+OWN_PERMISSION_PREFIXES = (
+    "view_own",
+    "change_own",
+    "add_own",
+    "delete_own",
+    "export_own",
+)
+STANDARD_PERMISSION_PREFIXES = ("add", "change", "delete", "view", "export")
+
+
+def _remove_stale_own_permissions(sender, using):
+    """
+    Delete the permissions Horilla or Django created for models of ``sender``
+    that no longer have them:
+
+    * a model that cannot have own permissions (the owner field or ownership
+      hook was removed, or it has ``default_permissions = ()``) loses its
+      ``*_own_*`` permissions;
+    * a permission exempt model (``@permission_exempt_model``) also loses add,
+      change, delete, view and export.
+
+    Only the exact names created for a model (``{prefix}_{model_name}``) are
+    removed, and never one the model declares in ``Meta.permissions``, so a
+    permission a developer wrote by hand stays, whatever its name. Protected
+    apps are never touched.
+    """
+    if sender.label in PERMISSION_PROTECTED_APPS:
+        return
+
+    stale_names = {}
+    for model in sender.get_models():
+        opts = model._meta
+        exempt = is_permission_exempt(model)
+        no_own = (
+            exempt
+            or opts.default_permissions == ()
+            or not supports_own_permissions(model)
+        )
+        if not no_own:
+            continue
+        prefixes = OWN_PERMISSION_PREFIXES
+        if exempt:
+            prefixes += STANDARD_PERMISSION_PREFIXES
+        declared = {codename for codename, _name in opts.permissions}
+        for prefix in prefixes:
+            codename = f"{prefix}_{opts.model_name}"
+            if codename not in declared:
+                stale_names[(codename, opts.model_name)] = True
+    if not stale_names:
+        return
+
+    codenames = {codename for codename, _model in stale_names}
+    stale = Permission.objects.using(using).filter(
+        content_type__app_label=sender.label, codename__in=list(codenames)
+    )
+    # Match the codename to its own model so another model's permission with the
+    # same name in this app is never removed.
+    stale = [
+        perm
+        for perm in stale.select_related("content_type")
+        if (perm.codename, perm.content_type.model) in stale_names
+    ]
+    if not stale:
+        return
+
+    stale_ids = [perm.pk for perm in stale]
+    Permission.objects.using(using).filter(pk__in=stale_ids).delete()
 
 
 def add_custom_permissions(sender, using=DEFAULT_DB_ALIAS, **kwargs):
@@ -382,6 +485,8 @@ def add_custom_permissions(sender, using=DEFAULT_DB_ALIAS, **kwargs):
     from horilla.registry.feature import FEATURE_REGISTRY
 
     export_models = FEATURE_REGISTRY.get("export_models", [])
+
+    _remove_stale_own_permissions(sender, using)
 
     wanted = {
         model: perms

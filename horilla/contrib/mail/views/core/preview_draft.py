@@ -13,7 +13,7 @@ from horilla.apps import apps
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.core.models import HorillaContentType
-from horilla.contrib.generics.views.details import check_record_access
+from horilla.contrib.generics.views.details import check_record_change_access
 from horilla.contrib.utils.methods import has_ssti, has_xss, sanitize_html
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.shortcuts import render
@@ -40,7 +40,6 @@ def _sanitize_html(content):
     record_or_mail_permission_required(
         [
             "mail.view_horillamail",
-            "mail.view_own_horillamail",
         ]
     ),
     name="dispatch",
@@ -59,7 +58,20 @@ class HorillaMailPreviewView(LoginRequiredMixin, View):
         draft_mail = HorillaMail.objects.filter(pk=pk).first()
         if not draft_mail:
             return HttpResponse(status=404)
-        if not request.user.has_perm("mail.view_horillamail"):
+        if draft_mail.content_type and draft_mail.object_id:
+            # A mail under a record is previewed by whoever may change it.
+            try:
+                related = apps.get_model(
+                    draft_mail.content_type.app_label, draft_mail.content_type.model
+                ).objects.get(pk=draft_mail.object_id)
+                allowed = request.user.is_superuser or check_record_change_access(
+                    request.user, related
+                )
+            except Exception:
+                allowed = False
+            if not allowed:
+                return render(request, "403.html", status=403)
+        elif not request.user.has_perm("mail.view_horillamail"):
             if draft_mail.created_by != request.user:
                 return render(request, "403.html", status=403)
         from_mail_config = None
@@ -329,7 +341,7 @@ class CheckDraftChangesView(LoginRequiredMixin, View):
                 ct = HorillaContentType.objects.get(model=model_name.lower())
                 model_class = apps.get_model(ct.app_label, ct.model)
                 related_obj = model_class.objects.get(pk=object_id)
-                if check_record_access(user, related_obj):
+                if check_record_change_access(user, related_obj):
                     return super().dispatch(request, *args, **kwargs)
             except Exception:
                 pass
@@ -341,7 +353,7 @@ class CheckDraftChangesView(LoginRequiredMixin, View):
                         draft.content_type.app_label, draft.content_type.model
                     )
                     related_obj = model_class.objects.get(pk=draft.object_id)
-                    if check_record_access(user, related_obj):
+                    if check_record_change_access(user, related_obj):
                         return super().dispatch(request, *args, **kwargs)
             except Exception:
                 pass
@@ -382,7 +394,7 @@ class SaveDraftView(LoginRequiredMixin, View):
                 ct = HorillaContentType.objects.get(model=model_name.lower())
                 model_class = apps.get_model(ct.app_label, ct.model)
                 related_obj = model_class.objects.get(pk=object_id)
-                if check_record_access(user, related_obj):
+                if check_record_change_access(user, related_obj):
                     return super().dispatch(request, *args, **kwargs)
             except Exception:
                 pass
@@ -570,7 +582,7 @@ class DiscardDraftView(LoginRequiredMixin, View):
                 ct = HorillaContentType.objects.get(model=model_name.lower())
                 model_class = apps.get_model(ct.app_label, ct.model)
                 related_obj = model_class.objects.get(pk=object_id)
-                if check_record_access(user, related_obj):
+                if check_record_change_access(user, related_obj):
                     return super().dispatch(request, *args, **kwargs)
             except Exception:
                 pass

@@ -73,6 +73,8 @@ class ReportFolderViewSet(
         IsCompanyMember,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    permission_model = Report
     scope_list_to_view_permission = True
 
     def get_serializer_class(self):

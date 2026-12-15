@@ -181,17 +181,12 @@ def _own_bookings_q(user):
 
 def _editable_bookings(user):
     """
-    Bookings the user may change: all of them with change_booking, their own
-    with change_own_booking, and always the ones assigned to them.
+    Bookings the user may change: all of them with change_booking, otherwise
+    the ones assigned to them.
     """
-    from horilla.db.models import Q
-
     if user.has_perm("booking.change_booking"):
         return Booking.objects.all()
-    allowed = Q(assigned_to=user)
-    if user.has_perm("booking.change_own_booking"):
-        allowed |= _own_bookings_q(user)
-    return Booking.objects.filter(allowed).distinct()
+    return Booking.objects.filter(assigned_to=user)
 
 
 class MyBookingsView(LoginRequiredMixin, HorillaView):
@@ -202,10 +197,6 @@ class MyBookingsView(LoginRequiredMixin, HorillaView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required(["booking.view_booking", "booking.view_own_booking"]),
-    name="dispatch",
-)
 class MyBookingsNavView(LoginRequiredMixin, HorillaNavView):
     """Navbar partial for My Bookings."""
 
@@ -224,10 +215,6 @@ class MyBookingsNavView(LoginRequiredMixin, HorillaNavView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required(["booking.view_booking", "booking.view_own_booking"]),
-    name="dispatch",
-)
 class MyBookingsListView(LoginRequiredMixin, HorillaListView):
     """HTMX list partial — bookings the user hosts, participates in, or owns via the meeting."""
 
@@ -260,19 +247,17 @@ class MyBookingsListView(LoginRequiredMixin, HorillaListView):
         """Make booker_name clickable to open the detail modal."""
         query_string = self.request.session.get(self.ordered_ids_key, [])
         attrs = {}
-        user = self.request.user
-        if user.has_perm("booking.view_booking") or user.has_perm(
-            "booking.view_own_booking"
-        ):
-            attrs = {
-                "hx-get": f"{{get_detail_url}}?instance_ids={query_string}",
-                "hx-target": "#detailModalBox",
-                "hx-swap": "innerHTML",
-                "hx-push-url": "false",
-                "hx-on:click": "openDetailModal();",
-                "style": "cursor:pointer",
-                "class": "hover:text-primary-600",
-            }
+        # My Bookings only lists bookings the user is involved in, so every row
+        # may be opened without a role permission.
+        attrs = {
+            "hx-get": f"{{get_detail_url}}?instance_ids={query_string}",
+            "hx-target": "#detailModalBox",
+            "hx-swap": "innerHTML",
+            "hx-push-url": "false",
+            "hx-on:click": "openDetailModal();",
+            "style": "cursor:pointer",
+            "class": "hover:text-primary-600",
+        }
         return [{"booker_name": {**attrs}}]
 
     def get_queryset(self):
@@ -462,10 +447,6 @@ class BookingStatusUpdateView(LoginRequiredMixin, View):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required(["booking.view_booking", "booking.view_own_booking"]),
-    name="dispatch",
-)
 class BookingDetailModalView(LoginRequiredMixin, HorillaModalDetailView):
     """Modal detail view for a single Booking."""
 
@@ -473,7 +454,7 @@ class BookingDetailModalView(LoginRequiredMixin, HorillaModalDetailView):
     title = _("Booking Detail")
 
     def get_queryset(self):
-        """Users with only view_own_booking see just their own bookings."""
+        """Without view_booking a user sees only the bookings they are involved in."""
         qs = super().get_queryset()
         user = self.request.user
         if not user.has_perm("booking.view_booking"):

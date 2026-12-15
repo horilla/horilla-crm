@@ -121,8 +121,6 @@ class CadenceListView(LoginRequiredMixin, HorillaListView):
             "hx-push-url": "true",
             "hx-select": "#mainContent",
             "permission": "cadences.view_cadence",
-            "own_permission": "cadences.view_own_cadence",
-            "owner_field": "owner",
         }
         return [{"name": {**attrs}}]
 

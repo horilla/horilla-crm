@@ -356,6 +356,22 @@ class ContactAccountRelationship(HorillaCoreModel):
     def __str__(self):
         return f"{self.contact} - {self.account} ({self.role})"
 
+    def _related_records(self):
+        """The two records this link joins; either may manage it."""
+        return [side for side in (self.contact, self.account) if side is not None]
+
+    def is_change_granted(self, user):
+        """owner_method hook: the user may change the contact or the account."""
+        from horilla.contrib.generics.views.details import check_record_change_access
+
+        return any(check_record_change_access(user, r) for r in self._related_records())
+
+    def is_delete_granted(self, user):
+        """owner_method hook: the user may remove items under the contact or the account."""
+        from horilla.contrib.generics.views.details import check_child_delete_access
+
+        return any(check_child_delete_access(user, r) for r in self._related_records())
+
     def get_edit_account_contact_relation(self):
         """
         This method is to get the update url for contact account relation

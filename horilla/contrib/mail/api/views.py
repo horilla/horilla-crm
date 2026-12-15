@@ -154,6 +154,8 @@ class HorillaMailAttachmentViewSet(
         IsOwnerOrAdmin,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    permission_model = HorillaMail
     scope_list_to_view_permission = True
     search_fields = ["mime_type"]
     filterset_fields = ["mail", "is_inline", "content_id", "company", "created_by"]

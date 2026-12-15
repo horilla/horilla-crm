@@ -238,6 +238,7 @@ class PermissionUtils:
                     "permissions": permissions,
                     "is_managed": model._meta.managed,
                     "has_export": has_export,
+                    "has_own": any("_own_" in perm["codename"] for perm in permissions),
                 }
                 if granted_ids is not None:
                     all_permissions_checked = True
@@ -259,6 +260,7 @@ class PermissionUtils:
             all_models,
             key=lambda m: (
                 m["is_managed"],
+                not m["has_own"],
                 not m["has_export"],
                 m["app_label"],
                 m["model_name"],

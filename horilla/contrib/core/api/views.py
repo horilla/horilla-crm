@@ -259,6 +259,8 @@ class ImportHistoryViewSet(
         IsOwnerOrAdmin,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    own_records_field = "created_by"
     scope_list_to_view_permission = True
     search_fields = ["file_name", "model_name"]
     filterset_fields = ["model_name", "status", "created_by"]

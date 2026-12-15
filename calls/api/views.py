@@ -45,6 +45,8 @@ class AgentMappingViewSet(ModelViewSet):
         HasCallsAccess,
         HorillaModelPermissions,
     ]
+    # Supporting model with no permissions of its own: see horilla.api.permissions.
+    permission_model = CallProvider
     filterset_fields = ["provider", "user"]
     queryset = AgentMapping.objects.all()
 

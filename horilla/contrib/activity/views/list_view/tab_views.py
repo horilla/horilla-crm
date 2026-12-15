@@ -331,8 +331,7 @@ class EmailListView(HorillaListView):
     table_auto = True
     list_column_visibility = False
     no_record_fit_height = False
-    # HorillaMail has no OWNER_FIELDS, so the base owner_filtration would return
-    # queryset.none() for view_own users. Ownership is handled manually below.
+    # Access comes from the parent record (see dispatch), not from a mail permission.
     owner_filtration = False
 
     columns = [
@@ -485,19 +484,10 @@ class EmailListView(HorillaListView):
     action_col["failed"] = action_col["sent"]
 
     def dispatch(self, request, *args, **kwargs):
-        """Require mail permission or access to the parent record before listing emails."""
+        """Emails on a record follow the access to that record, not a mail permission."""
         user = request.user
         if not user.is_authenticated:
             return login_redirect(request)
-        mail_perms = [
-            "mail.view_horillamail",
-            "mail.view_own_horillamail",
-            "mail.add_horillamail",
-            "mail.add_own_horillamail",
-        ]
-        if any(user.has_perm(p) for p in mail_perms):
-            return super().dispatch(request, *args, **kwargs)
-        # Allow access if user can access the parent record
         object_id = kwargs.get("object_id")
         content_type_id = request.GET.get("content_type_id")
         if object_id and content_type_id:
@@ -507,11 +497,8 @@ class EmailListView(HorillaListView):
 
                 model_class = horilla_apps.get_model(ct.app_label, ct.model)
                 obj = model_class.objects.get(pk=object_id)
-                if check_record_access(user, obj):
-                    # Access comes from the record, not from a mail permission,
-                    # so every mail on the record is listed (see get_queryset),
-                    # as the activity tabs do.
-                    self.via_parent_record = True
+                if user.is_superuser or check_record_access(user, obj):
+                    # Every mail on the record is listed, as the activity tabs do.
                     return super().dispatch(request, *args, **kwargs)
             except Exception:
                 pass
@@ -599,14 +586,6 @@ class EmailListView(HorillaListView):
             else:
                 queryset = queryset.filter(mail_status=view_type)
             self.view_id = status_view_map[view_type]
-
-        user = self.request.user
-        if (
-            not getattr(self, "via_parent_record", False)
-            and not user.has_perm("mail.view_horillamail")
-            and not user.has_perm("mail.add_horillamail")
-        ):
-            queryset = queryset.filter(created_by=user)
 
         return add_source_column_if_needed(self, queryset)
 

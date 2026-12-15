@@ -2075,7 +2075,11 @@ class AddCustomPermissionsTests(TestCase):
 
     def test_every_app_together_creates_the_same_permission_set(self):
         """Sending the signal for every app creates the full expected permission set."""
-        expected = self._expected(apps.get_models())
+        # Not apps.get_models(): a test model may belong to an app without a
+        # models module (contrib.mobile), which never gets the signal.
+        expected = self._expected(
+            model for config in self._app_configs() for model in config.get_models()
+        )
         self._hide({codename for _, codename, _ in expected})
         self.assertEqual(self._custom_rows(expected), set())
 

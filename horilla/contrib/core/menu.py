@@ -129,6 +129,7 @@ class ShiftHourSettings:
     url = reverse_lazy("core:user_shift_hour_view")
     active_urls = "core:user_shift_hour_view"
     order = 5
+    perm = ["core.view_shifthour", "core.view_own_shifthour"]
     attrs = {
         "hx-boost": "true",
         "hx-target": "#my-settings-content",

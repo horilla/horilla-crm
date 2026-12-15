@@ -484,6 +484,8 @@ class ShiftHour(BusinessHourDayMixin, HorillaCoreModel):
         verbose_name=_("Assigned Users"),
     )
 
+    OWNER_FIELDS = ["assigned_users"]
+
     class Meta:
         """
         Meta options for the ShiftHour model.

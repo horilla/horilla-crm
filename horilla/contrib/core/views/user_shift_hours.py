@@ -15,6 +15,7 @@ from horilla.contrib.generics.views import (
 )
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import htmx_required, method_decorator
+from horilla.utils.decorators.wrapper import permission_required_or_denied
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -22,6 +23,13 @@ from ..filters import ShiftHourFilter
 from ..models import ShiftHour
 
 
+@method_decorator(
+    permission_required_or_denied(
+        ["core.view_shifthour", "core.view_own_shifthour"],
+        wrapper_id="user-shift-hour-view",
+    ),
+    name="dispatch",
+)
 class UserShiftHourView(LoginRequiredMixin, HorillaView):
     """
     Template view for the user specific shift hour page.
@@ -68,8 +76,8 @@ class UserShiftHourListView(LoginRequiredMixin, HorillaListView):
     bulk_select_option = False
     store_ordered_ids = True
     list_column_visibility = False
-    # The queryset is already limited to the user's own shifts, so skip the
-    # permission-based record filter (regular users lack core.view_shifthour).
+    # The queryset is limited to the shifts assigned to the user below, so skip the
+    # permission-based record filter.
     owner_filtration = False
     header_attrs = [
         {"get_timing_type_display": {"style": "width: 240px;"}},
@@ -84,8 +92,17 @@ class UserShiftHourListView(LoginRequiredMixin, HorillaListView):
     ]
 
     def get_queryset(self):
-        queryset = super().get_queryset().filter(assigned_users=self.request.user)
-        queryset = queryset.distinct()
+        # Start from the base queryset: it applies the search, the field searches and the
+        # sort. Building one from scratch would skip all of them.
+        queryset = super().get_queryset()
+        user = self.request.user
+
+        if user.has_perm("core.view_shifthour") or user.has_perm(
+            "core.view_own_shifthour"
+        ):
+            queryset = queryset.filter(assigned_users=user).distinct()
+        else:
+            queryset = queryset.none()
 
         if self.store_ordered_ids:
             self.request.session[self.ordered_ids_key] = list(
@@ -116,6 +133,12 @@ class UserShiftHourListView(LoginRequiredMixin, HorillaListView):
 
 
 @method_decorator(htmx_required, name="dispatch")
+@method_decorator(
+    permission_required_or_denied(
+        ["core.view_shifthour", "core.view_own_shifthour"], modal=True
+    ),
+    name="dispatch",
+)
 class UserShiftHourDetailView(LoginRequiredMixin, HorillaModalDetailView):
     """
     Read-only detail of a shift hour assigned to the logged-in user.

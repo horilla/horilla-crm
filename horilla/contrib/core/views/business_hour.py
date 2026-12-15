@@ -33,11 +33,15 @@ logger = logging.getLogger(__name__)
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.view_businesshour"), name="dispatch"
+    permission_required_or_denied(["core.view_businesshour", "core.view_shifthour"]),
+    name="dispatch",
 )
 class BusinessHourView(LoginRequiredMixin, TemplateView):
     """
     Shell template for business + shift hours (Working hours tab).
+
+    Business hours and shift hours have their own permissions: the shell opens
+    with either one and shows only the tab the user may view.
     """
 
     template_name = "settings/business_hour/business_hour.html"

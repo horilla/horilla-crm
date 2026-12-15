@@ -401,6 +401,7 @@ class BranchDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
             "core.view_company",
             "core.view_fiscalyear",
             "core.view_businesshour",
+            "core.view_shifthour",
             "core.view_holiday",
             "core.view_multiplecurrency",
             "core.view_recyclebinpolicy",
@@ -457,7 +458,9 @@ class CompanyInformationTabView(LoginRequiredMixin, HorillaTabView):
             )
 
         # Business hours & shift hours tab
-        if self.request.user.has_perm("core.view_businesshour"):
+        if self.request.user.has_any_perms(
+            ["core.view_businesshour", "core.view_shifthour"]
+        ):
             tabs.append(
                 {
                     "title": _("Working Hours"),

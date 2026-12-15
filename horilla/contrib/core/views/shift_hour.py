@@ -32,9 +32,7 @@ logger = logging.getLogger(__name__)
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("core.view_businesshour"), name="dispatch"
-)
+@method_decorator(permission_required_or_denied("core.view_shifthour"), name="dispatch")
 class ShiftHourListView(LoginRequiredMixin, HorillaListView):
     """List shift hours for the active company."""
 
@@ -57,7 +55,7 @@ class ShiftHourListView(LoginRequiredMixin, HorillaListView):
         """
         Get the configuration for the "Add" button when no record exist.
         """
-        if self.request.user.has_perm("core.add_businesshour"):
+        if self.request.user.has_perm("core.add_shifthour"):
             return {
                 "url": f"""{reverse_lazy("core:shift_hour_create_form")}?new=true""",
                 "attrs": 'id="shift-hour-create"',
@@ -92,7 +90,7 @@ class ShiftHourListView(LoginRequiredMixin, HorillaListView):
             "action": "Edit",
             "src": "assets/icons/edit.svg",
             "img_class": "w-4 h-4 flex gap-4",
-            "permission": "core.change_businesshour",
+            "permission": "core.change_shifthour",
             "attrs": """
                 hx-get="{get_edit_url}"
                 hx-target="#modalBox"
@@ -104,7 +102,7 @@ class ShiftHourListView(LoginRequiredMixin, HorillaListView):
             "action": "Delete",
             "src": "assets/icons/a4.svg",
             "img_class": "w-4 h-4",
-            "permission": "core.delete_businesshour",
+            "permission": "core.delete_shifthour",
             "attrs": """
                     hx-post="{get_delete_url}"
                     hx-target="#modalBox"
@@ -138,15 +136,6 @@ class ShiftHourFormView(LoginRequiredMixin, HorillaSingleFormView):
         close=True,
         extra="$('#reloadShiftHourButton').click();$('#detailViewReloadButton').click();",
     )
-
-    def get_auto_permissions(self):
-        """Use business hour permissions so the same admins manage shifts."""
-        pk_key = self.get_pk_key()
-        duplicate_mode = getattr(self, "duplicate_mode", False)
-        is_edit_mode = bool(self.kwargs.get(pk_key)) and not duplicate_mode
-        if is_edit_mode:
-            return ["core.change_businesshour"]
-        return ["core.add_businesshour"]
 
     @cached_property
     def form_url(self):
@@ -184,16 +173,13 @@ class ShiftHourFormView(LoginRequiredMixin, HorillaSingleFormView):
 
 @method_decorator(htmx_required, name="dispatch")
 @method_decorator(
-    permission_required_or_denied("core.delete_businesshour", modal=True),
+    permission_required_or_denied("core.delete_shifthour", modal=True),
     name="dispatch",
 )
 class ShiftHourDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
     """Delete a shift hour."""
 
     model = ShiftHour
-    # core.delete_businesshour is enforced by the decorator above; don't also
-    # require core.delete_shifthour on the record.
-    check_delete_permission = False
 
     def get_post_delete_response(self):
         return HttpResponse(
@@ -202,9 +188,7 @@ class ShiftHourDeleteView(LoginRequiredMixin, HorillaSingleDeleteView):
 
 
 @method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied("core.view_businesshour"), name="dispatch"
-)
+@method_decorator(permission_required_or_denied("core.view_shifthour"), name="dispatch")
 class ShiftHourDetailView(LoginRequiredMixin, HorillaModalDetailView):
     """Modal detail for a shift hour."""
 
@@ -229,7 +213,7 @@ class ShiftHourDetailView(LoginRequiredMixin, HorillaModalDetailView):
             "action": "Delete",
             "src": "assets/icons/a4.svg",
             "img_class": "svg-themed w-3 h-3",
-            "permission": "core.delete_businesshour",
+            "permission": "core.delete_shifthour",
             "attrs": """
                     class="outline outline-1 outline-offset-[-1px] outline-primary-600 rounded-md hover:bg-primary-300 transition duration-300 text-primary-600 w-24 justify-center bg-[white] flex items-center gap-2 disabled:cursor-not-allowed cursor-pointer text-xs px-4 py-2"
                     hx-post="{get_delete_url}"
@@ -244,7 +228,7 @@ class ShiftHourDetailView(LoginRequiredMixin, HorillaModalDetailView):
             "action": "Edit",
             "src": "assets/icons/edit_white.svg",
             "img_class": "w-3 h-3 flex gap-4 filter brightness-0 invert",
-            "permission": "core.change_businesshour",
+            "permission": "core.change_shifthour",
             "attrs": """
                 class="w-24 justify-center px-4 py-2 bg-primary-600 text-white rounded-md text-xs flex items-center gap-2 hover:bg-primary-800 transition duration-300 disabled:cursor-not-allowed cursor-pointer"
                 hx-get="{get_edit_url}"

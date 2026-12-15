@@ -17,6 +17,8 @@
     reload
 </button>
 
+{% has_perm "core.view_businesshour" as can_view_bh %}
+{% has_perm "core.view_shifthour" as can_view_sh %}
 <div class="h-full min-h-0 w-full flex flex-col">
     <div class="flex flex-wrap gap-y-2 justify-between mb-2 flex-shrink-0">
         <ul
@@ -25,6 +27,7 @@
             role="tablist"
             aria-label="{% trans 'Business and shift hours' %}"
         >
+            {% if can_view_bh %}
             <li>
                 <button
                     type="button"
@@ -39,6 +42,8 @@
                     {% trans "Business Hours" %}
                 </button>
             </li>
+            {% endif %}
+            {% if can_view_sh %}
             <li>
                 <button
                     type="button"
@@ -46,16 +51,18 @@
                     id="tab-trigger-shift-hours"
                     data-tab="shift"
                     aria-controls="panel-shift-hours"
-                    aria-selected="false"
-                    class="fu-tab-btn inline-flex items-center px-3 py-1 rounded-sm bg-primary-200 text-primary-600 text-xs"
+                    aria-selected="{% if can_view_bh %}false{% else %}true{% endif %}"
+                    class="fu-tab-btn inline-flex items-center px-3 py-1 rounded-sm text-xs {% if can_view_bh %}bg-primary-200 text-primary-600{% else %}text-white bg-primary-600{% endif %}"
                     onclick="window.switchWorkingHoursPanel && window.switchWorkingHoursPanel('shift')"
                 >
                     {% trans "Shift Hours" %}
                 </button>
             </li>
+            {% endif %}
         </ul>
     </div>
 
+    {% if can_view_bh %}
     <div
         id="panel-business-hours"
         role="tabpanel"
@@ -74,11 +81,14 @@
         </div>
     </div>
 
+    {% endif %}
+
+    {% if can_view_sh %}
     <div
         id="panel-shift-hours"
         role="tabpanel"
         aria-labelledby="tab-trigger-shift-hours"
-        class="hidden flex-1 min-h-0"
+        class="{% if can_view_bh %}hidden {% endif %}flex-1 min-h-0"
     >
         <div class="h-full min-h-0 w-full flex flex-col">
             <div class="flex flex-wrap justify-between items-center h-14 flex-shrink-0">
@@ -88,7 +98,7 @@
                         {% trans "Set up shift-based working hours for employees with non-standard schedules." %}
                     </p>
                 </div>
-                {% has_perm "core.add_businesshour" as can_add_shift %}
+                {% has_perm "core.add_shifthour" as can_add_shift %}
                 {% if can_add_shift %}
                     {% url 'core:shift_hour_create_form' as btn_hx_get_url %}
                     {% btn _("Add") type="button" hx_get=btn_hx_get_url hx_target="#modalBox" hx_swap="innerHTML" onclick="openModal()" %}
@@ -104,6 +114,7 @@
             </div>
         </div>
     </div>
+    {% endif %}
 </div>
 
 <script>

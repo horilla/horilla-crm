@@ -14,6 +14,7 @@ from horilla.core.exceptions import ValidationError
 from horilla.db import models
 from horilla.db.models.signals import pre_save
 from horilla.urls import reverse_lazy
+from horilla.utils.choices import INDUSTRY_CHOICES, LEAD_SOURCE_CHOICES
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -25,17 +26,7 @@ class Account(HorillaCoreModel):
 
     IMPORT_MATCH_FIELDS = "name"
 
-    ACCOUNT_SOURCE_CHOICES = [
-        ("website", _("Website")),
-        ("referral", _("Referral")),
-        ("event", _("Event")),
-        ("campaign", _("Campaign")),
-        ("phone", _("Phone")),
-        ("email", _("Email")),
-        ("social_media", _("Social Media")),
-        ("partner", _("Partner")),
-        ("other", _("Other")),
-    ]
+    ACCOUNT_SOURCE_CHOICES = LEAD_SOURCE_CHOICES
 
     ACCOUNT_TYPE_CHOICES = [
         ("prospect", _("Prospect")),
@@ -47,17 +38,7 @@ class Account(HorillaCoreModel):
         ("other", _("Other")),
     ]
 
-    INDUSTRY_CHOICES = [
-        ("finance", _("Finance")),
-        ("healthcare", _("Healthcare")),
-        ("manufacturing", _("Manufacturing")),
-        ("agriculture", _("Agriculture")),
-        ("construction", _("Construction")),
-        ("banking", _("Banking")),
-        ("education", _("Education")),
-        ("insurance", _("Insurance")),
-        ("other", _("Other")),
-    ]
+    INDUSTRY_CHOICES = INDUSTRY_CHOICES
 
     OWNERSHIP_CHOICES = [
         ("public", _("Public")),

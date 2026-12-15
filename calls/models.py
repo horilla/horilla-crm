@@ -12,6 +12,7 @@ from horilla.contrib.utils.middlewares import get_active_company
 from horilla.db import models
 from horilla.registry.permission_registry import permission_exempt_model
 from horilla.urls import reverse_lazy
+from horilla.utils.choices import ACCESS_ALL, ACCESS_CHOICES, ACCESS_ROLES, ACCESS_USERS
 from horilla.utils.translation import gettext_lazy as _
 
 
@@ -24,15 +25,11 @@ class CallIntegrationSetting(HorillaCoreModel):
 
     CACHE_NAMESPACE = "calls.integration"
 
-    ACCESS_ALL = "all"
-    ACCESS_ROLES = "roles"
-    ACCESS_USERS = "users"
+    ACCESS_ALL = ACCESS_ALL
+    ACCESS_ROLES = ACCESS_ROLES
+    ACCESS_USERS = ACCESS_USERS
 
-    ACCESS_CHOICES = [
-        (ACCESS_ALL, _("All Users")),
-        (ACCESS_ROLES, _("Specific Roles")),
-        (ACCESS_USERS, _("Specific Users")),
-    ]
+    ACCESS_CHOICES = ACCESS_CHOICES
 
     is_enabled = models.BooleanField(
         default=False,

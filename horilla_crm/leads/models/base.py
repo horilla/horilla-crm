@@ -28,6 +28,7 @@ from horilla.db import models, transaction
 from horilla.db.models.signals import post_delete
 from horilla.urls import reverse_lazy
 from horilla.utils import timezone
+from horilla.utils.choices import INDUSTRY_CHOICES, LEAD_SOURCE_CHOICES
 from horilla.utils.translation import gettext_lazy as _
 
 logger = logging.getLogger(__name__)
@@ -329,29 +330,9 @@ class Lead(HorillaCoreModel):
 
     IMPORT_MATCH_FIELDS = "email"
 
-    LEAD_SOURCES = [
-        ("website", _("Website")),
-        ("referral", _("Referral")),
-        ("event", _("Event")),
-        ("campaign", _("Campaign")),
-        ("phone", _("Phone")),
-        ("email", _("Email")),
-        ("social_media", _("Social Media")),
-        ("partner", _("Partner")),
-        ("other", _("Other")),
-    ]
+    LEAD_SOURCES = LEAD_SOURCE_CHOICES
 
-    INDUSTRY_CHOICES = [
-        ("finance", _("Finance")),
-        ("healthcare", _("Healthcare")),
-        ("manufacturing", _("Manufacturing")),
-        ("agriculture", _("Agriculture")),
-        ("construction", _("Construction")),
-        ("banking", _("Banking")),
-        ("education", _("Education")),
-        ("insurance", _("Insurance")),
-        ("other", _("Other")),
-    ]
+    INDUSTRY_CHOICES = INDUSTRY_CHOICES
 
     title = models.CharField(max_length=100, verbose_name=_("Title"))
     first_name = models.CharField(

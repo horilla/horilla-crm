@@ -346,6 +346,12 @@ class ReviewJob(HorillaCoreModel):
     def __str__(self):
         return f"{self.reviews} - {self.assigned_to} ({self.get_status_display()})"
 
+    def get_delete_url(self):
+        """Return the url that deletes this job from the review history"""
+        return reverse_lazy(
+            "reviews:review_history_delete_view", kwargs={"pk": self.pk}
+        )
+
     def record(self):
         """Return the related record"""
         return str(self.content_object) if self.content_object else "-"
@@ -373,9 +379,150 @@ class ReviewJob(HorillaCoreModel):
         )
         return ", ".join(names) if names else "-"
 
+    def approvers_all(self):
+        """
+        Display every approver of this process+record tuple, whatever their status.
+
+        Used by the Review History list, where no job is pending any more
+        (``approvers`` only lists pending ones).
+        """
+        jobs = ReviewJob.all_objects.filter(
+            is_active=True,
+            reviews_id=self.reviews_id,
+            content_type_id=self.content_type_id,
+            object_id=self.object_id,
+        ).select_related("assigned_to")
+        names = sorted(
+            {
+                str(job.assigned_to)
+                for job in jobs
+                if getattr(job.assigned_to, "pk", None)
+            }
+        )
+        return ", ".join(names) if names else "-"
+
+    def is_owned_by(self, user):
+        """A review job belongs to the owner of the record it reviews.
+
+        Naming an owner is what enables the "own" permissions (``view_own``)
+        for review jobs.
+        """
+        # Local import: the helper module imports this one.
+        from .views.helper import _is_record_owned_by_user, safe_content_object
+
+        return _is_record_owned_by_user(safe_content_object(self), user)
+
     def get_review_url(self):
         """Return review detail url"""
         return reverse_lazy(
             "reviews:review_job_detail_view",
             kwargs={"pk": self.pk},
         )
+
+    def get_page_url(self):
+        """Return the full-page review job detail url."""
+        return reverse_lazy(
+            "reviews:review_job_page_view",
+            kwargs={"pk": self.pk},
+        )
+
+
+@permission_exempt_model
+class ReviewDecision(HorillaCoreModel):
+    """
+    The append-only decision ledger of a review job, and its Decision Timeline.
+
+    A row is written the moment an approver decides, a reviewed value is edited
+    or a rejected field is resubmitted. Rows are never rewritten or deleted:
+    when a decision stops standing (the field is decided again, edited or
+    resubmitted) its row is flagged ``is_current=False`` and a new row is added.
+    The rows with ``is_current=True`` are the current state of the review:
+
+    * an ``approved`` / ``rejected`` row is the approver's standing decision on a
+      field;
+    * an ``edited`` / ``resubmitted`` row marks a field that is waiting for a new
+      decision (``value`` is the value it replaced).
+    """
+
+    KIND_APPROVED = "approved"
+    KIND_REJECTED = "rejected"
+    KIND_EDITED = "edited"
+    KIND_RESUBMITTED = "resubmitted"
+    KIND_CHOICES = [
+        (KIND_APPROVED, _("Approved")),
+        (KIND_REJECTED, _("Rejected")),
+        (KIND_EDITED, _("Value Edited")),
+        (KIND_RESUBMITTED, _("Resubmitted")),
+    ]
+    DECISION_KINDS = (KIND_APPROVED, KIND_REJECTED)
+    MARKER_KINDS = (KIND_EDITED, KIND_RESUBMITTED)
+
+    job = models.ForeignKey(
+        ReviewJob,
+        on_delete=models.CASCADE,
+        related_name="timeline_events",
+        verbose_name=_("Review Job"),
+    )
+    reviewer = models.CharField(max_length=255, blank=True, verbose_name=_("Reviewer"))
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="review_decisions",
+        verbose_name=_("Decided By"),
+    )
+    field_name = models.CharField(max_length=255, blank=True, verbose_name=_("Field"))
+    kind = models.CharField(
+        max_length=20,
+        choices=KIND_CHOICES,
+        verbose_name=_("Decision"),
+    )
+    comment = models.TextField(blank=True, verbose_name=_("Comment"))
+    value = models.TextField(
+        null=True,
+        blank=True,
+        verbose_name=_("Value"),
+        help_text=_(
+            "Approved/rejected: the value that was decided. "
+            "Edited/resubmitted: the value it replaced."
+        ),
+    )
+    decided_at = models.DateTimeField(null=True, blank=True, verbose_name=_("Date"))
+    is_current = models.BooleanField(default=True, verbose_name=_("Is Current"))
+
+    class Meta:
+        """Meta options for ReviewDecision."""
+
+        verbose_name = _("Review Decision")
+        verbose_name_plural = _("Review Decisions")
+        ordering = ["-decided_at", "-id"]
+        indexes = [
+            models.Index(
+                fields=["job", "field_name", "is_current"],
+                name="reviewdecision_current_idx",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.get_kind_display()} - {self.field_name}"
+
+    def _describe(self):
+        """``(who, field label, comment)`` of this row as the timeline shows it."""
+        from .views.helper import describe_decision
+
+        if not hasattr(self, "_description"):
+            self._description = describe_decision(self)
+        return self._description
+
+    def get_field_label(self):
+        """Readable name of the field this row is about."""
+        return self._describe()[1]
+
+    get_field_label.short_description = _("Field")
+
+    def get_timeline_comment(self):
+        """The reviewer's comment plus the note the timeline adds to the row."""
+        return self._describe()[2]
+
+    get_timeline_comment.short_description = _("Comment")

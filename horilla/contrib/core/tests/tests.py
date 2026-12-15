@@ -2132,3 +2132,35 @@ class AddCustomPermissionsTests(TestCase):
             perm.content_type_id, HorillaContentType.objects.get_for_model(Company).pk
         )
         self.assertEqual(perm.name, f"Can view own {Company._meta.verbose_name_raw}")
+
+
+class FixtureRelativeDateTests(SimpleTestCase):
+    """Relative date markers are resolved at the top level and inside JSON values."""
+
+    def test_markers_inside_json_values_are_resolved(self):
+        from horilla.contrib.core.views.load_data import (
+            resolve_relative_dates_in_fixture_data,
+        )
+
+        marker = {"relative_days": -1, "time": "10:15"}
+        data = [
+            {
+                "model": "reviews.reviewjob",
+                "pk": 1,
+                "fields": {
+                    "reviewed_at": marker,
+                    "additional_info": {
+                        "field_reviews": {"amount": {"reviewed_at": marker}}
+                    },
+                    "content_type": {"app_label": "leads", "model": "lead"},
+                },
+            }
+        ]
+        fields = resolve_relative_dates_in_fixture_data(data)[0]["fields"]
+        self.assertTrue(fields["reviewed_at"].endswith("10:15:00Z"))
+        nested = fields["additional_info"]["field_reviews"]["amount"]["reviewed_at"]
+        self.assertEqual(nested, fields["reviewed_at"])
+        # Other dict values are left alone.
+        self.assertEqual(
+            fields["content_type"], {"app_label": "leads", "model": "lead"}
+        )

@@ -100,6 +100,46 @@ urlpatterns = [
         name="review_job_list_view",
     ),
     path(
+        "review-jobs-tab-view/",
+        views.ReviewJobsTabView.as_view(),
+        name="review_jobs_tab_view",
+    ),
+    path(
+        "review-history-list/",
+        views.ReviewHistoryListView.as_view(),
+        name="review_history_list_view",
+    ),
+    path(
+        "review-history-delete/<int:pk>/",
+        views.ReviewHistoryDeleteView.as_view(),
+        name="review_history_delete_view",
+    ),
+    path(
+        "review-jobs-page/<int:pk>/",
+        views.ReviewJobPageView.as_view(),
+        name="review_job_page_view",
+    ),
+    path(
+        "review-jobs-detail-tabs/<int:pk>/",
+        views.ReviewJobDetailTabView.as_view(),
+        name="review_job_detail_tab_view",
+    ),
+    path(
+        "review-jobs-detail-tab-details/",
+        views.ReviewJobDetailDetailsTabView.as_view(),
+        name="review_job_detail_details_tab_view",
+    ),
+    path(
+        "review-jobs-detail-tab-timeline/",
+        views.ReviewJobDetailTimelineTabView.as_view(),
+        name="review_job_detail_timeline_tab_view",
+    ),
+    path(
+        "review-jobs-edit-field/<int:pk>/",
+        views.ReviewJobEditFieldView.as_view(),
+        name="review_job_edit_field_view",
+    ),
+    path(
         "review-jobs-detail-review/<int:pk>/",
         views.ReviewJobDetailView.as_view(),
         name="review_job_detail_view",

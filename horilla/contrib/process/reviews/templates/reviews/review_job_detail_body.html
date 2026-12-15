@@ -1,0 +1,49 @@
+<div class="p-5 flex flex-col" id="detailViewport" data-viewport-fit>
+    {% include "messages.html" %}
+
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <ul class="flex flex-wrap gap-y-3 gap-x-5 text-[14px] text-gray-500">
+            <li class="breadcrumb-sep after:opacity-60 relative after:[content:''] after:absolute after:bg-[url(/static/assets/icons/right-arrow.svg)] after:end-[-13px] after:top-[0] after:bottom-[0] after:m-auto after:bg-no-repeat after:bg-contain after:bg-center after:w-[8px] after:h-[8px]">
+                <a
+                    class="cursor-pointer hover:text-primary-600"
+                    hx-get="{{ list_url }}"
+                    hx-target="#mainContent"
+                    hx-select="#mainContent"
+                    hx-swap="outerHTML"
+                    hx-push-url="true"
+                >{% if is_finished %}{% trans "Review History" %}{% else %}{% trans "Review Jobs" %}{% endif %}</a>
+            </li>
+            <li class="relative text-primary-600 font-semibold">{{ job.record }}</li>
+        </ul>
+        {% if total_approvers > 1 %}
+            {% include "reviews/partials/approved_count.html" with extra_class="bg-primary-100" %}
+        {% endif %}
+    </div>
+
+    <div class="flex-shrink-0 bg-white p-4 mb-4 [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] rounded-md">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+            <h2 class="text-lg font-semibold">{{ job.record }}</h2>
+            {% status_badge status_label variant=status_variant icon="dot" %}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-3 text-sm">
+            {% for label, value in summary %}
+                <p class="flex"><span class="flex w-[150px] flex-shrink-0">{{ label }}</span>:<span class="ps-3 flex flex-wrap gap-1.5 font-medium">{{ value }}</span></p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="w-full min-w-0 flex-shrink-0 flex flex-col" data-viewport-flex>
+        <div class="relative [box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] p-3 bg-white rounded-md min-h-0 flex flex-col flex-1">
+            {% reload_button "#mainContent" hx_push_url="true" %}
+            <div
+                id="review-job-tab-host"
+                hx-get="{{ tab_url }}?pk={{ job.pk }}"
+                hx-trigger="load"
+                hx-target="#review-job-tab-host"
+                hx-swap="outerHTML"
+            >
+            </div>
+        </div>
+    </div>
+</div>

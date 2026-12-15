@@ -1,0 +1,46 @@
+<div class="h-full overflow-y-auto overflow-hidden custom-scroll p-3" id="details-tab-content">
+    {% if not rows %}
+        <p class="text-sm text-dark-200">{% trans "The record for this review is no longer available." %}</p>
+    {% endif %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for row in rows %}
+            {% with box="text-color-600 p-2 w-full border rounded-md mt-1 text-sm min-h-[2.5rem] whitespace-pre-wrap break-words" %}
+            <div id="field-{{ row.name }}">
+                <div class="flex items-center justify-between gap-2 min-h-[28px]">
+                    <label class="text-xs text-color-600">{{ row.label }}</label>
+                    {% if row.review %}
+                        <span class="flex items-center gap-1.5">
+                            {% if row.has_previous %}<span class="text-[11px] font-medium bg-yellow-100 text-yellow-700 rounded-full px-2 py-0.5">{% trans "Edited" %}</span>{% endif %}
+                            {% status_badge row.status_label variant=row.status_variant icon="dot" %}
+                            {% if row.can_review %}
+                                <button type="button" class="p-1.5 rounded hover:bg-primary-300 transition duration-300" title="{% trans 'Review field' %}"
+                                    hx-get="{% url 'reviews:review_job_field_review_view' job.pk %}?field={{ row.name|urlencode }}&amp;source=page"
+                                    hx-target="#detailModalBox" hx-swap="innerHTML" hx-on:click="openDetailModal()">
+                                    <img src="{% static 'assets/icons/comment.svg' %}" alt="" class="w-4 h-4">
+                                </button>
+                            {% endif %}
+                            {% if row.can_edit %}
+                                <button type="button" class="p-1.5 rounded hover:bg-primary-300 transition duration-300" title="{% trans 'Edit rejected field' %}"
+                                    hx-get="{% url 'reviews:review_job_edit_field_view' job.pk %}?field={{ row.name|urlencode }}"
+                                    hx-target="#modalBox" hx-swap="innerHTML" onclick="openModal()">
+                                    {% themed_icon "assets/icons/edit.svg" "w-4 h-4 shrink-0" %}
+                                </button>
+                            {% endif %}
+                        </span>
+                    {% endif %}
+                </div>
+                {% if row.snapshot_value is not None %}
+                    <div class="{{ box }} {% if row.review %}border-primary-500 bg-primary-100{% else %}border-dark-50 bg-gray-50{% endif %}">{{ row.snapshot_value|default:"-" }}</div>
+                {% else %}
+                    {% display_field_value obj row.name request.user style="detail" as field_value %}
+                    {# Chips (owner, users) are HTML: pre-wrap would render their template whitespace as blank lines. #}
+                    <div class="{{ box }} {% if "<" in field_value %}!whitespace-normal flex items-center{% endif %} {% if row.review %}border-primary-500 bg-primary-100{% else %}border-dark-50 bg-gray-50{% endif %}">{{ field_value }}</div>
+                {% endif %}
+                {% if row.review and row.has_previous %}
+                    <div class="text-xs text-color-600 mt-1">{% trans "Previous value" %}: <span class="font-medium">{{ row.previous_value }}</span></div>
+                {% endif %}
+            </div>
+            {% endwith %}
+        {% endfor %}
+    </div>
+</div>

@@ -5,6 +5,7 @@
 >
     {% csrf_token %}
     <input type="hidden" name="field_key" value="{{ field_key }}">
+    {% if source %}<input type="hidden" name="source" value="{{ source }}">{% endif %}
     <div class="relative bg-white rounded-lg shadow-sm">
         <div class="p-5">
             {% modal_header _("Field Review") on_close="closeDetailModal()" %}

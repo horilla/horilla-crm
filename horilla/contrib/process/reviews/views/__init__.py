@@ -18,9 +18,20 @@ from horilla.contrib.process.reviews.views.core import (
 from horilla.contrib.process.reviews.views.review_job import (
     ReviewJobView,
     ReviewJobNavbar,
+    ReviewJobsTabView,
     ReviewJobListView,
+    ReviewHistoryListView,
+    ReviewHistoryDeleteView,
     ReviewJobDetailView,
     ReviewJobFieldReviewView,
+)
+
+from horilla.contrib.process.reviews.views.review_job_detail import (
+    ReviewJobPageView,
+    ReviewJobDetailTabView,
+    ReviewJobDetailDetailsTabView,
+    ReviewJobDetailTimelineTabView,
+    ReviewJobEditFieldView,
 )
 
 from horilla.contrib.process.reviews.views.helper import (
@@ -49,9 +60,17 @@ __all__ = [
     # Review Job
     "ReviewJobView",
     "ReviewJobNavbar",
+    "ReviewJobsTabView",
     "ReviewJobListView",
+    "ReviewHistoryListView",
+    "ReviewHistoryDeleteView",
     "ReviewJobDetailView",
     "ReviewJobFieldReviewView",
+    "ReviewJobPageView",
+    "ReviewJobDetailTabView",
+    "ReviewJobDetailDetailsTabView",
+    "ReviewJobDetailTimelineTabView",
+    "ReviewJobEditFieldView",
     # Review Job Helpers
     "_is_record_owned_by_user",
     "_get_record_owner_users",

@@ -4,7 +4,28 @@
     "pk": 1,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "amount": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          },
+          "stage": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "11:40"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -40,7 +61,37 @@
     "pk": 2,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "amount": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          },
+          "stage": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "11:40"
+            }
+          },
+          "probability": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "14:05"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -65,13 +116,10 @@
         "stage": "Qualification",
         "probability": "20.00"
       },
-      "status": "approved",
-      "reviewed_by": 2,
-      "reviewed_at": {
-        "relative_days": 0,
-        "time": "15:00"
-      },
-      "review_note": "Looks correct."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -79,7 +127,37 @@
     "pk": 3,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "amount": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -9,
+              "time": "13:00"
+            }
+          },
+          "stage": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -9,
+              "time": "13:00"
+            }
+          },
+          "probability": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -9,
+              "time": "13:00"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -118,7 +196,37 @@
     "pk": 4,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "amount": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -9,
+              "time": "13:00"
+            }
+          },
+          "stage": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -9,
+              "time": "13:00"
+            }
+          },
+          "probability": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -9,
+              "time": "13:00"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -143,10 +251,13 @@
         "stage": "Perception Analysis",
         "probability": "70.00"
       },
-      "status": "pending",
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "review_note": ""
+      "status": "approved",
+      "reviewed_by": 1,
+      "reviewed_at": {
+        "relative_days": -9,
+        "time": "15:00"
+      },
+      "review_note": "Checked and confirmed."
     }
   },
   {
@@ -190,7 +301,19 @@
     "pk": 6,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "amount": {
+            "status": "rejected",
+            "comment": "Figures do not match the quote - please correct it.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -215,13 +338,10 @@
         "stage": "Qualification",
         "probability": "20.00"
       },
-      "status": "rejected",
-      "reviewed_by": 2,
-      "reviewed_at": {
-        "relative_days": 0,
-        "time": "15:00"
-      },
-      "review_note": "Figures do not match the quote - please correct."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -229,7 +349,19 @@
     "pk": 7,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "probability": {
+            "status": "rejected",
+            "comment": "Figures do not match the quote - please correct it.",
+            "reviewed_by_id": 4,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -254,13 +386,10 @@
         "stage": "Competitive Positioning",
         "probability": "70.00"
       },
-      "status": "rejected",
-      "reviewed_by": 4,
-      "reviewed_at": {
-        "relative_days": -6,
-        "time": "15:00"
-      },
-      "review_note": "Figures do not match the quote - please correct."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -340,7 +469,19 @@
     "pk": 10,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "stage": {
+            "status": "rejected",
+            "comment": "Missing supporting details.",
+            "reviewed_by_id": 8,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -365,13 +506,10 @@
         "stage": "Discovery Call",
         "probability": "20.00"
       },
-      "status": "rejected",
-      "reviewed_by": 8,
-      "reviewed_at": {
-        "relative_days": -6,
-        "time": "15:00"
-      },
-      "review_note": "Missing supporting details."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -379,7 +517,37 @@
     "pk": 11,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "lead_status": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -5,
+              "time": "13:00"
+            }
+          },
+          "lead_source": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -5,
+              "time": "13:00"
+            }
+          },
+          "annual_revenue": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -5,
+              "time": "13:00"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -404,10 +572,13 @@
         "lead_source": "event",
         "annual_revenue": "5967000.00"
       },
-      "status": "pending",
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "review_note": ""
+      "status": "approved",
+      "reviewed_by": 2,
+      "reviewed_at": {
+        "relative_days": -5,
+        "time": "15:00"
+      },
+      "review_note": "Checked and confirmed."
     }
   },
   {
@@ -415,7 +586,37 @@
     "pk": 12,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "lead_status": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -5,
+              "time": "13:00"
+            }
+          },
+          "lead_source": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -5,
+              "time": "13:00"
+            }
+          },
+          "annual_revenue": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -5,
+              "time": "13:00"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -443,7 +644,7 @@
       "status": "approved",
       "reviewed_by": 2,
       "reviewed_at": {
-        "relative_days": -12,
+        "relative_days": -5,
         "time": "15:00"
       },
       "review_note": "Checked and confirmed."
@@ -454,7 +655,37 @@
     "pk": 13,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "lead_status": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          },
+          "lead_source": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "11:40"
+            }
+          },
+          "annual_revenue": {
+            "status": "approved",
+            "comment": "Checked and confirmed.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "14:05"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -479,13 +710,10 @@
         "lead_source": "social_media",
         "annual_revenue": "22440000.00"
       },
-      "status": "approved",
-      "reviewed_by": 1,
-      "reviewed_at": {
-        "relative_days": -7,
-        "time": "15:00"
-      },
-      "review_note": "Checked and confirmed."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -529,7 +757,19 @@
     "pk": 15,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "lead_source": {
+            "status": "rejected",
+            "comment": "Figures do not match the quote - please correct it.",
+            "reviewed_by_id": 4,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -554,13 +794,10 @@
         "lead_source": "referral",
         "annual_revenue": "24336000.00"
       },
-      "status": "rejected",
-      "reviewed_by": 4,
-      "reviewed_at": {
-        "relative_days": -2,
-        "time": "15:00"
-      },
-      "review_note": "Figures do not match the quote - please correct."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -640,7 +877,19 @@
     "pk": 18,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "annual_revenue": {
+            "status": "rejected",
+            "comment": "Figures do not match the quote - please correct it.",
+            "reviewed_by_id": 8,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -665,13 +914,10 @@
         "lead_source": "referral",
         "annual_revenue": "3672000.00"
       },
-      "status": "rejected",
-      "reviewed_by": 8,
-      "reviewed_at": {
-        "relative_days": -5,
-        "time": "15:00"
-      },
-      "review_note": "Figures do not match the quote - please correct."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -679,7 +925,37 @@
     "pk": 19,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "name": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -3,
+              "time": "13:00"
+            }
+          },
+          "annual_revenue": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -3,
+              "time": "13:00"
+            }
+          },
+          "industry": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -3,
+              "time": "13:00"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -704,10 +980,13 @@
         "annual_revenue": "8188000",
         "industry": "agriculture"
       },
-      "status": "pending",
-      "reviewed_by": null,
-      "reviewed_at": null,
-      "review_note": ""
+      "status": "approved",
+      "reviewed_by": 2,
+      "reviewed_at": {
+        "relative_days": -3,
+        "time": "15:00"
+      },
+      "review_note": "Looks correct."
     }
   },
   {
@@ -715,7 +994,37 @@
     "pk": 20,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "name": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -3,
+              "time": "13:00"
+            }
+          },
+          "annual_revenue": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -3,
+              "time": "13:00"
+            }
+          },
+          "industry": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -3,
+              "time": "13:00"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -743,7 +1052,7 @@
       "status": "approved",
       "reviewed_by": 2,
       "reviewed_at": {
-        "relative_days": -13,
+        "relative_days": -3,
         "time": "15:00"
       },
       "review_note": "Looks correct."
@@ -754,7 +1063,37 @@
     "pk": 21,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "name": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          },
+          "annual_revenue": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "11:40"
+            }
+          },
+          "industry": {
+            "status": "approved",
+            "comment": "Looks correct.",
+            "reviewed_by_id": 1,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "14:05"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -779,13 +1118,10 @@
         "annual_revenue": "5565000",
         "industry": "finance"
       },
-      "status": "approved",
-      "reviewed_by": 1,
-      "reviewed_at": {
-        "relative_days": -10,
-        "time": "15:00"
-      },
-      "review_note": "Looks correct."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -865,7 +1201,19 @@
     "pk": 24,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "industry": {
+            "status": "rejected",
+            "comment": "Missing supporting details.",
+            "reviewed_by_id": 2,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -890,13 +1238,10 @@
         "annual_revenue": "5475000",
         "industry": "construction"
       },
-      "status": "rejected",
-      "reviewed_by": 2,
-      "reviewed_at": {
-        "relative_days": -7,
-        "time": "15:00"
-      },
-      "review_note": "Missing supporting details."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -904,7 +1249,19 @@
     "pk": 25,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "email": {
+            "status": "rejected",
+            "comment": "Missing supporting details.",
+            "reviewed_by_id": 4,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -929,13 +1286,10 @@
         "contact_number": "+1 416-569-8419",
         "title": "Chief Technology Officer"
       },
-      "status": "rejected",
-      "reviewed_by": 4,
-      "reviewed_at": {
-        "relative_days": -13,
-        "time": "15:00"
-      },
-      "review_note": "Missing supporting details."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   },
   {
@@ -1015,7 +1369,19 @@
     "pk": 28,
     "fields": {
       "is_active": true,
-      "additional_info": null,
+      "additional_info": {
+        "field_reviews": {
+          "title": {
+            "status": "rejected",
+            "comment": "Figures do not match the quote - please correct it.",
+            "reviewed_by_id": 8,
+            "reviewed_at": {
+              "relative_days": -1,
+              "time": "10:15"
+            }
+          }
+        }
+      },
       "created_by": 1,
       "updated_by": 1,
       "created_at": {
@@ -1040,13 +1406,10 @@
         "contact_number": "+44 20 7855 1618",
         "title": "Chief Financial Officer"
       },
-      "status": "rejected",
-      "reviewed_by": 8,
-      "reviewed_at": {
-        "relative_days": -10,
-        "time": "15:00"
-      },
-      "review_note": "Figures do not match the quote - please correct."
+      "status": "pending",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "review_note": ""
     }
   }
 ]

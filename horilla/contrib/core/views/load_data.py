@@ -55,6 +55,31 @@ def _is_relative_date(value):
     )
 
 
+def _resolve_relative_date(key, value, now, today):
+    """The real date a relative date marker stands for."""
+    day = today + timedelta(days=int(value["relative_days"]))
+    if "time" not in value:
+        return day.isoformat()
+    hour, minute = (int(part) for part in value["time"].split(":")[:2])
+    moment = datetime(
+        day.year, day.month, day.day, hour, minute, tzinfo=dt_timezone.utc
+    )
+    if key in ("created_at", "updated_at"):
+        moment = min(moment, now)
+    return moment.isoformat().replace("+00:00", "Z")
+
+
+def _resolve_nested_dates(value, now, today):
+    """Resolve relative date markers inside a JSON field value (dicts / lists)."""
+    if _is_relative_date(value):
+        return _resolve_relative_date(None, value, now, today)
+    if isinstance(value, dict):
+        return {k: _resolve_nested_dates(v, now, today) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_resolve_nested_dates(v, now, today) for v in value]
+    return value
+
+
 def resolve_relative_dates_in_fixture_data(data):
     """
     Replace relative date markers in fixture field data with real dates.
@@ -63,7 +88,8 @@ def resolve_relative_dates_in_fixture_data(data):
     data is loaded a day later. A field value of
     ``{"relative_days": -3, "time": "09:30"}`` becomes the date three days
     before the day of loading at 09:30 (UTC), and without ``time`` a plain
-    date. A created / updated time is never later than now.
+    date. A created / updated time is never later than now. Markers inside a
+    JSON field value (e.g. dates stored in ``additional_info``) are resolved too.
     """
     if not isinstance(data, list):
         return data
@@ -73,19 +99,10 @@ def resolve_relative_dates_in_fixture_data(data):
         if not (isinstance(item, dict) and "fields" in item):
             continue
         for key, value in item["fields"].items():
-            if not _is_relative_date(value):
-                continue
-            day = today + timedelta(days=int(value["relative_days"]))
-            if "time" not in value:
-                item["fields"][key] = day.isoformat()
-                continue
-            hour, minute = (int(part) for part in value["time"].split(":")[:2])
-            moment = datetime(
-                day.year, day.month, day.day, hour, minute, tzinfo=dt_timezone.utc
-            )
-            if key in ("created_at", "updated_at"):
-                moment = min(moment, now)
-            item["fields"][key] = moment.isoformat().replace("+00:00", "Z")
+            if _is_relative_date(value):
+                item["fields"][key] = _resolve_relative_date(key, value, now, today)
+            elif isinstance(value, (dict, list)):
+                item["fields"][key] = _resolve_nested_dates(value, now, today)
     return data
 
 

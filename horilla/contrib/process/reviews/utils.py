@@ -16,6 +16,7 @@ from horilla.utils import timezone
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
+from . import ledger
 from .models import ReviewCondition, ReviewJob, ReviewProcess, ReviewRuleCondition
 
 
@@ -328,38 +329,27 @@ def was_moved_to_pending_review(request, app_label, model_name, pk):
     return (app_label, str(model_name).lower(), str(pk)) in moved
 
 
-def _reset_job_for_edited_fields(job, changed_fields, snapshot, company_id):
+def _reset_job_for_edited_fields(job, changed_fields, snapshot, company_id, at=None):
     """
     Bring an existing job in line with an edited record.
 
     Reviewed fields that changed go back to pending for this approver, so the
-    old decision on the old value no longer stands. Returns True when an
-    existing decision was reset (approver should hear about it).
+    old decision on the old value no longer stands (it stays in the ledger,
+    flagged as not current). Returns True when an existing decision was reset
+    (approver should hear about it).
     """
-    info = dict(job.additional_info or {})
-    field_reviews = dict(info.get("field_reviews") or {})
-    history = list(info.get("review_history") or [])
     job_snapshot = dict(job.review_fields_snapshot or {})
-    now = timezone.now().isoformat()
+    at = at or timezone.now()
     decision_reset = False
 
     for field_name in changed_fields:
+        previous_value = job_snapshot.get(field_name)
         job_snapshot[field_name] = snapshot.get(field_name)
-        meta = field_reviews.get(field_name) or {}
-        if meta.get("status") in (ReviewJob.STATUS_APPROVED, ReviewJob.STATUS_REJECTED):
-            history.append({**meta, "field": field_name, "reset_at": now})
-            field_reviews[field_name] = {
-                "status": ReviewJob.STATUS_PENDING,
-                "reset_at": now,
-                "reset_reason": "record_edited",
-            }
+        if ledger.record_reset(job, field_name, previous_value, at=at):
             decision_reset = True
 
-    info["field_reviews"] = field_reviews
-    info["review_history"] = history
-    job.additional_info = info
     job.review_fields_snapshot = job_snapshot
-    update_fields = ["additional_info", "review_fields_snapshot", "updated_at"]
+    update_fields = ["review_fields_snapshot", "updated_at"]
 
     if job.status == ReviewJob.STATUS_APPROVED:
         job.status = ReviewJob.STATUS_PENDING
@@ -479,9 +469,10 @@ def refresh_review_jobs_for_record(record):
                 object_id=record.pk,
                 is_active=True,
             ).exclude(pk__in=new_job_ids)
+            edited_at = timezone.now()
             for job in existing_jobs:
                 if _reset_job_for_edited_fields(
-                    job, process_changed, snapshot, record_company_id
+                    job, process_changed, snapshot, record_company_id, at=edited_at
                 ):
                     _notify_approver_pending_review(job)
                     _flag_moved_to_pending_review(record)

@@ -112,7 +112,7 @@ Each crumb has `name`, an optional `url`, and an optional `active`. The active c
 {% breadcrumb_nav breadcrumbs %}
 ```
 
-Call sites: `dashboard_folder_detail.html`, `favourite_folder.html`, `report_folder_detail.html`, and `favourite_folder_list.html`.
+Call sites: `dashboard_list_view.html` and `report_list_view.html` (when the view sets `folder_page`).
 
 ## `{% hx_anchor %}`
 
@@ -133,10 +133,12 @@ Do not put `{{ }}` or `{% url %}` inside the tag. Assign the URL, then append wi
 
 | Page | `active` |
 |------|----------|
-| `dashboard_list_view.html` | `all_dashboards` |
-| `dashboard_folder_detail.html` | `all_folders` |
-| `favourite_folder.html` | `folders` |
-| `favourite_dashboard.html` | `dashboards` |
+| All dashboards (`DashboardListView`) | `all_dashboards` |
+| All folders and the page of a folder | `all_folders` |
+| Favourite folders | `folders` |
+| Favourite dashboards | `dashboards` |
+
+All five pages render `dashboard_list_view.html`; the view gives `sidebar_active` (passed as `active`) and `folder_page` (folder pages show the breadcrumb trail).
 
 `active|eq:"all_dashboards"` comes from [`eq`](misc_tags.md) and is what sets `active=True` on that one link.
 
@@ -144,10 +146,12 @@ Do not put `{{ }}` or `{% url %}` inside the tag. Assign the URL, then append wi
 
 | Page | `active` |
 |------|----------|
-| `report_list_view.html` | `all_reports` |
-| `report_folder_detail.html` | `all_folders` |
-| `favourite_folder_list.html` | `folders` |
-| `favourite_report_list_view.html` | `reports` |
+| All reports (`ReportsListView`) | `all_reports` |
+| All folders and the page of a folder | `all_folders` |
+| Favourite folders | `folders` |
+| Favourite reports | `reports` |
+
+All five pages render `report_list_view.html`; the view gives `sidebar_active` (passed as `active`) and `folder_page` (folder pages show the breadcrumb trail).
 
 `report_detail.html` does load `reports_tags`, so its chart menu uses `concat`. All four items are `variant="base"`:
 

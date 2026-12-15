@@ -115,9 +115,9 @@ Nine views cover report lifecycle and chart configuration.
 
 **Owner access control** — create/update views check `reports.add_report` / `reports.change_report` permissions or confirm `report_owner == request.user` before allowing edits.
 
-**Own-record permissions in the lists** — each action follows one rule: the global permission acts on any record, the own permission (`change_own_report`, `delete_own_report`, `change_own_reportfolder`, `delete_own_reportfolder`) acts on records the user owns (`report_owner` for reports, `report_folder_owner` for folders).
+**Own-record permissions in the lists** — each action follows one rule: the global permission acts on any record, the own permission (`change_own_report`, `delete_own_report`) acts on records the user owns (`report_owner` for reports, `report_folder_owner` for folders). Folders have no permissions of their own (`ReportFolder` is `@permission_exempt_model`): they follow the Report permissions.
 
-- `REPORT_ACTION_PERMS` and `REPORT_FOLDER_ACTION_PERMS` (`views/core.py`, the change and delete permissions, global and own) decide whether the report, favourite report, folder, favourite folder and folder detail lists show the Actions column (`has_any_perms`); each button is still checked per row in `reports/actions.html`, `folder_actions.html` and `folder_actions_detail.html`.
+- `REPORT_ACTION_PERMS` and `REPORT_FOLDER_ACTION_PERMS` (`views/core.py`, the change and delete permissions, global and own) decide whether the report, favourite report, folder, favourite folder and folder detail lists show the Actions column (`has_any_perms`); each button is still checked per row in `reports/object_actions.html` (the model's `actions()` / `actions_detail()` give it `kind`, `owner` and `move`).
 - `ReportFolderDetailView` lists only the sub-folders and reports the user may view by record (`get_viewable_queryset`, then `limit_reports_to_viewable_modules` for reports) and shows the Actions column only when some row has an action (`_has_row_action`).
 - `MarkReportAsFavouriteView` and `MarkFolderAsFavouriteView` are described under [Favourites](#favourites-per-user): they are no longer gated by the change permission.
 - On the report detail page, `can_edit_report` (`check_record_change_access`) controls Change Chart. `can_add_to_dashboard` controls Add to Dashboard and the details-table dropdown; it comes from `user_can_add_report_to_dashboard(user)` in `views/toolkit/report_helper.py`, true for a superuser or a user with `dashboard.change_dashboard` or `dashboard.change_own_dashboard`, because adding a report changes the dashboard, not the report.
@@ -172,10 +172,10 @@ Favourites were one shared boolean (`is_favourite`) and are now per user (commit
 |------|----------|
 | Storage | `Report.favourited_by` (`related_name="favourite_reports"`) and `ReportFolder.favourited_by` (`related_name="favourite_report_folders"`) |
 | Toggle | `MarkReportAsFavouriteView` / `MarkFolderAsFavouriteView` (`views/core.py`): POST only, `htmx_required`, add the current user to `favourited_by` or remove them. `GET` renders `403.html` |
-| Permission | `reports.view_report` / `reports.view_own_report` (folders: `view_reportfolder` / `view_own_reportfolder`). Any user who can view the row can star it; the change permission is no longer needed. The report toggle also goes through `get_accessible_report_or_404` |
+| Permission | `reports.view_report` / `reports.view_own_report` (folders follow the same Report permissions). Any user who can view the row can star it; the change permission is no longer needed. The report toggle also goes through `get_accessible_report_or_404` |
 | Response | Empty `HttpResponse("")`; the star is switched in the browser. On an access error a message is added and the page reloads (`ScriptResponse(reload=True)`) |
 | Lists | `FavouriteReportsListView` filters `favourited_by=request.user`; the favourite folders list uses `parent=None, favourited_by=request.user` |
-| Templates | The star in `reports/actions.html`, `folder_actions.html`, `folder_actions_detail.html` shows for every user and is highlighted only when the current user starred the row |
+| Templates | The star in `reports/object_actions.html` shows for every user and is highlighted only when the current user starred the row |
 | API | The `is_favourite` filter field was removed from `api/views.py`; `?is_favourite=true` is now ignored. The API docs example uses `?company=1` |
 | Migration | `0004_remove_report_is_favourite_and_more`. Old shared stars are not migrated to anyone |
 
@@ -291,7 +291,7 @@ The manager of the proxy (`HistoricalTrendManager`) returns only the rows of the
 | `values` | `JSONField(default=dict)` |
 | `company` | FK to `core.Company`, nullable |
 
-Constraint `unique_snapshot_per_record_per_day` on (`content_type`, `object_id`, `snapshot_date`); index `hist_snap_model_date` on (`content_type`, `snapshot_date`). The class attribute `is_historical_trend = True` and the classmethod `format_report_value` label `snapshot_date` as the period ("Nov 2026" for month, "Week of 01 Nov 2026" for week, "01 Nov 2026" for day). Created in migration `0004`; the proxy models are created by the migrations of the apps that declare them.
+Constraint `unique_snapshot_per_record_per_day` on (`content_type`, `object_id`, `snapshot_date`); index `hist_snap_model_date` on (`content_type`, `snapshot_date`). The class attribute `is_historical_trend = True` and the classmethod `format_report_value` label `snapshot_date` as the period ("Nov 2026" for month, "Week of 01 Nov 2026" for week, "01 Nov 2026" for day). The labels are made with `format_date_pattern` (`horilla/contrib/utils/methods.py`), so a Jalali user sees Shamsi dates, and "Week of" is the translatable string `_("Week of %(date)s")`. Created in migration `0004`; the proxy models are created by the migrations of the apps that declare them.
 
 `HistoricalTrendModel.snapshot_values(instance)` returns `{"record_name": str(instance), <field>: value, ...}` for the class's `tracked_fields`. Decimals are stored as strings, dates and datetimes as ISO strings, `None` values are omitted (the key is missing and reads as empty). A foreign key stores its id and its display name under `<field>_label`, so an old stage or owner keeps the name it had. A related value (`stage__stage_type`) is stored under `stage_stage_type`.
 
@@ -349,6 +349,18 @@ Schema: one migration, `0004_remove_report_is_favourite_and_more` (drops `is_fav
 
 ---
 
+## Changes in v1.21.0 (week of 2026-12-14)
+
+| Commit | Summary |
+|--------|---------|
+| `7946169e9` | `HistoricalSnapshot.format_report_value` labels month, week and day through `format_date_pattern` (user's calendar); `"Week of %(date)s"` is translatable and needs its entry in the locale files. The From and To dates of an export schedule (`mail/models.py`) use `format_date_pattern` too. |
+| `9598264a3` | The labels of the fields of the Opportunity and Forecast history reports (for example "Stage - Stage Type") are built lazily through `_title_lazy`, so they follow the active language instead of being fixed when the app starts. `reports_tags.py` adds the `aggregate_label` filter (translates "Sum of Amount", "Avg of ...", "Count of ...", "Max of ...", "Min of ...", display only) and `pivot_col_label` (translates the "Count" column heading); `partials/pivot_table.html` uses them, and the English names stay the keys of the pivot links and lookups. `ReportDetailView`: when the report's model no longer exists, the report is deleted as before, but a `ProtectedError` (a dashboard component uses the report) now shows an error message and redirects to the report list instead of returning a 500. |
+| `e98fe5707` | `GetModuleColumnsHTMXView.get_columns_widget_html` also catches `ValueError` and `TypeError` when looking up the module: a non-numeric or unknown module leaves the columns field empty and shows `The selected module "<value>" is invalid.` in the shared error box (nothing is shown when no module is chosen). |
+| `e925b2d35` | `CreateReportView.form_invalid` catches `ValueError` and `TypeError` next to `DoesNotExist` in the content type lookup, so a non-numeric module re-renders the form with its "Select a valid choice" error instead of a 500. |
+| `823e278ee` | The report and folder list templates and the row action templates were merged into `report_list_view.html` and `reports/object_actions.html` (already documented above). |
+
+---
+
 ## Signals (`signals.py`)
 
 May update denormalized counts when reports run on a schedule, or touch `RecentlyViewed`—read module for senders.
@@ -384,8 +396,8 @@ The Custom Fields app supplies `cf_<id>` virtual fields through `ReportFieldProv
 
 ## Templates
 
-- **List sidebar** — `report_list_view.html`, `report_folder_detail.html`, `favourite_folder_list.html`, and `favourite_report_list_view.html` include `partials/report_sidebar.html`. Pass `active` as `all_reports`, `all_folders`, `folders`, or `reports`. The include marks that one link with `{% hx_anchor %}` `variant="submenu"`. These four pages do not load `reports_tags`, so the query string is `url|add:"?"|add:request.GET.urlencode`.
-- **Folder trails** — `report_folder_detail.html` and `favourite_folder_list.html` render `{% breadcrumb_nav breadcrumbs %}`.
+- **List sidebar** — `report_list_view.html` (the shell of every report and folder list page; the view gives `sidebar_active` and `folder_page`) includes `partials/report_sidebar.html`. Pass `active` as `all_reports`, `all_folders`, `folders`, or `reports`. The include marks that one link with `{% hx_anchor %}` `variant="submenu"`. These pages do not load `reports_tags`, so the query string is `url|add:"?"|add:request.GET.urlencode`.
+- **Folder trails** — `report_list_view.html` renders (for the folder pages, `folder_page`) `{% breadcrumb_nav breadcrumbs %}`.
 - **Chart menu** — `report_detail.html` loads `reports_tags`, so `{% hx_anchor variant="base" %}` builds its URLs and click scripts with `concat`. Change Chart opens `#modalBox` at `change_chart_url|concat:"?total="|concat:total_groups_count`. Export as PDF and Export as PNG share `{% with chart_id=report.pk|stringformat:"s" %}` and pass that id into `hx_on_click`, which renders `hx-on:click`. Add to Dashboard is shown only when `total_groups_count > 0`, and its `hx-get` is `report_to_dashboard_url|concat:"?report_id="|concat:report.pk`.
 
 ---

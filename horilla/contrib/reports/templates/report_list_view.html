@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% comment %}
+    Shell of every report / folder list page (all, favourite, inside a folder).
+    The view gives sidebar_active (the highlighted sidebar entry) and folder_page
+    (folder pages show the breadcrumb trail instead of the top padding).
+{% endcomment %}
 {% block messages %}{% endblock %}
 
 {% block navbar %}
@@ -11,12 +16,17 @@
 {% endblock navbar %}
 
 {% block main %}
-    <div class="p-5 pt-24 h-full flex flex-col min-h-0">
+    {% if folder_page %}
+        {% breadcrumb_nav breadcrumbs %}
+        <div class="ps-5 pe-5 flex-1 min-h-0 flex flex-col">
+    {% else %}
+        <div class="p-5 pt-24 h-full flex flex-col min-h-0">
+    {% endif %}
         <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
             <div class="col-span-9 xl:col-span-10 flex flex-col min-h-0">
                 <div id="mainSession" class="flex-1 min-h-0 flex flex-col">{% include "list_view.html" %}</div>
             </div>
-            {% include "partials/report_sidebar.html" with active="all_reports" %}
+            {% include "partials/report_sidebar.html" with active=sidebar_active %}
         </div>
     </div>
 {% endblock main %}

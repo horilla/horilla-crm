@@ -143,9 +143,13 @@ Keep these unchanged unless intentional:
 
 - `horilla/contrib/reports/templates/report_list_view.html`
 - `horilla/contrib/reports/templates/report_detail.html`
-- `horilla/contrib/reports/templates/report_folder_detail.html`
-- `horilla/contrib/reports/templates/favourite_report_list_view.html`
-- `horilla/contrib/reports/templates/favourite_folder_list.html`
+
+`report_list_view.html` is the one shell for every report and folder list page: all reports, all folders, the page of a folder, favourite reports and favourite folders. The view gives it:
+
+- `sidebar_active` — the highlighted sidebar entry, passed to `partials/report_sidebar.html` as `active` (`all_reports`, `all_folders`, `folders`, `reports`)
+- `folder_page` — on folder pages the breadcrumb trail (`{% breadcrumb_nav breadcrumbs %}`) replaces the top padding
+
+The separate `report_folder_detail.html`, `favourite_report_list_view.html` and `favourite_folder_list.html` templates were removed.
 
 ### Process approvals
 

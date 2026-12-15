@@ -1604,3 +1604,63 @@ msgstr "شما اجازه تغییر ترتیب را ندارید."
 
 msgid "Stage order updated successfully."
 msgstr "ترتیب مراحل با موفقیت به‌روزرسانی شد."
+
+#, python-format
+msgid "File is too large. Maximum size is %(mb)s MB."
+msgstr "حجم فایل زیاد است. حداکثر حجم %(mb)s مگابایت است."
+
+msgid "This file type is not allowed."
+msgstr "این نوع فایل مجاز نیست."
+
+msgid "The file content does not match its extension."
+msgstr "محتوای فایل با پسوند آن همخوانی ندارد."
+
+msgid "Kanban Group By"
+msgstr "گروه‌بندی کانبان بر اساس"
+
+msgid "Copy meeting URL"
+msgstr "کپی لینک جلسه"
+
+msgid "Copied"
+msgstr "کپی شد"
+
+msgid "Select at least one field to display."
+msgstr "دست‌کم یک فیلد برای نمایش انتخاب کنید."
+
+#, python-format
+msgid "Select at least %(count)d fields to display."
+msgstr "دست‌کم %(count)d فیلد برای نمایش انتخاب کنید."
+
+msgid "Detail Fields"
+msgstr "فیلدهای جزئیات"
+
+msgid "Header"
+msgstr "سربرگ"
+
+#, python-format
+msgid "%(section)s needs at least %(count)d fields."
+msgstr "%(section)s دست‌کم به %(count)d فیلد نیاز دارد."
+
+msgid "Split View Fields"
+msgstr "فیلدهای نمای تقسیم شده"
+
+msgid "Kanban Card Fields"
+msgstr "فیلدهای کارت کانبان"
+
+msgid "Select at least two fields: a header and one more field."
+msgstr "دست‌کم دو فیلد انتخاب کنید: یک سربرگ و یک فیلد دیگر."
+
+msgid "Sub Title"
+msgstr "عنوان فرعی"
+
+msgid "Invalid export format specified."
+msgstr "قالب خروجی نامعتبر است."
+
+msgid "An error occurred during export."
+msgstr "هنگام گرفتن خروجی خطایی رخ داد."
+
+msgid "No matching records found to export."
+msgstr "هیچ رکورد منطبقی برای گرفتن خروجی پیدا نشد."
+
+msgid "Invalid data for the selected records."
+msgstr "داده‌های رکوردهای انتخاب‌شده نامعتبر است."

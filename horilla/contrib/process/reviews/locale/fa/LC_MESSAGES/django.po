@@ -386,3 +386,9 @@ msgstr "این رکورد به یک درخواست بازبینی در انتظ�
 
 msgid "Unable to update the review process status."
 msgstr "به‌روزرسانی وضعیت فرآیند بازبینی ممکن نشد."
+
+msgid "Pending Reviews"
+msgstr "بازبینی‌های در انتظار"
+
+msgid "Waiting for your review"
+msgstr "در انتظار بازبینی شما"

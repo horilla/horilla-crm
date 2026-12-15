@@ -145,3 +145,9 @@ msgstr "تم به عنوان پیش‌فرض برای صفحه ورود تنظی
 #, python-format
 msgid "An error occurred while setting the default theme: %(error)s"
 msgstr "در حین تنظیم تم پیش‌فرض خطایی رخ داد: %(error)s"
+
+msgid "Theme not found"
+msgstr "تم پیدا نشد"
+
+msgid "Invalid theme ID"
+msgstr "شناسه تم نامعتبر است"

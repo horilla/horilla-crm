@@ -600,3 +600,23 @@ msgstr "کاری که گردش کار هنگام فعال شدن قانون ان
 
 msgid "What the workflow does when this time trigger fires: change a field, create a task, or send a mail, notification or other message."
 msgstr "کاری که گردش کار هنگام فعال شدن این محرک زمانی انجام می‌دهد: تغییر یک فیلد، ایجاد وظیفه، یا ارسال ایمیل، اعلان یا پیام دیگر."
+
+msgid "Record Update Date"
+msgstr "تاریخ به‌روزرسانی رکورد"
+
+#, python-format
+msgid "%(days)s day(s) after %(basis)s"
+msgstr "%(days)s روز بعد از %(basis)s"
+
+msgid "Also Notify"
+msgstr "اعلان به افراد دیگر"
+
+msgid "Custom Message"
+msgstr "پیام سفارشی"
+
+#, python-format
+msgid "%(delay)s %(unit)s %(direction)s %(field)s"
+msgstr "%(delay)s %(unit)s %(direction)s %(field)s"
+
+msgid "Runs"
+msgstr "زمان اجرا"

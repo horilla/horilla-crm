@@ -562,3 +562,9 @@ msgstr "تاریخ و زمان پایان باید بعد از تاریخ و ز�
 
 msgid "You don't have permission to change this activity."
 msgstr "شما اجازه تغییر این فعالیت را ندارید."
+
+msgid "Events Today"
+msgstr "رویدادهای امروز"
+
+msgid "Tasks Today"
+msgstr "کارهای امروز"

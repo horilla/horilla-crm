@@ -13,7 +13,6 @@ from urllib.parse import parse_qs, quote, urlencode, urlparse, urlunparse
 from django.contrib import messages
 from django.template.loader import get_template, render_to_string
 from django.utils.encoding import force_str
-from django.views.generic import DetailView
 
 from horilla.apps import apps
 
@@ -27,6 +26,7 @@ from horilla.db.models import ForeignKey
 from horilla.shortcuts import redirect, render
 from horilla.urls import resolve, reverse, reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
+from horilla.views.generic import DetailView
 from horilla.web import (
     Http404,
     HttpNotFound,

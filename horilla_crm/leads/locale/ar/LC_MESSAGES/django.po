@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,42 +16,182 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Leads"
 msgstr "العملاء المتوقعون"
 
-#, fuzzy
-#| msgid "Lead Source"
+#, python-format
+msgid "%(field)s is not %(value)s"
+msgstr "%(field)s ليس %(value)s"
+
+#, python-format
+msgid "%(field)s is %(value)s"
+msgstr "%(field)s هو %(value)s"
+
+#, python-format
+msgid "%(field)s does not contain %(value)s"
+msgstr "%(field)s لا يحتوي على %(value)s"
+
+#, python-format
+msgid "%(field)s contains %(value)s"
+msgstr "%(field)s يحتوي على %(value)s"
+
+#, python-format
+msgid "%(field)s does not start with %(value)s"
+msgstr "%(field)s لا يبدأ بـ %(value)s"
+
+#, python-format
+msgid "%(field)s does not end with %(value)s"
+msgstr "%(field)s لا ينتهي بـ %(value)s"
+
+#, python-format
+msgid "%(field)s is not greater than %(value)s"
+msgstr "%(field)s ليس أكبر من %(value)s"
+
+#, python-format
+msgid "%(field)s is not greater than or equal to %(value)s"
+msgstr "%(field)s ليس أكبر من أو يساوي %(value)s"
+
+#, python-format
+msgid "%(field)s is not less than %(value)s"
+msgstr "%(field)s ليس أقل من %(value)s"
+
+#, python-format
+msgid "%(field)s is not less than or equal to %(value)s"
+msgstr "%(field)s ليس أقل من أو يساوي %(value)s"
+
+#, python-format
+msgid "%(field)s is not empty"
+msgstr "%(field)s ليس فارغًا"
+
+#, python-format
+msgid "%(field)s is empty"
+msgstr "%(field)s فارغ"
+
+#, python-format
+msgid "%(field)s is not between %(value)s"
+msgstr "%(field)s ليس بين %(value)s"
+
+#, python-format
+msgid ""
+"All users selected in the “%(rule)s” assignment rule are currently "
+"unavailable."
+msgstr ""
+"جميع المستخدمين المحددين في قاعدة التعيين «%(rule)s» غير متاحين حاليًا."
+
+msgid "Untick “Assign using rules” and select another user as the owner."
+msgstr "ألغِ تحديد «التعيين باستخدام القواعد» واختر مستخدمًا آخر كمالك."
+
+#, python-format
+msgid "%(rules)s has no active people to assign to."
+msgstr "%(rules)s لا يحتوي على أشخاص نشطين للتعيين إليهم."
+
+msgid "Unknown"
+msgstr "غير معروف"
+
 msgid "Leads by Source"
+msgstr "العملاء المحتملون حسب المصدر"
+
+msgid "Lead Source"
 msgstr "مصدر العميل المتوقع"
 
-#, fuzzy
-#| msgid "Lead Conversion"
+msgid "Converted"
+msgstr "تم التحويل"
+
+msgid "Not Converted"
+msgstr "لم يتم التحويل"
+
 msgid "Lead Conversion Status"
-msgstr "تحويل العميل المتوقع"
+msgstr "حالة تحويل العميل المحتمل"
 
-#, fuzzy
-#| msgid "Lead Stages"
+msgid "Status"
+msgstr "الحالة"
+
+msgid "No Status"
+msgstr "بدون حالة"
+
 msgid "Leads by Status"
-msgstr "مراحل العميل المتوقع"
+msgstr "العملاء المحتملون حسب الحالة"
 
-#, fuzzy
-#| msgid "Lead Stage"
 msgid "Leads by Stage"
+msgstr "العملاء المحتملون حسب المرحلة"
+
+msgid "Lead Stage"
 msgstr "مرحلة العميل المتوقع"
 
-#, fuzzy
-#| msgid "Go to Leads"
-msgid "Total Leads"
-msgstr "الذهاب إلى العملاء المتوقعين"
+msgid "New Leads (7 Days)"
+msgstr "العملاء المحتملون الجدد (7 أيام)"
 
-msgid "Won Leads"
-msgstr "العملاء المحتملون الفائزون"
+msgid "Hot Leads"
+msgstr "العملاء المحتملون الساخنون"
 
-msgid "Open Leads (pipeline)"
-msgstr "العملاء المحتملون المفتوحون (المسار)"
+msgid "Highest-revenue open leads that are still in play"
+msgstr ""
+"العملاء المحتملون المفتوحون الأعلى إيرادًا والذين لا يزالون قيد المتابعة"
+
+msgid "No open leads found."
+msgstr "لم يتم العثور على عملاء محتملين مفتوحين."
+
+msgid "Company"
+msgstr "الشركة"
+
+msgid "Annual Revenue"
+msgstr "الإيرادات السنوية"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Owner"
+msgstr "المالك"
+
+msgid "Where your leads are coming from"
+msgstr "من أين يأتي عملاؤك المحتملون"
+
+msgid "How leads are spread across the pipeline"
+msgstr "كيف يتوزع العملاء المحتملون عبر خط المبيعات"
+
+msgid "Assign using rules"
+msgstr "التعيين باستخدام القواعد"
+
+#, python-format
+msgid ""
+"%(user)s is unavailable until %(date)s. Choose another person rule "
+"“%(rule)s” assigns to."
+msgstr ""
+"%(user)s غير متاح حتى %(date)s. اختر شخصًا آخر تعيّن إليه القاعدة "
+"«%(rule)s»."
+
+#, python-format
+msgid "Choose one of the people rule “%(rule)s” assigns to."
+msgstr "اختر أحد الأشخاص الذين تعيّن إليهم القاعدة «%(rule)s»."
+
+#, python-format
+msgid ""
+"The lead does not satisfy any active assignment rule%(reason)s. Change the "
+"values or untick “Assign using rules”."
+msgstr ""
+"العميل المحتمل لا يستوفي أي قاعدة تعيين نشطة%(reason)s. غيّر القيم أو ألغِ "
+"تحديد «التعيين باستخدام القواعد»."
+
+#, python-format
+msgid ""
+"Rule “%(rule)s” applies. The owner is picked from its people by round robin,"
+" the next person in turn; you can choose another one."
+msgstr ""
+"تنطبق القاعدة «%(rule)s». يتم اختيار المالك من بين أشخاصها بالتناوب الدوري، "
+"أي الشخص التالي في الدور؛ ويمكنك اختيار شخص آخر."
+
+#, python-format
+msgid ""
+"Rule “%(rule)s” applies. The owner is picked from its people by the fewest "
+"leads; you can choose another one."
+msgstr ""
+"تنطبق القاعدة «%(rule)s». يتم اختيار المالك من بين أشخاصها بحسب الأقل عددًا "
+"من العملاء المحتملين؛ ويمكنك اختيار شخص آخر."
+
+msgid "The rule is confirmed when the remaining fields are filled in."
+msgstr "يتم تأكيد القاعدة عند تعبئة الحقول المتبقية."
 
 msgid "Enter Account Name"
 msgstr "أدخل اسم الحساب"
@@ -77,6 +217,61 @@ msgstr "اختر الفرصة"
 msgid "Select Owner"
 msgstr "اختر المالك"
 
+msgid "Account name is required when creating new account."
+msgstr "اسم الحساب مطلوب عند إنشاء حساب جديد."
+
+msgid "Please select an existing account."
+msgstr "يرجى اختيار حساب موجود."
+
+msgid "First name is required when creating new contact."
+msgstr "الاسم الأول مطلوب عند إنشاء جهة اتصال جديدة."
+
+msgid "Last name is required when creating new contact."
+msgstr "اسم العائلة مطلوب عند إنشاء جهة اتصال جديدة."
+
+msgid "Please select an existing contact."
+msgstr "يرجى اختيار جهة اتصال موجودة."
+
+msgid "Opportunity name is required when creating new opportunity."
+msgstr "اسم الفرصة مطلوب عند إنشاء فرصة جديدة."
+
+msgid "Please select an existing opportunity."
+msgstr "يرجى اختيار فرصة موجودة."
+
+msgid "This lost reason already exists."
+msgstr "سبب الخسارة هذا موجود بالفعل."
+
+msgid "Select an incoming mail configuration."
+msgstr "اختر إعدادات البريد الوارد."
+
+msgid "Select an owner for the created records."
+msgstr "اختر مالكًا للسجلات المنشأة."
+
+msgid "Enter at least one keyword."
+msgstr "أدخل كلمة مفتاحية واحدة على الأقل."
+
+msgid "Each keyword must be 100 characters or fewer."
+msgstr "يجب ألا تتجاوز كل كلمة مفتاحية 100 حرف."
+
+#, python-format
+msgid "Invalid email address: %(emails)s"
+msgstr "عنوان بريد إلكتروني غير صالح: %(emails)s"
+
+msgid "Select an active incoming mail configuration."
+msgstr "اختر إعدادات بريد وارد نشطة."
+
+msgid ""
+"The matching rule assigns the lead to one of its people by its assignment "
+"method (least lead count or round robin); the selected Owner is used when no"
+" rule matches."
+msgstr ""
+"تعيّن قاعدة المطابقة العميل المحتمل إلى أحد أشخاصها حسب طريقة التعيين الخاصة"
+" بها (الأقل عددًا من العملاء المحتملين أو التناوب الدوري)؛ ويُستخدم المالك "
+"المحدد عندما لا تتطابق أي قاعدة."
+
+msgid "The selected Owner is always used."
+msgstr "يُستخدم المالك المحدد دائمًا."
+
 msgid "CRM"
 msgstr "إدارة علاقات العملاء"
 
@@ -93,14 +288,28 @@ msgstr "مرحبًا بك في هوريلا لإدارة علاقات العمل
 msgid "Please sign up to access Horilla CRM"
 msgstr "يرجى التسجيل للوصول إلى هوريلا لإدارة علاقات العملاء"
 
+msgid "Converted Leads"
+msgstr "العملاء المحتملون المحوَّلون"
+
+msgid ""
+"Show the activities, notes and emails of these converted leads on this "
+"record. The leads themselves are not changed. Remove a lead to unlink it."
+msgstr ""
+"اعرض أنشطة وملاحظات ورسائل البريد الإلكتروني الخاصة بهؤلاء العملاء المحتملين"
+" المحوَّلين في هذا السجل. لا يتم تغيير العملاء المحتملين أنفسهم. أزل عميلًا "
+"محتملًا لإلغاء ربطه."
+
+msgid "Search Converted Leads"
+msgstr "البحث في العملاء المحتملين المحوَّلين"
+
 msgid "Lead"
 msgstr "عميل متوقع"
 
 msgid "Assignment Rules"
 msgstr "قواعد التعيين"
 
-msgid "Mail to Lead"
-msgstr "بريد إلى العميل المتوقع"
+msgid "Email to Record"
+msgstr "البريد الإلكتروني إلى سجل"
 
 msgid "Web to Lead"
 msgstr "تحويل من الويب إلى عميل متوقع"
@@ -123,11 +332,28 @@ msgstr "مستخدم"
 msgid "Role"
 msgstr "الدور"
 
+msgid "Least Lead Count"
+msgstr "الأقل عددًا من العملاء المحتملين"
+
+msgid "Round Robin"
+msgstr "التناوب الدوري"
+
 msgid "Rule Name"
 msgstr "اسم القاعدة"
 
 msgid "Description"
 msgstr "الوصف"
+
+msgid "Allow Owner Reassignment"
+msgstr "السماح بإعادة تعيين المالك"
+
+msgid ""
+"Allow users to change the owner of a lead that was assigned by this rule. "
+"When off, only users who can change all leads can change it."
+msgstr ""
+"اسمح للمستخدمين بتغيير مالك عميل محتمل تم تعيينه بواسطة هذه القاعدة. عند "
+"الإيقاف، يمكن فقط للمستخدمين الذين يستطيعون تغيير جميع العملاء المحتملين "
+"تغييره."
 
 msgid "Lead Assignment Rule"
 msgstr "قاعدة تعيين العميل المحتمل"
@@ -147,6 +373,19 @@ msgstr "تعيين إلى مستخدمين"
 msgid "Assign To Roles"
 msgstr "تعيين إلى أدوار"
 
+msgid "Assignment Method"
+msgstr "طريقة التعيين"
+
+msgid ""
+"How one person is chosen when several can be assigned: the one with the "
+"fewest leads, or each person in turn."
+msgstr ""
+"كيفية اختيار شخص واحد عندما يمكن تعيين عدة أشخاص: الشخص صاحب أقل عدد من "
+"العملاء المحتملين، أو كل شخص بالتناوب."
+
+msgid "Last Assigned User"
+msgstr "آخر مستخدم تم التعيين إليه"
+
 msgid "Notify Method"
 msgstr "طريقة الإشعار"
 
@@ -164,6 +403,13 @@ msgstr "شروط تعيين العملاء المحتملين"
 
 msgid "Mail template is required for email notification."
 msgstr "قالب البريد مطلوب للإشعار بالبريد الإلكتروني."
+
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before enabling email notification."
+msgstr ""
+"لم يتم إعداد أي إعدادات للبريد الصادر. يرجى إعداد خادم بريد قبل تفعيل "
+"إشعارات البريد الإلكتروني."
 
 msgid "Notification template is required for in-app notification."
 msgstr "قالب الإشعار مطلوب للإشعار داخل التطبيق."
@@ -192,6 +438,27 @@ msgstr "المشغل المنطقي"
 msgid "Lead Assignment Match Criteria"
 msgstr "معايير مطابقة تعيين العميل المحتمل"
 
+msgid "New"
+msgstr "جديد"
+
+msgid "Contacted"
+msgstr "تم التواصل"
+
+msgid "Qualified"
+msgstr "مؤهل"
+
+msgid "Proposal"
+msgstr "عرض سعر"
+
+msgid "Convert"
+msgstr "تحويل"
+
+msgid "Lost"
+msgstr "خسارة"
+
+msgid "Open"
+msgstr "مفتوح"
+
 msgid "Status Name"
 msgstr "اسم الحالة"
 
@@ -204,17 +471,19 @@ msgstr "لون الحالة"
 msgid "Leave blank for default (primary theme colour)."
 msgstr "اتركه فارغًا للون الافتراضي (اللون الأساسي للسمة)."
 
-msgid "Is Final Stage"
-msgstr "هل هي المرحلة النهائية"
-
 msgid "Probability"
 msgstr "احتمالية"
 
 msgid "Default probability percentage for this stage"
 msgstr "النسبة المئوية الافتراضية للاحتمالية في هذه المرحلة"
 
-msgid "Lead Stage"
-msgstr "مرحلة العميل المتوقع"
+msgid "Stage Type"
+msgstr "نوع المرحلة"
+
+msgid "Open stages form the funnel; Converted and Lost are where a lead ends."
+msgstr ""
+"تشكل المراحل المفتوحة مسار المبيعات؛ أما «تم التحويل» و«خسارة» فهما نهاية "
+"مسار العميل المحتمل."
 
 msgid "Lead Stages"
 msgstr "مراحل العميل المتوقع"
@@ -222,56 +491,35 @@ msgstr "مراحل العميل المتوقع"
 msgid "Order must be a non-negative integer."
 msgstr "يجب أن يكون الترتيب عددًا صحيحًا غير سالب."
 
-msgid "Website"
-msgstr "الموقع الإلكتروني"
+msgid "No response"
+msgstr "لا يوجد رد"
 
-msgid "Referral"
-msgstr "الإحالة"
+msgid "Not interested"
+msgstr "غير مهتم"
 
-msgid "Event"
-msgstr "حدث"
+msgid "Budget"
+msgstr "الميزانية"
 
-msgid "Campaign"
-msgstr "حملة"
+msgid "Chose a competitor"
+msgstr "اختار منافسًا"
 
-msgid "Phone"
-msgstr "الهاتف"
+msgid "Bad timing"
+msgstr "توقيت غير مناسب"
 
-msgid "Email"
-msgstr "البريد الإلكتروني"
+msgid "Wrong contact / not a fit"
+msgstr "جهة اتصال خاطئة / غير مناسب"
 
-msgid "Social Media"
-msgstr "وسائل التواصل الاجتماعي"
-
-msgid "Partner"
-msgstr "شريك"
+msgid "Duplicate or junk"
+msgstr "مكرر أو غير مفيد"
 
 msgid "Other"
 msgstr "أخرى"
 
-msgid "Finance"
-msgstr "المالية"
+msgid "Lost Reason"
+msgstr "سبب الخسارة"
 
-msgid "Healthcare"
-msgstr "الرعاية الصحية"
-
-msgid "Manufacturing"
-msgstr "التصنيع"
-
-msgid "Agriculture"
-msgstr "الزراعة"
-
-msgid "Construction"
-msgstr "البناء"
-
-msgid "Banking"
-msgstr "المصرفية"
-
-msgid "Education"
-msgstr "التعليم"
-
-msgid "Insurance"
-msgstr "التأمين"
+msgid "Lost Reasons"
+msgstr "أسباب الخسارة"
 
 msgid "Title"
 msgstr "اللقب"
@@ -285,35 +533,32 @@ msgstr "اسم العائلة"
 msgid "Lead Owner"
 msgstr "مالك العميل المتوقع"
 
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
 msgid "Contact Number"
 msgstr "رقم الاتصال"
 
 msgid "Fax"
 msgstr "فاكس"
 
-msgid "Lead Source"
-msgstr "مصدر العميل المتوقع"
+msgid "Lead Company"
+msgstr "شركة العميل المحتمل"
 
-msgid "Company"
-msgstr "الشركة"
-
-msgid "Total Employees"
-msgstr "إجمالي الموظفين"
+msgid "Number of Employees"
+msgstr "عدد الموظفين"
 
 msgid "Industry"
 msgstr "الصناعة"
 
-msgid "Annual Revenue"
-msgstr "الإيرادات السنوية"
-
-msgid "City"
-msgstr "المدينة"
+msgid "Country"
+msgstr "البلد"
 
 msgid "State"
 msgstr "الولاية"
 
-msgid "Country"
-msgstr "البلد"
+msgid "City"
+msgstr "المدينة"
 
 msgid "Zip"
 msgstr "الرمز البريدي"
@@ -321,11 +566,54 @@ msgstr "الرمز البريدي"
 msgid "Requirements"
 msgstr "المتطلبات"
 
+msgid "Is Converted"
+msgstr "تم تحويله"
+
+msgid "Converted Contact"
+msgstr "جهة الاتصال المحوَّلة"
+
+msgid "Converted Opportunity"
+msgstr "الفرصة المحوَّلة"
+
+msgid "Converted At"
+msgstr "تاريخ التحويل"
+
 msgid "Lead Score"
 msgstr "درجة العميل المتوقع"
 
+msgid "Can Convert Lead"
+msgstr "يمكنه تحويل العميل المحتمل"
+
+msgid "Can Convert Own Lead"
+msgstr "يمكنه تحويل عميله المحتمل الخاص"
+
+msgid "Contact"
+msgstr "جهة اتصال"
+
 msgid "Incoming Mail"
 msgstr "البريد الوارد"
+
+msgid "Create As"
+msgstr "إنشاء كـ"
+
+msgid ""
+"Choose whether incoming emails matching this configuration create a Lead or "
+"a Contact."
+msgstr ""
+"اختر ما إذا كانت رسائل البريد الواردة المطابقة لهذه الإعدادات تنشئ عميلًا "
+"محتملًا أم جهة اتصال."
+
+msgid "Apply Assignment Rule"
+msgstr "تطبيق قاعدة التعيين"
+
+msgid ""
+"Applies when created as a Lead. If checked, assignment rules decide the "
+"owner and the selected Owner is used when no rule matches. If unchecked, the"
+" selected Owner is always used."
+msgstr ""
+"ينطبق عند الإنشاء كعميل محتمل. إذا تم تحديده، تقرر قواعد التعيين المالك "
+"ويُستخدم المالك المحدد عندما لا تتطابق أي قاعدة. وإذا لم يتم تحديده، يُستخدم"
+" المالك المحدد دائمًا."
 
 msgid ""
 "Comma-separated list of allowed sender email addresses. Leave blank to "
@@ -350,20 +638,8 @@ msgstr "الكلمات المفتاحية"
 msgid "Last Fetched On"
 msgstr "آخر تحديث في"
 
-msgid "Mail to Lead Config"
-msgstr "إعدادات البريد إلى العميل المتوقع"
-
-msgid "English"
-msgstr "الإنجليزية"
-
-msgid "Arabic"
-msgstr "العربية"
-
-msgid "German"
-msgstr "الألمانية"
-
-msgid "French"
-msgstr "الفرنسية"
+msgid "Email to Record Config"
+msgstr "إعدادات البريد الإلكتروني إلى سجل"
 
 msgid "Form Name"
 msgstr "اسم النموذج"
@@ -395,11 +671,45 @@ msgstr "لون الرأس"
 msgid "Generated HTML"
 msgstr "HTML المُنشأ"
 
+msgid ""
+"If checked, assignment rules decide the owner and the selected Lead Owner is"
+" used when no rule matches. If unchecked, the selected Lead Owner is always "
+"used."
+msgstr ""
+"إذا تم تحديده، تقرر قواعد التعيين المالك ويُستخدم مالك العميل المحتمل المحدد"
+" عندما لا تتطابق أي قاعدة. وإذا لم يتم تحديده، يُستخدم مالك العميل المحتمل "
+"المحدد دائمًا."
+
 msgid "Lead Capture Form"
 msgstr "نموذج تسجيل العميل المتوقع"
 
 msgid "Lead Capture Forms"
 msgstr "نماذج تسجيل العملاء المتوقعين"
+
+msgid "Set up your lead stages"
+msgstr "أعدّ مراحل عملائك المحتملين"
+
+msgid "Define the stages your leads move through."
+msgstr "عرّف المراحل التي ينتقل عبرها عملاؤك المحتملون."
+
+msgid "Import Leads"
+msgstr "استيراد العملاء المحتملين"
+
+msgid "Add your first leads"
+msgstr "أضف أول عملاء محتملين لديك"
+
+msgid "Add leads one by one, or import them from a CSV or Excel file."
+msgstr ""
+"أضف العملاء المحتملين واحدًا تلو الآخر، أو استوردهم من ملف CSV أو Excel."
+
+msgid "Add as Lead"
+msgstr "إضافة كعميل محتمل"
+
+msgid "The owner of a lead assigned by an assignment rule cannot be changed."
+msgstr "لا يمكن تغيير مالك العميل المحتمل المعيَّن بواسطة قاعدة تعيين."
+
+msgid "Users on leave are skipped automatically when a lead is assigned."
+msgstr "يتم تخطي المستخدمين الذين في إجازة تلقائيًا عند تعيين عميل محتمل."
 
 msgid "Filter"
 msgstr "تصفية"
@@ -434,17 +744,67 @@ msgstr "المستخدمون"
 msgid "Roles"
 msgstr "الأدوار"
 
+msgid "Mail Configuration Required"
+msgstr "إعدادات البريد مطلوبة"
+
+msgid "Cannot use Email notification"
+msgstr "لا يمكن استخدام إشعارات البريد الإلكتروني"
+
+msgid ""
+"Configure outgoing mail to send an email when a lead is assigned by this "
+"rule."
+msgstr ""
+"اضبط البريد الصادر لإرسال رسالة بريد إلكتروني عند تعيين عميل محتمل بواسطة "
+"هذه القاعدة."
+
+msgid "Configure"
+msgstr "إعداد"
+
 msgid "Select Mail Template"
 msgstr "اختر قالب البريد"
 
 msgid "Select Notification Template"
 msgstr "اختر قالب الإشعار"
 
+msgid "Select Closed Stage"
+msgstr "اختر المرحلة المغلقة"
+
+msgid "Please select whether this lead is Converted or Lost:"
+msgstr "يرجى تحديد ما إذا كان هذا العميل المحتمل تم تحويله أم خسارته:"
+
+msgid "Current stage:"
+msgstr "المرحلة الحالية:"
+
+msgid "Please select Converted or Lost."
+msgstr "يرجى اختيار تم التحويل أو خسارة."
+
+msgid "You don't have permission to convert this lead."
+msgstr "ليس لديك صلاحية لتحويل هذا العميل المحتمل."
+
+msgid "Won"
+msgstr "ربح"
+
+msgid "Lost reason"
+msgstr "سبب الخسارة"
+
+msgid "Select a reason"
+msgstr "اختر سببًا"
+
+msgid "Please select a lost reason."
+msgstr "يرجى اختيار سبب الخسارة."
+
+msgid ""
+"No Lost stage is configured for this company. Add a lead stage with the type"
+" Lost first."
+msgstr ""
+"لم يتم إعداد مرحلة خسارة لهذه الشركة. أضف مرحلة عميل محتمل من نوع خسارة "
+"أولًا."
+
+msgid "Close Lead"
+msgstr "إغلاق العميل المحتمل"
+
 msgid "Lead Conversion"
 msgstr "تحويل العميل المتوقع"
-
-msgid "Close"
-msgstr "إغلاق"
 
 msgid "Account"
 msgstr "حساب"
@@ -455,32 +815,28 @@ msgstr "إنشاء جديد"
 msgid "Select Existing"
 msgstr "اختر الموجود"
 
-msgid "Contact"
-msgstr "جهة اتصال"
-
 msgid "Opportunity"
 msgstr "فرصة"
-
-msgid "Owner"
-msgstr "المالك"
-
-msgid "Select owner"
-msgstr "اختر المالك"
-
-msgid "Convert"
-msgstr "تحويل"
 
 msgid "Account Name"
 msgstr "اسم الحساب"
 
-msgid "Select account"
-msgstr "اختر الحساب"
+msgid ""
+"You don't have permission to convert this lead because you can't create the "
+"following records:"
+msgstr ""
+"ليس لديك صلاحية لتحويل هذا العميل المحتمل لأنه لا يمكنك إنشاء السجلات "
+"التالية:"
+
+msgid ""
+"Converting a lead creates or links an Account, a Contact and an Opportunity."
+" Please ask your administrator to grant you the missing permissions."
+msgstr ""
+"يؤدي تحويل عميل محتمل إلى إنشاء أو ربط حساب وجهة اتصال وفرصة. يرجى مطالبة "
+"المسؤول بمنحك الصلاحيات الناقصة."
 
 msgid "Opportunity Name"
 msgstr "اسم الفرصة"
-
-msgid "Select opportunity"
-msgstr "اختر الفرصة"
 
 msgid "Please select an account first"
 msgstr "يرجى اختيار حساب أولاً"
@@ -488,14 +844,11 @@ msgstr "يرجى اختيار حساب أولاً"
 msgid "Select an account to see available opportunities"
 msgstr "اختر حسابًا لرؤية الفرص المتاحة"
 
-msgid "Success"
-msgstr "نجاح"
-
 msgid "Your lead has been converted"
 msgstr "تم تحويل العميل المتوقع الخاص بك"
 
-msgid "Comapny"
-msgstr "الشركة"
+msgid "Close"
+msgstr "إغلاق"
 
 msgid "crown"
 msgstr "تاج"
@@ -515,11 +868,11 @@ msgstr "نهائي"
 msgid "Add Stage"
 msgstr "إضافة مرحلة"
 
-msgid "Save"
-msgstr "حفظ"
-
 msgid "Cancel"
 msgstr "إلغاء"
+
+msgid "Are you sure you want to change the final stage?"
+msgstr "هل أنت متأكد من أنك تريد تغيير المرحلة النهائية؟"
 
 msgid "Initialize Database"
 msgstr "تهيئة قاعدة البيانات"
@@ -533,17 +886,12 @@ msgstr "المراحل الافتراضية"
 msgid "Stages"
 msgstr "المراحل"
 
-msgid "Select Lead Stages for"
-msgstr "اختر مراحل العميل المتوقع لـ"
+#, python-format
+msgid "Select Lead Stages for %(company_name)s"
+msgstr "اختر مراحل العملاء المحتملين لـ %(company_name)s"
 
 msgid "Custom Stages"
 msgstr "المراحل المخصصة"
-
-msgid "Order"
-msgstr "الترتيب"
-
-msgid "Enter Order"
-msgstr "أدخل الترتيب"
 
 msgid "Enter Return URL"
 msgstr "أدخل رابط العودة"
@@ -563,14 +911,6 @@ msgstr "اتصل بنا"
 #, python-format
 msgid "Enter %(vname)s"
 msgstr "أدخل %(vname)s"
-
-#, python-format
-msgid ""
-"Select\n"
-"                        %(vname)s"
-msgstr ""
-"اختر\n"
-"                        %(vname)s"
 
 msgid "Submit"
 msgstr "إرسال"
@@ -602,11 +942,8 @@ msgstr "نسخ الكود"
 msgid "Preview"
 msgstr "معاينة"
 
-msgid "Build a web form to capture leads directly from your website."
-msgstr ""
-
-msgid "Form Builder"
-msgstr "منشئ النموذج"
+msgid "No lead capture form has been created yet."
+msgstr "لم يتم إنشاء نموذج لالتقاط العملاء المحتملين بعد."
 
 msgid "Enter Form Name"
 msgstr "أدخل اسم النموذج"
@@ -623,16 +960,28 @@ msgstr "https://example.com/thank-you"
 msgid "Select Lead Owner"
 msgstr "اختر مالك العميل المتوقع"
 
+msgid "Apply assignment rule"
+msgstr "تطبيق قاعدة التعيين"
+
+msgid "Note:"
+msgstr "ملاحظة:"
+
+msgid ""
+"If checked, the matching assignment rule picks the owner (by the rule's "
+"assignment method: least lead count or round robin), and the selected Lead "
+"Owner is used when no rule matches. If unchecked, rules are skipped and the "
+"selected Lead Owner is always used."
+msgstr ""
+"إذا تم تحديده، تختار قاعدة التعيين المطابقة المالك (حسب طريقة التعيين الخاصة"
+" بالقاعدة: الأقل عددًا من العملاء المحتملين أو التناوب الدوري)، ويُستخدم "
+"مالك العميل المحتمل المحدد عندما لا تتطابق أي قاعدة. وإذا لم يتم تحديده، يتم"
+" تخطي القواعد ويُستخدم مالك العميل المحتمل المحدد دائمًا."
+
 msgid "Color"
 msgstr "اللون"
 
-#, fuzzy
-#| msgid "Leave blank for default (primary theme colour)."
 msgid "Default (primary color)"
-msgstr "اتركه فارغًا للون الافتراضي (اللون الأساسي للسمة)."
-
-msgid "Generate"
-msgstr "إنشاء"
+msgstr "افتراضي (اللون الأساسي)"
 
 msgid "Select"
 msgstr "اختر"
@@ -643,14 +992,53 @@ msgstr "أدخل"
 msgid "Submitting..."
 msgstr "جارٍ الإرسال..."
 
+msgid "Save"
+msgstr "حفظ"
+
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
 
 msgid "Page Not Found"
 msgstr "الصفحة غير موجودة"
 
-msgid "Automatically assign new leads to the right owners."
+msgid "Working with the Leads List"
+msgstr "العمل مع قائمة العملاء المحتملين"
+
+msgid ""
+"Search, filter, switch layouts, select rows and take actions on your leads."
 msgstr ""
+"ابحث وصفِّ وبدّل التخطيطات وحدد الصفوف ونفّذ الإجراءات على عملائك المحتملين."
+
+msgid "leads"
+msgstr "العملاء المحتملون"
+
+msgid "A lead is a person or company that might become a customer."
+msgstr "العميل المحتمل هو شخص أو شركة قد يصبح عميلًا."
+
+msgid "Inside a Lead"
+msgstr "داخل العميل المحتمل"
+
+msgid ""
+"The summary, stages and tabs of a lead: activity, related records, notes and"
+" history."
+msgstr ""
+"ملخص العميل المحتمل ومراحله وعلامات تبويبه: النشاط والسجلات ذات الصلة "
+"والملاحظات والسجل التاريخي."
+
+msgid "One lead in full: who they are and everything done with them."
+msgstr "عميل محتمل واحد كاملًا: من هو وكل ما تم معه."
+
+msgid "Campaigns"
+msgstr "الحملات"
+
+msgid "Campaigns this lead is part of."
+msgstr "الحملات التي ينتمي إليها هذا العميل المحتمل."
+
+msgid "already has a contact:"
+msgstr "لديه جهة اتصال بالفعل:"
+
+msgid "Automatically assign new leads to the right owners."
+msgstr "عيّن العملاء المحتملين الجدد تلقائيًا إلى المالكين المناسبين."
 
 msgid "The requested data does not exist."
 msgstr "البيانات المطلوبة غير موجودة."
@@ -661,11 +1049,38 @@ msgstr "إضافة شرط"
 msgid "Edit Rule"
 msgstr "تعديل القاعدة"
 
+msgid "A converted lead cannot be marked as lost."
+msgstr "لا يمكن وضع علامة خسارة على عميل محتمل تم تحويله."
+
+msgid "No Lost stage is configured for this company."
+msgstr "لم يتم إعداد مرحلة خسارة لهذه الشركة."
+
+msgid "Accounts"
+msgstr "الحسابات"
+
+msgid "Contacts"
+msgstr "جهات الاتصال"
+
+msgid "Opportunities"
+msgstr "الفرص"
+
+msgid "Link Records"
+msgstr "ربط السجلات"
+
 msgid "Converted Lead"
 msgstr "عميل محتمل محوَّل"
 
 msgid "Duplicate"
 msgstr "تكرار"
+
+msgid "Not found coverted leads"
+msgstr "لم يتم العثور على عملاء محتملين محوَّلين"
+
+msgid "Converted leads are read-only and are listed separately."
+msgstr "العملاء المحتملون المحوَّلون للقراءة فقط ويتم عرضهم بشكل منفصل."
+
+msgid "View Converted Leads"
+msgstr "عرض العملاء المحتملين المحوَّلين"
 
 msgid "Selected Y-axis field must be numeric."
 msgstr "يجب أن يكون حقل المحور الصادي المحدد رقمياً."
@@ -673,8 +1088,20 @@ msgstr "يجب أن يكون حقل المحور الصادي المحدد رق�
 msgid "No data after excluding final stages."
 msgstr "لا توجد بيانات بعد استبعاد المراحل النهائية."
 
-msgid "You don't have permission to convert this lead"
-msgstr ""
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Why this lead is being marked as lost."
+msgstr "سبب وضع علامة خسارة على هذا العميل المحتمل."
+
+msgid "A converted lead is read-only and cannot be changed."
+msgstr "العميل المحتمل المحوَّل للقراءة فقط ولا يمكن تغييره."
+
+msgid "Single-Step Form"
+msgstr "نموذج بخطوة واحدة"
+
+msgid "Multi-Step Form"
+msgstr "نموذج متعدد الخطوات"
 
 msgid "Basic Information"
 msgstr "المعلومات الأساسية"
@@ -688,123 +1115,112 @@ msgstr "الموقع"
 msgid "Change Owner"
 msgstr "تغيير المالك"
 
+msgid "Lost Reason Is Required"
+msgstr "سبب الخسارة مطلوب"
+
+msgid "This lead is already converted."
+msgstr "تم تحويل هذا العميل المحتمل بالفعل."
+
 msgid "Lead not found or no longer exists."
 msgstr "العميل المحتمل غير موجود أو لم يعد موجوداً."
 
-#, fuzzy
-#| msgid "Converted Lead"
 msgid "convert this lead"
-msgstr "عميل محتمل محوَّل"
+msgstr "تحويل هذا العميل المحتمل"
 
-#, fuzzy
-#| msgid "Select account"
 msgid "create an account"
-msgstr "اختر الحساب"
+msgstr "إنشاء حساب"
 
-#, fuzzy
-#| msgid "Select account"
 msgid "link the selected account"
-msgstr "اختر الحساب"
+msgstr "ربط الحساب المحدد"
 
-#, fuzzy
-#| msgid "Select Contact"
 msgid "create a contact"
-msgstr "اختر جهة اتصال"
+msgstr "إنشاء جهة اتصال"
 
-#, fuzzy
-#| msgid "Select Contact"
 msgid "link the selected contact"
-msgstr "اختر جهة اتصال"
+msgstr "ربط جهة الاتصال المحددة"
 
-#, fuzzy
-#| msgid "Select opportunity"
 msgid "create an opportunity"
-msgstr "اختر الفرصة"
+msgstr "إنشاء فرصة"
 
-#, fuzzy
-#| msgid "Select opportunity"
 msgid "link the selected opportunity"
-msgstr "اختر الفرصة"
+msgstr "ربط الفرصة المحددة"
+
+#, python-format
+msgid "create %(model)s"
+msgstr "إنشاء %(model)s"
 
 #, python-format
 msgid "You don't have permission to %(actions)s."
+msgstr "ليس لديك صلاحية لـ %(actions)s."
+
+msgid "Link Leads"
+msgstr "ربط العملاء المحتملين"
+
+#, python-format
+msgid "You cannot change the link for: %(names)s"
+msgstr "لا يمكنك تغيير الربط لـ: %(names)s"
+
+msgid "Leads linked."
+msgstr "تم ربط العملاء المحتملين."
+
+msgid ""
+"The lead's activities, notes and emails will also show on this contact."
 msgstr ""
+"ستظهر أنشطة العميل المحتمل وملاحظاته ورسائله الإلكترونية أيضًا على جهة "
+"الاتصال هذه."
+
+msgid ""
+"The lead's activities, notes and emails will also show on this opportunity."
+msgstr ""
+"ستظهر أنشطة العميل المحتمل وملاحظاته ورسائله الإلكترونية أيضًا على هذه "
+"الفرصة."
+
+msgid "You do not have access to this record."
+msgstr "ليس لديك صلاحية الوصول إلى هذا السجل."
+
+msgid "Convert the lead first, or pick existing records when converting."
+msgstr "حوّل العميل المحتمل أولاً، أو اختر سجلات موجودة عند التحويل."
+
+msgid "Lead linked."
+msgstr "تم ربط العميل المحتمل."
 
 msgid "Define the stages a lead moves through in your pipeline."
-msgstr ""
+msgstr "حدد المراحل التي ينتقل عبرها العميل المحتمل في مسار المبيعات لديك."
+
+msgid "Is Final Stage"
+msgstr "هل هي المرحلة النهائية"
 
 msgid "Final Stage  changed successfully."
 msgstr "تم تغيير المرحلة النهائية بنجاح."
 
-msgid "Automatically create leads from incoming emails."
+msgid "Define the reasons offered when a lead is marked as lost."
+msgstr "حدد الأسباب المتاحة عند تصنيف العميل المحتمل كخاسر."
+
+msgid "Automatically create leads or contacts from incoming emails."
 msgstr ""
+"أنشئ العملاء المحتملين أو جهات الاتصال تلقائياً من رسائل البريد الإلكتروني "
+"الواردة."
 
-#~ msgid "#ffffff"
-#~ msgstr "#ffffff"
+msgid "Build a web form to capture leads directly from your website."
+msgstr "أنشئ نموذج ويب لجمع العملاء المحتملين مباشرة من موقعك الإلكتروني."
 
-#~ msgid "Module"
-#~ msgstr "الوحدة"
+msgid "Edit Form"
+msgstr "تعديل النموذج"
 
-#~ msgid "Scoring Rule"
-#~ msgstr "قاعدة التقييم"
+msgid "Generate"
+msgstr "إنشاء"
 
-#~ msgid "Scoring Rules"
-#~ msgstr "قواعد التقييم"
+msgid "Lead Owner is required."
+msgstr "مالك العميل المحتمل مطلوب."
 
-#~ msgid "Criterion Name"
-#~ msgstr "اسم المعيار"
+msgid "Select at least one field."
+msgstr "اختر حقلاً واحداً على الأقل."
 
-#~ msgid "Points to Award"
-#~ msgstr "النقاط الممنوحة"
+msgid "Return URL is required when enabled."
+msgstr "عنوان URL للعودة مطلوب عند التفعيل."
 
-#~ msgid "Add"
-#~ msgstr "إضافة"
+msgid "Success message is required."
+msgstr "رسالة النجاح مطلوبة."
 
-#~ msgid "Sub"
-#~ msgstr "طرح"
-
-#~ msgid "Operation Type"
-#~ msgstr "نوع العملية"
-
-#~ msgid "Scoring Criterion"
-#~ msgstr "معيار التقييم"
-
-#~ msgid "Scoring Criteria"
-#~ msgstr "معايير التقييم"
-
-#~ msgid "Field Name"
-#~ msgstr "اسم الحقل"
-
-#~ msgid "Opened"
-#~ msgstr "تم الفتح"
-
-#~ msgid "Clicked"
-#~ msgstr "تم النقر"
-
-#~ msgid "Bounced"
-#~ msgstr "تم الارتداد"
-
-#~ msgid "Add Column to List"
-#~ msgstr "إضافة عمود إلى القائمة"
-
-#~ msgid "Is Active"
-#~ msgstr "نشط"
-
-#~ msgid "Create New Rule Criteria"
-#~ msgstr "إنشاء معيار قاعدة جديد"
-
-#~ msgid " Changes"
-#~ msgstr " تغييرات"
-
-#~ msgid "Criteria"
-#~ msgstr "المعايير"
-
-#~ msgid "Points"
-#~ msgstr "النقاط"
-
-#~ msgid "Nothing to show yet. Please add your Criteria"
-#~ msgstr "لا يوجد شيء للعرض بعد. يرجى إضافة معاييرك"
-
-#, python-format
-#~ msgid "Select %(vname)s"
-#~ msgstr "اختر %(vname)s"
+msgid "Success description is required."
+msgstr "وصف النجاح مطلوب."

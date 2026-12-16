@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,25 +14,141 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Module for building and customizing interactive dashboards."
 msgstr "وحدة لبناء لوحات تحكم تفاعلية وتخصيصها."
 
 msgid ""
-"Store relative referer URLs and fall back to full navigation from dashboard "
-"views. Use the theme primary color for the home dashboard record-count label."
+"Components follow the dashboard's permissions and the own-record "
+"permissions, and folders show only what the user may view. Home tiles are "
+"limited to the records the user may view, by the rule of the list views, and"
+" home shows deal counts. Each component has a description under its title, "
+"and Is Default is explained. A component requires what it needs, with the "
+"required fields marked. A dashboard's toggles and favourite star update in "
+"place, and the drag handle and component menus sit below page overlays."
 msgstr ""
+"تتبع المكوّنات صلاحيات لوحة المعلومات وصلاحيات السجلات الخاصة، وتعرض "
+"المجلدات ما يحق للمستخدم عرضه فقط. تقتصر بطاقات الرئيسية على السجلات التي "
+"يحق للمستخدم عرضها، وفق قاعدة عروض القوائم، وتعرض الرئيسية أعداد الصفقات. "
+"لكل مكوّن وصف أسفل عنوانه، وتم شرح \"الافتراضي\". يتطلب المكوّن ما يحتاجه مع"
+" تمييز الحقول المطلوبة. تتحدث مفاتيح لوحة المعلومات ونجمة المفضلة في مكانها،"
+" ويقع مقبض السحب وقوائم المكوّنات أسفل طبقات الصفحة."
+
+msgid ""
+"The home page is a short set of KPIs, charts and tables. Created and updated"
+" fields are offered when a component picks its fields."
+msgstr ""
+"الصفحة الرئيسية مجموعة قصيرة من مؤشرات الأداء والمخططات والجداول. تُعرض حقلا"
+" الإنشاء والتحديث عند اختيار المكوّن لحقوله."
+
+msgid ""
+"Named date-range presets on the home and dashboard date filter. Table "
+"components load their columns when the type changes to table. Empty Leads "
+"charts on the home page keep their titles. A product tour walks through the "
+"Home page. Folder pages share one breadcrumb trail, and the sidebar uses "
+"hx_anchor."
+msgstr ""
+"إعدادات مسبقة مسماة لنطاق التواريخ في مرشح التاريخ للرئيسية ولوحة المعلومات."
+" تحمّل مكوّنات الجداول أعمدتها عند تغيير النوع إلى جدول. تحتفظ مخططات "
+"العملاء المحتملين الفارغة في الصفحة الرئيسية بعناوينها. جولة تعريفية في "
+"المنتج تشرح الصفحة الرئيسية. تشترك صفحات المجلدات في مسار تنقل واحد ويستخدم "
+"الشريط الجانبي hx_anchor."
+
+msgid ""
+"Add a Get started guide on the home page, with steps contributed by each "
+"app. Skip For Now moves to the next step, the guide names the company, and "
+"its buttons use the default size. Search dashboard and folder pages. Enforce"
+" own-dashboard and own-component permissions. Delete follows the shared "
+"delete and delete-own rules. Dashboards are included in global search."
+msgstr ""
+"إضافة دليل \"البدء\" في الصفحة الرئيسية، بخطوات تسهم بها كل تطبيق. ينقلك "
+"\"تخطي الآن\" إلى الخطوة التالية، ويذكر الدليل اسم الشركة، وتستخدم أزراره "
+"الحجم الافتراضي. البحث في صفحات لوحات المعلومات والمجلدات. فرض صلاحيات لوحة "
+"المعلومات الخاصة والمكوّن الخاص. يتبع الحذف قواعد الحذف المشتركة وحذف "
+"السجلات الخاصة. تم تضمين لوحات المعلومات في البحث الشامل."
+
+msgid ""
+"Build table pages, sorting and exports from one queryset that respects "
+"record visibility. Report components use the report's filters, a report "
+"Detail Table can be placed on a dashboard, and activities can be added as "
+"components."
+msgstr ""
+"بناء صفحات الجداول والفرز والتصدير من استعلام واحد يحترم رؤية السجلات. "
+"تستخدم مكوّنات التقارير مرشحات التقرير، ويمكن وضع جدول تفاصيل التقرير في "
+"لوحة معلومات، ويمكن إضافة الأنشطة كمكوّنات."
+
+msgid ""
+"Use the generic navbar on the dashboard detail page and the shared date-"
+"range filter on the home page."
+msgstr ""
+"استخدام شريط التنقل العام في صفحة تفاصيل لوحة المعلومات ومرشح نطاق التواريخ "
+"المشترك في الصفحة الرئيسية."
+
+msgid "Hide Set to Default when the home layout already matches the default."
+msgstr ""
+"إخفاء \"تعيين كافتراضي\" عندما يطابق تخطيط الرئيسية التخطيط الافتراضي "
+"بالفعل."
+
+msgid ""
+"Return the 403 page instead of crashing when a user cannot toggle the "
+"default dashboard. Offer custom fields in dashboard pickers, grouping and "
+"charts."
+msgstr ""
+"إرجاع صفحة 403 بدل حدوث تعطل عندما لا يستطيع المستخدم تبديل لوحة المعلومات "
+"الافتراضية. عرض الحقول المخصصة في أدوات الاختيار والتجميع والمخططات في لوحة "
+"المعلومات."
+
+msgid ""
+"Fix chart container collapse and resize after HTMX swap. Refresh the sub-"
+"sidebar via hx-select-oob when switching main sections."
+msgstr ""
+"إصلاح انهيار حاوية المخطط وتغيير حجمه بعد تبديل HTMX. تحديث الشريط الجانبي "
+"الفرعي عبر hx-select-oob عند التبديل بين الأقسام الرئيسية."
+
+msgid ""
+"Require HTMX on fragment-only dashboard component endpoints. Close cross-"
+"tenant and privilege-escalation gaps in the Dashboard API."
+msgstr ""
+"اشتراط HTMX في نقاط نهاية مكوّنات لوحة المعلومات الخاصة بالمقاطع فقط. سدّ "
+"ثغرات تجاوز حدود المستأجرين وتصعيد الصلاحيات في واجهة برمجة لوحة المعلومات."
+
+msgid ""
+"Derive list column labels from model verbose_name; mark empty-state "
+"no_record_msg strings for translation; stop forcing form labels to title "
+"case; wrap remaining strings with gettext; add indexes on frequently "
+"filtered fields."
+msgstr ""
+"اشتقاق تسميات أعمدة القوائم من verbose_name للنموذج؛ وضع علامة على سلاسل "
+"no_record_msg للحالات الفارغة للترجمة؛ إيقاف فرض الأحرف الكبيرة في تسميات "
+"النماذج؛ تغليف السلاسل المتبقية بـ gettext؛ إضافة فهارس على الحقول المصفّاة "
+"بكثرة."
+
+msgid ""
+"RTL-aware widget reordering on home and dashboard detail. Translate default "
+"KPI and chart titles."
+msgstr ""
+"إعادة ترتيب الأدوات بما يراعي اتجاه RTL في الرئيسية وتفاصيل لوحة المعلومات. "
+"ترجمة عناوين مؤشرات الأداء والمخططات الافتراضية."
+
+msgid ""
+"Store relative referer URLs and fall back to full navigation from dashboard "
+"views. Use the theme primary color for the home dashboard record-count "
+"label."
+msgstr ""
+"تخزين روابط المرجع النسبية والرجوع إلى التنقل الكامل من عروض لوحة المعلومات."
+" استخدام اللون الأساسي للسمة لتسمية عدد السجلات في لوحة معلومات الرئيسية."
 
 msgid ""
 "Handle missing component safely when moving a widget to another dashboard."
-msgstr ""
+msgstr "التعامل بأمان مع المكوّن المفقود عند نقل أداة إلى لوحة معلومات أخرى."
 
 msgid ""
 "Re-raise HttpNotFound with exception chaining in dashboard detail views to "
 "preserve context."
 msgstr ""
+"إعادة رفع HttpNotFound مع تسلسل الاستثناءات في عروض تفاصيل لوحة المعلومات "
+"للحفاظ على السياق."
 
 msgid ""
 "Removed redundant fields attributes superseded by form_class on dashboard "
@@ -51,9 +167,9 @@ msgstr ""
 "وMeta.fields مع Meta.exclude؛ __init__ نموذج المكوّن دون تغيير."
 
 msgid ""
-"Release 1.10: dashboards ship under contrib with app label dashboard. Widget "
-"and KPI wiring aligned to short app labels across contrib modules so filters "
-"and lookups resolve consistently."
+"Release 1.10: dashboards ship under contrib with app label dashboard. Widget"
+" and KPI wiring aligned to short app labels across contrib modules so "
+"filters and lookups resolve consistently."
 msgstr ""
 "الإصدار 1.10: تُشحن لوحات التحكم ضمن contrib بتسمية تطبيق dashboard. تم "
 "محاذاة توصيل الأدوات ومؤشرات الأداء مع تسميات التطبيقات القصيرة."
@@ -87,8 +203,8 @@ msgid ""
 "Django utilitieswith horilla.utils.decorators, horilla.utils.translation, "
 "and horilla.shortcuts where applicable."
 msgstr ""
-"تم الترحيل من Django AppConfig إلى Horilla AppLauncher واستبدال أدوات Django "
-"بـ horilla.utils.decorators وhorilla.utils.translation وhorilla.shortcuts "
+"تم الترحيل من Django AppConfig إلى Horilla AppLauncher واستبدال أدوات Django"
+" بـ horilla.utils.decorators وhorilla.utils.translation وhorilla.shortcuts "
 "حيثما ينطبق."
 
 msgid ""
@@ -100,6 +216,82 @@ msgstr ""
 
 msgid "Dashboard"
 msgstr "لوحة التحكم"
+
+msgid "Descending"
+msgstr "تنازلي"
+
+msgid "Ascending"
+msgstr "تصاعدي"
+
+msgid ""
+"The order the rows are listed in. Clicking a column header sorts by that "
+"column instead"
+msgstr ""
+"الترتيب الذي تُعرض به الصفوف. النقر على رأس عمود يرتّب حسب ذلك العمود بدلًا "
+"منه"
+
+msgid "Add Columns"
+msgstr "إضافة أعمدة"
+
+msgid ""
+"Turn this on to show the dashboard on your Home page. Only one dashboard can"
+" be the default, so your current default is turned off."
+msgstr ""
+"فعّل هذا الخيار لعرض لوحة المعلومات في صفحتك الرئيسية. يمكن أن تكون لوحة "
+"معلومات واحدة فقط افتراضية، لذا سيتم إيقاف الافتراضية الحالية."
+
+msgid ""
+"One bar or slice per value of this field. Pick a date with (Month), "
+"(Quarter) or (Year), a number with (Range), or a related field such as Stage"
+" - Stage Type"
+msgstr ""
+"شريط أو شريحة واحدة لكل قيمة في هذا الحقل. اختر تاريخًا مع (شهر) أو (ربع) أو"
+" (سنة)، أو رقمًا مع (نطاق)، أو حقلًا مرتبطًا مثل المرحلة - نوع المرحلة"
+
+msgid ""
+"Splits each bar or slice by a second field (stacked, radar, heatmap and "
+"sankey charts)"
+msgstr ""
+"يقسّم كل شريط أو شريحة بحقل ثانٍ (المخططات المكدّسة والرادارية والخرائط "
+"الحرارية ومخططات سانكي)"
+
+msgid ""
+"What the number shows: a count of records, or the sum, average, minimum or "
+"maximum of a number field"
+msgstr ""
+"ما يعرضه الرقم: عدد السجلات، أو مجموع أو متوسط أو أدنى أو أعلى قيمة لحقل "
+"رقمي"
+
+msgid ""
+"What each bar or slice measures: a count of records, or the sum, average, "
+"minimum or maximum of a number field"
+msgstr ""
+"ما يقيسه كل شريط أو شريحة: عدد السجلات، أو مجموع أو متوسط أو أدنى أو أعلى "
+"قيمة لحقل رقمي"
+
+msgid "The fields shown as the columns of the table"
+msgstr "الحقول المعروضة كأعمدة في الجدول"
+
+msgid "Enter a short description"
+msgstr "أدخل وصفًا موجزًا"
+
+msgid "Sort By"
+msgstr "ترتيب حسب"
+
+msgid "Top N"
+msgstr "أعلى N"
+
+msgid "Show only the groups with the highest values, biggest first"
+msgstr "عرض المجموعات ذات أعلى القيم فقط، الأكبر أولًا"
+
+msgid "Value is required when a field and operator are selected."
+msgstr "القيمة مطلوبة عند تحديد حقل ومعامل."
+
+msgid "Pick a target field: this module has no targets of its own"
+msgstr "اختر حقل هدف: هذه الوحدة ليس لها أهداف خاصة بها"
+
+msgid "Select a valid field. That choice is not one of the available fields."
+msgstr "اختر حقلًا صالحًا. هذا الاختيار ليس من الحقول المتاحة."
 
 msgid "Home"
 msgstr "الرئيسية"
@@ -188,6 +380,18 @@ msgstr "مخطط سانكي"
 msgid "Radar Chart"
 msgstr "مخطط رادار"
 
+msgid "Gauge Chart"
+msgstr "مخطط مقياس"
+
+msgid "Clustered Column Chart"
+msgstr "مخطط أعمدة مجمّعة"
+
+msgid "Multi Line Chart"
+msgstr "مخطط خطوط متعدد"
+
+msgid "Stacked Target Chart"
+msgstr "مخطط الأهداف المكدّس"
+
 msgid "Component Name"
 msgstr "اسم المكوّن"
 
@@ -224,6 +428,32 @@ msgstr "التسلسل"
 msgid "KPI Icon"
 msgstr "أيقونة مؤشر الأداء"
 
+msgid "Row Limit"
+msgstr "حد الصفوف"
+
+msgid "Show only this many rows. Leave empty to show all"
+msgstr "اعرض هذا العدد من الصفوف فقط. اتركه فارغًا لعرض الكل"
+
+msgid "Divide By"
+msgstr "القسمة على"
+
+msgid ""
+"Divide each value by the same group's value in this other chart, for example"
+" won revenue by spend"
+msgstr ""
+"اقسم كل قيمة على قيمة المجموعة نفسها في هذا المخطط الآخر، مثل الإيرادات "
+"المحققة على الإنفاق"
+
+msgid "Target Field"
+msgstr "حقل الهدف"
+
+msgid ""
+"Use a field of the same records as the target, for example Budget Cost for "
+"Actual Cost. Each group gets its own target"
+msgstr ""
+"استخدم حقلًا من السجلات نفسها كهدف، مثل تكلفة الميزانية للتكلفة الفعلية. لكل"
+" مجموعة هدفها الخاص"
+
 msgid "Component Owner"
 msgstr "مالك المكوّن"
 
@@ -232,6 +462,51 @@ msgstr "مكوّن لوحة التحكم"
 
 msgid "Dashboard Components"
 msgstr "مكوّنات لوحة التحكم"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Yesterday"
+msgstr "أمس"
+
+msgid "This Week"
+msgstr "هذا الأسبوع"
+
+msgid "This Month"
+msgstr "هذا الشهر"
+
+msgid "This Year"
+msgstr "هذه السنة"
+
+msgid "This Fiscal Period"
+msgstr "هذه الفترة المالية"
+
+msgid "This Fiscal Quarter"
+msgstr "هذا الربع المالي"
+
+msgid "This Fiscal Year"
+msgstr "هذه السنة المالية"
+
+msgid "Next 7 Days"
+msgstr "الأيام السبعة القادمة"
+
+msgid "Next 30 Days"
+msgstr "الثلاثون يومًا القادمة"
+
+msgid "Last 7 Days"
+msgstr "آخر 7 أيام"
+
+msgid "Last 30 Days"
+msgstr "آخر 30 يومًا"
+
+msgid "Last 6 Months"
+msgstr "آخر 6 أشهر"
+
+msgid "In the Past"
+msgstr "في الماضي"
+
+msgid "Up to Next 7 Days"
+msgstr "حتى الأيام السبعة القادمة"
 
 msgid "Component"
 msgstr "المكوّن"
@@ -245,19 +520,38 @@ msgstr "المشغّل"
 msgid "Value"
 msgstr "القيمة"
 
+msgid "AND"
+msgstr "و"
+
+msgid "OR"
+msgstr "أو"
+
+msgid "Logical Operator"
+msgstr "العامل المنطقي"
+
 msgid "Component Criteria"
 msgstr "معايير المكوّن"
 
 msgid "User"
 msgstr "مستخدم"
 
+msgid "Home dashboard"
+msgstr "لوحة المعلومات الرئيسية"
+
 msgid ""
-"For default home: {\"kpi\": [\"default-kpi-0\", ...], \"chartsAndTables\": "
-"[...]}. For dashboard: {\"kpi\": [id, ...], \"components\": [id, ...]}."
+"Which default home dashboard the order is for: admin, manager or my. Empty "
+"for a custom dashboard."
 msgstr ""
-"للصفحة الرئيسية الافتراضية: {\"kpi\": [\"default-kpi-0\", ...], "
-"\"chartsAndTables\": [...]}. للوحة التحكم: {\"kpi\": [id, ...], "
-"\"components\": [id, ...]}."
+"لوحة المعلومات الرئيسية الافتراضية التي ينطبق عليها الترتيب: المدير العام أو"
+" المدير أو الخاصة بي. فارغ للوحة معلومات مخصصة."
+
+msgid ""
+"For default home: {\"kpis\": [\"<component key>\", ...], \"cards\": [...]}. "
+"For dashboard: {\"kpi\": [id, ...], \"components\": [id, ...]}."
+msgstr ""
+"للصفحة الرئيسية الافتراضية: {\"kpis\": [\"<component key>\", ...], "
+"\"cards\": [...]}. للوحة المعلومات: {\"kpi\": [id, ...], \"components\": "
+"[id, ...]}."
 
 msgid "Default Home Layout Order"
 msgstr "ترتيب تخطيط الصفحة الرئيسية الافتراضي"
@@ -272,6 +566,75 @@ msgstr "ترتيب التخطيط لـ %(user)s - %(dashboard)s"
 #, python-format
 msgid "Default home layout order for %(user)s"
 msgstr "ترتيب تخطيط الصفحة الرئيسية الافتراضي لـ %(user)s"
+
+msgid "Default Home Scope Preference"
+msgstr "تفضيل نطاق الصفحة الرئيسية الافتراضية"
+
+msgid "Default Home Scope Preferences"
+msgstr "تفضيلات نطاق الصفحة الرئيسية الافتراضية"
+
+msgid "Company"
+msgstr "الشركة"
+
+msgid "Hidden"
+msgstr "مخفي"
+
+msgid "Updated At"
+msgstr "تاريخ التحديث"
+
+msgid "Onboarding State"
+msgstr "حالة التهيئة"
+
+msgid "Onboarding States"
+msgstr "حالات التهيئة"
+
+msgid "Admin Dashboard"
+msgstr "لوحة معلومات المسؤول"
+
+msgid "Manager Dashboard"
+msgstr "لوحة معلومات المدير"
+
+msgid "My Dashboard"
+msgstr "لوحة معلوماتي"
+
+msgid "All records across the company"
+msgstr "جميع السجلات في الشركة"
+
+#, python-format
+msgid "You and the %(count)d people who report to you"
+msgstr "أنت و%(count)d شخصًا يتبعون لك"
+
+msgid "Only the records you own"
+msgstr "السجلات التي تملكها فقط"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+#, python-format
+msgid "%(done)s of %(target)s target · %(left)s to go"
+msgstr "%(done)s من هدف %(target)s · متبقي %(left)s"
+
+#, python-format
+msgid "%(done)s of %(target)s target · target reached"
+msgstr "%(done)s من هدف %(target)s · تم بلوغ الهدف"
+
+msgid "Progress to target"
+msgstr "التقدم نحو الهدف"
+
+msgid "Target vs value"
+msgstr "الهدف مقابل القيمة"
+
+msgid "Target"
+msgstr "الهدف"
+
+msgid "Achieved"
+msgstr "المحقق"
+
+msgid "Cumulative vs target"
+msgstr "التراكمي مقابل الهدف"
+
+msgid "Target (pro-rated)"
+msgstr "الهدف (بالتناسب)"
 
 msgid "Company Name"
 msgstr "اسم الشركة"
@@ -330,14 +693,20 @@ msgstr "+1 (718) 555-0176"
 msgid "Edit"
 msgstr "تعديل"
 
-msgid "Change Owner"
-msgstr "تغيير المالك"
+msgid "Move"
+msgstr "نقل"
 
 msgid "Delete"
 msgstr "حذف"
 
-msgid "Close"
-msgstr "إغلاق"
+msgid "Please check this field:"
+msgstr "يرجى التحقق من هذا الحقل:"
+
+msgid "Please check these fields:"
+msgstr "يرجى التحقق من هذه الحقول:"
+
+msgid "Conditions"
+msgstr "الشروط"
 
 msgid "Preview"
 msgstr "معاينة"
@@ -351,23 +720,20 @@ msgstr "اختر ملفًا"
 msgid "No file chosen"
 msgstr "لم يتم اختيار ملف"
 
-msgid "Conditions"
-msgstr "الشروط"
-
 msgid "Remove"
 msgstr "إزالة"
 
-msgid "Save"
-msgstr "حفظ"
-
-msgid "Add components"
-msgstr "إضافة مكوّنات"
+msgid "Favourite"
+msgstr "المفضلة"
 
 msgid "Reorder"
 msgstr "إعادة الترتيب"
 
 msgid "Cancel"
 msgstr "إلغاء"
+
+msgid "Save"
+msgstr "حفظ"
 
 msgid "Drag to reorder"
 msgstr "اسحب لإعادة الترتيب"
@@ -384,9 +750,6 @@ msgstr "تصدير كـ PNG"
 msgid "Export as PDF"
 msgstr "تصدير كـ PDF"
 
-msgid "Update"
-msgstr "تحديث"
-
 msgid "Add to Another Dashboard"
 msgstr "إضافة إلى لوحة تحكم أخرى"
 
@@ -400,14 +763,120 @@ msgid "No Components Added"
 msgstr "لم تتم إضافة أي مكوّنات"
 
 msgid ""
-"This dashboard doesn't have any components yet. Add charts, tables, KPIs, or "
-"targets to visualize your data."
+"This dashboard doesn't have any components yet. Add charts, tables, KPIs, or"
+" targets to visualize your data."
 msgstr ""
 "لا تحتوي لوحة التحكم هذه على أي مكوّنات بعد. أضف مخططات أو جداول أو مؤشرات "
 "أداء أو أهداف لعرض بياناتك."
 
-msgid "breadcrumb"
+msgid "Welcome"
+msgstr "مرحبًا"
+
+msgid "Set to default"
+msgstr "تعيين كافتراضي"
+
+msgid "View All Dashboards"
+msgstr "عرض جميع لوحات التحكم"
+
+msgid ""
+"You currently don't have access to dashboard. Please contact your "
+"administrator to request permissions or explore available features."
 msgstr ""
+"لا تملك حاليًا صلاحية الوصول إلى لوحة التحكم. يرجى التواصل مع المسؤول لطلب "
+"الأذونات أو استكشاف الميزات المتاحة."
+
+msgid ""
+"Here's your business at a glance. Track your leads, manage relationships, "
+"and stay on top of your sales performance."
+msgstr ""
+"إليك نظرة سريعة على عملك. تتبع عملاءك المحتملين وأدر العلاقات وابقَ على "
+"اطلاع بأداء مبيعاتك."
+
+msgid "Nothing to show yet"
+msgstr "لا يوجد شيء للعرض بعد"
+
+msgid ""
+"Records you are allowed to see will appear here as soon as there are some."
+msgstr "ستظهر هنا السجلات المسموح لك برؤيتها بمجرد توفرها."
+
+msgid "Failed to reset layout to default."
+msgstr "فشل إعادة تعيين التخطيط إلى الافتراضي."
+
+msgid "Nothing to show yet. Please add your data."
+msgstr "لا يوجد شيء لعرضه بعد. يرجى إضافة بياناتك."
+
+msgid "No target set for this period"
+msgstr "لم يُحدد هدف لهذه الفترة"
+
+msgid "Ask your manager to set a revenue target to track your progress."
+msgstr "اطلب من مديرك تحديد هدف للإيرادات لتتبع تقدمك."
+
+msgid "Set a revenue target for this period in Forecast to track progress."
+msgstr "حدد هدفًا للإيرادات لهذه الفترة في التوقعات لتتبع التقدم."
+
+msgid "Records"
+msgstr "السجلات"
+
+msgid "Get started"
+msgstr "ابدأ"
+
+#, python-format
+msgid "Get started with %(company)s"
+msgstr "ابدأ مع %(company)s"
+
+msgid ""
+"The setup steps are company wise, progress is tracked separately for each "
+"company."
+msgstr "خطوات الإعداد خاصة بكل شركة، ويُتتبع التقدم بشكل منفصل لكل شركة."
+
+msgid "Dismiss Setup Guide"
+msgstr "إغلاق دليل الإعداد"
+
+msgid "done"
+msgstr "تم"
+
+msgid "next step"
+msgstr "الخطوة التالية"
+
+#, python-format
+msgid "Next step · %(number)s of %(total)s"
+msgstr "الخطوة التالية · %(number)s من %(total)s"
+
+msgid "Skip For Now"
+msgstr "تخطَّ الآن"
+
+msgid "Set Up Now"
+msgstr "أعدّ الآن"
+
+msgid ""
+"You skipped the remaining steps. Click a step above whenever you are ready "
+"to set it up."
+msgstr ""
+"لقد تخطيت الخطوات المتبقية. انقر على أي خطوة أعلاه عندما تكون مستعدًا "
+"لإعدادها."
+
+msgid "Show Setup Guide"
+msgstr "إظهار دليل الإعداد"
+
+msgid ""
+"This dashboard is your Home page. Turn off to go back to the standard home "
+"page."
+msgstr ""
+"لوحة المعلومات هذه هي صفحتك الرئيسية. أوقف التفعيل للعودة إلى الصفحة "
+"الرئيسية القياسية."
+
+msgid ""
+"Turn on to show this dashboard on your Home page. Only one dashboard can be "
+"the default."
+msgstr ""
+"فعّل لعرض لوحة المعلومات هذه في صفحتك الرئيسية. يمكن أن تكون لوحة معلومات "
+"واحدة فقط هي الافتراضية."
+
+msgid "You don't have permission to change this dashboard"
+msgstr "ليس لديك صلاحية لتغيير لوحة المعلومات هذه"
+
+msgid "KPI icon"
+msgstr "أيقونة مؤشر الأداء"
 
 msgid "All Dashboards"
 msgstr "جميع لوحات التحكم"
@@ -421,73 +890,11 @@ msgstr "جميع المجلدات"
 msgid "Favourites"
 msgstr "المفضلة"
 
-msgid "From"
-msgstr "من"
+msgid "Select"
+msgstr "اختيار"
 
-msgid "to"
-msgstr "إلى"
-
-msgid "Until"
-msgstr "حتى"
-
-msgid "Custom"
-msgstr "مخصص"
-
-msgid "Last"
-msgstr "آخر"
-
-msgid "Days"
-msgstr "أيام"
-
-msgid "All Time"
-msgstr "كل الوقت"
-
-msgid "Reset Range"
-msgstr "إعادة تعيين النطاق"
-
-msgid "Custom Range"
-msgstr "نطاق مخصص"
-
-msgid "Start date"
-msgstr "تاريخ البدء"
-
-msgid "End date"
-msgstr "تاريخ الانتهاء"
-
-msgid "Apply"
-msgstr "تطبيق"
-
-msgid "Welcome"
-msgstr "مرحبًا"
-
-msgid "Set to default"
-msgstr "تعيين كافتراضي"
-
-msgid "View All Dashboards"
-msgstr "عرض جميع لوحات التحكم"
-
-msgid ""
-"Get started by creating your first dashboard or explore the overview below."
-msgstr "ابدأ بإنشاء لوحة التحكم الأولى أو استكشف النظرة العامة أدناه."
-
-msgid ""
-"You currently don't have access to dashboard. Please contact your "
-"administrator to request permissions or explore available features."
-msgstr ""
-"لا تملك حاليًا صلاحية الوصول إلى لوحة التحكم. يرجى التواصل مع المسؤول لطلب "
-"الأذونات أو استكشاف الميزات المتاحة."
-
-msgid "Nothing to show yet. Please add your data."
-msgstr "لا يوجد شيء لعرضه بعد. يرجى إضافة بياناتك."
-
-msgid "Records"
-msgstr "السجلات"
-
-msgid "Failed to reset layout to default."
-msgstr "فشل إعادة تعيين التخطيط إلى الافتراضي."
-
-msgid "KPI icon"
-msgstr "أيقونة مؤشر الأداء"
+msgid "Select an Option"
+msgstr "اختر خياراً"
 
 msgid "Metric type"
 msgstr "نوع المقياس"
@@ -498,17 +905,200 @@ msgstr "حقل التجميع الثانوي"
 msgid "Y-axis metric"
 msgstr "مقياس محور Y"
 
-#, python-format
-msgid "Total %(name)s"
+msgid "Your Home Page"
+msgstr "صفحتك الرئيسية"
+
+msgid ""
+"The overview you land on after signing in: date range, key numbers and "
+"charts."
 msgstr ""
+"النظرة العامة التي تصل إليها بعد تسجيل الدخول: النطاق الزمني والأرقام "
+"الرئيسية والمخططات."
+
+msgid "A quick look at how your business is doing today."
+msgstr "نظرة سريعة على أداء عملك اليوم."
+
+msgid "Date Range"
+msgstr "النطاق الزمني"
+
+msgid "Change the period every number and chart is based on."
+msgstr "غيّر الفترة التي يعتمد عليها كل رقم ومخطط."
+
+msgid ""
+"Switch between your dashboards here: the company or your team, and your own."
+msgstr "بدّل بين لوحات المعلومات هنا: الشركة أو فريقك، ولوحتك الخاصة."
+
+msgid "Key Numbers"
+msgstr "الأرقام الرئيسية"
+
+msgid "Your most important figures, as cards."
+msgstr "أهم أرقامك في شكل بطاقات."
+
+msgid ""
+"Charts show your data at a glance. Each card sums up one part of the numbers"
+" above."
+msgstr ""
+"تعرض المخططات بياناتك بنظرة سريعة. تلخص كل بطاقة جزءًا من الأرقام أعلاه."
+
+msgid "Tables"
+msgstr "الجداول"
+
+msgid ""
+"Lists of records you can scroll through and open without leaving the page."
+msgstr "قوائم سجلات يمكنك التمرير خلالها وفتحها دون مغادرة الصفحة."
+
+msgid "Arrange Your Page"
+msgstr "رتّب صفحتك"
+
+msgid "Reorder the cards and charts to suit the way you work."
+msgstr "أعد ترتيب البطاقات والمخططات بما يناسب طريقة عملك."
+
+msgid ""
+"This button leads to the list of all your dashboards, where you can create "
+"new ones, organise them in folders and mark your favourites."
+msgstr ""
+"يقودك هذا الزر إلى قائمة جميع لوحات المعلومات، حيث يمكنك إنشاء لوحات جديدة "
+"وتنظيمها في مجلدات ووضع علامة على المفضلة."
+
+msgid "Get Started"
+msgstr "ابدأ"
+
+msgid "A short checklist to finish setting up your CRM."
+msgstr "قائمة مراجعة قصيرة لإكمال إعداد نظام إدارة علاقات العملاء."
+
+msgid "Working with Dashboards"
+msgstr "العمل مع لوحات المعلومات"
+
+msgid ""
+"Create a dashboard, keep dashboards in folders and choose the one you see on"
+" Home."
+msgstr ""
+"أنشئ لوحة معلومات، واحتفظ بلوحات المعلومات في مجلدات، واختر اللوحة التي "
+"تراها في الصفحة الرئيسية."
+
+msgid "A dashboard puts your key numbers and charts on one page."
+msgstr "تضع لوحة المعلومات أرقامك ومخططاتك الرئيسية في صفحة واحدة."
+
+msgid "New Dashboard"
+msgstr "لوحة تحكم جديدة"
+
+msgid "Create a dashboard, then add numbers and charts to it."
+msgstr "أنشئ لوحة معلومات، ثم أضف إليها أرقامًا ومخططات."
+
+msgid "New Folder"
+msgstr "مجلد جديد"
+
+msgid "Keep related dashboards together in a folder."
+msgstr "احتفظ بلوحات المعلومات ذات الصلة معًا في مجلد."
+
+msgid "Open a Dashboard"
+msgstr "افتح لوحة معلومات"
+
+msgid "Click a name to open the dashboard."
+msgstr "انقر على اسم لفتح لوحة المعلومات."
+
+msgid ""
+"Turn this on to show the dashboard on your Home page. Only one dashboard can"
+" be the default."
+msgstr ""
+"فعّل هذا الخيار لعرض لوحة المعلومات في صفحتك الرئيسية. يمكن أن تكون لوحة "
+"معلومات واحدة فقط هي الافتراضية."
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Mark it as a favourite, edit it, move it to a folder or delete it."
+msgstr "ضع عليها علامة مفضلة، أو عدّلها، أو انقلها إلى مجلد، أو احذفها."
+
+msgid "Browse"
+msgstr "استعراض"
+
+msgid "See all dashboards, your folders or your favourites."
+msgstr "اعرض جميع لوحات المعلومات أو مجلداتك أو مفضلاتك."
+
+msgid "Inside a Dashboard"
+msgstr "داخل لوحة المعلومات"
+
+msgid ""
+"The numbers and charts of a dashboard, and how to add, arrange and change "
+"them."
+msgstr "أرقام لوحة المعلومات ومخططاتها، وكيفية إضافتها وترتيبها وتغييرها."
+
+msgid "Your Dashboard"
+msgstr "لوحة المعلومات الخاصة بك"
+
+msgid "The name of the dashboard. The arrow goes back to the list."
+msgstr "اسم لوحة المعلومات. يعيدك السهم إلى القائمة."
+
+msgid "Add Components"
+msgstr "إضافة مكونات"
+
+msgid "Add a number, a chart or a table to this dashboard."
+msgstr "أضف رقمًا أو مخططًا أو جدولًا إلى لوحة المعلومات هذه."
+
+msgid "Click it to move the cards around."
+msgstr "انقر عليه لتحريك البطاقات."
+
+msgid "Save or Cancel"
+msgstr "حفظ أو إلغاء"
+
+msgid "Click Save to keep the new order, or Cancel to leave it as it was."
+msgstr "انقر على حفظ للاحتفاظ بالترتيب الجديد، أو على إلغاء لتركه كما كان."
+
+msgid "Drag"
+msgstr "اسحب"
+
+msgid "Hold these dots and drag the card where you want it."
+msgstr "اضغط مطولًا على هذه النقاط واسحب البطاقة إلى المكان الذي تريده."
+
+msgid "A Number"
+msgstr "رقم"
+
+msgid "A key figure. Click it to see the records behind it."
+msgstr "رقم رئيسي. انقر عليه لعرض السجلات الخاصة به."
+
+msgid "Number Options"
+msgstr "خيارات الرقم"
+
+msgid "Edit it, add it to another dashboard or delete it."
+msgstr "عدّله، أو أضفه إلى لوحة معلومات أخرى، أو احذفه."
+
+msgid "A Chart"
+msgstr "مخطط"
+
+msgid "Your data at a glance."
+msgstr "بياناتك بنظرة سريعة."
+
+msgid "Chart Options"
+msgstr "خيارات المخطط"
+
+msgid ""
+"Edit it, save it as a PNG or PDF, add it to another dashboard or delete it."
+msgstr ""
+"عدّله، أو احفظه بصيغة PNG أو PDF، أو أضفه إلى لوحة معلومات أخرى، أو احذفه."
+
+msgid "A Table"
+msgstr "جدول"
+
+msgid "A list of records from your CRM."
+msgstr "قائمة بسجلات من نظام إدارة علاقات العملاء."
+
+msgid "Table Options"
+msgstr "خيارات الجدول"
+
+msgid "Unknown"
+msgstr "غير معروف"
 
 #, python-format
 msgid "%(name)s (%(index)d)"
-msgstr ""
+msgstr "%(name)s (%(index)d)"
 
 #, python-format
 msgid "No %(name)s found."
-msgstr ""
+msgstr "لم يتم العثور على %(name)s."
+
+msgid "You don't have permission to delete this component."
+msgstr "ليس لديك صلاحية لحذف هذا المكوّن."
 
 msgid "Move to Dashboard"
 msgstr "نقل إلى لوحة التحكم"
@@ -564,23 +1154,45 @@ msgstr "ترتيب المكوّن غير صالح."
 msgid "Components reordered successfully."
 msgstr "تمت إعادة ترتيب المكوّنات بنجاح."
 
-msgid "New Dashboard"
-msgstr "لوحة تحكم جديدة"
+msgid "Current User"
+msgstr "المستخدم الحالي"
 
-msgid "New Folder"
-msgstr "مجلد جديد"
+msgid "This dashboard no longer exists."
+msgstr "لوحة المعلومات هذه لم تعد موجودة."
+
+#, python-format
+msgid "%(name)s set as default."
+msgstr "تم تعيين %(name)s كافتراضية."
+
+#, python-format
+msgid "%(name)s removed from default."
+msgstr "تمت إزالة %(name)s من الافتراضية."
+
+msgid "You don't have permission to change this dashboard."
+msgstr "ليس لديك صلاحية لتغيير لوحة المعلومات هذه."
+
+#, python-format
+msgid "%(model)s matching query does not exist."
+msgstr "%(model)s المطابق للاستعلام غير موجود."
 
 msgid "Dashboard layout reset to default order."
 msgstr "تمت إعادة تعيين تخطيط لوحة التحكم إلى الترتيب الافتراضي."
 
-msgid "Dashboard layout reset to default."
-msgstr "تمت إعادة تعيين تخطيط لوحة التحكم إلى الافتراضي."
+msgid "Could not reset the dashboard layout."
+msgstr "تعذر إعادة تعيين تخطيط لوحة المعلومات."
+
+#, python-brace-format
+msgid ""
+"No {model._meta.verbose_name_plural} found matching the specified criteria."
+msgstr ""
+"لم يتم العثور على {model._meta.verbose_name_plural} تطابق المعايير المحددة."
 
 msgid "Favourite Dashboards"
 msgstr "لوحات التحكم المفضلة"
 
-msgid "Select Grouping Field"
-msgstr "اختر حقل التجميع"
+#, python-format
+msgid "Select %(label)s"
+msgstr "اختر %(label)s"
 
 msgid "Select Secondary Grouping Field"
 msgstr "اختر حقل التجميع الثانوي"
@@ -591,48 +1203,17 @@ msgstr "الاسم"
 msgid "Type"
 msgstr "النوع"
 
-msgid ""
-"Your saved layout order was invalid and has been reset. Please reorder the "
-"dashboard again if needed."
-msgstr ""
-"كان ترتيب التخطيط المحفوظ غير صالح وتمت إعادة تعيينه. يرجى إعادة ترتيب لوحة "
-"التحكم مرة أخرى إذا لزم الأمر."
+msgid "You don't have access to that dashboard."
+msgstr "ليس لديك صلاحية الوصول إلى لوحة المعلومات هذه."
 
-msgid "KPI data is missing in the request"
-msgstr "بيانات مؤشرات الأداء الرئيسية مفقودة في الطلب"
+msgid "The layout is missing in the request"
+msgstr "التخطيط مفقود في الطلب"
 
-msgid "Charts and tables data is missing in the request"
-msgstr "بيانات الرسوم البيانية والجداول مفقودة في الطلب"
+msgid "The layout is invalid."
+msgstr "التخطيط غير صالح."
 
-msgid "KPI data is invalid. Expected a list"
-msgstr "بيانات مؤشرات الأداء الرئيسية غير صالحة. يُتوقع قائمة"
-
-msgid "Charts and tables data is invalid. Expected a list"
-msgstr "بيانات الرسوم البيانية والجداول غير صالحة. يُتوقع قائمة"
-
-msgid "KPI order is empty."
-msgstr "ترتيب مؤشرات الأداء الرئيسية فارغ."
-
-msgid "Charts and tables order cannot be empty."
-msgstr "لا يمكن أن يكون ترتيب الرسوم البيانية والجداول فارغًا."
-
-msgid "Invalid KPI id in order."
-msgstr "معرّف مؤشر الأداء الرئيسي غير صالح في الترتيب."
-
-msgid "Invalid chart or table id in order."
-msgstr "معرّف الرسم البياني أو الجدول غير صالح في الترتيب."
-
-msgid "Invalid KPI order: IDs must match the current default home KPIs."
-msgstr ""
-"ترتيب مؤشرات الأداء الرئيسية غير صالح: يجب أن تتطابق المعرّفات مع مؤشرات "
-"الأداء الرئيسية الافتراضية الحالية للصفحة الرئيسية."
-
-msgid ""
-"Invalid charts/tables order: IDs must match the current default home charts "
-"and tables."
-msgstr ""
-"ترتيب الرسوم البيانية/الجداول غير صالح: يجب أن تتطابق المعرّفات مع الرسوم "
-"البيانية والجداول الافتراضية الحالية للصفحة الرئيسية."
+msgid "Invalid layout: the components must match the ones on the dashboard."
+msgstr "تخطيط غير صالح: يجب أن تطابق المكونات تلك الموجودة في لوحة المعلومات."
 
 msgid "Layout order saved successfully"
 msgstr "تم حفظ ترتيب التخطيط بنجاح"

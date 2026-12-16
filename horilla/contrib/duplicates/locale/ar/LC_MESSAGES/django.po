@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid ""
 "Module for detecting potential duplicate records and supporting merge "
@@ -23,12 +22,96 @@ msgid ""
 msgstr "وحدة للكشف عن السجلات المكررة المحتملة ودعم سير عمل الدمج."
 
 msgid ""
+"A merge needs change access to every record and is blocked on locked "
+"records. The Potential Duplicates tab opens for anyone who can view the "
+"record. Editing a matching rule shows the same field list as adding one, "
+"with the alert message and matching criteria marked as required. The "
+"duplicate rule screens check the right permissions."
+msgstr ""
+"يتطلب الدمج صلاحية التغيير على كل سجل ويُحظر على السجلات المقفلة. يُفتح "
+"تبويب التكرارات المحتملة لأي شخص يمكنه عرض السجل. يعرض تعديل قاعدة المطابقة "
+"قائمة الحقول نفسها المعروضة عند الإضافة، مع تمييز رسالة التنبيه ومعايير "
+"المطابقة كحقول مطلوبة. تتحقق شاشات قواعد التكرار من الصلاحيات الصحيحة."
+
+msgid ""
+"Hide additional info and company from the merge compare and summary, and "
+"keep the master record's own values for those fields."
+msgstr ""
+"إخفاء المعلومات الإضافية والشركة من مقارنة الدمج وملخصه، والاحتفاظ بقيم "
+"السجل الرئيسي نفسه لهذه الحقول."
+
+msgid "Duplicate-rule conditions apply a user's department, role and company."
+msgstr "تطبق شروط قواعد التكرار قسم المستخدم ودوره وشركته."
+
+msgid ""
+"Match custom fields in duplicate rules instead of reading them as model "
+"columns."
+msgstr ""
+"طابق الحقول المخصصة في قواعد التكرار بدلًا من التعامل معها كأعمدة نموذج."
+
+msgid ""
+"Matching Rules condition Operator narrowing passes condition_model on module"
+" change; move CRM-dependent duplicate demo fixtures into CRM apps."
+msgstr ""
+"يمرر تضييق عامل الشرط في قواعد المطابقة condition_model عند تغيير الوحدة؛ "
+"نقل بيانات التكرار التجريبية المعتمدة على CRM إلى تطبيقات CRM."
+
+msgid "Only border Matching Rules list containers when rows exist."
+msgstr "إضافة حد حول حاويات قائمة قواعد المطابقة فقط عند وجود صفوف."
+
+msgid "Re-point duplicate checks onto the bulk Edit Details save flow."
+msgstr "إعادة توجيه فحوصات التكرار إلى مسار حفظ تعديل التفاصيل بالجملة."
+
+msgid ""
+"Replace runtime injection with ViewExtensions for detail-tab composition."
+msgstr ""
+"استبدال الحقن أثناء التشغيل بـ ViewExtensions لتركيب تبويبات التفاصيل."
+
+msgid ""
+"Add per-action alert messages and enforce a single active matching rule. Fix"
+" invalid-request errors and remove redundant Cancel buttons on the duplicate"
+" warning modal."
+msgstr ""
+"إضافة رسائل تنبيه لكل إجراء وفرض قاعدة مطابقة نشطة واحدة فقط. إصلاح أخطاء "
+"الطلب غير الصالح وإزالة أزرار الإلغاء الزائدة في نافذة تحذير التكرار."
+
+msgid ""
+"Adopt shared empty_state partials on matching rules and potential "
+"duplicates. Add cursor-pointer on clickable controls; stop forcing form "
+"labels to title case; wrap remaining model strings with gettext."
+msgstr ""
+"اعتماد قوالب empty_state المشتركة في قواعد المطابقة والتكرارات المحتملة. "
+"إضافة cursor-pointer على عناصر التحكم القابلة للنقر؛ إيقاف فرض تحويل تسميات "
+"النماذج إلى حالة العنوان؛ تغليف نصوص النماذج المتبقية بـ gettext."
+
+msgid "Move matching rules onto the shared settings_list_shell layout."
+msgstr "نقل قواعد المطابقة إلى تخطيط settings_list_shell المشترك."
+
+msgid ""
+"Apply runtime viewport fit on duplicate-rule and potential-duplicates list "
+"views."
+msgstr ""
+"تطبيق ملاءمة منفذ العرض أثناء التشغيل على عروض قوائم قواعد التكرار "
+"والتكرارات المحتملة."
+
+msgid ""
+"Resolve inline-edit re-renders through get_edit_field_view so _inherit_view "
+"extensions apply. Support numeric and date comparison operators and "
+"FilterSet operator aliases in duplicate-rule conditions."
+msgstr ""
+"حل إعادة عرض التعديل المضمن عبر get_edit_field_view لتُطبق امتدادات "
+"_inherit_view. دعم عوامل المقارنة الرقمية والتاريخية والأسماء البديلة لعوامل"
+" FilterSet في شروط قواعد التكرار."
+
+msgid ""
 "Avoid RelatedObjectDoesNotExist in DuplicateRule.clean when related objects "
 "are missing."
 msgstr ""
+"تجنب RelatedObjectDoesNotExist في DuplicateRule.clean عند غياب الكائنات "
+"المرتبطة."
 
 msgid "Removed deprecated merge_views compatibility shim."
-msgstr ""
+msgstr "إزالة طبقة التوافق المهجورة merge_views."
 
 msgid ""
 "Standardized first-party import groups and aligned with the platform 1.11.1 "
@@ -66,8 +149,8 @@ msgid ""
 "Introduced duplicate management capabilities with matching rules, potential "
 "duplicate detection, and merge comparison and summary workflows."
 msgstr ""
-"إدخال إمكانات إدارة التكرار مع قواعد المطابقة والكشف عن التكرار المحتمل وسير "
-"عمل مقارنة الدمج والملخص."
+"إدخال إمكانات إدارة التكرار مع قواعد المطابقة والكشف عن التكرار المحتمل وسير"
+" عمل مقارنة الدمج والملخص."
 
 msgid "Clone Management"
 msgstr "إدارة النسخ"
@@ -83,14 +166,37 @@ msgid ""
 "Each matching criterion must use a different field. The following field(s) "
 "appear more than once: %(fields)s"
 msgstr ""
-"يجب أن يستخدم كل معيار مطابقة حقلاً مختلفاً. الحقل/الحقول التالية تظهر أكثر من "
-"مرة: %(fields)s"
+"يجب أن يستخدم كل معيار مطابقة حقلاً مختلفاً. الحقل/الحقول التالية تظهر أكثر "
+"من مرة: %(fields)s"
 
 msgid "Matching Criteria row has missing required field: Field."
 msgstr "صف معايير المطابقة يفتقر إلى حقل مطلوب: الحقل."
 
 msgid "At least one matching criterion is required."
 msgstr "يجب توفير معيار مطابقة واحد على الأقل."
+
+msgid "Customize Message Per Action"
+msgstr "تخصيص الرسالة لكل إجراء"
+
+msgid ""
+"Show distinct alert message for create and edit instead of one shared "
+"message"
+msgstr "عرض رسالة تنبيه مختلفة للإنشاء والتعديل بدلًا من رسالة مشتركة واحدة"
+
+msgid "Alert Message (Create)"
+msgstr "رسالة التنبيه (إنشاء)"
+
+msgid "Enter Alert Message (Create) Here..."
+msgstr "أدخل رسالة التنبيه (إنشاء) هنا..."
+
+msgid "Alert Message (Edit)"
+msgstr "رسالة التنبيه (تعديل)"
+
+msgid "Enter Alert Message (Edit) Here..."
+msgstr "أدخل رسالة التنبيه (تعديل) هنا..."
+
+msgid "Alert Message"
+msgstr "رسالة التنبيه"
 
 msgid ""
 "Matching rule must apply to the same content type as duplicate rule. Please "
@@ -99,14 +205,11 @@ msgstr ""
 "يجب أن تنطبق قاعدة المطابقة على نفس نوع المحتوى كقاعدة التكرار. يرجى اختيار "
 "قاعدة مطابقة للوحدة المختارة."
 
+msgid "This field is required."
+msgstr "هذا الحقل مطلوب."
+
 msgid "Duplicate Control"
 msgstr "التحكم في التكرار"
-
-msgid "Matching Rules"
-msgstr "قواعد المطابقة"
-
-msgid "Duplicate Rules"
-msgstr "قواعد التكرار"
 
 msgid "Exact Match"
 msgstr "مطابقة تامة"
@@ -134,6 +237,9 @@ msgstr "الوحدة"
 
 msgid "Matching Rule"
 msgstr "قاعدة المطابقة"
+
+msgid "Matching Rules"
+msgstr "قواعد المطابقة"
 
 msgid "Exact"
 msgstr "تام"
@@ -192,9 +298,6 @@ msgstr "عنوان التنبيه"
 msgid "Message to show in alert when duplicates are detected"
 msgstr "الرسالة المعروضة في التنبيه عند الكشف عن تكرارات"
 
-msgid "Alert Message"
-msgstr "رسالة التنبيه"
-
 msgid "Show list of potential duplicates in the alert"
 msgstr "عرض قائمة التكرارات المحتملة في التنبيه"
 
@@ -203,6 +306,20 @@ msgstr "عرض السجلات المكررة"
 
 msgid "Duplicate Rule"
 msgstr "قاعدة التكرار"
+
+msgid "Duplicate Rules"
+msgstr "قواعد التكرار"
+
+msgid "Are you sure you want to deactivate this duplicate rule?"
+msgstr "هل أنت متأكد من أنك تريد إلغاء تفعيل قاعدة التكرار هذه؟"
+
+#, python-format
+msgid ""
+"Activating this will deactivate any other active duplicate rule for the "
+"%(module)s module. Do you want to continue?"
+msgstr ""
+"سيؤدي تفعيلها إلى إلغاء تفعيل أي قاعدة تكرار نشطة أخرى لوحدة %(module)s. هل "
+"تريد المتابعة؟"
 
 msgid "Field Name"
 msgstr "اسم الحقل"
@@ -219,6 +336,12 @@ msgstr "القيمة"
 msgid "Value to compare against"
 msgstr "القيمة للمقارنة معها"
 
+msgid "AND"
+msgstr "و"
+
+msgid "OR"
+msgstr "أو"
+
 msgid "Logical Operator"
 msgstr "المعامل المنطقي"
 
@@ -231,11 +354,11 @@ msgstr "شرط قاعدة التكرار"
 msgid "Duplicate Rule Conditions"
 msgstr "شروط قاعدة التكرار"
 
-msgid "Close"
-msgstr "إغلاق"
-
 msgid "Potential Duplicate Records:"
 msgstr "السجلات المكررة المحتملة:"
+
+msgid "OK"
+msgstr "موافق"
 
 msgid "Cancel"
 msgstr "إلغاء"
@@ -252,6 +375,9 @@ msgstr "حذف"
 msgid "Nothing to show yet. Please add your Matching Rules."
 msgstr "لا يوجد شيء لعرضه بعد. يرجى إضافة قواعد المطابقة."
 
+msgid "Add New"
+msgstr "إضافة جديد"
+
 msgid "Potential Duplicate Records"
 msgstr "السجلات المكررة المحتملة"
 
@@ -259,8 +385,8 @@ msgid "Compare"
 msgstr "مقارنة"
 
 msgid ""
-"When you merge, the master record is updated with the values you choose, and "
-"relationships to other items are shifted to the master record."
+"When you merge, the master record is updated with the values you choose, and"
+" relationships to other items are shifted to the master record."
 msgstr ""
 "عند الدمج، يتم تحديث السجل الرئيسي بالقيم التي تختارها، وتنتقل العلاقات مع "
 "العناصر الأخرى إلى السجل الرئيسي."
@@ -314,22 +440,34 @@ msgid "items at a time"
 msgstr "عنصر في المرة الواحدة"
 
 msgid "Set how duplicate records are handled once matched."
-msgstr ""
+msgstr "حدد كيفية التعامل مع السجلات المكررة بعد مطابقتها."
 
 msgid "Conditions"
 msgstr "الشروط"
+
+msgid "activated"
+msgstr "تم التفعيل"
+
+msgid "deactivated"
+msgstr "تم إلغاء التفعيل"
 
 msgid "Details"
 msgstr "التفاصيل"
 
 msgid "Define which fields are compared to detect matching records."
-msgstr ""
+msgstr "حدد الحقول التي تتم مقارنتها للكشف عن السجلات المتطابقة."
 
 msgid "You do not have permission to view this."
 msgstr "ليس لديك صلاحية لعرض هذا."
 
 msgid "Invalid request for potential duplicates."
 msgstr "طلب غير صالح للتكرارات المحتملة."
+
+msgid "A locked record, cannot be merged."
+msgstr "سجل مقفل، لا يمكن دمجه."
+
+msgid "You don't have permission to merge these records."
+msgstr "ليس لديك صلاحية لدمج هذه السجلات."
 
 msgid "Missing required parameters."
 msgstr "معاملات مطلوبة مفقودة."
@@ -355,11 +493,6 @@ msgstr "خطأ في تحميل ملخص الدمج: {error}"
 #, python-brace-format
 msgid "Successfully merged {count} duplicate(s) into master record."
 msgstr "تم دمج {count} تكرار/تكرارات بنجاح في السجل الرئيسي."
-
-msgid ""
-"The master record is different from the current record. You will be "
-"redirected to the master record."
-msgstr ""
 
 #, python-brace-format
 msgid "Error merging duplicates: {error}"

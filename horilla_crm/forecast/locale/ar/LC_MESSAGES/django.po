@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,11 +16,96 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Forecast"
 msgstr "التوقعات"
+
+msgid "Expected revenue"
+msgstr "الإيرادات المتوقعة"
+
+msgid "Deals"
+msgstr "الصفقات"
+
+msgid "Revenue"
+msgstr "الإيرادات"
+
+msgid "Commit Deals"
+msgstr "صفقات الالتزام"
+
+msgid "Best Case Deals"
+msgstr "صفقات أفضل حالة"
+
+#, python-format
+msgid "Top %(shown)d of %(total)d"
+msgstr "أعلى %(shown)d من %(total)d"
+
+msgid "Target vs Achieved"
+msgstr "الهدف مقابل المحقق"
+
+msgid "Target"
+msgstr "الهدف"
+
+msgid "Achieved"
+msgstr "المحقق"
+
+msgid "Cumulative Achievement vs Target"
+msgstr "الإنجاز التراكمي مقابل الهدف"
+
+msgid "Target (pro-rated)"
+msgstr "الهدف (بالتناسب)"
+
+msgid "Closed Won"
+msgstr "مغلقة رابحة"
+
+#, python-format
+msgid "Covers %(percent)d%% of target"
+msgstr "يغطي %(percent)d%% من الهدف"
+
+msgid "Forecast Coverage"
+msgstr "تغطية التوقعات"
+
+msgid "Target Progress"
+msgstr "تقدم الهدف"
+
+#, python-format
+msgid "%(measure)s won vs target · %(period)s · "
+msgstr "%(measure)s المحققة مقابل الهدف · %(period)s · "
+
+#, python-format
+msgid "%(days)d day left"
+msgid_plural "%(days)d days left"
+msgstr[0] "لا أيام متبقية"
+msgstr[1] "متبقٍ %(days)d يوم"
+msgstr[2] "متبقٍ يومان (%(days)d)"
+msgstr[3] "متبقٍ %(days)d أيام"
+msgstr[4] "متبقٍ %(days)d يوماً"
+msgstr[5] "متبقٍ %(days)d يوم"
+
+#, python-format
+msgid "%(won)s of %(target)s target · %(left)s to go"
+msgstr "%(won)s من هدف %(target)s · متبقٍ %(left)s"
+
+#, python-format
+msgid "%(won)s of %(target)s target · target reached"
+msgstr "%(won)s من هدف %(target)s · تم بلوغ الهدف"
+
+msgid "Closed vs target"
+msgstr "المغلق مقابل الهدف"
+
+msgid "How far closed revenue is toward the target"
+msgstr "مدى اقتراب الإيرادات المغلقة من الهدف"
+
+msgid "The target next to what each owner has closed"
+msgstr "الهدف إلى جانب ما أغلقه كل مالك"
+
+msgid ""
+"Closed value added up against the target line: ahead of it means on track"
+msgstr ""
+"القيمة المغلقة مجمّعة مقابل خط الهدف: التقدم عليه يعني أنك على المسار الصحيح"
+
+msgid "Whether the deals in hand can reach the target"
+msgstr "هل يمكن للصفقات الحالية أن تحقق الهدف"
 
 msgid "Role-Based Assignment"
 msgstr "التعيين القائم على الدور"
@@ -28,29 +113,33 @@ msgstr "التعيين القائم على الدور"
 msgid "Filter users by selected role"
 msgstr "تصفية المستخدمين حسب الدور المحدد"
 
-msgid "Same Period for All"
-msgstr "نفس الفترة للجميع"
+msgid "Target Is for the Whole Role"
+msgstr "الهدف للدور بأكمله"
 
-msgid "Apply the same period for all users"
-msgstr "تطبيق نفس الفترة لجميع المستخدمين"
+msgid "Enter one total and divide it among the users in the role"
+msgstr "أدخل إجمالياً واحداً ووزّعه على المستخدمين في الدور"
 
-msgid "Same Target for All"
-msgstr "نفس الهدف للجميع"
+msgid "Include Roles Below"
+msgstr "تضمين الأدوار الأدنى"
 
-msgid "Apply the same target amount for all users"
-msgstr "تطبيق نفس المبلغ المستهدف لجميع المستخدمين"
-
-msgid "Same Forecast Type for All"
-msgstr "نفس نوع التوقعات للجميع"
-
-msgid "Apply the same forecast type for all users"
-msgstr "تطبيق نفس نوع التوقعات لجميع المستخدمين"
+msgid "Divide the total across this role and every role below it, by role"
+msgstr "وزّع الإجمالي على هذا الدور وكل دور أدنى منه، حسب الدور"
 
 msgid "Enter Target"
 msgstr "أدخل الهدف"
 
 msgid "Target amount cannot be negative."
 msgstr "لا يمكن أن يكون المبلغ المستهدف سالباً."
+
+msgid "Also Change the Role Total"
+msgstr "تغيير إجمالي الدور أيضاً"
+
+msgid ""
+"Make the role target equal to what its targets add up to after this change. "
+"Leave off to keep the role target as it was."
+msgstr ""
+"اجعل هدف الدور مساوياً لمجموع أهدافه بعد هذا التغيير. اتركه معطلاً للإبقاء "
+"على هدف الدور كما كان."
 
 msgid "Deal Revenue Amount"
 msgstr "مبلغ إيرادات الصفقة"
@@ -196,9 +285,6 @@ msgstr "الدور"
 msgid "Forecast Period"
 msgstr "فترة التوقع"
 
-msgid "Target"
-msgstr "الهدف"
-
 msgid "Target amount (revenue or quantity)"
 msgstr "مبلغ الهدف (الإيرادات أو الكمية)"
 
@@ -219,6 +305,14 @@ msgstr "هدف التوقع"
 
 msgid "Forecast Targets"
 msgstr "أهداف التوقع"
+
+#, python-format
+msgid ""
+"This target is part of the %(role)s role target of %(total)s. After deleting"
+" it, the role's targets will add up to %(after)s."
+msgstr ""
+"هذا الهدف جزء من هدف الدور %(role)s البالغ %(total)s. بعد حذفه، سيصبح مجموع "
+"أهداف الدور %(after)s."
 
 msgid "User"
 msgstr "المستخدم"
@@ -247,20 +341,20 @@ msgstr "الكمية المحققة الحالية"
 msgid "Current achieved quantity for this user"
 msgstr "الكمية المحققة الحالية لهذا المستخدم"
 
-msgid "Is Active"
-msgstr "نشط"
-
 msgid "Forecast Target User"
 msgstr "مستخدم هدف التوقع"
 
 msgid "Forecast Target Users"
 msgstr "مستخدمو هدف التوقع"
 
+msgid "Forecast (Historical)"
+msgstr "التوقعات (تاريخي)"
+
+msgid "Forecasts (Historical)"
+msgstr "التوقعات (تاريخي)"
+
 msgid "Chart Analysis"
 msgstr "تحليل المخطط"
-
-msgid "Close"
-msgstr "إغلاق"
 
 msgid "Values in number of deals."
 msgstr "القيم بعدد الصفقات."
@@ -277,6 +371,9 @@ msgstr "الاتجاه"
 msgid "Forecast Category"
 msgstr "فئة التوقعات"
 
+msgid "Target Coverage"
+msgstr "تغطية الهدف"
+
 msgid "Forecast (Target)"
 msgstr "التوقعات (الهدف)"
 
@@ -289,11 +386,23 @@ msgstr "المبلغ"
 msgid "No chart data available for this forecast."
 msgstr "لا توجد بيانات مخطط متاحة لهذه التوقعات."
 
+msgid "Up trend"
+msgstr "اتجاه تصاعدي"
+
+msgid "Down trend"
+msgstr "اتجاه تنازلي"
+
+msgid "My Team Forecast"
+msgstr "توقعات فريقي"
+
 msgid "My Forecast"
 msgstr "توقعي"
 
 msgid "All Users"
 msgstr "جميع المستخدمين"
+
+msgid "My Team"
+msgstr "فريقي"
 
 msgid "Showing all periods"
 msgstr "عرض جميع الفترات"
@@ -310,6 +419,9 @@ msgstr "فترة الانتهاء"
 msgid "Apply"
 msgstr "تطبيق"
 
+msgid "Close"
+msgstr "إغلاق"
+
 msgid "deals"
 msgstr "الصفقات"
 
@@ -325,38 +437,82 @@ msgstr "إجمالي الكمية:"
 msgid "Total Amount:"
 msgstr "إجمالي المبلغ:"
 
+msgid "Loading more users for"
+msgstr "جارٍ تحميل المزيد من المستخدمين لـ"
+
+msgid "No Role"
+msgstr "بدون دور"
+
+msgid ""
+"The targets of this role no longer add up to the role target that was set."
+msgstr "لم يعد مجموع أهداف هذا الدور مساوياً لهدف الدور الذي تم تحديده."
+
+#, python-format
+msgid "Role target %(total)s &middot; now %(now)s"
+msgstr "هدف الدور %(total)s &middot; الآن %(now)s"
+
+msgid "Show or hide the users in this role"
+msgstr "إظهار أو إخفاء المستخدمين في هذا الدور"
+
+#, python-format
+msgid "%(counter)s user"
+msgid_plural "%(counter)s users"
+msgstr[0] "لا مستخدمين"
+msgstr[1] "%(counter)s مستخدم"
+msgstr[2] "%(counter)s مستخدمان"
+msgstr[3] "%(counter)s مستخدمين"
+msgstr[4] "%(counter)s مستخدماً"
+msgstr[5] "%(counter)s مستخدم"
+
+#, python-format
+msgid "%(count)s in team"
+msgstr "%(count)s في الفريق"
+
+#, python-format
+msgid "Own target: %(own)s + Team below: %(below)s"
+msgstr "الهدف الخاص: %(own)s + الفريق الأدنى: %(below)s"
+
+msgid "No users to show for this role."
+msgstr "لا يوجد مستخدمون لعرضهم لهذا الدور."
+
+msgid "Loading More Users"
+msgstr "جارٍ تحميل المزيد من المستخدمين"
+
+msgid "Load More Users"
+msgstr "تحميل المزيد من المستخدمين"
+
+msgid "Over target"
+msgstr "فوق الهدف"
+
 msgid "Select User"
 msgstr "اختر المستخدم"
 
 msgid "This field is required."
 msgstr "هذا الحقل مطلوب."
 
-msgid "Select Period"
-msgstr "اختر الفترة"
-
-msgid "Select Forecast Type"
-msgstr "اختر نوع التوقع"
-
 msgid "Remove"
 msgstr "إزالة"
 
-msgid "Enter the target amount"
-msgstr "أدخل المبلغ المستهدف"
+msgid ""
+"User: set a target for one or more users. Role: enter one total and divide "
+"it among the users in that role. Role Hierarchy: divide the total across the"
+" role and every role under it."
+msgstr ""
+"مستخدم: حدد هدفاً لمستخدم واحد أو أكثر. دور: أدخل إجمالياً واحداً ووزّعه على"
+" المستخدمين في ذلك الدور. التسلسل الهرمي للأدوار: وزّع الإجمالي على الدور "
+"وكل دور أدنى منه."
+
+msgid "Set Target For"
+msgstr "تحديد الهدف لـ"
+
+msgid "Role Hierarchy"
+msgstr "التسلسل الهرمي للأدوار"
 
 msgid "Conditions"
 msgstr "الشروط"
 
-msgid "Save"
-msgstr "حفظ"
-
-msgid "Activate company"
-msgstr "تفعيل الشركة"
-
-msgid "Please create or activate your company."
-msgstr "يرجى إنشاء شركتك أو تفعيلها."
-
-msgid "Not found"
-msgstr "غير موجود"
+msgid "Add More"
+msgstr "إضافة المزيد"
 
 msgid "No Forecast Type set. Set it from settings."
 msgstr "لم يتم تعيين نوع التوقع. قم بتعيينه من الإعدادات."
@@ -364,11 +520,222 @@ msgstr "لم يتم تعيين نوع التوقع. قم بتعيينه من ا�
 msgid "Go To Forecast Type"
 msgstr "الذهاب إلى نوع التوقع"
 
+#, python-format
+msgid "Split among %(count)s users"
+msgstr "موزّع على %(count)s مستخدمين"
+
+msgid ""
+"The targets of this role total no longer add up to the role target that was "
+"set."
+msgstr ""
+"لم يعد مجموع أهداف إجمالي هذا الدور مساوياً لهدف الدور الذي تم تحديده."
+
+#, python-format
+msgid "Now adds up to %(now)s"
+msgstr "المجموع الآن %(now)s"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "users"
+msgstr "المستخدمون"
+
+msgid "Edit Role Target"
+msgstr "تعديل هدف الدور"
+
+msgid "No users to show for this role total."
+msgstr "لا يوجد مستخدمون لعرضهم لإجمالي هذا الدور."
+
+msgid "Loading more users..."
+msgstr "جارٍ تحميل المزيد من المستخدمين..."
+
+msgid "Role Targets"
+msgstr "أهداف الأدوار"
+
+msgid "One row per role total. Open a row to see its users."
+msgstr "صف واحد لكل إجمالي دور. افتح صفاً لرؤية مستخدميه."
+
+msgid "Role Target"
+msgstr "هدف الدور"
+
+msgid "Adds Up To"
+msgstr "المجموع"
+
+msgid "Users"
+msgstr "المستخدمون"
+
+msgid "Set On"
+msgstr "تاريخ التحديد"
+
+msgid "Show or hide the users of this role target"
+msgstr "إظهار أو إخفاء مستخدمي هدف هذا الدور"
+
+msgid "Includes roles below"
+msgstr "يشمل الأدوار الأدنى"
+
+msgid "Does not match"
+msgstr "لا يطابق"
+
+msgid "Matches"
+msgstr "يطابق"
+
+msgid "your users only"
+msgstr "مستخدموك فقط"
+
+msgid "visible"
+msgstr "مرئي"
+
+msgid "Individual Targets"
+msgstr "الأهداف الفردية"
+
+#, python-format
+msgid "%(role)s Role Target"
+msgstr "هدف الدور %(role)s"
+
+#, python-format
+msgid ""
+"Only the %(count)s users in this role are changed, each by the same "
+"proportion, so they add up to the new figure. They now add up to "
+"%(current)s. The role target above it follows if it matched before."
+msgstr ""
+"يتم تغيير المستخدمين الـ %(count)s في هذا الدور فقط، كلٌّ بنفس النسبة، بحيث "
+"يصبح مجموعهم مساوياً للرقم الجديد. مجموعهم الآن %(current)s. يتبع هدف الدور "
+"الأعلى منه إذا كان مطابقاً من قبل."
+
+#, python-format
+msgid ""
+"Every one of the %(count)s users' targets is changed by the same proportion,"
+" so they add up to the new role target. They now add up to %(current)s."
+msgstr ""
+"يتم تغيير أهداف جميع المستخدمين الـ %(count)s بنفس النسبة، بحيث يصبح مجموعها"
+" مساوياً لهدف الدور الجديد. مجموعها الآن %(current)s."
+
+msgid "Save"
+msgstr "حفظ"
+
+#, python-format
+msgid ""
+"Part of the %(role)s role target of <b>%(total)s</b>. The other targets add "
+"up to <b>%(others)s</b>."
+msgstr ""
+"جزء من هدف الدور %(role)s البالغ <b>%(total)s</b>. مجموع الأهداف الأخرى "
+"<b>%(others)s</b>."
+
+msgid "The role's targets will still add up to the role target."
+msgstr "سيظل مجموع أهداف الدور مساوياً لهدف الدور."
+
+msgid "The role target will change to"
+msgstr "سيتغير هدف الدور إلى"
+
+msgid "The role's targets will add up to"
+msgstr "سيصبح مجموع أهداف الدور"
+
+msgid "from the role target"
+msgstr "من هدف الدور"
+
+msgid "Select Period"
+msgstr "اختر الفترة"
+
+msgid "Select Forecast Type"
+msgstr "اختر نوع التوقع"
+
+msgid ""
+"The target is divided equally among the users of the lowest roles to start. "
+"A role above them shows the roles below it plus its own share, which starts "
+"at 0. Change a role's figure, or open it and change a user, to give it a "
+"share of its own."
+msgstr ""
+"يُقسَّم الهدف بالتساوي بين مستخدمي الأدوار الأدنى في البداية. يعرض الدور "
+"الأعلى منها الأدوار الأدنى منه بالإضافة إلى حصته الخاصة، التي تبدأ من 0. "
+"غيّر رقم دور ما، أو افتحه وغيّر مستخدماً، لمنحه حصة خاصة به."
+
+msgid ""
+"Each share is saved as a normal target for that user. The shares must add up"
+" to the role target."
+msgstr ""
+"تُحفظ كل حصة كهدف عادي لذلك المستخدم. يجب أن يكون مجموع الحصص مساوياً لهدف "
+"الدور."
+
+msgid "Split By Role"
+msgstr "تقسيم حسب الدور"
+
+msgid "Split By User"
+msgstr "تقسيم حسب المستخدم"
+
+msgid "Fully Split"
+msgstr "موزّع بالكامل"
+
+msgid "Reset Split"
+msgstr "إعادة تعيين التقسيم"
+
+msgid "Split Equally"
+msgstr "تقسيم بالتساوي"
+
+msgid "Share"
+msgstr "الحصة"
+
+msgid "Per User"
+msgstr "لكل مستخدم"
+
+msgid ""
+"The roles below plus the own share of this role. Change it to give this role"
+" a share of its own."
+msgstr ""
+"الأدوار الأدنى بالإضافة إلى الحصة الخاصة بهذا الدور. غيّرها لمنح هذا الدور "
+"حصة خاصة به."
+
+msgid "Share for role"
+msgstr "حصة الدور"
+
+msgid "Share for"
+msgstr "حصة"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "No users in this role or the roles below it are available to you."
+msgstr "لا يوجد مستخدمون في هذا الدور أو الأدوار الأدنى منه متاحون لك."
+
+msgid "No users in this role are available to you."
+msgstr "لا يوجد مستخدمون في هذا الدور متاحون لك."
+
+msgid "Select a role to split the target among its users."
+msgstr "اختر دوراً لتقسيم الهدف بين مستخدميه."
+
+msgid "Own target"
+msgstr "الهدف الخاص"
+
+msgid "Team below"
+msgstr "الفريق الأدنى"
+
+msgid "Remaining"
+msgstr "المتبقي"
+
+msgid "Over By"
+msgstr "الزيادة بمقدار"
+
+msgid ""
+"Divided equally among the users in this role. You can change each share "
+"below."
+msgstr "موزّع بالتساوي بين المستخدمين في هذا الدور. يمكنك تغيير كل حصة أدناه."
+
+msgid "Enter total for the role"
+msgstr "أدخل الإجمالي للدور"
+
 msgid "Forecast Type:"
 msgstr "نوع التوقع:"
 
+msgid "Expand All"
+msgstr "توسيع الكل"
+
+msgid "Collapse All"
+msgstr "طي الكل"
+
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
+
+msgid "Role / User"
+msgstr "الدور / المستخدم"
 
 msgid "Achievement"
 msgstr "الإنجاز"
@@ -388,20 +755,8 @@ msgstr "أفضل حالة"
 msgid "Open Pipeline"
 msgstr "خط الأنابيب المفتوح"
 
-msgid "Total"
-msgstr "الإجمالي"
-
 msgid "Periods"
 msgstr "الفترات"
-
-msgid "Up trend"
-msgstr "اتجاه تصاعدي"
-
-msgid "Down trend"
-msgstr "اتجاه تنازلي"
-
-msgid "Loading more users for"
-msgstr "جارٍ تحميل المزيد من المستخدمين لـ"
 
 msgid "No forecast data available for this period"
 msgstr "لا توجد بيانات توقع متاحة لهذه الفترة"
@@ -411,6 +766,97 @@ msgstr "تم رفض الإذن"
 
 msgid "You do not have permission to view this page."
 msgstr "ليس لديك إذن لعرض هذه الصفحة."
+
+msgid "Understanding the Forecast"
+msgstr "فهم التوقعات"
+
+msgid ""
+"Compare your target with what you have won and what you expect to win, "
+"period by period."
+msgstr "قارن هدفك بما ربحته وما تتوقع ربحه، فترة بفترة."
+
+msgid "See how much you expect to sell, compared with your target."
+msgstr "اطلع على حجم ما تتوقع بيعه مقارنة بهدفك."
+
+msgid ""
+"Each tab counts your deals in a different way: by amount, by expected "
+"revenue or by number of deals."
+msgstr ""
+"تحسب كل علامة تبويب صفقاتك بطريقة مختلفة: حسب المبلغ أو الإيرادات المتوقعة "
+"أو عدد الصفقات."
+
+msgid "Whose Forecast"
+msgstr "توقعات من"
+
+msgid "Pick All Users, your own forecast or a team member's."
+msgstr "اختر جميع المستخدمين، أو توقعاتك الخاصة، أو توقعات أحد أعضاء الفريق."
+
+msgid "Choose the first and last period, then click Apply."
+msgstr "اختر الفترة الأولى والأخيرة، ثم انقر على تطبيق."
+
+msgid ""
+"The Chart Analysis button opens these charts: your target against what you "
+"achieved, how both move over time, and how your deals split into Closed, "
+"Commit, Best Case and Pipeline."
+msgstr ""
+"يفتح زر تحليل المخطط هذه المخططات: هدفك مقابل ما حققته، وكيف يتغير كلاهما "
+"بمرور الوقت، وكيف تتوزع صفقاتك بين مغلقة وملتزم بها وأفضل سيناريو وخط "
+"المبيعات."
+
+msgid "The goal for each period."
+msgstr "الهدف لكل فترة."
+
+msgid "How much of the target you have reached."
+msgstr "مقدار ما حققته من الهدف."
+
+msgid "How much is still missing to reach the target."
+msgstr "المقدار المتبقي للوصول إلى الهدف."
+
+msgid "Deals you have already won."
+msgstr "الصفقات التي ربحتها بالفعل."
+
+msgid "Deals that are very likely to close."
+msgstr "الصفقات التي يُرجَّح جدًا إغلاقها."
+
+msgid "Deals with a fair chance of closing."
+msgstr "الصفقات التي لديها فرصة معقولة للإغلاق."
+
+msgid "Early deals that are still far from closing."
+msgstr "صفقات مبكرة لا تزال بعيدة عن الإغلاق."
+
+msgid "Open a Period"
+msgstr "فتح فترة"
+
+msgid "Click a period to see each team member's numbers."
+msgstr "انقر على فترة لعرض أرقام كل عضو في الفريق."
+
+msgid "Trend Arrow"
+msgstr "سهم الاتجاه"
+
+msgid ""
+"An arrow shows if the number went up or down since the last period. Hover "
+"over it to see by how much."
+msgstr ""
+"يوضح السهم ما إذا كان الرقم قد ارتفع أو انخفض منذ الفترة السابقة. مرر المؤشر"
+" فوقه لمعرفة مقدار التغير."
+
+msgid "See the Deals"
+msgstr "عرض الصفقات"
+
+msgid "Click an amount to list the deals behind it."
+msgstr "انقر على مبلغ لعرض الصفقات الداعمة له."
+
+msgid "Deals by Category"
+msgstr "الصفقات حسب الفئة"
+
+msgid "Switch between Closed, Committed, Best Case and Open Pipeline."
+msgstr "بدّل بين المغلقة والملتزم بها وأفضل سيناريو وخط المبيعات المفتوح."
+
+msgid "The Deals"
+msgstr "الصفقات"
+
+msgid "Each deal with its amount, close date and stage."
+msgstr "كل صفقة مع مبلغها وتاريخ إغلاقها ومرحلتها."
 
 #, python-format
 msgid "Period %(num)s"
@@ -430,7 +876,50 @@ msgid "Invalid value for: %(params)s."
 msgstr "قيمة غير صالحة لـ: %(params)s."
 
 msgid "Set sales targets for your team's forecasts."
-msgstr ""
+msgstr "حدد أهداف المبيعات لتوقعات فريقك."
+
+msgid "Select a role you can set targets for."
+msgstr "اختر دورًا يمكنك تحديد الأهداف له."
+
+msgid "Period is required."
+msgstr "الفترة مطلوبة."
+
+msgid "Forecast type is required."
+msgstr "نوع التوقع مطلوب."
+
+msgid "Enter the role target."
+msgstr "أدخل هدف الدور."
+
+msgid "Shares must add up to the role target."
+msgstr "يجب أن يكون مجموع الحصص مساويًا لهدف الدور."
+
+#, python-format
+msgid "Forecast target already exists for user '%(user)s'."
+msgstr "هدف التوقع موجود بالفعل للمستخدم '%(user)s'."
+
+#, python-format
+msgid "Role target divided among %(count)s users."
+msgstr "تم تقسيم هدف الدور على %(count)s من المستخدمين."
+
+msgid "You can only set targets for users below you in the hierarchy."
+msgstr "يمكنك تحديد الأهداف فقط للمستخدمين الأدنى منك في التسلسل الهرمي."
+
+#, python-format
+msgid "Target amount is required for row %(row)s."
+msgstr "مبلغ الهدف مطلوب للصف %(row)s."
+
+#, python-format
+msgid "Duplicate entry found for user '%(user)s'."
+msgstr "تم العثور على إدخال مكرر للمستخدم '%(user)s'."
+
+msgid "Duplicate entry found."
+msgstr "تم العثور على إدخال مكرر."
+
+msgid "Forecast target already exists."
+msgstr "هدف التوقع موجود بالفعل."
+
+msgid "Enter the target amount"
+msgstr "أدخل المبلغ المستهدف"
 
 msgid "Enter the quantity"
 msgstr "أدخل الكمية"
@@ -438,14 +927,34 @@ msgstr "أدخل الكمية"
 msgid "Enter the revenue amount"
 msgstr "أدخل مبلغ الإيرادات"
 
-msgid "Update Target"
-msgstr "تحديث الهدف"
+#, python-format
+msgid "The %(role)s role target is now %(total)s."
+msgstr "أصبح هدف الدور %(role)s الآن %(total)s."
+
+#, python-format
+msgid ""
+"This target is part of the %(role)s role target of %(total)s. The targets of"
+" that role now add up to %(current)s."
+msgstr ""
+"هذا الهدف جزء من هدف الدور %(role)s البالغ %(total)s. مجموع أهداف هذا الدور "
+"الآن %(current)s."
+
+#, python-format
+msgid ""
+"The %(role)s role target is %(total)s, but its targets now add up to "
+"%(current)s."
+msgstr "هدف الدور %(role)s هو %(total)s، لكن مجموع أهدافه الآن %(current)s."
+
+msgid "Enter a role target greater than zero."
+msgstr "أدخل هدف دور أكبر من صفر."
+
+#, python-format
+msgid "%(role)s role target changed to %(total)s for %(count)s users."
+msgstr ""
+"تم تغيير هدف الدور %(role)s إلى %(total)s لعدد %(count)s من المستخدمين."
 
 msgid "Define the categories used to group your sales forecasts."
-msgstr ""
+msgstr "عرّف الفئات المستخدمة لتجميع توقعات مبيعاتك."
 
 msgid "Filter Opportunities"
 msgstr "تصفية الفرص"
-
-#~ msgid "Select Fiscal Year"
-#~ msgstr "اختر السنة المالية"

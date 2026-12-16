@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,16 +14,110 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Module for managing cadence workflows and runtime activity sequences."
 msgstr "وحدة لإدارة سير عمل الإيقاع وتسلسلات النشاط في وقت التشغيل."
 
 msgid ""
+"Cadence enrolment and the Cadences tab follow the record's access like its "
+"other tabs, without cadence permissions, and enrolment is blocked on locked "
+"records. Follow-ups follow the cadence permissions. The cadence report "
+"counts only the activities and mails a user may see and no longer needs the "
+"activity permission. The follow-up fields a type needs are required, with "
+"one standard error per field."
+msgstr ""
+"يتبع تسجيل الإيقاع وتبويب الإيقاعات صلاحيات السجل مثل تبويباته الأخرى، دون "
+"صلاحيات الإيقاع، ويُمنع التسجيل على السجلات المقفلة. تتبع المتابعات صلاحيات "
+"الإيقاع. يحتسب تقرير الإيقاع الأنشطة والرسائل التي يحق للمستخدم رؤيتها فقط "
+"ولم يعد يتطلب صلاحية النشاط. حقول المتابعة التي يحتاجها النوع مطلوبة، مع خطأ"
+" قياسي واحد لكل حقل."
+
+msgid ""
+"Add spacing between the Edit and View Reports buttons on the cadence detail "
+"board."
+msgstr "إضافة مسافة بين زري تعديل وعرض التقارير في لوحة تفاصيل الإيقاع."
+
+msgid ""
+"Assign task and call follow-ups to the record owner. Stop an automatic run "
+"when the record no longer meets the cadence conditions, and cancel what is "
+"still pending. List search covers cadence fields."
+msgstr ""
+"إسناد مهام ومكالمات المتابعة إلى مالك السجل. إيقاف التشغيل التلقائي عندما لا"
+" يستوفي السجل شروط الإيقاع، وإلغاء ما لا يزال معلقاً. يشمل بحث القائمة حقول "
+"الإيقاع."
+
+msgid ""
+"Honor the Do This delay (minutes, hours, days, months) of a follow-up. "
+"Delayed follow-ups are scheduled and created by a Celery beat task, and the "
+"enrollment stays ongoing while one is pending. A follow-up can also send "
+"through a registered delivery channel, such as a notification, besides a "
+"task, a call or an email. The add button reads Add Follow Up."
+msgstr ""
+"احترام تأخير افعل هذا (دقائق، ساعات، أيام، أشهر) للمتابعة. تُجدول المتابعات "
+"المتأخرة وتُنشأ بواسطة مهمة Celery beat، ويبقى التسجيل جارياً بينما تكون "
+"إحداها معلقة. يمكن للمتابعة أيضاً الإرسال عبر قناة تسليم مسجلة، مثل الإشعار،"
+" إضافة إلى المهمة أو المكالمة أو البريد. يظهر على زر الإضافة إضافة متابعة."
+
+msgid ""
+"Add cadence enrollments, so a record can be enrolled and un-enrolled by hand"
+" from its Cadence tab, and each run keeps its own activities. Allow several "
+"first follow-ups, rework the add buttons and highlight the path on hover. "
+"The detail page uses the shared navbar, and the feature registers without "
+"auto-registering every model."
+msgstr ""
+"إضافة تسجيلات الإيقاع، بحيث يمكن تسجيل سجل وإلغاء تسجيله يدوياً من تبويب "
+"الإيقاع، ويحتفظ كل تشغيل بأنشطته الخاصة. السماح بعدة متابعات أولى، وإعادة "
+"تصميم أزرار الإضافة وتمييز المسار عند التمرير. تستخدم صفحة التفاصيل شريط "
+"التنقل المشترك، وتُسجَّل الميزة دون تسجيل كل نموذج تلقائياً."
+
+msgid ""
+"Require cadences.view_cadence on the cadence report and navbar. Show the 404"
+" page when the cadence in a report is missing."
+msgstr ""
+"اشتراط cadences.view_cadence على تقرير الإيقاع وشريط التنقل. عرض صفحة 404 "
+"عندما يكون الإيقاع في التقرير مفقوداً."
+
+msgid "Add settings nav description for Cadence."
+msgstr "إضافة وصف في تنقل الإعدادات للإيقاع."
+
+msgid ""
+"Replace runtime injection with a ViewExtension. Reuse prefetched cadence "
+"conditions on lead record tabs."
+msgstr ""
+"استبدال الحقن وقت التشغيل بـ ViewExtension. إعادة استخدام شروط الإيقاع "
+"المحمّلة مسبقاً في تبويبات سجل العميل المحتمل."
+
+msgid ""
+"Validate outgoing mail configuration before enabling cadence email features."
+msgstr "التحقق من تكوين البريد الصادر قبل تفعيل ميزات بريد الإيقاع."
+
+msgid ""
+"Use the shared is_active toggle column partial. Derive list column labels "
+"from model verbose_name; wrap remaining form strings with gettext."
+msgstr ""
+"استخدام الجزء المشترك لعمود تبديل is_active. اشتقاق تسميات أعمدة القائمة من "
+"verbose_name للنموذج؛ تغليف نصوص النماذج المتبقية بـ gettext."
+
+msgid ""
+"Decouple the Cadence tab from generics/CRM into a cadences extension. Apply "
+"runtime viewport fit on the cadence settings view."
+msgstr ""
+"فصل تبويب الإيقاع عن generics/CRM إلى امتداد cadences. تطبيق ملاءمة إطار "
+"العرض وقت التشغيل على عرض إعدادات الإيقاع."
+
+msgid ""
+"Stop rendering blank cards for branch parents without a continuation. Extend"
+" the New Lead Outreach demo cadence with a multi-stage follow-up flow."
+msgstr ""
+"إيقاف عرض بطاقات فارغة لآباء الفروع بدون استمرار. توسيع إيقاع عرض توضيحي "
+"التواصل مع عميل محتمل جديد بسير متابعة متعدد المراحل."
+
+msgid ""
 "Standardized exception chaining in cadence forms to preserve root-cause "
 "tracebacks."
 msgstr ""
+"توحيد تسلسل الاستثناءات في نماذج الإيقاع للحفاظ على تتبع السبب الجذري."
 
 msgid ""
 "Migrated signal and timezone imports to the horilla shims, standardized "
@@ -34,8 +128,9 @@ msgstr ""
 "وتوحيد مجموعات الاستيراد الداخلية، وإضافة توثيق للفئات والطرق لتوافق pylint."
 
 msgid ""
-"Cadence forms aligned with HorillaModelForm layout: field_order, Meta.fields "
-"= \"__all__\", Meta.exclude, and keep_on_form; save logic and HTMX unchanged."
+"Cadence forms aligned with HorillaModelForm layout: field_order, Meta.fields"
+" = \"__all__\", Meta.exclude, and keep_on_form; save logic and HTMX "
+"unchanged."
 msgstr ""
 "تم محاذاة نماذج الإيقاع مع تخطيط HorillaModelForm: field_order وMeta.fields "
 "وMeta.exclude وkeep_on_form؛ منطق الحفظ وسلوك HTMX دون تغيير."
@@ -58,11 +153,45 @@ msgstr ""
 msgid "Cadences"
 msgstr "الإيقاعات"
 
+msgid "Task"
+msgstr "مهمة"
+
+msgid "Call"
+msgstr "مكالمة"
+
+msgid "Email"
+msgstr "بريد إلكتروني"
+
 msgid "At least one condition is required."
 msgstr "يجب توفير شرط واحد على الأقل."
 
 msgid "Each condition row must include Field, Operator, and Value."
 msgstr "يجب أن تتضمن كل صف شرط: الحقل والمعامل والقيمة."
+
+msgid "Enter number of days"
+msgstr "أدخل عدد الأيام"
+
+msgid "Enter a number"
+msgstr "أدخل رقماً"
+
+msgid "Mail Template"
+msgstr "قالب البريد"
+
+msgid "Template"
+msgstr "القالب"
+
+msgid "The text of the message, rendered for the record."
+msgstr "نص الرسالة، مُصيَّر للسجل."
+
+msgid "Send to"
+msgstr "إرسال إلى"
+
+msgid "Who on the record receives this message."
+msgstr "من في السجل يستلم هذه الرسالة."
+
+#, python-format
+msgid "%(followup_type)s is not an available follow-up type."
+msgstr "%(followup_type)s ليس نوع متابعة متاحاً."
 
 msgid "Mail to"
 msgstr "إرسال البريد إلى"
@@ -76,6 +205,9 @@ msgid ""
 "Email follow-up is unavailable until an outgoing mail server is configured."
 msgstr "متابعة البريد الإلكتروني غير متاحة حتى يتم تكوين خادم بريد صادر."
 
+msgid "This field is required."
+msgstr "هذا الحقل مطلوب."
+
 msgid "Parent follow-up is required for this stage."
 msgstr "المتابعة الأصلية مطلوبة لهذه المرحلة."
 
@@ -84,6 +216,60 @@ msgstr "إيقاع غير صالح للفرع."
 
 msgid "Parent must belong to the previous follow-up stage."
 msgstr "يجب أن تنتمي المتابعة الأصلية إلى مرحلة المتابعة السابقة."
+
+msgid "When the previous Task is"
+msgstr "عندما تكون المهمة السابقة"
+
+msgid "When the previous Call is"
+msgstr "عندما تكون المكالمة السابقة"
+
+msgid "When the previous Email is"
+msgstr "عندما يكون البريد السابق"
+
+msgid "When the previous message is"
+msgstr "عندما تكون الرسالة السابقة"
+
+msgid "When the previous follow-up is"
+msgstr "عندما تكون المتابعة السابقة"
+
+msgid "Scheduled"
+msgstr "مجدول"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Overdue"
+msgstr "متأخر"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Sent"
+msgstr "تم الإرسال"
+
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+msgid "Not Started"
+msgstr "لم تبدأ"
+
+msgid ""
+"Select one or more cadences. Each starts from its first follow-up, even if "
+"the cadence conditions are not met."
+msgstr ""
+"اختر إيقاعاً واحداً أو أكثر. يبدأ كل منها من أول متابعة، حتى لو لم تُستوفَ "
+"شروط الإيقاع."
+
+msgid "Select cadences"
+msgstr "اختر الإيقاعات"
+
+#, python-format
+msgid ""
+"Could not start %(cadence)s: no follow-up could be created. Check that an "
+"outgoing mail server is set up for email follow-ups."
+msgstr ""
+"تعذر بدء %(cadence)s: لم يمكن إنشاء أي متابعة. تأكد من إعداد خادم بريد صادر "
+"لمتابعات البريد."
 
 msgid "Name"
 msgstr "الاسم"
@@ -127,18 +313,6 @@ msgstr "شرط الإيقاع"
 msgid "Cadence Conditions"
 msgstr "شروط الإيقاع"
 
-msgid "Task"
-msgstr "مهمة"
-
-msgid "Call"
-msgstr "مكالمة"
-
-msgid "Email"
-msgstr "بريد إلكتروني"
-
-msgid "Overdue"
-msgstr "متأخر"
-
 msgid "Immediately"
 msgstr "فوراً"
 
@@ -154,46 +328,64 @@ msgstr "يوم"
 msgid "Month"
 msgstr "شهر"
 
-msgid "Follow up"
+msgid "Follow Up"
 msgstr "متابعة"
 
 msgid "Stage number (1 = first follow-up)."
 msgstr "رقم المرحلة (1 = أول متابعة)."
 
-msgid "Follow up Type"
+msgid "Follow Up Type"
 msgstr "نوع المتابعة"
 
-msgid "Branched from"
+msgid "Branched From"
 msgstr "متفرع من"
 
-#, fuzzy
-#| msgid ""
-#| "Set when this step was created from a specific parent card's + (next "
-#| "stage)."
 msgid ""
 "Set when this step was created from a specific parent card’s + (next stage)."
-msgstr "يُعيَّن عند إنشاء هذه الخطوة من بطاقة أصل محددة + (المرحلة التالية)."
+msgstr "يُعيَّن عند إنشاء هذه الخطوة من + (المرحلة التالية) لبطاقة أصل محددة."
 
 msgid "Do This"
 msgstr "افعل هذا"
 
-msgid "Do This Value"
-msgstr "قيمة افعل هذا"
+msgid ""
+"When to create this follow-up once it is triggered: immediately, or after a "
+"delay of minutes, hours, days or months."
+msgstr ""
+"موعد إنشاء هذه المتابعة بعد تشغيلها: فوراً، أو بعد تأخير بالدقائق أو الساعات"
+" أو الأيام أو الأشهر."
 
-msgid "Required for minute/hour/day/month."
-msgstr "مطلوب للدقيقة/الساعة/اليوم/الشهر."
+msgid "Wait for"
+msgstr "انتظر"
+
+msgid ""
+"Number of minutes, hours, days or months (the unit chosen in Do This) to "
+"wait before this follow-up is created."
+msgstr ""
+"عدد الدقائق أو الساعات أو الأيام أو الأشهر (الوحدة المحددة في \"افعل هذا\") "
+"للانتظار قبل إنشاء هذه المتابعة."
 
 msgid "After Previous Status Is"
 msgstr "بعد أن تكون الحالة السابقة"
 
-msgid "Required from follow up 2 onwards."
-msgstr "مطلوب من المتابعة 2 فما فوق."
+msgid ""
+"Create this follow-up when the previous follow-up reaches this status. "
+"Several follow-ups can use the same status; they are all created together."
+msgstr ""
+"أنشئ هذه المتابعة عندما تصل المتابعة السابقة إلى هذه الحالة. يمكن لعدة "
+"متابعات استخدام الحالة نفسها، ويتم إنشاؤها جميعًا معًا."
 
 msgid "Subject"
 msgstr "الموضوع"
 
-msgid "Trigger Date + Days"
-msgstr "تاريخ التشغيل + أيام"
+msgid "Due Date (days after trigger)"
+msgstr "تاريخ الاستحقاق (بعد عدد من الأيام من التشغيل)"
+
+msgid ""
+"Due date of the task, counted in days from the moment this follow-up is "
+"triggered. 0 = due the same day, 1 = due the next day."
+msgstr ""
+"تاريخ استحقاق المهمة، محسوبًا بالأيام منذ لحظة تشغيل هذه المتابعة. 0 = "
+"مستحقة في اليوم نفسه، 1 = مستحقة في اليوم التالي."
 
 msgid "Status"
 msgstr "الحالة"
@@ -204,35 +396,69 @@ msgstr "الأولوية"
 msgid "Task Owner"
 msgstr "مالك المهمة"
 
+msgid "Assign Task to Record Owner"
+msgstr "تعيين المهمة لمالك السجل"
+
+msgid ""
+"Give the task to the owner of the enrolled record. Task Owner is used when "
+"the record has no owner, then the creator of the cadence."
+msgstr ""
+"إسناد المهمة إلى مالك السجل المسجّل. يُستخدم مالك المهمة عندما لا يكون للسجل"
+" مالك، ثم منشئ الكادنس."
+
 msgid "Call Type"
 msgstr "نوع المكالمة"
 
 msgid "Call Status"
 msgstr "حالة المكالمة"
 
-msgid "Call Start + Days"
-msgstr "بدء المكالمة + أيام"
+msgid "Call Date (days after trigger)"
+msgstr "تاريخ المكالمة (بعد عدد من الأيام من التشغيل)"
+
+msgid ""
+"Start date of the call, counted in days from the moment this follow-up is "
+"triggered. 0 = same day, 1 = next day."
+msgstr ""
+"تاريخ بدء المكالمة، محسوبًا بالأيام منذ لحظة تشغيل هذه المتابعة. 0 = في "
+"اليوم نفسه، 1 = في اليوم التالي."
 
 msgid "Call Owner"
 msgstr "مالك المكالمة"
 
+msgid "Assign Call to Record Owner"
+msgstr "تعيين المكالمة لمالك السجل"
+
+msgid ""
+"Give the call to the owner of the enrolled record. Call Owner is used when "
+"the record has no owner, then the creator of the cadence."
+msgstr ""
+"إسناد المكالمة إلى مالك السجل المسجّل. يُستخدم مالك المكالمة عندما لا يكون "
+"للسجل مالك، ثم منشئ الكادنس."
+
 msgid "Purpose"
 msgstr "الغرض"
+
+msgid "Mail To"
+msgstr "إرسال البريد إلى"
 
 msgid "Recipients for this step. Choose user/email fields from the record"
 msgstr "المستلمون لهذه الخطوة. اختر حقول المستخدم/البريد الإلكتروني من السجل."
 
-msgid "Mail Template"
-msgstr "قالب البريد"
+msgid "Channel Settings"
+msgstr "إعدادات القناة"
 
-msgid "Cadence Follow up"
-msgstr "متابعة الإيقاع"
+msgid ""
+"A delivery channel follow-up: {template_id, to}. template_id is a "
+"notification template, or a mail template for a channel that sends mail."
+msgstr ""
+"متابعة عبر قناة تسليم: {template_id, to}. template_id هو قالب إشعار، أو قالب"
+" بريد للقناة التي ترسل البريد."
 
-msgid "Cadence Follow ups"
-msgstr "متابعات الإيقاع"
+msgid "Cadence Follow Up"
+msgstr "متابعة الكادنس"
 
-msgid "Follow up 1 can only contain one item."
-msgstr "المتابعة 1 يمكن أن تحتوي على عنصر واحد فقط."
+msgid "Cadence Follow Ups"
+msgstr "متابعات الكادنس"
 
 msgid "Select status condition from previous follow-up."
 msgstr "اختر شرط الحالة من المتابعة السابقة."
@@ -240,29 +466,145 @@ msgstr "اختر شرط الحالة من المتابعة السابقة."
 msgid "Cannot add this follow-up before creating previous follow-up bucket."
 msgstr "لا يمكن إضافة هذه المتابعة قبل إنشاء مجموعة المتابعة السابقة."
 
-msgid "Enter value for selected Do This unit."
-msgstr "أدخل القيمة لوحدة افعل هذا المحددة."
-
-msgid "This field is required for selected follow-up type."
-msgstr "هذا الحقل مطلوب لنوع المتابعة المحدد."
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before adding an email follow-up."
+msgstr ""
+"لم يتم إعداد أي تهيئة للبريد الصادر. يرجى تهيئة خادم بريد قبل إضافة متابعة "
+"بالبريد الإلكتروني."
 
 msgid "Invalid follow-up type."
 msgstr "نوع متابعة غير صالح."
 
-msgid "Back"
-msgstr "رجوع"
+msgid "Ongoing"
+msgstr "قيد التنفيذ"
 
-msgid "Edit"
-msgstr "تعديل"
+msgid "Un-enrolled"
+msgstr "ملغى التسجيل"
 
-msgid "View Reports"
-msgstr "عرض التقارير"
+msgid "Failed"
+msgstr "فاشل"
+
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Related Content Type"
+msgstr "نوع المحتوى ذو الصلة"
+
+msgid "Related To"
+msgstr "مرتبط بـ"
+
+msgid "Cadence Status"
+msgstr "حالة الكادنس"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Run"
+msgstr "التشغيل"
+
+msgid "1 for the first enrollment, increases each time it is enrolled again."
+msgstr "1 للتسجيل الأول، ويزداد في كل مرة يُسجَّل فيها مرة أخرى."
+
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "When the enrollment completed, failed or was un-enrolled."
+msgstr "عند اكتمال التسجيل أو فشله أو إلغاء تسجيله."
+
+msgid "Un-enrolled By"
+msgstr "ألغى التسجيل"
+
+msgid "Cadence Enrollment"
+msgstr "تسجيل الكادنس"
+
+msgid "Cadence Enrollments"
+msgstr "تسجيلات الكادنس"
+
+msgid "Stopped"
+msgstr "متوقف"
+
+msgid "Enrolled"
+msgstr "مسجَّل"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Enrollment"
+msgstr "التسجيل"
+
+msgid "Scheduled At"
+msgstr "مجدول في"
+
+msgid "Executed At"
+msgstr "نُفّذ في"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Cadence Scheduled Follow Up"
+msgstr "متابعة الكادنس المجدولة"
+
+msgid "Cadence Scheduled Follow Ups"
+msgstr "متابعات الكادنس المجدولة"
+
+msgid "The cadence is inactive."
+msgstr "الكادنس غير نشط."
+
+msgid "The record no longer meets the cadence conditions."
+msgstr "السجل لم يعد يستوفي شروط الكادنس."
+
+msgid "The follow-up's template was not found."
+msgstr "لم يتم العثور على قالب المتابعة."
+
+msgid "No recipient could be resolved."
+msgstr "تعذر تحديد أي مستلم."
+
+#, python-format
+msgid ""
+"The follow-up type %(followup_type)s is not a built-in or a registered "
+"delivery channel."
+msgstr ""
+"نوع المتابعة %(followup_type)s ليس نوعًا مدمجًا ولا قناة تسليم مسجّلة."
+
+msgid "Nothing could be created."
+msgstr "تعذر إنشاء أي شيء."
+
+msgid "This cadence is not active."
+msgstr "هذا الكادنس غير نشط."
+
+msgid "This cadence belongs to a different module."
+msgstr "هذا الكادنس ينتمي إلى وحدة مختلفة."
+
+msgid "No follow-ups are configured in this cadence."
+msgstr "لم يتم تهيئة أي متابعات في هذا الكادنس."
+
+msgid "This record is already enrolled in this cadence."
+msgstr "هذا السجل مسجَّل بالفعل في هذا الكادنس."
+
+msgid "Records enrolled automatically cannot be un-enrolled."
+msgstr "لا يمكن إلغاء تسجيل السجلات المسجَّلة تلقائيًا."
+
+msgid "Only a running enrollment can be un-enrolled."
+msgstr "يمكن إلغاء تسجيل التسجيل الجاري فقط."
+
+msgid "Follow up"
+msgstr "متابعة"
 
 msgid "Actions"
 msgstr "الإجراءات"
 
 msgid "Menu"
 msgstr "القائمة"
+
+msgid "Edit"
+msgstr "تعديل"
 
 msgid "Delete"
 msgstr "حذف"
@@ -288,8 +630,8 @@ msgstr "قالب البريد"
 msgid "Add follow-up in next stage"
 msgstr "إضافة متابعة في المرحلة التالية"
 
-msgid "Add follow-up in this stage"
-msgstr "إضافة متابعة في هذه المرحلة"
+msgid "Add another follow-up here"
+msgstr "أضف متابعة أخرى هنا"
 
 msgid "Add another follow-up in this stage"
 msgstr "إضافة متابعة أخرى في هذه المرحلة"
@@ -301,23 +643,8 @@ msgstr "ابدأ بإضافة متابعة بريد إلكتروني أو مهم
 msgid "Add Follow Ups"
 msgstr "إضافة متابعات"
 
-msgid "Add Follow-up"
+msgid "Add Follow Up"
 msgstr "إضافة متابعة"
-
-msgid "Cadence Name"
-msgstr "اسم الإيقاع"
-
-msgid "Start Date"
-msgstr "تاريخ البدء"
-
-msgid "Last Follow-up Response"
-msgstr "آخر استجابة متابعة"
-
-msgid "Next Follow-up"
-msgstr "المتابعة التالية"
-
-msgid "No active cadences match this record right now."
-msgstr "لا توجد إيقاعات نشطة تطابق هذا السجل الآن."
 
 msgid "Total Triggered Calls"
 msgstr "إجمالي المكالمات المُشغَّلة"
@@ -346,6 +673,9 @@ msgstr "الرسائل المفتوحة"
 msgid "Failed Mails"
 msgstr "الرسائل الفاشلة"
 
+msgid "Back"
+msgstr "رجوع"
+
 msgid "Report"
 msgstr "تقرير"
 
@@ -364,35 +694,30 @@ msgstr "المهام قيد الانتظار"
 msgid "Unresolved"
 msgstr "غير محلول"
 
+msgid "Un-enroll this record? Its open follow-ups will be cancelled."
+msgstr "إلغاء تسجيل هذا السجل؟ سيتم إلغاء متابعاته المفتوحة."
+
+msgid "Un-enroll"
+msgstr "إلغاء التسجيل"
+
 msgid "Mail Configuration Required"
 msgstr "تكوين البريد مطلوب"
-
-msgid "Close"
-msgstr "إغلاق"
 
 msgid "Cannot add Email Follow-up"
 msgstr "لا يمكن إضافة متابعة بريد إلكتروني"
 
 msgid "Configure outgoing mail to use Email follow-ups in cadence."
-msgstr "قم بتكوين البريد الصادر لاستخدام متابعات البريد الإلكتروني في الإيقاع."
+msgstr ""
+"قم بتكوين البريد الصادر لاستخدام متابعات البريد الإلكتروني في الإيقاع."
 
 msgid "Configure"
 msgstr "تكوين"
 
+msgid "No follow-ups have been triggered yet."
+msgstr "لم يتم تشغيل أي متابعات بعد."
+
 msgid "Follow-Up"
 msgstr "متابعة"
-
-msgid "Completed"
-msgstr "مكتمل"
-
-msgid "Pending"
-msgstr "قيد الانتظار"
-
-msgid "Scheduled"
-msgstr "مجدول"
-
-msgid "Cancelled"
-msgstr "ملغى"
 
 msgid "Email Template"
 msgstr "قالب البريد الإلكتروني"
@@ -406,16 +731,34 @@ msgstr "مرتد"
 msgid "Opened"
 msgstr "مفتوح"
 
-msgid "Failed"
-msgstr "فاشل"
+msgid "Automate sequences of follow-ups for your records."
+msgstr "أتمتة تسلسلات المتابعات لسجلاتك."
 
 msgid "New"
 msgstr "جديد"
 
-#, fuzzy
-#| msgid "Cadence Conditions"
-msgid "Conditions"
-msgstr "شروط الإيقاع"
+msgid "View Reports"
+msgstr "عرض التقارير"
+
+msgid "Invalid model for cadence."
+msgstr "نموذج غير صالح للكادنس."
+
+msgid "Cadences are not enabled for this model."
+msgstr "الكادنس غير مفعّل لهذا النموذج."
+
+msgid "You don't have permission to change this record."
+msgstr "ليس لديك صلاحية لتعديل هذا السجل."
+
+msgid "Enroll Cadence"
+msgstr "تسجيل في كادنس"
+
+#, python-format
+msgid "Enrolled in %(cadences)s."
+msgstr "تم التسجيل في %(cadences)s."
+
+#, python-format
+msgid "Un-enrolled from %(cadence)s."
+msgstr "تم إلغاء التسجيل من %(cadence)s."
 
 msgid "Follow-up removed."
 msgstr "تمت إزالة المتابعة."
@@ -423,9 +766,6 @@ msgstr "تمت إزالة المتابعة."
 msgid ""
 "Remove or reassign follow-ups in later stages before deleting this step."
 msgstr "أزل أو أعد تعيين المتابعات في المراحل اللاحقة قبل حذف هذه الخطوة."
-
-msgid "Next Follow-up Response"
-msgstr "استجابة المتابعة التالية"
 
 msgid "Invalid model for cadence tab."
 msgstr "نموذج غير صالح لتبويب الإيقاع."
@@ -435,3 +775,34 @@ msgstr "الكائن غير موجود."
 
 msgid "You don't have permission to view this item."
 msgstr "ليس لديك صلاحية لعرض هذا العنصر."
+
+#, python-format
+msgid "View and manage the cadences this %(name)s is enrolled in."
+msgstr "عرض وإدارة الكادنسات المسجَّل فيها %(name)s."
+
+msgid "Enroll"
+msgstr "تسجيل"
+
+msgid "List Fields"
+msgstr "حقول القائمة"
+
+msgid "Cadence Name"
+msgstr "اسم الإيقاع"
+
+msgid "Completed Date"
+msgstr "تاريخ الإكمال"
+
+msgid "Enrolled By"
+msgstr "سجّله"
+
+msgid "Un-enrolled Date"
+msgstr "تاريخ إلغاء التسجيل"
+
+msgid "Member Status"
+msgstr "حالة العضو"
+
+msgid "Last Follow-up"
+msgstr "آخر متابعة"
+
+msgid "This record is not enrolled in any cadence yet."
+msgstr "هذا السجل غير مسجَّل في أي كادنس بعد."

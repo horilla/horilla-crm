@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,15 +16,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Contacts"
 msgstr "جهات الاتصال"
 
 msgid ""
 "Invalid parent contact. This relationship would create a circular hierarchy."
-msgstr ""
+msgstr "جهة اتصال رئيسية غير صالحة. ستنشئ هذه العلاقة تسلسلاً هرمياً دائرياً."
 
 msgid "Select Contact"
 msgstr "اختر جهة الاتصال"
@@ -56,6 +55,9 @@ msgstr "إحالة شريك"
 msgid "Purchased List"
 msgstr "قائمة المشتريات"
 
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
 msgid "Other"
 msgstr "أخرى"
 
@@ -71,27 +73,20 @@ msgstr "الاسم الأول"
 msgid "Last Name"
 msgstr "اسم العائلة"
 
-msgid "Email"
-msgstr "البريد الإلكتروني"
-
-#, fuzzy
-#| msgid "Contact Owner"
 msgid "Contact Number"
-msgstr "مالك جهة الاتصال"
+msgstr "رقم الاتصال"
 
-#, fuzzy
-#| msgid "Secondary Phone"
 msgid "Secondary Contact Number"
-msgstr "هاتف ثانوي"
+msgstr "رقم الاتصال الثانوي"
 
-msgid "City"
-msgstr "المدينة"
+msgid "Country"
+msgstr "الدولة"
 
 msgid "State"
 msgstr "الولاية"
 
-msgid "Country"
-msgstr "الدولة"
+msgid "City"
+msgstr "المدينة"
 
 msgid "Zip"
 msgstr "الرمز البريدي"
@@ -111,10 +106,8 @@ msgstr "تاريخ الميلاد"
 msgid "Assistant"
 msgstr "المساعد"
 
-#, fuzzy
-#| msgid "Assistant Phone"
 msgid "Assistant Contact Number"
-msgstr "هاتف المساعد"
+msgstr "رقم اتصال المساعد"
 
 msgid "Languages"
 msgstr "اللغات"
@@ -128,11 +121,14 @@ msgstr "درجة جهة الاتصال"
 msgid "Contact"
 msgstr "جهة الاتصال"
 
+msgid "Birth date cannot be in the future."
+msgstr "لا يمكن أن يكون تاريخ الميلاد في المستقبل."
+
 msgid "Account"
 msgstr "الحساب"
 
-msgid "Role"
-msgstr "الدور"
+msgid "Customer Role"
+msgstr "دور العميل"
 
 msgid "Contact Account Relationship"
 msgstr "علاقة جهة الاتصال بالحساب"
@@ -140,11 +136,67 @@ msgstr "علاقة جهة الاتصال بالحساب"
 msgid "Contact Account Relationships"
 msgstr "علاقات جهة الاتصال بالحساب"
 
-msgid "contact Hierarchy"
-msgstr "مالك جهة الاتصال"
+msgid "Add as Contact"
+msgstr "إضافة كجهة اتصال"
 
-msgid "Close"
-msgstr "إغلاق"
+msgid "Contact Hierarchy"
+msgstr "التسلسل الهرمي لجهات الاتصال"
+
+msgid "Working with the Contacts List"
+msgstr "العمل مع قائمة جهات الاتصال"
+
+msgid ""
+"Find the people you deal with, switch layouts, select rows and add a new "
+"contact."
+msgstr ""
+"اعثر على الأشخاص الذين تتعامل معهم، وبدّل التخطيطات، وحدد الصفوف وأضف جهة "
+"اتصال جديدة."
+
+msgid "contacts"
+msgstr "جهات الاتصال"
+
+msgid "A contact is a person you deal with, usually at an account."
+msgstr "جهة الاتصال هي شخص تتعامل معه، عادةً في حساب ما."
+
+msgid "Add a new contact here. A short form opens."
+msgstr "أضف جهة اتصال جديدة هنا. سيُفتح نموذج قصير."
+
+msgid "Inside a Contact"
+msgstr "داخل جهة الاتصال"
+
+msgid ""
+"The summary and tabs of a contact: activity, related records, notes and "
+"history."
+msgstr ""
+"ملخص جهة الاتصال وعلامات التبويب الخاصة بها: النشاط والسجلات ذات الصلة "
+"والملاحظات والسجل."
+
+msgid "One contact in full: the person and everything linked to them."
+msgstr "جهة اتصال واحدة بالتفصيل: الشخص وكل ما يرتبط به."
+
+msgid "Child Contacts"
+msgstr "جهات الاتصال الفرعية"
+
+msgid "Contacts grouped under this one."
+msgstr "جهات الاتصال المجمّعة تحت هذه الجهة."
+
+msgid "Related Campaigns"
+msgstr "الحملات المرتبطة"
+
+msgid "Campaigns this person is part of."
+msgstr "الحملات التي يشارك فيها هذا الشخص."
+
+msgid "Related Opportunities"
+msgstr "الفرص المرتبطة"
+
+msgid "Deals this person takes part in."
+msgstr "الصفقات التي يشارك فيها هذا الشخص."
+
+msgid "Related Accounts"
+msgstr "الحسابات المرتبطة"
+
+msgid "The companies this person belongs to."
+msgstr "الشركات التي ينتمي إليها هذا الشخص."
 
 msgid "Contact Information"
 msgstr "معلومات جهة الاتصال"
@@ -155,6 +207,12 @@ msgstr "معلومات العنوان"
 msgid "Additional Information"
 msgstr "معلومات إضافية"
 
+msgid "Single-Step Form"
+msgstr "نموذج بخطوة واحدة"
+
+msgid "Multi-Step Form"
+msgstr "نموذج متعدد الخطوات"
+
 msgid "Change Owner"
 msgstr "تغيير المالك"
 
@@ -163,9 +221,6 @@ msgstr "إضافة علاقات جهة الاتصال بالحساب"
 
 msgid "Add Child Contact"
 msgstr "إضافة جهة اتصال فرعية"
-
-msgid "You must be logged in to perform this action."
-msgstr "يجب تسجيل الدخول لتنفيذ هذا الإجراء."
 
 msgid "No parent contact specified in the request."
 msgstr "لم يتم تحديد جهة اتصال رئيسية في الطلب."
@@ -188,40 +243,23 @@ msgstr "ليس لديك الإذن لتنفيذ هذا الإجراء."
 msgid "This contact doesn't have a parent contact."
 msgstr "هذه جهة الاتصال ليس لديها جهة اتصال رئيسية."
 
+#, python-brace-format
+msgid ""
+"Successfully removed {child_contact} from {parent_contact}'s child contacts."
+msgstr ""
+"تم إزالة {child_contact} بنجاح من جهات الاتصال الفرعية لـ {parent_contact}."
+
 msgid "An error occurred while removing the child contact."
 msgstr "حدث خطأ أثناء إزالة جهة الاتصال الفرعية."
 
 msgid "Edit"
 msgstr "تعديل"
 
+msgid "Link Leads"
+msgstr "ربط العملاء المحتملين"
+
 msgid "Duplicate"
 msgstr "نسخ"
 
-msgid "Related Campaigns"
-msgstr "الحملات المرتبطة"
-
-msgid "Related Opportunities"
-msgstr "الفرص المرتبطة"
-
-msgid "Related Accounts"
-msgstr "الحسابات المرتبطة"
-
-msgid "Child Contacts"
-msgstr "جهات الاتصال الفرعية"
-
 msgid "View Hierarchy"
 msgstr "عرض التسلسل الهرمي"
-
-#~ msgid "Phone"
-#~ msgstr "الهاتف"
-
-#~ msgid "An unexpected error occurred while assigning the child contact."
-#~ msgstr "حدث خطأ غير متوقع أثناء تعيين جهة الاتصال الفرعية."
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_contact} from {parent_contact}'s child "
-#~ "contacts."
-#~ msgstr ""
-#~ "تم إزالة {child_contact} بنجاح من جهات الاتصال الفرعية لـ "
-#~ "{parent_contact}."

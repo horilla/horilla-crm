@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,722 +16,1591 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
 msgid "Calls Integration"
-msgstr ""
+msgstr "تكامل المكالمات"
 
 msgid ""
 "Telephony integration for click-to-call from CRM records, multi-provider "
 "support (Twilio, SignalWire(Beta), Telnyx(Beta), Sinch(Beta), Exotel(Beta), "
 "call logging, agent mapping, and company-level access control."
 msgstr ""
+"تكامل الاتصالات الهاتفية للاتصال بنقرة واحدة من سجلات إدارة علاقات العملاء، "
+"ودعم مزودين متعددين (Twilio وSignalWire(Beta) وTelnyx(Beta) وSinch(Beta) "
+"وExotel(Beta))، وتسجيل المكالمات، وربط الوكلاء، والتحكم في الوصول على مستوى "
+"الشركة."
+
+msgid ""
+"Caller ID is required in My Settings, and each provider card shows its form "
+"and status. A new provider needs an auth token, and the access lists need a "
+"role or a user. The integration settings check the right permissions and "
+"hide the provider controls a user cannot use, and the browser no longer "
+"restores the switches to an old state. A user who can change a record can "
+"call from it without call-log permissions, and one who can view it sees its "
+"calls. Call forms use the shared error box."
+msgstr ""
+"معرّف المتصل مطلوب في إعداداتي، وتعرض بطاقة كل مزود نموذجه وحالته. يحتاج "
+"المزود الجديد إلى رمز مصادقة، وتحتاج قوائم الوصول إلى دور أو مستخدم. تتحقق "
+"إعدادات التكامل من الصلاحيات المناسبة وتخفي عناصر التحكم في المزود التي لا "
+"يستطيع المستخدم استخدامها، ولم يعد المتصفح يعيد المفاتيح إلى حالة قديمة. "
+"يمكن للمستخدم الذي يستطيع تعديل سجل الاتصال منه دون صلاحيات سجل المكالمات، "
+"ومن يستطيع عرضه يرى مكالماته. تستخدم نماذج المكالمات صندوق الأخطاء المشترك."
+
+msgid ""
+"Restyle the access control cards to match the other settings cards. Enabled "
+"and disabled states use the shared status badge."
+msgstr ""
+"إعادة تصميم بطاقات التحكم في الوصول لتتوافق مع بطاقات الإعدادات الأخرى. "
+"تستخدم حالتا التفعيل والتعطيل شارة الحالة المشتركة."
+
+msgid ""
+"Call integration settings no longer fail when no company is active, and the "
+"access modals return to that page. Calls are included in global search, and "
+"list search covers call fields."
+msgstr ""
+"لم تعد إعدادات تكامل المكالمات تفشل عند عدم وجود شركة نشطة، وتعود نوافذ "
+"الوصول إلى تلك الصفحة. المكالمات مضمنة في البحث العام، ويشمل البحث في "
+"القوائم حقول المكالمات."
+
+msgid ""
+"Reject provider webhooks that cannot be verified. Limit click-to-call to "
+"users with call access, and handle a missing or disabled provider. Refresh "
+"the call status modal from webhooks and show the real call outcome. Use one "
+"Call Settings card for the enabled and disabled states, with the feature-"
+"disabled empty state when integration is off."
+msgstr ""
+"رفض الـ webhooks الواردة من المزودين التي لا يمكن التحقق منها. قصر الاتصال "
+"بنقرة واحدة على المستخدمين الذين لديهم صلاحية المكالمات، ومعالجة المزود "
+"المفقود أو المعطل. تحديث نافذة حالة المكالمة من الـ webhooks وعرض النتيجة "
+"الفعلية للمكالمة. استخدام بطاقة إعدادات مكالمات واحدة لحالتي التفعيل "
+"والتعطيل، مع حالة الفراغ الخاصة بتعطيل الميزة عندما يكون التكامل معطلاً."
+
+msgid ""
+"Use the shared empty states on call integration settings. Access options "
+"show how to activate them and open roles and users in a modal. The providers"
+" tab keeps a labeled Setup Guide, and the provider list scrolls instead of "
+"stretching its empty state."
+msgstr ""
+"استخدام حالات الفراغ المشتركة في إعدادات تكامل المكالمات. تعرض خيارات الوصول"
+" كيفية تفعيلها وتفتح الأدوار والمستخدمين في نافذة. تحتفظ تبويبة المزودين "
+"بدليل إعداد معنون، وتتمرر قائمة المزودين بدلاً من تمديد حالة الفراغ."
+
+msgid ""
+"Show a success message when call access settings are saved. Block access and"
+" provider changes when call integration is already disabled."
+msgstr ""
+"عرض رسالة نجاح عند حفظ إعدادات الوصول إلى المكالمات. منع تغييرات الوصول "
+"والمزودين عندما يكون تكامل المكالمات معطلاً بالفعل."
+
+msgid ""
+"Open call log details in a modal and clarify the provider setup guides. Stop"
+" the Call History empty state from covering the tab buttons. Show allowed "
+"users and roles as pills. Disable Call Now on a locked record."
+msgstr ""
+"فتح تفاصيل سجل المكالمات في نافذة وتوضيح أدلة إعداد المزودين. منع حالة "
+"الفراغ في سجل المكالمات من تغطية أزرار التبويبات. عرض المستخدمين والأدوار "
+"المسموح لهم كشارات. تعطيل الاتصال الآن على السجل المقفل."
+
+msgid ""
+"Gate the Call History tab on the related record's own access; stop "
+"registering Call Log as an always-on related activity target."
+msgstr ""
+"ربط تبويب سجل المكالمات بصلاحية الوصول الخاصة بالسجل المرتبط؛ إيقاف تسجيل "
+"سجل المكالمات كهدف نشاط مرتبط دائم التفعيل."
+
+msgid ""
+"Return an empty queryset instead of 500 when Object Call Log list lacks a "
+"valid object_id."
+msgstr ""
+"إرجاع مجموعة استعلام فارغة بدلاً من الخطأ 500 عندما تفتقر قائمة سجل مكالمات "
+"الكائن إلى object_id صالح."
+
+msgid ""
+"Replace shared action-list mutation with a MixinExtension for list actions."
+msgstr ""
+"استبدال تعديل قائمة الإجراءات المشتركة بـ MixinExtension لإجراءات القوائم."
+
+msgid ""
+"Cache call integration settings per company via the shared company settings "
+"cache helpers."
+msgstr ""
+"تخزين إعدادات تكامل المكالمات مؤقتاً لكل شركة عبر دوال مساعدة ذاكرة التخزين "
+"المؤقت المشتركة لإعدادات الشركة."
+
+msgid ""
+"Prefer Horilla import shims for apps, signals, and timezone. Close cross-"
+"tenant and privilege-escalation gaps in the Calls API."
+msgstr ""
+"تفضيل طبقات توافق Horilla للتطبيقات والإشارات والمنطقة الزمنية. سد الثغرات "
+"بين المستأجرين وتصعيد الصلاحيات في واجهة برمجة تطبيقات المكالمات."
+
+msgid ""
+"Derive call-log list column labels from model verbose_name instead of "
+"hardcoded translations."
+msgstr ""
+"اشتقاق تسميات أعمدة قائمة سجل المكالمات من verbose_name للنموذج بدلاً من "
+"الترجمات المضمنة في الشيفرة."
+
+msgid ""
+"Raise requests.HTTPError and ValueError instead of bare Exception in Exotel "
+"adapter error handling."
+msgstr ""
+"إطلاق requests.HTTPError وValueError بدلاً من Exception العامة في معالجة "
+"أخطاء محول Exotel."
+
+msgid ""
+"Apply runtime viewport fit on Calls integration settings and provider tabs."
+msgstr ""
+"تطبيق ملاءمة نافذة العرض وقت التشغيل على إعدادات تكامل المكالمات وتبويبات "
+"المزودين."
+
+msgid "Fix TemplateSyntaxError crashing the calls user-settings page."
+msgstr ""
+"إصلاح TemplateSyntaxError الذي كان يعطل صفحة إعدادات مستخدم المكالمات."
 
 msgid ""
 "Lock down the calls API to company members with granted access.Seed default "
 "call reports for the report engine."
 msgstr ""
+"قصر واجهة برمجة تطبيقات المكالمات على أعضاء الشركة الممنوحين صلاحية الوصول. "
+"إضافة تقارير المكالمات الافتراضية لمحرك التقارير."
 
 msgid ""
 "Adopted ScriptResponse and HxTriggerResponse for provider and call-log "
 "actions. Preserved exception context when Exotel and SignalWire return non-"
 "JSON responses."
 msgstr ""
+"اعتماد ScriptResponse وHxTriggerResponse لإجراءات المزودين وسجل المكالمات. "
+"الحفاظ على سياق الاستثناء عندما يعيد Exotel وSignalWire استجابات ليست JSON."
 
 msgid ""
 "Initial release: multi-provider telephony (Twilio, SignalWire(Beta), "
-"Telnyx(Beta), Sinch(Beta), Exotel(Beta), Mock) with adapter factory; company "
-"enable/disable and role/user access control; Click-to-Call modal with HTMX "
+"Telnyx(Beta), Sinch(Beta), Exotel(Beta), Mock) with adapter factory; company"
+" enable/disable and role/user access control; Click-to-Call modal with HTMX "
 "live status, cancel, and recording toggles; CallLog history with Activity "
 "Timeline integration; agent mapping; secure credential storage; Settings → "
 "Integrations and My Settings UIs; REST API and webhook/WebSocket consumers."
 msgstr ""
+"الإصدار الأولي: اتصالات هاتفية متعددة المزودين (Twilio وSignalWire(Beta) "
+"وTelnyx(Beta) وSinch(Beta) وExotel(Beta) وMock) مع مصنع محولات؛ تفعيل/تعطيل "
+"الشركة والتحكم في الوصول بالأدوار/المستخدمين؛ نافذة الاتصال بنقرة واحدة مع "
+"حالة حية عبر HTMX وإلغاء وتبديل التسجيل؛ سجل المكالمات CallLog مع تكامل "
+"الجدول الزمني للنشاط؛ ربط الوكلاء؛ تخزين آمن لبيانات الاعتماد؛ واجهات "
+"الإعدادات ← التكاملات وإعداداتي؛ واجهة REST API وعناصر استهلاك "
+"webhook/WebSocket."
 
 msgid "Account SID"
-msgstr ""
+msgstr "معرّف الحساب (Account SID)"
 
 msgid "API Key"
-msgstr ""
+msgstr "مفتاح API"
 
 msgid "Auth Token / API Secret"
-msgstr ""
+msgstr "رمز المصادقة / سر API"
 
 msgid "API Base URL"
-msgstr ""
+msgstr "عنوان URL الأساسي لـ API"
 
 msgid "Webhook Secret"
-msgstr ""
+msgstr "سر Webhook"
+
+msgid "Connection ID"
+msgstr "معرّف الاتصال"
+
+msgid "Enter the auth token / API secret."
+msgstr "أدخل رمز المصادقة / سر API."
 
 msgid "Leave blank to keep existing"
-msgstr ""
+msgstr "اتركه فارغاً للإبقاء على القيمة الحالية"
 
 msgid "Roles"
-msgstr ""
+msgstr "الأدوار"
 
-msgid "Select roles"
-msgstr ""
+msgid "Select at least one role."
+msgstr "اختر دوراً واحداً على الأقل."
+
+msgid "Select Roles"
+msgstr "اختر الأدوار"
 
 msgid "Users"
-msgstr ""
+msgstr "المستخدمون"
 
-msgid "Select users"
-msgstr ""
+msgid "Select at least one user."
+msgstr "اختر مستخدماً واحداً على الأقل."
+
+msgid "Select Users"
+msgstr "اختر المستخدمين"
 
 msgid "Call Integration"
-msgstr ""
+msgstr "تكامل المكالمات"
 
 msgid "Calls"
-msgstr ""
-
-msgid "All Users"
-msgstr ""
-
-msgid "Specific Roles"
-msgstr ""
-
-msgid "Specific Users"
-msgstr ""
+msgstr "المكالمات"
 
 msgid "Enabled"
-msgstr ""
+msgstr "مفعّل"
 
 msgid "Access Type"
-msgstr ""
+msgstr "نوع الوصول"
 
 msgid "Who can initiate calls."
-msgstr ""
+msgstr "من يمكنه بدء المكالمات."
 
 msgid "Allowed Roles"
-msgstr ""
+msgstr "الأدوار المسموح لها"
 
 msgid "Allowed Users"
-msgstr ""
+msgstr "المستخدمون المسموح لهم"
 
 msgid "Call Integration Setting"
-msgstr ""
+msgstr "إعداد تكامل المكالمات"
 
 msgid "Call Integration Settings"
-msgstr ""
+msgstr "إعدادات تكامل المكالمات"
 
 msgid "Twilio"
-msgstr ""
+msgstr "Twilio"
 
 msgid "SignalWire (Beta)"
-msgstr ""
+msgstr "SignalWire (Beta)"
 
 msgid "Telnyx (Beta)"
-msgstr ""
+msgstr "Telnyx (Beta)"
 
 msgid "Sinch (Beta)"
-msgstr ""
+msgstr "Sinch (Beta)"
 
 msgid "Exotel (Beta)"
-msgstr ""
+msgstr "Exotel (Beta)"
 
 msgid "Mock (Testing)"
-msgstr ""
+msgstr "وهمي (للاختبار)"
 
 msgid "Active"
-msgstr ""
+msgstr "نشط"
 
 msgid "Inactive"
-msgstr ""
+msgstr "غير نشط"
 
 msgid "Testing"
-msgstr ""
+msgstr "قيد الاختبار"
 
 msgid "Name"
-msgstr ""
+msgstr "الاسم"
 
 msgid "Provider"
-msgstr ""
+msgstr "المزود"
 
 msgid "Status"
-msgstr ""
+msgstr "الحالة"
 
 msgid "Account SID / App ID"
-msgstr ""
+msgstr "معرّف الحساب / معرّف التطبيق"
 
 msgid ""
 "Twilio AccountSID, Plivo Auth ID, Ozonetel username, or equivalent "
 "identifier."
 msgstr ""
+"Twilio AccountSID أو Plivo Auth ID أو اسم مستخدم Ozonetel أو معرّف مكافئ."
 
 msgid "API Secret / Auth Token"
-msgstr ""
+msgstr "سر API / رمز المصادقة"
 
 msgid "Optional override for Ozonetel or custom API endpoints."
-msgstr ""
+msgstr "تجاوز اختياري لنقاط نهاية API الخاصة بـ Ozonetel أو المخصصة."
 
 msgid "Default Caller ID"
-msgstr ""
+msgstr "معرّف المتصل الافتراضي"
 
 msgid "Default outbound phone number or SIP caller ID."
-msgstr ""
+msgstr "رقم الهاتف الصادر الافتراضي أو معرّف المتصل عبر SIP."
 
 msgid "Enable Call Recording"
-msgstr ""
+msgstr "تفعيل تسجيل المكالمات"
 
 msgid ""
 "Record calls via this provider. Requires recording support on the provider "
 "side."
-msgstr ""
+msgstr "تسجيل المكالمات عبر هذا المزود. يتطلب دعم التسجيل من جانب المزود."
 
 msgid "Used to validate incoming webhook signatures."
-msgstr ""
+msgstr "يُستخدم للتحقق من توقيعات webhook الواردة."
 
 msgid "Extra Configuration"
-msgstr ""
+msgstr "إعدادات إضافية"
 
 msgid "Call Provider"
-msgstr ""
+msgstr "مزود المكالمات"
 
 msgid "Call Providers"
+msgstr "مزودو المكالمات"
+
+#, python-format
+msgid ""
+"%(label)s is required for %(provider)s so that call status callbacks can be "
+"verified. Callbacks are rejected without it."
 msgstr ""
+"%(label)s مطلوب لـ %(provider)s حتى يمكن التحقق من ردود نداء حالة المكالمة. "
+"يتم رفض ردود النداء بدونه."
 
 msgid "User"
-msgstr ""
+msgstr "المستخدم"
 
 msgid "Extension / SIP Extension"
-msgstr ""
+msgstr "الامتداد / امتداد SIP"
 
 msgid "Agent / Caller ID"
-msgstr ""
+msgstr "الوكيل / معرّف المتصل"
 
 msgid "Provider's internal agent or caller identifier."
-msgstr ""
+msgstr "معرّف الوكيل أو المتصل الداخلي لدى المزود."
 
 msgid "Agent Mapping"
-msgstr ""
+msgstr "ربط الوكيل"
 
 msgid "Agent Mappings"
-msgstr ""
+msgstr "ربط الوكلاء"
 
 msgid "Inbound"
-msgstr ""
+msgstr "وارد"
 
 msgid "Outbound"
-msgstr ""
+msgstr "صادر"
 
 msgid "Initiated"
-msgstr ""
+msgstr "تم البدء"
 
 msgid "Ringing"
-msgstr ""
+msgstr "يرن"
 
 msgid "In Progress"
-msgstr ""
+msgstr "قيد التنفيذ"
 
 msgid "Completed"
-msgstr ""
+msgstr "مكتملة"
 
 msgid "No Answer"
-msgstr ""
+msgstr "لا إجابة"
 
 msgid "Busy"
-msgstr ""
+msgstr "مشغول"
 
 msgid "Failed"
-msgstr ""
+msgstr "فشلت"
 
 msgid "Cancelled"
-msgstr ""
+msgstr "ملغاة"
 
 msgid "Agent"
-msgstr ""
+msgstr "الوكيل"
 
 msgid "Direction"
-msgstr ""
+msgstr "الاتجاه"
 
 msgid "From Number"
-msgstr ""
+msgstr "من الرقم"
 
 msgid "To Number"
-msgstr ""
+msgstr "إلى الرقم"
 
 msgid "Duration (seconds)"
-msgstr ""
+msgstr "المدة (بالثواني)"
 
 msgid "Started At"
-msgstr ""
+msgstr "بدأت في"
 
 msgid "Ended At"
-msgstr ""
+msgstr "انتهت في"
 
 msgid "Provider Call ID"
-msgstr ""
+msgstr "معرّف مكالمة المزود"
 
 msgid "Twilio CallSID, Plivo RequestUUID, Vonage UUID, Ozonetel UCID, etc."
 msgstr ""
+"Twilio CallSID أو Plivo RequestUUID أو Vonage UUID أو Ozonetel UCID وغيرها."
 
 msgid "Recording URL"
-msgstr ""
+msgstr "رابط التسجيل"
 
 msgid "Related Model"
-msgstr ""
+msgstr "النموذج المرتبط"
 
 msgid "'lead' or 'contact'"
-msgstr ""
+msgstr "'lead' أو 'contact'"
 
 msgid "Related Object ID"
-msgstr ""
+msgstr "معرّف الكائن المرتبط"
 
 msgid "Call Log"
-msgstr ""
+msgstr "سجل مكالمة"
 
 msgid "Call Logs"
-msgstr ""
+msgstr "سجلات المكالمات"
 
 msgid "How to configure your Caller ID"
-msgstr ""
+msgstr "كيفية ضبط معرّف المتصل الخاص بك"
 
 msgid "Log in to Twilio Console"
-msgstr ""
+msgstr "سجّل الدخول إلى وحدة تحكم Twilio"
 
 msgid "Visit"
-msgstr ""
+msgstr "زر"
 
 msgid "and sign in."
-msgstr ""
+msgstr "وسجّل الدخول."
 
 msgid "Go to Phone Numbers"
-msgstr ""
+msgstr "انتقل إلى أرقام الهاتف"
 
-msgid "Navigate to Phone Numbers → Manage → Active Numbers."
-msgstr ""
+msgid "Navigate to Phone Numbers → Manage → Active numbers."
+msgstr "انتقل إلى أرقام الهاتف ← إدارة ← الأرقام النشطة."
 
 msgid "Copy your number"
-msgstr ""
+msgstr "انسخ رقمك"
 
-msgid "Copy the number in E.164 format (e.g. +12125551234)."
+msgid ""
+"Copy a number you own in Twilio, in E.164 format (e.g. +12125551234). On a "
+"trial account you can also use a number listed under Phone Numbers → Manage "
+"→ Verified Caller IDs."
 msgstr ""
+"انسخ رقماً تملكه في Twilio بصيغة E.164 (مثال: ‎+12125551234). في الحساب "
+"التجريبي يمكنك أيضاً استخدام رقم مدرج ضمن أرقام الهاتف ← إدارة ← معرّفات "
+"المتصل الموثّقة."
 
 msgid "Paste below"
-msgstr ""
+msgstr "الصق أدناه"
 
-msgid "Enter the number as your Caller ID and click Save."
+msgid ""
+"Enter the number as your Caller ID and click Save. Do not enter your "
+"personal mobile number unless it is a Verified Caller ID — Twilio rejects "
+"calls from numbers it does not recognise."
 msgstr ""
+"أدخل الرقم كمعرّف المتصل الخاص بك وانقر على حفظ. لا تدخل رقم هاتفك المحمول "
+"الشخصي ما لم يكن معرّف متصل موثّقاً — يرفض Twilio المكالمات من أرقام لا "
+"يتعرف عليها."
+
+msgid "Not sure?"
+msgstr "هل أنت غير متأكد؟"
+
+msgid ""
+"Leave this blank. Calls then use the Default Caller ID set by your "
+"administrator."
+msgstr ""
+"اتركه فارغاً. ستستخدم المكالمات حينها معرّف المتصل الافتراضي الذي حدده "
+"المسؤول."
 
 msgid "Log in to SignalWire Dashboard"
-msgstr ""
+msgstr "سجّل الدخول إلى لوحة معلومات SignalWire"
 
 msgid "and sign in to your Space."
-msgstr ""
+msgstr "وسجّل الدخول إلى Space الخاص بك."
 
-msgid "Click Phone Numbers in the left menu → select an active number."
+msgid ""
+"Click Phone Numbers in the left menu. Your numbers are listed under "
+"Purchased Numbers."
 msgstr ""
+"انقر على Phone Numbers في القائمة اليسرى. ستجد أرقامك مدرجة ضمن Purchased "
+"Numbers."
+
+msgid ""
+"Copy the number in E.164 format, without spaces, brackets or dashes (e.g. "
+"+12029004429)."
+msgstr ""
+"انسخ الرقم بصيغة E.164 دون مسافات أو أقواس أو شرطات (مثال: +12029004429)."
+
+msgid "Enter the number as your Caller ID and click Save."
+msgstr "أدخل الرقم كمعرّف المتصل (Caller ID) ثم انقر على حفظ."
 
 msgid "Log in to Telnyx Portal"
-msgstr ""
+msgstr "سجّل الدخول إلى بوابة Telnyx"
 
 msgid "Go to Numbers"
-msgstr ""
+msgstr "انتقل إلى Numbers"
 
-msgid "Click Numbers in the left menu → My Numbers."
+msgid ""
+"In the left menu open Numbers → Phone Numbers. Only numbers you bought from "
+"Telnyx are listed there."
 msgstr ""
+"في القائمة اليسرى افتح Numbers ← Phone Numbers. لا تُدرج هناك سوى الأرقام "
+"التي اشتريتها من Telnyx."
 
-msgid "Log in to Sinch Dashboard"
+msgid ""
+"Copy the number in E.164 format, without spaces, brackets or dashes (e.g. "
+"+12125551234)."
 msgstr ""
+"انسخ الرقم بصيغة E.164 دون مسافات أو أقواس أو شرطات (مثال: +12125551234)."
 
-msgid "Navigate to Numbers → Your Virtual Numbers."
+msgid ""
+"Leave this blank to use the Default Caller ID set by your administrator. "
+"Only enter a number if it is a Sinch number on the same account, in E.164 "
+"format (e.g. +12125551234)."
 msgstr ""
+"اترك هذا الحقل فارغًا لاستخدام معرّف المتصل الافتراضي الذي حدّده المسؤول. لا"
+" تُدخل رقمًا إلا إذا كان رقم Sinch ضمن الحساب نفسه وبصيغة E.164 (مثال: "
+"+12125551234)."
 
-msgid "Log in to Exotel Dashboard"
-msgstr ""
+msgid "Enter your own phone number"
+msgstr "أدخل رقم هاتفك الخاص"
 
-msgid "Click Numbers → Exophone Numbers in the left menu."
+msgid ""
+"Exotel rings your phone first, then connects the customer. Enter your mobile"
+" number with the country code (e.g. +919876543210)."
 msgstr ""
+"يتصل Exotel بهاتفك أولًا ثم يربط العميل. أدخل رقم هاتفك المحمول مع رمز البلد"
+" (مثال: +919876543210)."
 
-msgid "Copy your Exophone"
-msgstr ""
+msgid "Do not enter the ExoPhone"
+msgstr "لا تُدخل رقم ExoPhone"
 
-msgid "Copy the outbound Exophone number assigned to your account."
+msgid ""
+"The ExoPhone is set by your administrator and is shown to the customer as "
+"the caller ID."
+msgstr "يحدّد المسؤول رقم ExoPhone ويظهر للعميل كمعرّف للمتصل."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid ""
+"Click Save. If your account is a trial account, make sure this number is "
+"added or verified in the Exotel dashboard."
 msgstr ""
+"انقر على حفظ. إذا كان حسابك حساب تجربة، فتأكد من إضافة هذا الرقم أو التحقق "
+"منه في لوحة معلومات Exotel."
 
 msgid ""
 "Mock provider is for testing only. Enter any phone number in E.164 format "
 "(e.g. +919XXXXXXXXX) as your Caller ID."
 msgstr ""
+"مزوّد Mock مخصص للاختبار فقط. أدخل أي رقم هاتف بصيغة E.164 (مثال: "
+"+919XXXXXXXXX) كمعرّف للمتصل."
 
 msgid ""
-"Enter the outbound phone number assigned to your account by your provider in "
-"E.164 format (e.g. +12125551234)."
+"Enter the outbound phone number assigned to your account by your provider in"
+" E.164 format (e.g. +12125551234)."
 msgstr ""
+"أدخل رقم الهاتف الصادر المخصص لحسابك من قبل المزوّد بصيغة E.164 (مثال: "
+"+12125551234)."
 
 msgid "How to configure Twilio"
-msgstr ""
+msgstr "كيفية إعداد Twilio"
 
-msgid "Found on the Console home page under Account Info. Starts with AC."
-msgstr ""
+msgid "Before you start"
+msgstr "قبل أن تبدأ"
 
-msgid "Found on the same page. Click the eye icon to reveal it."
-msgstr ""
+msgid "You need a Twilio account. Sign twilio.com/try-twilio up free at"
+msgstr "تحتاج إلى حساب Twilio. سجّل مجانًا عبر twilio.com/try-twilio"
+
+msgid "(a trial account is enough for testing)."
+msgstr "(حساب التجربة كافٍ للاختبار)."
+
+msgid "Part 1 — Collect your details from Twilio"
+msgstr "الجزء 1 — اجمع بياناتك من Twilio"
+
+msgid "Sign in to the Twilio Console"
+msgstr "سجّل الدخول إلى Twilio Console"
+
+msgid "Sign in, then open the classic Console layout, which this guide uses:"
+msgstr "سجّل الدخول ثم افتح تخطيط Console الكلاسيكي الذي يعتمده هذا الدليل:"
 
 msgid ""
-"Go to Phone Numbers → Active Numbers and copy your outbound number in E.164 "
-"format (e.g. +12125551234)."
+"You land on the Account Dashboard, with Develop and Monitor tabs in the "
+"sidebar. If Twilio shows a different layout, look for the same items under "
+"the Communications menu."
 msgstr ""
+"ستصل إلى Account Dashboard وفي الشريط الجانبي تبويبا Develop وMonitor. إذا "
+"عرضت Twilio تخطيطًا مختلفًا، فابحث عن العناصر نفسها ضمن قائمة "
+"Communications."
+
+msgid "Copy the Account SID"
+msgstr "انسخ Account SID"
 
 msgid ""
-"Optional. Used to validate signed webhook requests. Set one in your Twilio "
-"webhook config and paste the same value here."
+"On the dashboard, scroll to the Account Info box. Copy the Account SID (a "
+"34-character value starting with AC)."
 msgstr ""
+"في لوحة المعلومات، مرّر إلى مربع Account Info وانسخ Account SID (قيمة من 34 "
+"حرفًا تبدأ بـ AC)."
+
+msgid "Copy the Auth Token"
+msgstr "انسخ Auth Token"
+
+msgid ""
+"In the same Account Info box, click Show next to Auth Token and copy it. "
+"Treat it like a password."
+msgstr ""
+"في مربع Account Info نفسه، انقر على Show بجوار Auth Token ثم انسخه. تعامل "
+"معه كما تتعامل مع كلمة المرور."
+
+msgid "Get a Twilio phone number"
+msgstr "احصل على رقم هاتف Twilio"
+
+msgid ""
+"On the Account Dashboard, under Connect to 3rd-party applications, the item "
+"Twilio phone number must be ticked. If it is not, click Get a trial phone "
+"number and accept the number Twilio suggests (a paid account can buy one "
+"under Phone Numbers → Manage → Buy a number)."
+msgstr ""
+"في Account Dashboard وتحت Connect to 3rd-party applications، يجب أن يكون "
+"عنصر Twilio phone number محدّدًا. وإن لم يكن كذلك، فانقر على Get a trial "
+"phone number واقبل الرقم الذي تقترحه Twilio (يمكن للحساب المدفوع شراء رقم من"
+" Phone Numbers ← Manage ← Buy a number)."
+
+msgid "Copy that number"
+msgstr "انسخ ذلك الرقم"
+
+msgid ""
+"Go to Phone Numbers → Manage → Active numbers and copy the number in E.164 "
+"format: a plus sign, the country code, then the digits with no spaces or "
+"dashes (e.g. +12125551234). This is your Default Caller ID."
+msgstr ""
+"انتقل إلى Phone Numbers ← Manage ← Active numbers وانسخ الرقم بصيغة E.164: "
+"علامة زائد ثم رمز البلد ثم الأرقام دون مسافات أو شرطات (مثال: +12125551234)."
+" هذا هو معرّف المتصل الافتراضي."
+
+msgid "Allow calls to your country"
+msgstr "السماح بالمكالمات إلى بلدك"
+
+msgid ""
+"Go to Voice → Settings → Geo permissions and enable the country you will be "
+"calling (for example India or United Kingdom). Calls to a disabled country "
+"fail with error 21215."
+msgstr ""
+"انتقل إلى Voice ← Settings ← Geo permissions وفعّل البلد الذي ستتصل به (مثل "
+"الهند أو المملكة المتحدة). تفشل المكالمات إلى بلد معطّل مع الخطأ 21215."
+
+msgid "Part 2 — Trial accounts only: verify the phone you will call"
+msgstr "الجزء 2 — لحسابات التجربة فقط: تحقق من الهاتف الذي ستتصل به"
+
+msgid ""
+"A Twilio trial account can only call numbers you have verified. Skip this "
+"part if you have upgraded to a paid account."
+msgstr ""
+"لا يمكن لحساب Twilio التجريبي الاتصال إلا بالأرقام التي تحققت منها. تجاوز "
+"هذا الجزء إذا قمت بالترقية إلى حساب مدفوع."
+
+msgid ""
+"In the Twilio Console open Phone Numbers → Manage → Verified Caller IDs. The"
+" phone number you signed up with is normally already verified."
+msgstr ""
+"في Twilio Console افتح Phone Numbers ← Manage ← Verified Caller IDs. عادةً "
+"ما يكون رقم الهاتف الذي سجّلت به محقَّقًا مسبقًا."
+
+msgid ""
+"Click Add a new Caller ID, choose your country, enter the mobile number you "
+"want to test with, and choose Call or SMS."
+msgstr ""
+"انقر على Add a new Caller ID واختر بلدك وأدخل رقم الهاتف المحمول الذي تريد "
+"الاختبار به، ثم اختر Call أو SMS."
+
+msgid ""
+"Enter the verification code Twilio sends or reads out. The number now shows "
+"in the Verified Caller IDs list."
+msgstr ""
+"أدخل رمز التحقق الذي ترسله Twilio أو تنطق به. سيظهر الرقم الآن في قائمة "
+"Verified Caller IDs."
+
+msgid ""
+"Use this verified number as the phone number on the Lead or Contact you test"
+" with. Calling any other number fails with error 21608."
+msgstr ""
+"استخدم هذا الرقم الذي تم التحقق منه كرقم هاتف في العميل المحتمل أو جهة "
+"الاتصال التي تختبر بها. الاتصال بأي رقم آخر يفشل مع الخطأ 21608."
+
+msgid "Part 3 — Enter the details in this form"
+msgstr "الجزء 3 — أدخل التفاصيل في هذا النموذج"
+
+msgid "Click Add above and fill in the form:"
+msgstr "انقر على إضافة أعلاه واملأ النموذج:"
+
+msgid "Any label, for example Twilio Main."
+msgstr "أي تسمية، مثل Twilio Main."
+
+msgid "Select Twilio."
+msgstr "اختر Twilio."
+
+msgid ""
+"Set to Active. The default is Inactive, and an Inactive provider is not "
+"offered when users click Call Now."
+msgstr ""
+"اضبطه على نشط. القيمة الافتراضية غير نشط، ولا يُعرض المزوّد غير النشط عندما "
+"ينقر المستخدمون على Call Now."
+
+msgid ""
+"Paste the Twilio phone number from Part 1. It must be a number you own in "
+"Twilio — a personal mobile number is rejected (error 21210 or 21212)."
+msgstr ""
+"الصق رقم هاتف Twilio من الجزء 1. يجب أن يكون رقمًا تملكه في Twilio، ويُرفض "
+"رقم الهاتف المحمول الشخصي (الخطأ 21210 أو 21212)."
+
+msgid "Paste the value starting with AC."
+msgstr "الصق القيمة التي تبدأ بـ AC."
+
+msgid "Paste the Auth Token."
+msgstr "الصق Auth Token."
+
+msgid "Webhook verification"
+msgstr "التحقق من Webhook"
+
+msgid ""
+"Nothing extra to enter. Twilio signs its status callbacks with your Auth "
+"Token, and the CRM rejects any callback that is not signed with it. Trial "
+"accounts have an Auth Token too."
+msgstr ""
+"لا حاجة لإدخال شيء إضافي. توقّع Twilio استدعاءات الحالة باستخدام Auth Token "
+"الخاص بك، ويرفض النظام أي استدعاء غير موقّع به. تمتلك الحسابات التجريبية "
+"Auth Token أيضًا."
+
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. If you see HTTP 401, the Account SID or "
+"Auth Token is wrong or has extra spaces."
+msgstr ""
+"انقر على حفظ ثم استخدم إجراء Test Connection في صف المزوّد. يجب أن ترى "
+"Connection successful. إذا ظهر HTTP 401 فإن Account SID أو Auth Token غير "
+"صحيح أو يحتوي على مسافات زائدة."
 
 msgid "How to configure SignalWire (Beta)"
-msgstr ""
+msgstr "كيفية إعداد SignalWire (تجريبي)"
 
-msgid "Log in to SignalWire"
-msgstr ""
+msgid "You need a SignalWire account. Sign up free at"
+msgstr "تحتاج إلى حساب SignalWire. سجّل مجانًا عبر"
 
-msgid "and open your Space."
-msgstr ""
+msgid "Part 1 — Collect your details from SignalWire"
+msgstr "الجزء 1 — اجمع بياناتك من SignalWire"
 
-msgid ""
-"Go to Settings → General. Copy the Project ID (this is your Account SID)."
-msgstr ""
+msgid "Sign in to SignalWire"
+msgstr "سجّل الدخول إلى SignalWire"
 
-msgid "Same Settings page — copy the Auth Token."
-msgstr ""
-
-msgid ""
-"Your Space URL, e.g. https://yourspace.signalwire.com. Found in the browser "
-"address bar when inside your Space."
-msgstr ""
-
-msgid "Go to Phone Numbers and copy your outbound number in E.164 format."
-msgstr ""
+msgid "Go to"
+msgstr "انتقل إلى"
 
 msgid ""
-"Optional. Set in your SignalWire webhook configuration and paste the same "
-"value here."
+"click Log in, and open your Space. You land on the Dashboard at "
+"https://your-space.signalwire.com/dashboard."
 msgstr ""
+"انقر على Log in وافتح Space الخاص بك. ستصل إلى Dashboard على https://your-"
+"space.signalwire.com/dashboard."
+
+msgid "Copy the Project ID"
+msgstr "انسخ Project ID"
+
+msgid ""
+"On the Dashboard, find the line Project ID near the top and copy it (a long "
+"value like 797923a2-413f-416c-830f-bbf5b5c215d3). This is the Account SID in"
+" the CRM form."
+msgstr ""
+"في Dashboard، ابحث عن سطر Project ID قرب الأعلى وانسخه (قيمة طويلة مثل "
+"797923a2-413f-416c-830f-bbf5b5c215d3). هذا هو Account SID في نموذج النظام."
+
+msgid "Copy the Space URL"
+msgstr "انسخ عنوان Space URL"
+
+msgid ""
+"On the same Dashboard, find the line URL (for example your-"
+"space.signalwire.com) and copy it. This is the API Base URL in the CRM form."
+msgstr ""
+"في Dashboard نفسه، ابحث عن سطر URL (مثل your-space.signalwire.com) وانسخه. "
+"هذا هو API Base URL في نموذج النظام."
+
+msgid "Create an API token"
+msgstr "أنشئ رمز API"
+
+msgid ""
+"In the left sidebar click API Credentials. Under Tokens click New, give it a"
+" name such as CRM, tick the permission for the Compatibility API (or Voice) "
+"if asked, and save. Copy the token straight away — it is shown only once. "
+"This is the Auth Token in the CRM form. Your login password and the Project "
+"ID are not tokens."
+msgstr ""
+"في الشريط الجانبي الأيسر انقر على API Credentials. ضمن Tokens انقر على New "
+"وأعطه اسمًا مثل CRM، وحدّد صلاحية Compatibility API (أو Voice) إن طُلب منك، "
+"ثم احفظ. انسخ الرمز فورًا لأنه يظهر مرة واحدة فقط. هذا هو Auth Token في "
+"نموذج النظام. كلمة مرور تسجيل الدخول وProject ID ليسا رمزين."
+
+msgid "Find your phone number"
+msgstr "ابحث عن رقم هاتفك"
+
+msgid ""
+"In the left sidebar click Phone Numbers. Your numbers are listed under "
+"Purchased Numbers; a trial account normally includes one. If the list is "
+"empty, click Buy and choose a number with Voice enabled."
+msgstr ""
+"في الشريط الجانبي الأيسر انقر على Phone Numbers. تُدرج أرقامك ضمن Purchased "
+"Numbers، وعادةً ما يتضمن الحساب التجريبي رقمًا واحدًا. إذا كانت القائمة "
+"فارغة، فانقر على Buy واختر رقمًا مفعّلًا فيه Voice."
+
+msgid ""
+"Copy it in E.164 format: a plus sign, the country code, then the digits with"
+" no spaces, brackets or dashes. For example +1 (202) 900-4429 becomes "
+"+12029004429. This is your Default Caller ID."
+msgstr ""
+"انسخه بصيغة E.164: علامة زائد ثم رمز البلد ثم الأرقام دون مسافات أو أقواس أو"
+" شرطات. فمثلًا +1 (202) 900-4429 يصبح +12029004429. هذا هو معرّف المتصل "
+"الافتراضي."
+
+msgid ""
+"A SignalWire trial account can only call numbers you have verified. Skip "
+"this part if you have exited trial mode."
+msgstr ""
+"لا يمكن لحساب SignalWire التجريبي الاتصال إلا بالأرقام التي تحققت منها. "
+"تجاوز هذا الجزء إذا خرجت من الوضع التجريبي."
+
+msgid ""
+"In the left sidebar open Phone Numbers → Verified and add a new number."
+msgstr ""
+"في الشريط الجانبي الأيسر افتح Phone Numbers ← Verified وأضف رقمًا جديدًا."
+
+msgid ""
+"Enter the mobile number you want to test with, including the country code "
+"(e.g. +14155550123), then click Call Me."
+msgstr ""
+"أدخل رقم الهاتف المحمول الذي تريد الاختبار به مع رمز البلد (مثال: "
+"+14155550123) ثم انقر على Call Me."
+
+msgid ""
+"Answer the call and enter the verification code it reads out. The number now"
+" shows in the Verified list."
+msgstr ""
+"أجب على المكالمة وأدخل رمز التحقق الذي يُقرأ لك. سيظهر الرقم الآن في قائمة "
+"Verified."
+
+msgid ""
+"If you see Number must be from an allowed region, trial accounts only accept"
+" numbers from certain countries. Use a number from an allowed country, or "
+"click Exit Trial Mode (add a credit card and top up your balance) to remove "
+"the restriction."
+msgstr ""
+"إذا ظهرت الرسالة Number must be from an allowed region، فإن الحسابات "
+"التجريبية لا تقبل إلا أرقامًا من دول معيّنة. استخدم رقمًا من دولة مسموح بها،"
+" أو انقر على Exit Trial Mode (أضف بطاقة ائتمان وأعد شحن رصيدك) لإزالة القيد."
+
+msgid ""
+"Use this verified number as the phone number on the Lead or Contact you test"
+" with."
+msgstr ""
+"استخدم هذا الرقم الذي تم التحقق منه كرقم هاتف في العميل المحتمل أو جهة "
+"الاتصال التي تختبر بها."
+
+msgid "Any label, for example SignalWire Main."
+msgstr "أي تسمية، مثل SignalWire Main."
+
+msgid "Select SignalWire (Beta)."
+msgstr "اختر SignalWire (Beta)."
+
+msgid ""
+"Paste the SignalWire phone number from Part 1 (for example +12029004429)."
+msgstr "الصق رقم هاتف SignalWire من الجزء 1 (مثال: +12029004429)."
+
+msgid "Paste the Project ID."
+msgstr "الصق Project ID."
+
+msgid "Paste the API token you created."
+msgstr "الصق رمز API الذي أنشأته."
+
+msgid ""
+"Paste the Space URL, for example your-space.signalwire.com. Adding https:// "
+"in front is optional."
+msgstr ""
+"الصق Space URL، مثل your-space.signalwire.com. إضافة https:// في البداية "
+"اختيارية."
+
+msgid ""
+"Required. Paste the Signing Key from your SignalWire project's API page. "
+"Status callbacks that are not signed with it are rejected."
+msgstr ""
+"مطلوب. الصق Signing Key من صفحة API في مشروع SignalWire الخاص بك. تُرفض "
+"استدعاءات الحالة غير الموقّعة به."
+
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the Project ID or API token"
+" is wrong or has extra spaces; a connection error or HTTP 404 usually means "
+"the Space URL is wrong."
+msgstr ""
+"انقر على حفظ ثم استخدم إجراء Test Connection في صف المزوّد. يجب أن ترى "
+"Connection successful. يعني HTTP 401 أن Project ID أو رمز API غير صحيح أو "
+"يحتوي على مسافات زائدة، أما خطأ الاتصال أو HTTP 404 فيعني عادةً أن Space URL"
+" غير صحيح."
 
 msgid "How to configure Telnyx (Beta)"
-msgstr ""
+msgstr "كيفية إعداد Telnyx (تجريبي)"
 
-msgid "Go to Auth → API Keys → Create API Key. Copy the generated key."
-msgstr ""
+msgid "You need a Telnyx account. Sign up free at"
+msgstr "تحتاج إلى حساب Telnyx. سجّل مجانًا عبر"
 
-msgid "Connection ID"
-msgstr ""
-
-msgid ""
-"Go to Voice → Connections → create or select a TeXML App. Copy the "
-"Connection ID from the app details."
-msgstr ""
-
-msgid "Go to Numbers → My Numbers and copy your number in E.164 format."
-msgstr ""
+msgid "and sign in to the portal at"
+msgstr "وسجّل الدخول إلى البوابة على"
 
 msgid ""
-"Optional. Set in your Telnyx webhook URL settings and enter the same secret "
-"here."
+"New accounts start at the Pretrial level (shown next to the Upgrade link at "
+"the top of the portal). Some features, such as Verified Numbers, are blocked"
+" at that level — see Part 2."
 msgstr ""
+"تبدأ الحسابات الجديدة بمستوى Pretrial (يظهر بجوار رابط Upgrade في أعلى "
+"البوابة). بعض الميزات، مثل Verified Numbers، محظورة في هذا المستوى — راجع "
+"الجزء 2."
+
+msgid "Part 1 — Collect your details from Telnyx"
+msgstr "الجزء 1 — اجمع بياناتك من Telnyx"
+
+msgid "Create an API key"
+msgstr "أنشئ مفتاح API"
+
+msgid ""
+"Click the profile icon at the top right and choose API keys. Click Create "
+"API Key and copy the key straight away — it is shown only once. It starts "
+"with KEY. This is the Auth Token / API Secret in the CRM form."
+msgstr ""
+"انقر على أيقونة الملف الشخصي أعلى اليمين واختر API keys. انقر على Create API"
+" Key وانسخ المفتاح فورًا لأنه يظهر مرة واحدة فقط. يبدأ بـ KEY. هذا هو Auth "
+"Token / API Secret في نموذج النظام."
+
+msgid "Create a Voice API application"
+msgstr "أنشئ تطبيق Voice API"
+
+msgid ""
+"In the left sidebar open Programmable Voice → Applications and click Add new"
+" application (choose the Voice API / Call Control type, not TeXML). Give it "
+"a name such as CRM Calls. If the form asks for a webhook URL, enter any "
+"valid https:// address; the CRM supplies its own webhook for every call."
+msgstr ""
+"في الشريط الجانبي الأيسر افتح Programmable Voice ← Applications وانقر على "
+"Add new application (اختر النوع Voice API / Call Control وليس TeXML). أعطه "
+"اسمًا مثل CRM Calls. إذا طلب النموذج عنوان webhook، فأدخل أي عنوان https:// "
+"صالح، فالنظام يوفّر webhook الخاص به لكل مكالمة."
+
+msgid "Set up outbound calling on the application"
+msgstr "اضبط الاتصال الصادر في التطبيق"
+
+msgid ""
+"In the application's settings find the Outbound tab (or Outbound Voice "
+"Profile) and select an Outbound Voice Profile. If none exists, create one "
+"under Outbound Voice in the sidebar and allow the countries you will call. "
+"Save the application."
+msgstr ""
+"في إعدادات التطبيق ابحث عن تبويب Outbound (أو Outbound Voice Profile) واختر "
+"Outbound Voice Profile. إذا لم يوجد أي ملف، فأنشئ واحدًا ضمن Outbound Voice "
+"في الشريط الجانبي واسمح بالدول التي ستتصل بها. ثم احفظ التطبيق."
+
+msgid "Copy the Connection ID"
+msgstr "انسخ Connection ID"
+
+msgid ""
+"Open the application again and copy its ID (a long value like "
+"1234567890123456789). This is the Connection ID in the CRM form."
+msgstr ""
+"افتح التطبيق مرة أخرى وانسخ معرّفه (قيمة طويلة مثل 1234567890123456789). هذا"
+" هو Connection ID في نموذج النظام."
+
+msgid "Buy a phone number"
+msgstr "اشترِ رقم هاتف"
+
+msgid ""
+"In the sidebar open Numbers → Phone Numbers and click Buy number. Pick a "
+"number with Voice enabled and complete the order. Phone Numbers only lists "
+"numbers you buy from Telnyx — your personal mobile number will not appear "
+"there."
+msgstr ""
+"في الشريط الجانبي افتح Numbers ← Phone Numbers وانقر على Buy number. اختر "
+"رقمًا مفعّلًا فيه Voice وأكمل الطلب. تعرض Phone Numbers الأرقام التي تشتريها"
+" من Telnyx فقط، ولن يظهر فيها رقم هاتفك المحمول الشخصي."
+
+msgid "Link the number to your application"
+msgstr "اربط الرقم بتطبيقك"
+
+msgid ""
+"In Numbers → Phone Numbers, open the number and set its Voice connection to "
+"the application you created."
+msgstr ""
+"في Numbers ← Phone Numbers افتح الرقم واضبط Voice connection على التطبيق "
+"الذي أنشأته."
+
+msgid "Copy the number"
+msgstr "انسخ الرقم"
+
+msgid ""
+"Copy it in E.164 format: a plus sign, the country code, then the digits with"
+" no spaces, brackets or dashes (e.g. +12125551234). This is your Default "
+"Caller ID."
+msgstr ""
+"انسخه بصيغة E.164: علامة زائد ثم رمز البلد ثم الأرقام دون مسافات أو أقواس أو"
+" شرطات (مثال: +12125551234). هذا هو معرّف المتصل الافتراضي."
+
+msgid "Part 2 — Pretrial accounts: upgrade before you test"
+msgstr "الجزء 2 — حسابات Pretrial: قم بالترقية قبل الاختبار"
+
+msgid ""
+"Open Numbers → Verified Numbers. If it shows “This feature is not permitted "
+"at this account level”, your account is still at the Pretrial level. Click "
+"Upgrade at the top of the portal and complete the steps Telnyx asks for "
+"(such as account verification or adding a payment method). After the "
+"upgrade:"
+msgstr ""
+"افتح Numbers ← Verified Numbers. إذا ظهرت الرسالة “This feature is not "
+"permitted at this account level” فإن حسابك لا يزال في مستوى Pretrial. انقر "
+"على Upgrade في أعلى البوابة وأكمل الخطوات التي تطلبها Telnyx (مثل التحقق من "
+"الحساب أو إضافة وسيلة دفع). بعد الترقية:"
+
+msgid ""
+"Open Numbers → Verified Numbers → Verify Number and add the mobile number "
+"you want to test with, including the country code."
+msgstr ""
+"افتح Numbers ← Verified Numbers ← Verify Number وأضف رقم الهاتف المحمول الذي"
+" تريد الاختبار به مع رمز البلد."
+
+msgid "Enter the verification code Telnyx sends or reads out."
+msgstr "أدخل رمز التحقق الذي ترسله Telnyx أو تنطق به."
+
+msgid "Any label, for example Telnyx Main."
+msgstr "أي تسمية، مثل Telnyx Main."
+
+msgid "Select Telnyx (Beta)."
+msgstr "اختر Telnyx (Beta)."
+
+msgid "Paste the Telnyx phone number you bought in Part 1."
+msgstr "الصق رقم هاتف Telnyx الذي اشتريته في الجزء 1."
+
+msgid "Paste the API key (starts with KEY)."
+msgstr "الصق مفتاح API (يبدأ بـ KEY)."
+
+msgid "Paste the application ID from Part 1."
+msgstr "الصق معرّف التطبيق من الجزء 1."
+
+msgid ""
+"Required. Paste your Telnyx Public Key (profile icon → API keys → Public "
+"Key) — it is not a password you make up. Status callbacks that fail the "
+"signature check are rejected."
+msgstr ""
+"مطلوب. الصق Telnyx Public Key الخاص بك (أيقونة الملف الشخصي ← API keys ← "
+"Public Key) — فهو ليس كلمة مرور تختلقها. تُرفض استدعاءات الحالة التي تفشل في"
+" التحقق من التوقيع."
+
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the API key is wrong or has"
+" extra spaces; HTTP 403 means your account level does not allow the request."
+msgstr ""
+"انقر على حفظ ثم استخدم إجراء Test Connection في صف المزوّد. يجب أن ترى "
+"Connection successful. يعني HTTP 401 أن مفتاح API غير صحيح أو يحتوي على "
+"مسافات زائدة، ويعني HTTP 403 أن مستوى حسابك لا يسمح بالطلب."
 
 msgid "How to configure Sinch (Beta)"
-msgstr ""
+msgstr "كيفية إعداد Sinch (تجريبي)"
 
-msgid "Account SID (Project ID)"
-msgstr ""
+msgid "You need a Sinch account. Sign up at"
+msgstr "تحتاج إلى حساب Sinch. سجّل عبر"
 
-msgid "Found at the top of the Dashboard under your project name."
-msgstr ""
-
-msgid ""
-"Go to Settings → Access Keys → New Key. Copy the Key Secret (shown only "
-"once)."
-msgstr ""
+msgid "(new accounts get free trial credit)."
+msgstr "(تحصل الحسابات الجديدة على رصيد تجريبي مجاني)."
 
 msgid ""
-"Go to Numbers → Your Virtual Numbers and copy your outbound number in E.164 "
-"format."
+"The CRM uses the Sinch Voice API, so you need a Voice app — not an Access "
+"Key or the Project ID."
 msgstr ""
+"يستخدم النظام Sinch Voice API، لذا تحتاج إلى تطبيق Voice — وليس Access Key "
+"أو Project ID."
+
+msgid "Part 1 — Collect your details from Sinch"
+msgstr "الجزء 1 — اجمع بياناتك من Sinch"
+
+msgid "Sign in to the Sinch Dashboard"
+msgstr "سجّل الدخول إلى Sinch Dashboard"
+
+msgid "Create a Voice app"
+msgstr "أنشئ تطبيق Voice"
+
+msgid ""
+"In the left menu open Voice → Apps and click Create new app. Give it a name "
+"such as CRM Calls and save it. If it asks for a callback URL you can leave "
+"it empty."
+msgstr ""
+"في القائمة اليسرى افتح Voice ← Apps وانقر على Create new app. أعطه اسمًا مثل"
+" CRM Calls واحفظه. إذا طلب عنوان رد اتصال (callback URL) فيمكنك تركه فارغًا."
+
+msgid "Copy the Application Key"
+msgstr "انسخ Application Key"
+
+msgid ""
+"Open the app you just created. The Application Key is shown on its page. "
+"This is the Account SID in the CRM form."
+msgstr ""
+"افتح التطبيق الذي أنشأته للتو. يظهر Application Key في صفحته. هذا هو Account"
+" SID في نموذج النظام."
+
+msgid "Copy the Application Secret"
+msgstr "انسخ Application Secret"
+
+msgid ""
+"On the same page copy the Application Secret (reveal it first if it is "
+"hidden). This is the Auth Token / API Secret in the CRM form. Treat it like "
+"a password."
+msgstr ""
+"في الصفحة نفسها انسخ Application Secret (أظهره أولًا إن كان مخفيًا). هذا هو "
+"Auth Token / API Secret في نموذج النظام. تعامل معه كما تتعامل مع كلمة "
+"المرور."
+
+msgid "Get a phone number"
+msgstr "احصل على رقم هاتف"
+
+msgid ""
+"Open Numbers → Your virtual numbers. If the list is empty, rent a number "
+"with Voice capability. Then assign that number to your Voice app. Calls can "
+"only be placed from a number on your account."
+msgstr ""
+"افتح Numbers ← Your virtual numbers. إذا كانت القائمة فارغة، فاستأجر رقمًا "
+"يدعم Voice، ثم عيّن هذا الرقم لتطبيق Voice الخاص بك. لا يمكن إجراء المكالمات"
+" إلا من رقم ضمن حسابك."
+
+msgid "Part 2 — Trial accounts: the number you will call"
+msgstr "الجزء 2 — الحسابات التجريبية: الرقم الذي ستتصل به"
+
+msgid ""
+"On a trial account Sinch usually lets you call only the phone number you "
+"verified when you signed up. Use that number on the Lead or Contact you test"
+" with. Calls to other numbers are rejected until you add funds."
+msgstr ""
+"في الحساب التجريبي عادةً ما يتيح لك Sinch الاتصال برقم الهاتف الذي تحققت منه"
+" عند التسجيل فقط. استخدم هذا الرقم في العميل المحتمل أو جهة الاتصال التي "
+"تختبر بها. تُرفض المكالمات إلى الأرقام الأخرى إلى أن تضيف رصيدًا."
+
+msgid "Any label, for example Sinch Main."
+msgstr "أي تسمية، مثل Sinch Main."
+
+msgid "Select Sinch (Beta)."
+msgstr "اختر Sinch (Beta)."
+
+msgid "Paste the Sinch phone number from Part 1."
+msgstr "الصق رقم هاتف Sinch من الجزء 1."
+
+msgid "Paste the Application Key."
+msgstr "الصق Application Key."
+
+msgid "Paste the Application Secret."
+msgstr "الصق Application Secret."
+
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the Application Key or "
+"Secret is wrong or has extra spaces."
+msgstr ""
+"انقر على حفظ ثم استخدم إجراء Test Connection في صف المزوّد. يجب أن ترى "
+"Connection successful. يعني HTTP 401 أن Application Key أو Secret غير صحيح "
+"أو يحتوي على مسافات زائدة."
 
 msgid "How to configure Exotel (Beta)"
-msgstr ""
+msgstr "كيفية إعداد Exotel (تجريبي)"
 
-msgid "Account SID (SID)"
-msgstr ""
+msgid "You need an Exotel account. Sign up at"
+msgstr "تحتاج إلى حساب Exotel. سجّل عبر"
 
-msgid "Go to Settings → API → Your SID. This is your Exotel account SID."
-msgstr ""
-
-msgid "Same API Settings page — copy the API Token."
-msgstr ""
+msgid "and sign in to the dashboard at"
+msgstr "وسجّل الدخول إلى لوحة المعلومات على"
 
 msgid ""
-"Go to Settings → API Keys → Create a new key and copy the generated API Key."
+"Exotel may ask you to complete verification (KYC) before your ExoPhone can "
+"be used for calls."
 msgstr ""
+"قد يطلب منك Exotel إكمال التحقق (KYC) قبل أن يصبح بالإمكان استخدام ExoPhone "
+"للمكالمات."
 
-msgid "Go to Numbers → Exophone Numbers and copy your Exophone number."
+msgid ""
+"How calls work: Exotel first rings the agent's own phone, and when the agent"
+" answers it connects the customer. The ExoPhone is shown to both as the "
+"caller ID. So you need an ExoPhone (admin) and each agent needs to enter "
+"their own mobile number (Part 4)."
 msgstr ""
+"كيف تعمل المكالمات: يتصل Exotel أولًا بهاتف الوكيل نفسه، وعندما يجيب الوكيل "
+"يربط العميل. يظهر ExoPhone لكليهما كمعرّف للمتصل. لذلك تحتاج إلى ExoPhone "
+"(المسؤول) ويحتاج كل وكيل إلى إدخال رقم هاتفه المحمول الخاص (الجزء 4)."
+
+msgid "Part 1 — Collect your details from Exotel"
+msgstr "الجزء 1 — اجمع بياناتك من Exotel"
+
+msgid "Open the API settings"
+msgstr "افتح إعدادات API"
+
+msgid ""
+"In the dashboard open Settings → API Settings (it may be listed under API in"
+" the menu). This page shows your Account SID, API Key and API Token."
+msgstr ""
+"في لوحة المعلومات افتح Settings ← API Settings (وقد تجدها ضمن API في "
+"القائمة). تعرض هذه الصفحة Account SID وAPI Key وAPI Token."
+
+msgid ""
+"Copy the value labelled Account SID. This is the Account SID in the CRM "
+"form."
+msgstr "انسخ القيمة المسماة Account SID. هذا هو Account SID في نموذج النظام."
+
+msgid "Copy the API Key"
+msgstr "انسخ API Key"
+
+msgid ""
+"Copy the API Key. If there is none, click the button to create one. This is "
+"the API Key in the CRM form."
+msgstr ""
+"انسخ API Key. إذا لم يوجد، فانقر على الزر لإنشاء واحد. هذا هو API Key في "
+"نموذج النظام."
+
+msgid "Copy the API Token"
+msgstr "انسخ API Token"
+
+msgid ""
+"Copy the API Token (reveal it first if it is hidden). This is the Auth Token"
+" / API Secret in the CRM form. Treat it like a password."
+msgstr ""
+"انسخ API Token (أظهره أولًا إن كان مخفيًا). هذا هو Auth Token / API Secret "
+"في نموذج النظام. تعامل معه كما تتعامل مع كلمة المرور."
+
+msgid "Find your ExoPhone"
+msgstr "ابحث عن ExoPhone الخاص بك"
+
+msgid ""
+"In the dashboard open the ExoPhones page (under Numbers or Phone Numbers). "
+"Copy the number assigned to your account. This is your Default Caller ID."
+msgstr ""
+"في لوحة المعلومات افتح صفحة ExoPhones (ضمن Numbers أو Phone Numbers). انسخ "
+"الرقم المخصص لحسابك. هذا هو معرّف المتصل الافتراضي."
+
+msgid "Part 2 — Trial accounts: the numbers you will call"
+msgstr "الجزء 2 — الحسابات التجريبية: الأرقام التي ستتصل بها"
+
+msgid ""
+"A trial Exotel account can usually call only numbers that you have added or "
+"verified in the dashboard. Add the agent's phone and the test customer's "
+"phone there before you test."
+msgstr ""
+"عادةً لا يستطيع حساب Exotel التجريبي الاتصال إلا بالأرقام التي أضفتها أو "
+"تحققت منها في لوحة المعلومات. أضف هاتف الوكيل وهاتف العميل التجريبي هناك قبل"
+" الاختبار."
+
+msgid "Any label, for example Exotel Main."
+msgstr "أي تسمية، مثل Exotel Main."
+
+msgid "Select Exotel (Beta)."
+msgstr "اختر Exotel (Beta)."
+
+msgid "Paste the ExoPhone number."
+msgstr "الصق رقم ExoPhone."
+
+msgid "Paste the Account SID."
+msgstr "الصق Account SID."
+
+msgid "Paste the API Key."
+msgstr "الصق API Key."
+
+msgid "Paste the API Token."
+msgstr "الصق API Token."
+
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the API Key, API Token or "
+"Account SID is wrong or has extra spaces."
+msgstr ""
+"انقر على حفظ ثم استخدم إجراء Test Connection في صف المزوّد. يجب أن ترى "
+"Connection successful. يعني HTTP 401 أن API Key أو API Token أو Account SID "
+"غير صحيح أو يحتوي على مسافات زائدة."
+
+msgid "Part 4 — Each agent enters their own phone number"
+msgstr "الجزء 4 — يدخل كل وكيل رقم هاتفه الخاص"
+
+msgid ""
+"Every user who will place calls opens My Settings → Calls, finds this "
+"provider, enters their own mobile number (the phone Exotel should ring "
+"first, with country code, e.g. +919876543210) and clicks Save. Without it, "
+"Exotel has no agent phone to ring."
+msgstr ""
+"يفتح كل مستخدم سيجري مكالمات My Settings ← Calls، ويجد هذا المزوّد، ويدخل "
+"رقم هاتفه المحمول (الهاتف الذي يجب أن يتصل به Exotel أولًا، مع رمز البلد، "
+"مثال: +919876543210) ثم ينقر على حفظ. وبدون ذلك لن يجد Exotel هاتف وكيل "
+"ليتصل به."
 
 msgid "How to configure Mock (Testing)"
-msgstr ""
+msgstr "كيفية إعداد Mock (للاختبار)"
 
 msgid ""
 "Mock provider requires no real credentials. It simulates calls locally for "
 "development and testing."
 msgstr ""
+"لا يتطلب مزوّد Mock أي بيانات اعتماد حقيقية. فهو يحاكي المكالمات محليًا "
+"لأغراض التطوير والاختبار."
 
 msgid "Auth Token"
-msgstr ""
+msgstr "Auth Token"
 
 msgid "Enter any value (e.g. test-token)."
-msgstr ""
+msgstr "أدخل أي قيمة (مثال: test-token)."
 
 msgid "Enter any phone number in E.164 format (e.g. +919XXXXXXXXX)."
-msgstr ""
+msgstr "أدخل أي رقم هاتف بصيغة E.164 (مثال: +919XXXXXXXXX)."
 
 msgid "Caller ID"
-msgstr ""
-
-msgid "(optional)"
-msgstr ""
+msgstr "معرّف المتصل"
 
 msgid "Your phone number (e.g. +919XXXXXXXXX)"
-msgstr ""
+msgstr "رقم هاتفك (مثال: +919XXXXXXXXX)"
 
-msgid ""
-"Leave blank to use the provider's default number set by your administrator."
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "Close"
-msgstr ""
-
-msgid "Call Log Detail"
-msgstr ""
-
-msgid "From"
-msgstr ""
-
-msgid "To"
-msgstr ""
-
-msgid "Duration"
-msgstr ""
-
-msgid "Started"
-msgstr ""
-
-msgid "Ended"
-msgstr ""
-
-msgid "Related"
-msgstr ""
-
-msgid "Recording"
-msgstr ""
+msgid "Search"
+msgstr "بحث"
 
 msgid "via"
-msgstr ""
+msgstr "عبر"
+
+msgid "Close"
+msgstr "إغلاق"
 
 msgid "Hang Up"
-msgstr ""
+msgstr "إنهاء المكالمة"
 
 msgid "Cancel Call"
-msgstr ""
+msgstr "إلغاء المكالمة"
 
 msgid "Call Accounts"
-msgstr ""
+msgstr "حسابات الاتصال"
 
 msgid "Manage the calling accounts connected to your profile."
-msgstr ""
-
-msgid "Call Integration Disabled"
-msgstr ""
+msgstr "أدر حسابات الاتصال المرتبطة بملفك الشخصي."
 
 msgid ""
 "Call integration is not currently enabled for your account. Please contact "
 "your administrator."
-msgstr ""
-
-msgid "No Providers Configured"
-msgstr ""
+msgstr "تكامل الاتصال غير مفعّل حاليًا لحسابك. يُرجى التواصل مع المسؤول."
 
 msgid ""
-"Ask your administrator to add a provider under Settings → Integrations → "
-"Call Integration."
-msgstr ""
+"No calling provider is available yet. Please contact your administrator."
+msgstr "لا يتوفر مزوّد اتصال بعد. يُرجى التواصل مع المسؤول."
 
-msgid "Configuration saved."
-msgstr ""
+msgid "Configured"
+msgstr "تم الإعداد"
 
-msgid "Edit Configuration"
-msgstr ""
+msgid "Not configured"
+msgstr "لم يتم الإعداد"
+
+msgid "By default, the number set by your administrator is used."
+msgstr "يُستخدم الرقم الذي حدّده المسؤول افتراضيًا."
 
 msgid "Call"
-msgstr ""
+msgstr "اتصال"
 
 msgid "Make a Call"
-msgstr ""
+msgstr "إجراء مكالمة"
 
 msgid "Phone Number"
-msgstr ""
+msgstr "رقم الهاتف"
 
 msgid "+1234567890"
-msgstr ""
+msgstr "+1234567890"
 
 msgid "No phone number found on this record. Please enter one."
-msgstr ""
+msgstr "لم يتم العثور على رقم هاتف في هذا السجل. يُرجى إدخال رقم."
 
 msgid "Select Provider"
-msgstr ""
+msgstr "اختر المزوّد"
 
-msgid "Cancel"
-msgstr ""
+msgid "No calling provider is available. Please contact your administrator."
+msgstr "لا يتوفر مزوّد اتصال. يُرجى التواصل مع المسؤول."
 
 msgid "Call Now"
-msgstr ""
+msgstr "اتصل الآن"
 
-msgid "Connect a calling provider to make and log calls from Horilla."
-msgstr ""
+msgid "Connect a calling provider to make and log calls."
+msgstr "اربط مزوّد اتصال لإجراء المكالمات وتسجيلها."
 
 msgid "Call Settings"
-msgstr ""
+msgstr "إعدادات الاتصال"
 
 msgid ""
 "Enable call integration to allow users to make and receive calls directly "
 "from any record."
 msgstr ""
+"فعّل تكامل الاتصال للسماح للمستخدمين بإجراء المكالمات واستقبالها مباشرةً من "
+"أي سجل."
 
 msgid "Enable Call Integration"
-msgstr ""
-
-msgid "Enable Call Integration?"
-msgstr ""
-
-msgid "Disabled — users cannot make calls"
-msgstr ""
-
-msgid "Let users make & receive calls directly from any record."
-msgstr ""
-
-msgid "Enabled — users can make and receive calls"
-msgstr ""
+msgstr "تفعيل تكامل الاتصال"
 
 msgid "Disable Call Integration?"
-msgstr ""
+msgstr "تعطيل تكامل الاتصال؟"
 
 msgid "Users will no longer be able to make calls from the CRM."
-msgstr ""
+msgstr "لن يتمكن المستخدمون بعد الآن من إجراء مكالمات من النظام."
+
+msgid "Enable Call Integration?"
+msgstr "تفعيل تكامل الاتصال؟"
+
+msgid "Enabled — users can make and receive calls"
+msgstr "مفعّل — يمكن للمستخدمين إجراء المكالمات واستقبالها"
+
+msgid "Disabled — users cannot make calls"
+msgstr "معطّل — لا يمكن للمستخدمين إجراء المكالمات"
 
 msgid "Choose who can initiate calls."
-msgstr ""
+msgstr "اختر من يمكنه بدء المكالمات."
 
 msgid "Set access to All Users?"
-msgstr ""
+msgstr "تعيين الوصول لجميع المستخدمين؟"
 
 msgid "Every user in the company will be able to initiate calls."
-msgstr ""
+msgstr "سيتمكن كل مستخدم في الشركة من بدء المكالمات."
+
+msgid "All Users"
+msgstr "جميع المستخدمين"
 
 msgid "Every user in the company can use call integration."
-msgstr ""
+msgstr "يمكن لكل مستخدم في الشركة استخدام تكامل الاتصال."
+
+msgid "Click To Activate"
+msgstr "انقر للتفعيل"
 
 msgid "Switch to Specific Roles?"
-msgstr ""
+msgstr "التبديل إلى أدوار محددة؟"
 
 msgid "Only users with selected roles will be able to make calls."
-msgstr ""
+msgstr "سيتمكن المستخدمون ذوو الأدوار المحددة فقط من إجراء المكالمات."
+
+msgid "Specific Roles"
+msgstr "أدوار محددة"
 
 msgid "Only users with selected roles can use call integration."
-msgstr ""
+msgstr "يمكن للمستخدمين ذوي الأدوار المحددة فقط استخدام تكامل المكالمات."
 
-msgid "Click to add or remove roles."
-msgstr ""
+msgid "· Click To Add Or Remove Roles"
+msgstr "· انقر لإضافة الأدوار أو إزالتها"
 
-msgid "role"
-msgstr ""
+msgid "Role(s)"
+msgstr "الدور/الأدوار"
 
-msgid "roles"
-msgstr ""
+msgid "Click To Select"
+msgstr "انقر للاختيار"
 
 msgid "Switch to Specific Users?"
-msgstr ""
+msgstr "التبديل إلى مستخدمين محددين؟"
 
 msgid "Only individually selected users will be able to make calls."
-msgstr ""
+msgstr "سيتمكن المستخدمون المحددون بشكل فردي فقط من إجراء المكالمات."
+
+msgid "Specific Users"
+msgstr "مستخدمون محددون"
 
 msgid "Only selected individual users can use call integration."
-msgstr ""
+msgstr "يمكن للمستخدمين الأفراد المحددين فقط استخدام تكامل المكالمات."
 
-msgid "Click to add or remove users."
-msgstr ""
+msgid "· Click To Add Or Remove Users"
+msgstr "· انقر لإضافة المستخدمين أو إزالتهم"
 
-msgid "user"
-msgstr ""
+msgid "User(s)"
+msgstr "المستخدم/المستخدمون"
 
-msgid "users"
-msgstr ""
+msgid "Show or hide the provider setup guides"
+msgstr "إظهار أو إخفاء أدلة إعداد المزوّدين"
 
-msgid "Setup guides"
-msgstr ""
+msgid "Setup Guide"
+msgstr "دليل الإعداد"
 
 msgid "Add"
-msgstr ""
+msgstr "إضافة"
+
+msgid "Call integration is not enabled for you."
+msgstr "تكامل المكالمات غير مفعّل لك."
 
 msgid "Please enter a phone number to call."
-msgstr ""
+msgstr "يرجى إدخال رقم هاتف للاتصال."
 
 msgid "Provider not found."
-msgstr ""
+msgstr "لم يتم العثور على المزوّد."
+
+msgid "Could not reach the calling provider. Please try again later."
+msgstr "تعذر الوصول إلى مزوّد الاتصال. يرجى المحاولة لاحقاً."
 
 msgid "Initiating…"
-msgstr ""
+msgstr "جارٍ البدء…"
+
+msgid "This record is read-only."
+msgstr "هذا السجل للقراءة فقط."
 
 msgid "Ringing…"
-msgstr ""
+msgstr "جارٍ الرنين…"
 
 msgid "Call Ended"
-msgstr ""
+msgstr "انتهت المكالمة"
 
 msgid "Call Declined"
-msgstr ""
+msgstr "تم رفض المكالمة"
 
 msgid "Call Failed"
-msgstr ""
+msgstr "فشلت المكالمة"
 
 msgid "Call Cancelled"
-msgstr ""
+msgstr "تم إلغاء المكالمة"
 
-msgid "Date & Time"
-msgstr ""
+msgid "Could not cancel the call. Please try again."
+msgstr "تعذر إلغاء المكالمة. يرجى المحاولة مرة أخرى."
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Call integration is disabled. Enable it to continue."
+msgstr "تكامل المكالمات معطّل. قم بتفعيله للمتابعة."
+
+msgid "enabled"
+msgstr "مفعّل"
+
+msgid "disabled"
+msgstr "معطّل"
+
+#, python-format
+msgid "Call integration is already %(state)s."
+msgstr "تكامل المكالمات %(state)s بالفعل."
+
+msgid "Call integration is disabled. Enable it to change access."
+msgstr "تكامل المكالمات معطّل. قم بتفعيله لتغيير الصلاحيات."
+
+msgid "Access set to All Users."
+msgstr "تم تعيين الوصول لجميع المستخدمين."
 
 msgid "Access Control"
-msgstr ""
+msgstr "التحكم في الوصول"
 
 msgid "Providers"
-msgstr ""
+msgstr "المزوّدون"
 
-msgid "Select Roles"
-msgstr ""
+msgid "Allowed roles updated."
+msgstr "تم تحديث الأدوار المسموح بها."
 
-msgid "Select Users"
-msgstr ""
+msgid "Allowed users updated."
+msgstr "تم تحديث المستخدمين المسموح لهم."
 
-msgid "Roles with Call Access"
-msgstr ""
+msgid "No Matching Results"
+msgstr "لا توجد نتائج مطابقة"
 
-msgid "No roles selected yet."
-msgstr ""
+msgid "Nothing Selected Yet"
+msgstr "لم يتم تحديد أي شيء بعد"
 
-msgid "Users with Call Access"
-msgstr ""
+msgid "Roles With Call Access"
+msgstr "الأدوار التي لديها صلاحية المكالمات"
 
-msgid "No users selected yet."
-msgstr ""
+msgid "Users With Call Access"
+msgstr "المستخدمون الذين لديهم صلاحية المكالمات"
+
+msgid ""
+"This calling provider no longer exists or is inactive. Your changes were not"
+" saved."
+msgstr "مزوّد الاتصال هذا لم يعد موجوداً أو غير نشط. لم يتم حفظ تغييراتك."
+
+msgid "Caller ID is required. Your changes were not saved."
+msgstr "معرّف المتصل مطلوب. لم يتم حفظ تغييراتك."
 
 msgid "Provider not found"
-msgstr ""
+msgstr "لم يتم العثور على المزوّد"
 
 msgid "Connection successful"
-msgstr ""
+msgstr "تم الاتصال بنجاح"
 
 msgid "Connection failed"
-msgstr ""
+msgstr "فشل الاتصال"
 
 msgid "Provider status updated successfully."
-msgstr ""
+msgstr "تم تحديث حالة المزوّد بنجاح."
+
+msgid "Invalid or missing webhook signature."
+msgstr "توقيع الويب هوك غير صالح أو مفقود."

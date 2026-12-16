@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,33 +16,68 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Campaigns"
 msgstr "الحملات"
 
-#, fuzzy
-#| msgid "Campaigns"
 msgid "Campaigns by Type"
-msgstr "الحملات"
+msgstr "الحملات حسب النوع"
 
-#, fuzzy
-#| msgid "Campaigns"
 msgid "Campaigns by Status"
-msgstr "الحملات"
+msgstr "الحملات حسب الحالة"
 
 msgid "Campaign Activity Status"
-msgstr ""
+msgstr "حالة نشاط الحملة"
+
+msgid "Actual Return by Campaign Type"
+msgstr "العائد الفعلي حسب نوع الحملة"
+
+msgid "Return (won revenue ÷ spend)"
+msgstr "العائد (الإيرادات المحققة ÷ الإنفاق)"
+
+msgid "Running Campaigns"
+msgstr "الحملات الجارية"
+
+msgid "Campaign Spend"
+msgstr "إنفاق الحملة"
+
+msgid "Expected Campaign Revenue"
+msgstr "إيرادات الحملة المتوقعة"
+
+msgid "No campaigns are running."
+msgstr "لا توجد حملات جارية."
+
+msgid "Campaign"
+msgstr "الحملة"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Ends On"
+msgstr "تنتهي في"
+
+msgid "Budget"
+msgstr "الميزانية"
+
+msgid "Spent"
+msgstr "المنفق"
+
+msgid "Revenue actually won divided by money spent, for each channel"
+msgstr "الإيرادات المحققة فعلياً مقسومة على المبلغ المنفق، لكل قناة"
 
 msgid ""
-"Invalid parent campaign. This relationship would create a circular hierarchy."
-msgstr ""
+"Invalid parent campaign. This relationship would create a circular "
+"hierarchy."
+msgstr "حملة رئيسية غير صالحة. ستنشئ هذه العلاقة تسلسلاً هرمياً دائرياً."
+
+msgid "Select a lead."
+msgstr "اختر عميلاً محتملاً."
+
+msgid "Select a contact."
+msgstr "اختر جهة اتصال."
 
 msgid "Select Campaign"
-msgstr "اختر الحملة"
-
-msgid "Select campaign"
 msgstr "اختر الحملة"
 
 msgid "Please select campaign."
@@ -75,14 +110,8 @@ msgstr "عميل محتمل"
 msgid "Contact"
 msgstr "جهة اتصال"
 
-msgid "Campaign"
-msgstr "الحملة"
-
 msgid "Member Status"
 msgstr "حالة العضو"
-
-msgid "Type"
-msgstr "النوع"
 
 msgid "Campaign Member"
 msgstr "عضو الحملة"
@@ -190,13 +219,64 @@ msgid "Responses in Campaign"
 msgstr "الردود في الحملة"
 
 msgid "ROI %"
-msgstr ""
+msgstr "العائد على الاستثمار %"
 
 msgid "Campaign Hierarchy"
 msgstr "تسلسل الحملة"
 
-msgid "Close"
-msgstr "إغلاق"
+msgid "Working with the Campaigns List"
+msgstr "العمل مع قائمة الحملات"
+
+msgid ""
+"Find your marketing campaigns, switch layouts, select rows and add a new "
+"campaign."
+msgstr ""
+"اعثر على حملاتك التسويقية، وبدّل التخطيطات، وحدد الصفوف وأضف حملة جديدة."
+
+msgid "campaigns"
+msgstr "الحملات"
+
+msgid "A campaign is a marketing effort, like an email, webinar or ad."
+msgstr ""
+"الحملة هي جهد تسويقي، مثل رسالة بريد إلكتروني أو ندوة عبر الإنترنت أو إعلان."
+
+msgid "Add a new campaign here. A short form opens."
+msgstr "أضف حملة جديدة هنا. سيُفتح نموذج قصير."
+
+msgid "Inside a Campaign"
+msgstr "داخل الحملة"
+
+msgid ""
+"The summary, status and tabs of a campaign: activity, members, related "
+"opportunities, notes and history."
+msgstr ""
+"ملخص الحملة وحالتها وعلامات التبويب الخاصة بها: النشاط والأعضاء والفرص ذات "
+"الصلة والملاحظات والسجل."
+
+msgid "One campaign in full: its dates, status and linked records."
+msgstr "حملة واحدة بالتفصيل: تواريخها وحالتها والسجلات المرتبطة بها."
+
+msgid ""
+"The campaign's status: New, Planned, In Progress, Completed or Aborted. "
+"Click one to update it."
+msgstr ""
+"حالة الحملة: جديدة، مخططة، قيد التنفيذ، مكتملة أو ملغاة. انقر على إحداها "
+"لتحديثها."
+
+msgid "The leads and contacts you are reaching."
+msgstr "العملاء المحتملون وجهات الاتصال الذين تصل إليهم."
+
+msgid "Child Campaigns"
+msgstr "الحملات الفرعية"
+
+msgid "Smaller campaigns that belong to this one."
+msgstr "حملات أصغر تنتمي إلى هذه الحملة."
+
+msgid "Related Opportunities"
+msgstr "الفرص ذات الصلة"
+
+msgid "Deals this campaign helped create."
+msgstr "الصفقات التي ساعدت هذه الحملة في إنشائها."
 
 msgid "Campaign Information"
 msgstr "معلومات الحملة"
@@ -207,14 +287,17 @@ msgstr "المعلومات المالية"
 msgid "Additional Information"
 msgstr "معلومات إضافية"
 
+msgid "Single-Step Form"
+msgstr "نموذج بخطوة واحدة"
+
+msgid "Multi-Step Form"
+msgstr "نموذج متعدد الخطوات"
+
 msgid "Change Owner"
 msgstr "تغيير المالك"
 
 msgid "Add Child Campaign"
 msgstr "إضافة حملة فرعية"
-
-msgid "You must be logged in to perform this action."
-msgstr "يجب تسجيل الدخول للقيام بهذا الإجراء."
 
 msgid "No parent campaign specified in the request."
 msgstr "لم يتم تحديد حملة رئيسية في الطلب."
@@ -237,6 +320,14 @@ msgstr "ليس لديك الإذن للقيام بهذا الإجراء."
 msgid "This campaign doesn't have a parent campaign."
 msgstr "هذه الحملة لا تحتوي على حملة رئيسية."
 
+#, python-brace-format
+msgid ""
+"Successfully removed {child_campaign.campaign_name} from "
+"{parent_campaign.campaign_name}'s child campaigns."
+msgstr ""
+"تمت إزالة {child_campaign.campaign_name} بنجاح من الحملات الفرعية لـ "
+"{parent_campaign.campaign_name}."
+
 msgid "An error occurred while removing the child campaign."
 msgstr "حدث خطأ أثناء إزالة الحملة الفرعية."
 
@@ -251,11 +342,3 @@ msgstr "نسخ"
 
 msgid "View Hierarchy"
 msgstr "عرض التسلسل الهرمي"
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_campaign.campaign_name} from "
-#~ "{parent_campaign.campaign_name}'s child campaigns."
-#~ msgstr ""
-#~ "تمت إزالة {child_campaign.campaign_name} بنجاح من الحملات الفرعية لـ "
-#~ "{parent_campaign.campaign_name}."

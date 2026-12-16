@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,11 +14,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Notifications"
 msgstr "الإشعارات"
+
+msgid "Send as Notification"
+msgstr "إرسال كإشعار"
 
 msgid "Template title is required."
 msgstr "عنوان القالب مطلوب."
@@ -56,11 +58,18 @@ msgstr "الرسالة"
 msgid "Related Model"
 msgstr "النموذج المرتبط"
 
+msgid ""
+"A notification template with this title already exists in this company."
+msgstr "يوجد بالفعل قالب إشعار بهذا العنوان في هذه الشركة."
+
 msgid "Notification Template"
 msgstr "قالب الإشعار"
 
 msgid "Notification Templates"
 msgstr "قوالب الإشعار"
+
+msgid "General"
+msgstr "عام"
 
 msgid "Unmute notifications"
 msgstr "إلغاء كتم الإشعارات"
@@ -70,6 +79,17 @@ msgstr "كتم الإشعارات"
 
 msgid "Mark all as read"
 msgstr "وضع علامة مقروء للكل"
+
+#, python-format
+msgid "%(time)s ago by %(sender)s"
+msgstr "منذ %(time)s بواسطة %(sender)s"
+
+#, python-format
+msgid "%(time)s ago by "
+msgstr "منذ %(time)s بواسطة "
+
+msgid "System"
+msgstr "النظام"
 
 msgid "No unread notifications"
 msgstr "لا توجد إشعارات غير مقروءة"
@@ -86,20 +106,17 @@ msgstr "مسح الكل"
 msgid "No notifications"
 msgstr "لا توجد إشعارات"
 
-msgid "Close"
-msgstr "إغلاق"
-
 msgid "Enter Template Title"
 msgstr "أدخل عنوان القالب"
 
 msgid "Select content type (optional)"
 msgstr "حدد نوع المحتوى (اختياري)"
 
-msgid "Insert Field"
-msgstr "إدراج حقل"
-
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
+
+msgid "The requested record does not exist."
+msgstr "السجل المطلوب غير موجود."
 
 msgid "All notifications marked as read."
 msgstr "تم وضع علامة مقروء على جميع الإشعارات."
@@ -108,13 +125,13 @@ msgid "Notification Deleted."
 msgstr "تم حذف الإشعار."
 
 msgid "Customize the content of notifications sent to your users."
-msgstr ""
+msgstr "خصّص محتوى الإشعارات المرسلة إلى مستخدميك."
 
-msgid "Update Notification Template"
-msgstr "تحديث قالب الإشعار"
+msgid "Edit Notification Template"
+msgstr "تعديل قالب الإشعار"
 
-msgid "Update Template"
-msgstr "تحديث القالب"
+msgid "Edit Template"
+msgstr "تعديل القالب"
 
 msgid "Create Notification Template"
 msgstr "إنشاء قالب إشعار"

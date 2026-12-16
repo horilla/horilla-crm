@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid ""
 "Module for managing incoming and outgoing emails through mail servers and "
@@ -25,21 +24,147 @@ msgstr ""
 "وOutlook."
 
 msgid ""
-"Email pills and suggestions templates accept override URLs so non-Mail "
-"callers are not forced through Mail permission checks. Clear the suggestions "
-"dropdown on blur regardless of whether the typed value is a valid email."
+"Mails to wrong addresses are marked Bounced, incoming subjects are decoded, "
+"and bounce notices stay out of the Inbox. The Outbox, test mail and mail "
+"template forms are fixed, and a duplicate template title shows on the form. "
+"Users with only the change permission can edit mail and notification "
+"templates. A user who can change a record can send, schedule and use "
+"templates from it without mail permissions. Mail server row buttons are list"
+" actions that hide the Actions column when unusable, and adding a mail "
+"server checks the add permission. Mail forms use the shared error box."
 msgstr ""
-
-msgid "Registered Mail for export_data."
-msgstr ""
+"يتم وسم الرسائل المرسلة إلى عناوين خاطئة بأنها مرتدة، وتُفك ترميزات عناوين "
+"الرسائل الواردة، ولا تظهر إشعارات الارتداد في صندوق الوارد. تم إصلاح نماذج "
+"صندوق الصادر والبريد التجريبي وقوالب البريد، ويظهر عنوان القالب المكرر في "
+"النموذج. يمكن للمستخدمين الذين لديهم صلاحية التعديل فقط تعديل قوالب البريد "
+"والإشعارات. يمكن للمستخدم الذي يستطيع تعديل سجل إرسال البريد منه وجدولته "
+"واستخدام القوالب دون صلاحيات البريد. أزرار صفوف خادم البريد هي إجراءات قائمة"
+" تُخفي عمود الإجراءات عند عدم إمكانية استخدامها، وتتحقق إضافة خادم بريد من "
+"صلاحية الإضافة. تستخدم نماذج البريد صندوق الأخطاء المشترك."
 
 msgid ""
-"Added send_by ForeignKey on Mail to record the sending user. Introduced Mail "
-"History settings view with filter, navbar, and list actions for sent, "
+"Add the Mail Server step to Get started. A mail's outcome shows on the "
+"parent record's History. List pages use the field-aware search, and list "
+"search covers mail fields."
+msgstr ""
+"إضافة خطوة خادم البريد إلى البدء. تظهر نتيجة البريد في سجل السجل الأصلي. "
+"تستخدم صفحات القوائم البحث المدرك للحقول، ويشمل بحث القوائم حقول البريد."
+
+msgid ""
+"Automation mail is sent through the shared mail delivery channel, so other "
+"apps can add channels without importing Mail. Mail history uses the product "
+"name from branding."
+msgstr ""
+"يُرسل بريد الأتمتة عبر قناة تسليم البريد المشتركة، بحيث يمكن للتطبيقات "
+"الأخرى إضافة قنوات دون استيراد البريد. يستخدم سجل البريد اسم المنتج من "
+"العلامة التجارية."
+
+msgid ""
+"Use the triggering user's name as the sender only when Dynamic Display Name "
+"is off. Hide Display Name when that setting is off, reject TLS and SSL both "
+"set to Yes, and add help text on the mail configuration fields. Mail "
+"templates use the shared rich-text editor and Insert Fields."
+msgstr ""
+"استخدام اسم المستخدم المُشغِّل كاسم المرسل فقط عندما يكون اسم العرض "
+"الديناميكي معطلاً. إخفاء اسم العرض عند تعطيل هذا الإعداد، ورفض تعيين TLS "
+"وSSL كليهما إلى نعم، وإضافة نص مساعدة على حقول تكوين البريد. تستخدم قوالب "
+"البريد محرر النص المنسق المشترك وإدراج الحقول."
+
+msgid ""
+"Show the missing-record message when Test Mail is used on a deleted mail "
+"server."
+msgstr ""
+"عرض رسالة السجل المفقود عند استخدام البريد التجريبي على خادم بريد محذوف."
+
+msgid ""
+"Ask for the owner when adding an inbox email as a Lead or Contact, with rule"
+" assignment for leads. Stop counting self-opens and direct visits as email "
+"opens. Require add permission on the outgoing server form and an HTMX "
+"request on inbox delete. Format the inbox received time with the user's "
+"datetime format."
+msgstr ""
+"طلب المالك عند إضافة بريد وارد من صندوق الوارد كعميل محتمل أو جهة اتصال، مع "
+"تعيين بالقواعد للعملاء المحتملين. إيقاف احتساب فتح المرسل لرسائله والزيارات "
+"المباشرة كفتح للبريد. اشتراط صلاحية الإضافة في نموذج الخادم الصادر وطلب HTMX"
+" عند حذف صندوق الوارد. تنسيق وقت استلام صندوق الوارد بتنسيق التاريخ والوقت "
+"الخاص بالمستخدم."
+
+msgid ""
+"Add a generic Inbox for fetched incoming mail with preview and row actions; "
+"keep both Inbox row actions visible (disabled when unavailable)."
+msgstr ""
+"إضافة صندوق وارد عام للبريد الوارد المستجلب مع معاينة وإجراءات الصفوف؛ مع "
+"إبقاء إجراءي صف صندوق الوارد ظاهرين (معطلين عند عدم توفرهما)."
+
+msgid "Fix outgoing mail picking an unrelated HorillaMailConfiguration."
+msgstr "إصلاح اختيار البريد الصادر لـ HorillaMailConfiguration غير ذي صلة."
+
+msgid "Fix mail backend issue #39."
+msgstr "إصلاح مشكلة واجهة البريد الخلفية رقم 39."
+
+msgid ""
+"Validate outgoing mail configuration before enabling email-dependent "
+"features. Prevent HorillaMail validation crash for system-triggered emails. "
+"Fix suggestion-click race dropping email pill selection. Harden mail config,"
+" display-name, and Outlook paths; close cross-tenant gaps in the Mail API."
+msgstr ""
+"التحقق من صحة تكوين البريد الصادر قبل تفعيل الميزات المعتمدة على البريد "
+"الإلكتروني. منع تعطل التحقق في HorillaMail للرسائل التي يطلقها النظام. إصلاح"
+" حالة التسابق في النقر على الاقتراح التي تُسقط تحديد شارة البريد الإلكتروني."
+" تحصين مسارات تكوين البريد واسم العرض وOutlook؛ وسدّ ثغرات تجاوز حدود "
+"المستأجرين في واجهة برمجة تطبيقات البريد."
+
+msgid ""
+"Redirect anonymous users to login on draft actions instead of 403. Add "
+"missing verbose_name on model fields used as list/detail columns; derive "
+"column labels from verbose_name; quieter history/audit display; indexes on "
+"frequently filtered fields; cursor-pointer on clickable controls; wrap "
+"remaining strings with gettext."
+msgstr ""
+"إعادة توجيه المستخدمين المجهولين إلى تسجيل الدخول عند إجراءات المسودة بدلاً "
+"من 403. إضافة verbose_name المفقود على حقول النماذج المستخدمة كأعمدة "
+"قوائم/تفاصيل؛ اشتقاق تسميات الأعمدة من verbose_name؛ عرض أهدأ للسجل/التدقيق؛"
+" فهارس على الحقول كثيرة التصفية؛ cursor-pointer على عناصر التحكم القابلة "
+"للنقر؛ تغليف السلاسل المتبقية بـ gettext."
+
+msgid ""
+"Use requests.HTTPError and RuntimeError in Outlook token refresh and send "
+"paths. Fix mail template audit fields, dropdown, and list rendering."
+msgstr ""
+"استخدام requests.HTTPError وRuntimeError في مسارات تحديث رمز Outlook "
+"والإرسال. إصلاح حقول التدقيق في قالب البريد والقائمة المنسدلة وعرض القائمة."
+
+msgid ""
+"Apply runtime viewport fit on mail server and mail history settings lists."
+msgstr ""
+"تطبيق ملاءمة منفذ العرض أثناء التشغيل على قائمتي خادم البريد وسجل البريد في "
+"الإعدادات."
+
+msgid ""
+"Email pills and suggestions templates accept override URLs so non-Mail "
+"callers are not forced through Mail permission checks. Clear the suggestions"
+" dropdown on blur regardless of whether the typed value is a valid email."
+msgstr ""
+"تقبل قوالب شارات البريد الإلكتروني والاقتراحات عناوين URL بديلة بحيث لا "
+"يُجبر المستدعون من خارج البريد على المرور بفحوصات صلاحيات البريد. مسح "
+"القائمة المنسدلة للاقتراحات عند فقدان التركيز بغض النظر عما إذا كانت القيمة "
+"المكتوبة بريداً إلكترونياً صالحاً."
+
+msgid "Registered Mail for export_data."
+msgstr "تم تسجيل البريد لـ export_data."
+
+msgid ""
+"Added send_by ForeignKey on Mail to record the sending user. Introduced Mail"
+" History settings view with filter, navbar, and list actions for sent, "
 "scheduled, and draft mails. Parent-record access gates mail compose, draft "
 "save/discard, and delete flows. Standardized exception chaining across "
 "serializers, backends, and template views."
 msgstr ""
+"تمت إضافة المفتاح الخارجي send_by على البريد لتسجيل المستخدم المرسل. تم "
+"تقديم عرض إعدادات سجل البريد مع الفلتر وشريط التنقل وإجراءات القائمة للرسائل"
+" المرسلة والمجدولة والمسودات. تتحكم صلاحية الوصول إلى السجل الأصلي في تدفقات"
+" إنشاء البريد وحفظ المسودة/تجاهلها والحذف. تم توحيد تسلسل الاستثناءات عبر "
+"المسلسِلات والواجهات الخلفية وعروض القوالب."
 
 msgid ""
 "Fixed mail preview context leak, false-positive XSS block, and IDOR access "
@@ -47,55 +172,54 @@ msgid ""
 "Persist rendered subject and body snapshot at send time. Fixed mail preview "
 "modal styling inconsistencies."
 msgstr ""
+"تم إصلاح تسرب سياق معاينة البريد، وحظر XSS الإيجابي الخاطئ، وفحص الوصول "
+"IDOR. تم تصحيح صلاحيات MailTemplateListView وشكل row-attr. حفظ لقطة للموضوع "
+"والنص المعروضين وقت الإرسال. تم إصلاح عدم اتساق تنسيق نافذة معاينة البريد."
 
 msgid ""
 "Fixed mail and notification template creation by assigning created_by and "
-"updated_by before save when _thread_local.request is unavailable. Added mail "
-"configuration detail modal with list row click-through and channel-specific "
-"edit and delete URLs. Sanitize mail subject and body XSS with shared helpers "
-"and centralized sanitize_html in preview and detail views. Clear mail "
-"template body on validation errors to prevent re-displaying rejected content."
+"updated_by before save when _thread_local.request is unavailable. Added mail"
+" configuration detail modal with list row click-through and channel-specific"
+" edit and delete URLs. Sanitize mail subject and body XSS with shared "
+"helpers and centralized sanitize_html in preview and detail views. Clear "
+"mail template body on validation errors to prevent re-displaying rejected "
+"content."
 msgstr ""
+"تم إصلاح إنشاء قوالب البريد والإشعارات بتعيين created_by وupdated_by قبل "
+"الحفظ عندما يكون _thread_local.request غير متاح. تمت إضافة نافذة تفاصيل "
+"تكوين البريد مع الانتقال بالنقر من صف القائمة وعناوين URL للتعديل والحذف "
+"الخاصة بكل قناة. تنقية موضوع البريد ونصه من XSS بمساعدات مشتركة "
+"وsanitize_html مركزي في عروض المعاينة والتفاصيل. مسح نص قالب البريد عند "
+"أخطاء التحقق لمنع إعادة عرض المحتوى المرفوض."
 
-#, fuzzy
-#| msgid ""
-#| "Security: fixed SSTI information disclosure and IDOR in the preview "
-#| "endpoint by blocking dangerous template paths and adding a per-object "
-#| "permission check. HorillaMail permissions replaced admin-config perms "
-#| "with correct add/view/change/delete own-record permissions across all "
-#| "mail views and the activity email tab. Standardized first-party imports "
-#| "and added docstrings for pylint compliance."
 msgid ""
-"Security: fixed SSTI information disclosure and IDOR in the preview endpoint "
-"by blocking dangerous template paths and adding a per-object permission "
-"check. Mail permissions replaced admin-config perms with correct add/view/"
-"change/delete own-record permissions across all mail views and the activity "
-"email tab. Standardized first-party imports and added docstrings for pylint "
-"compliance."
+"Security: fixed SSTI information disclosure and IDOR in the preview endpoint"
+" by blocking dangerous template paths and adding a per-object permission "
+"check. Mail permissions replaced admin-config perms with correct "
+"add/view/change/delete own-record permissions across all mail views and the "
+"activity email tab. Standardized first-party imports and added docstrings "
+"for pylint compliance."
 msgstr ""
-"الأمان: إصلاح كشف معلومات SSTI وIDOR في نقطة المعاينة عن طريق حجب مسارات "
-"القوالب الخطرة وإضافة فحص صلاحيات لكل كائن. تحديث صلاحيات HorillaMail وتوحيد "
-"الاستيرادات وإضافة توثيق docstrings لتوافق pylint."
+"الأمان: تم إصلاح الكشف عن معلومات SSTI وIDOR في نقطة المعاينة بحظر مسارات "
+"القوالب الخطرة وإضافة فحص صلاحية لكل كائن. استُبدلت صلاحيات تكوين المسؤول في"
+" البريد بصلاحيات الإضافة/العرض/التعديل/الحذف الصحيحة للسجلات الخاصة "
+"بالمستخدم في جميع عروض البريد وتبويب البريد الإلكتروني للنشاط. تم توحيد "
+"الاستيرادات الداخلية وإضافة docstrings للامتثال لـ pylint."
 
-#, fuzzy
-#| msgid ""
-#| "Mail forms aligned with HorillaModelForm / ModelForm layout: field_order, "
-#| "Meta.fields = \"__all__\", Meta.exclude, and keep_on_form on "
-#| "configuration forms."
 msgid ""
 "Mail forms aligned with ModelForm layout: field_order, Meta.fields = "
 "\"__all__\", Meta.exclude, and keep_on_form on configuration forms."
 msgstr ""
-"تم محاذاة نماذج البريد مع تخطيط HorillaModelForm / ModelForm: field_order "
-"وMeta.fields وMeta.exclude وkeep_on_form في نماذج الإعداد."
+"تمت مواءمة نماذج البريد مع تخطيط ModelForm: field_order وMeta.fields = "
+"\"__all__\" وMeta.exclude وkeep_on_form في نماذج التكوين."
 
 msgid ""
 "Release 1.10: mail ships under the contrib package tree with Django app "
 "label mail. Imports, API routes, URLs, permissions, templates, and static "
 "asset paths updated to drop the legacy prefixed mail app name."
 msgstr ""
-"الإصدار 1.10: يُشحن البريد ضمن شجرة حزمة contrib بتسمية تطبيق mail. تم تحديث "
-"الاستيرادات ومسارات API وعناوين URL والصلاحيات والقوالب والمسارات الثابتة."
+"الإصدار 1.10: يُشحن البريد ضمن شجرة حزمة contrib بتسمية تطبيق mail. تم تحديث"
+" الاستيرادات ومسارات API وعناوين URL والصلاحيات والقوالب والمسارات الثابتة."
 
 msgid ""
 "Improved mail template standardization, async mail handling with background "
@@ -109,24 +233,35 @@ msgid ""
 "Minor compatibility improvements and internal stability updates to align "
 "with the enhanced generics framework and visualization system."
 msgstr ""
-"تحسينات توافق طفيفة وتحديثات استقرار داخلية للتوافق مع إطار generics المحسّن "
-"ونظام التصور."
+"تحسينات توافق طفيفة وتحديثات استقرار داخلية للتوافق مع إطار generics المحسّن"
+" ونظام التصور."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and and "
-#| "replacedDjango utilities with horilla.utils.decorators, "
-#| "horilla.utils.translation, and horilla.shortcuts where applicable."
 msgid ""
 "Migrated from AppConfig to AppLauncher and and replacedutilities with "
 "utils.decorators, utils.translation, and shortcuts where applicable."
 msgstr ""
-"تم الترحيل من Django AppConfig إلى Horilla AppLauncher واستبدال أدوات Django "
-"بـ horilla.utils.decorators وhorilla.utils.translation وhorilla.shortcuts "
-"حيثما ينطبق."
+"تم الانتقال من AppConfig إلى AppLauncher واستبدال المرافق بـ "
+"utils.decorators وutils.translation وshortcuts حيثما أمكن."
 
 msgid "Mail System"
 msgstr "نظام البريد"
+
+msgid "Send as Mail"
+msgstr "إرسال كبريد"
+
+msgid "Scheduled export failed: {}"
+msgstr "فشل التصدير المجدول: {}"
+
+msgid ""
+"No outgoing mail server is available. Open the schedule and select a mail "
+"server."
+msgstr "لا يتوفر خادم بريد صادر. افتح الجدولة واختر خادم بريد."
+
+msgid "Scheduled Export - {}"
+msgstr "تصدير مجدول - {}"
+
+msgid "The mail server did not accept the email ({})."
+msgstr "لم يقبل خادم البريد الرسالة ({})."
 
 msgid "To Email"
 msgstr "إلى البريد الإلكتروني"
@@ -161,8 +296,18 @@ msgstr "أدخل كلمة مرور التطبيق"
 msgid "Enter the app-specific password for your mail account."
 msgstr "أدخل كلمة مرور التطبيق المخصصة لحساب البريد الإلكتروني الخاص بك."
 
+msgid ""
+"Use TLS and Use SSL can't both be Yes. Choose one (TLS for port 587, SSL for"
+" port 465)."
+msgstr ""
+"لا يمكن تعيين استخدام TLS واستخدام SSL إلى نعم معاً. اختر أحدهما (TLS للمنفذ"
+" 587، وSSL للمنفذ 465)."
+
 msgid "Enter the app-specific password  for your mail account."
 msgstr "أدخل كلمة مرور التطبيق المخصصة لحساب البريد الإلكتروني الخاص بك."
+
+msgid "Client Secret"
+msgstr "سر العميل"
 
 msgid "Enter Client Secret"
 msgstr "أدخل سر العميل"
@@ -187,10 +332,11 @@ msgstr "خادم البريد الوارد"
 msgid "Mail Template"
 msgstr "قالب البريد"
 
-#, fuzzy
-#| msgid "Mail System"
-msgid "Mail History"
-msgstr "نظام البريد"
+msgid "Outbox"
+msgstr "صندوق الصادر"
+
+msgid "Inbox"
+msgstr "صندوق الوارد"
 
 msgid "Outlook"
 msgstr "أوتلوك"
@@ -216,17 +362,40 @@ msgstr ""
 msgid "Host"
 msgstr "المضيف"
 
+msgid "Your mail provider's SMTP server, e.g. smtp.gmail.com."
+msgstr "خادم SMTP لدى مزود بريدك، مثل smtp.gmail.com."
+
 msgid "Port"
 msgstr "المنفذ"
+
+msgid "Usually 587 (with TLS) or 465 (with SSL)."
+msgstr "عادةً 587 (مع TLS) أو 465 (مع SSL)."
 
 msgid "Default From Mail"
 msgstr "البريد الافتراضي للمرسل"
 
+msgid ""
+"The email address people see as the sender. For Gmail or Outlook, use the "
+"address you log in with, or an alias you have added and verified."
+msgstr ""
+"عنوان البريد الإلكتروني الذي يراه الناس كمرسل. بالنسبة لـ Gmail أو Outlook، "
+"استخدم العنوان الذي تسجل به الدخول، أو اسماً مستعاراً أضفته وتحققت منه."
+
 msgid "Email Host Username"
 msgstr "اسم مستخدم خادم البريد"
 
+msgid ""
+"The account used to log in to the mail server, usually your full email "
+"address."
+msgstr ""
+"الحساب المستخدم لتسجيل الدخول إلى خادم البريد، وهو عادةً عنوان بريدك "
+"الإلكتروني الكامل."
+
 msgid "Display Name"
 msgstr "اسم العرض"
+
+msgid "The sender name people see, e.g. Acme HR."
+msgstr "اسم المرسل الذي يراه الناس، مثل Acme HR."
 
 msgid "Email Authentication Password"
 msgstr "كلمة مرور مصادقة البريد الإلكتروني"
@@ -234,41 +403,92 @@ msgstr "كلمة مرور مصادقة البريد الإلكتروني"
 msgid "Use TLS"
 msgstr "استخدام TLS"
 
+msgid "Encrypts the connection. Choose Yes for port 587."
+msgstr "يشفّر الاتصال. اختر نعم للمنفذ 587."
+
 msgid "Use SSL"
 msgstr "استخدام SSL"
+
+msgid ""
+"Encrypts the connection from the start. Choose Yes for port 465, and keep "
+"Use TLS on No."
+msgstr ""
+"يشفّر الاتصال منذ البداية. اختر نعم للمنفذ 465، وأبقِ استخدام TLS على لا."
 
 msgid "Fail Silently"
 msgstr "الفشل دون إشعار"
 
+msgid ""
+"No (recommended): you see an error when an email can't be sent. Yes: errors "
+"are hidden so users aren't interrupted, but failed emails go unnoticed."
+msgstr ""
+"لا (موصى به): يظهر لك خطأ عند تعذر إرسال بريد. نعم: تُخفى الأخطاء لعدم "
+"مقاطعة المستخدمين، لكن تمرّ الرسائل الفاشلة دون ملاحظة."
+
 msgid "Primary Mail Server"
 msgstr "خادم البريد الأساسي"
 
-msgid "By enabling this the display name will take from who triggered the mail"
-msgstr "عند التفعيل، سيتم تعيين اسم العرض من المستخدم الذي أطلق البريد"
+msgid "Use this server by default when sending emails."
+msgstr "استخدام هذا الخادم افتراضياً عند إرسال الرسائل الإلكترونية."
+
+msgid "Dynamic Display Name"
+msgstr "اسم العرض الديناميكي"
+
+msgid ""
+"On: emails show the Display Name below as the sender name. Off: emails show "
+"the name of the person who triggered them."
+msgstr ""
+"مفعّل: تعرض الرسائل اسم العرض أدناه كاسم المرسل. معطّل: تعرض الرسائل اسم "
+"الشخص الذي أطلقها."
 
 msgid "Email Send Timeout (seconds)"
 msgstr "مهلة إرسال البريد (بالثواني)"
 
+msgid "How long to wait for the mail server before giving up."
+msgstr "المدة التي يُنتظر فيها خادم البريد قبل الاستسلام."
+
 msgid "Client ID"
 msgstr "معرّف العميل"
 
-msgid "Client Secret"
-msgstr "سر العميل"
+msgid "The Application (client) ID from your Azure app registration."
+msgstr "معرّف التطبيق (العميل) من تسجيل تطبيق Azure الخاص بك."
+
+msgid "The secret value created for your Azure app."
+msgstr "القيمة السرية المنشأة لتطبيق Azure الخاص بك."
 
 msgid "Tenant ID"
 msgstr "معرّف المستأجر"
 
-msgid "Redirect URi"
-msgstr "عنوان إعادة التوجيه"
+msgid "The Directory (tenant) ID of your Microsoft organisation."
+msgstr "معرّف الدليل (المستأجر) لمؤسسة Microsoft الخاصة بك."
 
-msgid "OAuth authorization endpoint"
-msgstr "نقطة تفويض OAuth"
+msgid "Redirect URI"
+msgstr "عنوان URI لإعادة التوجيه"
 
-msgid "OAuth token endpoint"
-msgstr "نقطة رمز OAuth"
+msgid "Must match the redirect URI set in your Azure app."
+msgstr "يجب أن يطابق عنوان إعادة التوجيه المحدد في تطبيق Azure الخاص بك."
 
-msgid "Microsoft Graph API endpoint"
-msgstr "نقطة واجهة Microsoft Graph API"
+msgid "OAuth Authorization Endpoint"
+msgstr "نقطة نهاية تفويض OAuth"
+
+msgid "Microsoft's sign-in page address. Leave the default."
+msgstr "عنوان صفحة تسجيل الدخول من Microsoft. اترك القيمة الافتراضية."
+
+msgid "OAuth Token Endpoint"
+msgstr "نقطة نهاية رمز OAuth"
+
+msgid "Microsoft's token address. Leave the default."
+msgstr "عنوان الرمز من Microsoft. اترك القيمة الافتراضية."
+
+msgid "Microsoft Graph API Endpoint"
+msgstr "نقطة نهاية Microsoft Graph API"
+
+msgid "Microsoft's mail API address. Leave the default."
+msgstr ""
+"عنوان واجهة برمجة تطبيقات البريد من Microsoft. اترك القيمة الافتراضية."
+
+msgid "Token Last Refreshed"
+msgstr "آخر تحديث للرمز"
 
 msgid "This field is required"
 msgstr "هذا الحقل مطلوب"
@@ -279,14 +499,14 @@ msgstr "إعدادات البريد"
 msgid "Mail Configurations"
 msgstr "إعدادات البريد"
 
+msgid "Sent"
+msgstr "تم الإرسال"
+
 msgid "Draft"
 msgstr "مسودة"
 
 msgid "Scheduled"
 msgstr "مجدول"
-
-msgid "Sent"
-msgstr "تم الإرسال"
 
 msgid "Delivered"
 msgstr "تم التسليم"
@@ -306,8 +526,8 @@ msgstr "من"
 msgid "Comma separated recipient email addresses"
 msgstr "عناوين البريد الإلكتروني للمستلمين مفصولة بفواصل"
 
-msgid "To"
-msgstr "إلى"
+msgid "Send To"
+msgstr "إرسال إلى"
 
 msgid "Cc"
 msgstr "نسخة (Cc)"
@@ -322,21 +542,66 @@ msgid "Body"
 msgstr "المحتوى"
 
 msgid "Rendered subject saved at send time."
-msgstr ""
+msgstr "الموضوع المعروض المحفوظ وقت الإرسال."
 
 msgid "Rendered body saved at send time."
-msgstr ""
+msgstr "النص المعروض المحفوظ وقت الإرسال."
+
+msgid "Mail Status"
+msgstr "حالة البريد"
+
+msgid "Sent At"
+msgstr "أُرسل في"
 
 msgid "When the mail should be sent (for scheduled mails)."
 msgstr "توقيت إرسال البريد (للبريد المجدول)."
 
-#, fuzzy
-#| msgid "Sent"
 msgid "Sent By"
-msgstr "تم الإرسال"
+msgstr "أُرسل بواسطة"
 
 msgid "Mails"
 msgstr "الرسائل"
+
+msgid "Mailbox"
+msgstr "صندوق البريد"
+
+msgid "Sender Email"
+msgstr "البريد الإلكتروني للمرسل"
+
+msgid "Sender Name"
+msgstr "اسم المرسل"
+
+msgid "Is HTML Body"
+msgstr "النص بصيغة HTML"
+
+msgid ""
+"True if body holds sanitized HTML (rendered as-is in the preview); False if "
+"it is plain text (rendered with line breaks preserved)."
+msgstr ""
+"صحيح إذا كان النص يحتوي على HTML منقّى (يُعرض كما هو في المعاينة)؛ خطأ إذا "
+"كان نصاً عادياً (يُعرض مع الحفاظ على فواصل الأسطر)."
+
+msgid "Received At"
+msgstr "استُلم في"
+
+msgid "Incoming Mail"
+msgstr "البريد الوارد"
+
+msgid "Incoming Mails"
+msgstr "رسائل البريد الواردة"
+
+msgid "Deleted Incoming Message ID"
+msgstr "معرّف الرسالة الواردة المحذوفة"
+
+msgid "Deleted Incoming Message IDs"
+msgstr "معرّفات الرسائل الواردة المحذوفة"
+
+msgid ""
+"An attachment must belong to exactly one of an outgoing mail or an incoming "
+"mail, not both or neither."
+msgstr ""
+"يجب أن يتبع المرفق بريدًا صادرًا واحدًا أو بريدًا واردًا واحدًا فقط، وليس "
+"كليهما ولا أيًّا منهما."
 
 msgid "Mail Attachment"
 msgstr "مرفق البريد"
@@ -344,7 +609,7 @@ msgstr "مرفق البريد"
 msgid "Mail Attachments"
 msgstr "مرفقات البريد"
 
-msgid "Template title"
+msgid "Template Title"
 msgstr "عنوان القالب"
 
 msgid "Related Model"
@@ -352,6 +617,131 @@ msgstr "النموذج المرتبط"
 
 msgid "Mail Templates"
 msgstr "قوالب البريد"
+
+msgid "General"
+msgstr "عام"
+
+msgid "A mail template with this title already exists in this company."
+msgstr "يوجد قالب بريد بهذا العنوان بالفعل في هذه الشركة."
+
+msgid "Daily"
+msgstr "يوميًا"
+
+msgid "Weekly"
+msgstr "أسبوعيًا"
+
+msgid "Monthly"
+msgstr "شهريًا"
+
+msgid "Yearly"
+msgstr "سنويًا"
+
+msgid "List of model names, e.g. ['Employee', 'Department']"
+msgstr "قائمة بأسماء النماذج، مثل ['Employee', 'Department']"
+
+msgid "Modules"
+msgstr "الوحدات"
+
+msgid ""
+"Dict of {model_name: [field_name, ...]}. Empty/missing entries export all "
+"exportable fields for that model."
+msgstr ""
+"قاموس بالصيغة {model_name: [field_name, ...]}. تؤدي الإدخالات الفارغة أو "
+"المفقودة إلى تصدير جميع الحقول القابلة للتصدير لذلك النموذج."
+
+msgid "Fields"
+msgstr "الحقول"
+
+msgid "CSV"
+msgstr "CSV"
+
+msgid "Excel"
+msgstr "Excel"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Export Format"
+msgstr "صيغة التصدير"
+
+msgid "Frequency"
+msgstr "التكرار"
+
+msgid "1-31 for monthly"
+msgstr "من 1 إلى 31 للتكرار الشهري"
+
+msgid "Day of Month"
+msgstr "يوم الشهر"
+
+msgid "Day of Week"
+msgstr "يوم الأسبوع"
+
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Month"
+msgstr "الشهر"
+
+msgid "Last Executed On"
+msgstr "آخر تنفيذ في"
+
+msgid "Mail Server"
+msgstr "خادم البريد"
+
+msgid "Outgoing mail server used to email the exported file."
+msgstr "خادم البريد الصادر المستخدم لإرسال الملف المصدّر بالبريد الإلكتروني."
+
+msgid "Success"
+msgstr "نجاح"
+
+msgid "Last Status"
+msgstr "آخر حالة"
+
+msgid "Last Error"
+msgstr "آخر خطأ"
+
+msgid "Last Attempted On"
+msgstr "آخر محاولة في"
+
+msgid "Export Schedule"
+msgstr "جدول التصدير"
+
+msgid "Export Schedules"
+msgstr "جداول التصدير"
+
+msgid "Select a mail server."
+msgstr "اختر خادم بريد."
+
+msgid "Invalid mail server selected."
+msgstr "تم اختيار خادم بريد غير صالح."
+
+msgid "Not set"
+msgstr "غير محدد"
+
+msgid "Not run yet"
+msgstr "لم يُشغَّل بعد"
+
+msgid "Every day"
+msgstr "كل يوم"
+
+msgid "Every"
+msgstr "كل"
+
+msgid "Day"
+msgstr "اليوم"
+
+msgid "of every month"
+msgstr "من كل شهر"
+
+msgid "Connect your mail server"
+msgstr "اربط خادم البريد الخاص بك"
+
+#, python-brace-format
+msgid "Send emails on behalf of {company} straight from the app."
+msgstr "أرسل رسائل البريد الإلكتروني نيابةً عن {company} مباشرةً من التطبيق."
 
 msgid "Save Changes?"
 msgstr "حفظ التغييرات؟"
@@ -371,59 +761,117 @@ msgstr "لم يتم العثور على رسائل لـ"
 msgid "Start typing to search emails..."
 msgstr "ابدأ الكتابة للبحث عن الرسائل..."
 
-msgid "Insert Fields"
-msgstr "إدراج الحقول"
+msgid "Mail Configuration Required"
+msgstr "تكوين البريد مطلوب"
 
-msgid "Close"
-msgstr "إغلاق"
+msgid "Cannot schedule export"
+msgstr "لا يمكن جدولة التصدير"
 
-msgid "Select fields to insert into your email template."
-msgstr "حدد الحقول لإدراجها في قالب البريد."
+msgid "Configure outgoing mail to receive scheduled exports by email."
+msgstr ""
+"قم بإعداد البريد الصادر لتلقي عمليات التصدير المجدولة عبر البريد الإلكتروني."
 
-msgid "Instance"
-msgstr "المثيل"
+msgid "Configure"
+msgstr "إعداد"
 
-msgid "User"
-msgstr "المستخدم"
+msgid "Please contact your administrator to configure outgoing mail settings."
+msgstr "يرجى الاتصال بالمسؤول لتكوين إعدادات البريد الصادر."
 
-msgid "Company"
-msgstr "الشركة"
+msgid "Schedule Export"
+msgstr "جدولة التصدير"
 
-msgid "Request"
-msgstr "الطلب"
+msgid "Columns (Optional)"
+msgstr "الأعمدة (اختياري)"
 
-msgid "Direct Fields"
-msgstr "الحقول المباشرة"
+msgid "Unselect All"
+msgstr "إلغاء تحديد الكل"
 
-msgid "User Fields"
-msgstr "حقول المستخدم"
+msgid "Day of week"
+msgstr "يوم الأسبوع"
 
-msgid "Company Fields"
-msgstr "حقول الشركة"
+msgid "The export runs every week on this day."
+msgstr "يتم التصدير كل أسبوع في هذا اليوم."
 
-msgid "Request Fields"
-msgstr "حقول الطلب"
+msgid "Day of month"
+msgstr "يوم الشهر"
 
-msgid "Related Fields"
-msgstr "الحقول المرتبطة"
+msgid ""
+"The export runs on this day every month. In months without this day (for "
+"example the 31st in April), it is skipped."
+msgstr ""
+"يتم التصدير في هذا اليوم من كل شهر. وفي الأشهر التي لا يوجد فيها هذا اليوم "
+"(مثل اليوم 31 في أبريل) يتم تخطيه."
 
-msgid "Reverse Related Fields"
-msgstr "الحقول المرتبطة العكسية"
+msgid ""
+"The export runs on this day of the selected month every year. In years "
+"without this date (for example 29 February), it is skipped."
+msgstr ""
+"يتم التصدير في هذا اليوم من الشهر المحدد كل عام. وفي السنوات التي لا يوجد "
+"فيها هذا التاريخ (مثل 29 فبراير) يتم تخطيه."
 
-msgid "No fields available for this model"
-msgstr "لا توجد حقول متاحة لهذا النموذج"
+msgid "End Date (optional)"
+msgstr "تاريخ الانتهاء (اختياري)"
 
-msgid "Insert Selected Fields"
-msgstr "إدراج الحقول المحددة"
+msgid "Send via mail server"
+msgstr "الإرسال عبر خادم البريد"
+
+msgid "Primary"
+msgstr "أساسي"
+
+msgid "No mail server is set for this schedule. Choose one to resume sending."
+msgstr "لم يتم تعيين خادم بريد لهذا الجدول. اختر واحدًا لاستئناف الإرسال."
+
+msgid "Schedule "
+msgstr "جدول "
+
+msgid "Select All"
+msgstr "تحديد الكل"
 
 msgid "Test Email Configuration"
 msgstr "تكوين البريد الإلكتروني التجريبي"
 
-msgid "Loading..."
-msgstr "جاري التحميل..."
-
 msgid "Send Test Email"
 msgstr "إرسال بريد إلكتروني تجريبي"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Mailbox:"
+msgstr "صندوق البريد:"
+
+msgid "From:"
+msgstr "من:"
+
+msgid "Cc:"
+msgstr "نسخة (Cc):"
+
+msgid "Subject:"
+msgstr "الموضوع:"
+
+msgid "No subject"
+msgstr "بدون موضوع"
+
+msgid "Received:"
+msgstr "تاريخ الاستلام:"
+
+msgid "No message content"
+msgstr "لا يوجد محتوى للرسالة"
+
+msgid "Already processed"
+msgstr "تمت المعالجة بالفعل"
+
+#, python-format
+msgid "\"%(label)s\" will be run for <strong>%(sender)s</strong> (%(email)s)."
+msgstr "سيتم تشغيل \"%(label)s\" لـ <strong>%(sender)s</strong> (%(email)s)."
+
+msgid "Are you sure you want to proceed ?"
+msgstr "هل أنت متأكد أنك تريد المتابعة؟"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Confirm"
+msgstr "تأكيد"
 
 msgid "Select Mail Server Type"
 msgstr "حدد نوع خادم البريد"
@@ -449,23 +897,36 @@ msgstr "تكوين SMTP أو Gmail أو Yahoo أو أي خادم بريد آخر
 msgid "Select Other"
 msgstr "حدد آخر"
 
-msgid "Refresh Token"
-msgstr "تحديث الرمز"
+msgid "Schedule"
+msgstr "جدولة"
 
-msgid "Login"
-msgstr "تسجيل الدخول"
+msgid "Scheduled Exports"
+msgstr "عمليات التصدير المجدولة"
 
-msgid "Send Test Mail"
-msgstr "إرسال بريد اختباري"
+msgid "Export"
+msgstr "تصدير"
 
-msgid "Edit"
-msgstr "تعديل"
+msgid "Quick Tips"
+msgstr "نصائح سريعة"
 
-msgid "Delete"
-msgstr "حذف"
+msgid "Select multiple modules to export data from different sections at once"
+msgstr "حدد عدة وحدات لتصدير البيانات من أقسام مختلفة دفعة واحدة"
 
-msgid "Mail Configuration Required"
-msgstr "تكوين البريد مطلوب"
+msgid "Choose from Excel, CSV, or PDF formats based on your needs"
+msgstr "اختر من بين صيغ Excel أو CSV أو PDF حسب احتياجاتك"
+
+msgid ""
+"You can set an end date for scheduled exports or leave it blank for "
+"indefinite scheduling"
+msgstr ""
+"يمكنك تحديد تاريخ انتهاء لعمليات التصدير المجدولة أو تركه فارغًا للجدولة غير"
+" المحدودة"
+
+msgid ""
+"Export immediately by clicking the Export button, or schedule for automated "
+"recurring exports"
+msgstr ""
+"صدّر فورًا بالنقر على زر التصدير، أو جدوِل عمليات تصدير متكررة تلقائيًا"
 
 msgid "Cannot send email"
 msgstr "لا يمكن إرسال البريد الإلكتروني"
@@ -476,14 +937,17 @@ msgstr "يمكن إرسال البريد فقط بعد تكوين البريد �
 msgid "Configure Outgoing Mail"
 msgstr "تكوين البريد الصادر"
 
-msgid "Please contact your administrator to configure outgoing mail settings."
-msgstr "يرجى الاتصال بالمسؤول لتكوين إعدادات البريد الصادر."
-
 msgid "Send Mail"
 msgstr "إرسال البريد"
 
+msgid "Close"
+msgstr "إغلاق"
+
 msgid "No mail server configured"
 msgstr "لم يتم تكوين خادم بريد"
+
+msgid "To"
+msgstr "إلى"
 
 msgid "Enter Subject"
 msgstr "أدخل الموضوع"
@@ -494,17 +958,14 @@ msgstr "مرتبط بـ"
 msgid "Message"
 msgstr "الرسالة"
 
-msgid "Insert Field"
-msgstr "إدراج حقل"
-
 msgid "Add mail template"
 msgstr "إضافة قالب بريد"
 
 msgid "Save as template"
 msgstr "حفظ كقالب"
 
-msgid "Preview"
-msgstr "معاينة"
+msgid "Loading..."
+msgstr "جاري التحميل..."
 
 msgid "Preview Error"
 msgstr "خطأ في المعاينة"
@@ -518,9 +979,6 @@ msgstr "معاينة البريد"
 msgid "Email Snapshot"
 msgstr "لقطة البريد الإلكتروني"
 
-msgid "From:"
-msgstr "من:"
-
 msgid "No sender configured"
 msgstr "لم يتم تكوين المرسل"
 
@@ -528,16 +986,33 @@ msgid "To:"
 msgstr "إلى:"
 
 msgid "No recipient specified"
-msgstr ""
-
-msgid "No subject"
-msgstr "بدون موضوع"
-
-msgid "No message content"
-msgstr "لا يوجد محتوى للرسالة"
+msgstr "لم يتم تحديد مستلم"
 
 msgid "This is how your email will look when sent"
 msgstr "هكذا سيبدو بريدك الإلكتروني عند الإرسال"
+
+#, python-format
+msgid "Hi %(user)s,"
+msgstr "مرحبًا %(user)s،"
+
+#, python-format
+msgid ""
+"You have successfully configured your mail server in "
+"<strong>%(company)s</strong>. This test email confirms that your email "
+"settings are working correctly. You can now send and receive system "
+"notifications, approvals, and updates across all %(company)s applications."
+msgstr ""
+"لقد قمت بإعداد خادم البريد بنجاح في <strong>%(company)s</strong>. يؤكد هذا "
+"البريد التجريبي أن إعدادات البريد الإلكتروني لديك تعمل بشكل صحيح. يمكنك الآن"
+" إرسال واستقبال إشعارات النظام والموافقات والتحديثات عبر جميع تطبيقات "
+"%(company)s."
+
+#, python-format
+msgid "This is a test mail message from <strong>%(company)s</strong>."
+msgstr "هذه رسالة بريد تجريبية من <strong>%(company)s</strong>."
+
+msgid "If you did not request this, please ignore this email."
+msgstr "إذا لم تطلب ذلك، يُرجى تجاهل هذا البريد الإلكتروني."
 
 msgid "Enter Template Title"
 msgstr "أدخل عنوان القالب"
@@ -548,7 +1023,7 @@ msgstr "أدخل موضوع البريد الإلكتروني (اختياري)"
 msgid "Select content type (optional)"
 msgstr "حدد نوع المحتوى (اختياري)"
 
-msgid "Save as mail template"
+msgid "Save as Mail Template"
 msgstr "حفظ كقالب بريد"
 
 msgid "Title"
@@ -575,9 +1050,6 @@ msgstr "جدولة البريد الإلكتروني"
 msgid "Schedule Date"
 msgstr "تاريخ الجدولة"
 
-msgid "Schedule"
-msgstr "جدولة"
-
 msgid "Cannot send email. Outgoing mail must be configured first."
 msgstr "لا يمكن إرسال البريد الإلكتروني. يجب تكوين البريد الصادر أولاً."
 
@@ -588,15 +1060,17 @@ msgid "From mail configuration is required"
 msgstr "تكوين البريد المرسل مطلوب"
 
 msgid ""
-"Both model_name and object_id are required to send mail related to an object."
-msgstr "كلٌّ من model_name وobject_id مطلوبان لإرسال بريد إلكتروني مرتبط بكائن."
+"Both model_name and object_id are required to send mail related to an "
+"object."
+msgstr ""
+"كلٌّ من model_name وobject_id مطلوبان لإرسال بريد إلكتروني مرتبط بكائن."
 
 msgid ""
 "Cannot send mail: model information is missing. Please try again from the "
 "opportunity page."
 msgstr ""
-"تعذّر إرسال البريد الإلكتروني: معلومات النموذج مفقودة. يرجى المحاولة مرة أخرى "
-"من صفحة الفرصة."
+"تعذّر إرسال البريد الإلكتروني: معلومات النموذج مفقودة. يرجى المحاولة مرة "
+"أخرى من صفحة الفرصة."
 
 msgid "Mail sent successfully"
 msgstr "تم إرسال البريد بنجاح"
@@ -631,10 +1105,8 @@ msgstr "تم تجاهل المسودة"
 msgid "Error discarding draft: "
 msgstr "خطأ في تجاهل المسودة: "
 
-#, fuzzy
-#| msgid "Mail sent successfully"
 msgid "Mail deleted successfully."
-msgstr "تم إرسال البريد بنجاح"
+msgstr "تم حذف البريد بنجاح."
 
 msgid "Schedule time is required"
 msgstr "وقت الجدولة مطلوب"
@@ -666,61 +1138,110 @@ msgstr "تم جدولة البريد بنجاح لـ "
 msgid "Error scheduling mail: "
 msgstr "خطأ في جدولة البريد: "
 
+msgid "January"
+msgstr "يناير"
+
+msgid "February"
+msgstr "فبراير"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "April"
+msgstr "أبريل"
+
+msgid "May"
+msgstr "مايو"
+
+msgid "June"
+msgstr "يونيو"
+
+msgid "July"
+msgstr "يوليو"
+
+msgid "August"
+msgstr "أغسطس"
+
+msgid "September"
+msgstr "سبتمبر"
+
+msgid "October"
+msgstr "أكتوبر"
+
+msgid "November"
+msgstr "نوفمبر"
+
+msgid "December"
+msgstr "ديسمبر"
+
+msgid "Schedule not found."
+msgstr "لم يتم العثور على الجدول."
+
+msgid "Please select at least one module before scheduling."
+msgstr "يرجى تحديد وحدة واحدة على الأقل قبل الجدولة."
+
+msgid "Start date is required."
+msgstr "تاريخ البدء مطلوب."
+
+msgid "Start date cannot be in the past."
+msgstr "لا يمكن أن يكون تاريخ البدء في الماضي."
+
+msgid "Invalid date format."
+msgstr "تنسيق التاريخ غير صالح."
+
+msgid "End date must be after start date."
+msgstr "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء."
+
+msgid "Day of month and month are required for yearly schedule."
+msgstr "يوم الشهر والشهر مطلوبان للجدولة السنوية."
+
+msgid "Day of week is required for weekly schedule."
+msgstr "يوم الأسبوع مطلوب للجدولة الأسبوعية."
+
+msgid "Day of month is required for monthly schedule."
+msgstr "يوم الشهر مطلوب للجدولة الشهرية."
+
+msgid "Scheduled export updated successfully."
+msgstr "تم تحديث التصدير المجدول بنجاح."
+
+msgid "Scheduled export created successfully."
+msgstr "تم إنشاء التصدير المجدول بنجاح."
+
+msgid "Schedule Details"
+msgstr "تفاصيل الجدول"
+
+msgid "Scheduled Export Details"
+msgstr "تفاصيل التصدير المجدول"
+
+#, python-format
+msgid "Already added as %(noun)s"
+msgstr "تمت الإضافة بالفعل كـ %(noun)s"
+
+msgid "Review emails fetched from your incoming mailboxes."
+msgstr ""
+"راجع رسائل البريد الإلكتروني التي تم جلبها من صناديق البريد الواردة لديك."
+
+msgid "Delete"
+msgstr "حذف"
+
 msgid "Incoming Mail Configurations"
 msgstr "إعدادات البريد الوارد"
 
 msgid "Configure the IMAP server used to receive incoming emails."
 msgstr ""
+"قم بإعداد خادم IMAP المستخدم لاستقبال رسائل البريد الإلكتروني الواردة."
 
-msgid "Channel"
-msgstr "القناة"
-
-msgid "Primary"
-msgstr "أساسي"
-
-msgid "From Email"
-msgstr "من البريد الإلكتروني"
-
-msgid "Dynamic Display Name"
-msgstr "اسم العرض الديناميكي"
-
-msgid "Timeout (seconds)"
-msgstr "المهلة (بالثواني)"
-
-msgid "Redirect URI"
-msgstr "عنوان URI لإعادة التوجيه"
-
-msgid "Authorization URL"
-msgstr "عنوان URL للتفويض"
-
-msgid "Token URL"
-msgstr "عنوان URL للرمز"
-
-msgid "API Endpoint"
-msgstr "نقطة واجهة API"
-
-msgid "Token Last Refreshed"
-msgstr "آخر تحديث للرمز"
-
-msgid "Review emails sent and received through Horilla."
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-#, fuzzy
-#| msgid "Sent"
-msgid "Sent At"
-msgstr "تم الإرسال"
+msgid "Review the emails sent from the system."
+msgstr "راجع رسائل البريد الإلكتروني المرسلة من النظام."
 
 msgid "Create reusable email templates for common messages."
-msgstr ""
+msgstr "أنشئ قوالب بريد إلكتروني قابلة لإعادة الاستخدام للرسائل الشائعة."
 
-msgid "Update Mail Template"
-msgstr "تحديث قالب البريد"
+msgid "Edit Mail Template"
+msgstr "تعديل قالب البريد"
 
-msgid "Update Template"
-msgstr "تحديث القالب"
+msgid "Edit Template"
+msgstr "تعديل القالب"
 
 msgid "Create Mail Template"
 msgstr "إنشاء قالب بريد"
@@ -735,13 +1256,16 @@ msgid "Outgoing Mail Configurations"
 msgstr "إعدادات البريد الصادر"
 
 msgid "Configure the SMTP server used to send outgoing emails."
-msgstr ""
+msgstr "قم بإعداد خادم SMTP المستخدم لإرسال رسائل البريد الإلكتروني الصادرة."
 
 msgid "Outgoing Mail Server Configuration"
 msgstr "تكوين خادم البريد الصادر"
 
-msgid "Something went wrong:"
-msgstr ""
+msgid "Mail server did not send the message."
+msgstr "لم يقم خادم البريد بإرسال الرسالة."
+
+msgid "Unknown error occurred"
+msgstr "حدث خطأ غير معروف"
 
 msgid "Not configured outlook"
 msgstr "Outlook غير مكوّن"
@@ -757,6 +1281,10 @@ msgstr "عنوان URL للتفويض في Outlook غير مكوّن"
 
 msgid "Invalid Outlook configuration"
 msgstr "تكوين Outlook غير صالح"
+
+#, python-brace-format
+msgid "Outlook authorization failed: {error}"
+msgstr "فشل تفويض Outlook: {error}"
 
 msgid "Outlook Token URL is not configured"
 msgstr "عنوان URL للرمز في Outlook غير مكوّن"
@@ -780,3 +1308,15 @@ msgstr "فشل تحديث الرمز: {error}. يرجى إعادة المصاد�
 #, python-brace-format
 msgid "Token refresh failed: {error}"
 msgstr "فشل تحديث الرمز: {error}"
+
+msgid "Refresh Token"
+msgstr "تحديث الرمز"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Send Test Mail"
+msgstr "إرسال بريد اختباري"
+
+msgid "Edit"
+msgstr "تعديل"

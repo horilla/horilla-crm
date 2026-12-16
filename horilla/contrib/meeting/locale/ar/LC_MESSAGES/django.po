@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Meeting Integration"
 msgstr "تكامل الاجتماعات"
@@ -24,24 +23,91 @@ msgid ""
 "Zoom and Microsoft Teams meeting integration with company access control, "
 "OAuth connections, personal meeting URLs, and activity meeting links."
 msgstr ""
-"تكامل اجتماعات Zoom وMicrosoft Teams مع التحكم في وصول الشركة واتصالات OAuth "
-"وعناوين URL الشخصية للاجتماعات وروابط اجتماعات النشاط."
+"تكامل اجتماعات Zoom وMicrosoft Teams مع التحكم في وصول الشركة واتصالات OAuth"
+" وعناوين URL الشخصية للاجتماعات وروابط اجتماعات النشاط."
 
 msgid ""
-"Add connect/read timeouts on outbound Zoom and Microsoft Graph (Teams) OAuth "
-"and API calls so a blocked network path cannot hang a worker indefinitely."
+"The Microsoft tenant ID in the user settings no longer defaults to common, "
+"and the browser no longer restores the integration switches to an old state."
 msgstr ""
+"لم يعد معرّف مستأجر Microsoft في إعدادات المستخدم يأخذ القيمة الافتراضية "
+"common، ولم يعد المتصفح يعيد مفاتيح التكامل إلى حالة قديمة."
 
-msgid "Restricted allowed-users and allowed-roles list views to HTMX requests."
+msgid "Enabled and disabled states use the shared status badge."
+msgstr "تستخدم حالتا التمكين والتعطيل شارة الحالة المشتركة."
+
+msgid ""
+"Meeting integration settings ask for an active company and send the access "
+"modals back."
 msgstr ""
+"تطلب إعدادات تكامل الاجتماعات شركة نشطة وتعيد إرسال نوافذ الوصول المنبثقة."
+
+msgid ""
+"Offer Google Meet only when the user is allowed by the Google Calendar "
+"access setting."
+msgstr ""
+"عرض Google Meet فقط عندما يكون المستخدم مسموحًا له بموجب إعداد الوصول إلى "
+"تقويم جوجل."
+
+msgid ""
+"Use the shared feature-disabled empty state when meeting integration is off "
+"in user settings."
+msgstr ""
+"استخدام الحالة الفارغة المشتركة للميزة المعطلة عندما يكون تكامل الاجتماعات "
+"متوقفًا في إعدادات المستخدم."
+
+msgid ""
+"Check that meeting integration is enabled before every admin and user "
+"action."
+msgstr "التحقق من تمكين تكامل الاجتماعات قبل كل إجراء للمسؤول والمستخدم."
+
+msgid ""
+"Show the allowed users and roles modals as pills with the standard search "
+"bar."
+msgstr ""
+"عرض نوافذ المستخدمين والأدوار المسموح لهم على شكل شارات مع شريط البحث "
+"القياسي."
+
+msgid "Prevent crash on invalid Zoom/Teams OAuth callback state."
+msgstr "منع الانهيار عند حالة استدعاء OAuth غير صالحة لـ Zoom/Teams."
+
+msgid "Fix Teams guest email display and surface real Microsoft Graph errors."
+msgstr ""
+"إصلاح عرض البريد الإلكتروني لضيف Teams وإظهار أخطاء Microsoft Graph الفعلية."
+
+msgid "Cache meeting integration settings per company."
+msgstr "تخزين إعدادات تكامل الاجتماعات مؤقتًا لكل شركة."
+
+msgid ""
+"Derive list column labels from model verbose_name instead of hardcoded "
+"translations."
+msgstr ""
+"اشتقاق تسميات أعمدة القائمة من verbose_name للنموذج بدلاً من الترجمات "
+"المكتوبة يدويًا."
+
+msgid ""
+"Add connect/read timeouts on outbound Zoom and Microsoft Graph (Teams) OAuth"
+" and API calls so a blocked network path cannot hang a worker indefinitely."
+msgstr ""
+"إضافة مهل اتصال/قراءة لاستدعاءات OAuth وواجهات API الصادرة لـ Zoom "
+"وMicrosoft Graph (Teams) حتى لا يؤدي مسار شبكة محجوب إلى تعليق عملية العمل "
+"إلى أجل غير مسمى."
+
+msgid ""
+"Restricted allowed-users and allowed-roles list views to HTMX requests."
+msgstr "قصر عرض قوائم المستخدمين والأدوار المسموح لهم على طلبات HTMX."
 
 msgid ""
 "Google Meet option now hides when Google Calendar integration is disabled. "
-"Resolve meeting integration settings from the user's company via all_objects "
-"and use unfiltered GoogleCalendarConfig lookups in provider settings and "
+"Resolve meeting integration settings from the user's company via all_objects"
+" and use unfiltered GoogleCalendarConfig lookups in provider settings and "
 "link generation. Handle missing active company gracefully in integration "
 "settings views."
 msgstr ""
+"أصبح خيار Google Meet مخفيًا عند تعطيل تكامل تقويم جوجل. تحليل إعدادات تكامل"
+" الاجتماعات من شركة المستخدم عبر all_objects واستخدام عمليات بحث "
+"GoogleCalendarConfig غير المفلترة في إعدادات المزوّد وإنشاء الروابط. التعامل"
+" بسلاسة مع غياب الشركة النشطة في عروض إعدادات التكامل."
 
 msgid ""
 "Fixed MultipleObjectsReturned on the Zoom and Teams OAuth callbacks. "
@@ -61,41 +127,23 @@ msgid ""
 "link support for activities."
 msgstr ""
 "الإصدار الأولي: إعدادات تكامل الاجتماعات على مستوى الشركة، OAuth لـ Zoom "
-"وTeams، إعدادات مزوّد لكل مستخدم، CRUD لروابط الاجتماعات، شاشات تكامل المسؤول "
-"وإنشاء روابط للأنشطة."
+"وTeams، إعدادات مزوّد لكل مستخدم، CRUD لروابط الاجتماعات، شاشات تكامل "
+"المسؤول وإنشاء روابط للأنشطة."
 
 msgid "Roles"
 msgstr "الأدوار"
 
-msgid "Select roles"
+msgid "Select Roles"
 msgstr "اختر الأدوار"
 
 msgid "Users"
 msgstr "المستخدمون"
 
-msgid "Select users"
+msgid "Select Users"
 msgstr "اختر المستخدمين"
 
 msgid "Meeting"
 msgstr "اجتماع"
-
-msgid "Zoom"
-msgstr "زووم"
-
-msgid "Google Meet"
-msgstr "جوجل ميت"
-
-msgid "Microsoft Teams"
-msgstr "مايكروسوفت تيمز"
-
-msgid "All Users"
-msgstr "جميع المستخدمين"
-
-msgid "Specific Roles"
-msgstr "أدوار محددة"
-
-msgid "Specific Users"
-msgstr "مستخدمون محددون"
 
 msgid "Enabled"
 msgstr "مفعّل"
@@ -173,45 +221,12 @@ msgstr "إعداد Microsoft Teams OAuth"
 msgid "Microsoft Teams OAuth Configs"
 msgstr "إعدادات Microsoft Teams OAuth"
 
-msgid "Roles with access"
-msgstr "الأدوار التي لديها وصول"
-
-msgid "Close"
-msgstr "إغلاق"
-
-msgid "Users with access"
-msgstr "المستخدمون الذين لديهم وصول"
-
-msgid "Select Roles"
-msgstr "اختر الأدوار"
-
-msgid "Select Users"
-msgstr "اختر المستخدمين"
-
-msgid "Search..."
-msgstr "بحث..."
-
-msgid "Select all"
-msgstr "تحديد الكل"
-
-msgid "Clear all"
-msgstr "مسح الكل"
-
-msgid "No roles found."
-msgstr "لم يتم العثور على أدوار."
-
-msgid "No users found."
-msgstr "لم يتم العثور على مستخدمين."
-
-msgid "Cancel"
-msgstr "إلغاء"
-
-msgid "Save"
-msgstr "حفظ"
+msgid "Search"
+msgstr "بحث"
 
 msgid ""
 "Connect and manage the meeting providers available to your organization."
-msgstr ""
+msgstr "قم بربط وإدارة موفري الاجتماعات المتاحين لمؤسستك."
 
 msgid "Meeting Links"
 msgstr "روابط الاجتماعات"
@@ -235,8 +250,8 @@ msgstr "لن يتمكن المستخدمون من إنشاء روابط الاج
 msgid "Enable Meeting Integration?"
 msgstr "هل تريد تفعيل تكامل الاجتماعات؟"
 
-msgid "Enabled — users can now create meeting links"
-msgstr "مفعّل — يمكن للمستخدمين الآن إنشاء روابط الاجتماعات"
+msgid "Enabled  — users can now create meeting links"
+msgstr "تم التمكين — يمكن للمستخدمين الآن إنشاء روابط الاجتماعات"
 
 msgid "Disabled — users cannot create meeting links"
 msgstr "معطّل — لا يمكن للمستخدمين إنشاء روابط الاجتماعات"
@@ -253,13 +268,16 @@ msgstr "هل تريد تعيين الوصول لجميع المستخدمين؟"
 msgid "Every user in the company will be able to create meeting links."
 msgstr "سيتمكن كل مستخدم في الشركة من إنشاء روابط الاجتماعات."
 
+msgid "All Users"
+msgstr "جميع المستخدمين"
+
 msgid "Every user in the company can use meeting links."
 msgstr "يمكن لكل مستخدم في الشركة استخدام روابط الاجتماعات."
 
 msgid "Active"
 msgstr "نشط"
 
-msgid "Click to activate"
+msgid "Click To Activate"
 msgstr "انقر للتفعيل"
 
 msgid "Select Specific Roles?"
@@ -270,17 +288,20 @@ msgstr ""
 "فقط المستخدمون الذين لديهم الأدوار المحددة سيتمكنون من إنشاء روابط "
 "الاجتماعات."
 
+msgid "Specific Roles"
+msgstr "أدوار محددة"
+
 msgid "Only users with selected roles can use meeting links."
 msgstr ""
 "فقط المستخدمون الذين لديهم الأدوار المحددة يمكنهم استخدام روابط الاجتماعات."
 
-msgid "· Click to add or remove roles."
-msgstr "· انقر لإضافة الأدوار أو إزالتها."
+msgid "· Click To Add Or Remove Roles"
+msgstr "· انقر لإضافة الأدوار أو إزالتها"
 
-msgid "role(s)"
-msgstr "دور/أدوار"
+msgid "Role(s)"
+msgstr "الدور/الأدوار"
 
-msgid "Click to select"
+msgid "Click To Select"
 msgstr "انقر للاختيار"
 
 msgid "Select Specific Users?"
@@ -289,26 +310,23 @@ msgstr "هل تريد اختيار مستخدمين محددين؟"
 msgid "Only selected users will be able to create meeting links."
 msgstr "فقط المستخدمون المحددون سيتمكنون من إنشاء روابط الاجتماعات."
 
+msgid "Specific Users"
+msgstr "مستخدمون محددون"
+
 msgid "Only selected individual users can use meeting links."
 msgstr "فقط المستخدمون الأفراد المحددون يمكنهم استخدام روابط الاجتماعات."
 
-msgid "· Click to add or remove users."
-msgstr "· انقر لإضافة المستخدمين أو إزالتهم."
+msgid "· Click To Add Or Remove Users"
+msgstr "· انقر لإضافة المستخدمين أو إزالتهم"
 
-msgid "user(s)"
-msgstr "مستخدم/مستخدمون"
-
-msgid "Name"
-msgstr "الاسم"
-
-msgid "No entries found."
-msgstr "لم يتم العثور على إدخالات."
+msgid "User(s)"
+msgstr "المستخدم/المستخدمون"
 
 msgid "Meeting Accounts"
 msgstr "حسابات الاجتماعات"
 
 msgid "Manage the meeting accounts connected to your profile."
-msgstr ""
+msgstr "إدارة حسابات الاجتماعات المرتبطة بملفك الشخصي."
 
 msgid ""
 "Meeting integration is not currently enabled for your account. Please "
@@ -354,8 +372,8 @@ msgstr "وتسجيل الدخول."
 msgid "Create an OAuth app"
 msgstr "إنشاء تطبيق OAuth"
 
-msgid "Click \"Build App\" → choose \"OAuth\" → select \"User-managed\"."
-msgstr "انقر على «Build App» ← اختر «OAuth» ← اختر «User-managed»."
+msgid "Click \\"
+msgstr "انقر \\"
 
 msgid "Add redirect URI"
 msgstr "إضافة عنوان URI لإعادة التوجيه"
@@ -388,16 +406,16 @@ msgstr "تعطيل"
 msgid ""
 "Google Calendar is connected. Enable Google Meet to auto-generate meeting "
 "links."
-msgstr "Google Calendar متصل. فعّل Google Meet لإنشاء روابط الاجتماعات تلقائياً."
+msgstr "تقويم جوجل متصل. فعّل Google Meet لإنشاء روابط الاجتماعات تلقائياً."
 
 msgid "Enable Google Meet"
 msgstr "تفعيل Google Meet"
 
 msgid "Google Meet requires Google Calendar to be connected first."
-msgstr "يتطلب Google Meet توصيل Google Calendar أولاً."
+msgstr "يتطلب Google Meet توصيل تقويم جوجل أولاً."
 
 msgid "Connect Google Calendar"
-msgstr "توصيل Google Calendar"
+msgstr "توصيل تقويم جوجل"
 
 msgid "Credentials saved. Click Connect to authorize with Microsoft."
 msgstr "تم حفظ بيانات الاعتماد. انقر على اتصال للتفويض مع Microsoft."
@@ -409,13 +427,13 @@ msgid "How to set up Microsoft Teams OAuth"
 msgstr "كيفية إعداد Microsoft Teams OAuth"
 
 msgid ""
-"Important: Microsoft Teams meeting creation requires a Microsoft 365 work or "
-"school account with a Teams license. Personal Microsoft accounts "
+"Important: Microsoft Teams meeting creation requires a Microsoft 365 work or"
+" school account with a Teams license. Personal Microsoft accounts "
 "(@outlook.com, @hotmail.com, @live.com) are not supported by the Microsoft "
 "Graph API."
 msgstr ""
-"مهم: يتطلب إنشاء اجتماعات Microsoft Teams حساب عمل أو مدرسة Microsoft 365 مع "
-"ترخيص Teams. الحسابات الشخصية (@outlook.com، @hotmail.com، @live.com) غير "
+"مهم: يتطلب إنشاء اجتماعات Microsoft Teams حساب عمل أو مدرسة Microsoft 365 مع"
+" ترخيص Teams. الحسابات الشخصية (@outlook.com، @hotmail.com، @live.com) غير "
 "مدعومة بواسطة Microsoft Graph API."
 
 msgid "Go to Azure Portal"
@@ -427,12 +445,8 @@ msgstr "وتسجيل الدخول بحساب العمل أو المدرسة."
 msgid "Register an application"
 msgstr "تسجيل تطبيق"
 
-msgid ""
-"Search \"App registrations\" → New registration. Set a name and choose "
-"\"Accounts in any organizational directory only (Single tenant)\"."
-msgstr ""
-"ابحث عن «تسجيلات التطبيقات» ← تسجيل جديد. عيّن اسماً واختر «الحسابات في أي "
-"دليل تنظيمي فقط (مستأجر واحد)»."
+msgid "Search \\"
+msgstr "ابحث عن \\"
 
 msgid "Under Authentication → Add a platform → Web. Enter this exact URI:"
 msgstr "ضمن المصادقة ← إضافة نظام أساسي ← ويب. أدخل عنوان URI هذا بالضبط:"
@@ -454,10 +468,10 @@ msgstr "إضافة أذونات API"
 
 msgid ""
 "API permissions → Add → Microsoft Graph → Delegated → add "
-"OnlineMeetings.ReadWrite and User.Read. Then click \"Grant admin consent\"."
+"OnlineMeetings.ReadWrite and User.Read. Then click \\"
 msgstr ""
-"أذونات API ← إضافة ← Microsoft Graph ← مفوّض ← أضف OnlineMeetings.ReadWrite "
-"وUser.Read. ثم انقر «منح موافقة المسؤول»."
+"أذونات API ← إضافة ← Microsoft Graph ← مفوَّض ← أضف OnlineMeetings.ReadWrite"
+" وUser.Read. ثم انقر \\"
 
 msgid "From Overview, copy Application (client) ID and Directory (tenant) ID."
 msgstr "من نظرة عامة، انسخ معرّف التطبيق (العميل) ومعرّف الدليل (المستأجر)."
@@ -471,8 +485,17 @@ msgstr "قيمة السر"
 msgid "Directory (tenant) ID"
 msgstr "معرّف الدليل (المستأجر)"
 
+msgid "Meeting integration is disabled. Enable it to continue."
+msgstr "تكامل الاجتماعات معطل. قم بتمكينه للمتابعة."
+
 msgid "No active company found.Cannot save settings."
 msgstr "لم يتم العثور على شركة نشطة. لا يمكن حفظ الإعدادات."
+
+msgid "Meeting integration is already enabled."
+msgstr "تكامل الاجتماعات ممكَّن بالفعل."
+
+msgid "Meeting integration is already disabled."
+msgstr "تكامل الاجتماعات معطل بالفعل."
 
 msgid "Meeting integration enabled."
 msgstr "تم تفعيل تكامل الاجتماعات."
@@ -480,26 +503,41 @@ msgstr "تم تفعيل تكامل الاجتماعات."
 msgid "Meeting integration disabled and all credentials cleared."
 msgstr "تم تعطيل تكامل الاجتماعات ومسح جميع بيانات الاعتماد."
 
+msgid "Meeting integration is disabled. Enable it to change access."
+msgstr "تكامل الاجتماعات معطل. قم بتمكينه لتغيير الوصول."
+
 msgid "Access set to All Users."
 msgstr "تم تعيين الوصول لجميع المستخدمين."
 
-msgid "Full Name"
-msgstr "الاسم الكامل"
+msgid "No Matching Results"
+msgstr "لا توجد نتائج مطابقة"
 
-msgid "Role"
-msgstr "الدور"
+msgid "Nothing Selected Yet"
+msgstr "لم يتم تحديد أي شيء بعد"
 
-msgid "Email"
-msgstr "البريد الإلكتروني"
+msgid "Users With Access"
+msgstr "المستخدمون الذين لديهم حق الوصول"
 
-msgid "Role Name"
-msgstr "اسم الدور"
+msgid "Roles With Access"
+msgstr "الأدوار التي لديها حق الوصول"
 
 msgid "Allowed roles updated."
 msgstr "تم تحديث الأدوار المسموح لها."
 
 msgid "Allowed users updated."
 msgstr "تم تحديث المستخدمين المسموح لهم."
+
+msgid "Zoom"
+msgstr "زووم"
+
+msgid "Google Meet"
+msgstr "جوجل ميت"
+
+msgid "Microsoft Teams"
+msgstr "مايكروسوفت تيمز"
+
+msgid "Meeting integration is disabled or you do not have access to it."
+msgstr "تكامل الاجتماعات معطل أو ليس لديك حق الوصول إليه."
 
 msgid "Zoom credentials saved. Click Connect to authorize."
 msgstr "تم حفظ بيانات اعتماد Zoom. انقر على اتصال للتفويض."
@@ -508,19 +546,28 @@ msgid "Zoom account disconnected."
 msgstr "تم قطع اتصال حساب Zoom."
 
 msgid "Connect Google Calendar first to enable Google Meet."
-msgstr "قم بتوصيل Google Calendar أولاً لتفعيل Google Meet."
+msgstr "قم بتوصيل تقويم جوجل أولاً لتفعيل Google Meet."
 
 msgid "Google Meet enabled for meeting link generation."
 msgstr "تم تفعيل Google Meet لإنشاء روابط الاجتماعات."
 
+msgid "Google Meet is already enabled."
+msgstr "Google Meet ممكَّن بالفعل."
+
 msgid "Google Meet disabled."
 msgstr "تم تعطيل Google Meet."
+
+msgid "Google Meet is already disabled."
+msgstr "Google Meet معطل بالفعل."
 
 msgid "Teams credentials saved. Click Connect to authorize."
 msgstr "تم حفظ بيانات اعتماد Teams. انقر على اتصال للتفويض."
 
 msgid "Teams account disconnected."
 msgstr "تم قطع اتصال حساب Teams."
+
+msgid "Meeting integration is disabled or not accessible."
+msgstr "تكامل الاجتماعات معطل أو غير متاح."
 
 msgid "Please save your Zoom Client ID and Secret first."
 msgstr "يرجى حفظ معرّف عميل Zoom وسره أولاً."

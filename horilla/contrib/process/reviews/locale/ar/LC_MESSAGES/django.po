@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-12 09:44+0000\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,11 +14,19 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Review Process"
 msgstr "عملية المراجعة"
+
+msgid "Pending Reviews"
+msgstr "المراجعات المعلقة"
+
+msgid "Waiting for your review"
+msgstr "في انتظار مراجعتك"
+
+msgid "Record"
+msgstr "السجل"
 
 msgid "Select Field(s)"
 msgstr "اختر حقلاً/حقولاً"
@@ -50,6 +58,18 @@ msgstr "عنوان الطريقة"
 msgid "Module"
 msgstr "الوحدة"
 
+msgid "When Record Is Created"
+msgstr "عند إنشاء السجل"
+
+msgid "Start a review when a new record is created."
+msgstr "بدء مراجعة عند إنشاء سجل جديد."
+
+msgid "When Record Is Edited"
+msgstr "عند تعديل السجل"
+
+msgid "Run the review again when one of the fields to review is edited."
+msgstr "إعادة تشغيل المراجعة عند تعديل أحد الحقول المراد مراجعتها."
+
 msgid "Notify on Resubmission"
 msgstr "إشعار عند إعادة التقديم"
 
@@ -63,11 +83,27 @@ msgid "Title is required."
 msgstr "العنوان مطلوب."
 
 msgid ""
-"An active review process already exists for this model and company. Only one "
-"active process is allowed per model per company."
+"Enable at least one of 'When Record Is Created' or 'When Record Is Edited'."
+msgstr "فعّل خيار \"عند إنشاء السجل\" أو \"عند تعديل السجل\" على الأقل."
+
+msgid ""
+"An active review process already exists for this model and company. Only one"
+" active process is allowed per model per company."
 msgstr ""
 "عملية مراجعة نشطة موجودة بالفعل لهذا النموذج والشركة. يُسمح بعملية نشطة "
 "واحدة فقط لكل نموذج لكل شركة."
+
+msgid "Create and Edit"
+msgstr "الإنشاء والتعديل"
+
+msgid "Create only"
+msgstr "الإنشاء فقط"
+
+msgid "Edit only"
+msgstr "التعديل فقط"
+
+msgid "Not set"
+msgstr "غير محدد"
 
 msgid "Field Name"
 msgstr "اسم الحقل"
@@ -159,20 +195,63 @@ msgstr "ملاحظة المراجعة"
 msgid "Review Job"
 msgstr "مهمة المراجعة"
 
+msgid "Value Edited"
+msgstr "تم تعديل القيمة"
+
+msgid "Resubmitted"
+msgstr "أُعيد إرساله"
+
+msgid "Reviewer"
+msgstr "المراجع"
+
+msgid "Field"
+msgstr "الحقل"
+
+msgid "Decision"
+msgstr "القرار"
+
+msgid "Comment"
+msgstr "التعليق"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Review Decision"
+msgstr "قرار المراجعة"
+
+msgid "Review Decisions"
+msgstr "قرارات المراجعة"
+
+#, python-format
+msgid "%(done)s / %(total)s approved."
+msgstr "تمت الموافقة على %(done)s / %(total)s."
+
 msgid "Add More"
 msgstr "إضافة المزيد"
+
+msgid "Review History"
+msgstr "سجل المراجعة"
+
+msgid "Edit & Resubmit"
+msgstr "تعديل وإعادة إرسال"
+
+msgid "was rejected"
+msgstr "تم رفضه"
+
+msgid "New value"
+msgstr "القيمة الجديدة"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Resubmit"
+msgstr "إعادة إرسال"
 
 msgid "Field Review"
 msgstr "مراجعة الحقل"
 
-msgid "Close"
-msgstr "إغلاق"
-
 msgid "Your Decision"
 msgstr "قرارك"
-
-msgid "Comment"
-msgstr "التعليق"
 
 msgid "Add reason for this field decision"
 msgstr "أضف سبباً لقرار هذا الحقل"
@@ -185,19 +264,6 @@ msgstr "موافقة"
 
 msgid "Process"
 msgstr "العملية"
-
-msgid "Record"
-msgstr "السجل"
-
-#, python-format
-msgid ""
-"\n"
-"                            %(done)s / %(total)s approved.\n"
-"                        "
-msgstr ""
-"\n"
-"                            %(done)s / %(total)s موافق عليه.\n"
-"                        "
 
 msgid "Record Details"
 msgstr "تفاصيل السجل"
@@ -214,26 +280,14 @@ msgstr "مراجعة الحقل"
 msgid "Edit rejected field"
 msgstr "تعديل الحقل المرفوض"
 
-msgid "Edit"
-msgstr "تعديل"
-
 msgid "Save and resubmit"
 msgstr "حفظ وإعادة التقديم"
 
 msgid "Save"
 msgstr "حفظ"
 
-msgid "Cancel"
-msgstr "إلغاء"
-
 msgid "No review fields captured for this job."
 msgstr "لم يتم التقاط حقول مراجعة لهذه المهمة."
-
-msgid "Multi-Step Form"
-msgstr "نموذج متعدد الخطوات"
-
-msgid "Single-Step Form"
-msgstr "نموذج خطوة واحدة"
 
 msgid "Choose File"
 msgstr "اختر ملفاً"
@@ -262,16 +316,30 @@ msgstr "إزالة"
 msgid "Save & New"
 msgstr "حفظ وجديد"
 
+msgid "The record for this review is no longer available."
+msgstr "السجل الخاص بهذه المراجعة لم يعد متاحًا."
+
+msgid "Edited"
+msgstr "تم التعديل"
+
+msgid "Previous value"
+msgstr "القيمة السابقة"
+
 msgid "Entry Criteria"
 msgstr "معايير الدخول"
 
 msgid ""
 "No entry criteria set. This review process applies to all records in the "
 "module."
-msgstr "لم يتم تعيين معايير دخول. تنطبق عملية المراجعة هذه على جميع السجلات في الوحدة."
+msgstr ""
+"لم يتم تعيين معايير دخول. تنطبق عملية المراجعة هذه على جميع السجلات في "
+"الوحدة."
 
 msgid "Actions"
 msgstr "الإجراءات"
+
+msgid "Execute on"
+msgstr "التنفيذ عند"
 
 msgid "Resubmission"
 msgstr "إعادة التقديم"
@@ -282,16 +350,15 @@ msgstr "الموافقة"
 msgid "Rejection"
 msgstr "الرفض"
 
-msgid "Fields"
-msgstr "الحقول"
-
 msgid "No review rules added"
 msgstr "لم تتم إضافة قواعد مراجعة"
 
 msgid ""
 "Add a rule to assign an approver. Criteria is optional — if left empty, the "
 "rule applies to all records."
-msgstr "أضف قاعدة لتعيين موافِق. المعايير اختيارية — إذا تُركت فارغة، تنطبق القاعدة على جميع السجلات."
+msgstr ""
+"أضف قاعدة لتعيين موافِق. المعايير اختيارية — إذا تُركت فارغة، تنطبق القاعدة "
+"على جميع السجلات."
 
 msgid "Rule"
 msgstr "القاعدة"
@@ -309,11 +376,24 @@ msgstr "الموافِق"
 msgid "You have a pending review request for %(record)s in %(process)s."
 msgstr "لديك طلب مراجعة معلّق لـ %(record)s في %(process)s."
 
+msgid ""
+"This record has been moved to a pending review request and is hidden from "
+"the list until it is approved."
+msgstr ""
+"تم نقل هذا السجل إلى طلب مراجعة معلق وهو مخفي من القائمة إلى أن تتم الموافقة"
+" عليه."
+
+msgid "Define the review cycles and stages your records go through."
+msgstr "حدد دورات المراجعة والمراحل التي تمر بها سجلاتك."
+
 msgid "Add Rule"
 msgstr "إضافة قاعدة"
 
 msgid "Edit Process"
 msgstr "تعديل العملية"
+
+msgid "Edit"
+msgstr "تعديل"
 
 msgid "Delete"
 msgstr "حذف"
@@ -330,8 +410,23 @@ msgstr "مُنشَّط"
 msgid "deactivated"
 msgstr "مُلغى التنشيط"
 
-msgid "An active review process already exists for this model and company."
-msgstr "عملية مراجعة نشطة موجودة بالفعل لهذا النموذج والشركة."
+msgid "Unable to update the review process status."
+msgstr "تعذر تحديث حالة عملية المراجعة."
+
+#, python-format
+msgid "%(owner)s resubmitted %(field)s in %(process)s for %(record)s."
+msgstr "%(owner)s أعاد تقديم %(field)s في %(process)s لـ %(record)s."
+
+msgid "Earlier decisions were reset."
+msgstr "تمت إعادة تعيين القرارات السابقة."
+
+#, python-format
+msgid "Decision on the previous value (%(value)s)."
+msgstr "القرار بشأن القيمة السابقة (%(value)s)."
+
+#, python-format
+msgid "Previous value: %(value)s."
+msgstr "القيمة السابقة: %(value)s."
 
 msgid "My Review Jobs"
 msgstr "مهام مراجعتي"
@@ -339,12 +434,11 @@ msgstr "مهام مراجعتي"
 msgid "Review"
 msgstr "مراجعة"
 
+msgid "Approvers"
+msgstr "المعتمدون"
+
 msgid "The module for this review record is no longer available."
 msgstr "الوحدة لسجل المراجعة هذا لم تعد متاحة."
-
-#, python-format
-msgid "%(owner)s resubmitted %(field)s in %(process)s for %(record)s."
-msgstr "%(owner)s أعاد تقديم %(field)s في %(process)s لـ %(record)s."
 
 msgid "Invalid decision."
 msgstr "قرار غير صالح."
@@ -352,18 +446,53 @@ msgstr "قرار غير صالح."
 #, python-format
 msgid ""
 "%(field)s was approved in %(process)s by %(approver)s. Comment: %(comment)s"
-msgstr "تمت الموافقة على %(field)s في %(process)s بواسطة %(approver)s. التعليق: %(comment)s"
+msgstr ""
+"تمت الموافقة على %(field)s في %(process)s بواسطة %(approver)s. التعليق: "
+"%(comment)s"
 
 #, python-format
 msgid ""
 "%(field)s was rejected in %(process)s by %(approver)s. Reason: %(comment)s"
-msgstr "تم رفض %(field)s في %(process)s بواسطة %(approver)s. السبب: %(comment)s"
+msgstr ""
+"تم رفض %(field)s في %(process)s بواسطة %(approver)s. السبب: %(comment)s"
 
 msgid ""
-"All approvers have approved all review fields. Review completed successfully."
+"All approvers have approved all review fields. Review completed "
+"successfully."
 msgstr "وافق جميع الموافِقين على جميع حقول المراجعة. اكتملت المراجعة بنجاح."
 
 msgid ""
 "You have approved all fields. Waiting for other approvers to complete their "
 "review."
 msgstr "لقد وافقت على جميع الحقول. في انتظار موافِقين آخرين لإكمال مراجعتهم."
+
+msgid "Progress"
+msgstr "التقدم"
+
+msgid "Fields Reviewed"
+msgstr "الحقول التي تمت مراجعتها"
+
+msgid "You do not have access to this review job."
+msgstr "ليس لديك صلاحية الوصول إلى مهمة المراجعة هذه."
+
+msgid "This review job no longer exists."
+msgstr "مهمة المراجعة هذه لم تعد موجودة."
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Decision Timeline"
+msgstr "الجدول الزمني للقرارات"
+
+msgid "This field is not part of the review."
+msgstr "هذا الحقل ليس جزءًا من المراجعة."
+
+#, python-format
+msgid "%(field)s was resubmitted for review."
+msgstr "تمت إعادة إرسال %(field)s للمراجعة."
+
+msgid "Only rejected fields can be resubmitted."
+msgstr "لا يمكن إعادة إرسال سوى الحقول المرفوضة."
+
+msgid "This field could not be found."
+msgstr "تعذر العثور على هذا الحقل."

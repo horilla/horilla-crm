@@ -1,0 +1,607 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 08:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Optional installable phone mode under /m/ for quick on-the-go work."
+msgstr ""
+"وضع هاتف اختياري قابل للتثبيت ضمن /m/ لإنجاز العمل بسرعة أثناء التنقل."
+
+msgid ""
+"The phone note form drops the pin switch, which only the desktop stream "
+"draws. The phone edit form reads the Details tab's "
+"get_non_editable_fields(), so a locked field stays read-only on the phone."
+msgstr ""
+"يحذف نموذج الملاحظة على الهاتف مفتاح التثبيت الذي يرسمه تدفق سطح المكتب فقط."
+" ويقرأ نموذج التعديل على الهاتف get_non_editable_fields() من تبويب التفاصيل،"
+" لذا يبقى الحقل المقفل للقراءة فقط على الهاتف."
+
+msgid "The phone sign-in page uses the product name from branding."
+msgstr "تستخدم صفحة تسجيل الدخول على الهاتف اسم المنتج من العلامة التجارية."
+
+msgid ""
+"Mine / Team switch on the Agenda, as on the desktop calendar: the team's "
+"activities by the All Activities list rule, a team members filter, and the "
+"choice kept between visits."
+msgstr ""
+"مفتاح تبديل لي / الفريق في جدول الأعمال، كما في تقويم سطح المكتب: أنشطة "
+"الفريق وفق قاعدة قائمة جميع الأنشطة، ومرشح لأعضاء الفريق، مع حفظ الاختيار "
+"بين الزيارات."
+
+msgid ""
+"Edit details on the record page: the fields of the desktop Details tab that "
+"the user may change, saved by the desktop Edit Details save, for owners with"
+" change_own and users with change."
+msgstr ""
+"تعديل التفاصيل في صفحة السجل: حقول تبويب التفاصيل في سطح المكتب التي يجوز "
+"للمستخدم تغييرها، ويتم حفظها عبر حفظ تعديل التفاصيل في سطح المكتب، للمالكين "
+"الذين لديهم change_own والمستخدمين الذين لديهم change."
+
+msgid ""
+"New order option in mobile.py: the place of a model among the record types "
+"on the Records tab."
+msgstr ""
+"خيار ترتيب جديد في mobile.py: موضع النموذج بين أنواع السجلات في تبويب "
+"السجلات."
+
+msgid ""
+"Agenda tab: the user's own activities day by day with a week strip, "
+"unavailability and the desktop calendar's type filter; meetings and events "
+"are added and edited on the phone with the desktop forms, from the Agenda or"
+" a record page."
+msgstr ""
+"تبويب جدول الأعمال: أنشطة المستخدم الخاصة يومًا بيوم مع شريط الأسبوع وفترات "
+"عدم التوفر ومرشح النوع من تقويم سطح المكتب؛ تتم إضافة الاجتماعات والفعاليات "
+"وتعديلها على الهاتف بنماذج سطح المكتب، من جدول الأعمال أو من صفحة السجل."
+
+msgid ""
+"Today tab, now the start page: the user's own tasks, meetings and events in "
+"Overdue, Today and Upcoming, with a Next card, Call buttons and mark as done"
+" with undo."
+msgstr ""
+"تبويب اليوم، وهو الآن صفحة البداية: مهام المستخدم واجتماعاته وفعالياته في "
+"المتأخرة واليوم والقادمة، مع بطاقة التالي وأزرار الاتصال ووضع علامة منجز مع "
+"إمكانية التراجع."
+
+msgid ""
+"Log activity from the record page: log a call and add a task with the "
+"desktop activity forms, and add a short text note. Tapping an activity or "
+"note opens everything saved on it, with an edit button when the user may "
+"change it; rows show the status and the text. New subtitle_fields option for"
+" a line under the record's title."
+msgstr ""
+"تسجيل نشاط من صفحة السجل: تسجيل مكالمة وإضافة مهمة بنماذج أنشطة سطح المكتب، "
+"وإضافة ملاحظة نصية قصيرة. يؤدي النقر على نشاط أو ملاحظة إلى فتح كل ما حُفظ "
+"عليه، مع زر تعديل عندما يُسمح للمستخدم بالتغيير؛ تعرض الصفوف الحالة والنص. "
+"خيار جديد subtitle_fields لسطر أسفل عنوان السجل."
+
+msgid ""
+"Records tab and record page: models opt in with features=[\"mobile\"] and a "
+"mobile.py of display settings; browse, filter and search every opted-in "
+"model; Call and Email, key fields from the desktop detail page, stage "
+"changes through the desktop stage update, open activities and interactions."
+msgstr ""
+"تبويب السجلات وصفحة السجل: تنضم النماذج عبر features=[\"mobile\"] وملف "
+"mobile.py لإعدادات العرض؛ تصفح كل نموذج مشترك وصفِّه وابحث فيه، مع الاتصال "
+"والبريد الإلكتروني، والحقول الرئيسية من صفحة التفاصيل في سطح المكتب، وتغيير "
+"المراحل عبر تحديث المرحلة في سطح المكتب، والأنشطة المفتوحة والتفاعلات."
+
+msgid ""
+"Installable phone shell under /m/: mobile layout, login and logout, a web "
+"app manifest and a service worker that only caches versioned static files."
+msgstr ""
+"غلاف هاتف قابل للتثبيت ضمن /m/: تخطيط للجوال، وتسجيل الدخول والخروج، وملف "
+"manifest لتطبيق الويب وService Worker يخزّن مؤقتًا الملفات الثابتة ذات "
+"الإصدارات فقط."
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "Meetings"
+msgstr "الاجتماعات"
+
+msgid "Events"
+msgstr "الأحداث"
+
+msgid "Tasks"
+msgstr "المهام"
+
+msgctxt "mobile agenda filter"
+msgid "Unavailability"
+msgstr "عدم التوفر"
+
+msgid "New meeting"
+msgstr "اجتماع جديد"
+
+msgid "With colleagues or guests, in person or online"
+msgstr "مع الزملاء أو الضيوف، حضوريًا أو عبر الإنترنت"
+
+msgid "New event"
+msgstr "فعالية جديدة"
+
+msgid "A date to keep in mind"
+msgstr "تاريخ يجب تذكّره"
+
+msgid "New task"
+msgstr "مهمة جديدة"
+
+msgid "Something to do next, with a due date"
+msgstr "شيء يجب القيام به لاحقًا، مع تاريخ استحقاق"
+
+#, python-format
+msgid "Until %(time)s"
+msgstr "حتى %(time)s"
+
+msgid "All day"
+msgstr "طوال اليوم"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "You"
+msgstr "أنت"
+
+msgid "Mobile"
+msgstr "الجوال"
+
+msgid "Tomorrow"
+msgstr "غدًا"
+
+msgid "This item doesn't exist or you can't view it."
+msgstr "هذا العنصر غير موجود أو لا يمكنك عرضه."
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "No"
+msgstr "لا"
+
+msgid "This record doesn't exist or was deleted."
+msgstr "هذا السجل غير موجود أو تم حذفه."
+
+msgid "You don't have permission to view this record."
+msgstr "ليس لديك إذن لعرض هذا السجل."
+
+msgid "This record is read-only."
+msgstr "هذا السجل للقراءة فقط."
+
+msgid "You don't have permission to edit this record."
+msgstr "ليس لديك إذن لتعديل هذا السجل."
+
+msgid "Changes saved."
+msgstr "تم حفظ التغييرات."
+
+msgid "Log a call"
+msgstr "تسجيل مكالمة"
+
+msgid "Edit call"
+msgstr "تعديل المكالمة"
+
+msgid "Edit task"
+msgstr "تعديل المهمة"
+
+msgid "Edit meeting"
+msgstr "تعديل الاجتماع"
+
+msgid "Edit event"
+msgstr "تعديل الفعالية"
+
+msgctxt "list separator"
+msgid ", "
+msgstr "، "
+
+msgid "You don't have permission to add activities to this record."
+msgstr "ليس لديك إذن لإضافة أنشطة إلى هذا السجل."
+
+msgid "This page doesn't exist."
+msgstr "هذه الصفحة غير موجودة."
+
+msgid "You don't have permission to add activities."
+msgstr "ليس لديك إذن لإضافة أنشطة."
+
+msgid "You don't have permission to edit this item."
+msgstr "ليس لديك إذن لتعديل هذا العنصر."
+
+msgid "New note"
+msgstr "ملاحظة جديدة"
+
+#, python-format
+msgid "%(title)s created successfully."
+msgstr "تم إنشاء %(title)s بنجاح."
+
+msgid "Edit note"
+msgstr "تعديل الملاحظة"
+
+#, python-format
+msgid "%(title)s updated successfully."
+msgstr "تم تحديث %(title)s بنجاح."
+
+msgid "My work"
+msgstr "عملي"
+
+msgid "Agenda"
+msgstr "جدول الأعمال"
+
+msgid "Records"
+msgstr "السجلات"
+
+#, python-format
+msgid "“%(title)s” marked as done."
+msgstr "تم وضع علامة منجز على «%(title)s»."
+
+msgid "Undo"
+msgstr "تراجع"
+
+#, python-format
+msgid "“%(title)s” is open again."
+msgstr "«%(title)s» مفتوح مرة أخرى."
+
+msgid "Back to the record"
+msgstr "العودة إلى السجل"
+
+msgid "Edit details"
+msgstr "تعديل التفاصيل"
+
+msgid "Your changes weren't saved."
+msgstr "لم يتم حفظ تغييراتك."
+
+msgid "Open the record in the full version to finish this change."
+msgstr "افتح السجل في النسخة الكاملة لإنهاء هذا التغيير."
+
+msgid "Open in full version"
+msgstr "فتح في النسخة الكاملة"
+
+msgid "There are no fields you can edit here."
+msgstr "لا توجد حقول يمكنك تعديلها هنا."
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Nothing found."
+msgstr "لم يتم العثور على شيء."
+
+msgid "The list couldn't be loaded. Try again."
+msgstr "تعذر تحميل القائمة. حاول مرة أخرى."
+
+msgid "Show more"
+msgstr "عرض المزيد"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Nobody yet"
+msgstr "لا أحد بعد"
+
+msgid "Guests' emails"
+msgstr "عناوين البريد الإلكتروني للضيوف"
+
+msgid "Separate several with commas. They get the invitation by email."
+msgstr "افصل بين عدة عناوين بفواصل. سيصلهم الدعوة عبر البريد الإلكتروني."
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+msgid "Hide password"
+msgstr "إخفاء كلمة المرور"
+
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#, python-format
+msgid "Set up %(product)s on the full version"
+msgstr "إعداد %(product)s في النسخة الكاملة"
+
+msgid "Forgot password?"
+msgstr "هل نسيت كلمة المرور؟"
+
+msgid "This field is required."
+msgstr "هذا الحقل مطلوب."
+
+msgctxt "mobile user account"
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Open full version"
+msgstr "فتح النسخة الكاملة"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgctxt "mobile activity state"
+msgid "Done"
+msgstr "تم"
+
+msgctxt "mobile activity state"
+msgid "Not done"
+msgstr "غير منجز"
+
+msgid "Mark as not done"
+msgstr "تحديد كغير منجز"
+
+msgid "Mark as done"
+msgstr "تحديد كمنجز"
+
+#, python-format
+msgid "Call %(name)s"
+msgstr "اتصال بـ %(name)s"
+
+msgid "Show"
+msgstr "عرض"
+
+msgid "Mine"
+msgstr "الخاص بي"
+
+msgid "Team"
+msgstr "الفريق"
+
+msgid "Go to date"
+msgstr "الانتقال إلى تاريخ"
+
+msgid "Go"
+msgstr "انتقال"
+
+msgid "Week"
+msgstr "الأسبوع"
+
+msgid "Previous week"
+msgstr "الأسبوع السابق"
+
+msgid "Next week"
+msgstr "الأسبوع التالي"
+
+msgid "Nothing on this day."
+msgstr "لا شيء في هذا اليوم."
+
+msgid "Add"
+msgstr "إضافة"
+
+#, python-format
+msgid "Add on %(day)s"
+msgstr "إضافة في %(day)s"
+
+msgid "The calendar in the full version shows the same."
+msgstr "يعرض التقويم في النسخة الكاملة المحتوى نفسه."
+
+msgid "Team members"
+msgstr "أعضاء الفريق"
+
+msgid "Nobody ticked shows the whole team."
+msgstr "عند عدم تحديد أي شخص يظهر الفريق بالكامل."
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Unavailable"
+msgstr "غير متاح"
+
+msgid "Main"
+msgstr "الرئيسي"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Open the record"
+msgstr "فتح السجل"
+
+msgid "Open the attachment"
+msgstr "فتح المرفق"
+
+msgid "Added by"
+msgstr "أضيف بواسطة"
+
+msgid "Added on"
+msgstr "تاريخ الإضافة"
+
+msgctxt "mobile edit field"
+msgid "Not set"
+msgstr "غير محدد"
+
+msgid "Country code"
+msgstr "رمز الدولة"
+
+#, python-format
+msgid "Filter %(name)s"
+msgstr "تصفية %(name)s"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Show results"
+msgstr "عرض النتائج"
+
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+msgid "Search results by type"
+msgstr "نتائج البحث حسب النوع"
+
+#, python-format
+msgid "All (%(count)s)"
+msgstr "الكل (%(count)s)"
+
+msgid "Show all"
+msgstr "إظهار الكل"
+
+#, python-format
+msgid "Nothing matches “%(query)s”"
+msgstr "لا توجد نتائج مطابقة لـ “%(query)s”"
+
+msgid "Every record type was searched."
+msgstr "تم البحث في جميع أنواع السجلات."
+
+msgid "Record types"
+msgstr "أنواع السجلات"
+
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Active filters"
+msgstr "عوامل التصفية النشطة"
+
+#, python-format
+msgid "Remove filter %(field)s: %(value)s"
+msgstr "إزالة عامل التصفية %(field)s: %(value)s"
+
+msgid "Recently viewed"
+msgstr "تمت المشاهدة مؤخراً"
+
+#, python-format
+msgid "%(name)s (%(count)s)"
+msgstr "%(name)s (%(count)s)"
+
+msgid "No records match these filters."
+msgstr "لا توجد سجلات تطابق عوامل التصفية هذه."
+
+msgid "No records yet."
+msgstr "لا توجد سجلات بعد."
+
+msgid "See all in the full version"
+msgstr "عرض الكل في النسخة الكاملة"
+
+#, python-format
+msgid "Nothing planned for the next %(days)s days."
+msgstr "لا شيء مخطط له خلال الأيام الـ %(days)s القادمة."
+
+msgid "Later dates in the Agenda"
+msgstr "التواريخ اللاحقة في جدول الأعمال"
+
+msgid "Nothing overdue."
+msgstr "لا شيء متأخر."
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Call"
+msgstr "اتصال"
+
+msgid "Nothing left for today."
+msgstr "لم يتبق شيء لليوم."
+
+msgid "Done today"
+msgstr "أُنجز اليوم"
+
+msgid "Back to records"
+msgstr "العودة إلى السجلات"
+
+#, python-format
+msgid "%(field)s: %(value)s. Change"
+msgstr "%(field)s: %(value)s. تغيير"
+
+#, python-format
+msgid "Owner: %(owner)s"
+msgstr "المالك: %(owner)s"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Log activity"
+msgstr "تسجيل نشاط"
+
+msgid "The outcome of a call you made or took"
+msgstr "نتيجة مكالمة أجريتها أو تلقيتها"
+
+msgid "A short text kept with the record"
+msgstr "نص قصير يُحفظ مع السجل"
+
+msgid "Information"
+msgstr "المعلومات"
+
+msgid "Fewer fields"
+msgstr "حقول أقل"
+
+msgid "All fields"
+msgstr "جميع الحقول"
+
+msgid "Open activities"
+msgstr "الأنشطة المفتوحة"
+
+msgid "No open activities."
+msgstr "لا توجد أنشطة مفتوحة."
+
+msgid "Interactions"
+msgstr "التفاعلات"
+
+msgid "No calls, completed activities or notes yet."
+msgstr "لا توجد مكالمات أو أنشطة مكتملة أو ملاحظات بعد."
+
+msgid "Call which number?"
+msgstr "أي رقم تريد الاتصال به؟"
+
+#, python-format
+msgid "Change %(field)s"
+msgstr "تغيير %(field)s"
+
+msgid "Full version only"
+msgstr "متاح في النسخة الكاملة فقط"
+
+#, python-format
+msgid "Change %(field)s to “%(stage)s”?"
+msgstr "هل تريد تغيير %(field)s إلى “%(stage)s”؟"
+
+#, python-format
+msgid "%(field)s changed to “%(stage)s”."
+msgstr "تم تغيير %(field)s إلى “%(stage)s”."
+
+msgid "Are you sure?"
+msgstr "هل أنت متأكد؟"
+
+msgid "Yes, change"
+msgstr "نعم، غيّر"
+
+msgid "Search records"
+msgstr "البحث في السجلات"
+
+msgid "Name, phone or email"
+msgstr "الاسم أو الهاتف أو البريد الإلكتروني"
+
+msgid "No records are available on the phone yet."
+msgstr "لا توجد سجلات متاحة على الهاتف بعد."
+
+msgctxt "mobile today tab"
+msgid "Overdue"
+msgstr "متأخر"
+
+msgid "Upcoming"
+msgstr "القادم"

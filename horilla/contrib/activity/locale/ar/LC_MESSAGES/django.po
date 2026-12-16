@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:47+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,19 +14,138 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid ""
-"Module for tracking and managing activities such as tasks,calls, events, and "
-"emails."
+"Module for tracking and managing activities such as tasks,calls, events, and"
+" emails."
 msgstr ""
 "وحدة لتتبع وإدارة الأنشطة مثل المهام والمكالمات والأحداث ورسائل البريد "
 "الإلكتروني."
 
 msgid ""
+"Activities listed on a record follow that record's access, and anyone can "
+"mark themselves unavailable in the calendar. A task requires a title. "
+"Location is optional, the Online Meeting toggle no longer shows errors, "
+"Meeting Provider is hidden for in-person meetings, and All Day keeps the "
+"entered values and shows real dates in the list. Dates are checked in the "
+"model, so Edit Details runs the same validation. The status message shows "
+"the old and new status, and only the status cell refreshes."
+msgstr ""
+"تتبع الأنشطة المعروضة على أي سجل صلاحيات ذلك السجل، ويمكن لأي شخص تعيين نفسه"
+" كغير متاح في التقويم. تتطلب المهمة عنواناً. الموقع اختياري، ولم يعد مفتاح "
+"الاجتماع عبر الإنترنت يعرض أخطاء، ويتم إخفاء مزوّد الاجتماع للاجتماعات "
+"الحضورية، ويحتفظ خيار طوال اليوم بالقيم المدخلة ويعرض تواريخ فعلية في "
+"القائمة. يتم التحقق من التواريخ في النموذج، لذا يجري تعديل التفاصيل نفس "
+"التحقق. تعرض رسالة الحالة الحالة القديمة والجديدة، وتتحدث خلية الحالة فقط."
+
+msgid ""
+"A product tour walks through activities. The home page shows overdue tasks, "
+"meetings today, open tasks by owner, today's meetings and events, and tasks "
+"due this week."
+msgstr ""
+"جولة تعريفية ترشدك عبر الأنشطة. تعرض الصفحة الرئيسية المهام المتأخرة، "
+"واجتماعات اليوم، والمهام المفتوحة حسب المالك، واجتماعات وفعاليات اليوم، "
+"والمهام المستحقة هذا الأسبوع."
+
+msgid ""
+"Other apps can add tabs on the Activity tab. The task list loads once, so "
+"the saved Completed sub-tab stays selected. The log-call type is labelled "
+"Call. Activities are included in global search, and list search covers "
+"activity fields."
+msgstr ""
+"يمكن للتطبيقات الأخرى إضافة علامات تبويب في تبويب النشاط. يتم تحميل قائمة "
+"المهام مرة واحدة، لذا يبقى التبويب الفرعي المكتملة المحفوظ محدداً. تمت تسمية"
+" نوع تسجيل المكالمة بـ مكالمة. تم تضمين الأنشطة في البحث الشامل، ويشمل بحث "
+"القائمة حقول الأنشطة."
+
+msgid ""
+"Offer activities as report fields and dashboard components. Click-to-call on"
+" an activity follows call access."
+msgstr ""
+"إتاحة الأنشطة كحقول للتقارير ومكونات للوحة المعلومات. الاتصال بنقرة على نشاط"
+" يتبع صلاحية المكالمات."
+
+msgid ""
+"Treat participants and the meeting host as owners, so view-own, change-own "
+"and delete-own include them and meeting activities match the calendar."
+msgstr ""
+"اعتبار المشاركين ومضيف الاجتماع مالكين، بحيث تشملهم صلاحيات عرض ما يخصني "
+"وتعديله وحذفه وتتطابق أنشطة الاجتماعات مع التقويم."
+
+msgid ""
+"Limit related-object choices to records the user can view. Enable "
+"notification templates for Activity. Show a Related To cell and plain status"
+" on rows listed from another record. Use the field label when a date cannot "
+"be in the past."
+msgstr ""
+"حصر خيارات الكائن المرتبط في السجلات التي يمكن للمستخدم عرضها. تفعيل قوالب "
+"الإشعارات للنشاط. إظهار خلية مرتبط بـ والحالة البسيطة في الصفوف المدرجة من "
+"سجل آخر. استخدام تسمية الحقل عندما لا يمكن أن يكون التاريخ في الماضي."
+
+msgid ""
+"Limit related-record and custom calendar modules to opted-in models; fix "
+"Assigned To for all activity types, Related To save from Edit Details, and "
+"detail breadcrumbs; all-day form and date handling with calendar."
+msgstr ""
+"حصر وحدات السجلات المرتبطة والتقويم المخصصة في النماذج المشتركة؛ إصلاح حقل "
+"المُسند إليه لجميع أنواع الأنشطة، وحفظ مرتبط بـ من تعديل التفاصيل، ومسارات "
+"التنقل في التفاصيل؛ ومعالجة نموذج طوال اليوم والتواريخ مع التقويم."
+
+msgid ""
+"Add Related To tab and related-object list column; tighten field visibility "
+"and row-access checks; stop Add Column from offering unrelated fields."
+msgstr ""
+"إضافة تبويب مرتبط بـ وعمود قائمة الكائن المرتبط؛ تشديد فحوصات رؤية الحقول "
+"والوصول إلى الصفوف؛ منع إضافة عمود من عرض حقول غير ذات صلة."
+
+msgid ""
+"Let users with full model permission list Task/Meeting/Call/Event tabs on a "
+"record. Fix TypeError when sending meeting invite emails."
+msgstr ""
+"السماح للمستخدمين الذين لديهم صلاحية النموذج الكاملة بعرض تبويبات "
+"المهمة/الاجتماع/المكالمة/الفعالية على السجل. إصلاح TypeError عند إرسال رسائل"
+" دعوة الاجتماع."
+
+msgid ""
+"Stop a false \"Due Date cannot be in the past\" error on Event creation. Use"
+" datetime.timedelta directly in the meeting reminder task."
+msgstr ""
+"إيقاف خطأ \"لا يمكن أن يكون تاريخ الاستحقاق في الماضي\" الخاطئ عند إنشاء "
+"فعالية. استخدام datetime.timedelta مباشرة في مهمة تذكير الاجتماع."
+
+msgid ""
+"Reject past dates for task due date and meeting/event start-end. Fix email "
+"pill suggestion-click race on activity and meeting forms. Gate email "
+"features on outgoing mail configuration; close cross-tenant gaps in the "
+"Activity API."
+msgstr ""
+"رفض التواريخ الماضية لتاريخ استحقاق المهمة وبداية/نهاية الاجتماع/الفعالية. "
+"إصلاح تعارض النقر على اقتراح بطاقة البريد في نماذج النشاط والاجتماع. ربط "
+"ميزات البريد بإعداد البريد الصادر؛ وإغلاق الثغرات بين المستأجرين في واجهة "
+"برمجة الأنشطة."
+
+msgid ""
+"Derive list column labels from model verbose_name; stop forcing create-view "
+"labels to title case; wrap remaining user-facing strings with gettext; "
+"quieter history/audit display for activity models."
+msgstr ""
+"اشتقاق تسميات أعمدة القائمة من verbose_name للنموذج؛ إيقاف فرض تسميات عرض "
+"الإنشاء بحالة الأحرف الكبيرة؛ تغليف النصوص المتبقية الموجهة للمستخدم بـ "
+"gettext؛ عرض أهدأ للسجل/التدقيق لنماذج الأنشطة."
+
+msgid "Stop duplicate HTMX loads and excess requests on activity tabs."
+msgstr "إيقاف تحميلات HTMX المكررة والطلبات الزائدة في تبويبات الأنشطة."
+
+msgid "Apply runtime viewport fit on activity tabs and type-tab list views."
+msgstr ""
+"تطبيق ملاءمة إطار العرض وقت التشغيل على تبويبات الأنشطة وعروض قوائم تبويبات "
+"الأنواع."
+
+msgid ""
 "Prioritize the Duplicate list action on global and tab activity list views."
 msgstr ""
+"إعطاء الأولوية لإجراء التكرار في عروض قوائم الأنشطة العامة والتبويبية."
 
 msgid ""
 "Fix TaskCreateForm refresh targeting #TaskTab so new tasks appear without a "
@@ -35,11 +154,18 @@ msgid ""
 "timezones, and Meet link handling. Clear email suggestions on blur for "
 "activity and meeting forms."
 msgstr ""
+"إصلاح استهداف تحديث TaskCreateForm لـ #TaskTab لتظهر المهام الجديدة دون "
+"إعادة تحميل كاملة؛ تفعيل table_auto في عروض قوائم تبويب الأنشطة لعدم اقتطاع "
+"أعمدة الإجراءات الثابتة. إنشاء اجتماع: تعزيز صلاحيات الدعوة والمناطق الزمنية"
+" ومعالجة رابط Meet. مسح اقتراحات البريد عند فقدان التركيز في نماذج النشاط "
+"والاجتماع."
 
 msgid ""
 "Registered Activity for export_data. Improved activity tab hover styles and "
 "replaced fixed viewport list widths with flex-based layout."
 msgstr ""
+"تسجيل النشاط في export_data. تحسين أنماط التمرير في تبويب الأنشطة واستبدال "
+"عروض القوائم الثابتة بتخطيط مرن."
 
 msgid ""
 "Optional Calls integration without a hard dependency: calls_enabled and "
@@ -48,6 +174,10 @@ msgid ""
 "the manual call history list. Activity create form excludes "
 "call_duration_display."
 msgstr ""
+"تكامل اختياري للمكالمات دون اعتماد صارم: تتحكم وسما القالب calls_enabled "
+"وget_phone_number في زر اتصل الآن في تبويب النشاط عند تثبيت تطبيق المكالمات."
+" يستثني CallListView سجلات غرض الاتصال الهاتفي من قائمة سجل المكالمات "
+"اليدوي. يستثني نموذج إنشاء النشاط call_duration_display."
 
 msgid ""
 "Simplified mail visibility so can_send_mail and can_view_mail follow parent-"
@@ -55,57 +185,65 @@ msgid ""
 "Send/Cancel/Snooze actions are gated on parent-record change/delete access "
 "with subordinate-aware ownership via get_allowed_user_ids()."
 msgstr ""
+"تبسيط ظهور البريد بحيث يتبع can_send_mail وcan_view_mail صلاحية التعديل "
+"والعرض على السجل الأصلي. إجراءات التعديل/الحذف في تبويب النشاط وإجراءات "
+"الإرسال/الإلغاء/التأجيل للبريد مرتبطة بصلاحية التعديل/الحذف على السجل الأصلي"
+" مع مراعاة الملكية للمرؤوسين عبر get_allowed_user_ids()."
 
 msgid ""
 "Constrained activity tab list table height for consistent scrolling. Added "
 "cursor-pointer to Pending and Completed Calls sub-tabs."
 msgstr ""
+"تقييد ارتفاع جدول قائمة تبويب النشاط لتمرير متسق. إضافة cursor-pointer "
+"للتبويبين الفرعيين المكالمات المعلقة والمكتملة."
 
 msgid ""
-"Disabled base owner_filtration on EmailListView. Centralised get_main_url in "
-"the list-view mixin and fixed tab-calls typo in status update and activity "
-"tab template. Task and activity creates now navigate directly to the correct "
-"tab instead of reverting to the first tab after reload; aligned task-create "
-"reload trigger with project-wide jQuery convention. Fixed delete and bulk-"
+"Disabled base owner_filtration on EmailListView. Centralised get_main_url in"
+" the list-view mixin and fixed tab-calls typo in status update and activity "
+"tab template. Task and activity creates now navigate directly to the correct"
+" tab instead of reverting to the first tab after reload; aligned task-create"
+" reload trigger with project-wide jQuery convention. Fixed delete and bulk-"
 "action views that reverted to the wrong tab."
 msgstr ""
+"تعطيل owner_filtration الأساسي في EmailListView. توحيد get_main_url في مزيج "
+"عرض القائمة وإصلاح خطأ tab-calls في تحديث الحالة وقالب تبويب النشاط. أصبح "
+"إنشاء المهام والأنشطة ينتقل مباشرة إلى التبويب الصحيح بدلاً من العودة إلى "
+"التبويب الأول بعد إعادة التحميل؛ ومواءمة مشغل إعادة تحميل إنشاء المهمة مع "
+"اصطلاح jQuery على مستوى المشروع. إصلاح عروض الحذف والإجراءات الجماعية التي "
+"كانت تعود إلى التبويب الخطأ."
 
 msgid ""
-"Fixed call duration field ordering and removed redundant validation; history "
-"tab now correctly identifies CallLog entries and displays call status. Use "
+"Fixed call duration field ordering and removed redundant validation; history"
+" tab now correctly identifies CallLog entries and displays call status. Use "
 "load_branding() TITLE as the fallback company name in meeting invitation "
 "emails. Allow ActivityView for users with view_own_activity as well as "
 "view_activity. Added meeting provider choices (Zoom, Google Meet, Microsoft "
 "Teams) on the Activity model."
 msgstr ""
+"إصلاح ترتيب حقل مدة المكالمة وإزالة التحقق الزائد؛ يتعرف تبويب السجل الآن "
+"بشكل صحيح على إدخالات CallLog ويعرض حالة المكالمة. استخدام TITLE من "
+"load_branding() كاسم الشركة الافتراضي في رسائل دعوة الاجتماع. السماح بـ "
+"ActivityView للمستخدمين الذين لديهم view_own_activity بالإضافة إلى "
+"view_activity. إضافة خيارات مزوّد الاجتماع (Zoom وGoogle Meet وMicrosoft "
+"Teams) في نموذج النشاط."
 
-#, fuzzy
-#| msgid ""
-#| "Email-tab permissions corrected to add/view/change/delete own-record "
-#| "checks. Removed redundant fields attributes from create-view forms "
-#| "superseded by form_class. Adopted the horilla.utils.timezone shim, "
-#| "standardized first-party imports, and added class and method docstrings "
-#| "for pylint compliance."
 msgid ""
-"Email-tab permissions corrected to add/view/change/delete own-record checks. "
-"Removed redundant fields attributes from create-view forms superseded by "
+"Email-tab permissions corrected to add/view/change/delete own-record checks."
+" Removed redundant fields attributes from create-view forms superseded by "
 "form_class. Adopted the utils.timezone shim, standardized first-party "
 "imports, and added class and method docstrings for pylint compliance."
 msgstr ""
-"تم تصحيح أذونات تبويب البريد الإلكتروني لإضافة/عرض/تعديل/حذف السجلات الخاصة. "
-"إزالة سمات الحقول الزائدة من نماذج عرض الإنشاء واستخدام form_class بدلاً منها."
+"تصحيح صلاحيات تبويب البريد إلى فحوصات إضافة/عرض/تعديل/حذف السجلات الخاصة. "
+"إزالة سمات fields الزائدة من نماذج عرض الإنشاء بعد استبدالها بـ form_class. "
+"اعتماد utils.timezone shim، وتوحيد الاستيرادات الداخلية، وإضافة وثائق الفئات"
+" والدوال لتوافق pylint."
 
-#, fuzzy
-#| msgid ""
-#| "Activity forms aligned with HorillaModelForm layout: field_order, "
-#| "Meta.fields = \"__all__\", and Meta.exclude; save logic and HTMX behavior "
-#| "unchanged."
 msgid ""
 "Activity forms aligned with ModelForm layout: field_order, Meta.fields = "
 "\"__all__\", and Meta.exclude; save logic and HTMX behavior unchanged."
 msgstr ""
-"تم محاذاة نماذج النشاط مع تخطيط HorillaModelForm: field_order وMeta.fields "
-"وMeta.exclude، مع الحفاظ على منطق الحفظ وسلوك HTMX دون تغيير."
+"مواءمة نماذج النشاط مع تخطيط ModelForm: field_order وMeta.fields = "
+"\"__all__\" وMeta.exclude؛ دون تغيير منطق الحفظ وسلوك HTMX."
 
 msgid ""
 "Meeting integration in activities: schedule meetings from activities, send "
@@ -122,8 +260,8 @@ msgid ""
 "layout."
 msgstr ""
 "الإصدار 1.10: يتم شحن النشاط ضمن contrib بتسمية تطبيق activity. تم تحديث "
-"AppLauncher والاستيرادات ومساحات الأسماء والتسجيلات والقوالب ومراجع البيانات "
-"الوصفية."
+"AppLauncher والاستيرادات ومساحات الأسماء والتسجيلات والقوالب ومراجع البيانات"
+" الوصفية."
 
 msgid ""
 "Reduced redundant history entries, improved Many-to-Many field "
@@ -141,27 +279,102 @@ msgstr ""
 "تحسين سلوك سير عمل النشاط. يعرض تبويب المعلق الآن جميع الأنشطة غير المكتملة "
 "بغض النظر عن تسمية الحالة، وتم تحسين معالجة تكوين نوع النشاط."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
-#| "utilities withhorilla.utils.decorators, horilla.utils.translation, and "
-#| "horilla.shortcuts where applicable."
 msgid ""
 "Migrated from AppConfig to AppLauncher and replaced utilities "
 "withutils.decorators, utils.translation, and shortcuts where applicable."
 msgstr ""
-"تم الترحيل من Django AppConfig إلى Horilla AppLauncher واستبدال أدوات Django "
-"بـ horilla.utils.decorators وhorilla.utils.translation وhorilla.shortcuts "
-"حيثما ينطبق ذلك."
+"الانتقال من AppConfig إلى AppLauncher واستبدال الأدوات بـ utils.decorators "
+"وutils.translation وshortcuts حيثما أمكن."
 
 msgid "Activity"
 msgstr "نشاط"
 
-msgid "Meeting Provider"
-msgstr "مزوّد الاجتماع"
+msgid "Overdue Tasks"
+msgstr "المهام المتأخرة"
+
+msgid "Tasks Today"
+msgstr "مهام اليوم"
+
+msgid "Meetings Today"
+msgstr "اجتماعات اليوم"
+
+msgid "Events Today"
+msgstr "فعاليات اليوم"
+
+msgid "Open Tasks by Owner"
+msgstr "المهام المفتوحة حسب المالك"
+
+msgid "Unassigned"
+msgstr "غير مُسند"
+
+msgid "Owner"
+msgstr "المالك"
+
+msgid "Open Tasks by Priority"
+msgstr "المهام المفتوحة حسب الأولوية"
+
+msgid "Priority"
+msgstr "الأولوية"
+
+msgid "Today's Meetings & Events"
+msgstr "اجتماعات وفعاليات اليوم"
+
+msgid "Everything scheduled for today, earliest first"
+msgstr "كل ما هو مجدول لليوم، الأقرب أولاً"
+
+msgid "No meetings or events today."
+msgstr "لا توجد اجتماعات أو فعاليات اليوم."
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Starts At"
+msgstr "يبدأ في"
+
+msgid "Tasks Due This Week"
+msgstr "المهام المستحقة هذا الأسبوع"
+
+msgid "Overdue tasks and tasks due in the next 7 days"
+msgstr "المهام المتأخرة والمهام المستحقة خلال الأيام السبعة القادمة"
+
+msgid "No tasks due this week. You're all caught up!"
+msgstr "لا توجد مهام مستحقة هذا الأسبوع. لقد أنجزت كل شيء!"
+
+msgid "Task"
+msgstr "مهمة"
+
+msgid "Due"
+msgstr "الاستحقاق"
+
+msgid "Status"
+msgstr "الحالة"
 
 msgid "Activities"
 msgstr "الأنشطة"
+
+msgid "Who has the most open tasks"
+msgstr "من لديه أكبر عدد من المهام المفتوحة"
+
+msgid "Open tasks grouped by urgency"
+msgstr "المهام المفتوحة مجمعة حسب الإلحاح"
+
+msgid "All day: select the date(s) this covers. Time is not needed."
+msgstr "طوال اليوم: حدد التاريخ/التواريخ التي يغطيها. الوقت غير مطلوب."
+
+msgid "Meeting Provider"
+msgstr "مزوّد الاجتماع"
+
+msgid "Select Activity Type"
+msgstr "اختر نوع النشاط"
+
+msgid "Select Related Object"
+msgstr "اختر الكائن المرتبط"
+
+msgid "Select Provider"
+msgstr "اختر المزوّد"
 
 msgid "Event"
 msgstr "حدث"
@@ -169,59 +382,14 @@ msgstr "حدث"
 msgid "Meeting"
 msgstr "اجتماع"
 
-msgid "Task"
-msgstr "مهمة"
-
-msgid "Log Call"
-msgstr "تسجيل مكالمة"
-
-msgid "Not Started"
-msgstr "لم يبدأ"
-
-msgid "Scheduled"
-msgstr "مجدول"
-
-msgid "In Progress"
-msgstr "قيد التنفيذ"
-
-msgid "Waiting on Someone"
-msgstr "في انتظار شخص ما"
-
-msgid "Completed"
-msgstr "مكتمل"
-
-msgid "Cancelled"
-msgstr "ملغى"
-
-msgid "Deferred"
-msgstr "مؤجل"
-
-msgid "High"
-msgstr "عالي"
-
-msgid "Medium"
-msgstr "متوسط"
-
-msgid "Low"
-msgstr "منخفض"
+msgid "Call"
+msgstr "مكالمة"
 
 msgid "Inbound"
 msgstr "وارد"
 
 msgid "Outbound"
 msgstr "صادر"
-
-msgid "Zoom"
-msgstr "زووم"
-
-msgid "Google Meet"
-msgstr "جوجل ميت"
-
-msgid "Microsoft Teams"
-msgstr "مايكروسوفت تيمز"
-
-msgid "Subject"
-msgstr "الموضوع"
 
 msgid "Description"
 msgstr "الوصف"
@@ -234,9 +402,6 @@ msgstr "نوع المحتوى المرتبط"
 
 msgid "Related To"
 msgstr "مرتبط بـ"
-
-msgid "Status"
-msgstr "الحالة"
 
 msgid "Title"
 msgstr "العنوان"
@@ -271,9 +436,6 @@ msgstr "مضيف الاجتماع"
 msgid "Activity Owner"
 msgstr "مالك النشاط"
 
-msgid "Priority"
-msgstr "الأولوية"
-
 msgid "Due Date"
 msgstr "تاريخ الاستحقاق"
 
@@ -283,7 +445,7 @@ msgstr "البريد الإلكتروني للمستلم"
 msgid "Call Duration"
 msgstr "مدة المكالمة"
 
-msgid "Call Duration (Seconds)"
+msgid "Call Duration (seconds)"
 msgstr "مدة المكالمة (بالثواني)"
 
 msgid "Call Type"
@@ -328,17 +490,46 @@ msgstr "تذكير"
 msgid "Invitation Email Template"
 msgstr "قالب بريد الدعوة"
 
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before selecting an invitation email template."
+msgstr ""
+"لم يتم إعداد أي تكوين للبريد الصادر. يرجى تكوين خادم بريد قبل اختيار قالب "
+"بريد الدعوة."
+
+#, python-format
+msgid "%(field)s cannot be in the past."
+msgstr "لا يمكن أن يكون %(field)s في الماضي."
+
+msgid "End date cannot be before the start date."
+msgstr "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء."
+
+msgid "End time must be later than start time on the same date."
+msgstr "يجب أن يكون وقت الانتهاء بعد وقت البدء في نفس التاريخ."
+
+msgid "End date and time must be later than start date and time."
+msgstr "يجب أن يكون تاريخ ووقت الانتهاء بعد تاريخ ووقت البدء."
+
+msgid "All Day Event"
+msgstr "فعالية طوال اليوم"
+
 msgid "External guests will receive a meeting invite email."
 msgstr "سيتلقى الضيوف الخارجيون بريداً إلكترونياً بدعوة الاجتماع."
+
+msgid "You do not have permission to view this."
+msgstr "ليس لديك صلاحية لعرض هذا."
+
+msgid "This activity is not related to any record."
+msgstr "هذا النشاط غير مرتبط بأي سجل."
+
+msgid "Read-only"
+msgstr "للقراءة فقط"
 
 msgid "Tasks"
 msgstr "المهام"
 
 msgid "Meetings"
 msgstr "الاجتماعات"
-
-msgid "Call"
-msgstr "مكالمة"
 
 msgid "Email"
 msgstr "بريد إلكتروني"
@@ -371,12 +562,10 @@ msgid "Completed Calls"
 msgstr "المكالمات المكتملة"
 
 msgid "Call History"
-msgstr ""
+msgstr "سجل المكالمات"
 
-#, fuzzy
-#| msgid "Call"
 msgid "Call Now"
-msgstr "مكالمة"
+msgstr "اتصل الآن"
 
 msgid "Add Call"
 msgstr "إضافة مكالمة"
@@ -387,6 +576,9 @@ msgstr "الرسائل"
 msgid "Drafts"
 msgstr "المسودات"
 
+msgid "Scheduled"
+msgstr "مجدول"
+
 msgid "Pending Events"
 msgstr "الأحداث قيد الانتظار"
 
@@ -396,8 +588,78 @@ msgstr "الأحداث المكتملة"
 msgid "Add Events"
 msgstr "إضافة أحداث"
 
-msgid "Join"
-msgstr "انضمام"
+msgid "Working with Activities"
+msgstr "العمل مع الأنشطة"
+
+msgid ""
+"Find your tasks, meetings, calls and events, and open the record each one is"
+" for."
+msgstr ""
+"اعثر على مهامك واجتماعاتك ومكالماتك وفعالياتك، وافتح السجل الخاص بكل منها."
+
+msgid "The tasks, meetings, calls and events you have to do, in one list."
+msgstr ""
+"المهام والاجتماعات والمكالمات والفعاليات التي عليك إنجازها، في قائمة واحدة."
+
+msgid "Tabs"
+msgstr "علامات التبويب"
+
+msgid "Each tab shows one kind of activity: Tasks, Meetings, Calls or Events."
+msgstr ""
+"يعرض كل تبويب نوعاً واحداً من الأنشطة: المهام أو الاجتماعات أو المكالمات أو "
+"الفعاليات."
+
+msgid "New"
+msgstr "جديد"
+
+msgid "Add a task, meeting, call or event."
+msgstr "أضف مهمة أو اجتماعاً أو مكالمة أو فعالية."
+
+msgid "Layouts"
+msgstr "التخطيطات"
+
+msgid "Open this menu to choose how the activities are shown."
+msgstr "افتح هذه القائمة لاختيار طريقة عرض الأنشطة."
+
+msgid "Pick a Layout"
+msgstr "اختر تخطيطاً"
+
+msgid "List shows rows. Kanban shows cards in columns."
+msgstr "تعرض القائمة صفوفاً. وتعرض كانبان بطاقات في أعمدة."
+
+msgid "Open an Activity"
+msgstr "افتح نشاطاً"
+
+msgid "Click a subject to open the activity."
+msgstr "انقر على الموضوع لفتح النشاط."
+
+msgid "The record the activity is for. Click it to open that record."
+msgstr "السجل الذي ينتمي إليه النشاط. انقر عليه لفتح ذلك السجل."
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Edit, duplicate or delete the activity."
+msgstr "عدّل النشاط أو كرّره أو احذفه."
+
+msgid "One activity in full: what it is, when it is due and who it is for."
+msgstr "نشاط واحد بالكامل: ماهيته، وموعد استحقاقه، ولمن هو."
+
+msgid "The status of the activity. Click one to update where it stands."
+msgstr "حالة النشاط. انقر على إحداها لتحديث موضعه."
+
+msgid "The record this activity is for."
+msgstr "السجل الذي ينتمي إليه هذا النشاط."
+
+msgid "Inside an Activity"
+msgstr "داخل النشاط"
+
+msgid ""
+"The status, details and tabs of an activity: the record it is for, notes and"
+" history."
+msgstr ""
+"حالة النشاط وتفاصيله وعلامات تبويبه: السجل المرتبط به والملاحظات والسجل "
+"التاريخي."
 
 msgid "Send Email"
 msgstr "إرسال بريد إلكتروني"
@@ -407,15 +669,6 @@ msgstr "المكالمات"
 
 msgid "You do not have permission to modify this item."
 msgstr "ليس لديك صلاحية لتعديل هذا العنصر."
-
-msgid "Purpose"
-msgstr "الغرض"
-
-msgid "Type"
-msgstr "النوع"
-
-msgid "Duration"
-msgstr "المدة"
 
 msgid "Schedule"
 msgstr "جدولة"
@@ -429,5 +682,12 @@ msgstr "حالة غير صالحة."
 msgid "Activity not found."
 msgstr "النشاط غير موجود."
 
-msgid "Status Updated."
-msgstr "تم تحديث الحالة."
+msgid "You don't have permission to change this activity."
+msgstr "ليس لديك صلاحية لتغيير هذا النشاط."
+
+msgid "This record is read-only."
+msgstr "هذا السجل للقراءة فقط."
+
+#, python-format
+msgid "Status changed from %(old)s to %(new)s."
+msgstr "تم تغيير الحالة من %(old)s إلى %(new)s."

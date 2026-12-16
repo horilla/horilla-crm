@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,65 +14,160 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Module for creating and customizing reports across all system modules."
 msgstr "وحدة لإنشاء التقارير وتخصيصها عبر جميع وحدات النظام."
+
+msgid ""
+"Report and folder actions follow the own-record permissions, and chart and "
+"dashboard actions a user cannot use are hidden. The favourite star toggles "
+"in the browser, the discard button of a report has its own icon, and the "
+"reload button is called Refresh."
+msgstr ""
+"تتبع إجراءات التقارير والمجلدات صلاحيات السجلات الخاصة بالمستخدم، وتُخفى "
+"إجراءات الرسوم البيانية ولوحات المعلومات التي لا يستطيع المستخدم استخدامها. "
+"يتم تبديل نجمة المفضلة في المتصفح، ولزر تجاهل التقرير أيقونته الخاصة، ويسمى "
+"زر إعادة التحميل تحديث."
+
+msgid "A product tour walks through reports."
+msgstr "جولة تعريفية ترشدك عبر التقارير."
+
+msgid ""
+"The reports sidebar is shared, and the chart menu uses hx_anchor. Folder "
+"pages share one breadcrumb trail."
+msgstr ""
+"الشريط الجانبي للتقارير مشترك، وتستخدم قائمة الرسم البياني hx_anchor. تشترك "
+"صفحات المجلدات في مسار تنقل واحد."
+
+msgid ""
+"Search reports and report folders. A missing filtered report returns 404. "
+"Delete follows the shared delete and delete-own rules. Reports are included "
+"in global search, and list search covers report fields."
+msgstr ""
+"البحث في التقارير ومجلدات التقارير. يعيد التقرير المفلتر المفقود الخطأ 404. "
+"يتبع الحذف قواعد الحذف وحذف السجلات الخاصة المشتركة. التقارير مضمنة في البحث"
+" العام، ويشمل بحث القوائم حقول التقارير."
+
+msgid ""
+"Redesign the report page, filter panel and related-field filters, and limit "
+"related fields in pickers to user relations. Apply view-own and export-own "
+"to report rows, exports and lists. The Detail Table uses the generic list "
+"scroll, can be added to a dashboard, and Save and Discard return to the "
+"detail URL."
+msgstr ""
+"إعادة تصميم صفحة التقرير ولوحة الفلاتر وفلاتر الحقول المرتبطة، وقصر الحقول "
+"المرتبطة في أدوات الاختيار على علاقات المستخدمين. تطبيق صلاحيتي عرض وتصدير "
+"السجلات الخاصة على صفوف التقارير والتصدير والقوائم. يستخدم جدول التفاصيل "
+"تمرير القوائم العام، ويمكن إضافته إلى لوحة المعلومات، ويعيد الحفظ والتجاهل "
+"إلى عنوان التفاصيل."
+
+msgid "Show the close button as soon as the report edit panel opens."
+msgstr "إظهار زر الإغلاق فور فتح لوحة تعديل التقرير."
+
+msgid "Convert lazy field labels to strings when exporting a report to Excel."
+msgstr "تحويل تسميات الحقول المؤجلة إلى نصوص عند تصدير تقرير إلى Excel."
+
+msgid ""
+"Accept custom fields as report columns, including detail virtual fields."
+msgstr ""
+"قبول الحقول المخصصة كأعمدة في التقرير، بما في ذلك الحقول الافتراضية "
+"للتفاصيل."
+
+msgid ""
+"Reduce default-report database queries. Refresh the sub-sidebar when "
+"switching main sections."
+msgstr ""
+"تقليل استعلامات قاعدة البيانات للتقارير الافتراضية. تحديث الشريط الجانبي "
+"الفرعي عند التبديل بين الأقسام الرئيسية."
+
+msgid ""
+"Show a single empty-state message when a report has no data. Close cross-"
+"tenant and privilege-escalation gaps in the Reports API."
+msgstr ""
+"عرض رسالة واحدة للحالة الفارغة عندما لا يحتوي التقرير على بيانات. سد الثغرات"
+" بين المستأجرين وتصعيد الصلاحيات في واجهة برمجة تطبيقات التقارير."
+
+msgid ""
+"Derive list column labels from model verbose_name; mark empty-state "
+"no_record_msg strings for translation; stop forcing labels to title case; "
+"wrap remaining user-facing strings with gettext."
+msgstr ""
+"اشتقاق تسميات أعمدة القوائم من verbose_name للنموذج؛ وتعليم نصوص "
+"no_record_msg للحالة الفارغة للترجمة؛ وإيقاف فرض تسميات بحروف العناوين؛ "
+"وتغليف النصوص المتبقية الموجهة للمستخدم بـ gettext."
+
+msgid ""
+"Fit reports folder and list views to the viewport instead of overflowing."
+msgstr ""
+"ملاءمة عروض مجلدات التقارير وقوائمها لحجم نافذة العرض بدلًا من تجاوزها."
+
+msgid ""
+"Pass the viewing user into currency display helpers so report pivot amounts "
+"respect the user's number_format preference."
+msgstr ""
+"تمرير المستخدم المطّلع إلى دوال عرض العملة حتى تحترم مبالغ جدول المحور في "
+"التقارير تفضيل number_format للمستخدم."
 
 msgid ""
 "Seed default CRM reports and extend the engine to load them. Add an empty "
 "state for report filters and refresh report-detail navbar button styles. "
 "Store relative referer URLs with a full-nav fallback from report detail."
 msgstr ""
+"تهيئة تقارير CRM الافتراضية وتوسيع المحرك لتحميلها. إضافة حالة فارغة لفلاتر "
+"التقارير وتحديث أنماط أزرار شريط التنقل في تفاصيل التقرير. تخزين عناوين "
+"المرجع النسبية مع بديل للتنقل الكامل من تفاصيل التقرير."
 
 msgid ""
 "Gate report export through export permissions and get_export_queryset / "
 "is_exportable_field helpers."
 msgstr ""
+"تقييد تصدير التقارير بصلاحيات التصدير ودوال get_export_queryset / "
+"is_exportable_field المساعدة."
 
 msgid ""
 "Avoid RelatedObjectDoesNotExist in create-report form_invalid when related "
 "objects are missing."
 msgstr ""
+"تجنب RelatedObjectDoesNotExist في form_invalid لإنشاء التقرير عند فقدان "
+"الكائنات المرتبطة."
 
 msgid ""
 "Re-raise HttpNotFound with exception chaining in report detail, export, and "
 "CRUD views to preserve context."
 msgstr ""
+"إعادة إطلاق HttpNotFound مع تسلسل الاستثناءات في عروض تفاصيل التقرير وتصديره"
+" وعمليات CRUD للحفاظ على السياق."
 
 msgid ""
 "Added pivot cell active state and filter badge with clear action. Fixed "
 "detail table filtering for empty and null pivot group values."
 msgstr ""
+"تمت إضافة الحالة النشطة لخلية جدول المحور وشارة الفلتر مع إجراء المسح. تم "
+"إصلاح فلترة جدول التفاصيل لقيم مجموعات المحور الفارغة وغير المحددة."
 
 msgid ""
 "Removed redundant fields attributes superseded by form_class on report CRUD "
 "views, standardized first-party import groups, and added docstrings for "
 "pylint compliance."
 msgstr ""
-"إزالة سمات الحقول الزائدة التي حل محلها form_class في طرق عرض CRUD للتقارير، "
-"وتوحيد مجموعات الاستيراد الداخلية، وإضافة توثيق docstrings لتوافق pylint."
+"إزالة سمات الحقول الزائدة التي حل محلها form_class في طرق عرض CRUD للتقارير،"
+" وتوحيد مجموعات الاستيراد الداخلية، وإضافة توثيق docstrings لتوافق pylint."
 
-#, fuzzy
-#| msgid ""
-#| "Report forms aligned with HorillaModelForm layout: field_order and "
-#| "Meta.fields = \"__all__\" with Meta.exclude; folder and column HTMX "
-#| "unchanged."
 msgid ""
 "Report forms aligned with ModelForm layout: field_order and Meta.fields = "
 "\"__all__\" with Meta.exclude; folder and column HTMX unchanged."
 msgstr ""
-"تم محاذاة نماذج التقارير مع تخطيط HorillaModelForm: field_order وMeta.fields "
-"مع Meta.exclude؛ المجلد وعمود HTMX دون تغيير."
+"مواءمة نماذج التقارير مع تخطيط ModelForm: field_order وMeta.fields = "
+"\"__all__\" مع Meta.exclude؛ وبقاء مجلد HTMX والأعمدة دون تغيير."
 
 msgid ""
 "Release 1.10: reports ship under contrib with app label reports. Cross-app "
-"report wiring, ContentType references, namespaces, and registrations updated "
-"for the contrib naming scheme."
+"report wiring, ContentType references, namespaces, and registrations updated"
+" for the contrib naming scheme."
 msgstr ""
-"الإصدار 1.10: تُشحن التقارير ضمن contrib بتسمية تطبيق reports. تم تحديث توصيل "
-"التقارير عبر التطبيقات ومراجع ContentType ومساحات الأسماء والتسجيلات."
+"الإصدار 1.10: تُشحن التقارير ضمن contrib بتسمية تطبيق reports. تم تحديث "
+"توصيل التقارير عبر التطبيقات ومراجع ContentType ومساحات الأسماء والتسجيلات."
 
 msgid ""
 "Improved report compatibility with dashboard multi-widget support, enhanced "
@@ -84,25 +179,19 @@ msgstr ""
 
 msgid ""
 "Added support for advanced chart types including Treemap, Area charts, "
-"Heatmaps, Sankey diagrams, and Radar charts. Improved compatibility with the "
-"new visualization and analytics framework."
+"Heatmaps, Sankey diagrams, and Radar charts. Improved compatibility with the"
+" new visualization and analytics framework."
 msgstr ""
 "إضافة دعم لأنواع مخططات متقدمة تشمل خريطة الشجرة ومخططات المساحة والخرائط "
 "الحرارية ومخططات سانكي والرادار. تحسين التوافق مع إطار التصور والتحليلات "
 "الجديد."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and and "
-#| "replacedDjango utilities with horilla.utils.decorators, "
-#| "horilla.utils.translation,and horilla.shortcuts where applicable."
 msgid ""
 "Migrated from AppConfig to AppLauncher and and replacedutilities with "
 "utils.decorators, utils.translation,and shortcuts where applicable."
 msgstr ""
-"تم الترحيل من Django AppConfig إلى Horilla AppLauncher واستبدال أدوات Django "
-"بـ horilla.utils.decorators وhorilla.utils.translation وhorilla.shortcuts "
-"حيثما ينطبق."
+"تم الترحيل من AppConfig إلى AppLauncher واستبدال الأدوات المساعدة بـ "
+"utils.decorators وutils.translation والاختصارات حيثما أمكن."
 
 msgid "Reports"
 msgstr "التقارير"
@@ -115,6 +204,9 @@ msgstr "اسم المجلد"
 
 msgid "Folder"
 msgstr "المجلد"
+
+msgid "Favourited By"
+msgstr "أضافه إلى المفضلة"
 
 msgid "Folder Owner"
 msgstr "مالك المجلد"
@@ -185,26 +277,44 @@ msgstr "الحقل الثانوي"
 msgid "Value Field (Y-axis)"
 msgstr "حقل القيمة (محور Y)"
 
+msgid "Show Largest Groups"
+msgstr "عرض أكبر المجموعات"
+
+msgid ""
+"Keep only the largest groups of the first row group, ranked by the first "
+"aggregate column (record count when there is none). The chart, pivot and "
+"details all show only these groups; empty shows all."
+msgstr ""
+"الاحتفاظ بأكبر مجموعات صف التجميع الأول فقط، مرتبة حسب أول عمود تجميعي (عدد "
+"السجلات عند عدم وجوده). يعرض الرسم البياني وجدول المحور والتفاصيل هذه "
+"المجموعات فقط؛ وعند تركه فارغًا تُعرض كل المجموعات."
+
 msgid "Report"
 msgstr "تقرير"
 
-msgid "breadcrumb"
-msgstr ""
+msgid "Model"
+msgstr "النموذج"
 
-msgid "Folders"
-msgstr "المجلدات"
+msgid "Record ID"
+msgstr "معرّف السجل"
 
-msgid "All Folders"
-msgstr "جميع المجلدات"
+msgid "Snapshot Date"
+msgstr "تاريخ اللقطة"
 
-msgid "Favourites"
-msgstr "المفضلة"
+msgid "Values"
+msgstr "القيم"
 
-msgid "All Reports"
-msgstr "جميع التقارير"
+msgid "Company"
+msgstr "الشركة"
 
-msgid "You are already selected this field"
-msgstr "لقد قمت باختيار هذا الحقل بالفعل"
+msgid "Historical Snapshot"
+msgstr "لقطة تاريخية"
+
+msgid "Historical Snapshots"
+msgstr "اللقطات التاريخية"
+
+msgid "Record"
+msgstr "السجل"
 
 msgid "No matching columns found"
 msgstr "لم يتم العثور على أعمدة مطابقة"
@@ -213,13 +323,13 @@ msgid "No fields found matching your search"
 msgstr "لم يتم العثور على حقول تطابق بحثك"
 
 msgid "R"
-msgstr "R"
+msgstr "ص"
 
 msgid "C"
-msgstr "C"
+msgstr "ع"
 
 msgid "A"
-msgstr "A"
+msgstr "ت"
 
 msgid "Summary Report"
 msgstr "تقرير ملخص"
@@ -248,6 +358,42 @@ msgstr "خطأ"
 msgid "Configuration not supported"
 msgstr "الإعداد غير مدعوم"
 
+msgid "AND"
+msgstr "و"
+
+msgid "OR"
+msgstr "أو"
+
+msgid "Select Field"
+msgstr "اختر الحقل"
+
+msgid "Remove Filter"
+msgstr "إزالة الفلتر"
+
+msgid "In"
+msgstr "ضمن"
+
+msgid "Select Value(s)"
+msgstr "اختر القيمة أو القيم"
+
+msgid "Value"
+msgstr "القيمة"
+
+msgid "Start"
+msgstr "البداية"
+
+msgid "End"
+msgstr "النهاية"
+
+msgid "No Value Needed"
+msgstr "لا حاجة إلى قيمة"
+
+msgid "Operator"
+msgstr "العامل"
+
+msgid "Enter Value"
+msgstr "أدخل القيمة"
+
 msgid "Columns"
 msgstr "الأعمدة"
 
@@ -265,6 +411,12 @@ msgstr "بحث"
 
 msgid "Selected Columns"
 msgstr "الأعمدة المحددة"
+
+msgid "No Columns Selected"
+msgstr "لم يتم تحديد أعمدة"
+
+msgid "Click + next to a column above to show it in the report."
+msgstr "انقر على + بجانب أحد الأعمدة أعلاه لإظهاره في التقرير."
 
 msgid "Grouped Columns"
 msgstr "الأعمدة المجمعة"
@@ -290,20 +442,89 @@ msgstr "الحد الأقصى"
 msgid "Min"
 msgstr "الحد الأدنى"
 
-msgid "Seacrch"
-msgstr "بحث"
-
-msgid "Apply Filters"
-msgstr "تطبيق الفلاتر"
-
-msgid "value1,value2"
+msgid ""
+"Keeps only the largest groups of the first row group, ranked by the first "
+"aggregate column (record count when there is none). The chart, pivot and "
+"details all show only these groups."
 msgstr ""
+"يحتفظ بأكبر مجموعات صف التجميع الأول فقط، مرتبة حسب أول عمود تجميعي (عدد "
+"السجلات عند عدم وجوده). يعرض الرسم البياني وجدول المحور والتفاصيل هذه "
+"المجموعات فقط."
 
-msgid "Select..."
-msgstr "اختر..."
+msgid "All groups"
+msgstr "كل المجموعات"
 
-msgid "No filters applied. Add a filter to refine your results."
+msgid "Top"
+msgstr "الأعلى"
+
+msgid "No Grouped Columns Added"
+msgstr "لم تتم إضافة أعمدة تجميع"
+
+msgid ""
+"Click R, C or A next to a column to group rows, split columns or aggregate."
 msgstr ""
+"انقر على R أو C أو A بجانب أحد الأعمدة لتجميع الصفوف أو تقسيم الأعمدة أو "
+"تجميعها حسابيًا."
+
+msgid "Applied Filters"
+msgstr "الفلاتر المطبقة"
+
+msgid "Clear All"
+msgstr "مسح الكل"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "No Filters Added"
+msgstr "لم تتم إضافة فلاتر"
+
+msgid "Use Add Filter to narrow down the records in this report."
+msgstr "استخدم إضافة فلتر لتضييق نطاق السجلات في هذا التقرير."
+
+msgid "Add Filter"
+msgstr "إضافة فلتر"
+
+msgid "Drag to move"
+msgstr "اسحب للتحريك"
+
+msgid "Filters"
+msgstr "الفلاتر"
+
+msgid "Shrink panel"
+msgstr "تصغير اللوحة"
+
+msgid "Expand panel"
+msgstr "توسيع اللوحة"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Add More Filter"
+msgstr "إضافة فلتر آخر"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Drag to resize width (left)"
+msgstr "اسحب لتغيير العرض (يسار)"
+
+msgid "Drag to resize width (right)"
+msgstr "اسحب لتغيير العرض (يمين)"
+
+msgid "Drag to resize height"
+msgstr "اسحب لتغيير الارتفاع"
+
+msgid "All Reports"
+msgstr "جميع التقارير"
+
+msgid "Folders"
+msgstr "المجلدات"
+
+msgid "All Folders"
+msgstr "جميع المجلدات"
+
+msgid "Favourites"
+msgstr "المفضلة"
 
 msgid "Report:"
 msgstr "التقرير:"
@@ -317,9 +538,6 @@ msgstr "حفظ"
 msgid "Discard Changes"
 msgstr "تجاهل التغييرات"
 
-msgid "Close"
-msgstr "إغلاق"
-
 msgid "Close Panel"
 msgstr "إغلاق اللوحة"
 
@@ -328,9 +546,6 @@ msgstr "تعديل التقرير"
 
 msgid "Edit"
 msgstr "تعديل"
-
-msgid "Actions"
-msgstr "الإجراءات"
 
 msgid "You have unsaved changes. Click"
 msgstr "لديك تغييرات غير محفوظة. انقر"
@@ -344,17 +559,51 @@ msgstr "تجاهل"
 msgid "to revert."
 msgstr "للرجوع."
 
-msgid "Detail table"
-msgstr "جدول تفصيلي"
+msgid "Edit Grouping"
+msgstr "تعديل التجميع"
 
-msgid "Filtered by pivot:"
-msgstr "مُصفّى حسب المحور:"
+msgid "Rows"
+msgstr "الصفوف"
 
-msgid "Clear pivot filter"
+msgid "None"
+msgstr "لا شيء"
+
+msgid "Edit Filters"
+msgstr "تعديل الفلاتر"
+
+msgid "Pivot"
+msgstr "جدول المحور"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "Chart"
+msgstr "الرسم البياني"
+
+msgid "No data available"
+msgstr "لا توجد بيانات متاحة"
+
+msgid "Detail Table"
+msgstr "جدول التفاصيل"
+
+#, python-format
+msgid "Top %(shown)s of %(total)s %(field)s"
+msgstr "أعلى %(shown)s من %(total)s %(field)s"
+
+msgid "Filtered By Pivot:"
+msgstr "مفلتر حسب المحور:"
+
+msgid "Clear Pivot Filter"
 msgstr "مسح فلتر المحور"
 
-msgid "Pivot table"
+msgid "Add to Dashboard"
+msgstr "إضافة إلى لوحة التحكم"
+
+msgid "Pivot Table"
 msgstr "جدول محوري"
+
+msgid "All"
+msgstr "الكل"
 
 msgid "Report Chart"
 msgstr "مخطط التقرير"
@@ -368,11 +617,26 @@ msgstr "تصدير كـ PDF"
 msgid "Export as PNG"
 msgstr "تصدير كـ PNG"
 
-msgid "Add to Dashboard"
-msgstr "إضافة إلى لوحة التحكم"
-
 msgid "Record Count:"
 msgstr "عدد السجلات:"
+
+msgid "Select Default Reports"
+msgstr "تحديد التقارير الافتراضية"
+
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgid "selected"
+msgstr "محدد"
+
+msgid "No reports found."
+msgstr "لم يتم العثور على تقارير."
+
+msgid "Create"
+msgstr "إنشاء"
+
+msgid "All default reports are already added."
+msgstr "تمت إضافة جميع التقارير الافتراضية بالفعل."
 
 msgid "Favourite"
 msgstr "مفضلة"
@@ -383,32 +647,197 @@ msgstr "نقل"
 msgid "Delete"
 msgstr "حذف"
 
-msgid "Select Default Reports"
-msgstr "تحديد التقارير الافتراضية"
+msgid "Getting Started with Reports"
+msgstr "البدء مع التقارير"
 
-msgid "Select All"
-msgstr "تحديد الكل"
+msgid ""
+"Open the gear to load ready-made reports, so you do not have to start from "
+"scratch."
+msgstr "افتح أيقونة الترس لتحميل تقارير جاهزة، فلا تضطر إلى البدء من الصفر."
 
-msgid "Create"
-msgstr "إنشاء"
+msgid "Reports turn your CRM data into tables and charts."
+msgstr "تحوّل التقارير بيانات CRM الخاصة بك إلى جداول ورسوم بيانية."
 
-msgid "No reports found."
-msgstr "لم يتم العثور على تقارير."
+msgid "Settings"
+msgstr "الإعدادات"
 
-msgid "New Report"
-msgstr "تقرير جديد"
+msgid "Click the gear for more options."
+msgstr "انقر على الترس لمزيد من الخيارات."
 
 msgid "Load Default Reports"
 msgstr "تحميل التقارير الافتراضية"
 
+msgid "Adds ready-made reports so you do not have to start from scratch."
+msgstr "يضيف تقارير جاهزة حتى لا تضطر إلى البدء من الصفر."
+
+msgid "Choose the ready-made reports you want to add."
+msgstr "اختر التقارير الجاهزة التي تريد إضافتها."
+
+msgid "Tick this to choose every report at once."
+msgstr "حدد هذا الخيار لاختيار جميع التقارير دفعة واحدة."
+
+msgid "The Reports"
+msgstr "التقارير"
+
+msgid "Or tick only the ones you need."
+msgstr "أو حدد فقط ما تحتاج إليه."
+
+msgid "Click Create to add them to your reports."
+msgstr "انقر على إنشاء لإضافتها إلى تقاريرك."
+
+msgid "Inside a Report"
+msgstr "داخل التقرير"
+
+msgid ""
+"The summary, the pivot table, the list of records and the chart of a report."
+msgstr "الملخص والجدول المحوري وقائمة السجلات والرسم البياني الخاص بالتقرير."
+
+msgid "Your Report"
+msgstr "تقريرك"
+
+msgid "The report's name, and the kind of record it covers."
+msgstr "اسم التقرير ونوع السجل الذي يغطيه."
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Go back to the list of reports."
+msgstr "العودة إلى قائمة التقارير."
+
+msgid "Refresh the report with the latest data."
+msgstr "تحديث التقرير بأحدث البيانات."
+
+msgid "Change the report: its columns, grouping and filters."
+msgstr "تغيير التقرير: أعمدته وتجميعه وفلاتره."
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Save the report as an Excel or CSV file."
+msgstr "حفظ التقرير كملف Excel أو CSV."
+
+msgid "How many records are in this report."
+msgstr "عدد السجلات في هذا التقرير."
+
+msgid ""
+"How the records are grouped, for example by industry. Click it to change it."
+msgstr "كيفية تجميع السجلات، على سبيل المثال حسب الصناعة. انقر عليه لتغييره."
+
+msgid ""
+"The conditions that narrow the records. None means every record is included."
+msgstr "الشروط التي تضيّق نطاق السجلات. لا شيء يعني تضمين كل السجلات."
+
+msgid "No Data Yet"
+msgstr "لا توجد بيانات بعد"
+
+msgid ""
+"This report has no records yet. It fills in when there is data to show; use "
+"Refresh to update it."
+msgstr ""
+"لا يحتوي هذا التقرير على سجلات بعد. سيمتلئ عند توفر بيانات لعرضها؛ استخدم "
+"تحديث لتحديثه."
+
+msgid "Pivot, Details, Chart"
+msgstr "المحور والتفاصيل والرسم البياني"
+
+msgid "Show the same data as a table of totals, a list or a chart."
+msgstr "عرض البيانات نفسها كجدول إجماليات أو قائمة أو رسم بياني."
+
+msgid "The records counted and added up for each group."
+msgstr "السجلات المحتسبة والمجمعة لكل مجموعة."
+
+msgid "Every record behind the numbers. Click a heading to sort."
+msgstr "كل سجل وراء الأرقام. انقر على أحد العناوين للفرز."
+
+msgid "Show this table on a dashboard."
+msgstr "عرض هذا الجدول على لوحة المعلومات."
+
+msgid "The same numbers as a chart."
+msgstr "الأرقام نفسها في صورة رسم بياني."
+
+msgid "Chart Options"
+msgstr "خيارات المخطط"
+
+msgid ""
+"Change the chart type, save it as a PDF or PNG, or add it to a dashboard."
+msgstr ""
+"غيّر نوع الرسم البياني، أو احفظه بصيغة PDF أو PNG، أو أضفه إلى لوحة معلومات."
+
+msgid "Last 7 Days"
+msgstr "آخر 7 أيام"
+
+msgid "Last 30 Days"
+msgstr "آخر 30 يومًا"
+
+msgid "Last 90 Days"
+msgstr "آخر 90 يومًا"
+
+msgid "Next 7 Days"
+msgstr "الأيام السبعة القادمة"
+
+msgid "Next 30 Days"
+msgstr "الثلاثون يومًا القادمة"
+
+msgid "Next 90 Days"
+msgstr "الـ 90 يومًا القادمة"
+
+msgid "Last Week"
+msgstr "الأسبوع الماضي"
+
+msgid "Next Week"
+msgstr "الأسبوع القادم"
+
+msgid "Last Month"
+msgstr "الشهر الماضي"
+
+msgid "Next Month"
+msgstr "الشهر القادم"
+
+msgid "This Quarter"
+msgstr "هذا الربع"
+
+msgid "Last Quarter"
+msgstr "الربع الماضي"
+
+msgid "Next Quarter"
+msgstr "الربع القادم"
+
+msgid "Last Year"
+msgstr "العام الماضي"
+
+msgid "Next Year"
+msgstr "العام القادم"
+
+msgid "Is Me"
+msgstr "هو أنا"
+
+msgid "New Report"
+msgstr "تقرير جديد"
+
 msgid "New Folder"
 msgstr "مجلد جديد"
 
-msgid "Name"
-msgstr "الاسم"
-
 msgid "Type"
 msgstr "النوع"
+
+msgid "You don't have permission to delete this folder."
+msgstr "ليس لديك صلاحية حذف هذا المجلد."
+
+#, python-format
+msgid ""
+"%(created)s report(s) loaded successfully. %(skipped)s report(s) already "
+"exist and were skipped."
+msgstr ""
+"تم تحميل %(created)s تقرير بنجاح. يوجد %(skipped)s تقرير بالفعل وتم تخطيه."
+
+msgid "Reports loaded successfully"
+msgstr "تم تحميل التقارير بنجاح"
+
+msgid "All selected reports already exist"
+msgstr "جميع التقارير المحددة موجودة بالفعل"
+
+msgid "No reports were processed"
+msgstr "لم تتم معالجة أي تقارير"
 
 msgid "Average"
 msgstr "المتوسط"
@@ -438,8 +867,37 @@ msgstr "تكديس حسب (المجموعة الثانية)"
 msgid "Y-axis (Value)"
 msgstr "المحور الصادي (القيمة)"
 
+msgid "Second Y-axis (compare with)"
+msgstr "المحور Y الثاني (للمقارنة مع)"
+
+msgid "No records found"
+msgstr "لم يتم العثور على سجلات"
+
 msgid "Invalid field '{}'. This field does not exist on the model."
 msgstr "الحقل '{}' غير صالح. هذا الحقل غير موجود في النموذج."
 
 msgid "Invalid filter value: {}"
 msgstr "قيمة الفلتر غير صالحة: {}"
+
+msgid "Unspecified (-)"
+msgstr "غير محدد (-)"
+
+#, python-format
+msgid "Sum of %(field)s"
+msgstr "مجموع %(field)s"
+
+#, python-format
+msgid "Avg of %(field)s"
+msgstr "متوسط %(field)s"
+
+#, python-format
+msgid "Count of %(field)s"
+msgstr "عدد %(field)s"
+
+#, python-format
+msgid "Max of %(field)s"
+msgstr "الحد الأقصى لـ %(field)s"
+
+#, python-format
+msgid "Min of %(field)s"
+msgstr "الحد الأدنى لـ %(field)s"

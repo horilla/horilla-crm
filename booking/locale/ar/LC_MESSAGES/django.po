@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:47+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Booking"
 msgstr "الحجز"
@@ -30,16 +29,103 @@ msgstr ""
 "(Zoom، Google Meet، Microsoft Teams)، وتكامل عملاء CRM، وبريد إلكتروني "
 "للتأكيد والتذكير وإعادة الجدولة والإلغاء."
 
-msgid "Registered Booking for export_data."
+msgid ""
+"A booking's status changes inline from the list and the detail page, a "
+"cancellation asks for a reason, and the success message shows the old and "
+"new status. The booking page form puts Title first, and its meeting provider"
+" and status dropdowns use the shared select style."
 msgstr ""
+"يتم تغيير حالة الحجز مباشرة من القائمة وصفحة التفاصيل، ويطلب الإلغاء إدخال "
+"سبب، وتعرض رسالة النجاح الحالة القديمة والجديدة. يضع نموذج صفحة الحجز "
+"العنوان أولاً، وتستخدم قائمتا مزود الاجتماعات والحالة النمط المشترك للقوائم "
+"المنسدلة."
 
-#, fuzzy
-#| msgid ""
-#| "Added HorillaModalDetailView with clickable rows, prev/next navigation, "
-#| "and status change actions; replaced hardcoded modal colors with Horilla "
-#| "theme variables. Split booking/views.py into booking_page, booking_list, "
-#| "and public modules. Use load_branding() TITLE as the fallback company "
-#| "name in reminder and confirmation emails."
+msgid "Demo data includes booking pages and bookings."
+msgstr "تتضمن البيانات التجريبية صفحات حجز وحجوزات."
+
+msgid ""
+"Booking pages use the field-aware list search. Booking is included in global"
+" search, and list search covers booking fields."
+msgstr ""
+"تستخدم صفحات الحجز البحث في القوائم المدرك للحقول. الحجز مضمن في البحث "
+"العام، ويشمل البحث في القوائم حقول الحجز."
+
+msgid ""
+"Booking page modals use Create and Update titles. Select and Enter "
+"placeholders are built from the field label."
+msgstr ""
+"تستخدم نوافذ صفحات الحجز عناوين الإنشاء والتحديث. يتم إنشاء نصوص الاختيار "
+"والإدخال التوضيحية من اسم الحقل."
+
+msgid ""
+"Public booking pages can be embedded on any site. Blocked dates and slots "
+"say why. Reschedule uses the booking page in the booker's timezone. A "
+"honeypot, a per-IP limit and a cap on active bookings per email cut off "
+"scripted bookings."
+msgstr ""
+"يمكن تضمين صفحات الحجز العامة في أي موقع. تذكر التواريخ والفترات المحظورة "
+"سبب الحظر. تستخدم إعادة الجدولة صفحة الحجز بالمنطقة الزمنية للحاجز. يحد فخ "
+"الروبوتات (honeypot) وحد لكل عنوان IP وسقف للحجوزات النشطة لكل بريد إلكتروني"
+" من الحجوزات الآلية."
+
+msgid ""
+"Show My Bookings and the linked meeting activities to users who only have "
+"view-own booking access."
+msgstr ""
+"عرض حجوزاتي وأنشطة الاجتماعات المرتبطة للمستخدمين الذين لديهم صلاحية عرض "
+"الحجوزات الخاصة بهم فقط."
+
+msgid ""
+"Honor ShiftHour break windows in slot generation; fix public date-strip "
+"navigation; show Join actions for meeting links."
+msgstr ""
+"احترام فترات الاستراحة في ShiftHour عند إنشاء الفترات الزمنية؛ إصلاح التنقل "
+"في شريط التواريخ العام؛ عرض إجراءات الانضمام لروابط الاجتماعات."
+
+msgid ""
+"Build public booking links from SITE_URL, matching web-to-lead and password-"
+"reset link generation."
+msgstr ""
+"إنشاء روابط الحجز العامة من SITE_URL، بما يتوافق مع إنشاء روابط الويب إلى "
+"عميل محتمل وإعادة تعيين كلمة المرور."
+
+msgid ""
+"Restrict meeting provider choices to connected integrations. Validate "
+"outgoing mail configuration before enabling email-dependent booking "
+"features."
+msgstr ""
+"قصر خيارات مزود الاجتماعات على التكاملات المتصلة. التحقق من إعدادات البريد "
+"الصادر قبل تفعيل ميزات الحجز التي تعتمد على البريد الإلكتروني."
+
+msgid ""
+"Adopt shared empty_state gate when Business Hours are missing. Derive list "
+"column labels from model verbose_name; add cursor-pointer on clickable "
+"controls."
+msgstr ""
+"اعتماد بوابة empty_state المشتركة عند غياب ساعات العمل. اشتقاق تسميات أعمدة "
+"القوائم من verbose_name للنموذج؛ إضافة cursor-pointer على عناصر التحكم "
+"القابلة للنقر."
+
+msgid ""
+"Use shared WEEK_ORDER / weekday choices and the Horilla generic View base. "
+"Apply runtime viewport fit on booking settings list and detail pages."
+msgstr ""
+"استخدام WEEK_ORDER المشترك وخيارات أيام الأسبوع وفئة العرض العامة الأساسية "
+"في Horilla. تطبيق ملاءمة نافذة العرض وقت التشغيل على صفحتي قائمة وتفاصيل "
+"إعدادات الحجز."
+
+msgid ""
+"Resolve public booking slots in the booker's timezone instead of the "
+"server's. New booking pages pick up the shared theme accent color instead of"
+" a hardcoded default."
+msgstr ""
+"تحديد الفترات الزمنية للحجز العام بالمنطقة الزمنية للحاجز بدلاً من منطقة "
+"الخادم. تلتقط صفحات الحجز الجديدة لون التمييز المشترك للسمة بدلاً من اللون "
+"الافتراضي المضمن في الشيفرة."
+
+msgid "Registered Booking for export_data."
+msgstr "تم تسجيل الحجز في export_data."
+
 msgid ""
 "Added ModalDetailView with clickable rows, prev/next navigation, and status "
 "change actions; replaced hardcoded modal colors with theme variables. Split "
@@ -47,19 +133,11 @@ msgid ""
 "load_branding() TITLE as the fallback company name in reminder and "
 "confirmation emails."
 msgstr ""
-"تمت إضافة HorillaModalDetailView مع صفوف قابلة للنقر، والتنقل للأمام والخلف، "
-"وإجراءات تغيير الحالة؛ تم استبدال ألوان النافذة المنبثقة المضمّنة بمتغيرات "
-"سمة Horilla. تم تقسيم booking/views.py إلى وحدات booking_page وbooking_list "
-"وpublic. استخدام load_branding() TITLE كاسم احتياطي للشركة في رسائل التذكير "
-"والتأكيد."
+"تمت إضافة ModalDetailView مع صفوف قابلة للنقر وتنقل سابق/تالي وإجراءات تغيير"
+" الحالة؛ واستبدال ألوان النوافذ المضمنة في الشيفرة بمتغيرات السمة. تقسيم "
+"booking/views.py إلى وحدات booking_page وbooking_list وpublic. استخدام TITLE"
+" من load_branding() كاسم الشركة البديل في رسائل التذكير والتأكيد."
 
-#, fuzzy
-#| msgid ""
-#| "Improved booking calendar UX with timezone-aware slot display and "
-#| "confirmation rendering. Fixed the public date-strip to read date-object "
-#| "properties instead of stale outer-scope month/day variables. Adopted the "
-#| "horilla.utils.timezone shim and standardized first-party import groups "
-#| "across booking models, tasks, utils, and views."
 msgid ""
 "Improved booking calendar UX with timezone-aware slot display and "
 "confirmation rendering. Fixed the public date-strip to read date-object "
@@ -67,43 +145,74 @@ msgid ""
 "utils.timezone shim and standardized first-party import groups across "
 "booking models, tasks, utils, and views."
 msgstr ""
-"تحسين تجربة مستخدم تقويم الحجز مع عرض الفترات الزمنية المدركة للمنطقة "
-"الزمنية وعرض التأكيد. إصلاح شريط التاريخ العام لقراءة خصائص كائن التاريخ "
-"بدلاً من متغيرات الشهر/اليوم القديمة في النطاق الخارجي. اعتماد shim للمنطقة "
-"الزمنية horilla.utils.timezone وتوحيد مجموعات الاستيراد الداخلية عبر نماذج "
-"الحجز والمهام والأدوات المساعدة والعروض."
+"تحسين تجربة تقويم الحجز مع عرض الفترات المراعي للمنطقة الزمنية وعرض التأكيد."
+" إصلاح شريط التواريخ العام ليقرأ خصائص كائن التاريخ بدلاً من متغيرات "
+"الشهر/اليوم القديمة في النطاق الخارجي. اعتماد utils.timezone shim وتوحيد "
+"مجموعات الاستيراد الداخلية في نماذج الحجز والمهام والأدوات والعروض."
 
 msgid ""
 "Select2 timezone picker and clearer public scheduling layout. HTMX toggles "
-"for allow_cancel, allow_reschedule, and is_online with better online/offline "
-"location controls and brand-color widget rendering. Per-booking-page mail "
+"for allow_cancel, allow_reschedule, and is_online with better online/offline"
+" location controls and brand-color widget rendering. Per-booking-page mail "
 "templates for confirmation, cancellation, and reschedule — plus Celery "
 "reminder emails aligned with CRM lead/contact/activity hooks."
 msgstr ""
 "محدد المنطقة الزمنية Select2 وتخطيط جدولة عام أوضح. تبديلات HTMX لـ "
 "allow_cancel وallow_reschedule وis_online مع عناصر تحكم أفضل للموقع عبر "
 "الإنترنت/دون اتصال وعرض عناصر واجهة المستخدم بألوان العلامة التجارية. قوالب "
-"بريد إلكتروني لكل صفحة حجز للتأكيد والإلغاء وإعادة الجدولة — إضافة إلى رسائل "
-"تذكير Celery متوافقة مع خطافات عميل/جهة اتصال/نشاط CRM."
+"بريد إلكتروني لكل صفحة حجز للتأكيد والإلغاء وإعادة الجدولة — إضافة إلى رسائل"
+" تذكير Celery متوافقة مع خطافات عميل/جهة اتصال/نشاط CRM."
 
 msgid ""
 "Initial release: booking pages with business-hour or shift-hour "
 "availability, public booking forms, embed URLs, custom questions and brand "
-"colors, My Bookings under My Jobs, settings under General Settings, optional "
-"mail templates for confirmation/cancellation/reschedule, Celery reminder "
+"colors, My Bookings under My Jobs, settings under General Settings, optional"
+" mail templates for confirmation/cancellation/reschedule, Celery reminder "
 "tasks, and automatic lead and activity creation on booking submission."
 msgstr ""
 "الإصدار الأولي: صفحات الحجز مع توفر ساعات العمل أو ساعات الوردية، ونماذج "
-"الحجز العامة، وعناوين URL المضمّنة، والأسئلة المخصصة وألوان العلامة التجارية، "
-"وحجوزاتي ضمن وظائفي، والإعدادات ضمن الإعدادات العامة، وقوالب بريد إلكتروني "
-"اختيارية للتأكيد/الإلغاء/إعادة الجدولة، ومهام تذكير Celery، وإنشاء تلقائي "
-"للعميل المحتمل والنشاط عند تقديم الحجز."
+"الحجز العامة، وعناوين URL المضمّنة، والأسئلة المخصصة وألوان العلامة "
+"التجارية، وحجوزاتي ضمن وظائفي، والإعدادات ضمن الإعدادات العامة، وقوالب بريد "
+"إلكتروني اختيارية للتأكيد/الإلغاء/إعادة الجدولة، ومهام تذكير Celery، وإنشاء "
+"تلقائي للعميل المحتمل والنشاط عند تقديم الحجز."
+
+msgid "Upcoming Bookings"
+msgstr "الحجوزات القادمة"
+
+msgid "Meetings booked with you"
+msgstr "الاجتماعات المحجوزة معك"
+
+msgid "Booker"
+msgstr "الحاجز"
+
+msgid "Starts"
+msgstr "يبدأ"
+
+msgid "Meeting"
+msgstr "الاجتماع"
+
+msgid "Bookings"
+msgstr "الحجوزات"
 
 msgid "e.g. 30-Minute Intro Call"
 msgstr "مثال: مكالمة تعريفية لمدة 30 دقيقة"
 
+msgid ""
+"No outgoing mail server is set up. Add one under Mail settings before "
+"creating a booking page."
+msgstr ""
+"لم يتم إعداد خادم بريد صادر. أضف واحداً ضمن إعدادات البريد قبل إنشاء صفحة "
+"حجز."
+
 msgid "Booking Form Information"
 msgstr "معلومات نموذج الحجز"
+
+msgid "Team Booking"
+msgstr "حجز الفريق"
+
+msgid ""
+"Let several customers book the same time, each with a different team member."
+msgstr "السماح لعدة عملاء بحجز الوقت نفسه، كل منهم مع عضو مختلف في الفريق."
 
 msgid "Meeting Scheduling Settings"
 msgstr "إعدادات جدولة الاجتماعات"
@@ -112,6 +221,12 @@ msgid ""
 "Meeting details that are not collected from the user but required for "
 "scheduling."
 msgstr "تفاصيل الاجتماع التي لا يتم جمعها من المستخدم ولكنها مطلوبة للجدولة."
+
+msgid "Booking Confirmation"
+msgstr "تأكيد الحجز"
+
+msgid "Optionally hold each booking until it is confirmed."
+msgstr "اختيارياً، تعليق كل حجز إلى أن يتم تأكيده."
 
 msgid "Minimum minutes before a slot can be booked"
 msgstr "الحد الأدنى من الدقائق قبل إمكانية حجز فترة زمنية"
@@ -125,17 +240,47 @@ msgstr "الدقائق قبل كل اجتماع"
 msgid "Minutes after each meeting"
 msgstr "الدقائق بعد كل اجتماع"
 
-msgid "Send reminder email X hours before the meeting. Leave blank to disable."
+msgid ""
+"Send reminder email X hours before the meeting. Leave blank to disable."
 msgstr ""
 "إرسال بريد إلكتروني تذكيري قبل X ساعة من الاجتماع. اتركه فارغاً للتعطيل."
+
+#, python-format
+msgid ""
+"These people still have pending or confirmed bookings and cannot be removed:"
+" %(names)s. Complete, cancel or reschedule those bookings first."
+msgstr ""
+"لا يزال لدى هؤلاء الأشخاص حجوزات معلقة أو مؤكدة ولا يمكن إزالتهم: %(names)s."
+" أكمل تلك الحجوزات أو ألغها أو أعد جدولتها أولاً."
+
+msgid ""
+"A One-to-One page needs at least one participant. Choose the people who take"
+" its bookings."
+msgstr ""
+"تحتاج صفحة الفرد إلى فرد (One-to-One) إلى مشارك واحد على الأقل. اختر الأشخاص"
+" الذين يستقبلون حجوزاتها."
+
+msgid ""
+"A Group page needs at least one participant. Choose the people who join the "
+"meeting with the host."
+msgstr ""
+"تحتاج صفحة المجموعة إلى مشارك واحد على الأقل. اختر الأشخاص الذين ينضمون إلى "
+"الاجتماع مع المضيف."
 
 msgid "Meeting provider is required for online meetings."
 msgstr "مزود الاجتماع مطلوب للاجتماعات عبر الإنترنت."
 
+msgid ""
+"Connect a meeting account under My Settings, Meeting, then choose it here. "
+"An online meeting needs a meeting provider."
+msgstr ""
+"اربط حساب اجتماعات ضمن إعداداتي ثم الاجتماع، ثم اخترْه هنا. يتطلب الاجتماع "
+"عبر الإنترنت مزود اجتماعات."
+
 msgid "Your Name"
 msgstr "اسمك"
 
-msgid "Full name"
+msgid "Full Name"
 msgstr "الاسم الكامل"
 
 msgid "Your Email"
@@ -153,17 +298,8 @@ msgstr "أي معلومات إضافية..."
 msgid "My Bookings"
 msgstr "حجوزاتي"
 
-msgid "Calendar Booking"
-msgstr "حجز التقويم"
-
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "Google Meet"
-msgstr "Google Meet"
-
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
+msgid "Booking Pages"
+msgstr "صفحات الحجز"
 
 msgid "Pending"
 msgstr "قيد الانتظار"
@@ -180,6 +316,30 @@ msgstr "مكتمل"
 msgid "No Show"
 msgstr "لم يحضر"
 
+msgid "Group"
+msgstr "مجموعة"
+
+msgid "One-to-One"
+msgstr "فردي (واحد لواحد)"
+
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Least Booked"
+msgstr "الأقل حجزاً"
+
+msgid "Rotate"
+msgstr "تناوب"
+
+msgid "Assigned Member"
+msgstr "العضو المعيّن"
+
+msgid "Page Host"
+msgstr "مضيف الصفحة"
+
 msgid "Business Hour"
 msgstr "ساعة العمل"
 
@@ -191,7 +351,8 @@ msgstr "ساعات الوردية"
 
 msgid ""
 "Use shift hours schedule for slot availability instead of business hours."
-msgstr "استخدام جدول ساعات الوردية لتوفر الفترات الزمنية بدلاً من ساعات العمل."
+msgstr ""
+"استخدام جدول ساعات الوردية لتوفر الفترات الزمنية بدلاً من ساعات العمل."
 
 msgid "Slug"
 msgstr "المعرّف المختصر"
@@ -232,8 +393,14 @@ msgstr "وقت الفاصل بعد الاجتماع (بالدقائق)"
 msgid "Max Bookings Per Day"
 msgstr "الحد الأقصى للحجوزات في اليوم"
 
-msgid "Leave blank for unlimited."
-msgstr "اتركه فارغاً لعدم التحديد."
+msgid ""
+"Leave blank for unlimited. Group: the most bookings the page takes in a day."
+" One-to-One: the most bookings each person takes in a day, and a day closes "
+"when everyone has reached it."
+msgstr ""
+"اتركه فارغاً لعدم وضع حد. المجموعة: أقصى عدد من الحجوزات تقبله الصفحة في "
+"اليوم. فردي: أقصى عدد من الحجوزات يقبله كل شخص في اليوم، ويُغلق اليوم عندما "
+"يصل الجميع إلى هذا الحد."
 
 msgid "Advance Notice (minutes)"
 msgstr "الإشعار المسبق (بالدقائق)"
@@ -287,10 +454,14 @@ msgid "Participants"
 msgstr "المشاركون"
 
 msgid ""
-"Users who will be added as participants to every meeting booked via this "
-"page."
+"People who join the meeting. Group: all of them join every meeting. One-to-"
+"One: one of them is picked for each booking. At least one participant is "
+"required. On a One-to-One page, a person with pending or confirmed bookings "
+"cannot be removed."
 msgstr ""
-"المستخدمون الذين سيتم إضافتهم كمشاركين في كل اجتماع يتم حجزه عبر هذه الصفحة."
+"الأشخاص الذين ينضمون إلى الاجتماع. المجموعة: ينضمون جميعاً إلى كل اجتماع. "
+"فردي: يتم اختيار واحد منهم لكل حجز. مطلوب مشارك واحد على الأقل. في صفحة "
+"فردية، لا يمكن إزالة شخص لديه حجوزات معلقة أو مؤكدة."
 
 msgid "Confirmation Email Template"
 msgstr "قالب بريد التأكيد"
@@ -310,11 +481,97 @@ msgstr "قالب بريد إعادة الجدولة"
 msgid "Optional. Overrides the default reschedule email design."
 msgstr "اختياري. يتجاوز تصميم بريد إعادة الجدولة الافتراضي."
 
+msgid "Outgoing Mail Server"
+msgstr "خادم البريد الصادر"
+
+msgid ""
+"Booking emails for this page are sent from this server. Pages created before"
+" this option existed keep using the company's primary outgoing mail server "
+"until one is chosen here."
+msgstr ""
+"تُرسل رسائل الحجز لهذه الصفحة من هذا الخادم. تستمر الصفحات التي أُنشئت قبل "
+"وجود هذا الخيار في استخدام خادم البريد الصادر الرئيسي للشركة إلى أن يتم "
+"اختيار خادم هنا."
+
+msgid "Meeting Type"
+msgstr "نوع الاجتماع"
+
+msgid ""
+"Group: the host and all participants join every meeting, and a time is shown"
+" only when all of them are free. One-to-One: one free participant is picked "
+"for each booking, and a time stays open while at least one participant is "
+"free."
+msgstr ""
+"المجموعة: ينضم المضيف وجميع المشاركين إلى كل اجتماع، ولا يظهر وقت إلا عندما "
+"يكون جميعهم متاحين. فردي: يتم اختيار مشارك متاح واحد لكل حجز، ويبقى الوقت "
+"متاحاً ما دام مشارك واحد على الأقل متاحاً."
+
+msgid "Assignment Mode"
+msgstr "وضع التعيين"
+
+msgid ""
+"One-to-One only. Customers do not choose the person. Automatic: the system "
+"picks one. Manual: a user with permission picks one after the booking is "
+"made."
+msgstr ""
+"للحجز الفردي فقط. لا يختار العملاء الشخص. تلقائي: يختار النظام شخصاً. يدوي: "
+"يختار مستخدم لديه الصلاحية شخصاً بعد إجراء الحجز."
+
+msgid "Assignment Rule"
+msgstr "قاعدة التعيين"
+
+msgid ""
+"Used when the assignment mode is automatic. Least Booked: the person with "
+"the fewest bookings in the last 30 days gets the next one, so bookings are "
+"shared evenly. Rotate: bookings go to each person in turn, starting with "
+"whoever was assigned longest ago."
+msgstr ""
+"تُستخدم عندما يكون وضع التعيين تلقائياً. الأقل حجزاً: الشخص صاحب أقل عدد من "
+"الحجوزات في آخر 30 يوماً يحصل على الحجز التالي، فتتوزع الحجوزات بالتساوي. "
+"تناوب: تذهب الحجوزات إلى كل شخص بالدور، بدءاً بمن تم تعيينه منذ أطول فترة."
+
+msgid "Require Confirmation"
+msgstr "يتطلب التأكيد"
+
+msgid ""
+"Bookings stay pending until they are confirmed. The meeting link and "
+"confirmation email are sent only after confirmation."
+msgstr ""
+"تبقى الحجوزات معلقة إلى أن يتم تأكيدها. لا يُرسل رابط الاجتماع ورسالة "
+"التأكيد إلا بعد التأكيد."
+
+msgid "Confirmed By"
+msgstr "تم التأكيد بواسطة"
+
+msgid ""
+"Who confirms or rejects a pending booking. Assigned Member: the person the "
+"booking is assigned to. Page Host: the person who owns this booking page. "
+"Superusers can always confirm."
+msgstr ""
+"من يؤكد الحجز المعلق أو يرفضه. العضو المعيّن: الشخص الذي عُيّن له الحجز. "
+"مضيف الصفحة: الشخص الذي يملك صفحة الحجز هذه. يمكن للمشرفين الرئيسيين التأكيد"
+" دائماً."
+
+msgid "Auto Cancel After Hours"
+msgstr "الإلغاء التلقائي بعد (ساعات)"
+
+msgid ""
+"Number of hours a pending booking waits for confirmation. After that it is "
+"cancelled and the slot is released. 0 means never auto cancel."
+msgstr ""
+"عدد الساعات التي ينتظرها الحجز المعلق للتأكيد. بعد ذلك يُلغى ويُحرَّر "
+"الموعد. القيمة 0 تعني عدم الإلغاء التلقائي أبداً."
+
+msgid "Pending Bookings Block the Slot"
+msgstr "الحجوزات المعلقة تحجز الموعد"
+
+msgid ""
+"When on, a pending booking uses up its slot until it is confirmed or "
+"cancelled."
+msgstr "عند التفعيل، يستهلك الحجز المعلق موعده إلى أن يتم تأكيده أو إلغاؤه."
+
 msgid "Booking Page"
 msgstr "صفحة الحجز"
-
-msgid "Booking Pages"
-msgstr "صفحات الحجز"
 
 msgid "Booker Name"
 msgstr "اسم الحاجز"
@@ -346,26 +603,40 @@ msgstr "سبب الإلغاء"
 msgid "Booker Timezone"
 msgstr "المنطقة الزمنية للحاجز"
 
+msgid "Confirmation Requested At"
+msgstr "وقت طلب التأكيد"
+
+msgid ""
+"When the booking started waiting for confirmation. Used by the auto-cancel "
+"timer."
+msgstr "وقت بدء انتظار الحجز للتأكيد. يستخدمه مؤقت الإلغاء التلقائي."
+
+msgid "Assigned To"
+msgstr "معيّن إلى"
+
+msgid "Team member taking this booking. Empty on older bookings."
+msgstr "عضو الفريق الذي يتولى هذا الحجز. فارغ في الحجوزات الأقدم."
+
 msgid "Meeting Activity"
 msgstr "نشاط الاجتماع"
 
-msgid "Bookings"
-msgstr "الحجوزات"
+msgid "Select Person"
+msgstr "اختر شخصاً"
+
+msgid "Cancel Booking"
+msgstr "إلغاء الحجز"
+
+msgid "Why is this booking being cancelled?"
+msgstr "لماذا يتم إلغاء هذا الحجز؟"
+
+msgid "Include this reason in the email to the customer"
+msgstr "تضمين هذا السبب في الرسالة الإلكترونية المرسلة إلى العميل"
 
 msgid "Enter Meeting Location"
 msgstr "أدخل موقع الاجتماع"
 
-msgid "Select a date to see available times."
-msgstr "اختر تاريخاً لعرض الأوقات المتاحة."
-
-msgid "Available times"
-msgstr "الأوقات المتاحة"
-
-msgid "No available slots for this date."
-msgstr "لا توجد فترات متاحة لهذا التاريخ."
-
-msgid "Cancel Booking"
-msgstr "إلغاء الحجز"
+msgid "Select Meeting Provider"
+msgstr "اختر مزود الاجتماعات"
 
 msgid "Booking Cancelled"
 msgstr "تم إلغاء الحجز"
@@ -388,21 +659,18 @@ msgstr "الإلغاء غير متاح"
 msgid "Cancellation is no longer available as the meeting is too soon."
 msgstr "لم يعد الإلغاء متاحاً لأن موعد الاجتماع قريب جداً."
 
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "            Cancellation is not allowed within %(days)s day(s) of the "
-#| "meeting.\n"
-#| "            "
+#, python-format
 msgid ""
 "\n"
-"                        Cancellation is not allowed within %(days)s day(s) "
-"of the meeting.\n"
+"                        Cancellation is not allowed within %(days)s day(s) of the meeting.\n"
 "                    "
 msgstr ""
 "\n"
-"            لا يُسمح بالإلغاء خلال %(days)s يوم/أيام من موعد الاجتماع.\n"
-"            "
+"                        لا يُسمح بالإلغاء قبل %(days)s يوم/أيام من موعد الاجتماع.\n"
+"                    "
+
+msgid "Back to booking"
+msgstr "العودة إلى الحجز"
 
 msgid "Cancel Booking?"
 msgstr "إلغاء الحجز؟"
@@ -434,6 +702,19 @@ msgstr "نعم، إلغاء الحجز"
 msgid "Booking Confirmed"
 msgstr "تم تأكيد الحجز"
 
+msgid "Hosted by"
+msgstr "بإشراف"
+
+msgid "Request received"
+msgstr "تم استلام الطلب"
+
+msgid ""
+"Your booking is waiting for confirmation. We will email you the meeting "
+"details as soon as it is confirmed."
+msgstr ""
+"حجزك بانتظار التأكيد. سنرسل إليك تفاصيل الاجتماع بالبريد الإلكتروني فور "
+"تأكيده."
+
 msgid "You're booked!"
 msgstr "تم حجزك!"
 
@@ -442,12 +723,6 @@ msgstr "تم إرسال تأكيد إلى بريدك الإلكتروني."
 
 msgid "Your booking has been rescheduled successfully."
 msgstr "تمت إعادة جدولة حجزك بنجاح."
-
-msgid "Meeting"
-msgstr "الاجتماع"
-
-msgid "Date & Time"
-msgstr "التاريخ والوقت"
 
 msgid "Duration"
 msgstr "المدة"
@@ -461,20 +736,32 @@ msgstr "رابط الاجتماع"
 msgid "Join Meeting"
 msgstr "الانضمام إلى الاجتماع"
 
+msgid "Date & Time"
+msgstr "التاريخ والوقت"
+
 msgid "Reschedule"
 msgstr "إعادة الجدولة"
 
-msgid "Hosted by"
-msgstr "بإشراف"
-
 msgid "Online"
 msgstr "عبر الإنترنت"
+
+msgid "Timezone"
+msgstr "المنطقة الزمنية"
+
+msgid "Rescheduling"
+msgstr "إعادة الجدولة"
+
+msgid "Current time"
+msgstr "الوقت الحالي"
 
 msgid "Select Date"
 msgstr "اختر التاريخ"
 
 msgid "Select Time"
 msgstr "اختر الوقت"
+
+msgid "Confirm"
+msgstr "تأكيد"
 
 msgid "Your Details"
 msgstr "بياناتك"
@@ -491,14 +778,14 @@ msgstr "24 ساعة"
 msgid "Pick a date first"
 msgstr "اختر تاريخاً أولاً"
 
+msgid "New Time"
+msgstr "الوقت الجديد"
+
 msgid "Booking Summary"
 msgstr "ملخص الحجز"
 
 msgid "Personal Details"
 msgstr "البيانات الشخصية"
-
-msgid "Full Name"
-msgstr "الاسم الكامل"
 
 msgid "Enter your full name"
 msgstr "أدخل اسمك الكامل"
@@ -506,14 +793,14 @@ msgstr "أدخل اسمك الكامل"
 msgid "Email Address"
 msgstr "عنوان البريد الإلكتروني"
 
-msgid "Select"
-msgstr "اختر"
-
 msgid "Additional Notes"
 msgstr "ملاحظات إضافية"
 
 msgid "Previous"
 msgstr "السابق"
+
+msgid "Confirm Reschedule"
+msgstr "تأكيد إعادة الجدولة"
 
 msgid "Confirm Booking"
 msgstr "تأكيد الحجز"
@@ -521,8 +808,23 @@ msgstr "تأكيد الحجز"
 msgid "No slots available for this day"
 msgstr "لا توجد فترات متاحة لهذا اليوم"
 
+msgid "Host is unavailable on this day"
+msgstr "المضيف غير متاح في هذا اليوم"
+
+msgid "All slots are booked for this day"
+msgstr "جميع الفترات محجوزة لهذا اليوم"
+
+msgid "Host is unavailable at this time"
+msgstr "المضيف غير متاح في هذا الوقت"
+
+msgid "This slot is already booked"
+msgstr "هذه الفترة محجوزة بالفعل"
+
 msgid "Failed to load slots."
 msgstr "فشل تحميل الفترات الزمنية."
+
+msgid "No available slots for this date."
+msgstr "لا توجد فترات متاحة لهذا التاريخ."
 
 msgid "Reschedule Booking"
 msgstr "إعادة جدولة الحجز"
@@ -539,20 +841,8 @@ msgstr "لا يمكن إعادة جدولة هذا الحجز."
 msgid "Status:"
 msgstr "الحالة:"
 
-msgid "Loading..."
-msgstr "جارٍ التحميل..."
-
-msgid "Confirm Reschedule"
-msgstr "تأكيد إعادة الجدولة"
-
-msgid "No slots available."
-msgstr "لا توجد فترات متاحة."
-
 msgid "Availability"
 msgstr "التوفر"
-
-msgid "Close"
-msgstr "إغلاق"
 
 msgid "Business Hours"
 msgstr "ساعات العمل"
@@ -602,9 +892,6 @@ msgstr "كود التضمين"
 msgid "Embed code copied!"
 msgstr "تم نسخ كود التضمين!"
 
-msgid "New Booking Page"
-msgstr "صفحة حجز جديدة"
-
 msgid "Business Hours Required"
 msgstr "ساعات العمل مطلوبة"
 
@@ -616,65 +903,47 @@ msgstr "يرجى تهيئة ساعات العمل لشركتك قبل إنشاء
 msgid "Set up Business Hours"
 msgstr "إعداد ساعات العمل"
 
-msgid "Change Booking Status"
-msgstr "تغيير حالة الحجز"
+msgid "Invalid status."
+msgstr "حالة غير صالحة."
 
-msgid "New Status"
-msgstr "الحالة الجديدة"
+msgid "You are not allowed to change this booking's status."
+msgstr "غير مسموح لك بتغيير حالة هذا الحجز."
 
-msgid "Update"
-msgstr "تحديث"
+msgid "A confirmed booking cannot be set back to Pending. Cancel it instead."
+msgstr ""
+"لا يمكن إعادة الحجز المؤكد إلى حالة قيد الانتظار. قم بإلغائه بدلاً من ذلك."
 
-msgid "Booker"
-msgstr "الحاجز"
+msgid "You are not allowed to confirm or reject this booking."
+msgstr "غير مسموح لك بتأكيد هذا الحجز أو رفضه."
 
-msgid "Email"
-msgstr "البريد الإلكتروني"
+#, python-format
+msgid "%(problem)s Connect it before confirming this booking."
+msgstr "%(problem)s قم بالربط قبل تأكيد هذا الحجز."
 
-msgid "Change Status"
-msgstr "تغيير الحالة"
+msgid "This time is no longer free, so the booking cannot be confirmed."
+msgstr "لم يعد هذا الوقت متاحاً، لذا لا يمكن تأكيد الحجز."
+
+#, python-format
+msgid "Status changed from %(old)s to %(new)s."
+msgstr "تم تغيير الحالة من %(old)s إلى %(new)s."
 
 msgid "Booking Detail"
 msgstr "تفاصيل الحجز"
 
-msgid "Start"
-msgstr "البداية"
+msgid "This booking cannot be assigned."
+msgstr "لا يمكن تعيين هذا الحجز."
 
-msgid "End"
-msgstr "النهاية"
+msgid "A booking cannot be left unassigned. Choose another person."
+msgstr "لا يمكن ترك الحجز بدون تعيين. اختر شخصاً آخر."
 
-msgid "Timezone"
-msgstr "المنطقة الزمنية"
+msgid "That team member is not free at this time."
+msgstr "عضو الفريق هذا غير متاح في هذا الوقت."
 
-msgid "Monday"
-msgstr "الاثنين"
-
-msgid "Tuesday"
-msgstr "الثلاثاء"
-
-msgid "Wednesday"
-msgstr "الأربعاء"
-
-msgid "Thursday"
-msgstr "الخميس"
-
-msgid "Friday"
-msgstr "الجمعة"
-
-msgid "Saturday"
-msgstr "السبت"
-
-msgid "Sunday"
-msgstr "الأحد"
+msgid "Booking assigned."
+msgstr "تم تعيين الحجز."
 
 msgid "Create booking pages so others can schedule time with you."
-msgstr ""
-
-msgid "Duration (min)"
-msgstr "المدة (دقيقة)"
-
-msgid "Active"
-msgstr "نشط"
+msgstr "أنشئ صفحات حجز ليتمكن الآخرون من حجز وقت معك."
 
 msgid "Edit"
 msgstr "تعديل"
@@ -684,6 +953,14 @@ msgstr "تضمين"
 
 msgid "Delete"
 msgstr "حذف"
+
+msgid ""
+"No outgoing mail configuration is set up. Booking confirmation, reminder, "
+"and cancellation emails will not be delivered until a mail server is "
+"configured."
+msgstr ""
+"لم يتم إعداد إعدادات بريد صادر. لن يتم تسليم رسائل تأكيد الحجز والتذكير "
+"والإلغاء إلى أن يتم إعداد خادم بريد."
 
 msgid "Your name is required."
 msgstr "الاسم مطلوب."
@@ -702,6 +979,13 @@ msgstr "التاريخ أو الوقت غير صالح."
 
 msgid "That slot is no longer available. Please choose another."
 msgstr "هذه الفترة الزمنية لم تعد متاحة. يرجى اختيار فترة أخرى."
+
+msgid ""
+"This email already has the maximum number of upcoming bookings for this "
+"page. Cancel one to book another."
+msgstr ""
+"لدى هذا البريد الإلكتروني بالفعل الحد الأقصى من الحجوزات القادمة لهذه "
+"الصفحة. ألغِ أحدها لإجراء حجز آخر."
 
 msgid "Please select a date and time."
 msgstr "يرجى اختيار تاريخ ووقت."

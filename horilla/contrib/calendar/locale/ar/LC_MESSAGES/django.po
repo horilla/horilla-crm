@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,21 +14,113 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Module for managing calendar events and schedules."
 msgstr "وحدة لإدارة أحداث التقويم والجداول."
 
 msgid ""
+"The calendar shows dates and times in the user's own format. Anyone can mark"
+" themselves unavailable, and the Team members picker opens for anyone who "
+"can view activities. The browser no longer restores the integration switches"
+" to an old state."
+msgstr ""
+"يعرض التقويم التواريخ والأوقات بتنسيق المستخدم نفسه. يمكن لأي شخص تعيين نفسه"
+" كغير متاح، وتُفتح أداة اختيار أعضاء الفريق لأي شخص يمكنه عرض الأنشطة. لم "
+"يعد المتصفح يعيد مفاتيح التكامل إلى حالة قديمة."
+
+msgid ""
+"A product tour walks through the calendar. The side panel keeps a fixed "
+"width and the grid uses the remaining space."
+msgstr ""
+"جولة تعريفية في المنتج تشرح التقويم. تحتفظ اللوحة الجانبية بعرض ثابت وتستخدم"
+" الشبكة المساحة المتبقية."
+
+msgid ""
+"Allow an unavailability that ends earlier today. An earlier day is still "
+"refused."
+msgstr ""
+"السماح بعدم توفر ينتهي في وقت أبكر اليوم. لا يزال اليوم السابق مرفوضًا."
+
+msgid ""
+"Google integration settings ask for an active company and send the access "
+"modals back. The calendar side panel uses the width of its column."
+msgstr ""
+"تطلب إعدادات تكامل Google شركة نشطة وتعيد نوافذ الوصول. تستخدم اللوحة "
+"الجانبية للتقويم عرض عمودها."
+
+msgid ""
+"Choose who can use Google Calendar: all users, specific roles or specific "
+"users."
+msgstr ""
+"اختر من يمكنه استخدام تقويم جوجل: جميع المستخدمين أو أدوار محددة أو مستخدمون"
+" محددون."
+
+msgid ""
+"Rebuild the calendar grid after a reload swap. Warn when Google Calendar "
+"sync is toggled to the state it is already in. Keep long event-popup text "
+"inside the card and hide the reload buttons."
+msgstr ""
+"إعادة بناء شبكة التقويم بعد استبدال إعادة التحميل. تنبيه عند تبديل مزامنة "
+"تقويم جوجل إلى الحالة نفسها الموجودة بالفعل. إبقاء نص النافذة المنبثقة "
+"الطويل للحدث داخل البطاقة وإخفاء أزرار إعادة التحميل."
+
+msgid ""
+"Show multi-day events in the all-day row and block past unavailability. "
+"Activity assignees modal with user pills and search (hidden on short lists)."
+" Keep the detail URL and menu section on refresh; require change permission "
+"to mark complete and view permission to open assignees."
+msgstr ""
+"عرض الأحداث متعددة الأيام في صف اليوم الكامل ومنع عدم التوفر في الماضي. "
+"نافذة مُسنَد إليهم النشاط مع شارات المستخدمين والبحث (مخفية في القوائم "
+"القصيرة). الاحتفاظ بعنوان التفاصيل وقسم القائمة عند التحديث؛ يتطلب وضع علامة"
+" الإكمال صلاحية التعديل ويتطلب فتح المُسنَد إليهم صلاحية العرض."
+
+msgid ""
+"Team calendar: members filter (user picker), status filter, unavailability "
+"for filtered members, applied members first; rebuild custom calendars around"
+" module activities with event text colors; fix duplicate custom/standard "
+"events and all-day date spanning/creation; action-button layout."
+msgstr ""
+"تقويم الفريق: مرشح الأعضاء (أداة اختيار المستخدم) ومرشح الحالة وعدم التوفر "
+"للأعضاء المُصفّين مع عرض الأعضاء المطبّقين أولًا؛ إعادة بناء التقويمات "
+"المخصصة حول أنشطة الوحدات مع ألوان نص الأحداث؛ إصلاح تكرار الأحداث "
+"المخصصة/القياسية وامتداد وإنشاء تواريخ اليوم الكامل؛ تخطيط أزرار الإجراءات."
+
+msgid ""
+"Color by Type/Status sidebar toggle; Open Related Record on activity events;"
+" show Google credentials validation errors; harden OAuth callback state; "
+"skip Google push enqueue under manage.py test."
+msgstr ""
+"تبديل الشريط الجانبي للتلوين حسب النوع/الحالة؛ فتح السجل ذي الصلة من أحداث "
+"الأنشطة؛ عرض أخطاء التحقق من بيانات اعتماد Google؛ تقوية حالة معاودة اتصال "
+"OAuth؛ تخطي إدراج دفع Google في قائمة الانتظار أثناء manage.py test."
+
+msgid ""
+"Reduce preference and assignee queries. Cache Google Calendar integration "
+"settings per company. Refresh the sub-sidebar when switching main sections."
+msgstr ""
+"تقليل استعلامات التفضيلات والمُسنَد إليهم. تخزين إعدادات تكامل تقويم جوجل "
+"مؤقتًا لكل شركة. تحديث الشريط الجانبي الفرعي عند التبديل بين الأقسام "
+"الرئيسية."
+
+msgid "Close cross-tenant and privilege-escalation gaps in the Calendar API."
+msgstr ""
+"سدّ ثغرات تجاوز حدود المستأجرين وتصعيد الصلاحيات في واجهة برمجة التقويم."
+
+msgid ""
 "Harden Google Calendar sync (service, sync, and views) and surface meeting "
 "links more reliably when events are created or updated."
 msgstr ""
+"تقوية مزامنة تقويم جوجل (الخدمة والمزامنة والعروض) وإظهار روابط الاجتماعات "
+"بشكل أكثر موثوقية عند إنشاء الأحداث أو تحديثها."
 
 msgid ""
 "Google Calendar sync uses max() to ensure end datetime is never before "
 "start. Standardized exception chaining in calendar forms."
 msgstr ""
+"تستخدم مزامنة تقويم جوجل الدالة max() لضمان ألا يسبق تاريخ النهاية وقته "
+"تاريخ البدء. توحيد تسلسل الاستثناءات في نماذج التقويم."
 
 msgid ""
 "Resolve Google Calendar integration settings from the user's company with "
@@ -36,11 +128,15 @@ msgid ""
 "missing config and UNIQUE constraint errors when admins switch company "
 "context. Scope disconnect to active company when admin disables integration."
 msgstr ""
+"حل إعدادات تكامل تقويم جوجل من شركة المستخدم باستخدام all_objects. استخدام "
+"all_objects في عمليات البحث عن GoogleCalendarConfig لمنع فقدان الإعدادات "
+"وأخطاء قيد UNIQUE عندما يبدّل المسؤولون سياق الشركة. حصر قطع الاتصال بالشركة"
+" النشطة عندما يعطّل المسؤول التكامل."
 
 msgid ""
 "Restored CSRF protection on SaveCalendarPreferencesView (removed "
-"@csrf_exempt). Migrated signal and timezone imports to the horilla shims and "
-"standardized first-party import groups; behavior unchanged."
+"@csrf_exempt). Migrated signal and timezone imports to the horilla shims and"
+" standardized first-party import groups; behavior unchanged."
 msgstr ""
 "تم استعادة حماية CSRF في SaveCalendarPreferencesView. تم ترحيل استيرادات "
 "الإشارات والمنطقة الزمنية إلى shims الخاصة بـ horilla؛ السلوك دون تغيير."
@@ -57,7 +153,7 @@ msgid ""
 "Google Calendar integration settings now pass the full request on POST so "
 "get_or_create uses the active company consistently with GET."
 msgstr ""
-"تمرر إعدادات تكامل Google Calendar الآن الطلب الكامل عند POST بحيث تستخدم "
+"تمرر إعدادات تكامل تقويم جوجل الآن الطلب الكامل عند POST بحيث تستخدم "
 "get_or_create الشركة النشطة باتساق مع GET."
 
 msgid ""
@@ -66,45 +162,52 @@ msgid ""
 "updated from the legacy calendar app naming."
 msgstr ""
 "الإصدار 1.10: يُشحن التقويم ضمن contrib بتسمية تطبيق calendar. تم تحديث "
-"مزامنة Google Calendar وإعدادات webhook ومساحات الأسماء والقوالب والتكاملات."
+"مزامنة تقويم جوجل وإعدادات webhook ومساحات الأسماء والقوالب والتكاملات."
 
 msgid ""
 "Introduced Google Calendar integration with sync capabilities, service "
 "configuration, and settings management for seamless external calendar "
 "connectivity."
 msgstr ""
-"إدخال تكامل Google Calendar مع إمكانات المزامنة وتكوين الخدمة وإدارة "
-"الإعدادات لاتصال سلس بالتقويم الخارجي."
+"إدخال تكامل تقويم جوجل مع إمكانات المزامنة وتكوين الخدمة وإدارة الإعدادات "
+"لاتصال سلس بالتقويم الخارجي."
 
 msgid ""
-"Compatibility updates and minor internal improvements to align with platform "
-"architecture and generics framework updates."
+"Compatibility updates and minor internal improvements to align with platform"
+" architecture and generics framework updates."
 msgstr ""
 "تحديثات التوافق والتحسينات الداخلية الطفيفة للتوافق مع بنية المنصة وتحديثات "
 "إطار generics."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
-#| "utilities with horilla.utils.decorators, horilla.utils.translation, and "
-#| "horilla.shortcuts where applicable."
 msgid ""
 "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
 "utilitieswith horilla.utils.decorators, horilla.utils.translation, and "
 "horilla.shortcuts where applicable."
 msgstr ""
-"تم الترحيل من Django AppConfig إلى Horilla AppLauncher واستبدال أدوات Django "
-"بـ horilla.utils.decorators وhorilla.utils.translation وhorilla.shortcuts "
-"حيثما ينطبق."
+"تم الانتقال من Django AppConfig إلى Horilla AppLauncher واستبدال أدوات "
+"Django المساعدة بـ horilla.utils.decorators وhorilla.utils.translation "
+"وhorilla.shortcuts حيثما أمكن."
 
 msgid "Calendar"
 msgstr "التقويم"
 
+msgid "Select Activity Types"
+msgstr "اختر أنواع الأنشطة"
+
 msgid "Please select a module."
 msgstr "يرجى اختيار وحدة."
 
-msgid "End date field must differ from start date field."
-msgstr "يجب أن يختلف حقل تاريخ الانتهاء عن حقل تاريخ البدء."
+msgid "Select a valid activity type."
+msgstr "اختر نوع نشاط صالحًا."
+
+msgid "From cannot be in the past."
+msgstr "لا يمكن أن يكون \"من\" في الماضي."
+
+msgid "To cannot be in the past."
+msgstr "لا يمكن أن يكون \"إلى\" في الماضي."
+
+msgid "To cannot be earlier than From."
+msgstr "لا يمكن أن يكون \"إلى\" قبل \"من\"."
 
 msgid "Google OAuth JSON file"
 msgstr "ملف Google OAuth JSON"
@@ -112,14 +215,17 @@ msgstr "ملف Google OAuth JSON"
 msgid ""
 "Upload the client_secret_*.json file downloaded from Google Cloud Console."
 msgstr ""
+"ارفع الملف client_secret_*.json الذي تم تنزيله من Google Cloud Console."
 
 msgid "Redirect URI"
 msgstr "عنوان URI لإعادة التوجيه"
 
 msgid ""
-"Must match exactly what you registered in Google Cloud Console. E.g. https://"
-"yourdomain.com/calendar/google-calendar/callback/"
+"Must match exactly what you registered in Google Cloud Console. E.g. "
+"https://yourdomain.com/calendar/google-calendar/callback/"
 msgstr ""
+"يجب أن يطابق تمامًا ما سجلته في Google Cloud Console. مثال: "
+"https://yourdomain.com/calendar/google-calendar/callback/"
 
 msgid "Invalid JSON file."
 msgstr "ملف JSON غير صالح."
@@ -128,12 +234,30 @@ msgid ""
 "Not a valid Google OAuth2 credentials file. Expected a JSON with a 'web' or "
 "'installed' key."
 msgstr ""
+"ملف بيانات اعتماد Google OAuth2 غير صالح. المتوقع ملف JSON يحتوي على المفتاح"
+" 'web' أو 'installed'."
+
+msgid "Roles"
+msgstr "الأدوار"
+
+msgid "Select Roles"
+msgstr "اختر الأدوار"
+
+msgid "Users"
+msgstr "المستخدمون"
+
+msgid "Select Users"
+msgstr "اختر المستخدمين"
+
+msgid "You do not have access to Google Calendar integration."
+msgstr "ليس لديك حق الوصول إلى تكامل تقويم جوجل."
 
 msgid "Google Calendar integration is not enabled."
-msgstr "تكامل Google Calendar غير مفعّل."
+msgstr "تكامل تقويم جوجل غير مفعّل."
 
-msgid "Google Calendar integration has not been enabled by your administrator."
-msgstr "لم يقم مسؤولك بتفعيل تكامل Google Calendar."
+msgid ""
+"Google Calendar integration has not been enabled by your administrator."
+msgstr "لم يقم مسؤولك بتفعيل تكامل تقويم جوجل."
 
 msgid "Google credentials saved. Click 'Connect Google Account' to authorize."
 msgstr "تم حفظ بيانات اعتماد Google. انقر على 'ربط حساب Google' للتفويض."
@@ -148,54 +272,84 @@ msgstr "تم رفض تفويض Google: %(error)s"
 msgid "Invalid OAuth2 callback parameters."
 msgstr "معاملات رد الاتصال OAuth2 غير صالحة."
 
-msgid "OAuth state mismatch. Please try again."
-msgstr "عدم تطابق حالة OAuth. يرجى المحاولة مرة أخرى."
+msgid "OAuth state mismatch or invalid OAuth state. Please try again."
+msgstr "عدم تطابق حالة OAuth أو حالة OAuth غير صالحة. يرجى المحاولة مرة أخرى."
 
 msgid "Failed to connect Google Calendar. Please try again."
-msgstr "فشل الاتصال بـ Google Calendar. يرجى المحاولة مرة أخرى."
+msgstr "فشل الاتصال بـ تقويم جوجل. يرجى المحاولة مرة أخرى."
 
 #, python-format
 msgid "Google Calendar connected as %(email)s."
-msgstr "تم توصيل Google Calendar كـ %(email)s."
+msgstr "تم توصيل تقويم جوجل كـ %(email)s."
 
 msgid "Sync direction saved."
 msgstr "تم حفظ اتجاه المزامنة."
 
 msgid "Google Calendar is already disconnected."
-msgstr "Google Calendar منفصل بالفعل."
+msgstr "تقويم جوجل منفصل بالفعل."
 
 msgid "Google Calendar disconnected."
-msgstr "تم فصل Google Calendar."
+msgstr "تم فصل تقويم جوجل."
 
 msgid "Google Calendar is not connected."
-msgstr "Google Calendar غير متصل."
+msgstr "تقويم جوجل غير متصل."
 
 msgid ""
 "Webhook registered. Google Calendar will now push changes automatically."
-msgstr ""
+msgstr "تم تسجيل Webhook. سيدفع تقويم جوجل التغييرات تلقائيًا الآن."
 
 #, python-format
 msgid ""
 "Webhook registration failed: the URL %(url)s is not HTTPS. Access the app "
 "via an HTTPS URL (e.g. your dev tunnel) and try again."
 msgstr ""
+"فشل تسجيل Webhook: العنوان %(url)s ليس HTTPS. افتح التطبيق عبر عنوان HTTPS "
+"(مثل نفق التطوير) وحاول مرة أخرى."
 
 #, python-format
 msgid "Failed to register webhook: %(error)s"
 msgstr "فشل تسجيل webhook: %(error)s"
 
+msgid "Google Calendar integration is disabled. Enable it to change access."
+msgstr "تكامل تقويم جوجل معطّل. فعّله لتغيير الوصول."
+
 msgid "No active company found. Cannot save settings."
 msgstr "لم يتم العثور على شركة نشطة. لا يمكن حفظ الإعدادات."
 
-msgid "Google Calendar integration has been enabled for users."
-msgstr "تم تفعيل تكامل Google Calendar للمستخدمين."
+msgid "Access set to All Users."
+msgstr "تم تعيين الوصول لجميع المستخدمين."
 
-#, fuzzy
-#| msgid "Google Calendar integration has been enabled for users."
+msgid "Google Calendar integration is already enabled."
+msgstr "تكامل تقويم جوجل مفعّل بالفعل."
+
+msgid "Google Calendar integration is already disabled."
+msgstr "تكامل تقويم جوجل معطّل بالفعل."
+
+msgid "Google Calendar integration has been enabled for users."
+msgstr "تم تفعيل تكامل تقويم جوجل للمستخدمين."
+
 msgid ""
 "Google Calendar integration has been disabled. All user connections have "
 "been removed."
-msgstr "تم تفعيل تكامل Google Calendar للمستخدمين."
+msgstr "تم تعطيل تكامل تقويم جوجل. تمت إزالة جميع اتصالات المستخدمين."
+
+msgid "No Matching Results"
+msgstr "لا توجد نتائج مطابقة"
+
+msgid "Nothing Selected Yet"
+msgstr "لم يتم تحديد أي شيء بعد"
+
+msgid "Users With Access"
+msgstr "المستخدمون الذين لديهم حق الوصول"
+
+msgid "Roles With Access"
+msgstr "الأدوار التي لديها حق الوصول"
+
+msgid "Allowed roles updated."
+msgstr "تم تحديث الأدوار المسموح بها."
+
+msgid "Allowed users updated."
+msgstr "تم تحديث المستخدمين المسموح لهم."
 
 msgid "Google Calendar Sync"
 msgstr "مزامنة تقويم جوجل"
@@ -204,7 +358,7 @@ msgid "Schedule"
 msgstr "الجدول"
 
 msgid "Google Calendar"
-msgstr "Google Calendar"
+msgstr "تقويم جوجل"
 
 msgid "Task"
 msgstr "مهمة"
@@ -217,6 +371,12 @@ msgstr "اجتماع"
 
 msgid "Un Availability"
 msgstr "عدم التوفر"
+
+msgid "Completed"
+msgstr "مكتملة"
+
+msgid "Not completed"
+msgstr "غير مكتمل"
 
 msgid "User"
 msgstr "المستخدم"
@@ -252,7 +412,7 @@ msgid "User Unavailabilities"
 msgstr "حالات عدم توفر المستخدم"
 
 msgid "Google Calendar Event ID"
-msgstr "معرّف حدث Google Calendar"
+msgstr "معرّف حدث تقويم جوجل"
 
 msgid "Calendar Name"
 msgstr "اسم التقويم"
@@ -260,14 +420,8 @@ msgstr "اسم التقويم"
 msgid "Module"
 msgstr "الوحدة"
 
-msgid "Start Date Field"
-msgstr "حقل تاريخ البدء"
-
-msgid "End Date Field"
-msgstr "حقل تاريخ الانتهاء"
-
-msgid "Display Name Field"
-msgstr "حقل اسم العرض"
+msgid "Activity Types"
+msgstr "أنواع الأنشطة"
 
 msgid "Custom Calendar"
 msgstr "تقويم مخصص"
@@ -294,11 +448,22 @@ msgid "Custom Calendar Conditions"
 msgstr "شروط التقويم المخصص"
 
 msgid "Enable Google Calendar Integration"
-msgstr "تفعيل تكامل Google Calendar"
+msgstr "تفعيل تكامل تقويم جوجل"
 
 msgid "When enabled, users in this company can connect their Google Calendar."
-msgstr ""
-"عند التفعيل، يمكن للمستخدمين في هذه الشركة ربط Google Calendar الخاص بهم."
+msgstr "عند التفعيل، يمكن للمستخدمين في هذه الشركة ربط تقويم جوجل الخاص بهم."
+
+msgid "Access Type"
+msgstr "نوع الوصول"
+
+msgid "Who can connect Google Calendar."
+msgstr "من يمكنه ربط تقويم جوجل."
+
+msgid "Allowed Roles"
+msgstr "الأدوار المسموح لها"
+
+msgid "Allowed Users"
+msgstr "المستخدمون المسموح لهم"
 
 msgid "Google Integration Setting"
 msgstr "إعداد تكامل Google"
@@ -325,10 +490,10 @@ msgid "OAuth State"
 msgstr "حالة OAuth"
 
 msgid "One-way: App → Google Calendar"
-msgstr "اتجاه واحد: التطبيق ← Google Calendar"
+msgstr "اتجاه واحد: التطبيق ← تقويم جوجل"
 
 msgid "Two-way: App ↔ Google Calendar"
-msgstr "اتجاهان: التطبيق ↔ Google Calendar"
+msgstr "اتجاهان: التطبيق ↔ تقويم جوجل"
 
 msgid "Sync Direction"
 msgstr "اتجاه المزامنة"
@@ -352,16 +517,13 @@ msgid "Watch Channel Token"
 msgstr "رمز قناة المراقبة"
 
 msgid "Google Calendar Configuration"
-msgstr "تكوين Google Calendar"
+msgstr "تكوين تقويم جوجل"
 
 msgid "Google Calendar Configurations"
-msgstr "تكوينات Google Calendar"
+msgstr "تكوينات تقويم جوجل"
 
-msgid "Mark Unavailable"
-msgstr "وضع علامة غير متاح"
-
-msgid "New Activity"
-msgstr "نشاط جديد"
+msgid "Search"
+msgstr "بحث"
 
 msgid "Today"
 msgstr "اليوم"
@@ -378,41 +540,41 @@ msgstr "شهر"
 msgid "Year"
 msgstr "سنة"
 
-msgid "Failed to load edit form"
-msgstr "فشل تحميل نموذج التعديل"
+msgid "Mark Unavailable"
+msgstr "وضع علامة غير متاح"
 
-msgid "Start Date"
-msgstr "تاريخ البدء"
+msgid "New Activity"
+msgstr "نشاط جديد"
 
-msgid "End Date"
-msgstr "تاريخ الانتهاء"
+msgid "Show"
+msgstr "عرض"
 
-msgid "Edit"
-msgstr "تعديل"
+msgid "Mine"
+msgstr "الخاص بي"
 
-msgid "Delete"
-msgstr "حذف"
+msgid "Team"
+msgstr "الفريق"
 
-msgid "Info"
-msgstr "معلومات"
+msgid "Team members"
+msgstr "أعضاء الفريق"
 
-msgid "Due Date"
-msgstr "تاريخ الاستحقاق"
+msgid "Clear filter"
+msgstr "مسح المرشح"
 
-msgid "Subject"
-msgstr "الموضوع"
+msgid "All members"
+msgstr "جميع الأعضاء"
 
-msgid "Assigned to"
-msgstr "مُسند إلى"
+msgid "selected"
+msgstr "محدد"
+
+msgid "Color by"
+msgstr "التلوين حسب"
+
+msgid "Type"
+msgstr "النوع"
 
 msgid "Status"
 msgstr "الحالة"
-
-msgid "Mark as Complete"
-msgstr "وضع علامة مكتمل"
-
-msgid "Mark as Unavailable"
-msgstr "وضع علامة غير متاح"
 
 msgid "My Calendars"
 msgstr "تقاويمي"
@@ -426,11 +588,56 @@ msgstr "قائمة منسدلة"
 msgid "Display This Only"
 msgstr "عرض هذا فقط"
 
-msgid "Update"
-msgstr "تحديث"
+msgid "Text Color"
+msgstr "لون النص"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Failed to load edit form"
+msgstr "فشل تحميل نموذج التعديل"
+
+msgid "All Day"
+msgstr "اليوم كاملًا"
+
+msgid "Start Date"
+msgstr "تاريخ البدء"
+
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "Assigned to"
+msgstr "مُسند إلى"
+
+msgid "View all assignees"
+msgstr "عرض جميع المُسنَد إليهم"
+
+msgid "users"
+msgstr "المستخدمون"
+
+msgid "Mark as Complete"
+msgstr "وضع علامة مكتمل"
+
+msgid "Info"
+msgstr "معلومات"
+
+msgid "Open Related Record"
+msgstr "فتح السجل ذي الصلة"
+
+msgid "Mark as Unavailable"
+msgstr "وضع علامة غير متاح"
 
 msgid "Connect your Google account to sync your calendar and meetings."
-msgstr ""
+msgstr "اربط حساب Google الخاص بك لمزامنة التقويم والاجتماعات."
 
 msgid "OAuth Credentials"
 msgstr "بيانات اعتماد OAuth"
@@ -456,20 +663,17 @@ msgstr "وتسجيل الدخول."
 msgid "Create or select a project"
 msgstr "إنشاء مشروع أو اختياره"
 
-msgid ""
-"Click the project dropdown at the top → \"New Project\" (or choose an "
-"existing one)."
-msgstr ""
+msgid "Click the project dropdown at the top → \\"
+msgstr "انقر على القائمة المنسدلة للمشروع في الأعلى ← \\"
 
 msgid "Enable the required APIs"
 msgstr "تفعيل واجهات API المطلوبة"
 
-msgid ""
-"Navigate to \"APIs &amp; Services\" → \"Library\". Search for and enable:"
-msgstr ""
+msgid "Navigate to \\"
+msgstr "انتقل إلى \\"
 
 msgid "Google Calendar API"
-msgstr "واجهة Google Calendar API"
+msgstr "واجهة تقويم جوجل API"
 
 msgid "Tasks API"
 msgstr "واجهة Tasks API"
@@ -477,20 +681,11 @@ msgstr "واجهة Tasks API"
 msgid "Configure the OAuth consent screen"
 msgstr "تكوين شاشة موافقة OAuth"
 
-msgid ""
-"Go to \"APIs &amp; Services\" → \"OAuth consent screen\". Choose "
-"\"External\" (or \"Internal\" for Google Workspace), fill in App name, "
-"support email, and developer contact. Save."
-msgstr ""
+msgid "Go to \\"
+msgstr "اذهب إلى \\"
 
 msgid "Create OAuth 2.0 credentials"
 msgstr "إنشاء بيانات اعتماد OAuth 2.0"
-
-msgid ""
-"Go to \"APIs &amp; Services\" → \"Credentials\" → \"+ Create Credentials\" → "
-"\"OAuth client ID\". Select Application type: Web application. Under "
-"\"Authorized redirect URIs\", click \"+ Add URI\" and paste the URI below."
-msgstr ""
 
 msgid "Copy this exact redirect URI:"
 msgstr "انسخ عنوان URI لإعادة التوجيه هذا بالضبط:"
@@ -498,17 +693,12 @@ msgstr "انسخ عنوان URI لإعادة التوجيه هذا بالضبط:
 msgid "Download and upload credentials"
 msgstr "تنزيل بيانات الاعتماد ورفعها"
 
-#, fuzzy
-#| msgid ""
-#| "After creating the OAuth client, click the download icon (↓) to get the\n"
-#| "file. Upload that file using the field above."
-msgid "After creating the OAuth client, click the download icon (↓) to get the"
-msgstr ""
-"بعد إنشاء عميل OAuth، انقر على أيقونة التنزيل (↓) للحصول على الملف.\n"
-"ارفع هذا الملف باستخدام الحقل أعلاه."
+msgid ""
+"After creating the OAuth client, click the download icon (↓) to get the"
+msgstr "بعد إنشاء عميل OAuth، انقر على أيقونة التنزيل (↓) للحصول على ملف"
 
 msgid "file. Upload that file using the field above."
-msgstr ""
+msgstr "ارفع ذلك الملف باستخدام الحقل أعلاه."
 
 msgid "Save Credentials"
 msgstr "حفظ بيانات الاعتماد"
@@ -573,77 +763,266 @@ msgstr "تغيير بيانات الاعتماد"
 #, python-format
 msgid ""
 "Switch to one-way sync?\n"
-"                                        Changes in Google Calendar will no "
-"longer sync to\n"
+"                                        Changes in Google Calendar will no longer sync to\n"
 "                                        %(title)s."
 msgstr ""
+"التبديل إلى المزامنة في اتجاه واحد؟\n"
+"                                        لن تتم مزامنة التغييرات في تقويم جوجل مع\n"
+"                                        %(title)s بعد الآن."
 
 #, python-format
 msgid ""
 "Switch to two-way sync?\n"
-"                                        Changes in Google Calendar will sync "
-"to %(title)s."
+"                                        Changes in Google Calendar will sync to %(title)s."
 msgstr ""
+"التبديل إلى المزامنة في اتجاهين؟\n"
+"                                        ستتم مزامنة التغييرات في تقويم جوجل مع %(title)s."
 
 #, python-format
 msgid ""
 "One-way: %(title)s →\n"
 "                                                    Google"
 msgstr ""
+"اتجاه واحد: %(title)s ←\n"
+"                                                    Google"
 
 #, python-format
 msgid ""
 "Two-way: %(title)s ↔\n"
 "                                                    Google"
 msgstr ""
+"اتجاهان: %(title)s ↔\n"
+"                                                    Google"
 
 #, python-format
 msgid ""
 "%(title)s activities are pushed\n"
-"                                                    to Google Calendar. "
-"Changes made in Google are\n"
+"                                                    to Google Calendar. Changes made in Google are\n"
 "                                                    ignored."
 msgstr ""
+"يتم دفع أنشطة %(title)s\n"
+"                                                    إلى تقويم جوجل. يتم تجاهل\n"
+"                                                    التغييرات التي تتم في Google."
 
 #, python-format
 msgid ""
 "Changes sync in both directions\n"
-"                                                    between %(title)s and "
-"Google Calendar."
+"                                                    between %(title)s and Google Calendar."
 msgstr ""
+"تتم مزامنة التغييرات في الاتجاهين\n"
+"                                                    بين %(title)s وتقويم جوجل."
 
 msgid "Google Integration"
-msgstr "تكامل Google"
+msgstr "تكامل جوجل"
 
 msgid "Sync your calendar and meetings with your Google account."
-msgstr ""
+msgstr "زامن تقويمك واجتماعاتك مع حساب Google الخاص بك."
 
 msgid ""
-"Enable Google Calendar integration to allow users in your company to connect "
-"their Google account and sync calendar events."
+"Enable Google Calendar integration to allow users in your company to connect"
+" their Google account and sync calendar events."
 msgstr ""
-"تفعيل تكامل Google Calendar للسماح للمستخدمين في شركتك بربط حساباتهم على "
-"Google ومزامنة أحداث التقويم."
+"تفعيل تكامل تقويم جوجل للسماح للمستخدمين في شركتك بربط حساباتهم على Google "
+"ومزامنة أحداث التقويم."
 
 msgid "Enable Google Calendar"
-msgstr "تفعيل Google Calendar"
+msgstr "تفعيل تقويم جوجل"
 
 msgid "Disable Google Calendar integration?"
-msgstr "هل تريد تعطيل تكامل Google Calendar؟"
+msgstr "هل تريد تعطيل تكامل تقويم جوجل؟"
 
 msgid ""
 "All user connections and credentials under this company will be permanently "
 "removed."
 msgstr ""
+"ستتم إزالة جميع اتصالات المستخدمين وبيانات الاعتماد ضمن هذه الشركة نهائيًا."
 
 msgid "Enable Google Calendar integration?"
-msgstr "هل تريد تفعيل تكامل Google Calendar؟"
+msgstr "هل تريد تفعيل تكامل تقويم جوجل؟"
 
 msgid "Integration enabled — users can now connect Google Calendar"
-msgstr "تم تفعيل التكامل — يمكن للمستخدمين الآن ربط Google Calendar"
+msgstr "تم تفعيل التكامل — يمكن للمستخدمين الآن ربط تقويم جوجل"
 
 msgid "Integration disabled — users cannot connect Google Calendar"
-msgstr "تم تعطيل التكامل — لا يمكن للمستخدمين ربط Google Calendar"
+msgstr "تم تعطيل التكامل — لا يمكن للمستخدمين ربط تقويم جوجل"
+
+msgid "Access Control"
+msgstr "التحكم في الوصول"
+
+msgid "Choose who can connect Google Calendar."
+msgstr "اختر من يمكنه ربط تقويم جوجل."
+
+msgid "Set access to All Users?"
+msgstr "تعيين الوصول لجميع المستخدمين؟"
+
+msgid "Every user in the company will be able to connect Google Calendar."
+msgstr "سيتمكن كل مستخدم في الشركة من ربط تقويم جوجل."
+
+msgid "All Users"
+msgstr "جميع المستخدمين"
+
+msgid "Every user in the company can connect Google Calendar."
+msgstr "يمكن لكل مستخدم في الشركة ربط تقويم جوجل."
+
+msgid "Click To Activate"
+msgstr "انقر للتفعيل"
+
+msgid "Select Specific Roles?"
+msgstr "تحديد أدوار معينة؟"
+
+msgid ""
+"Only users with selected roles will be able to connect Google Calendar."
+msgstr "سيتمكن المستخدمون ذوو الأدوار المحددة فقط من ربط تقويم جوجل."
+
+msgid "Specific Roles"
+msgstr "أدوار محددة"
+
+msgid "Only users with selected roles can connect Google Calendar."
+msgstr "يمكن للمستخدمين ذوي الأدوار المحددة فقط ربط تقويم جوجل."
+
+msgid "· Click To Add Or Remove Roles"
+msgstr "· انقر لإضافة الأدوار أو إزالتها"
+
+msgid "Role(s)"
+msgstr "الدور/الأدوار"
+
+msgid "Click To Select"
+msgstr "انقر للاختيار"
+
+msgid "Select Specific Users?"
+msgstr "تحديد مستخدمين معينين؟"
+
+msgid "Only selected users will be able to connect Google Calendar."
+msgstr "سيتمكن المستخدمون المحددون فقط من ربط تقويم جوجل."
+
+msgid "Specific Users"
+msgstr "مستخدمون محددون"
+
+msgid "Only selected individual users can connect Google Calendar."
+msgstr "يمكن للمستخدمين الأفراد المحددين فقط ربط تقويم جوجل."
+
+msgid "· Click To Add Or Remove Users"
+msgstr "· انقر لإضافة المستخدمين أو إزالتهم"
+
+msgid "User(s)"
+msgstr "المستخدم/المستخدمون"
+
+msgid "Using the Calendar"
+msgstr "استخدام التقويم"
+
+msgid ""
+"See your tasks, meetings and time off, add to them and choose what shows."
+msgstr "شاهد مهامك واجتماعاتك وإجازاتك، وأضف إليها واختر ما يظهر."
+
+msgid "Your tasks, meetings, events and time off in one place."
+msgstr "مهامك واجتماعاتك وأحداثك وإجازاتك في مكان واحد."
+
+msgid "This Period"
+msgstr "هذه الفترة"
+
+msgid "The month, week or day you are looking at."
+msgstr "الشهر أو الأسبوع أو اليوم الذي تطّلع عليه."
+
+msgid "Move Around"
+msgstr "التنقل"
+
+msgid "Go to the previous or next period. Today brings you back to now."
+msgstr "انتقل إلى الفترة السابقة أو التالية. يعيدك زر اليوم إلى الوقت الحالي."
+
+msgid "Day, Week, Month, Year"
+msgstr "يوم، أسبوع، شهر، سنة"
+
+msgid "Choose how much time you see at once."
+msgstr "اختر مقدار الوقت الذي تراه دفعة واحدة."
+
+msgid "Click Any Day"
+msgstr "انقر على أي يوم"
+
+msgid ""
+"Click any day, or any time slot in the day and week views, to open this "
+"small menu."
+msgstr ""
+"انقر على أي يوم، أو أي فترة زمنية في عرضي اليوم والأسبوع، لفتح هذه القائمة "
+"الصغيرة."
+
+msgid "Add a task, call, meeting or event on that day."
+msgstr "أضف مهمة أو مكالمة أو اجتماعًا أو حدثًا في ذلك اليوم."
+
+msgid "Block out the time when you are not available."
+msgstr "احجز الوقت الذي لا تكون فيه متاحًا."
+
+msgid "An Event"
+msgstr "حدث"
+
+msgid "Click an event to see its details."
+msgstr "انقر على حدث لرؤية تفاصيله."
+
+msgid "Event Details"
+msgstr "تفاصيل الحدث"
+
+msgid ""
+"See the details and act on them: mark a task as complete, edit it, delete it"
+" or open its record."
+msgstr ""
+"اطّلع على التفاصيل وتصرّف بناءً عليها: ضع علامة اكتمال على مهمة أو عدّلها أو"
+" احذفها أو افتح سجلها."
+
+msgid "Mine shows your own events. Team adds the events of your team."
+msgstr "يعرض \"الخاص بي\" أحداثك أنت. ويضيف \"الفريق\" أحداث فريقك."
+
+msgid "Team Members"
+msgstr "أعضاء الفريق"
+
+msgid ""
+"In Team view, choose whose events to show. All members shows everyone in "
+"your team."
+msgstr ""
+"في عرض الفريق، اختر الأشخاص الذين تُعرض أحداثهم. يعرض \"جميع الأعضاء\" كل من"
+" في فريقك."
+
+msgid "Choose Members"
+msgstr "اختيار الأعضاء"
+
+msgid ""
+"Search for a name, tick the members you want and click Select. The calendar "
+"then shows only their events."
+msgstr ""
+"ابحث عن اسم، وحدد الأعضاء الذين تريدهم ثم انقر على \"تحديد\". سيعرض التقويم "
+"بعدها أحداثهم فقط."
+
+msgid "Colour the events by their type or by their status."
+msgstr "لوّن الأحداث حسب نوعها أو حالتها."
+
+msgid "Status Colours"
+msgstr "ألوان الحالة"
+
+msgid ""
+"Completed and Not completed each get a colour. Tick one to show those "
+"events, untick it to hide them."
+msgstr ""
+"لكل من \"مكتمل\" و\"غير مكتمل\" لون. حدد أحدهما لعرض تلك الأحداث وألغِ "
+"تحديده لإخفائها."
+
+msgid "Tick a calendar to show its events. Untick it to hide them."
+msgstr "حدد تقويمًا لعرض أحداثه. ألغِ التحديد لإخفائها."
+
+msgid "Add a Calendar"
+msgstr "إضافة تقويم"
+
+msgid "Add a calendar of your own."
+msgstr "أضف تقويمًا خاصًا بك."
+
+msgid "Calendar Options"
+msgstr "خيارات التقويم"
+
+msgid "Show only this calendar, or change its colours."
+msgstr "اعرض هذا التقويم فقط، أو غيّر ألوانه."
+
+msgid "User Unavailable"
+msgstr "المستخدم غير متاح"
+
+msgid "Marked as completed successfully."
+msgstr "تم وضع علامة مكتمل بنجاح."
 
 msgid "Tasks"
 msgstr "المهام"
@@ -660,11 +1039,17 @@ msgstr "عدم التوفر"
 msgid "Preferences saved successfully"
 msgstr "تم حفظ التفضيلات بنجاح"
 
-msgid "User Unavailable"
-msgstr "المستخدم غير متاح"
+msgid "The requested record does not exist."
+msgstr "السجل المطلوب غير موجود."
 
-msgid "Marked as completed successfully."
-msgstr "تم وضع علامة مكتمل بنجاح."
+msgid "No matching users."
+msgstr "لا يوجد مستخدمون مطابقون."
+
+msgid "No users assigned yet."
+msgstr "لم يُسنَد إلى أي مستخدم بعد."
 
 msgid "Mark Unavailability"
 msgstr "وضع علامة عدم التوفر"
+
+msgid "You can only delete your own unavailability."
+msgstr "يمكنك حذف عدم التوفر الخاص بك فقط."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,20 +16,26 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Accounts"
 msgstr "الحسابات"
 
-#, fuzzy
-#| msgid "Account Type"
 msgid "Accounts by Account Type"
-msgstr "نوع الحساب"
+msgstr "الحسابات حسب نوع الحساب"
+
+msgid "Top Accounts by Revenue"
+msgstr "أعلى الحسابات حسب الإيرادات"
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Accounts with the highest annual revenue"
+msgstr "الحسابات ذات أعلى إيرادات سنوية"
 
 msgid ""
 "Invalid parent account. This relationship would create a circular hierarchy."
-msgstr ""
+msgstr "حساب رئيسي غير صالح. ستنشئ هذه العلاقة تسلسلاً هرمياً دائرياً."
 
 msgid "Select Account"
 msgstr "اختر الحساب"
@@ -52,33 +58,6 @@ msgstr "يرجى اختيار حساب صالح."
 msgid "People"
 msgstr "الأشخاص"
 
-msgid "Website"
-msgstr "الموقع الإلكتروني"
-
-msgid "Referral"
-msgstr "إحالة"
-
-msgid "Event"
-msgstr "الحدث"
-
-msgid "Campaign"
-msgstr "الحملة"
-
-msgid "Phone"
-msgstr "الهاتف"
-
-msgid "Email"
-msgstr "البريد الإلكتروني"
-
-msgid "Social Media"
-msgstr "وسائل التواصل الاجتماعي"
-
-msgid "Partner"
-msgstr "شريك"
-
-msgid "Other"
-msgstr "أخرى"
-
 msgid "Prospect"
 msgstr "عميل محتمل"
 
@@ -97,29 +76,8 @@ msgstr "شريك التثبيت"
 msgid "Technology Partner"
 msgstr "شريك تقني"
 
-msgid "Finance"
-msgstr "التمويل"
-
-msgid "Healthcare"
-msgstr "الرعاية الصحية"
-
-msgid "Manufacturing"
-msgstr "التصنيع"
-
-msgid "Agriculture"
-msgstr "الزراعة"
-
-msgid "Construction"
-msgstr "البناء"
-
-msgid "Banking"
-msgstr "البنوك"
-
-msgid "Education"
-msgstr "التعليم"
-
-msgid "Insurance"
-msgstr "التأمين"
+msgid "Other"
+msgstr "أخرى"
 
 msgid "Public"
 msgstr "عام"
@@ -196,13 +154,14 @@ msgstr "الصناعة"
 msgid "Number of Employees"
 msgstr "عدد الموظفين"
 
-#, fuzzy
-#| msgid "Account Number"
 msgid "Contact Number"
-msgstr "رقم الحساب"
+msgstr "رقم الاتصال"
 
 msgid "Fax"
 msgstr "فاكس"
+
+msgid "Website"
+msgstr "الموقع الإلكتروني"
 
 msgid "Operating Hours"
 msgstr "ساعات العمل"
@@ -215,9 +174,6 @@ msgstr "التقييم"
 
 msgid "Account Score"
 msgstr "درجة الحساب"
-
-msgid "Account"
-msgstr "الحساب"
 
 msgid "Partner Role"
 msgstr "دور الشريك"
@@ -234,8 +190,61 @@ msgstr "أدوار حساب الشريك"
 msgid "Account Hierarchy"
 msgstr "موقع الحساب"
 
-msgid "Close"
-msgstr "إغلاق"
+msgid "Working with the Accounts List"
+msgstr "العمل مع قائمة الحسابات"
+
+msgid ""
+"Find the companies you work with, switch layouts, select rows and add a new "
+"account."
+msgstr ""
+"اعثر على الشركات التي تتعامل معها، وبدّل التخطيطات، وحدد الصفوف وأضف حساباً "
+"جديداً."
+
+msgid "accounts"
+msgstr "الحسابات"
+
+msgid "An account is a company you do business with."
+msgstr "الحساب هو شركة تتعامل معها تجارياً."
+
+msgid "Add a new account here. A short form opens."
+msgstr "أضف حساباً جديداً هنا. سيُفتح نموذج قصير."
+
+msgid "Inside an Account"
+msgstr "داخل الحساب"
+
+msgid ""
+"The summary and tabs of an account: activity, contacts, deals, notes and "
+"history."
+msgstr ""
+"ملخص الحساب وعلامات التبويب الخاصة به: النشاط وجهات الاتصال والصفقات "
+"والملاحظات والسجل."
+
+msgid "One account in full: the company, its contacts and deals."
+msgstr "حساب واحد بالتفصيل: الشركة وجهات الاتصال والصفقات."
+
+msgid "Child Accounts"
+msgstr "الحسابات الفرعية"
+
+msgid "Branches or subsidiaries of this company."
+msgstr "فروع هذه الشركة أو شركاتها التابعة."
+
+msgid "Opportunities"
+msgstr "الفرص"
+
+msgid "Deals with this company."
+msgstr "الصفقات مع هذه الشركة."
+
+msgid "Related Contacts"
+msgstr "جهات اتصال ذات صلة"
+
+msgid "People who work at this company."
+msgstr "الأشخاص الذين يعملون في هذه الشركة."
+
+msgid "Partner"
+msgstr "شريك"
+
+msgid "Other companies that work with this one, and their role."
+msgstr "الشركات الأخرى التي تعمل مع هذه الشركة، ودورها."
 
 msgid "Account Information"
 msgstr "معلومات الحساب"
@@ -245,6 +254,12 @@ msgstr "معلومات العنوان"
 
 msgid "Additional Information"
 msgstr "معلومات إضافية"
+
+msgid "Single-Step Form"
+msgstr "نموذج بخطوة واحدة"
+
+msgid "Multi-Step Form"
+msgstr "نموذج متعدد الخطوات"
 
 msgid "Change Owner"
 msgstr "تغيير المالك"
@@ -257,9 +272,6 @@ msgstr "الحساب غير موجود أو لم يعد موجوداً."
 
 msgid "Add Child Account"
 msgstr "إضافة حساب فرعي"
-
-msgid "You must be logged in to perform this action."
-msgstr "يجب تسجيل الدخول لتنفيذ هذا الإجراء."
 
 msgid "No parent account specified in the request."
 msgstr "لم يتم تحديد حساب رئيسي في الطلب."
@@ -282,6 +294,12 @@ msgstr "ليس لديك الإذن لتنفيذ هذا الإجراء."
 msgid "This contact doesn't have a parent account."
 msgstr "هذه الجهة الاتصال ليس لديها حساب رئيسي."
 
+#, python-brace-format
+msgid ""
+"Successfully removed {child_account} from {parent_account}'s child accounts."
+msgstr ""
+"تم إزالة {child_account} بنجاح من الحسابات الفرعية لـ {parent_account}."
+
 msgid "An error occurred while removing the child account."
 msgstr "حدث خطأ أثناء إزالة الحساب الفرعي."
 
@@ -291,30 +309,11 @@ msgstr "تعديل"
 msgid "Duplicate"
 msgstr "نسخ"
 
-msgid "New Contact"
-msgstr "جهة اتصال جديدة"
-
 msgid "Add Relationship"
 msgstr "إضافة علاقة"
 
-msgid "Related Contacts"
-msgstr "جهات اتصال ذات صلة"
-
-msgid "Child Accounts"
-msgstr "الحسابات الفرعية"
+msgid "New Contact"
+msgstr "جهة اتصال جديدة"
 
 msgid "View Hierarchy"
 msgstr "عرض التسلسل الهرمي"
-
-msgid "Opportunities"
-msgstr "الفرص"
-
-#~ msgid "An unexpected error occurred while assigning the child account."
-#~ msgstr "حدث خطأ غير متوقع أثناء تعيين الحساب الفرعي."
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_account} from {parent_account}'s child "
-#~ "accounts."
-#~ msgstr ""
-#~ "تم إزالة {child_account} بنجاح من الحسابات الفرعية لـ {parent_account}."

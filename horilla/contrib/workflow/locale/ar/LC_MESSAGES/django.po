@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-16 08:48+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: Arabic\n"
@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 msgid "Workflow"
 msgstr "سير العمل"
@@ -25,19 +24,91 @@ msgid ""
 "(update field, assign task, email, notification), and time-based triggers "
 "scheduled relative to record or rule dates."
 msgstr ""
-"قواعد سير العمل المُشغَّلة بالسجلات مع شروط الحقول والإجراءات الفورية (تحديث "
-"الحقل، تعيين المهمة، البريد الإلكتروني، الإشعار)، ومشغلات زمنية مجدولة نسبةً "
-"إلى تواريخ السجل أو القاعدة."
+"قواعد سير العمل المُشغَّلة بالسجلات مع شروط الحقول والإجراءات الفورية (تحديث"
+" الحقل، تعيين المهمة، البريد الإلكتروني، الإشعار)، ومشغلات زمنية مجدولة "
+"نسبةً إلى تواريخ السجل أو القاعدة."
+
+msgid ""
+"Actions and time triggers follow the add, change and delete permissions of "
+"the workflow rule. A workflow action requires what it needs to run, its "
+"errors show under each field, and the labels have help icons. The field is "
+"labelled Action Type, the rule navbar uses the lowercase app label, forms "
+"use the shared error box, and the action modal closes when the rule is "
+"missing."
+msgstr ""
+"تتبع الإجراءات والمشغلات الزمنية صلاحيات الإضافة والتعديل والحذف الخاصة "
+"بقاعدة سير العمل. يتطلب إجراء سير العمل ما يحتاجه للتشغيل، وتظهر أخطاؤه تحت "
+"كل حقل، وتحتوي التسميات على أيقونات مساعدة. يسمى الحقل نوع الإجراء، ويستخدم "
+"شريط تنقل القاعدة تسمية التطبيق بالأحرف الصغيرة، وتستخدم النماذج مربع "
+"الأخطاء المشترك، وتُغلق نافذة الإجراء عند فقدان القاعدة."
+
+msgid ""
+"A time trigger can repeat while the record still meets the rule, and it "
+"stops when the record leaves. An edit rule runs when the record enters the "
+"criteria, and a due time trigger is skipped once the record no longer "
+"matches. Only models that opt in are offered. List search covers workflow "
+"fields."
+msgstr ""
+"يمكن للمشغل الزمني أن يتكرر ما دام السجل لا يزال يستوفي القاعدة، ويتوقف عند "
+"خروج السجل منها. تعمل قاعدة التعديل عندما يدخل السجل ضمن المعايير، ويُتخطى "
+"المشغل الزمني المستحق متى لم يعد السجل مطابقًا. لا تُعرض سوى النماذج التي "
+"اشتركت في ذلك. يشمل بحث القوائم حقول سير العمل."
+
+msgid ""
+"Workflow actions send through registered delivery channels, including "
+"channels added by other apps. Mail and notification stay the built-in email "
+"and notification actions. The email action explains when outgoing mail is "
+"not configured."
+msgstr ""
+"ترسل إجراءات سير العمل عبر قنوات التسليم المسجلة، بما في ذلك القنوات التي "
+"أضافتها تطبيقات أخرى. يظل البريد والإشعار إجراءي البريد الإلكتروني والإشعار "
+"المدمجين. يوضح إجراء البريد الإلكتروني متى لا يكون البريد الصادر مهيأً."
+
+msgid "Show readable condition values on workflow rule details."
+msgstr "عرض قيم شروط مقروءة في تفاصيل قاعدة سير العمل."
+
+msgid ""
+"Evaluate custom fields in workflow conditions and show their labels on rule "
+"details."
+msgstr ""
+"تقييم الحقول المخصصة في شروط سير العمل وعرض تسمياتها في تفاصيل القاعدة."
+
+msgid "Add settings nav description for Workflow Rules."
+msgstr "إضافة وصف في قائمة الإعدادات لقواعد سير العمل."
+
+msgid ""
+"Prevent NoReverseMatch when saving an action or time-trigger with an invalid"
+" rule. Remove orphaned WorkflowCondition CRUD view, form, and template. Gate"
+" email actions on outgoing mail configuration."
+msgstr ""
+"منع NoReverseMatch عند حفظ إجراء أو مشغل زمني بقاعدة غير صالحة. إزالة عرض "
+"CRUD والنموذج والقالب المهجورة الخاصة بـ WorkflowCondition. تقييد إجراءات "
+"البريد الإلكتروني بإعداد البريد الصادر."
+
+msgid ""
+"Use the shared is_active toggle column partial. Derive list column labels "
+"from model verbose_name; stop forcing labels to title case."
+msgstr ""
+"استخدام القالب الجزئي المشترك لعمود تبديل is_active. اشتقاق تسميات أعمدة "
+"القوائم من verbose_name للنموذج؛ وإيقاف فرض تسميات بحروف العناوين."
+
+msgid "Apply runtime viewport fit on the workflow rules settings list."
+msgstr ""
+"تطبيق ملاءمة نافذة العرض وقت التشغيل على قائمة إعدادات قواعد سير العمل."
 
 msgid ""
 "Re-raise HttpNotFound with exception chaining in workflow detail views to "
 "preserve context."
 msgstr ""
+"إعادة إطلاق HttpNotFound مع تسلسل الاستثناءات في عروض تفاصيل سير العمل "
+"للحفاظ على السياق."
 
 msgid ""
 "Migrated workflow execution engine transaction imports from django.db to "
 "horilla.db."
 msgstr ""
+"ترحيل استيرادات المعاملات في محرك تنفيذ سير العمل من django.db إلى "
+"horilla.db."
 
 msgid ""
 "Migrated signal imports to the horilla.db.models.signals shim and "
@@ -46,30 +117,23 @@ msgstr ""
 "تم ترحيل استيرادات الإشارات إلى shim الخاص بـ horilla.db.models.signals "
 "وتوحيد مجموعات الاستيراد الداخلية؛ السلوك دون تغيير."
 
-#, fuzzy
-#| msgid ""
-#| "Workflow automation engine: WorkflowRule / WorkflowCondition / "
-#| "WorkflowAction models, dynamic condition evaluation, immediate dispatch "
-#| "on record saves, Celery WorkflowTimeTriggerAction and "
-#| "ScheduledWorkflowExecution, execution history modal, FilterSet support, "
-#| "auto-registration for workflow-enabled CRM models (leads, accounts, "
-#| "campaigns, contacts, opportunities), modular views, hidden-field action "
-#| "configuration fixes, restored workflow detail pages, and improved routing "
-#| "namespaces."
 msgid ""
 "Workflow automation engine: WorkflowRule / WorkflowCondition / "
 "WorkflowAction models, dynamic condition evaluation, immediate dispatch on "
 "record saves, Celery WorkflowTimeTriggerAction and "
-"ScheduledWorkflowExecution, execution history modal, FilterSet support, auto-"
-"registration for workflow-enabled models via feature registration (e.g. "
-"users, departments, holidays), modular views, hidden-field action "
+"ScheduledWorkflowExecution, execution history modal, FilterSet support, "
+"auto-registration for workflow-enabled models via feature registration (e.g."
+" users, departments, holidays), modular views, hidden-field action "
 "configuration fixes, restored workflow detail pages, and improved routing "
 "namespaces."
 msgstr ""
-"محرك أتمتة سير العمل: نماذج WorkflowRule / WorkflowCondition / "
-"WorkflowAction، تقييم الشروط الديناميكي، الإرسال الفوري عند حفظ السجلات، "
-"Celery WorkflowTimeTriggerAction وScheduledWorkflowExecution، نافذة سجل "
-"التنفيذ، دعم FilterSet، والتسجيل التلقائي لنماذج CRM."
+"محرك أتمتة سير العمل: نماذج WorkflowRule وWorkflowCondition وWorkflowAction،"
+" وتقييم الشروط الديناميكي، والإرسال الفوري عند حفظ السجلات، وCelery "
+"WorkflowTimeTriggerAction وScheduledWorkflowExecution، ونافذة سجل التنفيذ، "
+"ودعم FilterSet، والتسجيل التلقائي للنماذج المفعّلة لسير العمل عبر تسجيل "
+"الميزات (مثل المستخدمين والأقسام والعطلات)، وعروض معيارية، وإصلاحات إعداد "
+"الإجراءات للحقول المخفية، واستعادة صفحات تفاصيل سير العمل، وتحسين مساحات "
+"أسماء التوجيه."
 
 msgid ""
 "WorkflowRuleForm aligned with HorillaModelForm layout: field_order, "
@@ -79,22 +143,63 @@ msgstr ""
 "تم محاذاة WorkflowRuleForm مع تخطيط HorillaModelForm: field_order "
 "وMeta.fields وkeep_on_form لـ is_active؛ نماذج الإجراءات دون تغيير."
 
-#, fuzzy
-#| msgid ""
-#| "Initial release: workflow rules per ContentType with create/edit "
-#| "triggers, AND/OR conditions, ordered immediate actions, time-trigger "
-#| "actions with Celery scheduling and execution history, Settings → "
-#| "Automations → Workflow Rules, and integration with registered CRM models "
-#| "via feature registration."
 msgid ""
 "Initial release: workflow rules per ContentType with create/edit triggers, "
 "AND/OR conditions, ordered immediate actions, time-trigger actions with "
 "Celery scheduling and execution history, Settings → Automations → Workflow "
 "Rules, and integration with registered models via feature registration."
 msgstr ""
-"الإصدار الأولي: قواعد سير العمل لكل ContentType مع مشغلات الإنشاء/التعديل، "
-"شروط AND/OR، الإجراءات الفورية المرتبة، إجراءات المشغلات الزمنية مع جدولة "
-"Celery وسجل التنفيذ، الإعدادات ← الأتمتة ← قواعد سير العمل."
+"الإصدار الأولي: قواعد سير العمل لكل ContentType مع مشغلات الإنشاء والتعديل، "
+"وشروط AND/OR، وإجراءات فورية مرتبة، وإجراءات مشغلات زمنية مع جدولة Celery "
+"وسجل التنفيذ، والإعدادات ← الأتمتة ← قواعد سير العمل، والتكامل مع النماذج "
+"المسجلة عبر تسجيل الميزات."
+
+msgid "Edit Field"
+msgstr "تعديل الحقل"
+
+msgid "Assign Task"
+msgstr "تعيين مهمة"
+
+msgid "Mail"
+msgstr "بريد"
+
+msgid "Notification"
+msgstr "إشعار"
+
+msgid "Select an action type."
+msgstr "اختر نوع الإجراء."
+
+#, python-format
+msgid "%(action_type)s is not an available action."
+msgstr "%(action_type)s ليس إجراءً متاحًا."
+
+msgid "Select a template."
+msgstr "اختر قالبًا."
+
+msgid "Select at least one recipient in To or Also send to."
+msgstr "اختر مستلمًا واحدًا على الأقل في إلى أو إرسال أيضًا إلى."
+
+msgid "Select a field."
+msgstr "اختر حقلًا."
+
+msgid "Enter the value to set."
+msgstr "أدخل القيمة المراد تعيينها."
+
+msgid "Enter a task title."
+msgstr "أدخل عنوان المهمة."
+
+msgid "Select a mail template."
+msgstr "اختر قالب بريد."
+
+msgid "Select a notification template or enter a custom message."
+msgstr "اختر قالب إشعار أو أدخل رسالة مخصصة."
+
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before adding an email action."
+msgstr ""
+"لم يتم إعداد أي تهيئة للبريد الصادر. يرجى تهيئة خادم بريد قبل إضافة إجراء "
+"بريد إلكتروني."
 
 msgid "Rule Trigger Date"
 msgstr "تاريخ تشغيل القاعدة"
@@ -114,13 +219,13 @@ msgstr "الوحدة (نوع السجل) التي تنطبق عليها هذه �
 msgid "Description"
 msgstr "الوصف"
 
-msgid "When record is created"
+msgid "When Record Is Created"
 msgstr "عند إنشاء السجل"
 
 msgid "Run this workflow when a new record is created."
 msgstr "تشغيل سير العمل هذا عند إنشاء سجل جديد."
 
-msgid "When record is edited"
+msgid "When Record Is Edited"
 msgstr "عند تعديل السجل"
 
 msgid "Run this workflow when an existing record is edited."
@@ -128,6 +233,12 @@ msgstr "تشغيل سير العمل هذا عند تعديل سجل موجود.
 
 msgid "Workflow Rule"
 msgstr "قاعدة سير العمل"
+
+msgid "Are you sure you want to deactivate this workflow rule?"
+msgstr "هل أنت متأكد من إلغاء تنشيط قاعدة سير العمل هذه؟"
+
+msgid "Are you sure you want to activate this workflow rule?"
+msgstr "هل أنت متأكد من تنشيط قاعدة سير العمل هذه؟"
 
 msgid "Create and Edit"
 msgstr "إنشاء وتعديل"
@@ -168,29 +279,20 @@ msgstr "شرط سير العمل"
 msgid "Workflow Conditions"
 msgstr "شروط سير العمل"
 
-msgid "Update Field"
-msgstr "تحديث حقل"
-
-msgid "Assign Task"
-msgstr "تعيين مهمة"
-
-msgid "Email"
-msgstr "بريد إلكتروني"
-
-msgid "Notification"
-msgstr "إشعار"
-
 msgid "Action"
 msgstr "الإجراء"
 
 msgid ""
 "Type-specific configuration. update_field: {field, value}. assign_task: "
-"{subject, due_days, priority, owner_id}. email: {template_id, to}. "
-"notification: {message, user_ids}."
+"{title, due_basis, due_in_days, status, priority, description}. email: "
+"{template_id, to, also_send_to}. notification: {template_id, to, "
+"also_notify_to, custom_message}. A delivery channel: {template_id, to, "
+"also_send_to}."
 msgstr ""
-"إعداد خاص بالنوع. update_field: {field, value}. assign_task: {subject, "
-"due_days, priority, owner_id}. email: {template_id, to}. notification: "
-"{message, user_ids}."
+"تهيئة خاصة بالنوع. update_field: {field, value}. assign_task: {title, "
+"due_basis, due_in_days, status, priority, description}. email: {template_id,"
+" to, also_send_to}. notification: {template_id, to, also_notify_to, "
+"custom_message}. قناة التسليم: {template_id, to, also_send_to}."
 
 msgid "Workflow Action"
 msgstr "إجراء سير العمل"
@@ -232,6 +334,19 @@ msgstr ""
 "استخدم 'rule_trigger_date' للتشغيل نسبةً إلى وقت تفعيل القاعدة، أو أدخل اسم "
 "حقل تاريخ من النموذج المستهدف."
 
+msgid "Repeat Every"
+msgstr "كرر كل"
+
+msgid ""
+"Leave empty to run once. Otherwise the action runs again at this interval "
+"while the record still meets the rule's criteria."
+msgstr ""
+"اتركه فارغًا للتشغيل مرة واحدة. وإلا فسيعمل الإجراء مجددًا بهذه الفترة ما "
+"دام السجل لا يزال يستوفي معايير القاعدة."
+
+msgid "Repeat Unit"
+msgstr "وحدة التكرار"
+
 msgid "Action Type"
 msgstr "نوع الإجراء"
 
@@ -244,6 +359,10 @@ msgstr "إجراء مشغل زمني لسير العمل"
 msgid "Workflow Time Trigger Actions"
 msgstr "إجراءات المشغلات الزمنية لسير العمل"
 
+#, python-format
+msgid "Repeats every %(value)s %(unit)s"
+msgstr "يتكرر كل %(value)s %(unit)s"
+
 msgid "Pending"
 msgstr "قيد الانتظار"
 
@@ -252,6 +371,9 @@ msgstr "مكتمل"
 
 msgid "Failed"
 msgstr "فاشل"
+
+msgid "Skipped"
+msgstr "تم التخطي"
 
 msgid "Time Trigger"
 msgstr "مشغل زمني"
@@ -277,17 +399,46 @@ msgstr "تنفيذ سير العمل المجدول"
 msgid "Scheduled Workflow Executions"
 msgstr "تنفيذات سير العمل المجدولة"
 
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Edit Action"
+msgstr "تعديل الإجراء"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete Action"
+msgstr "حذف الإجراء"
+
 msgid "Field"
 msgstr "الحقل"
+
+msgid "The field on the record that this action will change."
+msgstr "الحقل في السجل الذي سيغيره هذا الإجراء."
 
 msgid "Select field"
 msgstr "اختر حقلاً"
 
+msgid "The new value set on that field each time the rule runs this action."
+msgstr ""
+"القيمة الجديدة التي تُعيَّن لذلك الحقل في كل مرة تشغّل فيها القاعدة هذا "
+"الإجراء."
+
 msgid "Task title"
 msgstr "عنوان المهمة"
 
+msgid "Title of the task that is created for the record."
+msgstr "عنوان المهمة التي تُنشأ للسجل."
+
 msgid "Due basis"
 msgstr "أساس الاستحقاق"
+
+msgid ""
+"The date the due date is counted from: when the record was created or when "
+"it was last updated."
+msgstr ""
+"التاريخ الذي يُحسب منه تاريخ الاستحقاق: عند إنشاء السجل أو عند آخر تحديث له."
 
 msgid "Record submission date"
 msgstr "تاريخ تقديم السجل"
@@ -298,6 +449,13 @@ msgstr "تاريخ تحديث السجل"
 msgid "Due in days"
 msgstr "الاستحقاق خلال أيام"
 
+msgid "Days after the basis date that the task is due. 0 means the same day."
+msgstr ""
+"عدد الأيام بعد تاريخ الأساس التي تستحق فيها المهمة. 0 يعني اليوم نفسه."
+
+msgid "Status the task starts with."
+msgstr "الحالة التي تبدأ بها المهمة."
+
 msgid "Not Started"
 msgstr "لم يبدأ"
 
@@ -306,6 +464,9 @@ msgstr "قيد التنفيذ"
 
 msgid "Priority"
 msgstr "الأولوية"
+
+msgid "Priority given to the task."
+msgstr "الأولوية المعطاة للمهمة."
 
 msgid "Low"
 msgstr "منخفضة"
@@ -319,8 +480,16 @@ msgstr "عالية"
 msgid "Task description"
 msgstr "وصف المهمة"
 
+msgid "Optional details added to the task."
+msgstr "تفاصيل اختيارية تضاف إلى المهمة."
+
 msgid "Mail template"
 msgstr "قالب البريد"
+
+msgid ""
+"The mail template that is sent. Merge fields in it are filled in from the "
+"record."
+msgstr "قالب البريد الذي يتم إرساله. يتم ملء حقول الدمج فيه من السجل."
 
 msgid "Select template"
 msgstr "اختر قالباً"
@@ -328,65 +497,77 @@ msgstr "اختر قالباً"
 msgid "To (email field / email / self)"
 msgstr "إلى (حقل البريد / بريد إلكتروني / النفس)"
 
+msgid ""
+"Who receives the mail: an email field of the record, or the user who "
+"triggered the rule."
+msgstr ""
+"من يستلم البريد: حقل بريد إلكتروني في السجل، أو المستخدم الذي شغّل القاعدة."
+
 msgid "Also send to"
 msgstr "إرسال أيضاً إلى"
+
+msgid "Extra users who also receive it, in addition to the recipients above."
+msgstr "مستخدمون إضافيون يستلمونه أيضاً، بالإضافة إلى المستلمين أعلاه."
 
 msgid "Notification template"
 msgstr "قالب الإشعار"
 
+msgid ""
+"The notification template that is sent. Merge fields in it are filled in "
+"from the record."
+msgstr "قالب الإشعار الذي يتم إرساله. يتم ملء حقول الدمج فيه من السجل."
+
 msgid "To (record field / self)"
 msgstr "إلى (حقل السجل / النفس)"
+
+msgid ""
+"Who is notified: a user field of the record, or the user who triggered the "
+"rule."
+msgstr "من يتم إشعاره: حقل مستخدم في السجل، أو المستخدم الذي شغّل القاعدة."
 
 msgid "Also notify to"
 msgstr "إشعار أيضاً إلى"
 
+msgid ""
+"Extra users who are also notified, in addition to the recipients above."
+msgstr "مستخدمون إضافيون يتم إشعارهم أيضاً، بالإضافة إلى المستلمين أعلاه."
+
 msgid "Custom message (optional, overrides template)"
 msgstr "رسالة مخصصة (اختياري، تتجاوز القالب)"
 
-msgid "Edit Action"
-msgstr "تعديل الإجراء"
+msgid ""
+"If filled in, this text is sent instead of the template's message. Leave "
+"empty to use the template."
+msgstr ""
+"إذا تمت تعبئته، يُرسل هذا النص بدلاً من رسالة القالب. اتركه فارغاً لاستخدام "
+"القالب."
 
-msgid "Add Action"
-msgstr "إضافة إجراء"
+msgid "To"
+msgstr "إلى"
 
-msgid "Close"
-msgstr "إغلاق"
+msgid ""
+"Who receives the message: a field of the record, or type a phone number or "
+"address."
+msgstr "من يستلم الرسالة: حقل في السجل، أو اكتب رقم هاتف أو عنواناً."
 
-msgid "Action type"
-msgstr "نوع الإجراء"
+msgid "Update Action"
+msgstr "تحديث الإجراء"
+
+msgid "Create Action"
+msgstr "إنشاء إجراء"
+
+msgid ""
+"What the workflow does when the rule fires: change a field, create a task, "
+"or send a mail, notification or other message."
+msgstr ""
+"ما يقوم به سير العمل عند تفعيل القاعدة: تغيير حقل، أو إنشاء مهمة، أو إرسال "
+"بريد أو إشعار أو رسالة أخرى."
 
 msgid "Select action type"
 msgstr "اختر نوع الإجراء"
 
-msgid "Mail"
-msgstr "بريد"
-
-msgid "Cancel"
-msgstr "إلغاء"
-
-msgid "Save"
-msgstr "حفظ"
-
 msgid "Select value"
 msgstr "اختر قيمة"
-
-msgid "Edit Condition"
-msgstr "تعديل الشرط"
-
-msgid "Add Condition"
-msgstr "إضافة شرط"
-
-msgid "---------"
-msgstr "---------"
-
-msgid "Logical Operator (join with next condition)"
-msgstr "المعامل المنطقي (الربط مع الشرط التالي)"
-
-msgid "Are you sure you want to deactivate this workflow rule?"
-msgstr "هل أنت متأكد من إلغاء تنشيط قاعدة سير العمل هذه؟"
-
-msgid "Are you sure you want to activate this workflow rule?"
-msgstr "هل أنت متأكد من تنشيط قاعدة سير العمل هذه؟"
 
 msgid "Entry Criteria"
 msgstr "معايير الدخول"
@@ -400,9 +581,6 @@ msgstr "الإجراءات الفورية"
 msgid "Add"
 msgstr "إضافة"
 
-msgid "Delete Action"
-msgstr "حذف الإجراء"
-
 msgid "No actions added yet"
 msgstr "لم تتم إضافة إجراءات بعد"
 
@@ -415,26 +593,40 @@ msgstr "إجراءات المشغلات الزمنية"
 msgid "Execution History"
 msgstr "سجل التنفيذ"
 
-msgid "Edit"
-msgstr "تعديل"
-
-msgid "Delete"
-msgstr "حذف"
-
 msgid "No time triggers added yet"
 msgstr "لم تتم إضافة مشغلات زمنية بعد"
 
 msgid "Use the Add button to schedule actions after a delay."
 msgstr "استخدم زر الإضافة لجدولة الإجراءات بعد تأخير."
 
-msgid "Edit Time Trigger"
-msgstr "تعديل المشغل الزمني"
+msgid "Update Time Trigger"
+msgstr "تحديث المشغّل الزمني"
 
-msgid "Add Time Trigger"
-msgstr "إضافة مشغل زمني"
+msgid "Create Time Trigger"
+msgstr "إنشاء مشغّل زمني"
 
 msgid "Trigger Timing"
 msgstr "توقيت التشغيل"
+
+msgid "Repeat"
+msgstr "تكرار"
+
+msgid ""
+"Leave empty to run once. A repeat runs while the record still meets the "
+"rule's criteria and stops when it leaves them."
+msgstr ""
+"اتركه فارغاً للتشغيل مرة واحدة. يستمر التكرار طالما أن السجل ما زال يستوفي "
+"معايير القاعدة ويتوقف عندما لا يستوفيها."
+
+msgid "Every"
+msgstr "كل"
+
+msgid ""
+"What the workflow does when this time trigger fires: change a field, create "
+"a task, or send a mail, notification or other message."
+msgstr ""
+"ما يقوم به سير العمل عند تفعيل هذا المشغّل الزمني: تغيير حقل، أو إنشاء مهمة،"
+" أو إرسال بريد أو إشعار أو رسالة أخرى."
 
 msgid "Time Trigger Execution History"
 msgstr "سجل تنفيذ المشغل الزمني"
@@ -445,39 +637,74 @@ msgstr "مُنشَّط"
 msgid "deactivated"
 msgstr "مُلغى التنشيط"
 
+#, python-brace-format
+msgid "Workflow rule \"{rule.name}\" has been {status}."
+msgstr "قاعدة سير العمل \"{rule.name}\" تم {status}."
+
+msgid "An error occurred while toggling the workflow rule: {str(e)}"
+msgstr "حدث خطأ أثناء تبديل قاعدة سير العمل: {str(e)}"
+
 msgid "When should this rule apply?"
 msgstr "متى يجب تطبيق هذه القاعدة؟"
 
 msgid "At least one condition is required."
 msgstr "يجب توفير شرط واحد على الأقل."
 
-msgid "Model"
-msgstr "النموذج"
+msgid "Automate actions when records meet the conditions you set."
+msgstr "أتمتة الإجراءات عندما تستوفي السجلات الشروط التي تحددها."
 
 msgid "Execute on"
 msgstr "تنفيذ عند"
 
-msgid "Active"
-msgstr "نشط"
+msgid "Self (User who triggered)"
+msgstr "الذات (المستخدم الذي شغّل)"
+
+msgid "Record Submission Date"
+msgstr "تاريخ تقديم السجل"
+
+msgid "Record Update Date"
+msgstr "تاريخ تحديث السجل"
+
+#, python-format
+msgid "%(days)s day(s) after %(basis)s"
+msgstr "%(days)s يوم بعد %(basis)s"
+
+msgid "Task Title"
+msgstr "عنوان المهمة"
+
+msgid "Due"
+msgstr "الاستحقاق"
+
+msgid "Template"
+msgstr "القالب"
+
+msgid "Also Notify"
+msgstr "إشعار أيضاً"
+
+msgid "Also Send To"
+msgstr "إرسال أيضاً إلى"
+
+msgid "Custom Message"
+msgstr "رسالة مخصصة"
+
+#, python-format
+msgid "%(delay)s %(unit)s %(direction)s %(field)s"
+msgstr "%(delay)s %(unit)s %(direction)s %(field)s"
+
+msgid "Runs"
+msgstr "مرات التشغيل"
 
 msgid "Record"
 msgstr "السجل"
 
+msgid "Details"
+msgstr "التفاصيل"
+
 msgid "Workflow rule not found."
 msgstr "قاعدة سير العمل غير موجودة."
-
-msgid "Condition saved."
-msgstr "تم حفظ الشرط."
 
 msgid "Action saved."
 msgstr "تم حفظ الإجراء."
 
 msgid "Time trigger action saved."
 msgstr "تم حفظ إجراء المشغل الزمني."
-
-#, python-brace-format
-#~ msgid "Workflow rule \"{rule.name}\" has been {status}."
-#~ msgstr "قاعدة سير العمل \"{rule.name}\" تم {status}."
-
-#~ msgid "An error occurred while toggling the workflow rule: {str(e)}"
-#~ msgstr "حدث خطأ أثناء تبديل قاعدة سير العمل: {str(e)}"

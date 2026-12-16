@@ -13,7 +13,7 @@
             </div>
             {% for agg in aggregate_columns %}
                 <div class="text-gray-600 mt-2">
-                    {{ agg.name }}: {{ agg.value|pivot_number }}
+                    {{ agg.name|aggregate_label }}: {{ agg.value|pivot_number }}
                 </div>
             {% endfor %}
         </div>
@@ -89,7 +89,7 @@
                         class="text-sm sticky top-0 font-bold text-center p-3 {% if forloop.last %}rounded-se-md{% endif %} whitespace-nowrap"
                         style="width: 100px"
                     >
-                        {{ col|get_display_text }}
+                        {{ col|get_display_text|pivot_col_label }}
                     </th>
                 {% endfor %}
                 <th
@@ -260,7 +260,7 @@
                         class="text-sm sticky top-0 font-bold text-center p-3 {% if forloop.last %}rounded-se-md{% endif %} whitespace-nowrap"
                         style="width: 100px"
                     >
-                        {{ col }}
+                        {{ col|pivot_col_label }}
                     </th>
                 {% endfor %}
                 <th
@@ -496,7 +496,7 @@
                         class="text-sm sticky top-0 font-bold text-center p-3 {% if forloop.last %}rounded-se-md{% endif %}"
                         style="width: 120px"
                     >
-                        {{ agg.name }}
+                        {{ agg.name|aggregate_label }}
                     </th>
                 {% endfor %}
             </tr>

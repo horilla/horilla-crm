@@ -10,6 +10,7 @@ from urllib.parse import urlencode, urlparse
 import pandas as pd
 from django.contrib import messages
 from django.core.exceptions import FieldDoesNotExist
+from django.db.models import ProtectedError
 from django.utils.encoding import force_str
 
 # First party imports (Horilla)
@@ -26,6 +27,7 @@ from horilla.shortcuts import render
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import method_decorator, permission_required_or_denied
 from horilla.utils.functional import Promise
+from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import DetailView
 from horilla.web import HttpNotFound, HttpResponse, RefreshResponse
 
@@ -101,13 +103,22 @@ class ReportDetailView(ReportDetailDataMixin, RecentlyViewedMixin, DetailView):
             request.session.get(f"report_preview_{self.object.pk}", {}),
         )
         if temp_report.model_class is None:
-            self.object.delete()
-            messages.error(
-                request,
-                str(
-                    "Module not found: the model linked to this report no longer exists. The report has been deleted."
-                ),
-            )
+            try:
+                self.object.delete()
+                messages.error(
+                    request,
+                    _(
+                        "Module not found: the model linked to this report no longer exists. The report has been deleted."
+                    ),
+                )
+            except ProtectedError:
+                messages.error(
+                    request,
+                    _(
+                        "Module not found: the model linked to this report no longer exists, "
+                        "and the report is used by a dashboard component, so it could not be deleted."
+                    ),
+                )
             list_url = str(reverse_lazy("reports:reports_list_view"))
             if request.headers.get("HX-Request") == "true":
                 resp = HttpResponse()

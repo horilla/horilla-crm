@@ -29,6 +29,7 @@ from horilla.db.models import (
 
 # First party imports (Horilla)
 from horilla.utils.html import escape
+from horilla.utils.translation import gettext_lazy as _
 
 register = template.Library()
 
@@ -722,6 +723,35 @@ def csv_contains(csv_value, item):
 def get_field_choices(report, field_name):
     """Return choices or related object options for the report's given field."""
     return report.get_field_choices(field_name)
+
+
+_AGGREGATE_LABELS = {
+    "Sum": _("Sum of %(field)s"),
+    "Avg": _("Avg of %(field)s"),
+    "Count": _("Count of %(field)s"),
+    "Max": _("Max of %(field)s"),
+    "Min": _("Min of %(field)s"),
+}
+
+
+@register.filter
+def pivot_col_label(name):
+    """Translate the built-in "Count" pivot column heading (display only)."""
+    return _("Count") if name == "Count" else name
+
+
+@register.filter
+def aggregate_label(name):
+    """Translate an aggregate column name like 'Sum of Amount' for display only.
+
+    The English name stays the lookup key everywhere else; this only changes
+    the text shown in a heading.
+    """
+    func, sep, field = str(name).partition(" of ")
+    label = _AGGREGATE_LABELS.get(func)
+    if not sep or label is None:
+        return name
+    return str(label) % {"field": field}
 
 
 @register.filter

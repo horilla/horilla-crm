@@ -7,6 +7,11 @@ import logging
 from functools import cached_property
 from urllib.parse import urlencode
 
+# Third-party imports (Django)
+from django.contrib import messages
+from django.db import DataError
+from django.http import Http404
+
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.activity.views import HorillaActivitySectionView
@@ -40,6 +45,7 @@ from horilla.utils.decorators import (
 from horilla.utils.html import escapejs
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
+from horilla.web import ScriptResponse
 
 # Local imports
 from horilla_crm.campaigns.filters import CampaignFilter
@@ -677,7 +683,7 @@ class CampaignRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView)
         ]
 
         members_config = {
-            "title": "Campaign Members",
+            "title": _("Campaign Members"),
             "columns": [
                 ("Name", "get_title"),
                 (
@@ -718,7 +724,7 @@ class CampaignRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView)
             ]
 
         child_campaigns_config = {
-            "title": "Child Campaigns",
+            "title": _("Child Campaigns"),
             "columns": [
                 (
                     Campaign._meta.get_field("campaign_name").verbose_name,
@@ -798,7 +804,7 @@ class CampaignRelatedListsTab(LoginRequiredMixin, HorillaRelatedListSectionView)
         ]
 
         opportunities_config = {
-            "title": "Related Opportunities",
+            "title": _("Related Opportunities"),
             "columns": [
                 (
                     Campaign._meta.get_field("opportunities")
@@ -900,7 +906,12 @@ class CampaignHierarchyView(LoginRequiredMixin, View):
         campaign_id = request.GET.get("id")
         if not campaign_id:
             return render(request, "403.html", {"modal": True})
-        campaign = get_object_or_404(Campaign, pk=campaign_id)
+        try:
+            campaign = get_object_or_404(Campaign, pk=campaign_id)
+        except (Http404, ValueError, TypeError, OverflowError, DataError):
+            # Missing, non-numeric (e.g. "abc") or oversized campaign id.
+            messages.error(request, _("Campaign not found."))
+            return ScriptResponse(msgs=True, close=True)
         root_campaign = _get_root_campaign(campaign)
         root = _build_campaign_tree(root_campaign)
         return render(

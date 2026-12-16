@@ -8,314 +8,413 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:15 dashboard.py:115 menu.py:66 models.py:202 tour.py:30 tour.py:59
 msgid "Accounts"
 msgstr "Konten"
 
-#, fuzzy
-#| msgid "Account Type"
+#: dashboard.py:83
 msgid "Accounts by Account Type"
-msgstr "Kontotyp"
+msgstr "Konten nach Kontotyp"
 
-msgid ""
-"Invalid parent account. This relationship would create a circular hierarchy."
-msgstr ""
+#: dashboard.py:104 dashboard.py:119
+msgid "Top Accounts by Revenue"
+msgstr "Top-Konten nach Umsatz"
 
-msgid "Select Account"
-msgstr "Konto auswählen"
-
-msgid "Select the account to assign as a child account."
-msgstr "Wählen Sie das Konto aus, das als Unterkonto zugewiesen werden soll."
-
-msgid "Please select an account."
-msgstr "Bitte wählen Sie ein Konto aus."
-
-msgid "This account already has a parent account assigned."
-msgstr "Dieses Konto hat bereits ein übergeordnetes Konto zugewiesen."
-
-msgid "An account cannot be its own parent."
-msgstr "Ein Konto kann nicht sein eigenes übergeordnetes Konto sein."
-
-msgid "Please select a valid account."
-msgstr "Bitte wählen Sie ein gültiges Konto aus."
-
-msgid "People"
-msgstr "Personen"
-
-msgid "Website"
-msgstr "Webseite"
-
-msgid "Referral"
-msgstr "Empfehlung"
-
-msgid "Event"
-msgstr "Veranstaltung"
-
-msgid "Campaign"
-msgstr "Kampagne"
-
-msgid "Phone"
-msgstr "Telefon"
-
-msgid "Email"
-msgstr "E-Mail"
-
-msgid "Social Media"
-msgstr "Soziale Medien"
-
-msgid "Partner"
-msgstr "Partner"
-
-msgid "Other"
-msgstr "Andere"
-
-msgid "Prospect"
-msgstr "Interessent"
-
-msgid "Customer - Direct"
-msgstr "Kunde - Direkt"
-
-msgid "Customer - Channel"
-msgstr "Kunde - Kanal"
-
-msgid "Channel Partner / Reseller"
-msgstr "Channel-Partner / Wiederverkäufer"
-
-msgid "Installation Partner"
-msgstr "Installationspartner"
-
-msgid "Technology Partner"
-msgstr "Technologiepartner"
-
-msgid "Finance"
-msgstr "Finanzen"
-
-msgid "Healthcare"
-msgstr "Gesundheitswesen"
-
-msgid "Manufacturing"
-msgstr "Fertigung"
-
-msgid "Agriculture"
-msgstr "Landwirtschaft"
-
-msgid "Construction"
-msgstr "Bau"
-
-msgid "Banking"
-msgstr "Bankwesen"
-
-msgid "Education"
-msgstr "Bildung"
-
-msgid "Insurance"
-msgstr "Versicherung"
-
-msgid "Public"
-msgstr "Öffentlich"
-
-msgid "Private"
-msgstr "Privat"
-
-msgid "Subsidiary"
-msgstr "Tochtergesellschaft"
-
-msgid "Account Name"
-msgstr "Kontoname"
-
-msgid "Account Number"
-msgstr "Kontonummer"
-
-msgid "Account Owner"
-msgstr "Kontoinhaber"
-
-msgid "Account Type"
-msgstr "Kontotyp"
-
-msgid "Account Site"
-msgstr "Kontostandort"
-
-msgid "Account Source"
-msgstr "Kontenquelle"
-
-msgid "Annual Revenue"
-msgstr "Jahresumsatz"
-
-msgid "Billing City"
-msgstr "Rechnungsstadt"
-
-msgid "Billing State"
-msgstr "Rechnungs-Bundesland"
-
-msgid "Billing District"
-msgstr "Rechnungsbezirk"
-
-msgid "Billing Zip"
-msgstr "Rechnungs-Postleitzahl"
-
-msgid "Shipping City"
-msgstr "Versandstadt"
-
-msgid "Shipping State"
-msgstr "Versand-Bundesland"
-
-msgid "Shipping District"
-msgstr "Versandbezirk"
-
-msgid "Shipping Zip"
-msgstr "Versand-Postleitzahl"
-
-msgid "Is Customer Portal"
-msgstr "Ist Kundenportal"
-
-msgid "Customer Priority"
-msgstr "Kundenpriorität"
-
-msgid "Parent Account"
-msgstr "Übergeordnetes Konto"
-
-msgid "Is Partner"
-msgstr "Ist Partner"
-
-msgid "Description"
-msgstr "Beschreibung"
-
-msgid "Industry"
-msgstr "Branche"
-
-msgid "Number of Employees"
-msgstr "Anzahl der Mitarbeiter"
-
-#, fuzzy
-#| msgid "Account Number"
-msgid "Contact Number"
-msgstr "Kontonummer"
-
-msgid "Fax"
-msgstr "Fax"
-
-msgid "Operating Hours"
-msgstr "Betriebszeiten"
-
-msgid "Ownership"
-msgstr "Eigentum"
-
-msgid "Rating"
-msgstr "Bewertung"
-
-msgid "Account Score"
-msgstr "Kontobewertung"
-
+#: dashboard.py:106 models.py:201 models.py:363
 msgid "Account"
 msgstr "Konto"
 
+#: dashboard.py:121
+msgid "Accounts with the highest annual revenue"
+msgstr "Konten mit dem höchsten Jahresumsatz"
+
+#: forms.py:97 forms.py:156 models.py:213 models.py:227
+msgid ""
+"Invalid parent account. This relationship would create a circular hierarchy."
+msgstr ""
+"Ungültiges übergeordnetes Konto. Diese Beziehung würde eine zirkuläre "
+"Hierarchie erzeugen."
+
+#: forms.py:169
+msgid "Select Account"
+msgstr "Konto auswählen"
+
+#: forms.py:182
+msgid "Select the account to assign as a child account."
+msgstr "Wählen Sie das Konto aus, das als Unterkonto zugewiesen werden soll."
+
+#: forms.py:251
+msgid "Please select an account."
+msgstr "Bitte wählen Sie ein Konto aus."
+
+#: forms.py:256
+msgid "This account already has a parent account assigned."
+msgstr "Dieses Konto hat bereits ein übergeordnetes Konto zugewiesen."
+
+#: forms.py:262 views/actions.py:312
+msgid "An account cannot be its own parent."
+msgstr "Ein Konto kann nicht sein eigenes übergeordnetes Konto sein."
+
+#: forms.py:272
+msgid "Please select a valid account."
+msgstr "Bitte wählen Sie ein gültiges Konto aus."
+
+#: menu.py:48
+msgid "People"
+msgstr "Personen"
+
+#: models.py:32
+msgid "Prospect"
+msgstr "Interessent"
+
+#: models.py:33
+msgid "Customer - Direct"
+msgstr "Kunde - Direkt"
+
+#: models.py:34
+msgid "Customer - Channel"
+msgstr "Kunde - Kanal"
+
+#: models.py:35
+msgid "Channel Partner / Reseller"
+msgstr "Channel-Partner / Wiederverkäufer"
+
+#: models.py:36
+msgid "Installation Partner"
+msgstr "Installationspartner"
+
+#: models.py:37
+msgid "Technology Partner"
+msgstr "Technologiepartner"
+
+#: models.py:38 models.py:47
+msgid "Other"
+msgstr "Andere"
+
+#: models.py:44
+msgid "Public"
+msgstr "Öffentlich"
+
+#: models.py:45
+msgid "Private"
+msgstr "Privat"
+
+#: models.py:46
+msgid "Subsidiary"
+msgstr "Tochtergesellschaft"
+
+#: models.py:50
+msgid "Account Name"
+msgstr "Kontoname"
+
+#: models.py:52
+msgid "Account Number"
+msgstr "Kontonummer"
+
+#: models.py:59
+msgid "Account Owner"
+msgstr "Kontoinhaber"
+
+#: models.py:65
+msgid "Account Type"
+msgstr "Kontotyp"
+
+#: models.py:67
+msgid "Account Site"
+msgstr "Kontostandort"
+
+#: models.py:72
+msgid "Account Source"
+msgstr "Kontenquelle"
+
+#: models.py:79
+msgid "Annual Revenue"
+msgstr "Jahresumsatz"
+
+#: models.py:82
+msgid "Billing City"
+msgstr "Rechnungsstadt"
+
+#: models.py:85
+msgid "Billing State"
+msgstr "Rechnungs-Bundesland"
+
+#: models.py:88
+msgid "Billing District"
+msgstr "Rechnungsbezirk"
+
+#: models.py:91
+msgid "Billing Zip"
+msgstr "Rechnungs-Postleitzahl"
+
+#: models.py:94
+msgid "Shipping City"
+msgstr "Versandstadt"
+
+#: models.py:97
+msgid "Shipping State"
+msgstr "Versand-Bundesland"
+
+#: models.py:100
+msgid "Shipping District"
+msgstr "Versandbezirk"
+
+#: models.py:103
+msgid "Shipping Zip"
+msgstr "Versand-Postleitzahl"
+
+#: models.py:106
+msgid "Is Customer Portal"
+msgstr "Ist Kundenportal"
+
+#: models.py:109
+msgid "Customer Priority"
+msgstr "Kundenpriorität"
+
+#: models.py:117
+msgid "Parent Account"
+msgstr "Übergeordnetes Konto"
+
+#: models.py:119
+msgid "Is Partner"
+msgstr "Ist Partner"
+
+#: models.py:121 views/actions.py:60
+msgid "Description"
+msgstr "Beschreibung"
+
+#: models.py:124
+msgid "Industry"
+msgstr "Branche"
+
+#: models.py:127
+msgid "Number of Employees"
+msgstr "Anzahl der Mitarbeiter"
+
+#: models.py:130
+msgid "Contact Number"
+msgstr "Kontaktnummer"
+
+#: models.py:132
+msgid "Fax"
+msgstr "Fax"
+
+#: models.py:133
+msgid "Website"
+msgstr "Webseite"
+
+#: models.py:135
+msgid "Operating Hours"
+msgstr "Betriebszeiten"
+
+#: models.py:141
+msgid "Ownership"
+msgstr "Eigentum"
+
+#: models.py:143
+msgid "Rating"
+msgstr "Bewertung"
+
+#: models.py:144
+msgid "Account Score"
+msgstr "Kontobewertung"
+
+#: models.py:370
 msgid "Partner Role"
 msgstr "Partnerrolle"
 
+#: models.py:376
 msgid "Partner Account"
 msgstr "Partnerkonto"
 
+#: models.py:382
 msgid "Partner Account Role"
 msgstr "Partnerkontorolle"
 
+#: models.py:383
 msgid "Partner Account Roles"
 msgstr "Partnerkontorollen"
 
+#: templates/account_hierarchy_modal.html:31
 msgid "Account Hierarchy"
 msgstr "Kontostandort"
 
-msgid "Close"
-msgstr "Schließen"
+#: tour.py:25
+msgid "Working with the Accounts List"
+msgstr "Arbeiten mit der Kontenliste"
 
-msgid "Account Information"
-msgstr "Kontoinformationen"
+#: tour.py:27
+msgid ""
+"Find the companies you work with, switch layouts, select rows and add a new "
+"account."
+msgstr ""
+"Finden Sie die Unternehmen, mit denen Sie arbeiten, wechseln Sie das Layout, "
+"wählen Sie Zeilen aus und fügen Sie ein neues Konto hinzu."
 
-msgid "Address Information"
-msgstr "Adressinformationen"
+#: tour.py:40
+msgid "accounts"
+msgstr "Konten"
 
-msgid "Additional Information"
-msgstr "Zusätzliche Informationen"
+#: tour.py:42
+msgid "An account is a company you do business with."
+msgstr "Ein Konto ist ein Unternehmen, mit dem Sie Geschäfte machen."
 
-msgid "Change Owner"
-msgstr "Besitzer ändern"
+#: tour.py:45
+msgid "Add a new account here. A short form opens."
+msgstr ""
+"Fügen Sie hier ein neues Konto hinzu. Es öffnet sich ein kurzes Formular."
 
-msgid "Add Contact Relationships"
-msgstr "Kontaktbeziehungen hinzufügen"
+#: tour.py:54
+msgid "Inside an Account"
+msgstr "Im Konto"
 
-msgid "Account not found or no longer exists."
-msgstr "Konto nicht gefunden oder nicht mehr vorhanden."
+#: tour.py:56
+msgid ""
+"The summary and tabs of an account: activity, contacts, deals, notes and "
+"history."
+msgstr ""
+"Die Zusammenfassung und die Registerkarten eines Kontos: Aktivitäten, "
+"Kontakte, Deals, Notizen und Verlauf."
 
-msgid "Add Child Account"
-msgstr "Unterkonto hinzufügen"
+#: tour.py:70
+msgid "One account in full: the company, its contacts and deals."
+msgstr "Ein Konto im Überblick: das Unternehmen, seine Kontakte und Deals."
 
-msgid "You must be logged in to perform this action."
-msgstr "Sie müssen angemeldet sein, um diese Aktion auszuführen."
-
-msgid "No parent account specified in the request."
-msgstr "Im Antrag wurde kein übergeordnetes Konto angegeben."
-
-msgid "This account already has a parent account."
-msgstr "Dieses Konto hat bereits ein übergeordnetes Konto."
-
-msgid "Child account assigned successfully."
-msgstr "Unterkonto erfolgreich zugewiesen."
-
-msgid "Invalid parent account ID format."
-msgstr "Ungültiges Format der übergeordneten Konto-ID."
-
-msgid "Account Partner"
-msgstr "Kontopartner"
-
-msgid "You don't have permission to perform this action."
-msgstr "Sie haben keine Berechtigung, diese Aktion auszuführen."
-
-msgid "This contact doesn't have a parent account."
-msgstr "Dieser Kontakt hat kein übergeordnetes Konto."
-
-msgid "An error occurred while removing the child account."
-msgstr "Beim Entfernen des Unterkontos ist ein Fehler aufgetreten."
-
-msgid "Edit"
-msgstr "Bearbeiten"
-
-msgid "Duplicate"
-msgstr "Duplizieren"
-
-msgid "New Contact"
-msgstr "Neuer Kontakt"
-
-msgid "Add Relationship"
-msgstr "Beziehung hinzufügen"
-
-msgid "Related Contacts"
-msgstr "Verwandte Kontakte"
-
+#: tour.py:75 views/detail.py:401
 msgid "Child Accounts"
 msgstr "Unterkonten"
 
-msgid "View Hierarchy"
-msgstr "Hierarchie anzeigen"
+#: tour.py:76
+msgid "Branches or subsidiaries of this company."
+msgstr "Niederlassungen oder Tochterunternehmen dieses Unternehmens."
 
+#: tour.py:80 views/detail.py:462
 msgid "Opportunities"
 msgstr "Chancen"
 
-#~ msgid "An unexpected error occurred while assigning the child account."
-#~ msgstr ""
-#~ "Beim Zuweisen des Unterkontos ist ein unerwarteter Fehler aufgetreten."
+#: tour.py:81
+msgid "Deals with this company."
+msgstr "Deals mit diesem Unternehmen."
 
+#: tour.py:85 views/detail.py:235
+msgid "Related Contacts"
+msgstr "Verwandte Kontakte"
+
+#: tour.py:86
+msgid "People who work at this company."
+msgstr "Personen, die bei diesem Unternehmen arbeiten."
+
+#: tour.py:90 views/detail.py:323
+msgid "Partner"
+msgstr "Partner"
+
+#: tour.py:91
+msgid "Other companies that work with this one, and their role."
+msgstr "Andere Unternehmen, die mit diesem zusammenarbeiten, und ihre Rolle."
+
+#: views/actions.py:57
+msgid "Account Information"
+msgstr "Kontoinformationen"
+
+#: views/actions.py:58
+msgid "Address Information"
+msgstr "Adressinformationen"
+
+#: views/actions.py:59
+msgid "Additional Information"
+msgstr "Zusätzliche Informationen"
+
+#: views/actions.py:65 views/actions.py:102
+msgid "Single-Step Form"
+msgstr "Einstufiges Formular"
+
+#: views/actions.py:73 views/actions.py:110
+msgid "Multi-Step Form"
+msgstr "Mehrstufiges Formular"
+
+#: views/actions.py:140 views/core.py:186
+msgid "Change Owner"
+msgstr "Besitzer ändern"
+
+#: views/actions.py:174
+msgid "Add Contact Relationships"
+msgstr "Kontaktbeziehungen hinzufügen"
+
+#: views/actions.py:246
+msgid "Account not found or no longer exists."
+msgstr "Konto nicht gefunden oder nicht mehr vorhanden."
+
+#: views/actions.py:281
+msgid "Add Child Account"
+msgstr "Unterkonto hinzufügen"
+
+#: views/actions.py:304
+msgid "No parent account specified in the request."
+msgstr "Im Antrag wurde kein übergeordnetes Konto angegeben."
+
+#: views/actions.py:316
+msgid "This account already has a parent account."
+msgstr "Dieses Konto hat bereits ein übergeordnetes Konto."
+
+#: views/actions.py:327
+msgid "Child account assigned successfully."
+msgstr "Unterkonto erfolgreich zugewiesen."
+
+#: views/actions.py:342
+msgid "Invalid parent account ID format."
+msgstr "Ungültiges Format der übergeordneten Konto-ID."
+
+#: views/actions.py:368
+msgid "Account Partner"
+msgstr "Kontopartner"
+
+#: views/actions.py:454
+msgid "You don't have permission to perform this action."
+msgstr "Sie haben keine Berechtigung, diese Aktion auszuführen."
+
+#: views/actions.py:461
+msgid "This contact doesn't have a parent account."
+msgstr "Dieser Kontakt hat kein übergeordnetes Konto."
+
+#: views/actions.py:473
 #, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_account} from {parent_account}'s child "
-#~ "accounts."
-#~ msgstr ""
-#~ "{child_account} wurde erfolgreich aus den Unterkonten von "
-#~ "{parent_account} entfernt."
+msgid ""
+"Successfully removed {child_account} from {parent_account}'s child accounts."
+msgstr ""
+"{child_account} wurde erfolgreich aus den Unterkonten von {parent_account} "
+"entfernt."
+
+#: views/actions.py:481
+msgid "An error occurred while removing the child account."
+msgstr "Beim Entfernen des Unterkontos ist ein Fehler aufgetreten."
+
+#: views/core.py:174 views/detail.py:281 views/detail.py:363
+#: views/detail.py:506
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: views/core.py:198
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: views/detail.py:188
+msgid "Add Relationship"
+msgstr "Beziehung hinzufügen"
+
+#: views/detail.py:211
+msgid "New Contact"
+msgstr "Neuer Kontakt"
+
+#: views/detail.py:448
+msgid "View Hierarchy"
+msgstr "Hierarchie anzeigen"

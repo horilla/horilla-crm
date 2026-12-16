@@ -8,114 +8,149 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:18 models.py:75
 msgid "Scoring Rules"
 msgstr "Bewertungsregeln"
 
+#: forms.py:40
 msgid "At least one condition must be provided."
 msgstr "Es muss mindestens eine Bedingung angegeben werden."
 
+#: models.py:27
 msgid "Rule Name"
 msgstr "Regelname"
 
+#: models.py:31
 msgid "Module"
 msgstr "Modul"
 
+#: models.py:34
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:74
 msgid "Scoring Rule"
 msgstr "Bewertungsregel"
 
+#: models.py:94
 msgid "Criterion Name"
 msgstr "Kriteriumsname"
 
+#: models.py:96
 msgid "Points to Award"
 msgstr "Zu vergebende Punkte"
 
+#: models.py:99
 msgid "Add"
-msgstr "Hinzufuegen"
+msgstr "Hinzufügen"
 
+#: models.py:99
 msgid "Sub"
 msgstr "Subtrahieren"
 
+#: models.py:101
 msgid "Operation Type"
 msgstr "Operationstyp"
 
+#: models.py:103 models.py:299
 msgid "Order"
 msgstr "Reihenfolge"
 
+#: models.py:140
 msgid "Scoring Criterion"
 msgstr "Bewertungskriterium"
 
+#: models.py:141
 msgid "Scoring Criteria"
 msgstr "Bewertungskriterien"
 
+#: models.py:286
 msgid "Field Name"
 msgstr "Feldname"
 
+#: models.py:290
 msgid "Operator"
 msgstr "Operator"
 
+#: models.py:292
 msgid "Value"
 msgstr "Wert"
 
+#: models.py:295
 msgid "AND"
 msgstr "UND"
 
+#: models.py:295
 msgid "OR"
 msgstr "ODER"
 
+#: models.py:297
 msgid "Logical Operator"
 msgstr "Logischer Operator"
 
+#: models.py:351
 msgid "Scoring Condition"
 msgstr "Bewertungsbedingung"
 
+#: models.py:352
 msgid "Scoring Conditions"
 msgstr "Bewertungsbedingungen"
 
+#: models.py:366
 msgid "Opened"
-msgstr "Geoeffnet"
+msgstr "Geöffnet"
 
+#: models.py:367
 msgid "Clicked"
 msgstr "Angeklickt"
 
+#: models.py:368
 msgid "Bounced"
-msgstr "Zurueckgesendet"
+msgstr "Zurückgesendet"
 
+#: templates/scoring_rule/scoring_rule_detail_view.html:19
 msgid "Criteria"
 msgstr "Kriterien"
 
+#: templates/scoring_rule/scoring_rule_detail_view.html:20
+#: templates/scoring_rule/scoring_rule_detail_view.html:46
 msgid "Points"
 msgstr "Punkte"
 
+#: templates/scoring_rule/scoring_rule_detail_view.html:24
 msgid "Actions"
 msgstr "Aktionen"
 
+#: templates/scoring_rule/scoring_rule_detail_view.html:56
+#: templates/scoring_rule/scoring_rule_detail_view.html:64
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: templates/scoring_rule/scoring_rule_detail_view.html:72
+#: templates/scoring_rule/scoring_rule_detail_view.html:82
 msgid "Delete"
-msgstr "Loeschen"
+msgstr "Löschen"
 
+#: templates/scoring_rule/scoring_rule_detail_view.html:96
 msgid "Nothing to show yet. Please add your Criteria"
-msgstr "Noch nichts anzuzeigen. Bitte fuegen Sie Ihre Kriterien hinzu."
+msgstr "Noch nichts anzuzeigen. Bitte fügen Sie Ihre Kriterien hinzu."
 
+#: views/scoring_rule.py:73
 msgid "Define rules that automatically score leads and opportunities."
 msgstr ""
+"Definieren Sie Regeln, die Interessenten und Verkaufschancen automatisch "
+"bewerten."
 
+#: views/scoring_rule.py:216 views/scoring_rule.py:358
 msgid "The requested data does not exist."
 msgstr "Die angeforderten Daten existieren nicht."
-
-msgid "Create New Rule Criteria"
-msgstr "Neue Regelkriterien erstellen"

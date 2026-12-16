@@ -8,351 +8,650 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 19:52+0000\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language-Team: German\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Custom Fields"
-msgstr ""
-
-msgid "You do not have permission to edit this."
-msgstr ""
-
-msgid "You do not have permission to view this."
-msgstr ""
-
-msgid "This field is required."
-msgstr ""
-
-msgid "Enter a valid number."
-msgstr ""
-
-msgid "Select a valid choice."
-msgstr ""
-
-msgid "Model"
-msgstr ""
-
-msgid "Option 1, Option 2, Option 3"
-msgstr ""
-
-msgid "Choices are required for Multiple Choice fields."
-msgstr ""
-
-msgid "Custom fields are only supported for Leads and Opportunities."
-msgstr ""
-
-msgid "Custom Field"
-msgstr ""
-
-msgid "Small Text"
-msgstr ""
-
-msgid "Large Text"
-msgstr ""
-
-msgid "Number"
-msgstr ""
-
-msgid "Multiple Choice"
-msgstr ""
-
-msgid "Field Name"
-msgstr ""
-
-msgid "Field Type"
-msgstr ""
-
-msgid "Required"
-msgstr ""
-
-msgid "Comma-separated list of choices (only for Multiple Choice type)"
-msgstr ""
-
-msgid "Choices"
-msgstr ""
-
-msgid "Display Order"
-msgstr ""
-
-msgid "Field Definition"
-msgstr ""
-
-msgid "Object ID"
-msgstr ""
-
-msgid "Value"
-msgstr ""
-
-msgid "Numeric Value"
-msgstr ""
-
-msgid "Custom Field Value"
-msgstr ""
-
-msgid "Custom Field Values"
-msgstr ""
-
-#, python-format
-msgid "Enter %(name)s"
-msgstr ""
-
+#: __version__.py:12
 msgid ""
-"Define custom fields to capture additional information on Leads and "
-"Opportunities."
+"Configure fields on opted-in models: add custom fields, choose which fields "
+"are required or optional, and set which fields appear on a form and in what "
+"order, per company."
 msgstr ""
+"Felder in aktivierten Modellen konfigurieren: benutzerdefinierte Felder "
+"hinzufügen, festlegen, welche Felder erforderlich oder optional sind, und "
+"bestimmen, welche Felder in einem Formular und in welcher Reihenfolge "
+"erscheinen, pro Unternehmen."
 
-msgid "Name"
-msgstr ""
-
-msgid "Type"
-msgstr ""
-
-msgid "Order"
-msgstr ""
-
-msgid "Edit"
-msgstr ""
-
-msgid "Delete"
-msgstr ""
-
+#: __version__.py:19
 msgid ""
-"Define extra fields on Leads and Opportunities. Configure them in Settings "
-"and use them on create/edit forms, detail views, list columns, filters, and "
-"exports."
+"A Boolean custom field type is available, and custom field requirements are "
+"managed from Field Requirements. The list reloads and shows the success "
+"message after a custom field is deleted."
 msgstr ""
+"Ein benutzerdefinierter Feldtyp „Boolesch“ ist verfügbar, und die "
+"Anforderungen benutzerdefinierter Felder werden unter „Feldanforderungen“ "
+"verwaltet. Die Liste wird neu geladen und zeigt die Erfolgsmeldung an, "
+"nachdem ein benutzerdefiniertes Feld gelöscht wurde."
 
+#: __version__.py:25
 msgid ""
-"Add a Custom Fields settings app for Leads and Opportunities. Support small "
-"text, large text, number, and multiple choice fields. Inject values into "
-"create/edit forms, detail views, list columns, record filters, and exports "
-"without changing Horilla core."
+"A new form layout opens in edit mode. An applied-filter chip shows the "
+"custom field's name. Navbars with no model skip applied-filter relabelling."
 msgstr ""
+"Ein neues Formularlayout wird im Bearbeitungsmodus geöffnet. Ein Chip für "
+"angewendete Filter zeigt den Namen des benutzerdefinierten Felds. "
+"Navigationsleisten ohne Modell überspringen die Umbenennung angewendeter "
+"Filter."
 
+#: __version__.py:31
+msgid "List search covers field-management fields."
+msgstr "Die Listensuche umfasst Felder der Feldverwaltung."
+
+#: __version__.py:35
 msgid ""
-"Configure which fields are required or optional on opted-in models, per "
-"company."
+"The form layout Cancel button sits in the navbar. Custom-field conditions "
+"can use audit fields."
 msgstr ""
+"Die Schaltfläche „Abbrechen“ des Formularlayouts befindet sich in der "
+"Navigationsleiste. Bedingungen benutzerdefinierter Felder können Audit-"
+"Felder verwenden."
 
-msgid "Add a dedicated Settings menu icon for Field Requirements."
-msgstr ""
-
+#: __version__.py:40
 msgid ""
-"Stop forcing verbose names into title case on forms and models. Drop the "
-"bundled initial migration so the app ships migration-free with the current "
-"registry."
+"Offer this fiscal period, quarter and year on custom date and datetime "
+"filters, using the same bounds as model date fields."
 msgstr ""
+"Diesen Geschäftszeitraum, dieses Quartal und dieses Jahr bei "
+"benutzerdefinierten Datums- und Datum/Uhrzeit-Filtern anbieten, mit "
+"denselben Grenzen wie bei Modell-Datumsfeldern."
 
+#: __version__.py:45
 msgid ""
-"Register field requirements as a self-contained contrib feature. Lead and "
-"Opportunity opt in through the feature registry; models that cannot store an "
-"empty value cannot be relaxed. Per-company FieldRequirement rows resolve "
-"through get_field_requirements_for_model. Admins configure overrides on a "
-"dedicated settings page. Opted-in create and edit forms pick up those "
-"overrides through FormExtension discovery."
+"Merge the Custom Fields, Field Requirements and Form Layouts apps into one "
+"Field Management app with a single Settings menu entry. Feature registry "
+"names are unchanged; existing installs are upgraded by migrate alone, "
+"keeping data and permissions. Full Width on form layouts and custom fields. "
+"Use custom fields in conditions, reports, dashboards, grouping, filters and "
+"import, including date comparisons. Skip custom layouts on partial forms "
+"that declare their own fields. Stop Kanban group settings from crashing when "
+"the app label is missing."
 msgstr ""
+"Die Apps „Benutzerdefinierte Felder“, „Feldanforderungen“ und "
+"„Formularlayouts“ zu einer einzigen App „Feldverwaltung“ mit einem einzigen "
+"Eintrag im Einstellungsmenü zusammenführen. Namen der Feature-Registry "
+"bleiben unverändert; bestehende Installationen werden allein durch migrate "
+"aktualisiert, wobei Daten und Berechtigungen erhalten bleiben. „Volle "
+"Breite“ bei Formularlayouts und benutzerdefinierten Feldern. "
+"Benutzerdefinierte Felder in Bedingungen, Berichten, Dashboards, "
+"Gruppierung, Filtern und Import verwenden, einschließlich Datumsvergleichen. "
+"Benutzerdefinierte Layouts bei Teilformularen überspringen, die ihre eigenen "
+"Felder deklarieren. Abstürze der Kanban-Gruppeneinstellungen bei fehlendem "
+"App-Label verhindern."
 
-msgid "Field Requirements"
-msgstr ""
+#: apps.py:18 menu.py:16
+msgid "Field Management"
+msgstr "Feldverwaltung"
 
+#: extensions/custom_fields_condition_field.py:107 hooks/filter.py:73
+#: hooks/filter.py:391
+msgid "True"
+msgstr "Wahr"
+
+#: extensions/custom_fields_condition_field.py:107 hooks/filter.py:74
+#: hooks/filter.py:391
+msgid "False"
+msgstr "Falsch"
+
+#: extensions/custom_fields_group_by.py:103
+msgid "None"
+msgstr "Keine"
+
+#: extensions/form_layouts.py:57
+msgid "Custom Layout"
+msgstr "Benutzerdefiniertes Layout"
+
+#: forms.py:50
 #, python-format
 msgid "%(label)s (always required)"
-msgstr ""
+msgstr "%(label)s (immer erforderlich)"
 
+#: forms.py:55 forms.py:68
+#, python-format
+msgid "%(label)s (Required)"
+msgstr "%(label)s (erforderlich)"
+
+#: forms.py:90 forms.py:165
 msgid "Select Model"
-msgstr ""
+msgstr "Modell auswählen"
 
+#: forms.py:104 models.py:63 models.py:236 views/field_requirements.py:117
+#: views/field_requirements.py:123
 msgid "Field"
-msgstr ""
+msgstr "Feld"
 
-msgid "Select Field"
-msgstr ""
+#: forms.py:166 forms.py:253 models.py:61 models.py:234 models.py:416
+#: models.py:476 views/custom_fields.py:97 views/field_requirements.py:116
+#: views/field_requirements.py:122 views/form_layouts.py:124
+msgid "Model"
+msgstr "Modell"
 
-msgid "Company"
-msgstr ""
+#: forms.py:259
+msgid "Option 1, Option 2, Option 3"
+msgstr "Option 1, Option 2, Option 3"
 
-msgid "Created By"
-msgstr ""
+#: forms.py:300
+msgid "HTML is not allowed in Field Name."
+msgstr "HTML ist im Feldnamen nicht erlaubt."
 
-msgid "Updated By"
-msgstr ""
+#: forms.py:310
+msgid "Choices are required for this field type."
+msgstr "Für diesen Feldtyp sind Auswahlmöglichkeiten erforderlich."
 
+#: forms.py:318
+msgid "Custom fields are not supported for this model."
+msgstr "Benutzerdefinierte Felder werden für dieses Modell nicht unterstützt."
+
+#: hooks/detail.py:256 models.py:393
+msgid "Yes"
+msgstr "Ja"
+
+#: hooks/detail.py:257 models.py:393
+msgid "No"
+msgstr "Nein"
+
+#: hooks/detail.py:303 hooks/detail.py:312 hooks/detail.py:319
+#: hooks/detail.py:324
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: hooks/detail.py:307 hooks/detail.py:314 hooks/detail.py:321
+msgid "Select a valid choice."
+msgstr "Wählen Sie eine gültige Option aus."
+
+#: hooks/detail.py:329
+msgid "Enter a valid number."
+msgstr "Geben Sie eine gültige Zahl ein."
+
+#: hooks/detail.py:332
+msgid "Enter a valid date."
+msgstr "Geben Sie ein gültiges Datum ein."
+
+#: hooks/detail.py:335
+msgid "Enter a valid date/time."
+msgstr "Geben Sie ein gültiges Datum mit Uhrzeit ein."
+
+#: hooks/detail.py:359
+msgid "You don't have permission to change this field."
+msgstr "Sie haben keine Berechtigung, dieses Feld zu ändern."
+
+#: menu.py:21 models.py:441 views/custom_fields.py:56
+msgid "Custom Fields"
+msgstr "Benutzerdefinierte Felder"
+
+#: menu.py:31 views/form_layouts.py:82
+msgid "Form Layout"
+msgstr "Formularlayout"
+
+#: menu.py:41 models.py:79
+msgid "Field Requirements"
+msgstr "Feldanforderungen"
+
+#: models.py:66 models.py:142 models.py:422
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:109
+#: templates/field_management/form_layouts/partials/layout_view_list.html:52
+#: views/custom_fields.py:99
+msgid "Required"
+msgstr "Erforderlich"
+
+#: models.py:68
 msgid ""
 "When enabled the field must be filled in. When disabled the field becomes "
 "optional on create and edit forms."
 msgstr ""
+"Wenn aktiviert, muss das Feld ausgefüllt werden. Wenn deaktiviert, ist das "
+"Feld in Erstellungs- und Bearbeitungsformularen optional."
 
+#: models.py:78
 msgid "Field Requirement"
-msgstr ""
+msgstr "Feldanforderung"
 
+#: models.py:142
 msgid "Optional"
-msgstr ""
+msgstr "Optional"
 
+#: models.py:172 views/form_layouts.py:195
 msgid "Select a valid model."
-msgstr ""
+msgstr "Wählen Sie ein gültiges Modell aus."
 
+#: models.py:178
 #, python-format
 msgid "%(model)s does not support configurable field requirements."
-msgstr ""
+msgstr "%(model)s unterstützt keine konfigurierbaren Feldanforderungen."
 
+#: models.py:191
 #, python-format
 msgid "%(field)s is not a field on %(model)s."
-msgstr ""
+msgstr "%(field)s ist kein Feld von %(model)s."
 
+#: models.py:197
 msgid "This field cannot be configured."
-msgstr ""
+msgstr "Dieses Feld kann nicht konfiguriert werden."
 
+#: models.py:203 registry/field_requirements.py:113
 #, python-format
 msgid ""
 "%(field)s cannot be made optional because the database has no way to store "
 "an empty value for it. Allow null values on the field first."
 msgstr ""
+"%(field)s kann nicht optional gemacht werden, da die Datenbank für dieses "
+"Feld keinen leeren Wert speichern kann. Erlauben Sie zuerst Nullwerte für "
+"das Feld."
 
-msgid ""
-"Choose which fields your team must fill in when creating or editing records."
-msgstr ""
-
-msgid "Requirement"
-msgstr ""
-
-msgid ""
-"Choose which fields appear on the form of opted-in models, and in what "
-"order, per company."
-msgstr ""
-
-msgid ""
-"Offer the saved layout as an opt-in \"Custom Layout\" form mode next to the "
-"default form, instead of redirecting create requests to it. Applies to edit "
-"requests as well as create; the default form and the wizard are never "
-"intercepted, and a hidden optional field never loses its stored value on an "
-"existing record."
-msgstr ""
-
-msgid ""
-"Register form layouts as a self-contained contrib feature. Lead and "
-"Opportunity opt in through the feature registry. Per-company FormLayoutField "
-"rows hide optional fields and reorder the single-page create form; a model "
-"with a saved layout opens that form instead of the multi-step wizard. Edit "
-"forms are never changed."
-msgstr ""
-
-msgid "Form Layouts"
-msgstr ""
-
-msgid "Form Layout"
-msgstr ""
-
+#: models.py:239
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:167
 msgid "Show on Form"
-msgstr ""
+msgstr "Im Formular anzeigen"
 
+#: models.py:241
 msgid "Sequence"
-msgstr ""
+msgstr "Reihenfolge"
 
+#: models.py:242 models.py:431
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:128
+#: templates/field_management/form_layouts/partials/layout_view_list.html:47
+msgid "Full Width"
+msgstr "Volle Breite"
+
+#: models.py:249
 msgid "Form Layout Field"
-msgstr ""
+msgstr "Formularlayout-Feld"
 
+#: models.py:250
 msgid "Form Layout Fields"
-msgstr ""
+msgstr "Formularlayout-Felder"
 
-msgid ""
-"Choose which fields appear and in what order. Offered as a Custom Layout "
-"form mode alongside the default form, on both create and edit."
-msgstr ""
+#: models.py:403
+msgid "Small Text"
+msgstr "Kurztext"
 
-msgid "No model supports a configurable form yet."
-msgstr ""
+#: models.py:404
+msgid "Large Text"
+msgstr "Langtext"
 
-#, python-format
-msgid "Editing the %(model)s form layout"
-msgstr ""
+#: models.py:405
+msgid "Number"
+msgstr "Zahl"
 
-msgid "Custom layout: available as a Custom Layout form mode"
-msgstr ""
+#: models.py:406
+msgid "Multiple Choice"
+msgstr "Mehrfachauswahl"
 
-msgid "Default form in use"
-msgstr ""
+#: models.py:407
+msgid "Single Choice"
+msgstr "Einzelauswahl"
 
-msgid "Reset this form to the default layout?"
-msgstr ""
+#: models.py:408
+msgid "Date"
+msgstr "Datum"
 
-msgid "Reset to Default"
-msgstr ""
+#: models.py:409
+msgid "Date and Time"
+msgstr "Datum und Uhrzeit"
 
-msgid "Edit Layout"
-msgstr ""
+#: models.py:410
+msgid "Boolean"
+msgstr "Boolesch"
 
-msgid "Discard your unsaved changes?"
-msgstr ""
+#: models.py:418
+msgid "Field Name"
+msgstr "Feldname"
 
-msgid ""
-"Drag a field by its handle, or use the arrows, to change its position. "
-"Switch a field off to hide it from the Custom Layout mode. Required fields "
-"always stay on the form."
-msgstr ""
+#: models.py:420
+msgid "Field Type"
+msgstr "Feldtyp"
 
-msgid "fields shown"
+#: models.py:425
+msgid "Comma-separated list of choices (only for Multiple Choice type)"
 msgstr ""
+"Kommagetrennte Liste von Auswahlmöglichkeiten (nur für den Typ "
+"„Mehrfachauswahl“)"
 
+#: models.py:426
+msgid "Choices"
+msgstr "Auswahlmöglichkeiten"
+
+#: models.py:428
+msgid "Display Order"
+msgstr "Anzeigereihenfolge"
+
+#: models.py:432
+msgid "Span both columns of the form."
+msgstr "Beide Spalten des Formulars überspannen."
+
+#: models.py:440
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:104
+#: templates/field_management/form_layouts/partials/layout_view_list.html:40
+msgid "Custom Field"
+msgstr "Benutzerdefiniertes Feld"
+
+#: models.py:471
+msgid "Field Definition"
+msgstr "Felddefinition"
+
+#: models.py:478
+msgid "Object ID"
+msgstr "Objekt-ID"
+
+#: models.py:480
+msgid "Value"
+msgstr "Wert"
+
+#: models.py:486
+msgid "Numeric Value"
+msgstr "Numerischer Wert"
+
+#: models.py:488
+msgid "Date Value"
+msgstr "Datumswert"
+
+#: models.py:490
+msgid "Date and Time Value"
+msgstr "Datums- und Uhrzeitwert"
+
+#: models.py:497
+msgid "Custom Field Value"
+msgstr "Wert des benutzerdefinierten Felds"
+
+#: models.py:498
+msgid "Custom Field Values"
+msgstr "Werte des benutzerdefinierten Felds"
+
+#: models.py:562
+msgid "Can add Custom Field"
+msgstr "Kann benutzerdefiniertes Feld hinzufügen"
+
+#: models.py:563
+msgid "Can change Custom Field"
+msgstr "Kann benutzerdefiniertes Feld ändern"
+
+#: models.py:564
+msgid "Can delete Custom Field"
+msgstr "Kann benutzerdefiniertes Feld löschen"
+
+#: models.py:565
+msgid "Can view Custom Field"
+msgstr "Kann benutzerdefiniertes Feld anzeigen"
+
+#: models.py:566
+msgid "Can create own Custom Field"
+msgstr "Kann eigenes benutzerdefiniertes Feld erstellen"
+
+#: models.py:567
+msgid "Can change own Custom Field"
+msgstr "Kann eigenes benutzerdefiniertes Feld ändern"
+
+#: models.py:568
+msgid "Can delete own Custom Field"
+msgstr "Kann eigenes benutzerdefiniertes Feld löschen"
+
+#: models.py:569
+msgid "Can view own Custom Field"
+msgstr "Kann eigenes benutzerdefiniertes Feld anzeigen"
+
+#: models.py:570
+msgid "Can add Custom Field Value"
+msgstr "Kann Wert eines benutzerdefinierten Felds hinzufügen"
+
+#: models.py:571
+msgid "Can change Custom Field Value"
+msgstr "Kann Wert eines benutzerdefinierten Felds ändern"
+
+#: models.py:572
+msgid "Can delete Custom Field Value"
+msgstr "Kann Wert eines benutzerdefinierten Felds löschen"
+
+#: models.py:573
+msgid "Can view Custom Field Value"
+msgstr "Kann Wert eines benutzerdefinierten Felds anzeigen"
+
+#: models.py:574
+msgid "Can create own Custom Field Value"
+msgstr "Kann eigenen Wert eines benutzerdefinierten Felds erstellen"
+
+#: models.py:575
+msgid "Can change own Custom Field Value"
+msgstr "Kann eigenen Wert eines benutzerdefinierten Felds ändern"
+
+#: models.py:576
+msgid "Can delete own Custom Field Value"
+msgstr "Kann eigenen Wert eines benutzerdefinierten Felds löschen"
+
+#: models.py:577
+msgid "Can view own Custom Field Value"
+msgstr "Kann eigenen Wert eines benutzerdefinierten Felds anzeigen"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:23
+msgid "Search Fields…"
+msgstr "Felder suchen …"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:38
+msgid "All"
+msgstr "Alle"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:46
+#: templates/field_management/form_layouts/partials/layout_view_list.html:56
+msgid "Shown"
+msgstr "Angezeigt"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:54
+#: templates/field_management/form_layouts/partials/layout_view_list.html:58
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:62
 msgid "Show all"
-msgstr ""
+msgstr "Alle anzeigen"
 
-msgid "Hide optional fields"
-msgstr ""
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:63
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:69
+msgid "Hide optional"
+msgstr "Optionale ausblenden"
 
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:64
+msgid "Show all listed fields on the form"
+msgstr "Alle aufgelisteten Felder im Formular anzeigen"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:65
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:66
+msgid "Hide all listed optional fields. Required fields stay on."
+msgstr ""
+"Alle aufgelisteten optionalen Felder ausblenden. Erforderliche Felder "
+"bleiben sichtbar."
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:82
 msgid "Drag to reorder"
-msgstr ""
+msgstr "Zum Neuordnen ziehen"
 
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:114
+msgid "Span both columns on the form"
+msgstr "Beide Spalten im Formular überspannen"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:136
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:137
 msgid "Move up"
-msgstr ""
+msgstr "Nach oben"
 
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:145
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:146
 msgid "Move down"
-msgstr ""
+msgstr "Nach unten"
 
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:154
 msgid ""
 "Required fields are always shown. Make the field optional in Field "
 "Requirements to hide it."
 msgstr ""
+"Pflichtfelder werden immer angezeigt. Machen Sie das Feld unter "
+"„Feldanforderungen“ optional, um es auszublenden."
 
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:190
+msgid "No fields match your search."
+msgstr "Keine Felder entsprechen Ihrer Suche."
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:191
+msgid "No fields are shown."
+msgstr "Es werden keine Felder angezeigt."
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:192
+msgid "No fields are hidden."
+msgstr "Es sind keine Felder ausgeblendet."
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:199
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:202
+msgid "Clear search"
+msgstr "Suche löschen"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:200
+msgid "Show all fields"
+msgstr "Alle Felder anzeigen"
+
+#: templates/field_management/form_layouts/partials/layout_edit_form.html:209
 msgid "You have unsaved changes."
-msgstr ""
+msgstr "Sie haben nicht gespeicherte Änderungen."
 
-msgid "Cancel"
-msgstr ""
-
-msgid "Save Layout"
-msgstr ""
-
+#: templates/field_management/form_layouts/partials/layout_view_list.html:6
 msgid "No layout saved yet. The standard form with every field is used."
 msgstr ""
+"Noch kein Layout gespeichert. Es wird das Standardformular mit allen Feldern "
+"verwendet."
 
+#: templates/field_management/form_layouts/partials/layout_view_list.html:8
 msgid "Click Edit Layout to choose fields and their order."
 msgstr ""
+"Klicken Sie auf „Layout bearbeiten“, um Felder und deren Reihenfolge "
+"auszuwählen."
 
+#: templates/field_management/form_layouts/partials/layout_view_list.html:15
 msgid "You can view this layout but not change it."
-msgstr ""
+msgstr "Sie können dieses Layout anzeigen, aber nicht ändern."
 
+#: templates/field_management/form_layouts/partials/layout_view_list.html:21
+msgid "fields shown"
+msgstr "Felder angezeigt"
+
+#: utils/custom_fields.py:193 utils/custom_fields.py:206
+#: utils/custom_fields.py:220
 #, python-format
-msgid "%(shown)s of %(total)s fields are shown in the Custom Layout mode"
-msgstr ""
+msgid "Enter %(name)s"
+msgstr "%(name)s eingeben"
 
-msgid "Shown"
+#: views/custom_fields.py:58
+msgid ""
+"Define custom fields to capture additional information on Leads and "
+"Opportunities."
 msgstr ""
+"Definieren Sie benutzerdefinierte Felder, um zusätzliche Informationen zu "
+"Interessenten und Verkaufschancen zu erfassen."
 
-msgid "Hidden"
+#: views/custom_fields.py:96
+msgid "Name"
+msgstr "Name"
+
+#: views/custom_fields.py:98
+msgid "Type"
+msgstr "Typ"
+
+#: views/custom_fields.py:100
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: views/custom_fields.py:115
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: views/custom_fields.py:127 views/form_layouts.py:142
+#: views/form_layouts.py:393
+msgid "Delete"
+msgstr "Löschen"
+
+#: views/field_requirements.py:65
+msgid ""
+"Choose which fields your team must fill in when creating or editing records."
 msgstr ""
+"Legen Sie fest, welche Felder Ihr Team beim Erstellen oder Bearbeiten von "
+"Datensätzen ausfüllen muss."
 
-msgid "Custom Layout"
+#: views/field_requirements.py:118 views/field_requirements.py:124
+msgid "Requirement"
+msgstr "Anforderung"
+
+#: views/form_layouts.py:84 views/form_layouts.py:297
+msgid ""
+"Choose which fields appear and in what order. Available as a Custom Layout "
+"mode on create and edit forms."
 msgstr ""
+"Legen Sie fest, welche Felder in welcher Reihenfolge erscheinen. Verfügbar "
+"als Modus „Benutzerdefiniertes Layout“ in Erstellungs- und "
+"Bearbeitungsformularen."
 
+#: views/form_layouts.py:125
+msgid "Fields Shown"
+msgstr "Angezeigte Felder"
+
+#: views/form_layouts.py:126
+msgid "Last Updated"
+msgstr "Zuletzt aktualisiert"
+
+#: views/form_layouts.py:185
+msgid "Create Form Layout"
+msgstr "Formularlayout erstellen"
+
+#: views/form_layouts.py:204
+msgid "Form layout created."
+msgstr "Formularlayout erstellt."
+
+#: views/form_layouts.py:320
+msgid "All form layouts"
+msgstr "Alle Formularlayouts"
+
+#: views/form_layouts.py:334
+#, python-format
+msgid "%(model)s Form Layout"
+msgstr "Formularlayout für %(model)s"
+
+#: views/form_layouts.py:355
+msgid "Save Layout"
+msgstr "Layout speichern"
+
+#: views/form_layouts.py:364
+msgid "Edit Layout"
+msgstr "Layout bearbeiten"
+
+#: views/form_layouts.py:377
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: views/form_layouts.py:385
+msgid "Discard your unsaved changes?"
+msgstr "Nicht gespeicherte Änderungen verwerfen?"
+
+#: views/form_layouts.py:401
+msgid "Delete this form layout? The create form goes back to the default."
+msgstr ""
+"Dieses Formularlayout löschen? Das Erstellungsformular kehrt zum Standard "
+"zurück."
+
+#: views/form_layouts.py:446
 msgid "Create form layout saved."
-msgstr ""
+msgstr "Erstellungsformular-Layout gespeichert."
 
+#: views/form_layouts.py:464
 msgid "Create form reset to the default layout."
-msgstr ""
+msgstr "Erstellungsformular auf das Standardlayout zurückgesetzt."

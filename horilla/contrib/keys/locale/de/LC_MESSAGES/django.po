@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,24 +16,76 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:11
 msgid "Module providing customizable keyboard shortcuts."
 msgstr "Modul zur Bereitstellung anpassbarer Tastenkombinationen."
 
+#: __version__.py:15
+msgid ""
+"The shortcut key form fields run Page, Command Key, Key, and its dropdowns "
+"use the shared select."
+msgstr ""
+"Die Formularfelder für Tastenkombinationen laufen über Seite, Befehlstaste "
+"und Taste, und ihre Dropdowns verwenden die gemeinsame Auswahl."
+
+#: __version__.py:20
+msgid "Delete follows the shared delete and delete-own rules."
+msgstr ""
+"Das Löschen folgt den gemeinsamen Regeln für Löschen und Eigenes löschen."
+
+#: __version__.py:24
+msgid ""
+"Short key search matches the page title, path, key and command, and the list "
+"applies that search."
+msgstr ""
+"Die Suche nach Tastenkombinationen berücksichtigt Seitentitel, Pfad, Taste "
+"und Befehl, und die Liste wendet diese Suche an."
+
+#: __version__.py:29
+msgid "Close cross-tenant and privilege-escalation gaps in the Short Keys API."
+msgstr ""
+"Mandantenübergreifende Lücken und Lücken bei der Rechteausweitung in der "
+"Short-Keys-API schließen."
+
+#: __version__.py:33
+msgid ""
+"Unify short-keys settings on my_settings_list_shell. Derive list column "
+"labels from model verbose_name; wrap remaining form strings with gettext; "
+"add indexes on frequently filtered fields."
+msgstr ""
+"Einstellungen für Tastenkombinationen auf my_settings_list_shell "
+"vereinheitlichen. Spaltenbezeichnungen von Listen aus dem verbose_name des "
+"Modells ableiten; verbleibende Formular-Zeichenketten mit gettext "
+"umschließen; Indizes für häufig gefilterte Felder hinzufügen."
+
+#: __version__.py:39
+msgid "Apply runtime viewport fit on the short-keys settings list."
+msgstr ""
+"Laufzeit-Viewport-Anpassung auf die Einstellungsliste für "
+"Tastenkombinationen anwenden."
+
+#: __version__.py:43
 msgid ""
 "Tie shortcut keys to the user's company with all_objects lookups and sync "
 "company on user company change so shortcuts stay visible across active "
 "company switches."
 msgstr ""
+"Tastenkürzel werden dem Unternehmen des Benutzers über all_objects-Abfragen "
+"zugeordnet, und das Unternehmen wird bei einem Wechsel des "
+"Benutzerunternehmens synchronisiert, damit Kürzel beim Wechsel des aktiven "
+"Unternehmens sichtbar bleiben."
 
+#: __version__.py:48
 msgid ""
 "Migrated signal and timezone imports to the horilla shims, standardized "
 "first-party import groups, and added docstrings for pylint compliance; "
 "shortcuts unchanged."
 msgstr ""
 "Signal- und Zeitzonenimporte zu den horilla-Shims migriert, interne "
-"Importgruppen standardisiert und Docstrings fuer pylint-Konformitaet "
-"hinzugefuegt; Tastenkombinationen unveraendert."
+"Importgruppen standardisiert und Docstrings für pylint-Konformität "
+"hinzugefügt; Tastenkombinationen unveraendert."
 
+#: __version__.py:53
 msgid ""
 "Release 1.10: keyboard shortcuts ship under contrib with app label keys. "
 "URLs, registrations, shortcuts metadata, templates, and static paths updated "
@@ -43,6 +95,7 @@ msgstr ""
 "keys ausgeliefert. URLs, Registrierungen, Metadaten der Tastenkombinationen, "
 "Vorlagen und statische Pfade wurden aktualisiert."
 
+#: __version__.py:59
 msgid ""
 "Migrated from Django AppConfig to Horilla AppLauncher and replaced "
 "Djangoutilities with horilla.utils.decorators, horilla.utils.translation, "
@@ -52,68 +105,94 @@ msgstr ""
 "Hilfsprogramme durch horilla.utils.decorators, horilla.utils.translation und "
 "horilla.shortcuts wo anwendbar."
 
+#: apps.py:18
 msgid "Keyboard Shortcuts"
 msgstr "Tastenkombinationen"
 
-msgid "Command Key"
-msgstr "Befehlstaste"
-
-msgid "Short Keys"
-msgstr "Kurztasten"
-
-msgid "User"
-msgstr "Benutzer"
-
+#: forms.py:96 models.py:32
 msgid "Page"
 msgstr "Seite"
 
+#: forms.py:101
+msgid "Select Page"
+msgstr "Seite auswählen"
+
+#: forms.py:111 models.py:36
+msgid "Command Key"
+msgstr "Befehlstaste"
+
+#: forms.py:116
+msgid "Select Command Key"
+msgstr "Befehlstaste auswählen"
+
+#: menu.py:20 utils.py:51 views.py:68
+msgid "Short Keys"
+msgstr "Kurztasten"
+
+#: models.py:30
+msgid "User"
+msgstr "Benutzer"
+
+#: models.py:33
 msgid "Key"
 msgstr "Taste"
 
+#: models.py:47
 msgid "Shortcut Key"
-msgstr "Tastenkuerzel"
+msgstr "Tastenkürzel"
 
+#: models.py:48
 msgid "Shortcut Keys"
-msgstr "Tastenkuerzel"
+msgstr "Tastenkürzel"
 
+#: utils.py:44
 msgid "Home"
 msgstr "Startseite"
 
+#: utils.py:45
 msgid "Profile"
 msgstr "Profil"
 
+#: utils.py:46
 msgid "Users"
 msgstr "Benutzer"
 
+#: utils.py:47
 msgid "Branches"
 msgstr "Niederlassungen"
 
+#: utils.py:48
 msgid "Regional & Formatting"
 msgstr "Regional und Formatierung"
 
+#: utils.py:49
 msgid "Login History"
 msgstr "Anmeldeverlauf"
 
+#: utils.py:50
 msgid "Holiday"
 msgstr "Feiertag"
 
+#: utils.py:54
 msgid "Dashboards"
 msgstr "Dashboards"
 
+#: utils.py:55
 msgid "Reports"
 msgstr "Berichte"
 
+#: utils.py:56
 msgid "Calendar"
 msgstr "Kalender"
 
+#: utils.py:62
 msgid "Activities"
-msgstr "Aktivitaeten"
+msgstr "Aktivitäten"
 
+#: views.py:69
 msgid "Create keyboard shortcuts for quick access to actions."
-msgstr ""
+msgstr "Erstellen Sie Tastenkürzel für den schnellen Zugriff auf Aktionen."
 
-msgid "Short Key"
-msgstr "Kurztaste"
-
+#: views.py:214
 msgid "The requested data does not exist."
 msgstr "Die angeforderten Daten existieren nicht."

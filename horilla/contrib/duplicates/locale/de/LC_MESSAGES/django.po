@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,29 +16,147 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:10
 msgid ""
 "Module for detecting potential duplicate records and supporting merge "
 "workflows."
 msgstr ""
-"Modul zur Erkennung potenzieller doppelter Datensaetze und Unterstuetzung "
-"von Zusammenfuehrungs-Workflows."
+"Modul zur Erkennung potenzieller doppelter Datensätze und Unterstützung von "
+"Zusammenführungs-Workflows."
 
+#: __version__.py:15
+msgid ""
+"A merge needs change access to every record and is blocked on locked "
+"records. The Potential Duplicates tab opens for anyone who can view the "
+"record. Editing a matching rule shows the same field list as adding one, "
+"with the alert message and matching criteria marked as required. The "
+"duplicate rule screens check the right permissions."
+msgstr ""
+"Ein Zusammenführen erfordert Änderungsrechte für jeden Datensatz und wird "
+"bei gesperrten Datensätzen blockiert. Der Tab „Mögliche Duplikate“ steht "
+"allen offen, die den Datensatz anzeigen dürfen. Das Bearbeiten einer "
+"Abgleichsregel zeigt dieselbe Feldliste wie das Hinzufügen, wobei die "
+"Warnmeldung und die Abgleichskriterien als erforderlich markiert sind. Die "
+"Bildschirme der Duplikatregeln prüfen die richtigen Berechtigungen."
+
+#: __version__.py:23
+msgid ""
+"Hide additional info and company from the merge compare and summary, and "
+"keep the master record's own values for those fields."
+msgstr ""
+"Zusätzliche Informationen und Unternehmen im Zusammenführungsvergleich und "
+"in der Zusammenfassung ausblenden und für diese Felder die eigenen Werte des "
+"Master-Datensatzes beibehalten."
+
+#: __version__.py:28
+msgid "Duplicate-rule conditions apply a user's department, role and company."
+msgstr ""
+"Bedingungen von Duplikatregeln berücksichtigen Abteilung, Rolle und "
+"Unternehmen eines Benutzers."
+
+#: __version__.py:32
+msgid ""
+"Match custom fields in duplicate rules instead of reading them as model "
+"columns."
+msgstr ""
+"Benutzerdefinierte Felder in Duplikatregeln abgleichen, statt sie als "
+"Modellspalten zu lesen."
+
+#: __version__.py:37
+msgid ""
+"Matching Rules condition Operator narrowing passes condition_model on module "
+"change; move CRM-dependent duplicate demo fixtures into CRM apps."
+msgstr ""
+"Die Einschränkung des Operators in Bedingungen von Abgleichsregeln übergibt "
+"condition_model bei Modulwechsel; CRM-abhängige Duplikat-Demo-Fixtures in "
+"die CRM-Apps verschieben."
+
+#: __version__.py:42
+msgid "Only border Matching Rules list containers when rows exist."
+msgstr ""
+"Listencontainer der Abgleichsregeln nur dann umranden, wenn Zeilen vorhanden "
+"sind."
+
+#: __version__.py:46
+msgid "Re-point duplicate checks onto the bulk Edit Details save flow."
+msgstr ""
+"Duplikatprüfungen auf den Speichervorgang von „Details bearbeiten“ in "
+"Massenbearbeitung umlenken."
+
+#: __version__.py:50
+msgid ""
+"Replace runtime injection with ViewExtensions for detail-tab composition."
+msgstr ""
+"Laufzeit-Injektion durch ViewExtensions für die Zusammenstellung der Detail-"
+"Tabs ersetzen."
+
+#: __version__.py:54
+msgid ""
+"Add per-action alert messages and enforce a single active matching rule. Fix "
+"invalid-request errors and remove redundant Cancel buttons on the duplicate "
+"warning modal."
+msgstr ""
+"Warnmeldungen pro Aktion hinzufügen und genau eine aktive Abgleichsregel "
+"erzwingen. Fehler bei ungültigen Anfragen beheben und überflüssige "
+"Schaltflächen „Abbrechen“ im Duplikat-Warndialog entfernen."
+
+#: __version__.py:60
+msgid ""
+"Adopt shared empty_state partials on matching rules and potential "
+"duplicates. Add cursor-pointer on clickable controls; stop forcing form "
+"labels to title case; wrap remaining model strings with gettext."
+msgstr ""
+"Gemeinsame empty_state-Teilvorlagen für Abgleichsregeln und mögliche "
+"Duplikate übernehmen. cursor-pointer bei anklickbaren Steuerelementen "
+"hinzufügen; Formularbezeichnungen nicht mehr in Titelschreibweise erzwingen; "
+"verbleibende Modellzeichenketten mit gettext umschließen."
+
+#: __version__.py:66
+msgid "Move matching rules onto the shared settings_list_shell layout."
+msgstr ""
+"Abgleichsregeln auf das gemeinsame Layout settings_list_shell umstellen."
+
+#: __version__.py:70
+msgid ""
+"Apply runtime viewport fit on duplicate-rule and potential-duplicates list "
+"views."
+msgstr ""
+"Laufzeit-Viewport-Anpassung auf die Listenansichten der Duplikatregeln und "
+"möglichen Duplikate anwenden."
+
+#: __version__.py:74
+msgid ""
+"Resolve inline-edit re-renders through get_edit_field_view so _inherit_view "
+"extensions apply. Support numeric and date comparison operators and "
+"FilterSet operator aliases in duplicate-rule conditions."
+msgstr ""
+"Inline-Edit-Neurenderings über get_edit_field_view auflösen, damit "
+"_inherit_view-Erweiterungen greifen. Numerische und "
+"Datumsvergleichsoperatoren sowie FilterSet-Operator-Aliase in Bedingungen "
+"von Duplikatregeln unterstützen."
+
+#: __version__.py:80
 msgid ""
 "Avoid RelatedObjectDoesNotExist in DuplicateRule.clean when related objects "
 "are missing."
 msgstr ""
+"RelatedObjectDoesNotExist in DuplicateRule.clean wird vermieden, wenn "
+"zugehörige Objekte fehlen."
 
+#: __version__.py:83
 msgid "Removed deprecated merge_views compatibility shim."
-msgstr ""
+msgstr "Veralteten Kompatibilitäts-Shim merge_views entfernt."
 
+#: __version__.py:86
 msgid ""
 "Standardized first-party import groups and aligned with the platform 1.11.1 "
 "release; rules, criteria, and merge behavior unchanged."
 msgstr ""
 "Standardisierung interner Importgruppen und Ausrichtung auf die "
-"Plattformversion 1.11.1; Regeln, Kriterien und Zusammenfuehrungsverhalten "
+"Plattformversion 1.11.1; Regeln, Kriterien und Zusammenführungsverhalten "
 "unveraendert."
 
+#: __version__.py:91
 msgid ""
 "Duplicate rule forms aligned with HorillaModelForm layout: field_order and "
 "Meta.fields = \"__all__\"; criteria rows and validation unchanged."
@@ -46,42 +164,49 @@ msgstr ""
 "Duplikat-Regelformulare am HorillaModelForm-Layout ausgerichtet: field_order "
 "und Meta.fields; Kriterienzeilen und Validierung unveraendert."
 
+#: __version__.py:96
 msgid ""
 "Release 1.10: duplicate control ships under contrib with app label "
 "duplicates. Feature registration, merge flows, and cross-model references "
 "use contrib paths and matching app labels for clone and duplicate tooling."
 msgstr ""
 "Version 1.10: Duplikat-Kontrolle wird unter contrib mit dem App-Label "
-"duplicates ausgeliefert. Funktionsregistrierung, Zusammenfuehrungs-Flows und "
-"modelluebergreifende Referenzen verwenden contrib-Pfade."
+"duplicates ausgeliefert. Funktionsregistrierung, Zusammenführungs-Flows und "
+"modellübergreifende Referenzen verwenden contrib-Pfade."
 
+#: __version__.py:102
 msgid ""
 "Renamed Clone Management to Duplicate Control. Added duplicate validation "
 "for inline field edits with warning modal for duplicate conflicts. Fixed "
 "duplicate detail tab injection issue and improved merge flow handling for "
 "edge cases."
 msgstr ""
-"Clone Management in Duplikat-Kontrolle umbenannt. Duplikat-Validierung fuer "
+"Clone Management in Duplikat-Kontrolle umbenannt. Duplikat-Validierung für "
 "Inline-Feldbearbeitungen mit Warnmodal hinzugefuegt. Einschleusungsproblem "
-"im Detail-Tab behoben und Zusammenfuehrungs-Flow verbessert."
+"im Detail-Tab behoben und Zusammenführungs-Flow verbessert."
 
+#: __version__.py:109
 msgid ""
 "Introduced duplicate management capabilities with matching rules, potential "
 "duplicate detection, and merge comparison and summary workflows."
 msgstr ""
-"Duplikat-Verwaltungsfaehigkeiten mit Abgleichregeln, potenzieller "
-"Duplikaterkennung und Zusammenfuehhrungs-Vergleichs- und Zusammenfassungs-"
+"Duplikat-Verwaltungsfähigkeiten mit Abgleichregeln, potenzieller "
+"Duplikaterkennung und Zusammenführungs-Vergleichs- und Zusammenfassungs-"
 "Workflows eingefuehrt."
 
+#: apps.py:18
 msgid "Clone Management"
 msgstr "Klon-Verwaltung"
 
+#: form_integration.py:339
 msgid "Potential Duplicates"
 msgstr "Potenzielle Duplikate"
 
+#: form_integration.py:392
 msgid "Similar records were found. Do you want to proceed?"
-msgstr "Aehnliche Datensaetze wurden gefunden. Moechten Sie fortfahren?"
+msgstr "Ähnliche Datensätze wurden gefunden. Möchten Sie fortfahren?"
 
+#: forms.py:193
 #, python-format
 msgid ""
 "Each matching criterion must use a different field. The following field(s) "
@@ -90,292 +215,461 @@ msgstr ""
 "Jedes Abgleichkriterium muss ein anderes Feld verwenden. Die folgenden "
 "Felder erscheinen mehr als einmal: %(fields)s"
 
+#: forms.py:202
 msgid "Matching Criteria row has missing required field: Field."
 msgstr "Die Abgleichkriterien-Zeile hat ein fehlendes Pflichtfeld: Feld."
 
+#: forms.py:208
 msgid "At least one matching criterion is required."
 msgstr "Mindestens ein Abgleichkriterium ist erforderlich."
 
+#: forms.py:226 models.py:236
+msgid "Customize Message Per Action"
+msgstr "Nachricht pro Aktion anpassen"
+
+#: forms.py:228
+msgid ""
+"Show distinct alert message for create and edit instead of one shared message"
+msgstr ""
+"Für Erstellen und Bearbeiten eine eigene Warnmeldung anzeigen statt einer "
+"gemeinsamen Meldung"
+
+#: forms.py:251 forms.py:318 models.py:252
+msgid "Alert Message (Create)"
+msgstr "Warnmeldung (Erstellen)"
+
+#: forms.py:253
+msgid "Enter Alert Message (Create) Here..."
+msgstr "Warnmeldung (Erstellen) hier eingeben …"
+
+#: forms.py:259 forms.py:319 models.py:258
+msgid "Alert Message (Edit)"
+msgstr "Warnmeldung (Bearbeiten)"
+
+#: forms.py:261
+msgid "Enter Alert Message (Edit) Here..."
+msgstr "Warnmeldung (Bearbeiten) hier eingeben …"
+
+#: forms.py:333 models.py:150
+msgid "Alert Message"
+msgstr "Warnnachricht"
+
+#: forms.py:429 forms.py:441
 msgid ""
 "Matching rule must apply to the same content type as duplicate rule. Please "
 "select a matching rule for the selected module."
 msgstr ""
-"Die Abgleichregel muss fuer denselben Inhaltstyp wie die Duplikatregel "
-"gelten. Bitte waehlen Sie eine Abgleichregel fuer das ausgewaehlte Modul."
+"Die Abgleichregel muss für denselben Inhaltstyp wie die Duplikatregel "
+"gelten. Bitte wählen Sie eine Abgleichregel für das ausgewählte Modul."
 
+#: forms.py:448
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: menu.py:19
 msgid "Duplicate Control"
 msgstr "Duplikat-Kontrolle"
 
-msgid "Matching Rules"
-msgstr "Abgleichregeln"
-
-msgid "Duplicate Rules"
-msgstr "Duplikatregeln"
-
+#: models.py:29
 msgid "Exact Match"
-msgstr "Exakte Uebereinstimmung"
+msgstr "Exakte Übereinstimmung"
 
+#: models.py:30
 msgid "Fuzzy Match"
-msgstr "Unscharfe Uebereinstimmung"
+msgstr "Unscharfe Übereinstimmung"
 
+#: models.py:31
 msgid "Phonetic Match"
-msgstr "Phonetische Uebereinstimmung"
+msgstr "Phonetische Übereinstimmung"
 
+#: models.py:32
 msgid "Edit Distance"
 msgstr "Editierabstand"
 
+#: models.py:35 models.py:110 views/merge/potential.py:76
 msgid "Name"
 msgstr "Name"
 
+#: models.py:36 models.py:111
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:41
 msgid "The model this matching rule applies to"
 msgstr "Das Modell, auf das diese Abgleichregel angewendet wird"
 
+#: models.py:42 models.py:117
 msgid "Module"
 msgstr "Modul"
 
+#: models.py:48 models.py:71 models.py:124
 msgid "Matching Rule"
 msgstr "Abgleichregel"
 
+#: models.py:49
+msgid "Matching Rules"
+msgstr "Abgleichregeln"
+
+#: models.py:63
 msgid "Exact"
 msgstr "Exakt"
 
+#: models.py:64
 msgid "Fuzzy"
 msgstr "Unscharf"
 
+#: models.py:74 templates/duplicates/merge_summary.html:26
 msgid "Field"
 msgstr "Feld"
 
+#: models.py:74
 msgid "Field name to match on"
-msgstr "Feldname fuer den Abgleich"
+msgstr "Feldname für den Abgleich"
 
+#: models.py:80
 msgid "Matching Method"
 msgstr "Abgleichmethode"
 
+#: models.py:84
 msgid "Match Blank Fields"
 msgstr "Leere Felder abgleichen"
 
+#: models.py:85
 msgid "If checked, blank fields will be considered a match"
-msgstr "Wenn aktiviert, werden leere Felder als Uebereinstimmung betrachtet"
+msgstr "Wenn aktiviert, werden leere Felder als Übereinstimmung betrachtet"
 
+#: models.py:87 models.py:300
 msgid "Order of evaluation"
 msgstr "Auswertungsreihenfolge"
 
+#: models.py:92
 msgid "Matching Criterion"
 msgstr "Abgleichkriterium"
 
+#: models.py:93 templates/duplicates/matching_rule_accordion.html:99
 msgid "Matching Criteria"
 msgstr "Abgleichkriterien"
 
+#: models.py:106
 msgid "Allow"
 msgstr "Zulassen"
 
+#: models.py:107
 msgid "Block"
 msgstr "Blockieren"
 
+#: models.py:115
 msgid "The model this duplicate rule applies to"
 msgstr "Das Modell, auf das diese Duplikatregel angewendet wird"
 
+#: models.py:123
 msgid "The matching rule to use for detection"
 msgstr "Die zur Erkennung zu verwendende Abgleichregel"
 
+#: models.py:131
 msgid "Action on Create"
 msgstr "Aktion beim Erstellen"
 
+#: models.py:137
 msgid "Action on Edit"
 msgstr "Aktion beim Bearbeiten"
 
+#: models.py:144
 msgid "Title shown in the alert dialog"
 msgstr "Im Warndialog angezeigter Titel"
 
+#: models.py:145
 msgid "Alert Title"
 msgstr "Warntitel"
 
+#: models.py:149
 msgid "Message to show in alert when duplicates are detected"
 msgstr ""
 "Nachricht, die in der Warnung angezeigt wird, wenn Duplikate erkannt werden"
 
-msgid "Alert Message"
-msgstr "Warnnachricht"
-
+#: models.py:154
 msgid "Show list of potential duplicates in the alert"
 msgstr "Liste potenzieller Duplikate in der Warnung anzeigen"
 
+#: models.py:155
 msgid "Show Duplicate Records"
-msgstr "Doppelte Datensaetze anzeigen"
+msgstr "Doppelte Datensätze anzeigen"
 
+#: models.py:161 models.py:271
 msgid "Duplicate Rule"
 msgstr "Duplikatregel"
 
+#: models.py:162
+msgid "Duplicate Rules"
+msgstr "Duplikatregeln"
+
+#: models.py:188
+msgid "Are you sure you want to deactivate this duplicate rule?"
+msgstr "Möchten Sie diese Duplikatregel wirklich deaktivieren?"
+
+#: models.py:192
+#, python-format
+msgid ""
+"Activating this will deactivate any other active duplicate rule for the "
+"%(module)s module. Do you want to continue?"
+msgstr ""
+"Durch die Aktivierung wird jede andere aktive Duplikatregel für das Modul "
+"%(module)s deaktiviert. Möchten Sie fortfahren?"
+
+#: models.py:276
 msgid "Field Name"
 msgstr "Feldname"
 
+#: models.py:277
 msgid "Field name to evaluate"
 msgstr "Feldname zur Auswertung"
 
+#: models.py:282
 msgid "Operator"
 msgstr "Operator"
 
+#: models.py:287
 msgid "Value"
 msgstr "Wert"
 
+#: models.py:288
 msgid "Value to compare against"
 msgstr "Zu vergleichender Wert"
 
+#: models.py:293
+msgid "AND"
+msgstr "UND"
+
+#: models.py:294
+msgid "OR"
+msgstr "ODER"
+
+#: models.py:297
 msgid "Logical Operator"
 msgstr "Logischer Operator"
 
+#: models.py:298
 msgid "How to combine with next condition"
-msgstr "Wie mit der naechsten Bedingung kombiniert werden soll"
+msgstr "Wie mit der nächsten Bedingung kombiniert werden soll"
 
+#: models.py:305
 msgid "Duplicate Rule Condition"
 msgstr "Duplikatregel-Bedingung"
 
+#: models.py:306
 msgid "Duplicate Rule Conditions"
 msgstr "Duplikatregel-Bedingungen"
 
-msgid "Close"
-msgstr "Schliessen"
-
+#: templates/duplicates/duplicate_warning_modal.html:11
 msgid "Potential Duplicate Records:"
-msgstr "Potenzielle doppelte Datensaetze:"
+msgstr "Potenzielle doppelte Datensätze:"
 
+#: templates/duplicates/duplicate_warning_modal.html:47
+msgid "OK"
+msgstr "OK"
+
+#: templates/duplicates/duplicate_warning_modal.html:49
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#: templates/duplicates/duplicate_warning_modal.html:55
 msgid "Continue"
 msgstr "Fortfahren"
 
+#: templates/duplicates/matching_rule_accordion.html:27
+#: templates/duplicates/matching_rule_accordion.html:32
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: templates/duplicates/matching_rule_accordion.html:42
+#: templates/duplicates/matching_rule_accordion.html:52
 msgid "Delete"
-msgstr "Loeschen"
+msgstr "Löschen"
 
+#: templates/duplicates/matching_rule_accordion.html:130
 msgid "Nothing to show yet. Please add your Matching Rules."
-msgstr "Noch nichts anzuzeigen. Bitte fuegen Sie Ihre Abgleichregeln hinzu."
+msgstr "Noch nichts anzuzeigen. Bitte fügen Sie Ihre Abgleichregeln hinzu."
 
+#: templates/duplicates/matching_rule_accordion.html:135
+msgid "Add New"
+msgstr "Neu hinzufügen"
+
+#: templates/duplicates/merge_compare.html:3
 msgid "Potential Duplicate Records"
-msgstr "Potenzielle doppelte Datensaetze"
+msgstr "Potenzielle doppelte Datensätze"
 
+#: templates/duplicates/merge_compare.html:5
 msgid "Compare"
 msgstr "Vergleichen"
 
+#: templates/duplicates/merge_compare.html:8
 msgid ""
 "When you merge, the master record is updated with the values you choose, and "
 "relationships to other items are shifted to the master record."
 msgstr ""
-"Bei der Zusammenfuehrung wird der Hauptdatensatz mit den von Ihnen "
-"gewaaehlten Werten aktualisiert, und Beziehungen zu anderen Elementen werden "
-"auf den Hauptdatensatz uebertragen."
+"Bei der Zusammenführung wird der Hauptdatensatz mit den von Ihnen gewählten "
+"Werten aktualisiert, und Beziehungen zu anderen Elementen werden auf den "
+"Hauptdatensatz uebertragen."
 
+#: templates/duplicates/merge_compare.html:34
+#: templates/duplicates/merge_summary.html:12
 msgid "Master Record"
 msgstr "Hauptdatensatz"
 
+#: templates/duplicates/merge_compare.html:52
 msgid "Use as master record"
 msgstr "Als Hauptdatensatz verwenden"
 
+#: templates/duplicates/merge_compare.html:117
 msgid "Next"
 msgstr "Weiter"
 
+#: templates/duplicates/merge_summary.html:3
 msgid "Merge Summary"
-msgstr "Zusammenfuehrungs-Zusammenfassung"
+msgstr "Zusammenführungs-Zusammenfassung"
 
+#: templates/duplicates/merge_summary.html:7
 msgid "You're about to merge these records. You can't undo merging."
 msgstr ""
-"Sie sind dabei, diese Datensaetze zusammenzufuehren. Die Zusammenfuehrung "
-"kann nicht rueckgaengig gemacht werden."
+"Sie sind dabei, diese Datensätze zusammenzufuehren. Die Zusammenführung kann "
+"nicht rückgängig gemacht werden."
 
+#: templates/duplicates/merge_summary.html:17
 msgid "Selected Values"
-msgstr "Ausgewaehlte Werte"
+msgstr "Ausgewählte Werte"
 
+#: templates/duplicates/merge_summary.html:29
 msgid "Selected Value"
-msgstr "Ausgewaehlter Wert"
+msgstr "Ausgewählter Wert"
 
+#: templates/duplicates/merge_summary.html:63
 msgid "Merge"
-msgstr "Zusammenfuehren"
+msgstr "Zusammenführen"
 
+#: templates/duplicates/potential_duplicates_list_view.html:26
 msgid "Select"
-msgstr "Auswaehlen"
+msgstr "Auswählen"
 
+#: templates/duplicates/potential_duplicates_list_view.html:28
 msgid "of"
 msgstr "von"
 
+#: templates/duplicates/potential_duplicates_list_view.html:39
 msgid "Unselect"
-msgstr "Abwaehlen"
+msgstr "Abwählen"
 
+#: templates/duplicates/potential_duplicates_list_view.html:90
 msgid "Clear Session"
 msgstr "Sitzung leeren"
 
+#: templates/duplicates/potential_duplicates_list_view.html:115
 msgid "Select Visible Items"
-msgstr "Sichtbare Elemente auswaehlen"
+msgstr "Sichtbare Elemente auswählen"
 
+#: templates/duplicates/potential_duplicates_list_view.html:140
 msgid "No potential duplicates found."
 msgstr "Keine potenziellen Duplikate gefunden."
 
+#: templates/duplicates/potential_duplicates_list_view.html:152
 msgid "You can only merge up to"
-msgstr "Sie koennen nur bis zu"
+msgstr "Sie können nur bis zu"
 
+#: templates/duplicates/potential_duplicates_list_view.html:153
 msgid "items at a time"
-msgstr "Elemente gleichzeitig zusammenfuehren"
+msgstr "Elemente gleichzeitig zusammenführen"
 
+#: views/duplicate_rules.py:60
 msgid "Set how duplicate records are handled once matched."
-msgstr ""
+msgstr "Legen Sie fest, wie Duplikate nach dem Abgleich behandelt werden."
 
+#: views/duplicate_rules.py:183
 msgid "Conditions"
 msgstr "Bedingungen"
 
+#: views/duplicate_rules.py:215
+msgid "activated"
+msgstr "aktiviert"
+
+#: views/duplicate_rules.py:215
+msgid "deactivated"
+msgstr "deaktiviert"
+
+#: views/duplicate_rules.py:251 views/merge/generic.py:33
+#: views/merge/generic.py:194
 msgid "Details"
 msgstr "Details"
 
+#: views/matching_rules.py:68
 msgid "Define which fields are compared to detect matching records."
 msgstr ""
+"Legen Sie fest, welche Felder zur Erkennung übereinstimmender Datensätze "
+"verglichen werden."
 
+#: views/merge/generic.py:70
 msgid "You do not have permission to view this."
 msgstr "Sie haben keine Berechtigung, dies anzuzeigen."
 
+#: views/merge/generic.py:81 views/merge/potential.py:138
 msgid "Invalid request for potential duplicates."
-msgstr "Ungueltige Anfrage fuer potenzielle Duplikate."
+msgstr "Ungültige Anfrage für potenzielle Duplikate."
 
+#: views/merge/merge_flow.py:59
+msgid "A locked record, cannot be merged."
+msgstr "Ein gesperrter Datensatz kann nicht zusammengeführt werden."
+
+#: views/merge/merge_flow.py:62
+msgid "You don't have permission to merge these records."
+msgstr "Sie haben keine Berechtigung, diese Datensätze zusammenzuführen."
+
+#: views/merge/merge_flow.py:115 views/merge/merge_flow.py:116
+#: views/merge/merge_flow.py:240 views/merge/merge_flow.py:241
+#: views/merge/merge_flow.py:388
 msgid "Missing required parameters."
 msgstr "Erforderliche Parameter fehlen."
 
+#: views/merge/merge_flow.py:124 views/merge/merge_flow.py:125
+#: views/merge/merge_flow.py:249 views/merge/merge_flow.py:250
+#: views/merge/merge_flow.py:397
 msgid "Model not found."
 msgstr "Modell nicht gefunden."
 
+#: views/merge/merge_flow.py:134 views/merge/merge_flow.py:135
+#: views/merge/merge_flow.py:256 views/merge/merge_flow.py:257
+#: views/merge/merge_flow.py:403
 msgid "No duplicates selected."
 msgstr "Keine Duplikate ausgewaehlt."
 
+#: views/merge/merge_flow.py:188
 #, python-brace-format
 msgid "Error loading merge comparison: {error}"
-msgstr "Fehler beim Laden des Zusammenfuehrungs-Vergleichs: {error}"
+msgstr "Fehler beim Laden des Zusammenführungs-Vergleichs: {error}"
 
+#: views/merge/merge_flow.py:191 views/merge/merge_flow.py:352
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fehler: {error}"
 
+#: views/merge/merge_flow.py:349
 #, python-brace-format
 msgid "Error loading merge summary: {error}"
-msgstr "Fehler beim Laden der Zusammenfuehrungs-Zusammenfassung: {error}"
+msgstr "Fehler beim Laden der Zusammenführungs-Zusammenfassung: {error}"
 
+#: views/merge/merge_flow.py:481
 #, python-brace-format
 msgid "Successfully merged {count} duplicate(s) into master record."
 msgstr ""
 "{count} Duplikat(e) erfolgreich in den Hauptdatensatz zusammengefuehrt."
 
-msgid ""
-"The master record is different from the current record. You will be "
-"redirected to the master record."
-msgstr ""
-
+#: views/merge/merge_flow.py:579
 #, python-brace-format
 msgid "Error merging duplicates: {error}"
-msgstr "Fehler beim Zusammenfuehren von Duplikaten: {error}"
+msgstr "Fehler beim Zusammenführen von Duplikaten: {error}"
 
+#: views/merge/potential.py:91
 msgid "Merge Selected"
-msgstr "Auswahl zusammenfuehren"
+msgstr "Auswahl zusammenführen"
 
+#: views/merge/potential.py:176 views/merge/potential.py:223
+#: views/merge/potential.py:225
 msgid "Record"
 msgstr "Datensatz"

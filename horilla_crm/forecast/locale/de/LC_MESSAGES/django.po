@@ -8,443 +8,1307 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:15 dashboard.py:608 menu.py:27 menu.py:45 models.py:305
+#: templates/forecast_navbar.html:5 tour.py:67 tour.py:80
 msgid "Forecast"
 msgstr "Prognose"
 
-msgid "Role-Based Assignment"
-msgstr "Rollenbasierte Zuweisung"
+#: dashboard.py:138
+msgid "Expected revenue"
+msgstr "Erwarteter Umsatz"
 
-msgid "Filter users by selected role"
-msgstr "Benutzer nach ausgewaehlter Rolle filtern"
+#: dashboard.py:139
+msgid "Deals"
+msgstr "Deals"
 
-msgid "Same Period for All"
-msgstr "Gleicher Zeitraum fuer alle"
+#: dashboard.py:140
+msgid "Revenue"
+msgstr "Umsatz"
 
-msgid "Apply the same period for all users"
-msgstr "Denselben Zeitraum fuer alle Benutzer anwenden"
+#: dashboard.py:245
+msgid "Commit Deals"
+msgstr "Zugesagte Deals"
 
-msgid "Same Target for All"
-msgstr "Gleiches Ziel fuer alle"
+#: dashboard.py:252
+msgid "Best Case Deals"
+msgstr "Best-Case-Deals"
 
-msgid "Apply the same target amount for all users"
-msgstr "Denselben Zielbetrag fuer alle Benutzer anwenden"
+#: dashboard.py:339
+#, python-format
+msgid "Top %(shown)d of %(total)d"
+msgstr "Top %(shown)d von %(total)d"
 
-msgid "Same Forecast Type for All"
-msgstr "Gleicher Prognosetyp fuer alle"
+#: dashboard.py:348 dashboard.py:628
+msgid "Target vs Achieved"
+msgstr "Ziel im Vergleich zum Erreichten"
 
-msgid "Apply the same forecast type for all users"
-msgstr "Denselben Prognosetyp fuer alle Benutzer anwenden"
-
-msgid "Enter Target"
-msgstr "Ziel eingeben"
-
-msgid "Target amount cannot be negative."
-msgstr "Der Zielbetrag darf nicht negativ sein."
-
-msgid "Deal Revenue Amount"
-msgstr "Umsatzbetrag des Geschäfts"
-
-msgid "Deal Revenue Expected Amount"
-msgstr "Erwarteter Umsatzbetrag des Geschäfts"
-
-msgid "Deal Quantity"
-msgstr "Geschäftsmenge"
-
-msgid "Forecast Type Name"
-msgstr "Name des Prognosetyps"
-
-msgid "Description"
-msgstr "Beschreibung"
-
-msgid "Forecast Type"
-msgstr "Prognosetyp"
-
-msgid "Include Pipeline"
-msgstr "Pipeline einbeziehen"
-
-msgid "Include Best Case"
-msgstr "Besten Fall einbeziehen"
-
-msgid "Include Commit"
-msgstr "Commit einbeziehen"
-
-msgid "Include Closed"
-msgstr "Abgeschlossene einbeziehen"
-
-msgid "Forecast Types"
-msgstr "Prognosetypen"
-
-msgid "Field Name"
-msgstr "Feldname"
-
-msgid "Operator"
-msgstr "Operator"
-
-msgid "Value"
-msgstr "Wert"
-
-msgid "Logical Operator"
-msgstr "Logischer Operator"
-
-msgid "Order"
-msgstr "Reihenfolge"
-
-msgid "Forecast Condition"
-msgstr "Prognosebedingung"
-
-msgid "Forecast Conditions"
-msgstr "Prognosebedingungen"
-
-msgid "Draft"
-msgstr "Entwurf"
-
-msgid "Submitted"
-msgstr "Eingereicht"
-
-msgid "Approved"
-msgstr "Genehmigt"
-
-msgid "Rejected"
-msgstr "Abgelehnt"
-
-msgid "Forecast Name"
-msgstr "Prognosename"
-
-msgid "Period"
-msgstr "Zeitraum"
-
-msgid "Quarter"
-msgstr "Quartal"
-
-msgid "Fiscal Year"
-msgstr "Geschäftsjahr"
-
-msgid "Forecast Owner"
-msgstr "Prognosebesitzer"
-
-msgid "Target Amount"
-msgstr "Zielbetrag"
-
-msgid "Pipeline Amount"
-msgstr "Pipeline-Betrag"
-
-msgid "Best Case Amount"
-msgstr "Betrag des besten Falls"
-
-msgid "Commit Amount"
-msgstr "Commit-Betrag"
-
-msgid "Closed Amount"
-msgstr "Abgeschlossener Betrag"
-
-msgid "Actual Amount"
-msgstr "Tatsächlicher Betrag"
-
-msgid "Target Quantity"
-msgstr "Zielmenge"
-
-msgid "Pipeline Quantity"
-msgstr "Pipeline-Menge"
-
-msgid "Best Case Quantity"
-msgstr "Menge des besten Falls"
-
-msgid "Commit Quantity"
-msgstr "Commit-Menge"
-
-msgid "Closed Quantity"
-msgstr "Abgeschlossene Menge"
-
-msgid "Actual Quantity"
-msgstr "Tatsächliche Menge"
-
-msgid "Status"
-msgstr "Status"
-
-msgid "Submitted At"
-msgstr "Eingereicht am"
-
-msgid "Approved At"
-msgstr "Genehmigt am"
-
-msgid "Approved By"
-msgstr "Genehmigt von"
-
-msgid "Notes"
-msgstr "Notizen"
-
-msgid "Forecasts"
-msgstr "Prognosen"
-
-msgid "Assigned User"
-msgstr "Zugewiesener Benutzer"
-
-msgid "Role"
-msgstr "Rolle"
-
-msgid "Forecast Period"
-msgstr "Prognosezeitraum"
-
+#: dashboard.py:360 dashboard.py:531 models.py:506
+#: templates/forecast_target/role_target_users.html:14
+#: templates/forecast_type_table.html:45 tour.py:127 views/core/helpers.py:72
 msgid "Target"
 msgstr "Ziel"
 
+#: dashboard.py:368 dashboard.py:435
+msgid "Achieved"
+msgstr "Erreicht"
+
+#: dashboard.py:423 dashboard.py:629
+msgid "Cumulative Achievement vs Target"
+msgstr "Kumulierte Zielerreichung im Vergleich zum Ziel"
+
+#: dashboard.py:440
+msgid "Target (pro-rated)"
+msgstr "Ziel (anteilig)"
+
+#: dashboard.py:473
+msgid "Closed Won"
+msgstr "Abgeschlossen gewonnen"
+
+#: dashboard.py:515
+#, python-format
+msgid "Covers %(percent)d%% of target"
+msgstr "Deckt %(percent)d%% des Ziels ab"
+
+#: dashboard.py:519 dashboard.py:630
+msgid "Forecast Coverage"
+msgstr "Prognoseabdeckung"
+
+#: dashboard.py:552 dashboard.py:565 dashboard.py:627
+msgid "Target Progress"
+msgstr "Zielfortschritt"
+
+#: dashboard.py:570
+#, python-format
+msgid "%(measure)s won vs target · %(period)s · "
+msgstr "%(measure)s gewonnen im Vergleich zum Ziel · %(period)s · "
+
+#: dashboard.py:572
+#, python-format
+msgid "%(days)d day left"
+msgid_plural "%(days)d days left"
+msgstr[0] "Noch %(days)d Tag"
+msgstr[1] "Noch %(days)d Tage"
+
+#: dashboard.py:579
+#, python-format
+msgid "%(won)s of %(target)s target · %(left)s to go"
+msgstr "%(won)s von %(target)s Ziel · noch %(left)s"
+
+#: dashboard.py:586
+#, python-format
+msgid "%(won)s of %(target)s target · target reached"
+msgstr "%(won)s von %(target)s Ziel · Ziel erreicht"
+
+#: dashboard.py:600
+msgid "Closed vs target"
+msgstr "Abgeschlossen im Vergleich zum Ziel"
+
+#: dashboard.py:633
+msgid "How far closed revenue is toward the target"
+msgstr "Wie weit der abgeschlossene Umsatz das Ziel erreicht hat"
+
+#: dashboard.py:634
+msgid "The target next to what each owner has closed"
+msgstr "Das Ziel neben dem, was jeder Besitzer abgeschlossen hat"
+
+#: dashboard.py:635
+msgid ""
+"Closed value added up against the target line: ahead of it means on track"
+msgstr ""
+"Abgeschlossener Wert, aufsummiert im Vergleich zur Ziellinie: darüber "
+"bedeutet im Plan"
+
+#: dashboard.py:636
+msgid "Whether the deals in hand can reach the target"
+msgstr "Ob die vorhandenen Deals das Ziel erreichen können"
+
+#: forms.py:43
+msgid "Role-Based Assignment"
+msgstr "Rollenbasierte Zuweisung"
+
+#: forms.py:44
+msgid "Filter users by selected role"
+msgstr "Benutzer nach ausgewählter Rolle filtern"
+
+#: forms.py:59
+msgid "Target Is for the Whole Role"
+msgstr "Ziel gilt für die gesamte Rolle"
+
+#: forms.py:60
+msgid "Enter one total and divide it among the users in the role"
+msgstr ""
+"Geben Sie eine Gesamtsumme ein und teilen Sie sie auf die Benutzer der Rolle "
+"auf"
+
+#: forms.py:75
+msgid "Include Roles Below"
+msgstr "Untergeordnete Rollen einbeziehen"
+
+#: forms.py:77
+msgid "Divide the total across this role and every role below it, by role"
+msgstr ""
+"Die Gesamtsumme auf diese Rolle und alle untergeordneten Rollen aufteilen, "
+"nach Rolle"
+
+#: forms.py:99 templates/forecast_target/condition_fields.html:37
+#: templates/forecast_target/condition_fields.html:97
+#: templates/forecast_target/condition_row.html:37
+msgid "Enter Target"
+msgstr "Ziel eingeben"
+
+#: forms.py:149
+msgid "Target amount cannot be negative."
+msgstr "Der Zielbetrag darf nicht negativ sein."
+
+#: forms.py:184
+msgid "Also Change the Role Total"
+msgstr "Auch die Rollensumme ändern"
+
+#: forms.py:188
+msgid ""
+"Make the role target equal to what its targets add up to after this change. "
+"Leave off to keep the role target as it was."
+msgstr ""
+"Das Rollenziel an die Summe seiner Ziele nach dieser Änderung angleichen. "
+"Deaktivieren Sie die Option, um das Rollenziel unverändert zu lassen."
+
+#: models.py:39
+msgid "Deal Revenue Amount"
+msgstr "Umsatzbetrag des Geschäfts"
+
+#: models.py:40
+msgid "Deal Revenue Expected Amount"
+msgstr "Erwarteter Umsatzbetrag des Geschäfts"
+
+#: models.py:41
+msgid "Deal Quantity"
+msgstr "Geschäftsmenge"
+
+#: models.py:43
+msgid "Forecast Type Name"
+msgstr "Name des Prognosetyps"
+
+#: models.py:44
+msgid "Description"
+msgstr "Beschreibung"
+
+#: models.py:50 models.py:65 models.py:121 models.py:167 models.py:491
+#: templates/forecast_target/forecast_target_filters.html:6
+#: templates/forecast_target/whole_role_section.html:25
+#: views/forecast_target.py:337 views/forecast_target.py:339
+msgid "Forecast Type"
+msgstr "Prognosetyp"
+
+#: models.py:54
+msgid "Include Pipeline"
+msgstr "Pipeline einbeziehen"
+
+#: models.py:57
+msgid "Include Best Case"
+msgstr "Besten Fall einbeziehen"
+
+#: models.py:59
+msgid "Include Commit"
+msgstr "Commit einbeziehen"
+
+#: models.py:60
+msgid "Include Closed"
+msgstr "Abgeschlossene einbeziehen"
+
+#: models.py:66 tour.py:84
+msgid "Forecast Types"
+msgstr "Prognosetypen"
+
+#: models.py:124
+msgid "Field Name"
+msgstr "Feldname"
+
+#: models.py:128
+msgid "Operator"
+msgstr "Operator"
+
+#: models.py:131
+msgid "Value"
+msgstr "Wert"
+
+#: models.py:137
+msgid "Logical Operator"
+msgstr "Logischer Operator"
+
+#: models.py:140
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: models.py:145
+msgid "Forecast Condition"
+msgstr "Prognosebedingung"
+
+#: models.py:146
+msgid "Forecast Conditions"
+msgstr "Prognosebedingungen"
+
+#: models.py:159
+msgid "Draft"
+msgstr "Entwurf"
+
+#: models.py:160
+msgid "Submitted"
+msgstr "Eingereicht"
+
+#: models.py:161
+msgid "Approved"
+msgstr "Genehmigt"
+
+#: models.py:162
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#: models.py:165
+msgid "Forecast Name"
+msgstr "Prognosename"
+
+#: models.py:173 templates/forecast_navbar.html:75
+#: templates/forecast_navbar.html:84 templates/forecast_navbar.html:127
+#: templates/forecast_navbar.html:160 templates/forecast_period_label.html:5
+#: templates/forecast_target/whole_role_section.html:5
+#: views/forecast_target.py:344 views/forecast_target.py:346
+msgid "Period"
+msgstr "Zeitraum"
+
+#: models.py:180
+msgid "Quarter"
+msgstr "Quartal"
+
+#: models.py:185
+msgid "Fiscal Year"
+msgstr "Geschäftsjahr"
+
+#: models.py:191
+msgid "Forecast Owner"
+msgstr "Prognosebesitzer"
+
+#: models.py:196
+msgid "Target Amount"
+msgstr "Zielbetrag"
+
+#: models.py:202
+msgid "Pipeline Amount"
+msgstr "Pipeline-Betrag"
+
+#: models.py:210
+msgid "Best Case Amount"
+msgstr "Betrag des besten Falls"
+
+#: models.py:218
+msgid "Commit Amount"
+msgstr "Commit-Betrag"
+
+#: models.py:226
+msgid "Closed Amount"
+msgstr "Abgeschlossener Betrag"
+
+#: models.py:234
+msgid "Actual Amount"
+msgstr "Tatsächlicher Betrag"
+
+#: models.py:241
+msgid "Target Quantity"
+msgstr "Zielmenge"
+
+#: models.py:247
+msgid "Pipeline Quantity"
+msgstr "Pipeline-Menge"
+
+#: models.py:253
+msgid "Best Case Quantity"
+msgstr "Menge des besten Falls"
+
+#: models.py:259
+msgid "Commit Quantity"
+msgstr "Commit-Menge"
+
+#: models.py:265
+msgid "Closed Quantity"
+msgstr "Abgeschlossene Menge"
+
+#: models.py:271
+msgid "Actual Quantity"
+msgstr "Tatsächliche Menge"
+
+#: models.py:280
+msgid "Status"
+msgstr "Status"
+
+#: models.py:284
+msgid "Submitted At"
+msgstr "Eingereicht am"
+
+#: models.py:287
+msgid "Approved At"
+msgstr "Genehmigt am"
+
+#: models.py:295
+msgid "Approved By"
+msgstr "Genehmigt von"
+
+#: models.py:298
+msgid "Notes"
+msgstr "Notizen"
+
+#: models.py:306
+msgid "Forecasts"
+msgstr "Prognosen"
+
+#: models.py:474 templates/forecast_target/role_target_users.html:12
+msgid "Assigned User"
+msgstr "Zugewiesener Benutzer"
+
+#: models.py:482 templates/forecast_target/forecast_target_form.html:25
+#: templates/forecast_target/role_target_users.html:13
+#: templates/forecast_target/role_targets_section.html:15
+#: templates/forecast_target/whole_role_section.html:72
+msgid "Role"
+msgstr "Rolle"
+
+#: models.py:498 templates/forecast_target/forecast_target_filters.html:34
+msgid "Forecast Period"
+msgstr "Prognosezeitraum"
+
+#: models.py:507
 msgid "Target amount (revenue or quantity)"
 msgstr "Zielbetrag (Umsatz oder Menge)"
 
+#: models.py:514
 msgid "Currency"
 msgstr "Währung"
 
+#: models.py:515
 msgid "Currency code (e.g., USD, EUR, INR)"
 msgstr "Währungscode (z. B. USD, EUR, INR)"
 
+#: models.py:523
 msgid "Current Achievement"
 msgstr "Aktuelle Leistung"
 
+#: models.py:524
 msgid "Current achieved amount (auto-calculated)"
 msgstr "Aktuell erreichter Betrag (automatisch berechnet)"
 
+#: models.py:530 models.py:630
 msgid "Forecast Target"
 msgstr "Prognoseziel"
 
+#: models.py:531
 msgid "Forecast Targets"
 msgstr "Prognoseziele"
 
+#: models.py:595
+#, python-format
+msgid ""
+"This target is part of the %(role)s role target of %(total)s. After deleting "
+"it, the role's targets will add up to %(after)s."
+msgstr ""
+"Dieses Ziel ist Teil des Rollenziels %(total)s der Rolle %(role)s. Nach dem "
+"Löschen ergeben die Ziele der Rolle zusammen %(after)s."
+
+#: models.py:635 templates/forecast_target/forecast_target_form.html:24
+#: templates/forecast_target/whole_role_section.html:78
 msgid "User"
 msgstr "Benutzer"
 
+#: models.py:643
 msgid "User Revenue Target"
 msgstr "Umsatzziel des Benutzers"
 
+#: models.py:644
 msgid "Individual revenue target for this user"
 msgstr "Individuelles Umsatzziel für diesen Benutzer"
 
+#: models.py:648
 msgid "User Quantity Target"
 msgstr "Mengenziel des Benutzers"
 
+#: models.py:649
 msgid "Individual quantity target for this user"
 msgstr "Individuelles Mengenziel für diesen Benutzer"
 
+#: models.py:657
 msgid "Current Revenue Achieved"
 msgstr "Aktuell erzielter Umsatz"
 
+#: models.py:658
 msgid "Current achieved revenue for this user"
 msgstr "Aktuell erzielter Umsatz für diesen Benutzer"
 
+#: models.py:662
 msgid "Current Quantity Achieved"
 msgstr "Aktuell erreichte Menge"
 
+#: models.py:663
 msgid "Current achieved quantity for this user"
 msgstr "Aktuell erreichte Menge für diesen Benutzer"
 
-msgid "Is Active"
-msgstr "Ist aktiv"
-
+#: models.py:669
 msgid "Forecast Target User"
 msgstr "Prognoseziel-Benutzer"
 
+#: models.py:670
 msgid "Forecast Target Users"
 msgstr "Prognoseziel-Benutzer"
 
+#: models.py:697
+msgid "Forecast (Historical)"
+msgstr "Prognose (Verlauf)"
+
+#: models.py:698
+msgid "Forecasts (Historical)"
+msgstr "Prognosen (Verlauf)"
+
+#: templates/forecast_charts_modal_content.html:5
+#: templates/forecast_type_table.html:35 tour.py:114
 msgid "Chart Analysis"
 msgstr "Diagrammanalyse"
 
-msgid "Close"
-msgstr "Schliessen"
-
+#: templates/forecast_charts_modal_content.html:9
 msgid "Values in number of deals."
 msgstr "Werte in Anzahl der Abschluesse."
 
+#: templates/forecast_charts_modal_content.html:11
 msgid "Values in"
 msgstr "Werte in"
 
+#: templates/forecast_charts_modal_content.html:18
 msgid "Forecast vs Actual"
 msgstr "Prognose vs. Ist"
 
+#: templates/forecast_charts_modal_content.html:23
 msgid "Trend"
 msgstr "Trend"
 
+#: templates/forecast_charts_modal_content.html:28
 msgid "Forecast Category"
 msgstr "Prognosekategorie"
 
+#: templates/forecast_charts_modal_content.html:36
+msgid "Target Coverage"
+msgstr "Zielabdeckung"
+
+#: templates/forecast_charts_modal_content.html:41
 msgid "Forecast (Target)"
 msgstr "Prognose (Ziel)"
 
+#: templates/forecast_charts_modal_content.html:42 views/core/helpers.py:73
 msgid "Actual"
 msgstr "Ist"
 
+#: templates/forecast_charts_modal_content.html:43
 msgid "Amount"
 msgstr "Betrag"
 
+#: templates/forecast_charts_modal_content.html:46
 msgid "No chart data available for this forecast."
-msgstr "Keine Diagrammdaten fuer diese Prognose verfuegbar."
+msgstr "Keine Diagrammdaten für diese Prognose verfuegbar."
 
+#: templates/forecast_measure_cell.html:36
+msgid "Up trend"
+msgstr "Aufwärtstrend"
+
+#: templates/forecast_measure_cell.html:38
+msgid "Down trend"
+msgstr "Abwärtstrend"
+
+#: templates/forecast_navbar.html:5
+msgid "My Team Forecast"
+msgstr "Prognose meines Teams"
+
+#: templates/forecast_navbar.html:5 templates/forecast_navbar.html:35
 msgid "My Forecast"
 msgstr "Meine Prognose"
 
+#: templates/forecast_navbar.html:24
 msgid "All Users"
 msgstr "Alle Benutzer"
 
-msgid "Showing all periods"
-msgstr "Alle Zeitraeume werden angezeigt"
+#: templates/forecast_navbar.html:24
+msgid "My Team"
+msgstr "Mein Team"
 
+#: templates/forecast_navbar.html:92
+msgid "Showing all periods"
+msgstr "Alle Zeiträume werden angezeigt"
+
+#: templates/forecast_navbar.html:113
 msgid "Beginning Period"
 msgstr "Anfangszeitraum"
 
+#: templates/forecast_navbar.html:130 templates/forecast_navbar.html:135
+#: templates/forecast_navbar.html:163 templates/forecast_navbar.html:168
+#: templates/forecast_period_label.html:9
 msgid "Current"
 msgstr "Aktuell"
 
+#: templates/forecast_navbar.html:146
 msgid "Ending Period"
 msgstr "Endzeitraum"
 
+#: templates/forecast_navbar.html:176
 msgid "Apply"
 msgstr "Anwenden"
 
+#: templates/forecast_opportunities_modal_content.html:6
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/forecast_opportunities_modal_content.html:45
 msgid "deals"
 msgstr "Deals"
 
+#: templates/forecast_opportunities_modal_content.html:74
 msgid "Total:"
 msgstr "Gesamt:"
 
+#: templates/forecast_opportunities_modal_content.html:75
 msgid "opportunities"
 msgstr "Chancen"
 
+#: templates/forecast_opportunities_modal_content.html:81
 msgid "Total Quantity:"
 msgstr "Gesamtmenge:"
 
+#: templates/forecast_opportunities_modal_content.html:84
 msgid "Total Amount:"
 msgstr "Gesamtbetrag:"
 
-msgid "Select User"
-msgstr "Benutzer auswählen"
-
-msgid "This field is required."
-msgstr "Dieses Feld ist erforderlich."
-
-msgid "Select Period"
-msgstr "Zeitraum auswählen"
-
-msgid "Select Forecast Type"
-msgstr "Prognosetyp auswählen"
-
-msgid "Remove"
-msgstr "Entfernen"
-
-msgid "Enter the target amount"
-msgstr "Zielbetrag eingeben"
-
-msgid "Conditions"
-msgstr "Bedingungen"
-
-msgid "Save"
-msgstr "Speichern"
-
-msgid "Activate company"
-msgstr "Unternehmen aktivieren"
-
-msgid "Please create or activate your company."
-msgstr "Bitte erstellen oder aktivieren Sie Ihr Unternehmen."
-
-msgid "Not found"
-msgstr "Nicht gefunden"
-
-msgid "No Forecast Type set. Set it from settings."
-msgstr "Kein Prognosetyp festgelegt. Bitte in den Einstellungen festlegen."
-
-msgid "Go To Forecast Type"
-msgstr "Zum Prognosetyp gehen"
-
-msgid "Forecast Type:"
-msgstr "Prognosetyp:"
-
-msgid "Loading..."
-msgstr "Laden..."
-
-msgid "Achievement"
-msgstr "Erreichter Wert"
-
-msgid "Gap"
-msgstr "Lücke"
-
-msgid "Closed"
-msgstr "Abgeschlossen"
-
-msgid "Commit Forecast"
-msgstr "Verpflichtete Prognose"
-
-msgid "Best Case"
-msgstr "Bestes Szenario"
-
-msgid "Open Pipeline"
-msgstr "Offene Pipeline"
-
-msgid "Total"
-msgstr "Gesamt"
-
-msgid "Periods"
-msgstr "Zeiträume"
-
-msgid "Up trend"
-msgstr "Aufwaertstrend"
-
-msgid "Down trend"
-msgstr "Abwaertstrend"
-
+#: templates/forecast_period_group.html:52
 msgid "Loading more users for"
 msgstr "Lade weitere Benutzer für"
 
+#: templates/forecast_role_row.html:29
+msgid "No Role"
+msgstr "Keine Rolle"
+
+#: templates/forecast_role_row.html:34
+msgid ""
+"The targets of this role no longer add up to the role target that was set."
+msgstr ""
+"Die Ziele dieser Rolle ergeben zusammen nicht mehr das festgelegte "
+"Rollenziel."
+
+#: templates/forecast_role_row.html:35
+#, python-format
+msgid "Role target %(total)s &middot; now %(now)s"
+msgstr "Rollenziel %(total)s &middot; jetzt %(now)s"
+
+#: templates/forecast_role_row.html:43
+#: templates/forecast_target/whole_role_section.html:94
+msgid "Show or hide the users in this role"
+msgstr "Benutzer dieser Rolle ein- oder ausblenden"
+
+#: templates/forecast_role_row.html:46
+#, python-format
+msgid "%(counter)s user"
+msgid_plural "%(counter)s users"
+msgstr[0] "%(counter)s Benutzer"
+msgstr[1] "%(counter)s Benutzer"
+
+#: templates/forecast_role_row.html:51
+#, python-format
+msgid "%(count)s in team"
+msgstr "%(count)s im Team"
+
+#: templates/forecast_role_row.html:55
+#, python-format
+msgid "Own target: %(own)s + Team below: %(below)s"
+msgstr "Eigenes Ziel: %(own)s + Team darunter: %(below)s"
+
+#: templates/forecast_role_users.html:13
+msgid "No users to show for this role."
+msgstr "Keine Benutzer für diese Rolle anzuzeigen."
+
+#: templates/forecast_role_users.html:24
+msgid "Loading More Users"
+msgstr "Weitere Benutzer werden geladen"
+
+#: templates/forecast_role_users.html:32
+msgid "Load More Users"
+msgstr "Weitere Benutzer laden"
+
+#: templates/forecast_row_cells.html:37
+msgid "Over target"
+msgstr "Über dem Ziel"
+
+#: templates/forecast_target/condition_fields.html:13
+#: templates/forecast_target/condition_fields.html:74
+#: templates/forecast_target/condition_row.html:13 views/forecast_target.py:701
+msgid "Select User"
+msgstr "Benutzer auswählen"
+
+#: templates/forecast_target/condition_fields.html:28
+#: templates/forecast_target/condition_fields.html:45
+#: templates/forecast_target/condition_fields.html:89
+#: templates/forecast_target/condition_fields.html:104
+#: templates/forecast_target/condition_row.html:28
+#: templates/forecast_target/condition_row.html:45
+#: templates/forecast_target/whole_role_section.html:20
+#: templates/forecast_target/whole_role_section.html:40
+#: templates/forecast_target/whole_role_toggle.html:32
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: templates/forecast_target/condition_fields.html:117
+#: templates/forecast_target/condition_row.html:60
+msgid "Remove"
+msgstr "Entfernen"
+
+#: templates/forecast_target/forecast_target_form.html:16
+msgid ""
+"User: set a target for one or more users. Role: enter one total and divide "
+"it among the users in that role. Role Hierarchy: divide the total across the "
+"role and every role under it."
+msgstr ""
+"Benutzer: Legen Sie ein Ziel für einen oder mehrere Benutzer fest. Rolle: "
+"Geben Sie eine Gesamtsumme ein und teilen Sie sie auf die Benutzer dieser "
+"Rolle auf. Rollenhierarchie: Teilen Sie die Gesamtsumme auf die Rolle und "
+"alle ihr untergeordneten Rollen auf."
+
+#: templates/forecast_target/forecast_target_form.html:20
+msgid "Set Target For"
+msgstr "Ziel festlegen für"
+
+#: templates/forecast_target/forecast_target_form.html:26
+msgid "Role Hierarchy"
+msgstr "Rollenhierarchie"
+
+#: templates/forecast_target/forecast_target_form.html:135
+msgid "Conditions"
+msgstr "Bedingungen"
+
+#: templates/forecast_target/forecast_target_form.html:155
+msgid "Add More"
+msgstr "Mehr hinzufügen"
+
+#: templates/forecast_target/forecast_target_view.html:9
+#: templates/forecast_view.html:30
+msgid "No Forecast Type set. Set it from settings."
+msgstr "Kein Prognosetyp festgelegt. Bitte in den Einstellungen festlegen."
+
+#: templates/forecast_target/forecast_target_view.html:14
+#: templates/forecast_view.html:35
+msgid "Go To Forecast Type"
+msgstr "Zum Prognosetyp gehen"
+
+#: templates/forecast_target/role_target_col.html:10
+#, python-format
+msgid "Split among %(count)s users"
+msgstr "Aufgeteilt auf %(count)s Benutzer"
+
+#: templates/forecast_target/role_target_col.html:14
+#: templates/forecast_target/role_targets_section.html:58
+msgid ""
+"The targets of this role total no longer add up to the role target that was "
+"set."
+msgstr ""
+"Die Ziele dieser Rollensumme ergeben zusammen nicht mehr das festgelegte "
+"Rollenziel."
+
+#: templates/forecast_target/role_target_col.html:15
+#, python-format
+msgid "Now adds up to %(now)s"
+msgstr "Ergibt jetzt %(now)s"
+
+#: templates/forecast_target/role_target_users.html:15
+#: templates/forecast_target/role_targets_section.html:20
+msgid "Actions"
+msgstr "Aktionen"
+
+#: templates/forecast_target/role_target_users.html:25
+msgid "users"
+msgstr "Benutzer"
+
+#: templates/forecast_target/role_target_users.html:34
+#: templates/forecast_target/role_target_users.html:35
+#: templates/forecast_target/role_targets_section.html:79
+#: templates/forecast_target/role_targets_section.html:80
+#: templates/forecast_target/role_total_form.html:6
+msgid "Edit Role Target"
+msgstr "Rollenziel bearbeiten"
+
+#: templates/forecast_target/role_target_users.html:66
+msgid "No users to show for this role total."
+msgstr "Keine Benutzer für diese Rollensumme anzuzeigen."
+
+#: templates/forecast_target/role_target_users.html:77
+msgid "Loading more users..."
+msgstr "Weitere Benutzer werden geladen …"
+
+#: templates/forecast_target/role_targets_section.html:8
+msgid "Role Targets"
+msgstr "Rollenziele"
+
+#: templates/forecast_target/role_targets_section.html:9
+msgid "One row per role total. Open a row to see its users."
+msgstr ""
+"Eine Zeile pro Rollensumme. Öffnen Sie eine Zeile, um ihre Benutzer zu sehen."
+
+#: templates/forecast_target/role_targets_section.html:16
+#: templates/forecast_target/whole_role_toggle.html:12
+#: views/forecast_target.py:638 views/forecast_target.py:655
+msgid "Role Target"
+msgstr "Rollenziel"
+
+#: templates/forecast_target/role_targets_section.html:17
+msgid "Adds Up To"
+msgstr "Ergibt zusammen"
+
+#: templates/forecast_target/role_targets_section.html:18
+#: templates/forecast_target/whole_role_section.html:73
+msgid "Users"
+msgstr "Benutzer"
+
+#: templates/forecast_target/role_targets_section.html:19
+msgid "Set On"
+msgstr "Festgelegt am"
+
+#: templates/forecast_target/role_targets_section.html:32
+msgid "Show or hide the users of this role target"
+msgstr "Benutzer dieses Rollenziels ein- oder ausblenden"
+
+#: templates/forecast_target/role_targets_section.html:46
+msgid "Includes roles below"
+msgstr "Enthält untergeordnete Rollen"
+
+#: templates/forecast_target/role_targets_section.html:59
+msgid "Does not match"
+msgstr "Stimmt nicht überein"
+
+#: templates/forecast_target/role_targets_section.html:61
+msgid "Matches"
+msgstr "Stimmt überein"
+
+#: templates/forecast_target/role_targets_section.html:65
+msgid "your users only"
+msgstr "nur Ihre Benutzer"
+
+#: templates/forecast_target/role_targets_section.html:70
+msgid "visible"
+msgstr "sichtbar"
+
+#: templates/forecast_target/role_targets_section.html:94
+msgid "Individual Targets"
+msgstr "Einzelziele"
+
+#: templates/forecast_target/role_total_form.html:18
+#, python-format
+msgid "%(role)s Role Target"
+msgstr "Rollenziel %(role)s"
+
+#: templates/forecast_target/role_total_form.html:34
+#, python-format
+msgid ""
+"Only the %(count)s users in this role are changed, each by the same "
+"proportion, so they add up to the new figure. They now add up to "
+"%(current)s. The role target above it follows if it matched before."
+msgstr ""
+"Nur die %(count)s Benutzer dieser Rolle werden geändert, jeder im gleichen "
+"Verhältnis, sodass sie zusammen die neue Summe ergeben. Derzeit ergeben sie "
+"zusammen %(current)s. Das darüberliegende Rollenziel folgt, wenn es zuvor "
+"übereinstimmte."
+
+#: templates/forecast_target/role_total_form.html:36
+#, python-format
+msgid ""
+"Every one of the %(count)s users' targets is changed by the same proportion, "
+"so they add up to the new role target. They now add up to %(current)s."
+msgstr ""
+"Die Ziele aller %(count)s Benutzer werden im gleichen Verhältnis geändert, "
+"sodass sie zusammen das neue Rollenziel ergeben. Derzeit ergeben sie "
+"zusammen %(current)s."
+
+#: templates/forecast_target/role_total_form.html:40
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/forecast_target/target_update_form.html:17
+#, python-format
+msgid ""
+"Part of the %(role)s role target of <b>%(total)s</b>. The other targets add "
+"up to <b>%(others)s</b>."
+msgstr ""
+"Teil des Rollenziels <b>%(total)s</b> der Rolle %(role)s. Die übrigen Ziele "
+"ergeben zusammen <b>%(others)s</b>."
+
+#: templates/forecast_target/target_update_form.html:20
+msgid "The role's targets will still add up to the role target."
+msgstr "Die Ziele der Rolle ergeben weiterhin zusammen das Rollenziel."
+
+#: templates/forecast_target/target_update_form.html:22
+msgid "The role target will change to"
+msgstr "Das Rollenziel ändert sich auf"
+
+#: templates/forecast_target/target_update_form.html:25
+msgid "The role's targets will add up to"
+msgstr "Die Ziele der Rolle ergeben zusammen"
+
+#: templates/forecast_target/target_update_form.html:26
+msgid "from the role target"
+msgstr "vom Rollenziel"
+
+#: templates/forecast_target/whole_role_section.html:12
+msgid "Select Period"
+msgstr "Zeitraum auswählen"
+
+#: templates/forecast_target/whole_role_section.html:32
+msgid "Select Forecast Type"
+msgstr "Prognosetyp auswählen"
+
+#: templates/forecast_target/whole_role_section.html:48
+msgid ""
+"The target is divided equally among the users of the lowest roles to start. "
+"A role above them shows the roles below it plus its own share, which starts "
+"at 0. Change a role's figure, or open it and change a user, to give it a "
+"share of its own."
+msgstr ""
+"Das Ziel wird zunächst gleichmäßig auf die Benutzer der untersten Rollen "
+"verteilt. Eine darüberliegende Rolle zeigt die Rollen darunter plus ihren "
+"eigenen Anteil, der zunächst 0 beträgt. Ändern Sie den Wert einer Rolle oder "
+"öffnen Sie sie und ändern Sie einen Benutzer, um ihr einen eigenen Anteil zu "
+"geben."
+
+#: templates/forecast_target/whole_role_section.html:50
+msgid ""
+"Each share is saved as a normal target for that user. The shares must add up "
+"to the role target."
+msgstr ""
+"Jeder Anteil wird als normales Ziel für diesen Benutzer gespeichert. Die "
+"Anteile müssen zusammen das Rollenziel ergeben."
+
+#: templates/forecast_target/whole_role_section.html:53
+msgid "Split By Role"
+msgstr "Nach Rolle aufteilen"
+
+#: templates/forecast_target/whole_role_section.html:53
+msgid "Split By User"
+msgstr "Nach Benutzer aufteilen"
+
+#: templates/forecast_target/whole_role_section.html:58
+msgid "Fully Split"
+msgstr "Vollständig aufgeteilt"
+
+#: templates/forecast_target/whole_role_section.html:64
+msgid "Reset Split"
+msgstr "Aufteilung zurücksetzen"
+
+#: templates/forecast_target/whole_role_section.html:64
+msgid "Split Equally"
+msgstr "Gleichmäßig aufteilen"
+
+#: templates/forecast_target/whole_role_section.html:74
+#: templates/forecast_target/whole_role_section.html:79
+msgid "Share"
+msgstr "Anteil"
+
+#: templates/forecast_target/whole_role_section.html:75
+msgid "Per User"
+msgstr "Pro Benutzer"
+
+#: templates/forecast_target/whole_role_section.html:117
+msgid ""
+"The roles below plus the own share of this role. Change it to give this role "
+"a share of its own."
+msgstr ""
+"Die Rollen darunter plus der eigene Anteil dieser Rolle. Ändern Sie den "
+"Wert, um dieser Rolle einen eigenen Anteil zu geben."
+
+#: templates/forecast_target/whole_role_section.html:118
+msgid "Share for role"
+msgstr "Anteil für Rolle"
+
+#: templates/forecast_target/whole_role_section.html:142
+#: templates/forecast_target/whole_role_section.html:170
+msgid "Share for"
+msgstr "Anteil für"
+
+#: templates/forecast_target/whole_role_section.html:151
+#: templates/forecast_target/whole_role_section.html:177
+#: templates/forecast_type_table.html:59
+msgid "Total"
+msgstr "Gesamt"
+
+#: templates/forecast_target/whole_role_section.html:190
+#: views/forecast_target.py:825
+msgid "No users in this role or the roles below it are available to you."
+msgstr ""
+"Keine Benutzer dieser Rolle oder der Rollen darunter stehen Ihnen zur "
+"Verfügung."
+
+#: templates/forecast_target/whole_role_section.html:192
+#: views/forecast_target.py:827
+msgid "No users in this role are available to you."
+msgstr "Keine Benutzer dieser Rolle stehen Ihnen zur Verfügung."
+
+#: templates/forecast_target/whole_role_section.html:195
+msgid "Select a role to split the target among its users."
+msgstr "Wählen Sie eine Rolle aus, um das Ziel auf ihre Benutzer aufzuteilen."
+
+#: templates/forecast_target/whole_role_section.html:269
+msgid "Own target"
+msgstr "Eigenes Ziel"
+
+#: templates/forecast_target/whole_role_section.html:269
+msgid "Team below"
+msgstr "Team darunter"
+
+#: templates/forecast_target/whole_role_section.html:289
+msgid "Remaining"
+msgstr "Verbleibend"
+
+#: templates/forecast_target/whole_role_section.html:289
+msgid "Over By"
+msgstr "Überschritten um"
+
+#: templates/forecast_target/whole_role_toggle.html:10
+msgid ""
+"Divided equally among the users in this role. You can change each share "
+"below."
+msgstr ""
+"Gleichmäßig auf die Benutzer dieser Rolle verteilt. Sie können jeden Anteil "
+"unten ändern."
+
+#: templates/forecast_target/whole_role_toggle.html:23
+msgid "Enter total for the role"
+msgstr "Gesamtsumme für die Rolle eingeben"
+
+#: templates/forecast_type_table.html:13
+msgid "Forecast Type:"
+msgstr "Prognosetyp:"
+
+#: templates/forecast_type_table.html:18
+msgid "Expand All"
+msgstr "Alle erweitern"
+
+#: templates/forecast_type_table.html:19
+msgid "Collapse All"
+msgstr "Alle reduzieren"
+
+#: templates/forecast_type_table.html:33
+msgid "Loading..."
+msgstr "Laden..."
+
+#: templates/forecast_type_table.html:44
+msgid "Role / User"
+msgstr "Rolle / Benutzer"
+
+#: templates/forecast_type_table.html:46 tour.py:133
+msgid "Achievement"
+msgstr "Erreichter Wert"
+
+#: templates/forecast_type_table.html:47 tour.py:139
+msgid "Gap"
+msgstr "Lücke"
+
+#: templates/forecast_type_table.html:48 tour.py:145 views/core/helpers.py:74
+#: views/core/helpers.py:93 views/core/opportunities.py:123
+msgid "Closed"
+msgstr "Abgeschlossen"
+
+#: templates/forecast_type_table.html:49 tour.py:151
+msgid "Commit Forecast"
+msgstr "Verpflichtete Prognose"
+
+#: templates/forecast_type_table.html:50 tour.py:157 views/core/helpers.py:76
+#: views/core/helpers.py:95 views/core/opportunities.py:125
+msgid "Best Case"
+msgstr "Bestes Szenario"
+
+#: templates/forecast_type_table.html:51 tour.py:163
+#: views/core/opportunities.py:126
+msgid "Open Pipeline"
+msgstr "Offene Pipeline"
+
+#: templates/forecast_type_table.html:59 tour.py:104
+msgid "Periods"
+msgstr "Zeiträume"
+
+#: templates/forecast_type_table.html:79
 msgid "No forecast data available for this period"
 msgstr "Keine Prognosedaten für diesen Zeitraum verfügbar"
 
+#: templates/forecast_view.html:56
 msgid "Permission Denied"
 msgstr "Zugriff verweigert"
 
+#: templates/forecast_view.html:58
 msgid "You do not have permission to view this page."
 msgstr "Sie haben keine Berechtigung, diese Seite anzusehen."
 
+#: tour.py:62
+msgid "Understanding the Forecast"
+msgstr "Die Prognose verstehen"
+
+#: tour.py:64
+msgid ""
+"Compare your target with what you have won and what you expect to win, "
+"period by period."
+msgstr ""
+"Vergleichen Sie Ihr Ziel mit dem, was Sie gewonnen haben und zu gewinnen "
+"erwarten, Periode für Periode."
+
+#: tour.py:81
+msgid "See how much you expect to sell, compared with your target."
+msgstr ""
+"Sehen Sie, wie viel Sie voraussichtlich verkaufen, im Vergleich zu Ihrem "
+"Ziel."
+
+#: tour.py:86
+msgid ""
+"Each tab counts your deals in a different way: by amount, by expected "
+"revenue or by number of deals."
+msgstr ""
+"Jede Registerkarte zählt Ihre Deals auf andere Weise: nach Betrag, nach "
+"erwartetem Umsatz oder nach Anzahl der Deals."
+
+#: tour.py:93
+msgid "Whose Forecast"
+msgstr "Wessen Prognose"
+
+#: tour.py:94
+msgid "Pick All Users, your own forecast or a team member's."
+msgstr ""
+"Wählen Sie „Alle Benutzer“, Ihre eigene Prognose oder die eines "
+"Teammitglieds."
+
+#: tour.py:105
+msgid "Choose the first and last period, then click Apply."
+msgstr ""
+"Wählen Sie die erste und die letzte Periode und klicken Sie dann auf "
+"„Anwenden“."
+
+#: tour.py:116
+msgid ""
+"The Chart Analysis button opens these charts: your target against what you "
+"achieved, how both move over time, and how your deals split into Closed, "
+"Commit, Best Case and Pipeline."
+msgstr ""
+"Die Schaltfläche „Diagrammanalyse“ öffnet diese Diagramme: Ihr Ziel im "
+"Vergleich zum Erreichten, wie sich beides im Zeitverlauf entwickelt und wie "
+"sich Ihre Deals auf Abgeschlossen, Zugesagt, Best Case und Pipeline "
+"verteilen."
+
+#: tour.py:128
+msgid "The goal for each period."
+msgstr "Das Ziel für jede Periode."
+
+#: tour.py:134
+msgid "How much of the target you have reached."
+msgstr "Wie viel vom Ziel Sie erreicht haben."
+
+#: tour.py:140
+msgid "How much is still missing to reach the target."
+msgstr "Wie viel noch fehlt, um das Ziel zu erreichen."
+
+#: tour.py:146
+msgid "Deals you have already won."
+msgstr "Deals, die Sie bereits gewonnen haben."
+
+#: tour.py:152
+msgid "Deals that are very likely to close."
+msgstr "Deals, die sehr wahrscheinlich abgeschlossen werden."
+
+#: tour.py:158
+msgid "Deals with a fair chance of closing."
+msgstr "Deals mit guten Abschlusschancen."
+
+#: tour.py:164
+msgid "Early deals that are still far from closing."
+msgstr "Frühe Deals, die noch weit vom Abschluss entfernt sind."
+
+#: tour.py:170
+msgid "Open a Period"
+msgstr "Eine Periode öffnen"
+
+#: tour.py:171
+msgid "Click a period to see each team member's numbers."
+msgstr ""
+"Klicken Sie auf eine Periode, um die Zahlen jedes Teammitglieds zu sehen."
+
+#: tour.py:179
+msgid "Trend Arrow"
+msgstr "Trendpfeil"
+
+#: tour.py:181
+msgid ""
+"An arrow shows if the number went up or down since the last period. Hover "
+"over it to see by how much."
+msgstr ""
+"Ein Pfeil zeigt, ob die Zahl seit der letzten Periode gestiegen oder "
+"gesunken ist. Bewegen Sie den Mauszeiger darüber, um die Differenz zu sehen."
+
+#: tour.py:188
+msgid "See the Deals"
+msgstr "Die Deals ansehen"
+
+#: tour.py:189
+msgid "Click an amount to list the deals behind it."
+msgstr ""
+"Klicken Sie auf einen Betrag, um die zugrunde liegenden Deals aufzulisten."
+
+#: tour.py:196
+msgid "Deals by Category"
+msgstr "Deals nach Kategorie"
+
+#: tour.py:197
+msgid "Switch between Closed, Committed, Best Case and Open Pipeline."
+msgstr ""
+"Wechseln Sie zwischen Abgeschlossen, Zugesagt, Best Case und Offene Pipeline."
+
+#: tour.py:204
+msgid "The Deals"
+msgstr "Die Deals"
+
+#: tour.py:205
+msgid "Each deal with its amount, close date and stage."
+msgstr "Jeder Deal mit Betrag, Abschlussdatum und Phase."
+
+#: views/core/helpers.py:45
 #, python-format
 msgid "Period %(num)s"
 msgstr "Zeitraum %(num)s"
 
+#: views/core/helpers.py:75 views/core/helpers.py:94
 msgid "Commit"
 msgstr "Zusage"
 
+#: views/core/helpers.py:77 views/core/helpers.py:96
 msgid "Pipeline"
 msgstr "Pipeline"
 
+#: views/core/opportunities.py:124
 msgid "Committed"
 msgstr "Zugesagt"
 
+#: views/forecast_target.py:351
 #, python-format
 msgid "Invalid value for: %(params)s."
-msgstr "Ungueltiger Wert fuer: %(params)s."
+msgstr "Ungültiger Wert für: %(params)s."
 
+#: views/forecast_target.py:474
 msgid "Set sales targets for your team's forecasts."
-msgstr ""
+msgstr "Legen Sie Verkaufsziele für die Prognosen Ihres Teams fest."
 
+#: views/forecast_target.py:816
+msgid "Select a role you can set targets for."
+msgstr "Wählen Sie eine Rolle aus, für die Sie Ziele festlegen können."
+
+#: views/forecast_target.py:818 views/forecast_target.py:966
+msgid "Period is required."
+msgstr "Die Periode ist erforderlich."
+
+#: views/forecast_target.py:820 views/forecast_target.py:969
+msgid "Forecast type is required."
+msgstr "Der Prognosetyp ist erforderlich."
+
+#: views/forecast_target.py:822
+msgid "Enter the role target."
+msgstr "Geben Sie das Rollenziel ein."
+
+#: views/forecast_target.py:830
+msgid "Shares must add up to the role target."
+msgstr "Die Anteile müssen zusammen das Rollenziel ergeben."
+
+#: views/forecast_target.py:840 views/forecast_target.py:1002
+#, python-format
+msgid "Forecast target already exists for user '%(user)s'."
+msgstr "Für den Benutzer „%(user)s“ existiert bereits ein Prognoseziel."
+
+#: views/forecast_target.py:879
+#, python-format
+msgid "Role target divided among %(count)s users."
+msgstr "Rollenziel auf %(count)s Benutzer aufgeteilt."
+
+#: views/forecast_target.py:959
+msgid "You can only set targets for users below you in the hierarchy."
+msgstr ""
+"Sie können nur für Benutzer unterhalb von Ihnen in der Hierarchie Ziele "
+"festlegen."
+
+#: views/forecast_target.py:973
+#, python-format
+msgid "Target amount is required for row %(row)s."
+msgstr "Der Zielbetrag ist für Zeile %(row)s erforderlich."
+
+#: views/forecast_target.py:991
+#, python-format
+msgid "Duplicate entry found for user '%(user)s'."
+msgstr "Doppelter Eintrag für den Benutzer „%(user)s“ gefunden."
+
+#: views/forecast_target.py:993
+msgid "Duplicate entry found."
+msgstr "Doppelter Eintrag gefunden."
+
+#: views/forecast_target.py:1006
+msgid "Forecast target already exists."
+msgstr "Das Prognoseziel existiert bereits."
+
+#: views/forecast_target.py:1111
+msgid "Enter the target amount"
+msgstr "Zielbetrag eingeben"
+
+#: views/forecast_target.py:1117
 msgid "Enter the quantity"
 msgstr "Menge eingeben"
 
+#: views/forecast_target.py:1119
 msgid "Enter the revenue amount"
 msgstr "Umsatzbetrag eingeben"
 
-msgid "Update Target"
-msgstr "Ziel aktualisieren"
+#: views/forecast_target.py:1194
+#, python-format
+msgid "The %(role)s role target is now %(total)s."
+msgstr "Das Rollenziel %(role)s beträgt jetzt %(total)s."
 
+#: views/forecast_target.py:1207
+#, python-format
+msgid ""
+"This target is part of the %(role)s role target of %(total)s. The targets of "
+"that role now add up to %(current)s."
+msgstr ""
+"Dieses Ziel ist Teil des Rollenziels %(total)s der Rolle %(role)s. Die Ziele "
+"dieser Rolle ergeben jetzt zusammen %(current)s."
+
+#: views/forecast_target.py:1250
+#, python-format
+msgid ""
+"The %(role)s role target is %(total)s, but its targets now add up to "
+"%(current)s."
+msgstr ""
+"Das Rollenziel %(role)s beträgt %(total)s, die zugehörigen Ziele ergeben "
+"jetzt aber zusammen %(current)s."
+
+#: views/forecast_target.py:1445
+msgid "Enter a role target greater than zero."
+msgstr "Geben Sie ein Rollenziel größer als null ein."
+
+#: views/forecast_target.py:1456
+#, python-format
+msgid "%(role)s role target changed to %(total)s for %(count)s users."
+msgstr "Rollenziel %(role)s auf %(total)s für %(count)s Benutzer geändert."
+
+#: views/forecast_type.py:50
 msgid "Define the categories used to group your sales forecasts."
 msgstr ""
+"Definieren Sie die Kategorien, mit denen Ihre Verkaufsprognosen gruppiert "
+"werden."
 
+#: views/forecast_type.py:148
 msgid "Filter Opportunities"
 msgstr "Chancen filtern"
-
-#~ msgid "Select Fiscal Year"
-#~ msgstr "Geschäftsjahr auswählen"

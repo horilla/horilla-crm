@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: horilla_jalali\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-17 12:00+0330\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: 2026-08-17 12:00+0330\n"
 "Last-Translator: Reeza8\n"
 "Language-Team: \n"
@@ -18,24 +18,115 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-
+#: __version__.py:6 apps.py:20
 msgid "Jalali Calendar"
-msgstr ""
+msgstr "Jalali-Kalender"
 
-msgid "Optional Shamsi (Jalali) calendar extension. Persian users get Jalali display, date/time pickers, and FullCalendar month/year views. Stored values stay Gregorian. Enable via local_settings.py."
+#: __version__.py:9
+msgid ""
+"Optional Shamsi (Jalali) calendar extension. Persian users get Jalali "
+"display, date/time pickers, and FullCalendar month/year views. Stored values "
+"stay Gregorian. Enable via local_settings.py."
 msgstr ""
+"Optionale Erweiterung für den Shamsi-Kalender (Jalali). Persische Benutzer "
+"erhalten die Jalali-Anzeige, Datums-/Zeitauswahl und FullCalendar-Monats-/"
+"Jahresansichten. Gespeicherte Werte bleiben gregorianisch. Aktivierung über "
+"local_settings.py."
 
-msgid "Phase 1: DateTimeFormatter, calendar_system on HorillaUser, inline-edit parse hooks, Jalali date/time pickers, and FullCalendar Shamsi month/year views. No core template or settings patches."
+#: __version__.py:16
+msgid ""
+"This Week and This Month follow the Shamsi calendar: the Shamsi week "
+"(Saturday to Friday) and month for a user on the Shamsi calendar, and the "
+"Gregorian ones for a Persian user who chose Gregorian."
 msgstr ""
+"„Diese Woche“ und „Dieser Monat“ folgen dem Schamsi-Kalender: der Schamsi-"
+"Woche (Samstag bis Freitag) und dem Schamsi-Monat für einen Benutzer mit "
+"Schamsi-Kalender sowie den gregorianischen Entsprechungen für einen "
+"persischen Benutzer, der den gregorianischen Kalender gewählt hat."
 
+#: __version__.py:22
+msgid ""
+"The timeline uses Shamsi months and seasons, with Persian day labels. Bars "
+"stay on the Gregorian dates sent by the server."
+msgstr ""
+"Die Zeitleiste verwendet Schamsi-Monate und -Jahreszeiten mit persischen "
+"Tagesbezeichnungen. Die Balken bleiben bei den vom Server gesendeten "
+"gregorianischen Daten."
+
+#: __version__.py:27
+msgid ""
+"Load the Jalali date and time pickers on the optional phone layout (/m/) too."
+msgstr ""
+"Lädt die Jalali-Datums- und Zeitauswahl auch im optionalen Telefon-Layout (/"
+"m/)."
+
+#: __version__.py:31
+msgid ""
+"History datetime parsing: date-only values stay dates; shift stored DateTime "
+"diffs like entry timestamps."
+msgstr ""
+"Parsen von Datum und Uhrzeit im Verlauf: Werte nur mit Datum bleiben "
+"Datumswerte; gespeicherte DateTime-Differenzen werden wie "
+"Eintragszeitstempel verschoben."
+
+#: __version__.py:36
+msgid ""
+"Wire Jalali history formatting and JS for the generics History Show full "
+"text work."
+msgstr ""
+"Bindet die Jalali-Verlaufsformatierung und das JS für die Funktion „Volltext "
+"anzeigen“ des generischen Verlaufs ein."
+
+#: __version__.py:41
+msgid ""
+"Parse Jalali dates through FieldInfoResolver for the bulk Edit Details save."
+msgstr ""
+"Parst Jalali-Daten über FieldInfoResolver beim Speichern der "
+"Massenbearbeitung „Details bearbeiten“."
+
+#: __version__.py:45
+msgid ""
+"Improve Persian digit and AM/PM handling for Shamsi history and picker "
+"datetimes; align Jalali JS with the updated calendar helpers."
+msgstr ""
+"Verbessert die Behandlung persischer Ziffern und von AM/PM für Schamsi-"
+"Verlauf und Datum-Uhrzeit-Auswahl; gleicht das Jalali-JS an die "
+"aktualisierten Kalender-Hilfsfunktionen an."
+
+#: __version__.py:50
+msgid ""
+"Fix pylint issues in the extension package; align Jalali asset inject "
+"partials with djangofmt formatting."
+msgstr ""
+"Behebt Pylint-Probleme im Erweiterungspaket; gleicht die Jalali-Asset-Inject-"
+"Partials an die djangofmt-Formatierung an."
+
+#: __version__.py:55
+msgid ""
+"Phase 1: DateTimeFormatter, calendar_system on HorillaUser, inline-edit "
+"parse hooks, Jalali date/time pickers, and FullCalendar Shamsi month/year "
+"views. No core template or settings patches."
+msgstr ""
+"Phase 1: DateTimeFormatter, calendar_system für HorillaUser, Parse-Hooks für "
+"die Inline-Bearbeitung, Jalali-Datums-/Zeitauswahl und Shamsi-Monats-/"
+"Jahresansichten in FullCalendar. Keine Änderungen an Core-Templates oder "
+"Einstellungen."
+
+#: calendar.py:19
 msgid "Shamsi (Jalali)"
-msgstr ""
+msgstr "Shamsi (Jalali)"
 
+#: calendar.py:20
 msgid "Gregorian"
-msgstr ""
+msgstr "Gregorianisch"
 
+#: models.py:22
+msgid ""
+"Choose Shamsi (Jalali) or Gregorian dates when your language is Persian."
+msgstr ""
+"Wählen Sie Shamsi-(Jalali-)Daten oder gregorianische Daten, wenn Ihre "
+"Sprache Persisch ist."
+
+#: models.py:24
 msgid "Calendar System"
-msgstr ""
-
-msgid "Choose Shamsi (Jalali) or Gregorian dates when your language is Persian."
-msgstr ""
+msgstr "Kalendersystem"

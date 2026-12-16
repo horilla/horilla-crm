@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:10
 msgid ""
 "Module for automating mail and notifications based on model events and "
 "conditions."
@@ -23,58 +24,162 @@ msgstr ""
 "Modul zur Automatisierung von E-Mails und Benachrichtigungen basierend auf "
 "Modellereignissen und Bedingungen."
 
+#: __version__.py:15
+msgid ""
+"The automation form keeps the picked mail server and templates when it "
+"reloads, marks the scheduled fields as required, and scrolls. The detail "
+"view is tidied, and the dropdowns use the shared select."
+msgstr ""
+"Das Automatisierungsformular behält den ausgewählten Mailserver und die "
+"Vorlagen beim Neuladen bei, markiert die geplanten Felder als erforderlich "
+"und scrollt. Die Detailansicht wurde aufgeräumt, und die Dropdowns verwenden "
+"die gemeinsame Auswahl."
+
+#: __version__.py:21
+msgid ""
+"Rename the settings entry to Message Automations. The recipient picker and "
+"template fields follow the selected delivery channels, and each channel "
+"keeps its own related recipients. Model errors show on their field. The list "
+"has a column selector."
+msgstr ""
+"Den Einstellungseintrag in „Nachrichtenautomatisierungen“ umbenennen. Die "
+"Empfängerauswahl und die Vorlagenfelder folgen den ausgewählten "
+"Zustellkanälen, und jeder Kanal behält seine eigenen zugehörigen Empfänger. "
+"Modellfehler werden am jeweiligen Feld angezeigt. Die Liste hat eine "
+"Spaltenauswahl."
+
+#: __version__.py:28
+msgid ""
+"Send through one or more registered delivery channels, including channels "
+"added by other apps. Mail and notification stay the built-in channels. "
+"Condition fields include audit fields."
+msgstr ""
+"Über einen oder mehrere registrierte Zustellkanäle senden, einschließlich "
+"Kanälen, die von anderen Apps hinzugefügt wurden. E-Mail und "
+"Benachrichtigung bleiben die integrierten Kanäle. Bedingungsfelder enthalten "
+"Audit-Felder."
+
+#: __version__.py:34
+msgid ""
+"Add a create action on the automation form for mail and notification "
+"templates, so a template can be added and selected without leaving the form."
+msgstr ""
+"Eine Erstellen-Aktion im Automatisierungsformular für E-Mail- und "
+"Benachrichtigungsvorlagen hinzufügen, sodass eine Vorlage hinzugefügt und "
+"ausgewählt werden kann, ohne das Formular zu verlassen."
+
+#: __version__.py:40
+msgid ""
+"Limit owner fields on the automation form and resolve extended form paths."
+msgstr ""
+"Besitzerfelder im Automatisierungsformular einschränken und erweiterte "
+"Formularpfade auflösen."
+
+#: __version__.py:44
+msgid ""
+"Render automation email and notification date/time fields in each "
+"recipient's own timezone. Evaluate custom fields in conditions instead of "
+"reading them as model columns."
+msgstr ""
+"Datums-/Zeitfelder in Automatisierungs-E-Mails und -Benachrichtigungen in "
+"der eigenen Zeitzone jedes Empfängers darstellen. Benutzerdefinierte Felder "
+"in Bedingungen auswerten, statt sie als Modellspalten zu lesen."
+
+#: __version__.py:50
+msgid ""
+"Optional edge-trigger-only firing for on_update automations; fix blank "
+"created_by when saving rules."
+msgstr ""
+"Optionales Auslösen nur bei Zustandsänderung (Edge-Trigger) für on_update-"
+"Automatisierungen; leeres created_by beim Speichern von Regeln korrigieren."
+
+#: __version__.py:55
+msgid ""
+"Reorder schedule fields and clarify Run Time help text on automation forms."
+msgstr ""
+"Zeitplanfelder in Automatisierungsformularen neu anordnen und den Hilfetext "
+"zur Ausführungszeit präzisieren."
+
+#: __version__.py:59
+msgid "Correct scheduled trigger date matching and Run Time comparison."
+msgstr ""
+"Abgleich des Datums des geplanten Auslösers und Vergleich der "
+"Ausführungszeit korrigieren."
+
+#: __version__.py:63
+msgid ""
+"Exclude Big Deal Alert automations from the general automations list. Wrap "
+"remaining user-facing form and model strings with gettext."
+msgstr ""
+"Big-Deal-Alert-Automatisierungen aus der allgemeinen Automatisierungsliste "
+"ausschließen. Verbleibende benutzerseitige Formular- und Modellzeichenketten "
+"mit gettext umschließen."
+
+#: __version__.py:68
+msgid "Apply runtime viewport fit on the automations settings list."
+msgstr ""
+"Laufzeit-Viewport-Anpassung auf die Einstellungsliste der Automatisierungen "
+"anwenden."
+
+#: __version__.py:72
 msgid ""
 "Migrated signal and timezone imports to the horilla shims, standardized "
 "first-party import groups, and added docstrings for pylint compliance; "
 "behavior unchanged."
 msgstr ""
 "Signal- und Zeitzonenimporte zu den horilla-Shims migriert, interne "
-"Importgruppen standardisiert und Docstrings fuer pylint-Konformitaet "
-"hinzugefuegt; Verhalten unveraendert."
+"Importgruppen standardisiert und Docstrings für pylint-Konformität "
+"hinzugefügt; Verhalten unveraendert."
 
+#: __version__.py:77
 msgid ""
 "Celery Beat schedule entries now use the fully qualified task path so "
 "scheduled automations resolve correctly at runtime."
 msgstr ""
-"Celery Beat-Planungseintraege verwenden jetzt den vollqualifizierten "
+"Celery Beat-Planungseinträge verwenden jetzt den vollqualifizierten "
 "Aufgabenpfad, damit geplante Automatisierungen zur Laufzeit korrekt "
-"aufgeloest werden."
+"aufgelöst werden."
 
+#: __version__.py:82
 msgid ""
 "Release 1.10: automations ship under contrib with app label automations. "
 "Triggers referencing ContentType and Celery task dotted paths updated "
 "alongside imports and registrations for the contrib namespace."
 msgstr ""
 "Version 1.10: Automatisierungen werden unter contrib mit dem App-Label "
-"automations ausgeliefert. Trigger fuer ContentType und Celery-Aufgabenpfade "
+"automations ausgeliefert. Trigger für ContentType und Celery-Aufgabenpfade "
 "wurden zusammen mit Importen und Registrierungen aktualisiert."
 
+#: __version__.py:88
 msgid ""
 "Improved automation reliability with background processing enhancements, "
 "better schedule-aware form validation, and idempotent run tracking via "
 "AutomationRunLog for scheduled automations."
 msgstr ""
-"Verbesserte Automatisierungszuverlaessigkeit durch Hintergrundverarbeitung, "
-"bessere zeitplanabhaengige Formularvalidierung und idempotentes "
-"Ausfuehrungstracking ueber AutomationRunLog."
+"Verbesserte Automatisierungszuverlässigkeit durch Hintergrundverarbeitung, "
+"bessere zeitplanabhängige Formularvalidierung und idempotentes "
+"Ausführungstracking über AutomationRunLog."
 
+#: __version__.py:94
 msgid ""
 "Introduced scheduled automations with Celery Beat support, including dynamic "
 "schedule fields in the automation form, server-side validation for scheduled "
 "triggers, and execution run logging to prevent duplicate runs."
 msgstr ""
-"Einfuehrung geplanter Automatisierungen mit Celery Beat-Unterstuetzung, "
-"einschliesslich dynamischer Planungsfelder, serverseitiger Validierung und "
-"Ausfuehrungsprotokollierung zur Verhinderung doppelter Laeufe."
+"Einführung geplanter Automatisierungen mit Celery Beat-Unterstützung, "
+"einschließlich dynamischer Planungsfelder, serverseitiger Validierung und "
+"Ausführungsprotokollierung zur Verhinderung doppelter Laeufe."
 
+#: __version__.py:99
 msgid ""
 "Minor compatibility improvements and internal stability updatesto ensure "
 "seamless integration with the updated generics framework and platform "
 "enhancements."
 msgstr ""
-"Kleinere Kompatibilitaetsverbesserungen und interne Stabilitaetsupdates fuer "
+"Kleinere Kompatibilitätsverbesserungen und interne Stabilitätsupdates für "
 "eine nahtlose Integration mit dem aktualisierten Generics-Framework."
 
+#: __version__.py:104
 msgid ""
 "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
 "utilitieswith horilla.utils.decorators, horilla.utils.translation, and "
@@ -84,66 +189,126 @@ msgstr ""
 "Hilfsprogramme durch horilla.utils.decorators, horilla.utils.translation und "
 "horilla.shortcuts wo anwendbar."
 
+#: apps.py:18 menu.py:18
 msgid "Automations"
 msgstr "Automatisierungen"
 
+#: forms.py:74
+msgid "Self (User who triggered)"
+msgstr "Selbst (Benutzer, der ausgelöst hat)"
+
+#: forms.py:91
+#, python-format
+msgid "Select a valid delivery channel: %(value)s."
+msgstr "Wählen Sie einen gültigen Zustellkanal aus: %(value)s."
+
+#: forms.py:234
+msgid "Select delivery channels"
+msgstr "Zustellkanäle auswählen"
+
+#: forms.py:458 templates/partials/mail_to_select_response.html:6
+msgid "Select user fields"
+msgstr "Benutzerfelder auswählen"
+
+#: forms.py:516 forms.py:519 forms.py:523 forms.py:527
+msgid "Required for scheduled automations."
+msgstr "Für geplante Automatisierungen erforderlich."
+
+#: load_automation.py:163
 msgid "Please select a mail server."
-msgstr "Bitte waehlen Sie einen Mailserver aus."
+msgstr "Bitte wählen Sie einen Mailserver aus."
 
+#: load_automation.py:180
 msgid "Invalid mail server selected."
-msgstr "Ungueltiger Mailserver ausgewaehlt."
+msgstr "Ungültiger Mailserver ausgewaehlt."
 
+#: load_automation.py:270
 msgid "Automations loaded successfully."
 msgstr "Automatisierungen erfolgreich geladen."
 
+#: load_automation.py:272
 msgid "All selected automations already exist."
-msgstr "Alle ausgewaehlten Automatisierungen sind bereits vorhanden."
+msgstr "Alle ausgewählten Automatisierungen sind bereits vorhanden."
 
+#: load_automation.py:274
 msgid "No automations were processed."
 msgstr "Keine Automatisierungen wurden verarbeitet."
 
+#: menu.py:23 models.py:212
 msgid "Message Automations"
-msgstr ""
+msgstr "Nachrichtenautomatisierungen"
 
+#: models.py:30
 msgid "Equal (==)"
 msgstr "Gleich (==)"
 
+#: models.py:31
 msgid "Not Equal (!=)"
 msgstr "Ungleich (!=)"
 
+#: models.py:32
 msgid "Less Than (<)"
 msgstr "Kleiner als (<)"
 
+#: models.py:33
 msgid "Greater Than (>)"
-msgstr "Groesser als (>)"
+msgstr "Größer als (>)"
 
+#: models.py:34
 msgid "Less Than or Equal To (<=)"
 msgstr "Kleiner oder gleich (<=)"
 
+#: models.py:35
 msgid "Greater Than or Equal To (>=)"
-msgstr "Groesser oder gleich (>=)"
+msgstr "Größer oder gleich (>=)"
 
+#: models.py:36
 msgid "Contains"
-msgstr "Enthaelt"
+msgstr "Enthält"
 
+#: models.py:86
+msgid "On Create"
+msgstr "Beim Erstellen"
+
+#: models.py:87
+msgid "On Update"
+msgstr "Beim Aktualisieren"
+
+#: models.py:88
+msgid "Both Create and Update"
+msgstr "Beim Erstellen und Aktualisieren"
+
+#: models.py:89
+msgid "On Delete"
+msgstr "Beim Löschen"
+
+#: models.py:90
+msgid "Scheduled (time-based)"
+msgstr "Geplant (zeitbasiert)"
+
+#: models.py:93
 msgid "Title"
 msgstr "Titel"
 
+#: models.py:95
 msgid "Method Title"
 msgstr "Methodentitel"
 
+#: models.py:101
 msgid "Module"
 msgstr "Modul"
 
-msgid "Mail to/Notify to"
-msgstr "E-Mail an / Benachrichtigung an"
+#: models.py:104 models.py:262
+msgid "Send To"
+msgstr "Senden an"
 
+#: models.py:106
 msgid ""
 "Specify recipients for email/notifications. Supports:\n"
 "- Direct email: user@example.com\n"
 "- Self: 'self' (person who triggered)\n"
-"- Instance fields: 'instance.owner.email', 'instance.created_by', "
-"'instance.owner'\n"
+"- Instance fields: 'instance.owner.email', 'instance.created_by', 'instance."
+"owner'\n"
 "- Multiple: comma-separated (e.g., 'self, instance.owner.email, "
 "admin@example.com')\n"
 "\n"
@@ -151,60 +316,92 @@ msgid ""
 "email addresses.\n"
 "The system will find users by email if an email address is provided."
 msgstr ""
-"Geben Sie Empfaenger fuer E-Mails/Benachrichtigungen an. Unterstuetzt:\n"
+"Geben Sie Empfänger für E-Mails/Benachrichtigungen an. Unterstützt:\n"
 "- Direkte E-Mail: user@example.com\n"
-"- Selbst: 'self' (Person, die den Vorgang ausgeloest hat)\n"
-"- Instanzfelder: 'instance.owner.email', 'instance.created_by', "
-"'instance.owner'\n"
-"- Mehrere: kommagetrennt (z. B. 'self, instance.owner.email, "
-"admin@example.com')\n"
+"- Selbst: 'self' (Person, die den Vorgang ausgelöst hat)\n"
+"- Instanzfelder: 'instance.owner.email', 'instance.created_by', 'instance."
+"owner'\n"
+"- Mehrere: kommagetrennt (z. B. 'self, instance.owner.email, admin@example."
+"com')\n"
 "\n"
-"Fuer Benachrichtigungen: Benutzerfelder direkt verwenden (z. B. "
-"'instance.owner') oder E-Mail-Adressen.\n"
+"Für Benachrichtigungen: Benutzerfelder direkt verwenden (z. B. 'instance."
+"owner') oder E-Mail-Adressen.\n"
 "Das System findet Benutzer per E-Mail, wenn eine E-Mail-Adresse angegeben "
 "wird."
 
-msgid "Also Send to"
+#: models.py:118 models.py:286
+msgid "Also Send To"
 msgstr "Auch senden an"
 
+#: models.py:122
 msgid "Mail Detail Choice"
 msgstr "Auswahl der E-Mail-Details"
 
+#: models.py:125
 msgid "Trigger"
-msgstr "Ausloeser"
+msgstr "Auslöser"
 
+#: models.py:132
 msgid "Mail Template"
 msgstr "E-Mail-Vorlage"
 
+#: models.py:139
 msgid "Notification Template"
 msgstr "Benachrichtigungsvorlage"
 
+#: models.py:147
 msgid "Outgoing Mail Server"
 msgstr "Ausgehender Mailserver"
 
+#: models.py:149
 msgid ""
 "Select the mail server to use for sending emails. If not selected, the "
 "primary mail server will be used."
 msgstr ""
-"Waehlen Sie den Mailserver aus, der zum Senden von E-Mails verwendet werden "
-"soll. Wenn keiner ausgewaehlt ist, wird der primaere Mailserver verwendet."
+"Wählen Sie den Mailserver aus, der zum Senden von E-Mails verwendet werden "
+"soll. Wenn keiner ausgewählt ist, wird der primäre Mailserver verwendet."
 
+#: models.py:159 views.py:150
 msgid "Choose Delivery Channel"
-msgstr "Zustellkanal auswaehlen"
+msgstr "Zustellkanal auswählen"
 
+#: models.py:165 models.py:312
 msgid "Target Date Field"
 msgstr "Zieldatumsfeld"
 
+#: models.py:167
 msgid ""
 "The date field on the record to schedule around (e.g., 'close_date', "
 "'due_date'). Required for scheduled automations."
 msgstr ""
 "Das Datumsfeld im Datensatz, um das herum geplant werden soll (z. B. "
-"'close_date', 'due_date'). Erforderlich fuer geplante Automatisierungen."
+"'close_date', 'due_date'). Erforderlich für geplante Automatisierungen."
 
+#: models.py:174
+msgid "Before"
+msgstr "Vorher"
+
+#: models.py:174
+msgid "After"
+msgstr "Nachher"
+
+#: models.py:175
+msgid "Timing"
+msgstr "Zeitpunkt"
+
+#: models.py:177
+msgid ""
+"Before = send earlier than the Target Date.\n"
+"After = send later than the Target Date."
+msgstr ""
+"Vorher = früher als das Zieldatum senden.\n"
+"Nachher = später als das Zieldatum senden."
+
+#: models.py:184
 msgid "Adjust By"
 msgstr "Anpassen um"
 
+#: models.py:186
 msgid ""
 "How many days/weeks/months away from the Target Date.\n"
 "Use 0 to send on the same day."
@@ -212,184 +409,206 @@ msgstr ""
 "Wie viele Tage/Wochen/Monate vom Zieldatum entfernt.\n"
 "Verwenden Sie 0, um am selben Tag zu senden."
 
-msgid "Before"
-msgstr "Vorher"
-
-msgid "After"
-msgstr "Nachher"
-
-msgid "Timing"
-msgstr "Zeitpunkt"
-
-msgid ""
-"Before = send earlier than the Target Date.\n"
-"After = send later than the Target Date."
-msgstr ""
-"Vorher = frueher als das Zieldatum senden.\n"
-"Nachher = spaeter als das Zieldatum senden."
-
+#: models.py:193
 msgid "Days"
 msgstr "Tage"
 
+#: models.py:193
 msgid "Weeks"
 msgstr "Wochen"
 
+#: models.py:193
 msgid "Months"
 msgstr "Monate"
 
+#: models.py:194
 msgid "Offset Unit"
 msgstr "Versatzeinheit"
 
+#: models.py:195
 msgid "Choose Days, Weeks, or Months."
-msgstr "Waehlen Sie Tage, Wochen oder Monate."
+msgstr "Wählen Sie Tage, Wochen oder Monate."
 
+#: models.py:200
 msgid "Run Time"
-msgstr "Ausfuehrungszeit"
+msgstr "Ausführungszeit"
 
-msgid "Optional. Leave empty to run whenever the scheduler runs."
-msgstr ""
-"Optional. Leer lassen, um bei jedem Scheduler-Lauf ausgefuehrt zu werden."
-
-msgid "Message Automation"
-msgstr ""
-
-msgid "This field is required when Trigger is 'Scheduled'."
-msgstr "Dieses Feld ist erforderlich, wenn der Ausloeser 'Geplant' ist."
-
+#: models.py:202
 msgid ""
-"Notification template is required when delivery channel is 'Send as "
-"Notification'."
+"The time of day to run the automation. Leave empty to run whenever the "
+"scheduler runs."
 msgstr ""
-"Benachrichtigungsvorlage ist erforderlich, wenn der Zustellkanal 'Als "
-"Benachrichtigung senden' ist."
+"Die Tageszeit, zu der die Automatisierung ausgeführt wird. Leer lassen, um "
+"sie bei jedem Lauf des Schedulers auszuführen."
 
-msgid "Mail template is required when delivery channel is 'Send as Mail'."
+#: models.py:211
+msgid "Message Automation"
+msgstr "Nachrichtenautomatisierung"
+
+#: models.py:322 models.py:326 models.py:330 models.py:334
+msgid "This field is required when Trigger is 'Scheduled'."
+msgstr "Dieses Feld ist erforderlich, wenn der Auslöser 'Geplant' ist."
+
+#: models.py:344
+#, python-format
+msgid "Unknown delivery channel: %(keys)s."
+msgstr "Unbekannter Zustellkanal: %(keys)s."
+
+#: models.py:350
+msgid "Select at least one delivery channel."
+msgstr "Wählen Sie mindestens einen Zustellkanal aus."
+
+#: models.py:370
+#, python-format
+msgid "Mail template is required when delivery channel is '%(channel)s'."
 msgstr ""
-"E-Mail-Vorlage ist erforderlich, wenn der Zustellkanal 'Als E-Mail senden' "
+"Eine E-Mail-Vorlage ist erforderlich, wenn der Zustellkanal „%(channel)s“ "
 "ist."
 
+#: models.py:380
+#, python-format
 msgid ""
-"Outgoing mail server is required when delivery channel is 'Send as Mail'."
+"Outgoing mail server is required when delivery channel is '%(channel)s'."
 msgstr ""
-"Ausgehender Mailserver ist erforderlich, wenn der Zustellkanal 'Als E-Mail "
-"senden' ist."
+"Ein Postausgangsserver ist erforderlich, wenn der Zustellkanal „%(channel)s“ "
+"ist."
 
+#: models.py:390
+#, python-format
 msgid ""
-"Mail template is required when delivery channel is 'Send as Mail and "
-"Notification'."
+"Notification template is required when delivery channel is '%(channel)s'."
 msgstr ""
-"E-Mail-Vorlage ist erforderlich, wenn der Zustellkanal 'Als E-Mail und "
-"Benachrichtigung senden' ist."
+"Eine Benachrichtigungsvorlage ist erforderlich, wenn der Zustellkanal "
+"„%(channel)s“ ist."
 
-msgid ""
-"Notification template is required when delivery channel is 'Send as Mail and "
-"Notification'."
-msgstr ""
-"Benachrichtigungsvorlage ist erforderlich, wenn der Zustellkanal 'Als E-Mail "
-"und Benachrichtigung senden' ist."
-
-msgid ""
-"Outgoing mail server is required when delivery channel is 'Send as Mail and "
-"Notification'."
-msgstr ""
-"Ausgehender Mailserver ist erforderlich, wenn der Zustellkanal 'Als E-Mail "
-"und Benachrichtigung senden' ist."
-
+#: models.py:441 models.py:488
 msgid "Automation"
 msgstr "Automatisierung"
 
+#: models.py:444
 msgid "Field Name"
 msgstr "Feldname"
 
+#: models.py:448
 msgid "Operator"
 msgstr "Operator"
 
+#: models.py:451
 msgid "Value"
 msgstr "Wert"
 
+#: models.py:455
 msgid "AND"
 msgstr "UND"
 
+#: models.py:455
 msgid "OR"
 msgstr "ODER"
 
+#: models.py:457
 msgid "Logical Operator"
 msgstr "Logischer Operator"
 
+#: models.py:460
 msgid "Order"
 msgstr "Reihenfolge"
 
+#: models.py:465
 msgid "Automation Condition"
 msgstr "Automatisierungsbedingung"
 
+#: models.py:466
 msgid "Automation Conditions"
 msgstr "Automatisierungsbedingungen"
 
+#: models.py:493
 msgid "Content Type"
 msgstr "Inhaltstyp"
 
+#: models.py:495
 msgid "Object ID"
 msgstr "Objekt-ID"
 
+#: models.py:496
 msgid "Run Date"
-msgstr "Ausfuehrungsdatum"
+msgstr "Ausführungsdatum"
 
+#: models.py:500
 msgid "Scheduled For"
-msgstr "Geplant fuer"
+msgstr "Geplant für"
 
+#: models.py:502
 msgid "The instance date value that matched when this automation executed."
 msgstr ""
-"Der Instanzdatumswert, der beim Ausfuehren dieser Automatisierung "
+"Der Instanzdatumswert, der beim Ausführen dieser Automatisierung "
 "uebereinstimmte."
 
+#: models.py:509
 msgid "Automation Run Log"
-msgstr "Automatisierungsausfuehrungsprotokoll"
+msgstr "Automatisierungsausführungsprotokoll"
 
+#: models.py:510
 msgid "Automation Run Logs"
-msgstr "Automatisierungsausfuehrungsprotokolle"
+msgstr "Automatisierungsausführungsprotokolle"
 
+#: templates/load_automation.html:2 views.py:114 views.py:181
 msgid "Load Automation"
 msgstr "Automatisierung laden"
 
-msgid "Close"
-msgstr "Schliessen"
-
+#: templates/load_automation.html:12
 msgid "Mail Server"
 msgstr "Mailserver"
 
+#: templates/load_automation.html:18
 msgid "Select mail server"
-msgstr "Mailserver auswaehlen"
+msgstr "Mailserver auswählen"
 
+#: templates/load_automation.html:27
 msgid "Add an outgoing mail server in Mail to load automations."
 msgstr ""
-"Fuegen Sie einen ausgehenden Mailserver in E-Mail hinzu, um "
-"Automatisierungen zu laden."
+"Fügen Sie einen ausgehenden Mailserver in E-Mail hinzu, um Automatisierungen "
+"zu laden."
 
+#: templates/load_automation.html:40
 msgid "Select All"
-msgstr "Alle auswaehlen"
+msgstr "Alle auswählen"
 
+#: templates/load_automation.html:64
 msgid "Create"
 msgstr "Erstellen"
 
+#: templates/load_automation.html:68
 msgid "No default automations found."
 msgstr "Keine Standardautomatisierungen gefunden."
 
+#: templates/load_automation.html:71
 msgid "Add an outgoing mail server to load automations."
 msgstr ""
-"Fuegen Sie einen ausgehenden Mailserver hinzu, um Automatisierungen zu laden."
+"Fügen Sie einen ausgehenden Mailserver hinzu, um Automatisierungen zu laden."
 
-msgid "Select user fields"
-msgstr "Benutzerfelder auswaehlen"
+#: templates/partials/template_fields_response.html:19
+#: templates/partials/template_fields_response.html:67
+msgid "Add"
+msgstr "Hinzufügen"
 
-#, fuzzy
-#| msgid ""
-#| "Module for automating mail and notifications based on model events and "
-#| "conditions."
-msgid "Automate messages across your delivery channels based on events in your workflow."
+#: templates/partials/template_fields_response.html:30
+#: templates/partials/template_fields_response.html:78
+#: templates/partials/template_fields_response.html:113
+msgid "Select an Option"
+msgstr "Option auswählen"
+
+#: views.py:77
+msgid ""
+"Automate messages across your delivery channels based on events in your "
+"workflow."
 msgstr ""
+"Automatisieren Sie Nachrichten über Ihre Zustellkanäle anhand von "
+"Ereignissen in Ihrem Workflow."
 
-msgid "Template"
-msgstr "Vorlage"
+#: views.py:109
+msgid "List Fields"
+msgstr "Felder auflisten"
 
+#: views.py:225
 msgid "Condition"
 msgstr "Bedingung"

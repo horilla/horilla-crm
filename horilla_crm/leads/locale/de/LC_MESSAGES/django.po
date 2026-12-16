@@ -8,325 +8,811 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:15 dashboard.py:244 menu.py:118 models/base.py:470 tour.py:28
+#: tour.py:54
 msgid "Leads"
 msgstr "Interessenten"
 
-#, fuzzy
-#| msgid "Lead Source"
-msgid "Leads by Source"
-msgstr "Quelle des Interessenten"
+#: assignment/evaluation.py:194
+#, python-format
+msgid "%(field)s is not %(value)s"
+msgstr "%(field)s ist nicht %(value)s"
 
-#, fuzzy
-#| msgid "Lead Conversion"
-msgid "Lead Conversion Status"
-msgstr "Interessenten-Konvertierung"
+#: assignment/evaluation.py:195
+#, python-format
+msgid "%(field)s is %(value)s"
+msgstr "%(field)s ist %(value)s"
 
-#, fuzzy
-#| msgid "Lead Stages"
-msgid "Leads by Status"
-msgstr "Interessentenphasen"
+#: assignment/evaluation.py:196
+#, python-format
+msgid "%(field)s does not contain %(value)s"
+msgstr "%(field)s enthält nicht %(value)s"
 
-#, fuzzy
-#| msgid "Lead Stage"
-msgid "Leads by Stage"
-msgstr "Interessentenphase"
+#: assignment/evaluation.py:197
+#, python-format
+msgid "%(field)s contains %(value)s"
+msgstr "%(field)s enthält %(value)s"
 
-#, fuzzy
-#| msgid "Go to Leads"
-msgid "Total Leads"
-msgstr "Zu Interessenten gehen"
+#: assignment/evaluation.py:198
+#, python-format
+msgid "%(field)s does not start with %(value)s"
+msgstr "%(field)s beginnt nicht mit %(value)s"
 
-msgid "Won Leads"
-msgstr "Gewonnene Leads"
+#: assignment/evaluation.py:199
+#, python-format
+msgid "%(field)s does not end with %(value)s"
+msgstr "%(field)s endet nicht mit %(value)s"
 
-msgid "Open Leads (pipeline)"
-msgstr "Offene Leads (Pipeline)"
+#: assignment/evaluation.py:200
+#, python-format
+msgid "%(field)s is not greater than %(value)s"
+msgstr "%(field)s ist nicht größer als %(value)s"
 
-msgid "Enter Account Name"
-msgstr "Kontoname eingeben"
+#: assignment/evaluation.py:201
+#, python-format
+msgid "%(field)s is not greater than or equal to %(value)s"
+msgstr "%(field)s ist nicht größer oder gleich %(value)s"
 
-msgid "Select Account"
-msgstr "Konto auswählen"
+#: assignment/evaluation.py:202
+#, python-format
+msgid "%(field)s is not less than %(value)s"
+msgstr "%(field)s ist nicht kleiner als %(value)s"
 
-msgid "Enter First Name"
-msgstr "Vorname eingeben"
+#: assignment/evaluation.py:203
+#, python-format
+msgid "%(field)s is not less than or equal to %(value)s"
+msgstr "%(field)s ist nicht kleiner oder gleich %(value)s"
 
-msgid "Enter Last Name"
-msgstr "Nachname eingeben"
+#: assignment/evaluation.py:204
+#, python-format
+msgid "%(field)s is not empty"
+msgstr "%(field)s ist nicht leer"
 
-msgid "Select Contact"
-msgstr "Kontakt auswählen"
+#: assignment/evaluation.py:205
+#, python-format
+msgid "%(field)s is empty"
+msgstr "%(field)s ist leer"
 
-msgid "Enter Opportunity Name"
-msgstr "Name der Verkaufschance eingeben"
+#: assignment/evaluation.py:206
+#, python-format
+msgid "%(field)s is not between %(value)s"
+msgstr "%(field)s liegt nicht zwischen %(value)s"
 
-msgid "Select Opportunity"
-msgstr "Chance auswählen"
-
-msgid "Select Owner"
-msgstr "Eigentümer auswählen"
-
-msgid "CRM"
-msgstr "CRM"
-
-msgid "CRM module for managing leads, contacts, and opportunities."
-msgstr "CRM-Modul zur Verwaltung von Interessenten, Kontakten und Chancen."
-
-msgid "Horilla CRM"
-msgstr "Horilla CRM"
-
-msgid "Welcome to Horilla CRM"
-msgstr "Willkommen bei Horilla CRM"
-
-msgid "Please sign up to access Horilla CRM"
-msgstr "Bitte registrieren Sie sich, um auf Horilla CRM zuzugreifen"
-
-msgid "Lead"
-msgstr "Interessent"
-
-msgid "Assignment Rules"
-msgstr "Zuweisungsregeln"
-
-msgid "Mail to Lead"
-msgstr "E-Mail an Interessenten"
-
-msgid "Web to Lead"
-msgstr "Web zu Interessent"
-
-msgid "Sales"
-msgstr "Vertrieb"
-
-msgid "Notify as Email"
-msgstr "Per E-Mail benachrichtigen"
-
-msgid "Notify as Notification"
-msgstr "Per Benachrichtigung informieren"
-
-msgid "Both"
-msgstr "Beides"
-
-msgid "User"
-msgstr "Benutzer"
-
-msgid "Role"
-msgstr "Rolle"
-
-msgid "Rule Name"
-msgstr "Regelname"
-
-msgid "Description"
-msgstr "Beschreibung"
-
-msgid "Lead Assignment Rule"
-msgstr "Lead-Zuweisungsregel"
-
-msgid "Lead Assignment Rules"
-msgstr "Lead-Zuweisungsregeln"
-
-msgid "Assignment Rule"
-msgstr "Zuweisungsregel"
-
-msgid "Assign To"
-msgstr "Zuweisen an"
-
-msgid "Assign To Users"
-msgstr "Benutzern zuweisen"
-
-msgid "Assign To Roles"
-msgstr "Rollen zuweisen"
-
-msgid "Notify Method"
-msgstr "Benachrichtigungsmethode"
-
-msgid "Mail Template"
-msgstr "E-Mail-Vorlage"
-
-msgid "Notification Template"
-msgstr "Benachrichtigungsvorlage"
-
-msgid "Lead Assignment Condition"
-msgstr "Lead-Zuweisungsbedingung"
-
-msgid "Lead Assignment Conditions"
-msgstr "Lead-Zuweisungsbedingungen"
-
-msgid "Mail template is required for email notification."
-msgstr "Eine E-Mail-Vorlage ist fuer die E-Mail-Benachrichtigung erforderlich."
-
-msgid "Notification template is required for in-app notification."
+#: assignment/pool.py:350
+#, python-format
+msgid ""
+"All users selected in the “%(rule)s” assignment rule are currently "
+"unavailable."
 msgstr ""
-"Eine Benachrichtigungsvorlage ist fuer die In-App-Benachrichtigung "
-"erforderlich."
+"Alle in der Zuweisungsregel „%(rule)s“ ausgewählten Benutzer sind derzeit "
+"nicht verfügbar."
 
-msgid "Assignment Condition"
-msgstr "Zuweisungsbedingung"
+#: assignment/pool.py:357
+msgid "Untick “Assign using rules” and select another user as the owner."
+msgstr ""
+"Deaktivieren Sie „Mit Regeln zuweisen“ und wählen Sie einen anderen Benutzer "
+"als Besitzer aus."
 
-msgid "Field"
-msgstr "Feld"
+#: assignment/pool.py:360
+#, python-format
+msgid "%(rules)s has no active people to assign to."
+msgstr "%(rules)s hat keine aktiven Personen, denen zugewiesen werden kann."
 
-msgid "Operator"
-msgstr "Operator"
+#: dashboard.py:40
+msgid "Unknown"
+msgstr "Unbekannt"
 
-msgid "Value"
-msgstr "Wert"
+#: dashboard.py:51 dashboard.py:249
+msgid "Leads by Source"
+msgstr "Interessenten nach Quelle"
 
-msgid "AND"
-msgstr "UND"
-
-msgid "OR"
-msgstr "ODER"
-
-msgid "Logical Operator"
-msgstr "Logischer Operator"
-
-msgid "Lead Assignment Match Criteria"
-msgstr "Uebereinstimmungskriterien fuer die Lead-Zuweisung"
-
-msgid "Status Name"
-msgstr "Statusname"
-
-msgid "Status Order"
-msgstr "Statusreihenfolge"
-
-msgid "Status Color"
-msgstr "Statusfarbe"
-
-msgid "Leave blank for default (primary theme colour)."
-msgstr "Leer lassen für Standard (primäre Designfarbe)."
-
-msgid "Is Final Stage"
-msgstr "Ist Endphase"
-
-msgid "Probability"
-msgstr "Wahrscheinlichkeit"
-
-msgid "Default probability percentage for this stage"
-msgstr "Standard-Wahrscheinlichkeitsprozentsatz für diese Phase"
-
-msgid "Lead Stage"
-msgstr "Interessentenphase"
-
-msgid "Lead Stages"
-msgstr "Interessentenphasen"
-
-msgid "Order must be a non-negative integer."
-msgstr "Die Reihenfolge muss eine nicht-negative ganze Zahl sein."
-
-msgid "Website"
-msgstr "Webseite"
-
-msgid "Referral"
-msgstr "Empfehlung"
-
-msgid "Event"
-msgstr "Ereignis"
-
-msgid "Campaign"
-msgstr "Kampagne"
-
-msgid "Phone"
-msgstr "Telefon"
-
-msgid "Email"
-msgstr "E-Mail"
-
-msgid "Social Media"
-msgstr "Soziale Medien"
-
-msgid "Partner"
-msgstr "Partner"
-
-msgid "Other"
-msgstr "Andere"
-
-msgid "Finance"
-msgstr "Finanzen"
-
-msgid "Healthcare"
-msgstr "Gesundheitswesen"
-
-msgid "Manufacturing"
-msgstr "Fertigung"
-
-msgid "Agriculture"
-msgstr "Landwirtschaft"
-
-msgid "Construction"
-msgstr "Bauwesen"
-
-msgid "Banking"
-msgstr "Bankwesen"
-
-msgid "Education"
-msgstr "Bildung"
-
-msgid "Insurance"
-msgstr "Versicherung"
-
-msgid "Title"
-msgstr "Titel"
-
-msgid "First Name"
-msgstr "Vorname"
-
-msgid "Last Name"
-msgstr "Nachname"
-
-msgid "Lead Owner"
-msgstr "Interessenteninhaber"
-
-msgid "Contact Number"
-msgstr "Kontaktnummer"
-
-msgid "Fax"
-msgstr "Fax"
-
+#: dashboard.py:57 models/base.py:361
 msgid "Lead Source"
 msgstr "Quelle des Interessenten"
 
+#: dashboard.py:75 models/base.py:62
+msgid "Converted"
+msgstr "Konvertiert"
+
+#: dashboard.py:75
+msgid "Not Converted"
+msgstr "Nicht konvertiert"
+
+#: dashboard.py:81
+msgid "Lead Conversion Status"
+msgstr "Konvertierungsstatus der Interessenten"
+
+#: dashboard.py:86 dashboard.py:106 dashboard.py:235
+msgid "Status"
+msgstr "Status"
+
+#: dashboard.py:97
+msgid "No Status"
+msgstr "Kein Status"
+
+#: dashboard.py:101
+msgid "Leads by Status"
+msgstr "Interessenten nach Status"
+
+#: dashboard.py:134 dashboard.py:249
+msgid "Leads by Stage"
+msgstr "Interessenten nach Phase"
+
+#: dashboard.py:140 models/base.py:95 models/base.py:369
+msgid "Lead Stage"
+msgstr "Interessentenphase"
+
+#: dashboard.py:164
+msgid "New Leads (7 Days)"
+msgstr "Neue Interessenten (7 Tage)"
+
+#: dashboard.py:224
+msgid "Hot Leads"
+msgstr "Heiße Interessenten"
+
+#: dashboard.py:225
+msgid "Highest-revenue open leads that are still in play"
+msgstr "Offene Interessenten mit dem höchsten Umsatz, die noch im Rennen sind"
+
+#: dashboard.py:228
+msgid "No open leads found."
+msgstr "Keine offenen Interessenten gefunden."
+
+#: dashboard.py:232 templates/lead_convert_success_modal.html:37
 msgid "Company"
 msgstr "Firma"
 
-msgid "Total Employees"
-msgstr "Gesamtmitarbeiter"
-
-msgid "Industry"
-msgstr "Branche"
-
+#: dashboard.py:233 models/base.py:385
 msgid "Annual Revenue"
 msgstr "Jahresumsatz"
 
-msgid "City"
-msgstr "Stadt"
+#: dashboard.py:234
+msgid "Source"
+msgstr "Quelle"
 
-msgid "State"
-msgstr "Bundesland"
+#: dashboard.py:236 models/base.py:601 templates/lead_convert.html:135
+msgid "Owner"
+msgstr "Besitzer"
 
+#: dashboard.py:247
+msgid "Where your leads are coming from"
+msgstr "Woher Ihre Interessenten kommen"
+
+#: dashboard.py:247
+msgid "How leads are spread across the pipeline"
+msgstr "Wie sich die Interessenten auf die Pipeline verteilen"
+
+#: form_mixins.py:252 forms.py:663
+msgid "Assign using rules"
+msgstr "Mit Regeln zuweisen"
+
+#: form_mixins.py:510
+#, python-format
+msgid ""
+"%(user)s is unavailable until %(date)s. Choose another person rule "
+"“%(rule)s” assigns to."
+msgstr ""
+"%(user)s ist bis %(date)s nicht verfügbar. Wählen Sie eine andere Person, "
+"der die Regel „%(rule)s“ zuweist."
+
+#: form_mixins.py:518
+#, python-format
+msgid "Choose one of the people rule “%(rule)s” assigns to."
+msgstr "Wählen Sie eine der Personen, denen die Regel „%(rule)s“ zuweist."
+
+#: form_mixins.py:529
+#, python-format
+msgid ""
+"The lead does not satisfy any active assignment rule%(reason)s. Change the "
+"values or untick “Assign using rules”."
+msgstr ""
+"Der Interessent erfüllt keine aktive Zuweisungsregel%(reason)s. Ändern Sie "
+"die Werte oder deaktivieren Sie „Mit Regeln zuweisen“."
+
+#: form_mixins.py:565
+#, python-format
+msgid ""
+"Rule “%(rule)s” applies. The owner is picked from its people by round robin, "
+"the next person in turn; you can choose another one."
+msgstr ""
+"Die Regel „%(rule)s“ greift. Der Besitzer wird per Round-Robin aus den "
+"Personen der Regel ausgewählt, die nächste Person der Reihe nach; Sie können "
+"eine andere auswählen."
+
+#: form_mixins.py:571
+#, python-format
+msgid ""
+"Rule “%(rule)s” applies. The owner is picked from its people by the fewest "
+"leads; you can choose another one."
+msgstr ""
+"Die Regel „%(rule)s“ greift. Der Besitzer wird aus den Personen der Regel "
+"nach den wenigsten Interessenten ausgewählt; Sie können eine andere "
+"auswählen."
+
+#: form_mixins.py:577
+msgid "The rule is confirmed when the remaining fields are filled in."
+msgstr "Die Regel wird bestätigt, sobald die übrigen Felder ausgefüllt sind."
+
+#: forms.py:214 templates/lead_convert_account.html:8
+msgid "Enter Account Name"
+msgstr "Kontoname eingeben"
+
+#: forms.py:223 templates/lead_convert_account.html:21
+msgid "Select Account"
+msgstr "Konto auswählen"
+
+#: forms.py:249 templates/lead_convert_contact.html:8
+msgid "Enter First Name"
+msgstr "Vorname eingeben"
+
+#: forms.py:259 templates/lead_convert_contact.html:19
+msgid "Enter Last Name"
+msgstr "Nachname eingeben"
+
+#: forms.py:267 templates/lead_convert_contact.html:28
+#: templates/lead_convert_contact.html:33
+msgid "Select Contact"
+msgstr "Kontakt auswählen"
+
+#: forms.py:287 templates/lead_convert_opportunity.html:8
+msgid "Enter Opportunity Name"
+msgstr "Name der Verkaufschance eingeben"
+
+#: forms.py:297 templates/lead_convert_opportunity.html:22
+msgid "Select Opportunity"
+msgstr "Chance auswählen"
+
+#: forms.py:308 templates/lead_convert.html:140
+msgid "Select Owner"
+msgstr "Eigentümer auswählen"
+
+#: forms.py:414
+msgid "Account name is required when creating new account."
+msgstr "Der Kontoname ist erforderlich, wenn ein neues Konto erstellt wird."
+
+#: forms.py:419
+msgid "Please select an existing account."
+msgstr "Bitte wählen Sie ein vorhandenes Konto aus."
+
+#: forms.py:427
+msgid "First name is required when creating new contact."
+msgstr "Der Vorname ist erforderlich, wenn ein neuer Kontakt erstellt wird."
+
+#: forms.py:431
+msgid "Last name is required when creating new contact."
+msgstr "Der Nachname ist erforderlich, wenn ein neuer Kontakt erstellt wird."
+
+#: forms.py:436
+msgid "Please select an existing contact."
+msgstr "Bitte wählen Sie einen vorhandenen Kontakt aus."
+
+#: forms.py:445
+msgid "Opportunity name is required when creating new opportunity."
+msgstr ""
+"Der Name der Verkaufschance ist erforderlich, wenn eine neue Verkaufschance "
+"erstellt wird."
+
+#: forms.py:450
+msgid "Please select an existing opportunity."
+msgstr "Bitte wählen Sie eine vorhandene Verkaufschance aus."
+
+#: forms.py:525
+msgid "This lost reason already exists."
+msgstr "Dieser Verlustgrund existiert bereits."
+
+#: forms.py:561
+msgid "Select an incoming mail configuration."
+msgstr "Wählen Sie eine Konfiguration für eingehende E-Mails aus."
+
+#: forms.py:565
+msgid "Select an owner for the created records."
+msgstr "Wählen Sie einen Besitzer für die erstellten Datensätze aus."
+
+#: forms.py:578
+msgid "Enter at least one keyword."
+msgstr "Geben Sie mindestens ein Schlüsselwort ein."
+
+#: forms.py:580
+msgid "Each keyword must be 100 characters or fewer."
+msgstr "Jedes Schlüsselwort darf höchstens 100 Zeichen lang sein."
+
+#: forms.py:600
+#, python-format
+msgid "Invalid email address: %(emails)s"
+msgstr "Ungültige E-Mail-Adresse: %(emails)s"
+
+#: forms.py:610
+msgid "Select an active incoming mail configuration."
+msgstr "Wählen Sie eine aktive Konfiguration für eingehende E-Mails aus."
+
+#: forms.py:657
+msgid ""
+"The matching rule assigns the lead to one of its people by its assignment "
+"method (least lead count or round robin); the selected Owner is used when no "
+"rule matches."
+msgstr ""
+"Die passende Regel weist den Interessenten anhand ihrer Zuweisungsmethode "
+"(wenigste Interessenten oder Round-Robin) einer ihrer Personen zu; der "
+"ausgewählte Besitzer wird verwendet, wenn keine Regel passt."
+
+#: forms.py:661
+msgid "The selected Owner is always used."
+msgstr "Es wird immer der ausgewählte Besitzer verwendet."
+
+#: i18n.py:6
+msgid "CRM"
+msgstr "CRM"
+
+#: i18n.py:7
+msgid "CRM module for managing leads, contacts, and opportunities."
+msgstr "CRM-Modul zur Verwaltung von Interessenten, Kontakten und Chancen."
+
+#: i18n.py:8 i18n.py:11
+msgid "Horilla CRM"
+msgstr "Horilla CRM"
+
+#: i18n.py:9
+msgid "Welcome to Horilla CRM"
+msgstr "Willkommen bei Horilla CRM"
+
+#: i18n.py:10
+msgid "Please sign up to access Horilla CRM"
+msgstr "Bitte registrieren Sie sich, um auf Horilla CRM zuzugreifen"
+
+#: link_forms.py:32
+msgid "Converted Leads"
+msgstr "Konvertierte Interessenten"
+
+#: link_forms.py:34
+msgid ""
+"Show the activities, notes and emails of these converted leads on this "
+"record. The leads themselves are not changed. Remove a lead to unlink it."
+msgstr ""
+"Zeigt die Aktivitäten, Notizen und E-Mails dieser konvertierten "
+"Interessenten in diesem Datensatz an. Die Interessenten selbst werden nicht "
+"geändert. Entfernen Sie einen Interessenten, um die Verknüpfung zu lösen."
+
+#: link_forms.py:56
+msgid "Search Converted Leads"
+msgstr "Konvertierte Interessenten suchen"
+
+#: menu.py:41 models/base.py:469 models/base.py:556
+msgid "Lead"
+msgstr "Interessent"
+
+#: menu.py:64
+msgid "Assignment Rules"
+msgstr "Zuweisungsregeln"
+
+#: menu.py:73 views/mail_to_lead.py:46
+msgid "Email to Record"
+msgstr "E-Mail an Datensatz"
+
+#: menu.py:82
+msgid "Web to Lead"
+msgstr "Web zu Interessent"
+
+#: menu.py:100
+msgid "Sales"
+msgstr "Vertrieb"
+
+#: models/assignment_rules.py:30
+msgid "Notify as Email"
+msgstr "Per E-Mail benachrichtigen"
+
+#: models/assignment_rules.py:31
+msgid "Notify as Notification"
+msgstr "Per Benachrichtigung informieren"
+
+#: models/assignment_rules.py:32
+msgid "Both"
+msgstr "Beides"
+
+#: models/assignment_rules.py:36 templates/lead_convert_success_modal.html:75
+msgid "User"
+msgstr "Benutzer"
+
+#: models/assignment_rules.py:37
+msgid "Role"
+msgstr "Rolle"
+
+#: models/assignment_rules.py:44
+msgid "Least Lead Count"
+msgstr "Wenigste Interessenten"
+
+#: models/assignment_rules.py:45
+msgid "Round Robin"
+msgstr "Round-Robin"
+
+#: models/assignment_rules.py:58
+msgid "Rule Name"
+msgstr "Regelname"
+
+#: models/assignment_rules.py:59
+msgid "Description"
+msgstr "Beschreibung"
+
+#: models/assignment_rules.py:65
+msgid "Allow Owner Reassignment"
+msgstr "Neuzuweisung des Besitzers zulassen"
+
+#: models/assignment_rules.py:67
+msgid ""
+"Allow users to change the owner of a lead that was assigned by this rule. "
+"When off, only users who can change all leads can change it."
+msgstr ""
+"Benutzern erlauben, den Besitzer eines durch diese Regel zugewiesenen "
+"Interessenten zu ändern. Wenn deaktiviert, können dies nur Benutzer, die "
+"alle Interessenten ändern dürfen."
+
+#: models/assignment_rules.py:88
+msgid "Lead Assignment Rule"
+msgstr "Lead-Zuweisungsregel"
+
+#: models/assignment_rules.py:89
+msgid "Lead Assignment Rules"
+msgstr "Lead-Zuweisungsregeln"
+
+#: models/assignment_rules.py:151
+msgid "Assignment Rule"
+msgstr "Zuweisungsregel"
+
+#: models/assignment_rules.py:159
+#: templates/lead_assignment_rule/assignment_rule_detail.html:110
+msgid "Assign To"
+msgstr "Zuweisen an"
+
+#: models/assignment_rules.py:165
+#: templates/lead_assignment_rule/assign_to_toggle.html:12
+msgid "Assign To Users"
+msgstr "Benutzern zuweisen"
+
+#: models/assignment_rules.py:171
+#: templates/lead_assignment_rule/assign_to_toggle.html:70
+msgid "Assign To Roles"
+msgstr "Rollen zuweisen"
+
+#: models/assignment_rules.py:177
+#: templates/lead_assignment_rule/assignment_rule_detail.html:134
+msgid "Assignment Method"
+msgstr "Zuweisungsmethode"
+
+#: models/assignment_rules.py:179
+msgid ""
+"How one person is chosen when several can be assigned: the one with the "
+"fewest leads, or each person in turn."
+msgstr ""
+"Wie eine Person ausgewählt wird, wenn mehrere zugewiesen werden können: die "
+"mit den wenigsten Interessenten oder jede Person der Reihe nach."
+
+#: models/assignment_rules.py:191
+msgid "Last Assigned User"
+msgstr "Zuletzt zugewiesener Benutzer"
+
+#: models/assignment_rules.py:199
+#: templates/lead_assignment_rule/assignment_rule_detail.html:144
+msgid "Notify Method"
+msgstr "Benachrichtigungsmethode"
+
+#: models/assignment_rules.py:207
+#: templates/lead_assignment_rule/assignment_rule_detail.html:155
+#: templates/lead_assignment_rule/notify_method_toggle.html:9
+msgid "Mail Template"
+msgstr "E-Mail-Vorlage"
+
+#: models/assignment_rules.py:215
+#: templates/lead_assignment_rule/assignment_rule_detail.html:165
+#: templates/lead_assignment_rule/notify_method_toggle.html:38
+msgid "Notification Template"
+msgstr "Benachrichtigungsvorlage"
+
+#: models/assignment_rules.py:223
+msgid "Lead Assignment Condition"
+msgstr "Lead-Zuweisungsbedingung"
+
+#: models/assignment_rules.py:224
+msgid "Lead Assignment Conditions"
+msgstr "Lead-Zuweisungsbedingungen"
+
+#: models/assignment_rules.py:247
+msgid "Mail template is required for email notification."
+msgstr "Eine E-Mail-Vorlage ist für die E-Mail-Benachrichtigung erforderlich."
+
+#: models/assignment_rules.py:257
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before enabling email notification."
+msgstr ""
+"Es ist keine Konfiguration für ausgehende E-Mails eingerichtet. Bitte "
+"konfigurieren Sie einen Mailserver, bevor Sie E-Mail-Benachrichtigungen "
+"aktivieren."
+
+#: models/assignment_rules.py:270
+msgid "Notification template is required for in-app notification."
+msgstr ""
+"Eine Benachrichtigungsvorlage ist für die In-App-Benachrichtigung "
+"erforderlich."
+
+#: models/assignment_rules.py:288
+msgid "Assignment Condition"
+msgstr "Zuweisungsbedingung"
+
+#: models/assignment_rules.py:290
+msgid "Field"
+msgstr "Feld"
+
+#: models/assignment_rules.py:294
+msgid "Operator"
+msgstr "Operator"
+
+#: models/assignment_rules.py:296
+msgid "Value"
+msgstr "Wert"
+
+#: models/assignment_rules.py:299
+msgid "AND"
+msgstr "UND"
+
+#: models/assignment_rules.py:299
+msgid "OR"
+msgstr "ODER"
+
+#: models/assignment_rules.py:301
+msgid "Logical Operator"
+msgstr "Logischer Operator"
+
+#: models/assignment_rules.py:307 models/assignment_rules.py:308
+msgid "Lead Assignment Match Criteria"
+msgstr "Übereinstimmungskriterien für die Lead-Zuweisung"
+
+#: models/base.py:36
+msgid "New"
+msgstr "Neu"
+
+#: models/base.py:37
+msgid "Contacted"
+msgstr "Kontaktiert"
+
+#: models/base.py:38
+msgid "Qualified"
+msgstr "Qualifiziert"
+
+#: models/base.py:39
+msgid "Proposal"
+msgstr "Angebot"
+
+#: models/base.py:41 templates/lead_close_stage.html:48
+#: templates/lead_convert.html:152
+msgid "Convert"
+msgstr "Konvertieren"
+
+#: models/base.py:47 models/base.py:63 templates/lead_close_stage.html:84
+msgid "Lost"
+msgstr "Verloren"
+
+#: models/base.py:61
+msgid "Open"
+msgstr "Offen"
+
+#: models/base.py:66
+msgid "Status Name"
+msgstr "Statusname"
+
+#: models/base.py:67
+msgid "Status Order"
+msgstr "Statusreihenfolge"
+
+#: models/base.py:72
+msgid "Status Color"
+msgstr "Statusfarbe"
+
+#: models/base.py:73
+msgid "Leave blank for default (primary theme colour)."
+msgstr "Leer lassen für Standard (primäre Designfarbe)."
+
+#: models/base.py:78
+msgid "Probability"
+msgstr "Wahrscheinlichkeit"
+
+#: models/base.py:79
+msgid "Default probability percentage for this stage"
+msgstr "Standard-Wahrscheinlichkeitsprozentsatz für diese Phase"
+
+#: models/base.py:86
+msgid "Stage Type"
+msgstr "Phasentyp"
+
+#: models/base.py:88
+msgid "Open stages form the funnel; Converted and Lost are where a lead ends."
+msgstr ""
+"Offene Phasen bilden den Trichter; Konvertiert und Verloren sind die "
+"Endpunkte eines Interessenten."
+
+#: models/base.py:96 templates/lead_status/lead_stages_initialize.html:24
+msgid "Lead Stages"
+msgstr "Interessentenphasen"
+
+#: models/base.py:113
+msgid "Order must be a non-negative integer."
+msgstr "Die Reihenfolge muss eine nicht-negative ganze Zahl sein."
+
+#: models/base.py:277
+msgid "No response"
+msgstr "Keine Antwort"
+
+#: models/base.py:278
+msgid "Not interested"
+msgstr "Kein Interesse"
+
+#: models/base.py:279
+msgid "Budget"
+msgstr "Budget"
+
+#: models/base.py:280
+msgid "Chose a competitor"
+msgstr "Für einen Wettbewerber entschieden"
+
+#: models/base.py:281
+msgid "Bad timing"
+msgstr "Ungünstiger Zeitpunkt"
+
+#: models/base.py:282
+msgid "Wrong contact / not a fit"
+msgstr "Falscher Kontakt / passt nicht"
+
+#: models/base.py:283
+msgid "Duplicate or junk"
+msgstr "Duplikat oder Spam"
+
+#: models/base.py:284
+msgid "Other"
+msgstr "Andere"
+
+#: models/base.py:291 models/base.py:296 models/base.py:401
+#: views/lead_actions.py:46
+msgid "Lost Reason"
+msgstr "Verlustgrund"
+
+#: models/base.py:297
+msgid "Lost Reasons"
+msgstr "Verlustgründe"
+
+#: models/base.py:336
+msgid "Title"
+msgstr "Titel"
+
+#: models/base.py:338 templates/lead_convert_contact.html:4
+msgid "First Name"
+msgstr "Vorname"
+
+#: models/base.py:341 templates/lead_convert_contact.html:15
+msgid "Last Name"
+msgstr "Nachname"
+
+#: models/base.py:349 models/base.py:715
+#: templates/web_to_lead/lead_form_builder.html:229
+msgid "Lead Owner"
+msgstr "Interessenteninhaber"
+
+#: models/base.py:353
+msgid "Email"
+msgstr "E-Mail"
+
+#: models/base.py:356
+msgid "Contact Number"
+msgstr "Kontaktnummer"
+
+#: models/base.py:358
+msgid "Fax"
+msgstr "Fax"
+
+#: models/base.py:372
+msgid "Lead Company"
+msgstr "Unternehmen des Interessenten"
+
+#: models/base.py:375
+msgid "Number of Employees"
+msgstr "Anzahl der Mitarbeiter"
+
+#: models/base.py:378
+msgid "Industry"
+msgstr "Branche"
+
+#: models/base.py:387
 msgid "Country"
 msgstr "Land"
 
+#: models/base.py:388
+msgid "State"
+msgstr "Bundesland"
+
+#: models/base.py:389
+msgid "City"
+msgstr "Stadt"
+
+#: models/base.py:390
 msgid "Zip"
 msgstr "Postleitzahl"
 
+#: models/base.py:392 views/lead_actions.py:185
 msgid "Requirements"
 msgstr "Anforderungen"
 
+#: models/base.py:409
+msgid "Is Converted"
+msgstr "Ist konvertiert"
+
+#: models/base.py:418
+msgid "Converted Contact"
+msgstr "Konvertierter Kontakt"
+
+#: models/base.py:427
+msgid "Converted Opportunity"
+msgstr "Konvertierte Verkaufschance"
+
+#: models/base.py:430
+msgid "Converted At"
+msgstr "Konvertiert am"
+
+#: models/base.py:433
 msgid "Lead Score"
 msgstr "Interessentenbewertung"
 
+#: models/base.py:474
+msgid "Can Convert Lead"
+msgstr "Kann Interessenten konvertieren"
+
+#: models/base.py:475
+msgid "Can Convert Own Lead"
+msgstr "Kann eigene Interessenten konvertieren"
+
+#: models/base.py:557 templates/lead_convert.html:53
+#: templates/lead_convert_success_modal.html:77 views/lead_link_records.py:38
+msgid "Contact"
+msgstr "Kontakt"
+
+#: models/base.py:565
 msgid "Incoming Mail"
 msgstr "Eingehende Mail"
 
+#: models/base.py:572
+msgid "Create As"
+msgstr "Erstellen als"
+
+#: models/base.py:574
+msgid ""
+"Choose whether incoming emails matching this configuration create a Lead or "
+"a Contact."
+msgstr ""
+"Legen Sie fest, ob eingehende E-Mails, die dieser Konfiguration entsprechen, "
+"einen Interessenten oder einen Kontakt erstellen."
+
+#: models/base.py:580 models/base.py:720
+msgid "Apply Assignment Rule"
+msgstr "Zuweisungsregel anwenden"
+
+#: models/base.py:582
+msgid ""
+"Applies when created as a Lead. If checked, assignment rules decide the "
+"owner and the selected Owner is used when no rule matches. If unchecked, the "
+"selected Owner is always used."
+msgstr ""
+"Gilt, wenn als Interessent erstellt wird. Wenn aktiviert, bestimmen "
+"Zuweisungsregeln den Besitzer, und der ausgewählte Besitzer wird verwendet, "
+"wenn keine Regel passt. Wenn deaktiviert, wird immer der ausgewählte "
+"Besitzer verwendet."
+
+#: models/base.py:592
 msgid ""
 "Comma-separated list of allowed sender email addresses. Leave blank to "
 "accept all."
@@ -334,9 +820,11 @@ msgstr ""
 "Kommagetrennte Liste erlaubter Absender-E-Mail-Adressen. Leer lassen, um "
 "alle zu akzeptieren."
 
+#: models/base.py:594
 msgid "Accept Emails From"
 msgstr "E-Mails akzeptieren von"
 
+#: models/base.py:608
 msgid ""
 "Comma-separated keywords to filter emails. Email must contain at least one "
 "keyword in subject OR body."
@@ -344,255 +832,432 @@ msgstr ""
 "Kommagetrennte Schlüsselwörter zum Filtern von E-Mails. Die E-Mail muss "
 "mindestens ein Schlüsselwort im Betreff ODER im Text enthalten."
 
+#: models/base.py:611
 msgid "Keywords"
 msgstr "Schlüsselwörter"
 
+#: models/base.py:615
 msgid "Last Fetched On"
 msgstr "Zuletzt abgerufen am"
 
-msgid "Mail to Lead Config"
-msgstr "Mail-to-Lead-Konfiguration"
+#: models/base.py:621 models/base.py:622
+msgid "Email to Record Config"
+msgstr "Konfiguration „E-Mail an Datensatz“"
 
-msgid "English"
-msgstr "Englisch"
-
-msgid "Arabic"
-msgstr "Arabisch"
-
-msgid "German"
-msgstr "Deutsch"
-
-msgid "French"
-msgstr "Französisch"
-
+#: models/base.py:687 templates/web_to_lead/lead_form_builder.html:32
 msgid "Form Name"
 msgstr "Formularname"
 
+#: models/base.py:688 templates/web_to_lead/lead_form_builder.html:83
 msgid "Selected Fields"
 msgstr "Ausgewählte Felder"
 
+#: models/base.py:690 templates/web_to_lead/lead_form_builder.html:122
 msgid "Enable Return URL"
 msgstr "Rückkehr-URL aktivieren"
 
+#: models/base.py:692 templates/web_to_lead/conditional_fields.html:4
+#: templates/web_to_lead/lead_form_builder.html:147
 msgid "Return URL"
 msgstr "Rückkehr-URL"
 
+#: models/base.py:694 templates/web_to_lead/conditional_fields.html:18
+#: templates/web_to_lead/lead_form_builder.html:162
 msgid "Success Message"
 msgstr "Erfolgsmeldung"
 
+#: models/base.py:697 templates/web_to_lead/conditional_fields.html:33
+#: templates/web_to_lead/lead_form_builder.html:179
 msgid "Success Description"
 msgstr "Erfolgsbeschreibung"
 
+#: models/base.py:700
 msgid "Enable Recaptcha"
 msgstr "Recaptcha aktivieren"
 
+#: models/base.py:706 templates/web_to_lead/lead_form_builder.html:200
 msgid "Language"
 msgstr "Sprache"
 
+#: models/base.py:708
 msgid "Header Color"
 msgstr "Kopfzeilenfarbe"
 
+#: models/base.py:710
 msgid "Generated HTML"
 msgstr "Generiertes HTML"
 
+#: models/base.py:722
+msgid ""
+"If checked, assignment rules decide the owner and the selected Lead Owner is "
+"used when no rule matches. If unchecked, the selected Lead Owner is always "
+"used."
+msgstr ""
+"Wenn aktiviert, bestimmen Zuweisungsregeln den Besitzer, und der ausgewählte "
+"Interessentenbesitzer wird verwendet, wenn keine Regel passt. Wenn "
+"deaktiviert, wird immer der ausgewählte Interessentenbesitzer verwendet."
+
+#: models/base.py:731 views/web_to_lead.py:296
 msgid "Lead Capture Form"
 msgstr "Interessentenformular"
 
+#: models/base.py:732
 msgid "Lead Capture Forms"
 msgstr "Interessentenformulare"
 
+#: onboarding.py:15
+msgid "Set up your lead stages"
+msgstr "Richten Sie Ihre Interessentenphasen ein"
+
+#: onboarding.py:16
+msgid "Define the stages your leads move through."
+msgstr "Definieren Sie die Phasen, die Ihre Interessenten durchlaufen."
+
+#: onboarding.py:27
+msgid "Import Leads"
+msgstr "Interessenten importieren"
+
+#: onboarding.py:28
+msgid "Add your first leads"
+msgstr "Fügen Sie Ihre ersten Interessenten hinzu"
+
+#: onboarding.py:29
+msgid "Add leads one by one, or import them from a CSV or Excel file."
+msgstr ""
+"Fügen Sie Interessenten einzeln hinzu oder importieren Sie sie aus einer "
+"CSV- oder Excel-Datei."
+
+#: registration.py:72
+msgid "Add as Lead"
+msgstr "Als Interessent hinzufügen"
+
+#: signals.py:235 views/lead_actions.py:117
+msgid "The owner of a lead assigned by an assignment rule cannot be changed."
+msgstr ""
+"Der Besitzer eines durch eine Zuweisungsregel zugewiesenen Interessenten "
+"kann nicht geändert werden."
+
+#: templates/lead_assignment_rule/assign_to_toggle.html:2
+msgid "Users on leave are skipped automatically when a lead is assigned."
+msgstr ""
+"Benutzer im Urlaub werden bei der Zuweisung eines Interessenten automatisch "
+"übersprungen."
+
+#: templates/lead_assignment_rule/assign_to_toggle.html:28
+#: templates/lead_assignment_rule/assign_to_toggle.html:86
 msgid "Filter"
 msgstr "Filtern"
 
+#: templates/lead_assignment_rule/assign_to_toggle.html:50
 msgid "Select Assign to Users"
-msgstr "Zuzuweisende Benutzer auswaehlen"
+msgstr "Zuzuweisende Benutzer auswählen"
 
+#: templates/lead_assignment_rule/assign_to_toggle.html:108
 msgid "Select Assign to Roles"
-msgstr "Zuzuweisende Rollen auswaehlen"
+msgstr "Zuzuweisende Rollen auswählen"
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:16
 msgid "No conditions added"
-msgstr "Keine Bedingungen hinzugefuegt"
+msgstr "Keine Bedingungen hinzugefügt"
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:18
 msgid "Add a condition to define when and to whom a lead should be assigned."
 msgstr ""
-"Fuegen Sie eine Bedingung hinzu, um festzulegen, wann und wem ein Lead "
+"Fügen Sie eine Bedingung hinzu, um festzulegen, wann und wem ein Lead "
 "zugewiesen werden soll."
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:30
 msgid "Rule"
 msgstr "Regel"
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:42
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:55
 msgid "Delete"
 msgstr "Löschen"
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:91
 msgid "Conditions"
 msgstr "Bedingungen"
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:118
 msgid "Users"
 msgstr "Benutzer"
 
+#: templates/lead_assignment_rule/assignment_rule_detail.html:118
 msgid "Roles"
 msgstr "Rollen"
 
+#: templates/lead_assignment_rule/mail_config_popup.html:6
+msgid "Mail Configuration Required"
+msgstr "Mailkonfiguration erforderlich"
+
+#: templates/lead_assignment_rule/mail_config_popup.html:29
+msgid "Cannot use Email notification"
+msgstr "E-Mail-Benachrichtigung kann nicht verwendet werden"
+
+#: templates/lead_assignment_rule/mail_config_popup.html:32
+msgid ""
+"Configure outgoing mail to send an email when a lead is assigned by this "
+"rule."
+msgstr ""
+"Konfigurieren Sie ausgehende E-Mails, um eine E-Mail zu senden, wenn ein "
+"Interessent durch diese Regel zugewiesen wird."
+
+#: templates/lead_assignment_rule/mail_config_popup.html:39
+msgid "Configure"
+msgstr "Konfigurieren"
+
+#: templates/lead_assignment_rule/notify_method_toggle.html:16
 msgid "Select Mail Template"
-msgstr "E-Mail-Vorlage auswaehlen"
+msgstr "E-Mail-Vorlage auswählen"
 
+#: templates/lead_assignment_rule/notify_method_toggle.html:45
 msgid "Select Notification Template"
-msgstr "Benachrichtigungsvorlage auswaehlen"
+msgstr "Benachrichtigungsvorlage auswählen"
 
+#: templates/lead_close_stage.html:2
+msgid "Select Closed Stage"
+msgstr "Abschlussphase auswählen"
+
+#: templates/lead_close_stage.html:15
+msgid "Please select whether this lead is Converted or Lost:"
+msgstr ""
+"Bitte wählen Sie aus, ob dieser Interessent Konvertiert oder Verloren ist:"
+
+#: templates/lead_close_stage.html:19
+msgid "Current stage:"
+msgstr "Aktuelle Phase:"
+
+#: templates/lead_close_stage.html:30 views/close_stage.py:75
+msgid "Please select Converted or Lost."
+msgstr "Bitte wählen Sie Konvertiert oder Verloren."
+
+#: templates/lead_close_stage.html:52
+msgid "You don't have permission to convert this lead."
+msgstr "Sie haben keine Berechtigung, diesen Interessenten zu konvertieren."
+
+#: templates/lead_close_stage.html:58
+msgid "Won"
+msgstr "Gewonnen"
+
+#: templates/lead_close_stage.html:90
+msgid "Lost reason"
+msgstr "Verlustgrund"
+
+#: templates/lead_close_stage.html:95 templates/lead_close_stage.html:179
+msgid "Select a reason"
+msgstr "Grund auswählen"
+
+#: templates/lead_close_stage.html:104 views/close_stage.py:80
+msgid "Please select a lost reason."
+msgstr "Bitte wählen Sie einen Verlustgrund aus."
+
+#: templates/lead_close_stage.html:111
+msgid ""
+"No Lost stage is configured for this company. Add a lead stage with the type "
+"Lost first."
+msgstr ""
+"Für dieses Unternehmen ist keine Phase „Verloren“ konfiguriert. Fügen Sie "
+"zuerst eine Interessentenphase vom Typ „Verloren“ hinzu."
+
+#: templates/lead_close_stage.html:123
+msgid "Close Lead"
+msgstr "Interessenten abschließen"
+
+#: templates/lead_convert.html:10 templates/lead_convert_no_permission.html:3
 msgid "Lead Conversion"
 msgstr "Interessenten-Konvertierung"
 
-msgid "Close"
-msgstr "Schließen"
-
+#: templates/lead_convert.html:12 templates/lead_convert_success_modal.html:39
 msgid "Account"
 msgstr "Konto"
 
+#: templates/lead_convert.html:29 templates/lead_convert.html:69
+#: templates/lead_convert.html:108
 msgid "Create New"
 msgstr "Neu erstellen"
 
+#: templates/lead_convert.html:46 templates/lead_convert.html:85
+#: templates/lead_convert.html:127
 msgid "Select Existing"
 msgstr "Bestehendes auswählen"
 
-msgid "Contact"
-msgstr "Kontakt"
-
+#: templates/lead_convert.html:92 templates/lead_convert_success_modal.html:115
+#: views/lead_link_records.py:46
 msgid "Opportunity"
 msgstr "Verkaufschance"
 
-msgid "Owner"
-msgstr "Besitzer"
-
-msgid "Select owner"
-msgstr "Eigentümer auswählen"
-
-msgid "Convert"
-msgstr "Konvertieren"
-
+#: templates/lead_convert_account.html:3 templates/lead_convert_account.html:16
 msgid "Account Name"
 msgstr "Kontoname"
 
-msgid "Select account"
-msgstr "Konto auswählen"
+#: templates/lead_convert_no_permission.html:5
+msgid ""
+"You don't have permission to convert this lead because you can't create the "
+"following records:"
+msgstr ""
+"Sie haben keine Berechtigung, diesen Interessenten zu konvertieren, da Sie "
+"die folgenden Datensätze nicht erstellen können:"
 
+#: templates/lead_convert_no_permission.html:13
+msgid ""
+"Converting a lead creates or links an Account, a Contact and an Opportunity. "
+"Please ask your administrator to grant you the missing permissions."
+msgstr ""
+"Beim Konvertieren eines Interessenten wird ein Konto, ein Kontakt und eine "
+"Verkaufschance erstellt oder verknüpft. Bitten Sie Ihren Administrator, "
+"Ihnen die fehlenden Berechtigungen zu erteilen."
+
+#: templates/lead_convert_opportunity.html:3
+#: templates/lead_convert_opportunity.html:16
 msgid "Opportunity Name"
 msgstr "Chancenname"
 
-msgid "Select opportunity"
-msgstr "Verkaufschance auswählen"
-
+#: templates/lead_convert_opportunity.html:46
+#: templates/lead_convert_opportunity.html:53
 msgid "Please select an account first"
 msgstr "Bitte zuerst ein Konto auswählen"
 
+#: templates/lead_convert_opportunity.html:50
+#: templates/lead_convert_opportunity.html:57
 msgid "Select an account to see available opportunities"
 msgstr "Wählen Sie ein Konto, um verfügbare Chancen anzuzeigen"
 
-msgid "Success"
-msgstr "Erfolg"
-
+#: templates/lead_convert_success_modal.html:10
 msgid "Your lead has been converted"
 msgstr "Ihr Interessent wurde konvertiert"
 
-msgid "Comapny"
-msgstr "Unternehmen"
+#: templates/lead_convert_success_modal.html:18
+#: templates/lead_status/custom_stages_form.html:74
+#: templates/lead_status/stage_item.html:55
+msgid "Close"
+msgstr "Schließen"
 
+#: templates/lead_convert_success_modal.html:113
 msgid "crown"
 msgstr "Krone"
 
+#: templates/lead_convert_success_modal.html:144
 msgid "Go to Leads"
 msgstr "Zu Interessenten gehen"
 
+#: templates/lead_status/custom_stages_form.html:2
 msgid "Manage Custom Stages"
 msgstr "Benutzerdefinierte Phasen verwalten"
 
+#: templates/lead_status/custom_stages_form.html:21
+#: templates/lead_status/stage_item.html:4
 msgid "Drag"
 msgstr "Ziehen"
 
+#: templates/lead_status/custom_stages_form.html:59
+#: templates/lead_status/stage_item.html:42
 msgid "Final"
-msgstr "Abschliessend"
+msgstr "Abschließend"
 
+#: templates/lead_status/custom_stages_form.html:91
 msgid "Add Stage"
 msgstr "Phase hinzufügen"
 
-msgid "Save"
-msgstr "Speichern"
-
+#: templates/lead_status/custom_stages_form.html:95 views/web_to_lead.py:352
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#: templates/lead_status/is_final_col.html:29
+msgid "Are you sure you want to change the final stage?"
+msgstr "Möchten Sie die Endphase wirklich ändern?"
+
+#: templates/lead_status/lead_stages_initialize.html:5
 msgid "Initialize Database"
 msgstr "Datenbank initialisieren"
 
+#: templates/lead_status/lead_stages_initialize.html:26
 msgid "Get started by using default stages or adding your custom stages."
 msgstr ""
 "Beginnen Sie mit den Standardphasen oder fügen Sie Ihre benutzerdefinierten "
 "Phasen hinzu."
 
+#: templates/lead_status/lead_stages_modal.html:30
 msgid "Default Stages"
 msgstr "Standardphasen"
 
+#: templates/lead_status/lead_stages_modal.html:32
+#: templates/lead_status/lead_stages_modal.html:44
 msgid "Stages"
 msgstr "Phasen"
 
-msgid "Select Lead Stages for"
-msgstr "Interessentenphasen auswählen für"
+#: templates/lead_status/lead_stages_modal.html:100
+#, python-format
+msgid "Select Lead Stages for %(company_name)s"
+msgstr "Interessentenphasen für %(company_name)s auswählen"
 
+#: templates/lead_status/lead_stages_modal.html:137
 msgid "Custom Stages"
 msgstr "Benutzerdefinierte Phasen"
 
-msgid "Order"
-msgstr "Reihenfolge"
-
-msgid "Enter Order"
-msgstr "Reihenfolge eingeben"
-
+#: templates/web_to_lead/conditional_fields.html:10
 msgid "Enter Return URL"
 msgstr "Rückkehr-URL eingeben"
 
+#: templates/web_to_lead/conditional_fields.html:24
+#: templates/web_to_lead/lead_form_builder.html:168
 msgid "Enter Success Message"
 msgstr "Erfolgsmeldung eingeben"
 
+#: templates/web_to_lead/conditional_fields.html:38
+#: templates/web_to_lead/lead_form_builder.html:184
 msgid "Enter Success Description"
 msgstr "Erfolgsbeschreibung eingeben"
 
+#: templates/web_to_lead/conditional_fields.html:42
 msgid "We have received your information and will get back to you soon."
 msgstr ""
-"Wir haben Ihre Informationen erhalten und werden uns in Kuerze bei Ihnen "
+"Wir haben Ihre Informationen erhalten und werden uns in Kürze bei Ihnen "
 "melden."
 
+#: templates/web_to_lead/form_heading.html:6
+#: templates/web_to_lead/form_heading.html:14
+#: templates/web_to_lead/form_preview.html:7
+#: templates/web_to_lead/form_preview.html:15
+#: templates/web_to_lead/public_lead_form.html:290
 msgid "Contact Us"
 msgstr "Kontaktieren Sie uns"
 
+#: templates/web_to_lead/form_preview.html:29
+#: templates/web_to_lead/form_preview.html:35
+#: templates/web_to_lead/form_preview.html:49
+#: templates/web_to_lead/form_preview.html:77
 #, python-format
 msgid "Enter %(vname)s"
 msgstr "Geben Sie %(vname)s ein"
 
-#, python-format
-msgid ""
-"Select\n"
-"                        %(vname)s"
-msgstr ""
-"%(vname)s\n"
-"                        auswaehlen"
-
+#: templates/web_to_lead/form_preview.html:89
+#: templates/web_to_lead/form_preview.html:98
+#: templates/web_to_lead/public_lead_form.html:412
 msgid "Submit"
 msgstr "Absenden"
 
+#: templates/web_to_lead/form_preview.html:103
+#: templates/web_to_lead/lead_form_builder.html:327
 msgid "Select fields to preview form"
 msgstr "Felder zur Formularvorschau auswählen"
 
+#: templates/web_to_lead/form_saved_success.html:4
 msgid "Your lead capture form is ready to use."
 msgstr "Ihr Interessentenformular ist einsatzbereit."
 
+#: templates/web_to_lead/form_saved_success.html:8
 msgid "IFRAME EMBED CODE"
 msgstr "IFRAME Einbettungscode"
 
+#: templates/web_to_lead/form_saved_success.html:13
 msgid "Copy Embed"
 msgstr "Einbettung kopieren"
 
+#: templates/web_to_lead/form_saved_success.html:23
 msgid ""
 "Copy and paste this embed code into your website's HTML where you want the "
 "form to appear."
@@ -600,218 +1265,405 @@ msgstr ""
 "Kopieren Sie diesen Einbettungscode und fügen Sie ihn in den HTML-Code Ihrer "
 "Website ein, wo das Formular erscheinen soll."
 
+#: templates/web_to_lead/form_saved_success.html:28
 msgid "GENERATED HTML CODE"
 msgstr "Generierter HTML-Code"
 
+#: templates/web_to_lead/form_saved_success.html:30
 msgid "Copy Code"
 msgstr "Code kopieren"
 
+#: templates/web_to_lead/form_saved_success.html:36
 msgid "Preview"
 msgstr "Vorschau"
 
-msgid "Build a web form to capture leads directly from your website."
-msgstr ""
+#: templates/web_to_lead/lead_form_builder.html:12
+msgid "No lead capture form has been created yet."
+msgstr "Es wurde noch kein Formular zur Interessentenerfassung erstellt."
 
-msgid "Form Builder"
-msgstr "Formular-Generator"
-
+#: templates/web_to_lead/lead_form_builder.html:39
 msgid "Enter Form Name"
 msgstr "Formularnamen eingeben"
 
+#: templates/web_to_lead/lead_form_builder.html:52
 msgid "Fields"
 msgstr "Felder"
 
+#: templates/web_to_lead/lead_form_builder.html:113
+#: templates/web_to_lead/lead_form_builder.html:336
 msgid "Click fields to add"
 msgstr "Felder anklicken zum Hinzufügen"
 
+#: templates/web_to_lead/lead_form_builder.html:153
 msgid "https://example.com/thank-you"
 msgstr "https://example.com/thank-you"
 
+#: templates/web_to_lead/lead_form_builder.html:237
 msgid "Select Lead Owner"
 msgstr "Interessenteninhaber auswählen"
 
+#: templates/web_to_lead/lead_form_builder.html:268
+msgid "Apply assignment rule"
+msgstr "Zuweisungsregel anwenden"
+
+#: templates/web_to_lead/lead_form_builder.html:272
+msgid "Note:"
+msgstr "Hinweis:"
+
+#: templates/web_to_lead/lead_form_builder.html:273
+msgid ""
+"If checked, the matching assignment rule picks the owner (by the rule's "
+"assignment method: least lead count or round robin), and the selected Lead "
+"Owner is used when no rule matches. If unchecked, rules are skipped and the "
+"selected Lead Owner is always used."
+msgstr ""
+"Wenn aktiviert, wählt die passende Zuweisungsregel den Besitzer aus (nach "
+"der Zuweisungsmethode der Regel: wenigste Interessenten oder Round-Robin), "
+"und der ausgewählte Interessentenbesitzer wird verwendet, wenn keine Regel "
+"passt. Wenn deaktiviert, werden Regeln übersprungen und es wird immer der "
+"ausgewählte Interessentenbesitzer verwendet."
+
+#: templates/web_to_lead/lead_form_builder.html:282
 msgid "Color"
 msgstr "Farbe"
 
-#, fuzzy
-#| msgid "Leave blank for default (primary theme colour)."
+#: templates/web_to_lead/lead_form_builder.html:290
 msgid "Default (primary color)"
-msgstr "Leer lassen für Standard (primäre Designfarbe)."
+msgstr "Standard (Primärfarbe)"
 
-msgid "Generate"
-msgstr "Generieren"
-
+#: templates/web_to_lead/public_lead_form.html:328
 msgid "Select"
 msgstr "Auswählen"
 
+#: templates/web_to_lead/public_lead_form.html:344
+#: templates/web_to_lead/public_lead_form.html:354
+#: templates/web_to_lead/public_lead_form.html:364
+#: templates/web_to_lead/public_lead_form.html:386
+#: templates/web_to_lead/public_lead_form.html:396
 msgid "Enter"
 msgstr "Eingeben"
 
+#: templates/web_to_lead/public_lead_form.html:410
+#: templates/web_to_lead/public_lead_form.html:411
 msgid "Submitting..."
 msgstr "Wird gesendet..."
 
+#: templates/web_to_lead/public_lead_form.html:421
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/web_to_lead/public_lead_form.html:425
 msgid "Loading..."
 msgstr "Wird geladen..."
 
+#: templates/web_to_lead/web_to_lead_404.html:4
 msgid "Page Not Found"
 msgstr "Seite nicht gefunden"
 
-msgid "Automatically assign new leads to the right owners."
-msgstr ""
+#: tour.py:24
+msgid "Working with the Leads List"
+msgstr "Arbeiten mit der Interessentenliste"
 
+#: tour.py:26
+msgid ""
+"Search, filter, switch layouts, select rows and take actions on your leads."
+msgstr ""
+"Suchen, filtern, Layouts wechseln, Zeilen auswählen und Aktionen für Ihre "
+"Interessenten ausführen."
+
+#: tour.py:38
+msgid "leads"
+msgstr "Interessenten"
+
+#: tour.py:40
+msgid "A lead is a person or company that might become a customer."
+msgstr ""
+"Ein Interessent ist eine Person oder ein Unternehmen, die bzw. das ein Kunde "
+"werden könnte."
+
+#: tour.py:49
+msgid "Inside a Lead"
+msgstr "Im Interessenten"
+
+#: tour.py:51
+msgid ""
+"The summary, stages and tabs of a lead: activity, related records, notes and "
+"history."
+msgstr ""
+"Die Zusammenfassung, die Phasen und die Registerkarten eines Interessenten: "
+"Aktivitäten, zugehörige Datensätze, Notizen und Verlauf."
+
+#: tour.py:65
+msgid "One lead in full: who they are and everything done with them."
+msgstr ""
+"Ein Interessent im Überblick: wer er ist und alles, was mit ihm unternommen "
+"wurde."
+
+#: tour.py:70
+msgid "Campaigns"
+msgstr "Kampagnen"
+
+#: tour.py:71
+msgid "Campaigns this lead is part of."
+msgstr "Kampagnen, an denen dieser Interessent beteiligt ist."
+
+#: utils.py:50
+msgid "already has a contact:"
+msgstr "hat bereits einen Kontakt:"
+
+#: views/assignment_rule.py:63
+msgid "Automatically assign new leads to the right owners."
+msgstr "Weisen Sie neue Interessenten automatisch den richtigen Besitzern zu."
+
+#: views/assignment_rule.py:231
 msgid "The requested data does not exist."
 msgstr "Die angeforderten Daten existieren nicht."
 
+#: views/assignment_rule.py:326
 msgid "Add Condition"
 msgstr "Bedingung hinzufügen"
 
+#: views/assignment_rule.py:340
 msgid "Edit Rule"
 msgstr "Regel bearbeiten"
 
+#: views/close_stage.py:71
+msgid "A converted lead cannot be marked as lost."
+msgstr "Ein konvertierter Interessent kann nicht als verloren markiert werden."
+
+#: views/close_stage.py:85 views/lead_actions.py:76
+msgid "No Lost stage is configured for this company."
+msgstr "Für dieses Unternehmen ist keine Phase „Verloren“ konfiguriert."
+
+#: views/core.py:42
+msgid "Accounts"
+msgstr "Konten"
+
+#: views/core.py:43
+msgid "Contacts"
+msgstr "Kontakte"
+
+#: views/core.py:44
+msgid "Opportunities"
+msgstr "Verkaufschancen"
+
+#: views/core.py:105 views/lead_link_records.py:90
+msgid "Link Records"
+msgstr "Datensätze verknüpfen"
+
+#: views/core.py:209
 msgid "Converted Lead"
 msgstr "Konvertierter Lead"
 
+#: views/core.py:345
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-msgid "Selected Y-axis field must be numeric."
-msgstr "Das ausgewaehlte Y-Achsen-Feld muss numerisch sein."
+#: views/core.py:383 views/core.py:907
+msgid "Not found coverted leads"
+msgstr "Keine konvertierten Interessenten gefunden"
 
+#: views/core.py:540
+msgid "Converted leads are read-only and are listed separately."
+msgstr ""
+"Konvertierte Interessenten sind schreibgeschützt und werden separat "
+"aufgelistet."
+
+#: views/core.py:542
+msgid "View Converted Leads"
+msgstr "Konvertierte Interessenten anzeigen"
+
+#: views/core.py:715 views/core.py:784
+msgid "Selected Y-axis field must be numeric."
+msgstr "Das ausgewählte Y-Achsen-Feld muss numerisch sein."
+
+#: views/core.py:806
 msgid "No data after excluding final stages."
 msgstr "Keine Daten nach Ausschluss der Abschlussphasen."
 
-msgid "You don't have permission to convert this lead"
-msgstr ""
+#: views/core.py:1023
+msgid "Closed"
+msgstr "Geschlossen"
 
+#: views/lead_actions.py:47
+msgid "Why this lead is being marked as lost."
+msgstr "Warum dieser Interessent als verloren markiert wird."
+
+#: views/lead_actions.py:100
+msgid "A converted lead is read-only and cannot be changed."
+msgstr ""
+"Ein konvertierter Interessent ist schreibgeschützt und kann nicht geändert "
+"werden."
+
+#: views/lead_actions.py:159 views/lead_actions.py:245
+msgid "Single-Step Form"
+msgstr "Einstufiges Formular"
+
+#: views/lead_actions.py:167 views/lead_actions.py:253
+msgid "Multi-Step Form"
+msgstr "Mehrstufiges Formular"
+
+#: views/lead_actions.py:182
 msgid "Basic Information"
 msgstr "Grundlegende Informationen"
 
+#: views/lead_actions.py:183
 msgid "Company Details"
 msgstr "Unternehmensdetails"
 
+#: views/lead_actions.py:184
 msgid "Location"
 msgstr "Standort"
 
+#: views/lead_actions.py:283
 msgid "Change Owner"
 msgstr "Besitzer ändern"
 
+#: views/lead_actions.py:309
+msgid "Lost Reason Is Required"
+msgstr "Verlustgrund ist erforderlich"
+
+#: views/lead_conversion.py:51
+msgid "This lead is already converted."
+msgstr "Dieser Interessent wurde bereits konvertiert."
+
+#: views/lead_conversion.py:100
 msgid "Lead not found or no longer exists."
 msgstr "Lead nicht gefunden oder nicht mehr vorhanden."
 
-#, fuzzy
-#| msgid "Converted Lead"
+#: views/lead_conversion.py:167
 msgid "convert this lead"
-msgstr "Konvertierter Lead"
+msgstr "diesen Interessenten zu konvertieren"
 
-#, fuzzy
-#| msgid "Select account"
+#: views/lead_conversion.py:173
 msgid "create an account"
-msgstr "Konto auswählen"
+msgstr "ein Konto zu erstellen"
 
-#, fuzzy
-#| msgid "Select account"
+#: views/lead_conversion.py:180
 msgid "link the selected account"
-msgstr "Konto auswählen"
+msgstr "das ausgewählte Konto zu verknüpfen"
 
-#, fuzzy
-#| msgid "Select Contact"
+#: views/lead_conversion.py:186
 msgid "create a contact"
-msgstr "Kontakt auswählen"
+msgstr "einen Kontakt zu erstellen"
 
-#, fuzzy
-#| msgid "Select Contact"
+#: views/lead_conversion.py:193
 msgid "link the selected contact"
-msgstr "Kontakt auswählen"
+msgstr "den ausgewählten Kontakt zu verknüpfen"
 
-#, fuzzy
-#| msgid "Select opportunity"
+#: views/lead_conversion.py:201
 msgid "create an opportunity"
-msgstr "Verkaufschance auswählen"
+msgstr "eine Verkaufschance zu erstellen"
 
-#, fuzzy
-#| msgid "Select opportunity"
+#: views/lead_conversion.py:210
 msgid "link the selected opportunity"
-msgstr "Verkaufschance auswählen"
+msgstr "die ausgewählte Verkaufschance zu verknüpfen"
 
+#: views/lead_conversion.py:217
+#, python-format
+msgid "create %(model)s"
+msgstr "%(model)s zu erstellen"
+
+#: views/lead_conversion.py:223
 #, python-format
 msgid "You don't have permission to %(actions)s."
-msgstr ""
+msgstr "Sie haben keine Berechtigung, %(actions)s."
 
+#: views/lead_link_from_record.py:80
+msgid "Link Leads"
+msgstr "Interessenten verknüpfen"
+
+#: views/lead_link_from_record.py:119
+#, python-format
+msgid "You cannot change the link for: %(names)s"
+msgstr "Sie können die Verknüpfung nicht ändern für: %(names)s"
+
+#: views/lead_link_from_record.py:129
+msgid "Leads linked."
+msgstr "Interessenten verknüpft."
+
+#: views/lead_link_records.py:40
+msgid "The lead's activities, notes and emails will also show on this contact."
+msgstr ""
+"Die Aktivitäten, Notizen und E-Mails des Interessenten werden auch bei "
+"diesem Kontakt angezeigt."
+
+#: views/lead_link_records.py:48
+msgid ""
+"The lead's activities, notes and emails will also show on this opportunity."
+msgstr ""
+"Die Aktivitäten, Notizen und E-Mails des Interessenten werden auch bei "
+"dieser Verkaufschance angezeigt."
+
+#: views/lead_link_records.py:70
+msgid "You do not have access to this record."
+msgstr "Sie haben keinen Zugriff auf diesen Datensatz."
+
+#: views/lead_link_records.py:120
+msgid "Convert the lead first, or pick existing records when converting."
+msgstr ""
+"Konvertieren Sie den Interessenten zuerst oder wählen Sie beim Konvertieren "
+"vorhandene Datensätze aus."
+
+#: views/lead_link_records.py:133
+msgid "Lead linked."
+msgstr "Interessent verknüpft."
+
+#: views/lead_stage.py:60
 msgid "Define the stages a lead moves through in your pipeline."
 msgstr ""
+"Definieren Sie die Phasen, die ein Interessent in Ihrer Pipeline durchläuft."
 
+#: views/lead_stage.py:134
+msgid "Is Final Stage"
+msgstr "Ist Endphase"
+
+#: views/lead_stage.py:185
 msgid "Final Stage  changed successfully."
 msgstr "Abschlussphase erfolgreich geaendert."
 
-msgid "Automatically create leads from incoming emails."
+#: views/lost_reason.py:43
+msgid "Define the reasons offered when a lead is marked as lost."
 msgstr ""
+"Definieren Sie die Gründe, die angeboten werden, wenn ein Interessent als "
+"verloren markiert wird."
 
-#~ msgid "#ffffff"
-#~ msgstr "#ffffff"
+#: views/mail_to_lead.py:48
+msgid "Automatically create leads or contacts from incoming emails."
+msgstr ""
+"Erstellen Sie automatisch Interessenten oder Kontakte aus eingehenden E-"
+"Mails."
 
-#~ msgid "Module"
-#~ msgstr "Modul"
+#: views/web_to_lead.py:297
+msgid "Build a web form to capture leads directly from your website."
+msgstr ""
+"Erstellen Sie ein Webformular, um Interessenten direkt von Ihrer Website zu "
+"erfassen."
 
-#~ msgid "Scoring Rule"
-#~ msgstr "Bewertungsregel"
+#: views/web_to_lead.py:333
+msgid "Edit Form"
+msgstr "Formular bearbeiten"
 
-#~ msgid "Scoring Rules"
-#~ msgstr "Bewertungsregeln"
+#: views/web_to_lead.py:341
+msgid "Generate"
+msgstr "Generieren"
 
-#~ msgid "Criterion Name"
-#~ msgstr "Kriteriumsname"
+#: views/web_to_lead.py:522
+msgid "Lead Owner is required."
+msgstr "Der Interessentenbesitzer ist erforderlich."
 
-#~ msgid "Points to Award"
-#~ msgstr "Zu vergebende Punkte"
+#: views/web_to_lead.py:528
+msgid "Select at least one field."
+msgstr "Wählen Sie mindestens ein Feld aus."
 
-#~ msgid "Add"
-#~ msgstr "Hinzufügen"
+#: views/web_to_lead.py:537
+msgid "Return URL is required when enabled."
+msgstr "Die Rücksprung-URL ist erforderlich, wenn aktiviert."
 
-#~ msgid "Sub"
-#~ msgstr "Subtrahieren"
+#: views/web_to_lead.py:543
+msgid "Success message is required."
+msgstr "Die Erfolgsmeldung ist erforderlich."
 
-#~ msgid "Operation Type"
-#~ msgstr "Operationstyp"
-
-#~ msgid "Scoring Criterion"
-#~ msgstr "Bewertungskriterium"
-
-#~ msgid "Scoring Criteria"
-#~ msgstr "Bewertungskriterien"
-
-#~ msgid "Field Name"
-#~ msgstr "Feldname"
-
-#~ msgid "Opened"
-#~ msgstr "Geöffnet"
-
-#~ msgid "Clicked"
-#~ msgstr "Geklickt"
-
-#~ msgid "Bounced"
-#~ msgstr "Zurückgewiesen"
-
-#~ msgid "Add Column to List"
-#~ msgstr "Spalte zur Liste hinzufügen"
-
-#~ msgid "Is Active"
-#~ msgstr "Ist aktiv"
-
-#~ msgid "Create New Rule Criteria"
-#~ msgstr "Neue Regelkriterien erstellen"
-
-#~ msgid " Changes"
-#~ msgstr " Änderungen"
-
-#~ msgid "Criteria"
-#~ msgstr "Kriterien"
-
-#~ msgid "Points"
-#~ msgstr "Punkte"
-
-#~ msgid "Nothing to show yet. Please add your Criteria"
-#~ msgstr "Noch nichts zum Anzeigen. Bitte fügen Sie Ihre Kriterien hinzu"
-
-#, python-format
-#~ msgid "Select %(vname)s"
-#~ msgstr "Wählen Sie %(vname)s aus"
+#: views/web_to_lead.py:547
+msgid "Success description is required."
+msgstr "Die Erfolgsbeschreibung ist erforderlich."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-12 09:44+0000\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,354 +16,657 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:16 models.py:65 models.py:165 models.py:199 models.py:281
 msgid "Review Process"
-msgstr "Pruefungsprozess"
+msgstr "Prüfungsprozess"
 
+#: dashboard.py:33 dashboard.py:48
+msgid "Pending Reviews"
+msgstr "Ausstehende Überprüfungen"
+
+#: dashboard.py:34
+msgid "Waiting for your review"
+msgstr "Wartet auf Ihre Überprüfung"
+
+#: dashboard.py:38 dashboard.py:71 templates/reviews/review_job_modal.html:13
+msgid "Record"
+msgstr "Datensatz"
+
+#: forms.py:32
 msgid "Select Field(s)"
-msgstr "Feld(er) auswaehlen"
+msgstr "Feld(er) auswählen"
 
+#: forms.py:96 models.py:38 templates/reviews/reviews_detail_view.html:39
 msgid "Fields to Review"
-msgstr "Zu pruefende Felder"
+msgstr "Zu prüfende Felder"
 
+#: forms.py:198 models.py:82
 msgid "Please select at least one field to review."
-msgstr "Bitte waehlen Sie mindestens ein zu pruefendes Feld aus."
+msgstr "Bitte wählen Sie mindestens ein zu prüfendes Feld aus."
 
+#: forms.py:275
 msgid "Please select at least one approver user."
-msgstr "Bitte waehlen Sie mindestens einen Genehmiger-Benutzer aus."
+msgstr "Bitte wählen Sie mindestens einen Genehmiger-Benutzer aus."
 
+#: forms.py:280
 msgid "Please select at least one approver role."
-msgstr "Bitte waehlen Sie mindestens eine Genehmiger-Rolle aus."
+msgstr "Bitte wählen Sie mindestens eine Genehmiger-Rolle aus."
 
+#: menu.py:16 models.py:66
 msgid "Review Processes"
-msgstr "Pruefungsprozesse"
+msgstr "Prüfungsprozesse"
 
+#: menu.py:39 models.py:335 templates/reviews/review_job_detail_body.html:14
+#: views/review_job.py:114
 msgid "Review Jobs"
-msgstr "Pruefungsaufgaben"
+msgstr "Prüfungsaufgaben"
 
+#: models.py:24
 msgid "Title"
 msgstr "Titel"
 
+#: models.py:26
 msgid "Method Title"
 msgstr "Methodentitel"
 
+#: models.py:32
 msgid "Module"
 msgstr "Modul"
 
+#: models.py:42
+msgid "When Record Is Created"
+msgstr "Wenn ein Datensatz erstellt wird"
+
+#: models.py:43
+msgid "Start a review when a new record is created."
+msgstr "Eine Überprüfung starten, wenn ein neuer Datensatz erstellt wird."
+
+#: models.py:47
+msgid "When Record Is Edited"
+msgstr "Wenn ein Datensatz bearbeitet wird"
+
+#: models.py:49
+msgid "Run the review again when one of the fields to review is edited."
+msgstr ""
+"Die Überprüfung erneut ausführen, wenn eines der zu überprüfenden Felder "
+"bearbeitet wird."
+
+#: models.py:53
 msgid "Notify on Resubmission"
 msgstr "Benachrichtigen bei erneuter Einreichung"
 
+#: models.py:56
 msgid "Notify on Approval"
 msgstr "Benachrichtigen bei Genehmigung"
 
+#: models.py:59
 msgid "Notify on Rejection"
 msgstr "Benachrichtigen bei Ablehnung"
 
+#: models.py:79
 msgid "Title is required."
 msgstr "Titel ist erforderlich."
 
+#: models.py:86
+msgid ""
+"Enable at least one of 'When Record Is Created' or 'When Record Is Edited'."
+msgstr ""
+"Aktivieren Sie mindestens eine der Optionen „Wenn ein Datensatz erstellt "
+"wird“ oder „Wenn ein Datensatz bearbeitet wird“."
+
+#: models.py:99
 msgid ""
 "An active review process already exists for this model and company. Only one "
 "active process is allowed per model per company."
 msgstr ""
-"Fuer dieses Modell und dieses Unternehmen existiert bereits ein aktiver "
+"Für dieses Modell und dieses Unternehmen existiert bereits ein aktiver "
 "Pruefungsprozess. Pro Modell und Unternehmen ist nur ein aktiver Prozess "
 "erlaubt."
 
+#: models.py:117
+msgid "Create and Edit"
+msgstr "Erstellen und Bearbeiten"
+
+#: models.py:119
+msgid "Create only"
+msgstr "Nur Erstellen"
+
+#: models.py:121
+msgid "Edit only"
+msgstr "Nur Bearbeiten"
+
+#: models.py:122
+msgid "Not set"
+msgstr "Nicht festgelegt"
+
+#: models.py:167 models.py:240
 msgid "Field Name"
 msgstr "Feldname"
 
+#: models.py:169 models.py:242
 msgid "Operator"
 msgstr "Operator"
 
+#: models.py:171 models.py:244
 msgid "Value"
 msgstr "Wert"
 
+#: models.py:174 models.py:247
 msgid "AND"
 msgstr "UND"
 
+#: models.py:174 models.py:247
 msgid "OR"
 msgstr "ODER"
 
+#: models.py:176 models.py:249
 msgid "Logical Operator"
 msgstr "Logischer Operator"
 
+#: models.py:178 models.py:251
 msgid "Order"
 msgstr "Reihenfolge"
 
+#: models.py:183
 msgid "Review Condition"
-msgstr "Pruefungsbedingung"
+msgstr "Prüfungsbedingung"
 
+#: models.py:184
 msgid "Review Conditions"
-msgstr "Pruefungsbedingungen"
+msgstr "Prüfungsbedingungen"
 
+#: models.py:203
 msgid "User"
 msgstr "Benutzer"
 
+#: models.py:203
 msgid "Role"
 msgstr "Rolle"
 
+#: models.py:205 templates/reviews/reviews_detail_view.html:166
 msgid "Approver Type"
 msgstr "Genehmigertyp"
 
+#: models.py:211
 msgid "Approver Users"
 msgstr "Genehmiger-Benutzer"
 
+#: models.py:217
 msgid "Approver Roles"
 msgstr "Genehmiger-Rollen"
 
+#: models.py:223 models.py:238 models.py:289
 msgid "Review Rule"
-msgstr "Pruefungsregel"
+msgstr "Prüfungsregel"
 
+#: models.py:224
 msgid "Review Rules"
-msgstr "Pruefungsregeln"
+msgstr "Prüfungsregeln"
 
+#: models.py:256
 msgid "Review Rule Condition"
-msgstr "Pruefungsregelbedingung"
+msgstr "Prüfungsregelbedingung"
 
+#: models.py:257
 msgid "Review Rule Conditions"
-msgstr "Pruefungsregelbedingungen"
+msgstr "Prüfungsregelbedingungen"
 
+#: models.py:272 templates/reviews/review_job_field_modal.html:23
+#: templates/reviews/review_job_modal.html:78 views/review_job_detail.py:56
 msgid "Pending"
 msgstr "Ausstehend"
 
+#: models.py:273 models.py:427 templates/reviews/review_job_field_modal.html:19
+#: templates/reviews/review_job_modal.html:74 views/review_job_detail.py:54
 msgid "Approved"
 msgstr "Genehmigt"
 
+#: models.py:274 models.py:428 templates/reviews/review_job_field_modal.html:21
+#: templates/reviews/review_job_modal.html:76 views/review_job_detail.py:55
 msgid "Rejected"
 msgstr "Abgelehnt"
 
+#: models.py:294
 msgid "Content Type"
 msgstr "Inhaltstyp"
 
+#: models.py:296
 msgid "Object ID"
 msgstr "Objekt-ID"
 
+#: models.py:302
 msgid "Assigned To"
 msgstr "Zugewiesen an"
 
+#: models.py:307
 msgid "Review Fields Snapshot"
-msgstr "Schnappschuss der Pruefungsfelder"
+msgstr "Schnappschuss der Prüfungsfelder"
 
+#: models.py:314 views/review_job_detail.py:181
 msgid "Status"
 msgstr "Status"
 
+#: models.py:322
 msgid "Reviewed By"
-msgstr "Geprueft von"
+msgstr "Geprüft von"
 
+#: models.py:327
 msgid "Reviewed At"
-msgstr "Geprueft am"
+msgstr "Geprüft am"
 
+#: models.py:329
 msgid "Review Note"
-msgstr "Pruefungsnotiz"
+msgstr "Prüfungsnotiz"
 
+#: models.py:334 models.py:437 templates/reviews/review_job_modal.html:9
 msgid "Review Job"
-msgstr "Pruefungsaufgabe"
+msgstr "Prüfungsaufgabe"
 
-msgid "Add More"
-msgstr "Mehr hinzufuegen"
+#: models.py:429
+msgid "Value Edited"
+msgstr "Wert bearbeitet"
 
-msgid "Field Review"
-msgstr "Feldpruefung"
+#: models.py:430
+msgid "Resubmitted"
+msgstr "Erneut eingereicht"
 
-msgid "Close"
-msgstr "Schliessen"
+#: models.py:439
+msgid "Reviewer"
+msgstr "Prüfer"
 
-msgid "Your Decision"
-msgstr "Ihre Entscheidung"
+#: models.py:440
+msgid "Field"
+msgstr "Feld"
 
+#: models.py:444
+msgid "Decision"
+msgstr "Entscheidung"
+
+#: models.py:446 templates/reviews/review_job_field_modal.html:29
 msgid "Comment"
 msgstr "Kommentar"
 
-msgid "Add reason for this field decision"
-msgstr "Grund fuer diese Feldentscheidung hinzufuegen"
+#: models.py:447
+msgid "Date"
+msgstr "Datum"
 
-msgid "Reject"
-msgstr "Ablehnen"
+#: models.py:452
+msgid "Review Decision"
+msgstr "Überprüfungsentscheidung"
 
-msgid "Approve"
-msgstr "Genehmigen"
+#: models.py:453
+msgid "Review Decisions"
+msgstr "Überprüfungsentscheidungen"
 
-msgid "Process"
-msgstr "Prozess"
-
-msgid "Record"
-msgstr "Datensatz"
-
+#: templates/reviews/partials/approved_count.html:5
 #, python-format
-msgid ""
-"\n"
-"                            %(done)s / %(total)s approved.\n"
-"                        "
-msgstr ""
-"\n"
-"                            %(done)s / %(total)s genehmigt.\n"
-"                        "
+msgid "%(done)s / %(total)s approved."
+msgstr "%(done)s / %(total)s genehmigt."
 
-msgid "Record Details"
-msgstr "Datensatzdetails"
+#: templates/reviews/partials/reviews_model_dependent_fields.html:46
+#: templates/reviews/review_process_form.html:476
+msgid "Add More"
+msgstr "Mehr hinzufügen"
 
-msgid "No additional record details available."
-msgstr "Keine weiteren Datensatzdetails verfuegbar."
+#: templates/reviews/review_job_detail_body.html:14 views/review_job.py:120
+msgid "Review History"
+msgstr "Überprüfungsverlauf"
 
-msgid "Fields To Review"
-msgstr "Zu pruefende Felder"
+#: templates/reviews/review_job_edit_field_modal.html:10
+msgid "Edit & Resubmit"
+msgstr "Bearbeiten und erneut einreichen"
 
-msgid "Review field"
-msgstr "Feld pruefen"
+#: templates/reviews/review_job_edit_field_modal.html:13
+msgid "was rejected"
+msgstr "wurde abgelehnt"
 
-msgid "Edit rejected field"
-msgstr "Abgelehntes Feld bearbeiten"
+#: templates/reviews/review_job_edit_field_modal.html:19
+msgid "New value"
+msgstr "Neuer Wert"
 
-msgid "Edit"
-msgstr "Bearbeiten"
-
-msgid "Save and resubmit"
-msgstr "Speichern und erneut einreichen"
-
-msgid "Save"
-msgstr "Speichern"
-
+#: templates/reviews/review_job_edit_field_modal.html:35
+#: templates/reviews/review_job_modal.html:128
+#: templates/reviews/review_job_modal.html:132
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#: templates/reviews/review_job_edit_field_modal.html:41
+msgid "Resubmit"
+msgstr "Erneut einreichen"
+
+#: templates/reviews/review_job_field_modal.html:11
+msgid "Field Review"
+msgstr "Feldprüfung"
+
+#: templates/reviews/review_job_field_modal.html:17
+msgid "Your Decision"
+msgstr "Ihre Entscheidung"
+
+#: templates/reviews/review_job_field_modal.html:35
+msgid "Add reason for this field decision"
+msgstr "Grund für diese Feldentscheidung hinzufügen"
+
+#: templates/reviews/review_job_field_modal.html:46
+msgid "Reject"
+msgstr "Ablehnen"
+
+#: templates/reviews/review_job_field_modal.html:54
+msgid "Approve"
+msgstr "Genehmigen"
+
+#: templates/reviews/review_job_modal.html:12 views/review_job_detail.py:180
+msgid "Process"
+msgstr "Prozess"
+
+#: templates/reviews/review_job_modal.html:21
+msgid "Record Details"
+msgstr "Datensatzdetails"
+
+#: templates/reviews/review_job_modal.html:32
+msgid "No additional record details available."
+msgstr "Keine weiteren Datensatzdetails verfuegbar."
+
+#: templates/reviews/review_job_modal.html:37
+msgid "Fields To Review"
+msgstr "Zu prüfende Felder"
+
+#: templates/reviews/review_job_modal.html:93
+#: templates/reviews/review_tabs/job_details_tab.html:16
+msgid "Review field"
+msgstr "Feld prüfen"
+
+#: templates/reviews/review_job_modal.html:104
+#: templates/reviews/review_tabs/job_details_tab.html:23
+msgid "Edit rejected field"
+msgstr "Abgelehntes Feld bearbeiten"
+
+#: templates/reviews/review_job_modal.html:116
+msgid "Save and resubmit"
+msgstr "Speichern und erneut einreichen"
+
+#: templates/reviews/review_job_modal.html:120
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/reviews/review_job_modal.html:142
 msgid "No review fields captured for this job."
-msgstr "Keine Pruefungsfelder fuer diese Aufgabe erfasst."
+msgstr "Keine Prüfungsfelder für diese Aufgabe erfasst."
 
-msgid "Multi-Step Form"
-msgstr "Mehrstufiges Formular"
-
-msgid "Single-Step Form"
-msgstr "Einstufiges Formular"
-
+#: templates/reviews/review_process_form.html:103
 msgid "Choose File"
-msgstr "Datei auswaehlen"
+msgstr "Datei auswählen"
 
+#: templates/reviews/review_process_form.html:112
 msgid "No file chosen"
-msgstr "Keine Datei ausgewaehlt"
+msgstr "Keine Datei ausgewählt"
 
+#: templates/reviews/review_process_form.html:130
 msgid "Clear"
-msgstr "Loeschen"
+msgstr "Löschen"
 
+#: templates/reviews/review_process_form.html:218
 msgid "Read Only"
-msgstr "Schreibgeschuetzt"
+msgstr "Schreibgeschützt"
 
+#: templates/reviews/review_process_form.html:252
 msgid "Add"
-msgstr "Hinzufuegen"
+msgstr "Hinzufügen"
 
+#: templates/reviews/review_process_form.html:264
 msgid "Loading..."
 msgstr "Wird geladen..."
 
+#: templates/reviews/review_process_form.html:306
+#: templates/reviews/reviews_detail_view.html:199
 msgid "Conditions"
 msgstr "Bedingungen"
 
+#: templates/reviews/review_process_form.html:378
+#: templates/reviews/review_process_form.html:455
 msgid "Remove"
 msgstr "Entfernen"
 
+#: templates/reviews/review_process_form.html:503
 msgid "Save & New"
 msgstr "Speichern und neu"
 
+#: templates/reviews/review_tabs/job_details_tab.html:3
+msgid "The record for this review is no longer available."
+msgstr "Der Datensatz für diese Überprüfung ist nicht mehr verfügbar."
+
+#: templates/reviews/review_tabs/job_details_tab.html:13
+msgid "Edited"
+msgstr "Bearbeitet"
+
+#: templates/reviews/review_tabs/job_details_tab.html:39
+msgid "Previous value"
+msgstr "Vorheriger Wert"
+
+#: templates/reviews/reviews_detail_view.html:14
 msgid "Entry Criteria"
 msgstr "Eingabekriterien"
 
+#: templates/reviews/reviews_detail_view.html:31
 msgid ""
 "No entry criteria set. This review process applies to all records in the "
 "module."
-msgstr "Keine Eingabekriterien festgelegt. Dieser Pruefungsprozess gilt fuer alle Datensaetze im Modul."
+msgstr ""
+"Keine Eingabekriterien festgelegt. Dieser Prüfungsprozess gilt für alle "
+"Datensätze im Modul."
 
+#: templates/reviews/reviews_detail_view.html:57
 msgid "Actions"
 msgstr "Aktionen"
 
+#: templates/reviews/reviews_detail_view.html:61 views/core.py:199
+msgid "Execute on"
+msgstr "Ausführen bei"
+
+#: templates/reviews/reviews_detail_view.html:65
 msgid "Resubmission"
 msgstr "Erneute Einreichung"
 
+#: templates/reviews/reviews_detail_view.html:69
 msgid "Approval"
 msgstr "Genehmigung"
 
+#: templates/reviews/reviews_detail_view.html:73
 msgid "Rejection"
 msgstr "Ablehnung"
 
-msgid "Fields"
-msgstr "Felder"
-
+#: templates/reviews/reviews_detail_view.html:85
 msgid "No review rules added"
-msgstr "Keine Pruefungsregeln hinzugefuegt"
+msgstr "Keine Prüfungsregeln hinzugefügt"
 
+#: templates/reviews/reviews_detail_view.html:87
 msgid ""
 "Add a rule to assign an approver. Criteria is optional — if left empty, the "
 "rule applies to all records."
-msgstr "Fuegen Sie eine Regel hinzu, um einen Genehmiger zuzuweisen. Kriterien sind optional — wenn leer gelassen, gilt die Regel fuer alle Datensaetze."
+msgstr ""
+"Fügen Sie eine Regel hinzu, um einen Genehmiger zuzuweisen. Kriterien sind "
+"optional — wenn leer gelassen, gilt die Regel für alle Datensaetze."
 
+#: templates/reviews/reviews_detail_view.html:100
 msgid "Rule"
 msgstr "Regel"
 
+#: templates/reviews/reviews_detail_view.html:110
+#: templates/reviews/reviews_detail_view.html:111
 msgid "Edit Rule"
 msgstr "Regel bearbeiten"
 
+#: templates/reviews/reviews_detail_view.html:128
+#: templates/reviews/reviews_detail_view.html:129
 msgid "Delete Rule"
-msgstr "Regel loeschen"
+msgstr "Regel löschen"
 
+#: templates/reviews/reviews_detail_view.html:173
 msgid "Approver"
 msgstr "Genehmiger"
 
+#: utils.py:43 utils.py:523
 #, python-format
 msgid "You have a pending review request for %(record)s in %(process)s."
-msgstr "Sie haben eine ausstehende Pruefungsanfrage fuer %(record)s in %(process)s."
+msgstr ""
+"Sie haben eine ausstehende Prüfungsanfrage für %(record)s in %(process)s."
 
+#: view_extensions.py:72
+msgid ""
+"This record has been moved to a pending review request and is hidden from "
+"the list until it is approved."
+msgstr ""
+"Dieser Datensatz wurde in eine ausstehende Überprüfungsanfrage verschoben "
+"und bleibt in der Liste ausgeblendet, bis er genehmigt wird."
+
+#: views/core.py:68
+msgid "Define the review cycles and stages your records go through."
+msgstr ""
+"Definieren Sie die Überprüfungszyklen und Phasen, die Ihre Datensätze "
+"durchlaufen."
+
+#: views/core.py:137
 msgid "Add Rule"
-msgstr "Regel hinzufuegen"
+msgstr "Regel hinzufügen"
 
+#: views/core.py:160
 msgid "Edit Process"
 msgstr "Prozess bearbeiten"
 
-msgid "Delete"
-msgstr "Loeschen"
+#: views/core.py:228
+msgid "Edit"
+msgstr "Bearbeiten"
 
+#: views/core.py:240 views/review_job.py:208
+msgid "Delete"
+msgstr "Löschen"
+
+#: views/core.py:286
 msgid "Criteria"
 msgstr "Kriterien"
 
+#: views/core.py:455
 msgid "Condition"
 msgstr "Bedingung"
 
+#: views/core.py:559
 msgid "activated"
 msgstr "aktiviert"
 
+#: views/core.py:559
 msgid "deactivated"
 msgstr "deaktiviert"
 
-msgid "An active review process already exists for this model and company."
-msgstr "Fuer dieses Modell und dieses Unternehmen existiert bereits ein aktiver Pruefungsprozess."
+#: views/core.py:564
+msgid "Unable to update the review process status."
+msgstr "Der Status des Überprüfungsprozesses kann nicht aktualisiert werden."
 
-msgid "My Review Jobs"
-msgstr "Meine Pruefungsaufgaben"
-
-msgid "Review"
-msgstr "Pruefung"
-
-msgid "The module for this review record is no longer available."
-msgstr "Das Modul fuer diesen Pruefungsdatensatz ist nicht mehr verfuegbar."
-
+#: views/helper.py:424
 #, python-format
 msgid "%(owner)s resubmitted %(field)s in %(process)s for %(record)s."
-msgstr "%(owner)s hat %(field)s in %(process)s fuer %(record)s erneut eingereicht."
+msgstr ""
+"%(owner)s hat %(field)s in %(process)s für %(record)s erneut eingereicht."
 
+#: views/helper.py:492 views/helper.py:520
+msgid "Earlier decisions were reset."
+msgstr "Frühere Entscheidungen wurden zurückgesetzt."
+
+#: views/helper.py:512
+#, python-format
+msgid "Decision on the previous value (%(value)s)."
+msgstr "Entscheidung zum vorherigen Wert (%(value)s)."
+
+#: views/helper.py:576
+#, python-format
+msgid "Previous value: %(value)s."
+msgstr "Vorheriger Wert: %(value)s."
+
+#: views/review_job.py:91
+msgid "My Review Jobs"
+msgstr "Meine Prüfungsaufgaben"
+
+#: views/review_job.py:171
+msgid "Review"
+msgstr "Prüfung"
+
+#: views/review_job.py:202 views/review_job_detail.py:182
+msgid "Approvers"
+msgstr "Genehmiger"
+
+#: views/review_job.py:459
+msgid "The module for this review record is no longer available."
+msgstr "Das Modul für diesen Prüfungsdatensatz ist nicht mehr verfuegbar."
+
+#: views/review_job.py:607
 msgid "Invalid decision."
-msgstr "Ungueltige Entscheidung."
+msgstr "Ungültige Entscheidung."
 
+#: views/review_job.py:643
 #, python-format
 msgid ""
 "%(field)s was approved in %(process)s by %(approver)s. Comment: %(comment)s"
-msgstr "%(field)s wurde in %(process)s von %(approver)s genehmigt. Kommentar: %(comment)s"
+msgstr ""
+"%(field)s wurde in %(process)s von %(approver)s genehmigt. Kommentar: "
+"%(comment)s"
 
+#: views/review_job.py:658
 #, python-format
 msgid ""
 "%(field)s was rejected in %(process)s by %(approver)s. Reason: %(comment)s"
-msgstr "%(field)s wurde in %(process)s von %(approver)s abgelehnt. Grund: %(comment)s"
+msgstr ""
+"%(field)s wurde in %(process)s von %(approver)s abgelehnt. Grund: %(comment)s"
 
+#: views/review_job.py:681
 msgid ""
 "All approvers have approved all review fields. Review completed successfully."
-msgstr "Alle Genehmiger haben alle Pruefungsfelder genehmigt. Pruefung erfolgreich abgeschlossen."
+msgstr ""
+"Alle Genehmiger haben alle Prüfungsfelder genehmigt. Prüfung erfolgreich "
+"abgeschlossen."
 
+#: views/review_job.py:699
 msgid ""
 "You have approved all fields. Waiting for other approvers to complete their "
 "review."
-msgstr "Sie haben alle Felder genehmigt. Warten auf andere Genehmiger, um ihre Pruefung abzuschliessen."
+msgstr ""
+"Sie haben alle Felder genehmigt. Warten auf andere Genehmiger, um ihre "
+"Prüfung abzuschliessen."
+
+#: views/review_job_detail.py:183
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: views/review_job_detail.py:184
+msgid "Fields Reviewed"
+msgstr "Überprüfte Felder"
+
+#: views/review_job_detail.py:201 views/review_job_detail.py:334
+msgid "You do not have access to this review job."
+msgstr "Sie haben keinen Zugriff auf diesen Überprüfungsauftrag."
+
+#: views/review_job_detail.py:214
+msgid "This review job no longer exists."
+msgstr "Dieser Überprüfungsauftrag existiert nicht mehr."
+
+#: views/review_job_detail.py:258
+msgid "Details"
+msgstr "Details"
+
+#: views/review_job_detail.py:264
+msgid "Decision Timeline"
+msgstr "Entscheidungszeitleiste"
+
+#: views/review_job_detail.py:343
+msgid "This field is not part of the review."
+msgstr "Dieses Feld ist nicht Teil der Überprüfung."
+
+#: views/review_job_detail.py:365
+#, python-format
+msgid "%(field)s was resubmitted for review."
+msgstr "%(field)s wurde zur Überprüfung erneut eingereicht."
+
+#: views/review_job_detail.py:371
+msgid "Only rejected fields can be resubmitted."
+msgstr "Nur abgelehnte Felder können erneut eingereicht werden."
+
+#: views/review_job_detail.py:373
+msgid "This field could not be found."
+msgstr "Dieses Feld wurde nicht gefunden."

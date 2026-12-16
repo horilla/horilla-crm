@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,25 +16,111 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:6 apps.py:14 menu.py:18
+#: templates/meeting/meeting_integration_settings.html:9
 msgid "Meeting Integration"
 msgstr "Besprechungsintegration"
 
+#: __version__.py:9
 msgid ""
 "Zoom and Microsoft Teams meeting integration with company access control, "
 "OAuth connections, personal meeting URLs, and activity meeting links."
 msgstr ""
-"Besprechungsintegration fuer Zoom und Microsoft Teams mit "
-"Unternehmenszugangskontrolle, OAuth-Verbindungen, persoenlichen Besprechungs-"
-"URLs und Aktivitaets-Besprechungslinks."
+"Besprechungsintegration für Zoom und Microsoft Teams mit "
+"Unternehmenszugangskontrolle, OAuth-Verbindungen, persönlichen Besprechungs-"
+"URLs und Aktivitäts-Besprechungslinks."
 
+#: __version__.py:15
+msgid ""
+"The Microsoft tenant ID in the user settings no longer defaults to common, "
+"and the browser no longer restores the integration switches to an old state."
+msgstr ""
+"Die Microsoft-Tenant-ID in den Benutzereinstellungen hat nicht mehr "
+"standardmäßig den Wert „common“, und der Browser stellt die "
+"Integrationsschalter nicht mehr auf einen alten Zustand zurück."
+
+#: __version__.py:21
+msgid "Enabled and disabled states use the shared status badge."
+msgstr ""
+"Aktivierte und deaktivierte Zustände verwenden das gemeinsame Status-Badge."
+
+#: __version__.py:25
+msgid ""
+"Meeting integration settings ask for an active company and send the access "
+"modals back."
+msgstr ""
+"Die Meeting-Integrationseinstellungen verlangen ein aktives Unternehmen und "
+"senden die Zugriffsdialoge zurück."
+
+#: __version__.py:30
+msgid ""
+"Offer Google Meet only when the user is allowed by the Google Calendar "
+"access setting."
+msgstr ""
+"Google Meet nur anbieten, wenn der Benutzer durch die Zugriffseinstellung "
+"von Google Calendar zugelassen ist."
+
+#: __version__.py:35
+msgid ""
+"Use the shared feature-disabled empty state when meeting integration is off "
+"in user settings."
+msgstr ""
+"Den gemeinsamen Leerzustand „Funktion deaktiviert“ verwenden, wenn die "
+"Meeting-Integration in den Benutzereinstellungen ausgeschaltet ist."
+
+#: __version__.py:40
+msgid ""
+"Check that meeting integration is enabled before every admin and user action."
+msgstr ""
+"Vor jeder Administrator- und Benutzeraktion prüfen, ob die Meeting-"
+"Integration aktiviert ist."
+
+#: __version__.py:45
+msgid ""
+"Show the allowed users and roles modals as pills with the standard search "
+"bar."
+msgstr ""
+"Die Dialoge der zugelassenen Benutzer und Rollen als Pills mit der Standard-"
+"Suchleiste anzeigen."
+
+#: __version__.py:50
+msgid "Prevent crash on invalid Zoom/Teams OAuth callback state."
+msgstr "Absturz bei ungültigem OAuth-Callback-State von Zoom/Teams verhindern."
+
+#: __version__.py:54
+msgid "Fix Teams guest email display and surface real Microsoft Graph errors."
+msgstr ""
+"Anzeige der Teams-Gast-E-Mail korrigieren und echte Microsoft-Graph-Fehler "
+"sichtbar machen."
+
+#: __version__.py:58
+msgid "Cache meeting integration settings per company."
+msgstr "Meeting-Integrationseinstellungen pro Unternehmen zwischenspeichern."
+
+#: __version__.py:62
+msgid ""
+"Derive list column labels from model verbose_name instead of hardcoded "
+"translations."
+msgstr ""
+"Bezeichnungen der Listenspalten aus dem verbose_name des Modells ableiten, "
+"statt fest codierter Übersetzungen."
+
+#: __version__.py:66
 msgid ""
 "Add connect/read timeouts on outbound Zoom and Microsoft Graph (Teams) OAuth "
 "and API calls so a blocked network path cannot hang a worker indefinitely."
 msgstr ""
+"Verbindungs- und Lese-Timeouts für ausgehende OAuth- und API-Aufrufe an Zoom "
+"und Microsoft Graph (Teams) hinzugefügt, damit ein blockierter Netzwerkpfad "
+"einen Worker nicht unbegrenzt aufhält."
 
+#: __version__.py:71
 msgid "Restricted allowed-users and allowed-roles list views to HTMX requests."
 msgstr ""
+"Die Listenansichten für zugelassene Benutzer und zugelassene Rollen sind auf "
+"HTMX-Anfragen beschränkt."
 
+#: __version__.py:75
 msgid ""
 "Google Meet option now hides when Google Calendar integration is disabled. "
 "Resolve meeting integration settings from the user's company via all_objects "
@@ -42,7 +128,14 @@ msgid ""
 "link generation. Handle missing active company gracefully in integration "
 "settings views."
 msgstr ""
+"Die Option Google Meet wird jetzt ausgeblendet, wenn die Google-Calendar-"
+"Integration deaktiviert ist. Meeting-Integrationseinstellungen werden über "
+"all_objects aus dem Unternehmen des Benutzers ermittelt, und ungefilterte "
+"GoogleCalendarConfig-Abfragen werden in den Anbietereinstellungen und bei "
+"der Link-Erzeugung verwendet. Ein fehlendes aktives Unternehmen wird in den "
+"Ansichten der Integrationseinstellungen sauber behandelt."
 
+#: __version__.py:82
 msgid ""
 "Fixed MultipleObjectsReturned on the Zoom and Teams OAuth callbacks. "
 "Improved the access-control UI: constrained the section to the viewport, "
@@ -51,171 +144,164 @@ msgid ""
 "integration-settings view docstrings for pylint."
 msgstr ""
 "MultipleObjectsReturned in den Zoom- und Teams-OAuth-Callbacks behoben. "
-"Zugangskontroll-UI verbessert und Indikatoren fuer erlaubte Benutzer und "
-"Rollen hinzugefuegt. Docstrings fuer pylint-Konformitaet hinzugefuegt."
+"Zugangskontroll-UI verbessert und Indikatoren für erlaubte Benutzer und "
+"Rollen hinzugefuegt. Docstrings für pylint-Konformität hinzugefuegt."
 
+#: __version__.py:89
 msgid ""
 "Initial release: company-level meeting integration settings, Zoom and Teams "
 "OAuth, per-user provider settings, MeetingLink CRUD, admin integration "
 "screens under Settings → Integrations, My Settings entries, and generate-"
 "link support for activities."
 msgstr ""
-"Erstveroeffentlichung: Besprechungsintegrationseinstellungen auf "
-"Unternehmensebene, OAuth fuer Zoom und Teams, anbieterspezifische "
+"Erstveröffentlichung: Besprechungsintegrationseinstellungen auf "
+"Unternehmensebene, OAuth für Zoom und Teams, anbieterspezifische "
 "Einstellungen pro Benutzer, MeetingLink-CRUD, Admin-Integrationsbildschirme "
-"und Link-Generierungsunterstuetzung fuer Aktivitaeten."
+"und Link-Generierungsunterstützung für Aktivitaeten."
 
+#: forms.py:73
 msgid "Roles"
 msgstr "Rollen"
 
-msgid "Select roles"
-msgstr "Rollen auswaehlen"
+#: forms.py:81 views.py:290
+msgid "Select Roles"
+msgstr "Rollen auswählen"
 
+#: forms.py:99
 msgid "Users"
 msgstr "Benutzer"
 
-msgid "Select users"
-msgstr "Benutzer auswaehlen"
+#: forms.py:110 views.py:367
+msgid "Select Users"
+msgstr "Benutzer auswählen"
 
+#: menu.py:33
 msgid "Meeting"
 msgstr "Besprechung"
 
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "Google Meet"
-msgstr "Google Meet"
-
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
-
-msgid "All Users"
-msgstr "Alle Benutzer"
-
-msgid "Specific Roles"
-msgstr "Bestimmte Rollen"
-
-msgid "Specific Users"
-msgstr "Bestimmte Benutzer"
-
+#: models.py:35 templates/meeting/meeting_user_settings.html:250
 msgid "Enabled"
 msgstr "Aktiviert"
 
+#: models.py:41
 msgid "Access Type"
 msgstr "Zugriffstyp"
 
+#: models.py:42
 msgid "Who can generate meeting links."
 msgstr "Wer Besprechungslinks generieren kann."
 
+#: models.py:47
 msgid "Allowed Roles"
 msgstr "Erlaubte Rollen"
 
+#: models.py:53
 msgid "Allowed Users"
 msgstr "Erlaubte Benutzer"
 
+#: models.py:60
 msgid "Meeting Integration Setting"
 msgstr "Besprechungsintegrationseinstellung"
 
+#: models.py:61
 msgid "Meeting Integration Settings"
 msgstr "Besprechungsintegrationseinstellungen"
 
+#: models.py:198 models.py:231 models.py:273
 msgid "User"
 msgstr "Benutzer"
 
+#: models.py:203
 msgid "Provider"
 msgstr "Anbieter"
 
+#: models.py:208
 msgid "Personal Meeting URL"
-msgstr "Persoenliche Besprechungs-URL"
+msgstr "Persönliche Besprechungs-URL"
 
+#: models.py:209
 msgid "Your static personal meeting room link, if available."
-msgstr "Ihr statischer persoenlicher Besprechungsraum-Link, falls verfuegbar."
+msgstr "Ihr statischer persönlicher Besprechungsraum-Link, falls verfuegbar."
 
+#: models.py:216
 msgid "User Meeting Config"
 msgstr "Benutzerbesprechungskonfiguration"
 
+#: models.py:217
 msgid "User Meeting Configs"
 msgstr "Benutzerbesprechungskonfigurationen"
 
+#: models.py:234 templates/meeting/meeting_user_settings.html:104
+#: templates/meeting/meeting_user_settings.html:205
+#: templates/meeting/meeting_user_settings.html:405
+#: templates/meeting/meeting_user_settings.html:545
 msgid "Client ID"
 msgstr "Client-ID"
 
+#: models.py:237 models.py:279 templates/meeting/meeting_user_settings.html:116
+#: templates/meeting/meeting_user_settings.html:219
+#: templates/meeting/meeting_user_settings.html:417
+#: templates/meeting/meeting_user_settings.html:559
 msgid "Client Secret"
 msgstr "Client-Geheimnis"
 
+#: models.py:239 models.py:287
 msgid "OAuth Token"
 msgstr "OAuth-Token"
 
+#: models.py:241 models.py:289
 msgid "OAuth State"
 msgstr "OAuth-Status"
 
+#: models.py:244 models.py:292
 msgid "Connected Account Email"
 msgstr "E-Mail des verbundenen Kontos"
 
+#: models.py:250
 msgid "Zoom OAuth Config"
 msgstr "Zoom OAuth-Konfiguration"
 
+#: models.py:251
 msgid "Zoom OAuth Configs"
 msgstr "Zoom OAuth-Konfigurationen"
 
+#: models.py:276
 msgid "Client ID (Application ID)"
 msgstr "Client-ID (Anwendungs-ID)"
 
+#: models.py:284 templates/meeting/meeting_user_settings.html:430
+#: templates/meeting/meeting_user_settings.html:570
 msgid "Tenant ID"
 msgstr "Mandanten-ID"
 
+#: models.py:285
 msgid "Your Azure AD tenant ID, or 'common' for multi-tenant apps."
-msgstr "Ihre Azure AD-Mandanten-ID oder 'common' fuer Multi-Mandanten-Apps."
+msgstr "Ihre Azure AD-Mandanten-ID oder 'common' für Multi-Mandanten-Apps."
 
+#: models.py:298
 msgid "Microsoft Teams OAuth Config"
 msgstr "Microsoft Teams OAuth-Konfiguration"
 
+#: models.py:299
 msgid "Microsoft Teams OAuth Configs"
 msgstr "Microsoft Teams OAuth-Konfigurationen"
 
-msgid "Roles with access"
-msgstr "Rollen mit Zugriff"
+#: templates/meeting/allowed_access_modal.html:15
+msgid "Search"
+msgstr "Suchen"
 
-msgid "Close"
-msgstr "Schliessen"
-
-msgid "Users with access"
-msgstr "Benutzer mit Zugriff"
-
-msgid "Select Roles"
-msgstr "Rollen auswaehlen"
-
-msgid "Select Users"
-msgstr "Benutzer auswaehlen"
-
-msgid "Search..."
-msgstr "Suchen..."
-
-msgid "Select all"
-msgstr "Alle auswaehlen"
-
-msgid "Clear all"
-msgstr "Alle loeschen"
-
-msgid "No roles found."
-msgstr "Keine Rollen gefunden."
-
-msgid "No users found."
-msgstr "Keine Benutzer gefunden."
-
-msgid "Cancel"
-msgstr "Abbrechen"
-
-msgid "Save"
-msgstr "Speichern"
-
+#: templates/meeting/meeting_integration_settings.html:11
 msgid ""
 "Connect and manage the meeting providers available to your organization."
 msgstr ""
+"Verbinden und verwalten Sie die für Ihre Organisation verfügbaren Meeting-"
+"Anbieter."
 
+#: templates/meeting/meeting_integration_settings.html:17
 msgid "Meeting Links"
 msgstr "Besprechungslinks"
 
+#: templates/meeting/meeting_integration_settings.html:21
 msgid ""
 "Enable meeting integration to allow users to generate and share meeting "
 "links using Zoom, Google Meet, Microsoft Teams, and more."
@@ -224,181 +310,251 @@ msgstr ""
 "mit Zoom, Google Meet, Microsoft Teams und mehr generieren und teilen "
 "koennen."
 
+#: templates/meeting/meeting_integration_settings.html:25
 msgid "Enable Meeting Integration"
 msgstr "Besprechungsintegration aktivieren"
 
+#: templates/meeting/meeting_integration_settings.html:37
 msgid "Disable Meeting Integration?"
 msgstr "Besprechungsintegration deaktivieren?"
 
+#: templates/meeting/meeting_integration_settings.html:37
 msgid "Users will no longer be able to create meeting links."
 msgstr "Benutzer werden keine Besprechungslinks mehr erstellen koennen."
 
+#: templates/meeting/meeting_integration_settings.html:39
 msgid "Enable Meeting Integration?"
 msgstr "Besprechungsintegration aktivieren?"
 
-msgid "Enabled — users can now create meeting links"
-msgstr "Aktiviert — Benutzer koennen jetzt Besprechungslinks erstellen"
+#: templates/meeting/meeting_integration_settings.html:76
+msgid "Enabled  — users can now create meeting links"
+msgstr "Aktiviert – Benutzer können jetzt Meeting-Links erstellen"
 
+#: templates/meeting/meeting_integration_settings.html:78
 msgid "Disabled — users cannot create meeting links"
-msgstr "Deaktiviert — Benutzer koennen keine Besprechungslinks erstellen"
+msgstr "Deaktiviert — Benutzer können keine Besprechungslinks erstellen"
 
+#: templates/meeting/meeting_integration_settings.html:88
 msgid "Access Control"
 msgstr "Zugangskontrolle"
 
+#: templates/meeting/meeting_integration_settings.html:91
 msgid "Choose who can generate meeting links."
-msgstr "Waehlen Sie, wer Besprechungslinks generieren kann."
+msgstr "Wählen Sie, wer Besprechungslinks generieren kann."
 
+#: templates/meeting/meeting_integration_settings.html:115
 msgid "Set access to All Users?"
-msgstr "Zugriff fuer alle Benutzer festlegen?"
+msgstr "Zugriff für alle Benutzer festlegen?"
 
+#: templates/meeting/meeting_integration_settings.html:115
 msgid "Every user in the company will be able to create meeting links."
 msgstr ""
 "Jeder Benutzer im Unternehmen wird Besprechungslinks erstellen koennen."
 
+#: templates/meeting/meeting_integration_settings.html:126
+msgid "All Users"
+msgstr "Alle Benutzer"
+
+#: templates/meeting/meeting_integration_settings.html:128
 msgid "Every user in the company can use meeting links."
 msgstr "Jeder Benutzer im Unternehmen kann Besprechungslinks verwenden."
 
+#: templates/meeting/meeting_integration_settings.html:135
+#: templates/meeting/meeting_integration_settings.html:226
+#: templates/meeting/meeting_integration_settings.html:317
 msgid "Active"
 msgstr "Aktiv"
 
-msgid "Click to activate"
-msgstr "Klicken zum Aktivieren"
+#: templates/meeting/meeting_integration_settings.html:137
+msgid "Click To Activate"
+msgstr "Zum Aktivieren klicken"
 
+#: templates/meeting/meeting_integration_settings.html:163
 msgid "Select Specific Roles?"
-msgstr "Bestimmte Rollen auswaehlen?"
+msgstr "Bestimmte Rollen auswählen?"
 
+#: templates/meeting/meeting_integration_settings.html:163
 msgid "Only users with selected roles will be able to create meeting links."
 msgstr ""
-"Nur Benutzer mit ausgewaehlten Rollen werden Besprechungslinks erstellen "
+"Nur Benutzer mit ausgewählten Rollen werden Besprechungslinks erstellen "
 "koennen."
 
+#: templates/meeting/meeting_integration_settings.html:179
+msgid "Specific Roles"
+msgstr "Bestimmte Rollen"
+
+#: templates/meeting/meeting_integration_settings.html:181
 msgid "Only users with selected roles can use meeting links."
 msgstr ""
-"Nur Benutzer mit ausgewaehlten Rollen koennen Besprechungslinks verwenden."
+"Nur Benutzer mit ausgewählten Rollen können Besprechungslinks verwenden."
 
-msgid "· Click to add or remove roles."
-msgstr "· Klicken zum Hinzufuegen oder Entfernen von Rollen."
+#: templates/meeting/meeting_integration_settings.html:185
+msgid "· Click To Add Or Remove Roles"
+msgstr "· Klicken, um Rollen hinzuzufügen oder zu entfernen"
 
-msgid "role(s)"
+#: templates/meeting/meeting_integration_settings.html:220
+msgid "Role(s)"
 msgstr "Rolle(n)"
 
-msgid "Click to select"
-msgstr "Klicken zum Auswaehlen"
+#: templates/meeting/meeting_integration_settings.html:228
+#: templates/meeting/meeting_integration_settings.html:319
+msgid "Click To Select"
+msgstr "Zum Auswählen klicken"
 
+#: templates/meeting/meeting_integration_settings.html:255
 msgid "Select Specific Users?"
-msgstr "Bestimmte Benutzer auswaehlen?"
+msgstr "Bestimmte Benutzer auswählen?"
 
+#: templates/meeting/meeting_integration_settings.html:255
 msgid "Only selected users will be able to create meeting links."
-msgstr "Nur ausgewaehlte Benutzer werden Besprechungslinks erstellen koennen."
+msgstr "Nur ausgewählte Benutzer werden Besprechungslinks erstellen koennen."
 
+#: templates/meeting/meeting_integration_settings.html:270
+msgid "Specific Users"
+msgstr "Bestimmte Benutzer"
+
+#: templates/meeting/meeting_integration_settings.html:272
 msgid "Only selected individual users can use meeting links."
 msgstr ""
-"Nur ausgewaehlte individuelle Benutzer koennen Besprechungslinks verwenden."
+"Nur ausgewählte individuelle Benutzer können Besprechungslinks verwenden."
 
-msgid "· Click to add or remove users."
-msgstr "· Klicken zum Hinzufuegen oder Entfernen von Benutzern."
+#: templates/meeting/meeting_integration_settings.html:276
+msgid "· Click To Add Or Remove Users"
+msgstr "· Klicken, um Benutzer hinzuzufügen oder zu entfernen"
 
-msgid "user(s)"
+#: templates/meeting/meeting_integration_settings.html:311
+msgid "User(s)"
 msgstr "Benutzer"
 
-msgid "Name"
-msgstr "Name"
-
-msgid "No entries found."
-msgstr "Keine Eintraege gefunden."
-
+#: templates/meeting/meeting_user_settings.html:6
 msgid "Meeting Accounts"
 msgstr "Besprechungskonten"
 
+#: templates/meeting/meeting_user_settings.html:7
 msgid "Manage the meeting accounts connected to your profile."
-msgstr ""
+msgstr "Verwalten Sie die mit Ihrem Profil verbundenen Meeting-Konten."
 
+#: templates/meeting/meeting_user_settings.html:11
 msgid ""
 "Meeting integration is not currently enabled for your account. Please "
 "contact your administrator."
 msgstr ""
-"Die Besprechungsintegration ist fuer Ihr Konto derzeit nicht aktiviert. "
-"Bitte kontaktieren Sie Ihren Administrator."
+"Die Besprechungsintegration ist für Ihr Konto derzeit nicht aktiviert. Bitte "
+"kontaktieren Sie Ihren Administrator."
 
+#: templates/meeting/meeting_user_settings.html:25
+#: templates/meeting/meeting_user_settings.html:325
 msgid "Connected"
 msgstr "Verbunden"
 
+#: templates/meeting/meeting_user_settings.html:34
+#: templates/meeting/meeting_user_settings.html:259
+#: templates/meeting/meeting_user_settings.html:334
 msgid "Connected Account"
 msgstr "Verbundenes Konto"
 
+#: templates/meeting/meeting_user_settings.html:49
+#: templates/meeting/meeting_user_settings.html:349
 msgid "Reconnect"
 msgstr "Erneut verbinden"
 
+#: templates/meeting/meeting_user_settings.html:59
+#: templates/meeting/meeting_user_settings.html:359
 msgid "Disconnect"
 msgstr "Trennen"
 
+#: templates/meeting/meeting_user_settings.html:65
 msgid "Credentials saved. Click Connect to authorize with Zoom."
 msgstr ""
 "Anmeldedaten gespeichert. Klicken Sie auf Verbinden, um mit Zoom zu "
 "autorisieren."
 
+#: templates/meeting/meeting_user_settings.html:68
 msgid "Connect Zoom"
 msgstr "Zoom verbinden"
 
+#: templates/meeting/meeting_user_settings.html:88
+#: templates/meeting/meeting_user_settings.html:388
 msgid "Edit Credentials"
 msgstr "Anmeldedaten bearbeiten"
 
+#: templates/meeting/meeting_user_settings.html:126
+#: templates/meeting/meeting_user_settings.html:231
+#: templates/meeting/meeting_user_settings.html:441
+#: templates/meeting/meeting_user_settings.html:583
 msgid "Save Credentials"
 msgstr "Anmeldedaten speichern"
 
+#: templates/meeting/meeting_user_settings.html:151
 msgid "How to set up Zoom OAuth"
 msgstr "So richten Sie Zoom OAuth ein"
 
+#: templates/meeting/meeting_user_settings.html:158
 msgid "Go to Zoom Marketplace"
 msgstr "Zum Zoom Marketplace wechseln"
 
+#: templates/meeting/meeting_user_settings.html:158
+#: templates/meeting/meeting_user_settings.html:489
 msgid "Visit"
 msgstr "Besuchen"
 
+#: templates/meeting/meeting_user_settings.html:164
 msgid "and sign in."
 msgstr "und anmelden."
 
+#: templates/meeting/meeting_user_settings.html:167
 msgid "Create an OAuth app"
 msgstr "Eine OAuth-App erstellen"
 
-msgid "Click \"Build App\" → choose \"OAuth\" → select \"User-managed\"."
-msgstr ""
-"Klicken Sie auf «Build App» → waehlen Sie «OAuth» → waehlen Sie «User-"
-"managed»."
+#: templates/meeting/meeting_user_settings.html:169
+msgid "Click \\"
+msgstr "Klicken Sie auf \\"
 
+#: templates/meeting/meeting_user_settings.html:172
+#: templates/meeting/meeting_user_settings.html:504
 msgid "Add redirect URI"
-msgstr "Weiterleitungs-URI hinzufuegen"
+msgstr "Weiterleitungs-URI hinzufügen"
 
+#: templates/meeting/meeting_user_settings.html:173
 msgid "Under OAuth settings, add this exact redirect URI:"
 msgstr ""
-"Fuegen Sie unter OAuth-Einstellungen diesen genauen Weiterleitungs-URI hinzu:"
+"Fügen Sie unter OAuth-Einstellungen diesen genauen Weiterleitungs-URI hinzu:"
 
+#: templates/meeting/meeting_user_settings.html:181
+#: templates/meeting/meeting_user_settings.html:526
 msgid "Copy credentials"
 msgstr "Anmeldedaten kopieren"
 
+#: templates/meeting/meeting_user_settings.html:182
 msgid ""
 "Copy the Client ID and Client Secret from the app's Basic Information page."
 msgstr ""
 "Kopieren Sie die Client-ID und das Client-Geheimnis von der "
 "Basisinformationsseite der App."
 
+#: templates/meeting/meeting_user_settings.html:185
 msgid "Enter below and save"
 msgstr "Unten eingeben und speichern"
 
+#: templates/meeting/meeting_user_settings.html:187
 msgid "Paste your credentials below and click Save, then Connect."
 msgstr ""
-"Fuegen Sie Ihre Anmeldedaten unten ein und klicken Sie auf Speichern, dann "
+"Fügen Sie Ihre Anmeldedaten unten ein und klicken Sie auf Speichern, dann "
 "Verbinden."
 
+#: templates/meeting/meeting_user_settings.html:211
 msgid "your_client_id"
 msgstr "your_client_id"
 
+#: templates/meeting/meeting_user_settings.html:224
 msgid "your_client_secret"
 msgstr "your_client_secret"
 
+#: templates/meeting/meeting_user_settings.html:282
 msgid "Disable"
 msgstr "Deaktivieren"
 
+#: templates/meeting/meeting_user_settings.html:288
 msgid ""
 "Google Calendar is connected. Enable Google Meet to auto-generate meeting "
 "links."
@@ -406,163 +562,249 @@ msgstr ""
 "Google Calendar ist verbunden. Aktivieren Sie Google Meet zur automatischen "
 "Generierung von Besprechungslinks."
 
+#: templates/meeting/meeting_user_settings.html:299
 msgid "Enable Google Meet"
 msgstr "Google Meet aktivieren"
 
+#: templates/meeting/meeting_user_settings.html:305
 msgid "Google Meet requires Google Calendar to be connected first."
 msgstr "Google Meet erfordert, dass Google Calendar zuerst verbunden wird."
 
+#: templates/meeting/meeting_user_settings.html:307
 msgid "Connect Google Calendar"
 msgstr "Google Calendar verbinden"
 
+#: templates/meeting/meeting_user_settings.html:365
 msgid "Credentials saved. Click Connect to authorize with Microsoft."
 msgstr ""
 "Anmeldedaten gespeichert. Klicken Sie auf Verbinden, um mit Microsoft zu "
 "autorisieren."
 
+#: templates/meeting/meeting_user_settings.html:368
 msgid "Connect Teams"
 msgstr "Teams verbinden"
 
+#: templates/meeting/meeting_user_settings.html:466
 msgid "How to set up Microsoft Teams OAuth"
 msgstr "So richten Sie Microsoft Teams OAuth ein"
 
+#: templates/meeting/meeting_user_settings.html:482
 msgid ""
 "Important: Microsoft Teams meeting creation requires a Microsoft 365 work or "
-"school account with a Teams license. Personal Microsoft accounts "
-"(@outlook.com, @hotmail.com, @live.com) are not supported by the Microsoft "
-"Graph API."
+"school account with a Teams license. Personal Microsoft accounts (@outlook."
+"com, @hotmail.com, @live.com) are not supported by the Microsoft Graph API."
 msgstr ""
 "Wichtig: Die Erstellung von Microsoft Teams-Besprechungen erfordert ein "
-"Microsoft 365-Geschafts- oder Schulkonto mit einer Teams-Lizenz. "
-"Persoenliche Microsoft-Konten (@outlook.com, @hotmail.com, @live.com) werden "
-"von der Microsoft Graph API nicht unterstuetzt."
+"Microsoft 365-Geschafts- oder Schulkonto mit einer Teams-Lizenz. Persönliche "
+"Microsoft-Konten (@outlook.com, @hotmail.com, @live.com) werden von der "
+"Microsoft Graph API nicht unterstuetzt."
 
+#: templates/meeting/meeting_user_settings.html:487
 msgid "Go to Azure Portal"
 msgstr "Zum Azure-Portal wechseln"
 
+#: templates/meeting/meeting_user_settings.html:495
 msgid "and sign in with your work or school account."
 msgstr "und mit Ihrem Geschafts- oder Schulkonto anmelden."
 
+#: templates/meeting/meeting_user_settings.html:500
 msgid "Register an application"
 msgstr "Eine Anwendung registrieren"
 
-msgid ""
-"Search \"App registrations\" → New registration. Set a name and choose "
-"\"Accounts in any organizational directory only (Single tenant)\"."
-msgstr ""
-"Suchen Sie nach «App-Registrierungen» → Neue Registrierung. Legen Sie einen "
-"Namen fest und waehlen Sie «Konten in einem beliebigen "
-"Organisationsverzeichnis nur (Einzelner Mandant)»."
+#: templates/meeting/meeting_user_settings.html:501
+msgid "Search \\"
+msgstr "Suchen Sie nach \\"
 
+#: templates/meeting/meeting_user_settings.html:505
 msgid "Under Authentication → Add a platform → Web. Enter this exact URI:"
 msgstr ""
-"Unter Authentifizierung → Plattform hinzufuegen → Web. Geben Sie diesen "
+"Unter Authentifizierung → Plattform hinzufügen → Web. Geben Sie diesen "
 "genauen URI ein:"
 
+#: templates/meeting/meeting_user_settings.html:515
 msgid "Create a client secret"
 msgstr "Ein Client-Geheimnis erstellen"
 
+#: templates/meeting/meeting_user_settings.html:516
 msgid "Go to Certificates & secrets → New client secret. Copy the"
 msgstr ""
 "Gehen Sie zu Zertifikate und Geheimnisse → Neues Client-Geheimnis. Kopieren "
 "Sie den"
 
+#: templates/meeting/meeting_user_settings.html:517
 msgid "Value"
 msgstr "Wert"
 
+#: templates/meeting/meeting_user_settings.html:518
 msgid "(not the Secret ID) immediately — it is only shown once."
 msgstr "(nicht die Geheimnis-ID) sofort — er wird nur einmal angezeigt."
 
+#: templates/meeting/meeting_user_settings.html:521
 msgid "Add API permissions"
-msgstr "API-Berechtigungen hinzufuegen"
+msgstr "API-Berechtigungen hinzufügen"
 
+#: templates/meeting/meeting_user_settings.html:523
 msgid ""
-"API permissions → Add → Microsoft Graph → Delegated → add "
-"OnlineMeetings.ReadWrite and User.Read. Then click \"Grant admin consent\"."
+"API permissions → Add → Microsoft Graph → Delegated → add OnlineMeetings."
+"ReadWrite and User.Read. Then click \\"
 msgstr ""
-"API-Berechtigungen → Hinzufuegen → Microsoft Graph → Delegiert → "
-"OnlineMeetings.ReadWrite und User.Read hinzufuegen. Dann auf "
-"«Administratorzustimmung erteilen» klicken."
+"API-Berechtigungen → Hinzufügen → Microsoft Graph → Delegiert → "
+"OnlineMeetings.ReadWrite und User.Read hinzufügen. Klicken Sie dann auf \\"
 
+#: templates/meeting/meeting_user_settings.html:527
 msgid "From Overview, copy Application (client) ID and Directory (tenant) ID."
 msgstr ""
-"Kopieren Sie aus der Uebersicht die Anwendungs-(Client-)ID und die "
+"Kopieren Sie aus der Übersicht die Anwendungs-(Client-)ID und die "
 "Verzeichnis-(Mandanten-)ID."
 
+#: templates/meeting/meeting_user_settings.html:551
 msgid "Application (client) ID"
 msgstr "Anwendungs-(Client-)ID"
 
+#: templates/meeting/meeting_user_settings.html:564
 msgid "Secret Value"
 msgstr "Geheimniswert"
 
+#: templates/meeting/meeting_user_settings.html:576
 msgid "Directory (tenant) ID"
 msgstr "Verzeichnis-(Mandanten-)ID"
 
+#: views.py:120
+msgid "Meeting integration is disabled. Enable it to continue."
+msgstr ""
+"Die Meeting-Integration ist deaktiviert. Aktivieren Sie sie, um fortzufahren."
+
+#: views.py:129
 msgid "No active company found.Cannot save settings."
 msgstr ""
-"Kein aktives Unternehmen gefunden. Einstellungen koennen nicht gespeichert "
+"Kein aktives Unternehmen gefunden. Einstellungen können nicht gespeichert "
 "werden."
 
+#: views.py:139
+msgid "Meeting integration is already enabled."
+msgstr "Die Meeting-Integration ist bereits aktiviert."
+
+#: views.py:143
+msgid "Meeting integration is already disabled."
+msgstr "Die Meeting-Integration ist bereits deaktiviert."
+
+#: views.py:150
 msgid "Meeting integration enabled."
 msgstr "Besprechungsintegration aktiviert."
 
+#: views.py:156
 msgid "Meeting integration disabled and all credentials cleared."
 msgstr "Besprechungsintegration deaktiviert und alle Anmeldedaten geloescht."
 
+#: views.py:164 views.py:199 views.py:312 views.py:337 views.py:389
+#: views.py:412
+msgid "Meeting integration is disabled. Enable it to change access."
+msgstr ""
+"Die Meeting-Integration ist deaktiviert. Aktivieren Sie sie, um den Zugriff "
+"zu ändern."
+
+#: views.py:172
 msgid "Access set to All Users."
-msgstr "Zugriff fuer alle Benutzer festgelegt."
+msgstr "Zugriff für alle Benutzer festgelegt."
 
-msgid "Full Name"
-msgstr "Vollstaendiger Name"
+#: views.py:223
+msgid "No Matching Results"
+msgstr "Keine passenden Ergebnisse"
 
-msgid "Role"
-msgstr "Rolle"
+#: views.py:223
+msgid "Nothing Selected Yet"
+msgstr "Noch nichts ausgewählt"
 
-msgid "Email"
-msgstr "E-Mail"
+#: views.py:238
+msgid "Users With Access"
+msgstr "Benutzer mit Zugriff"
 
-msgid "Role Name"
-msgstr "Rollenname"
+#: views.py:263
+msgid "Roles With Access"
+msgstr "Rollen mit Zugriff"
 
+#: views.py:357
 msgid "Allowed roles updated."
 msgstr "Erlaubte Rollen aktualisiert."
 
+#: views.py:429
 msgid "Allowed users updated."
 msgstr "Erlaubte Benutzer aktualisiert."
 
+#: views.py:446
+msgid "Zoom"
+msgstr "Zoom"
+
+#: views.py:470
+msgid "Google Meet"
+msgstr "Google Meet"
+
+#: views.py:485
+msgid "Microsoft Teams"
+msgstr "Microsoft Teams"
+
+#: views.py:527
+msgid "Meeting integration is disabled or you do not have access to it."
+msgstr ""
+"Die Meeting-Integration ist deaktiviert, oder Sie haben keinen Zugriff "
+"darauf."
+
+#: views.py:544
 msgid "Zoom credentials saved. Click Connect to authorize."
 msgstr ""
 "Zoom-Anmeldedaten gespeichert. Klicken Sie auf Verbinden zur Autorisierung."
 
+#: views.py:553
 msgid "Zoom account disconnected."
 msgstr "Zoom-Konto getrennt."
 
+#: views.py:563
 msgid "Connect Google Calendar first to enable Google Meet."
 msgstr "Verbinden Sie zuerst Google Calendar, um Google Meet zu aktivieren."
 
+#: views.py:573
 msgid "Google Meet enabled for meeting link generation."
-msgstr "Google Meet fuer die Generierung von Besprechungslinks aktiviert."
+msgstr "Google Meet für die Generierung von Besprechungslinks aktiviert."
 
+#: views.py:576
+msgid "Google Meet is already enabled."
+msgstr "Google Meet ist bereits aktiviert."
+
+#: views.py:584
 msgid "Google Meet disabled."
 msgstr "Google Meet deaktiviert."
 
+#: views.py:586
+msgid "Google Meet is already disabled."
+msgstr "Google Meet ist bereits deaktiviert."
+
+#: views.py:603
 msgid "Teams credentials saved. Click Connect to authorize."
 msgstr ""
 "Teams-Anmeldedaten gespeichert. Klicken Sie auf Verbinden zur Autorisierung."
 
+#: views.py:612
 msgid "Teams account disconnected."
 msgstr "Teams-Konto getrennt."
 
+#: views.py:637
+msgid "Meeting integration is disabled or not accessible."
+msgstr "Die Meeting-Integration ist deaktiviert oder nicht zugänglich."
+
+#: views.py:780
 msgid "Please save your Zoom Client ID and Secret first."
 msgstr "Bitte speichern Sie zuerst Ihre Zoom Client-ID und Ihr Geheimnis."
 
+#: views.py:799
 msgid "Zoom account connected successfully."
 msgstr "Zoom-Konto erfolgreich verbunden."
 
+#: views.py:822
 msgid "Please save your Teams Client ID, Secret and Tenant ID first."
 msgstr ""
 "Bitte speichern Sie zuerst Ihre Teams Client-ID, Ihr Geheimnis und die "
 "Mandanten-ID."
 
+#: views.py:841
 msgid "Teams account connected successfully."
 msgstr "Teams-Konto erfolgreich verbunden."

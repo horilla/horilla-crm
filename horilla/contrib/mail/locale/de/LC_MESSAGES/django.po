@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,22 +16,177 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:10
 msgid ""
 "Module for managing incoming and outgoing emails through mail servers and "
 "Outlook."
 msgstr ""
-"Modul zur Verwaltung eingehender und ausgehender E-Mails ueber Mailserver "
-"und Outlook."
+"Modul zur Verwaltung eingehender und ausgehender E-Mails über Mailserver und "
+"Outlook."
 
+#: __version__.py:15
+msgid ""
+"Mails to wrong addresses are marked Bounced, incoming subjects are decoded, "
+"and bounce notices stay out of the Inbox. The Outbox, test mail and mail "
+"template forms are fixed, and a duplicate template title shows on the form. "
+"Users with only the change permission can edit mail and notification "
+"templates. A user who can change a record can send, schedule and use "
+"templates from it without mail permissions. Mail server row buttons are list "
+"actions that hide the Actions column when unusable, and adding a mail server "
+"checks the add permission. Mail forms use the shared error box."
+msgstr ""
+"E-Mails an falsche Adressen werden als „Unzustellbar“ markiert, eingehende "
+"Betreffzeilen werden dekodiert, und Unzustellbarkeitsmeldungen bleiben aus "
+"dem Posteingang heraus. Der Postausgang, die Test-E-Mail und die Formulare "
+"für E-Mail-Vorlagen wurden korrigiert, und ein doppelter Vorlagentitel wird "
+"im Formular angezeigt. Benutzer mit ausschließlich Änderungsberechtigung "
+"können E-Mail- und Benachrichtigungsvorlagen bearbeiten. Ein Benutzer, der "
+"einen Datensatz ändern darf, kann von dort aus ohne E-Mail-Berechtigungen E-"
+"Mails senden, planen und Vorlagen verwenden. Die Zeilenschaltflächen des "
+"Mailservers sind Listenaktionen, die die Spalte „Aktionen“ ausblenden, wenn "
+"sie nicht nutzbar sind, und das Hinzufügen eines Mailservers prüft die "
+"Berechtigung zum Hinzufügen. E-Mail-Formulare verwenden das gemeinsame "
+"Fehlerfeld."
+
+#: __version__.py:27
+msgid ""
+"Add the Mail Server step to Get started. A mail's outcome shows on the "
+"parent record's History. List pages use the field-aware search, and list "
+"search covers mail fields."
+msgstr ""
+"Den Schritt „Mailserver“ zu „Erste Schritte“ hinzufügen. Das Ergebnis einer "
+"E-Mail wird im Verlauf des übergeordneten Datensatzes angezeigt. "
+"Listenseiten verwenden die feldbewusste Suche, und die Listensuche umfasst E-"
+"Mail-Felder."
+
+#: __version__.py:33
+msgid ""
+"Automation mail is sent through the shared mail delivery channel, so other "
+"apps can add channels without importing Mail. Mail history uses the product "
+"name from branding."
+msgstr ""
+"Automatisierungs-E-Mails werden über den gemeinsamen E-Mail-Zustellkanal "
+"gesendet, sodass andere Apps Kanäle hinzufügen können, ohne Mail zu "
+"importieren. Der E-Mail-Verlauf verwendet den Produktnamen aus dem Branding."
+
+#: __version__.py:39
+msgid ""
+"Use the triggering user's name as the sender only when Dynamic Display Name "
+"is off. Hide Display Name when that setting is off, reject TLS and SSL both "
+"set to Yes, and add help text on the mail configuration fields. Mail "
+"templates use the shared rich-text editor and Insert Fields."
+msgstr ""
+"Den Namen des auslösenden Benutzers nur dann als Absender verwenden, wenn "
+"„Dynamischer Anzeigename“ deaktiviert ist. „Anzeigename“ ausblenden, wenn "
+"diese Einstellung deaktiviert ist, TLS und SSL gleichzeitig auf „Ja“ "
+"ablehnen und Hilfetexte zu den Feldern der Mail-Konfiguration hinzufügen. E-"
+"Mail-Vorlagen verwenden den gemeinsamen Rich-Text-Editor und „Felder "
+"einfügen“."
+
+#: __version__.py:46
+msgid ""
+"Show the missing-record message when Test Mail is used on a deleted mail "
+"server."
+msgstr ""
+"Die Meldung „Datensatz fehlt“ anzeigen, wenn „Test-E-Mail“ bei einem "
+"gelöschten Mailserver verwendet wird."
+
+#: __version__.py:51
+msgid ""
+"Ask for the owner when adding an inbox email as a Lead or Contact, with rule "
+"assignment for leads. Stop counting self-opens and direct visits as email "
+"opens. Require add permission on the outgoing server form and an HTMX "
+"request on inbox delete. Format the inbox received time with the user's "
+"datetime format."
+msgstr ""
+"Beim Hinzufügen einer Posteingangs-E-Mail als Interessent oder Kontakt nach "
+"dem Besitzer fragen, mit Regelzuweisung für Interessenten. Selbst-Öffnungen "
+"und direkte Besuche nicht mehr als E-Mail-Öffnungen zählen. Die Berechtigung "
+"zum Hinzufügen im Formular für den Postausgangsserver und eine HTMX-Anfrage "
+"beim Löschen im Posteingang verlangen. Die Empfangszeit im Posteingang mit "
+"dem Datums- und Zeitformat des Benutzers formatieren."
+
+#: __version__.py:59
+msgid ""
+"Add a generic Inbox for fetched incoming mail with preview and row actions; "
+"keep both Inbox row actions visible (disabled when unavailable)."
+msgstr ""
+"Einen generischen Posteingang für abgerufene eingehende E-Mails mit Vorschau "
+"und Zeilenaktionen hinzufügen; beide Zeilenaktionen des Posteingangs bleiben "
+"sichtbar (deaktiviert, wenn nicht verfügbar)."
+
+#: __version__.py:64
+msgid "Fix outgoing mail picking an unrelated HorillaMailConfiguration."
+msgstr ""
+"Behebt das Problem, dass beim Senden eine nicht zugehörige "
+"HorillaMailConfiguration ausgewählt wurde."
+
+#: __version__.py:68
+msgid "Fix mail backend issue #39."
+msgstr "Behebt das Mail-Backend-Problem #39."
+
+#: __version__.py:72
+msgid ""
+"Validate outgoing mail configuration before enabling email-dependent "
+"features. Prevent HorillaMail validation crash for system-triggered emails. "
+"Fix suggestion-click race dropping email pill selection. Harden mail config, "
+"display-name, and Outlook paths; close cross-tenant gaps in the Mail API."
+msgstr ""
+"Die Konfiguration des Postausgangs validieren, bevor E-Mail-abhängige "
+"Funktionen aktiviert werden. Einen Absturz bei der HorillaMail-Validierung "
+"für systemausgelöste E-Mails verhindern. Eine Race Condition beim Klick auf "
+"Vorschläge beheben, die die Auswahl von E-Mail-Pills verwarf. Mail-"
+"Konfiguration, Anzeigename und Outlook-Pfade absichern; "
+"mandantenübergreifende Lücken in der Mail-API schließen."
+
+#: __version__.py:79
+msgid ""
+"Redirect anonymous users to login on draft actions instead of 403. Add "
+"missing verbose_name on model fields used as list/detail columns; derive "
+"column labels from verbose_name; quieter history/audit display; indexes on "
+"frequently filtered fields; cursor-pointer on clickable controls; wrap "
+"remaining strings with gettext."
+msgstr ""
+"Anonyme Benutzer bei Entwurfsaktionen zur Anmeldung weiterleiten statt 403 "
+"zurückzugeben. Fehlenden verbose_name bei Modellfeldern ergänzen, die als "
+"Listen-/Detailspalten verwendet werden; Spaltenbezeichnungen aus "
+"verbose_name ableiten; ruhigere Verlaufs-/Audit-Anzeige; Indizes für häufig "
+"gefilterte Felder; cursor-pointer bei anklickbaren Steuerelementen; "
+"verbleibende Zeichenketten mit gettext umschließen."
+
+#: __version__.py:86
+msgid ""
+"Use requests.HTTPError and RuntimeError in Outlook token refresh and send "
+"paths. Fix mail template audit fields, dropdown, and list rendering."
+msgstr ""
+"requests.HTTPError und RuntimeError in den Pfaden für Outlook-Token-"
+"Aktualisierung und -Versand verwenden. Die Audit-Felder, das Dropdown und "
+"die Listendarstellung der E-Mail-Vorlagen korrigieren."
+
+#: __version__.py:91
+msgid ""
+"Apply runtime viewport fit on mail server and mail history settings lists."
+msgstr ""
+"Laufzeit-Viewport-Anpassung auf die Einstellungslisten für Mailserver und E-"
+"Mail-Verlauf anwenden."
+
+#: __version__.py:95
 msgid ""
 "Email pills and suggestions templates accept override URLs so non-Mail "
 "callers are not forced through Mail permission checks. Clear the suggestions "
 "dropdown on blur regardless of whether the typed value is a valid email."
 msgstr ""
+"Die Templates für E-Mail-Pills und Vorschläge akzeptieren überschreibende "
+"URLs, sodass Aufrufer außerhalb des Mail-Moduls nicht durch Mail-"
+"Berechtigungsprüfungen gezwungen werden. Das Vorschlags-Dropdown wird beim "
+"Verlassen des Felds geleert, unabhängig davon, ob der eingegebene Wert eine "
+"gültige E-Mail-Adresse ist."
 
+#: __version__.py:100
 msgid "Registered Mail for export_data."
-msgstr ""
+msgstr "Mail für export_data registriert."
 
+#: __version__.py:103
 msgid ""
 "Added send_by ForeignKey on Mail to record the sending user. Introduced Mail "
 "History settings view with filter, navbar, and list actions for sent, "
@@ -39,14 +194,28 @@ msgid ""
 "save/discard, and delete flows. Standardized exception chaining across "
 "serializers, backends, and template views."
 msgstr ""
+"Fremdschlüssel send_by zu Mail hinzugefügt, um den sendenden Benutzer zu "
+"erfassen. Einstellungsansicht „E-Mail-Verlauf“ mit Filter, Navigationsleiste "
+"und Listenaktionen für gesendete, geplante und Entwurfs-E-Mails eingeführt. "
+"Der Zugriff auf den übergeordneten Datensatz steuert das Verfassen von E-"
+"Mails, das Speichern/Verwerfen von Entwürfen und Löschvorgänge. "
+"Ausnahmeverkettung in Serializern, Backends und Template-Ansichten "
+"vereinheitlicht."
 
+#: __version__.py:111
 msgid ""
 "Fixed mail preview context leak, false-positive XSS block, and IDOR access "
 "check. Corrected MailTemplateListView permissions and row-attr shape. "
 "Persist rendered subject and body snapshot at send time. Fixed mail preview "
 "modal styling inconsistencies."
 msgstr ""
+"Datenleck im Kontext der E-Mail-Vorschau, fälschlich ausgelöste XSS-Sperre "
+"und IDOR-Zugriffsprüfung behoben. Berechtigungen und Zeilenattribut-Struktur "
+"von MailTemplateListView korrigiert. Gerenderter Betreff und Text werden "
+"beim Senden als Momentaufnahme gespeichert. Uneinheitliche Gestaltung des E-"
+"Mail-Vorschau-Modals behoben."
 
+#: __version__.py:118
 msgid ""
 "Fixed mail and notification template creation by assigning created_by and "
 "updated_by before save when _thread_local.request is unavailable. Added mail "
@@ -55,15 +224,16 @@ msgid ""
 "and centralized sanitize_html in preview and detail views. Clear mail "
 "template body on validation errors to prevent re-displaying rejected content."
 msgstr ""
+"Erstellung von E-Mail- und Benachrichtigungsvorlagen korrigiert, indem "
+"created_by und updated_by vor dem Speichern gesetzt werden, wenn "
+"_thread_local.request nicht verfügbar ist. Detail-Modal für die E-Mail-"
+"Konfiguration mit Zeilenklick und kanalspezifischen Bearbeiten-/Löschen-URLs "
+"hinzugefügt. Betreff und Text von E-Mails werden mit gemeinsamen Helfern "
+"gegen XSS bereinigt, und sanitize_html wird in Vorschau und Detailansichten "
+"zentral verwendet. Der Vorlagentext wird bei Validierungsfehlern geleert, "
+"damit abgelehnte Inhalte nicht erneut angezeigt werden."
 
-#, fuzzy
-#| msgid ""
-#| "Security: fixed SSTI information disclosure and IDOR in the preview "
-#| "endpoint by blocking dangerous template paths and adding a per-object "
-#| "permission check. HorillaMail permissions replaced admin-config perms "
-#| "with correct add/view/change/delete own-record permissions across all "
-#| "mail views and the activity email tab. Standardized first-party imports "
-#| "and added docstrings for pylint compliance."
+#: __version__.py:127
 msgid ""
 "Security: fixed SSTI information disclosure and IDOR in the preview endpoint "
 "by blocking dangerous template paths and adding a per-object permission "
@@ -72,23 +242,23 @@ msgid ""
 "email tab. Standardized first-party imports and added docstrings for pylint "
 "compliance."
 msgstr ""
-"Sicherheit: SSTI-Informationsoffenbarung und IDOR im Vorschau-Endpunkt "
-"behoben. HorillaMail-Berechtigungen aktualisiert, Imports standardisiert und "
-"Docstrings fuer pylint-Konformitaet hinzugefuegt."
+"Sicherheit: SSTI-Informationsoffenlegung und IDOR im Vorschau-Endpunkt "
+"behoben, indem gefährliche Template-Pfade blockiert und eine "
+"Berechtigungsprüfung pro Objekt ergänzt wurden. Die E-Mail-Berechtigungen "
+"ersetzen Admin-Konfigurationsrechte durch korrekte Berechtigungen zum "
+"Hinzufügen/Anzeigen/Ändern/Löschen eigener Datensätze in allen E-Mail-"
+"Ansichten und im E-Mail-Tab der Aktivitäten. Importe für eigenen Code "
+"vereinheitlicht und Docstrings für die pylint-Konformität hinzugefügt."
 
-#, fuzzy
-#| msgid ""
-#| "Mail forms aligned with HorillaModelForm / ModelForm layout: field_order, "
-#| "Meta.fields = \"__all__\", Meta.exclude, and keep_on_form on "
-#| "configuration forms."
+#: __version__.py:135
 msgid ""
 "Mail forms aligned with ModelForm layout: field_order, Meta.fields = "
 "\"__all__\", Meta.exclude, and keep_on_form on configuration forms."
 msgstr ""
-"Mail-Formulare am HorillaModelForm / ModelForm-Layout ausgerichtet: "
-"field_order, Meta.fields, Meta.exclude und keep_on_form auf "
-"Konfigurationsformularen."
+"E-Mail-Formulare am ModelForm-Layout ausgerichtet: field_order, Meta.fields "
+"= \"__all__\", Meta.exclude und keep_on_form in den Konfigurationsformularen."
 
+#: __version__.py:140
 msgid ""
 "Release 1.10: mail ships under the contrib package tree with Django app "
 "label mail. Imports, API routes, URLs, permissions, templates, and static "
@@ -98,120 +268,182 @@ msgstr ""
 "mail ausgeliefert. Importe, API-Routen, URLs, Berechtigungen, Vorlagen und "
 "statische Pfade aktualisiert."
 
+#: __version__.py:146
 msgid ""
 "Improved mail template standardization, async mail handling with background "
 "thread execution, and enhanced notification and mail action separation for "
 "approval workflows."
 msgstr ""
 "Verbesserte Mail-Vorlagen-Standardisierung, asynchrone Mail-Verarbeitung mit "
-"Hintergrundthread-Ausfuehrung und verbesserte Trennung von "
-"Benachrichtigungs- und Mail-Aktionen fuer Genehmigungs-Workflows."
+"Hintergrundthread-Ausführung und verbesserte Trennung von Benachrichtigungs- "
+"und Mail-Aktionen für Genehmigungs-Workflows."
 
+#: __version__.py:152
 msgid ""
 "Minor compatibility improvements and internal stability updates to align "
 "with the enhanced generics framework and visualization system."
 msgstr ""
-"Geringfuegige Kompatibilitaetsverbesserungen und interne Stabilitaetsupdates "
+"Geringfügige Kompatibilitätsverbesserungen und interne Stabilitätsupdates "
 "zur Ausrichtung auf das verbesserte Generics-Framework und "
 "Visualisierungssystem."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and and "
-#| "replacedDjango utilities with horilla.utils.decorators, "
-#| "horilla.utils.translation, and horilla.shortcuts where applicable."
+#: __version__.py:156
 msgid ""
-"Migrated from AppConfig to AppLauncher and and replacedutilities with "
-"utils.decorators, utils.translation, and shortcuts where applicable."
+"Migrated from AppConfig to AppLauncher and and replacedutilities with utils."
+"decorators, utils.translation, and shortcuts where applicable."
 msgstr ""
-"Migration von Django AppConfig zu Horilla AppLauncher und Ersatz der Django-"
-"Hilfsprogramme durch horilla.utils.decorators, horilla.utils.translation und "
-"horilla.shortcuts wo anwendbar."
+"Von AppConfig auf AppLauncher migriert und Hilfsprogramme durch utils."
+"decorators, utils.translation und shortcuts ersetzt, wo anwendbar."
 
+#: apps.py:16
 msgid "Mail System"
 msgstr "E-Mail-System"
 
+#: delivery.py:37
+msgid "Send as Mail"
+msgstr "Als E-Mail senden"
+
+#: export_schedule_tasks.py:294
+msgid "Scheduled export failed: {}"
+msgstr "Geplanter Export fehlgeschlagen: {}"
+
+#: export_schedule_tasks.py:318
+msgid ""
+"No outgoing mail server is available. Open the schedule and select a mail "
+"server."
+msgstr ""
+"Es ist kein Postausgangsserver verfügbar. Öffnen Sie den Zeitplan und wählen "
+"Sie einen Mailserver aus."
+
+#: export_schedule_tasks.py:328
+msgid "Scheduled Export - {}"
+msgstr "Geplanter Export – {}"
+
+#: export_schedule_tasks.py:424
+msgid "The mail server did not accept the email ({})."
+msgstr "Der Mailserver hat die E-Mail nicht akzeptiert ({})."
+
+#: forms.py:36
 msgid "To Email"
 msgstr "An E-Mail"
 
+#: forms.py:41 templates/form_email_test.html:46
 msgid "Enter email address to send test email"
-msgstr "Geben Sie die E-Mail-Adresse fuer den Testversand ein"
+msgstr "Geben Sie die E-Mail-Adresse für den Testversand ein"
 
+#: forms.py:45
 msgid "Enter the email address where you want to send the test email."
 msgstr ""
 "Geben Sie die E-Mail-Adresse ein, an die Sie die Test-E-Mail senden moechten."
 
+#: forms.py:58
 msgid "Please enter a valid email address."
-msgstr "Bitte geben Sie eine gueltige E-Mail-Adresse ein."
+msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
 
+#: forms.py:108
 msgid "Template title is required."
 msgstr "Vorlagentitel ist erforderlich."
 
+#: forms.py:123
 msgid "Template body is required."
 msgstr "Vorlageninhalt ist erforderlich."
 
+#: forms.py:138 templates/mail_template/select_mail_template.html:2
 msgid "Select Mail Template"
-msgstr "E-Mail-Vorlage auswaehlen"
+msgstr "E-Mail-Vorlage auswählen"
 
+#: forms.py:142
 msgid "Choose a template"
-msgstr "Vorlage auswaehlen"
+msgstr "Vorlage auswählen"
 
+#: forms.py:193
 msgid "Body content cannot be empty."
 msgstr "Nachrichteninhalt darf nicht leer sein."
 
+#: forms.py:243 forms.py:326
 msgid "Enter App Password"
 msgstr "App-Passwort eingeben"
 
+#: forms.py:244
 msgid "Enter the app-specific password for your mail account."
-msgstr "Geben Sie das app-spezifische Passwort fuer Ihr E-Mail-Konto ein."
+msgstr "Geben Sie das app-spezifische Passwort für Ihr E-Mail-Konto ein."
 
+#: forms.py:310
+msgid ""
+"Use TLS and Use SSL can't both be Yes. Choose one (TLS for port 587, SSL for "
+"port 465)."
+msgstr ""
+"„TLS verwenden“ und „SSL verwenden“ können nicht beide auf „Ja“ stehen. "
+"Wählen Sie eines aus (TLS für Port 587, SSL für Port 465)."
+
+#: forms.py:327
 msgid "Enter the app-specific password  for your mail account."
-msgstr "Geben Sie das app-spezifische Passwort fuer Ihr E-Mail-Konto ein."
+msgstr "Geben Sie das app-spezifische Passwort für Ihr E-Mail-Konto ein."
 
+#: forms.py:405 models.py:176
+msgid "Client Secret"
+msgstr "Client-Geheimnis"
+
+#: forms.py:406
 msgid "Enter Client Secret"
 msgstr "Client-Geheimnis eingeben"
 
+#: forms.py:408
 msgid ""
 "Enter the client secret generated from your Microsoft Azure app "
 "registration. This secret is used to authenticate your Outlook integration "
 "securely."
 msgstr ""
 "Geben Sie das Client-Geheimnis ein, das bei der Registrierung Ihrer "
-"Microsoft Azure-App erstellt wurde. Dieses Geheimnis wird fuer die sichere "
+"Microsoft Azure-App erstellt wurde. Dieses Geheimnis wird für die sichere "
 "Authentifizierung der Outlook-Integration verwendet."
 
+#: menu.py:16 models.py:42 models.py:520
 msgid "Mail"
 msgstr "E-Mail"
 
+#: menu.py:21
 msgid "Outgoing Mail Server"
 msgstr "Ausgehender Mail-Server"
 
+#: menu.py:30
 msgid "Incoming Mail Server"
 msgstr "Eingehender Mail-Server"
 
+#: menu.py:39 models.py:792
 msgid "Mail Template"
 msgstr "E-Mail-Vorlage"
 
-#, fuzzy
-#| msgid "Mail System"
-msgid "Mail History"
-msgstr "E-Mail-System"
+#: menu.py:48 views/mail_history.py:57
+msgid "Outbox"
+msgstr "Postausgang"
 
+#: menu.py:57 views/inbox.py:149
+msgid "Inbox"
+msgstr "Posteingang"
+
+#: models.py:43 templates/incoming/incoming_mail_server_type_selection.html:10
+#: templates/mail_server_type_selection.html:10
 msgid "Outlook"
 msgstr "Outlook"
 
+#: models.py:47
 msgid "Incoming"
 msgstr "Eingehend"
 
+#: models.py:48
 msgid "Outgoing"
 msgstr "Ausgehend"
 
+#: models.py:52
 msgid "Type"
 msgstr "Typ"
 
+#: models.py:58
 msgid "Mail Channel"
 msgstr "Mail-Kanal"
 
+#: models.py:61
 msgid ""
 "Specifies whether this configuration handles incoming,outgoing, or both "
 "types of emails."
@@ -219,395 +451,975 @@ msgstr ""
 "Legt fest, ob diese Konfiguration eingehende, ausgehende oder beide Arten "
 "von E-Mails verarbeitet."
 
+#: models.py:70
 msgid "Host"
 msgstr "Host"
 
+#: models.py:72
+msgid "Your mail provider's SMTP server, e.g. smtp.gmail.com."
+msgstr "Der SMTP-Server Ihres E-Mail-Anbieters, z. B. smtp.gmail.com."
+
+#: models.py:76
 msgid "Port"
 msgstr "Port"
 
+#: models.py:78
+msgid "Usually 587 (with TLS) or 465 (with SSL)."
+msgstr "In der Regel 587 (mit TLS) oder 465 (mit SSL)."
+
+#: models.py:83
 msgid "Default From Mail"
 msgstr "Standardabsender"
 
+#: models.py:85
+msgid ""
+"The email address people see as the sender. For Gmail or Outlook, use the "
+"address you log in with, or an alias you have added and verified."
+msgstr ""
+"Die E-Mail-Adresse, die andere als Absender sehen. Verwenden Sie bei Gmail "
+"oder Outlook die Adresse, mit der Sie sich anmelden, oder einen von Ihnen "
+"hinzugefügten und verifizierten Alias."
+
+#: models.py:93
 msgid "Email Host Username"
 msgstr "Benutzername des E-Mail-Servers"
 
+#: models.py:96
+msgid ""
+"The account used to log in to the mail server, usually your full email "
+"address."
+msgstr ""
+"Das Konto, mit dem Sie sich beim Mailserver anmelden, in der Regel Ihre "
+"vollständige E-Mail-Adresse."
+
+#: models.py:105
 msgid "Display Name"
 msgstr "Anzeigename"
 
+#: models.py:106
+msgid "The sender name people see, e.g. Acme HR."
+msgstr "Der Absendername, den andere sehen, z. B. Acme HR."
+
+#: models.py:111
 msgid "Email Authentication Password"
 msgstr "E-Mail-Authentifizierungspasswort"
 
+#: models.py:117
 msgid "Use TLS"
 msgstr "TLS verwenden"
 
+#: models.py:120
+msgid "Encrypts the connection. Choose Yes for port 587."
+msgstr "Verschlüsselt die Verbindung. Wählen Sie für Port 587 „Ja“."
+
+#: models.py:125
 msgid "Use SSL"
 msgstr "SSL verwenden"
 
+#: models.py:129
+msgid ""
+"Encrypts the connection from the start. Choose Yes for port 465, and keep "
+"Use TLS on No."
+msgstr ""
+"Verschlüsselt die Verbindung von Anfang an. Wählen Sie für Port 465 „Ja“ und "
+"lassen Sie „TLS verwenden“ auf „Nein“."
+
+#: models.py:136
 msgid "Fail Silently"
 msgstr "Fehler stillschweigend behandeln"
 
-msgid "Primary Mail Server"
-msgstr "Primaerer Mail-Server"
-
-msgid "By enabling this the display name will take from who triggered the mail"
+#: models.py:140
+msgid ""
+"No (recommended): you see an error when an email can't be sent. Yes: errors "
+"are hidden so users aren't interrupted, but failed emails go unnoticed."
 msgstr ""
-"Wenn aktiviert, wird der Anzeigename von dem Benutzer uebernommen, der die E-"
-"Mail ausgeloest hat"
+"Nein (empfohlen): Sie sehen einen Fehler, wenn eine E-Mail nicht gesendet "
+"werden kann. Ja: Fehler werden ausgeblendet, damit Benutzer nicht "
+"unterbrochen werden, aber fehlgeschlagene E-Mails bleiben unbemerkt."
 
+#: models.py:149
+msgid "Primary Mail Server"
+msgstr "Primärer Mail-Server"
+
+#: models.py:150
+msgid "Use this server by default when sending emails."
+msgstr "Diesen Server standardmäßig zum Senden von E-Mails verwenden."
+
+#: models.py:154
+msgid "Dynamic Display Name"
+msgstr "Dynamischer Anzeigename"
+
+#: models.py:156
+msgid ""
+"On: emails show the Display Name below as the sender name. Off: emails show "
+"the name of the person who triggered them."
+msgstr ""
+"Ein: E-Mails zeigen den unten angegebenen Anzeigenamen als Absendernamen. "
+"Aus: E-Mails zeigen den Namen der Person, die sie ausgelöst hat."
+
+#: models.py:163
 msgid "Email Send Timeout (seconds)"
 msgstr "E-Mail-Sende-Timeout (Sekunden)"
 
+#: models.py:164
+msgid "How long to wait for the mail server before giving up."
+msgstr "Wie lange auf den Mailserver gewartet wird, bevor aufgegeben wird."
+
+#: models.py:169
 msgid "Client ID"
 msgstr "Client-ID"
 
-msgid "Client Secret"
-msgstr "Client-Geheimnis"
+#: models.py:172
+msgid "The Application (client) ID from your Azure app registration."
+msgstr "Die Anwendungs-ID (Client-ID) aus Ihrer Azure-App-Registrierung."
 
+#: models.py:179
+msgid "The secret value created for your Azure app."
+msgstr "Der geheime Wert, der für Ihre Azure-App erstellt wurde."
+
+#: models.py:183
 msgid "Tenant ID"
 msgstr "Mandanten-ID"
 
-msgid "Redirect URi"
+#: models.py:186
+msgid "The Directory (tenant) ID of your Microsoft organisation."
+msgstr "Die Verzeichnis-ID (Mandanten-ID) Ihrer Microsoft-Organisation."
+
+#: models.py:189
+msgid "Redirect URI"
 msgstr "Weiterleitungs-URI"
 
-msgid "OAuth authorization endpoint"
+#: models.py:192
+msgid "Must match the redirect URI set in your Azure app."
+msgstr ""
+"Muss mit dem in Ihrer Azure-App festgelegten Umleitungs-URI übereinstimmen."
+
+#: models.py:195
+msgid "OAuth Authorization Endpoint"
 msgstr "OAuth-Autorisierungs-Endpunkt"
 
-msgid "OAuth token endpoint"
+#: models.py:198
+msgid "Microsoft's sign-in page address. Leave the default."
+msgstr ""
+"Adresse der Microsoft-Anmeldeseite. Lassen Sie den Standardwert unverändert."
+
+#: models.py:201
+msgid "OAuth Token Endpoint"
 msgstr "OAuth-Token-Endpunkt"
 
-msgid "Microsoft Graph API endpoint"
-msgstr "Microsoft Graph API-Endpunkt"
+#: models.py:204
+msgid "Microsoft's token address. Leave the default."
+msgstr "Token-Adresse von Microsoft. Lassen Sie den Standardwert unverändert."
 
+#: models.py:207
+msgid "Microsoft Graph API Endpoint"
+msgstr "Microsoft-Graph-API-Endpunkt"
+
+#: models.py:210
+msgid "Microsoft's mail API address. Leave the default."
+msgstr ""
+"Adresse der Mail-API von Microsoft. Lassen Sie den Standardwert unverändert."
+
+#: models.py:217
+msgid "Token Last Refreshed"
+msgstr "Token zuletzt aktualisiert"
+
+#: models.py:260
 msgid "This field is required"
 msgstr "Dieses Feld ist erforderlich"
 
+#: models.py:306 views/mail_config_detail.py:30
 msgid "Mail Configuration"
 msgstr "E-Mail-Konfiguration"
 
+#: models.py:307
 msgid "Mail Configurations"
 msgstr "E-Mail-Konfigurationen"
 
-msgid "Draft"
-msgstr "Entwurf"
-
-msgid "Scheduled"
-msgstr "Geplant"
-
+#: models.py:330 models.py:335
 msgid "Sent"
 msgstr "Gesendet"
 
+#: models.py:333
+msgid "Draft"
+msgstr "Entwurf"
+
+#: models.py:334
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: models.py:336
 msgid "Delivered"
 msgstr "Zugestellt"
 
+#: models.py:337
 msgid "Bounced"
-msgstr "Zurueckgewiesen"
+msgstr "Zurückgewiesen"
 
+#: models.py:338
 msgid "Opened"
-msgstr "Geoeffnet"
+msgstr "Geöffnet"
 
+#: models.py:339 models.py:925 models.py:990
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
+#: models.py:347 templates/mail_form.html:25
 msgid "From"
 msgstr "Von"
 
+#: models.py:351
 msgid "Comma separated recipient email addresses"
-msgstr "Empfaenger-E-Mail-Adressen, durch Komma getrennt"
+msgstr "Empfänger-E-Mail-Adressen, durch Komma getrennt"
 
-msgid "To"
-msgstr "An"
+#: models.py:352
+msgid "Send To"
+msgstr "Senden an"
 
+#: models.py:355 models.py:560 templates/mail_form.html:47
+#: templates/mail_preview_modal.html:35
 msgid "Cc"
 msgstr "Cc"
 
+#: models.py:356 templates/mail_form.html:53
+#: templates/mail_preview_modal.html:42
 msgid "Bcc"
 msgstr "Bcc"
 
+#: models.py:358 models.py:548 models.py:762 templates/mail_form.html:59
+#: templates/mail_preview_modal.html:48
+#: templates/mail_template/template_preview.html:9
 msgid "Subject"
 msgstr "Betreff"
 
+#: models.py:360 models.py:550 models.py:764
 msgid "Body"
 msgstr "Inhalt"
 
+#: models.py:365
 msgid "Rendered subject saved at send time."
-msgstr ""
+msgstr "Gerenderter Betreff beim Senden gespeichert."
 
+#: models.py:370
 msgid "Rendered body saved at send time."
-msgstr ""
+msgstr "Gerenderter Text beim Senden gespeichert."
 
+#: models.py:380
+msgid "Mail Status"
+msgstr "E-Mail-Status"
+
+#: models.py:383
+msgid "Sent At"
+msgstr "Gesendet am"
+
+#: models.py:394
 msgid "When the mail should be sent (for scheduled mails)."
-msgstr "Wann die E-Mail gesendet werden soll (fuer geplante E-Mails)."
+msgstr "Wann die E-Mail gesendet werden soll (für geplante E-Mails)."
 
-#, fuzzy
-#| msgid "Sent"
+#: models.py:402
 msgid "Sent By"
-msgstr "Gesendet"
+msgstr "Gesendet von"
 
+#: models.py:521
 msgid "Mails"
 msgstr "E-Mails"
 
+#: models.py:541
+msgid "Mailbox"
+msgstr "Postfach"
+
+#: models.py:543
+msgid "Sender Email"
+msgstr "Absender-E-Mail"
+
+#: models.py:545
+msgid "Sender Name"
+msgstr "Absendername"
+
+#: models.py:553
+msgid "Is HTML Body"
+msgstr "Ist HTML-Inhalt"
+
+#: models.py:555
+msgid ""
+"True if body holds sanitized HTML (rendered as-is in the preview); False if "
+"it is plain text (rendered with line breaks preserved)."
+msgstr ""
+"Wahr, wenn der Inhalt bereinigtes HTML enthält (wird in der Vorschau "
+"unverändert dargestellt); Falsch, wenn es sich um reinen Text handelt (wird "
+"mit erhaltenen Zeilenumbrüchen dargestellt)."
+
+#: models.py:564
+msgid "Received At"
+msgstr "Empfangen am"
+
+#: models.py:629
+msgid "Incoming Mail"
+msgstr "Eingehende E-Mail"
+
+#: models.py:630
+msgid "Incoming Mails"
+msgstr "Eingehende E-Mails"
+
+#: models.py:668
+msgid "Deleted Incoming Message ID"
+msgstr "ID der gelöschten eingehenden Nachricht"
+
+#: models.py:669
+msgid "Deleted Incoming Message IDs"
+msgstr "IDs der gelöschten eingehenden Nachrichten"
+
+#: models.py:719
+msgid ""
+"An attachment must belong to exactly one of an outgoing mail or an incoming "
+"mail, not both or neither."
+msgstr ""
+"Ein Anhang muss genau einer ausgehenden oder einer eingehenden E-Mail "
+"zugeordnet sein, nicht beiden und nicht keiner."
+
+#: models.py:736
 msgid "Mail Attachment"
 msgstr "E-Mail-Anhang"
 
+#: models.py:737
 msgid "Mail Attachments"
-msgstr "E-Mail-Anhaenge"
+msgstr "E-Mail-Anhänge"
 
-msgid "Template title"
+#: models.py:757
+msgid "Template Title"
 msgstr "Vorlagentitel"
 
+#: models.py:771
 msgid "Related Model"
-msgstr "Verknuepftes Modell"
+msgstr "Verknüpftes Modell"
 
+#: models.py:793
 msgid "Mail Templates"
 msgstr "E-Mail-Vorlagen"
 
+#: models.py:812
+msgid "General"
+msgstr "Allgemein"
+
+#: models.py:825
+msgid "A mail template with this title already exists in this company."
+msgstr ""
+"Eine E-Mail-Vorlage mit diesem Titel existiert in diesem Unternehmen bereits."
+
+#: models.py:842 templates/export_schedule/schedule_modal.html:111
+msgid "Daily"
+msgstr "Täglich"
+
+#: models.py:843 templates/export_schedule/schedule_modal.html:126
+msgid "Weekly"
+msgstr "Wöchentlich"
+
+#: models.py:844 templates/export_schedule/schedule_modal.html:141
+msgid "Monthly"
+msgstr "Monatlich"
+
+#: models.py:845 models.py:1048
+#: templates/export_schedule/schedule_modal.html:156
+msgid "Yearly"
+msgstr "Jährlich"
+
+#: models.py:854
+msgid "List of model names, e.g. ['Employee', 'Department']"
+msgstr "Liste von Modellnamen, z. B. ['Employee', 'Department']"
+
+#: models.py:855
+msgid "Modules"
+msgstr "Module"
+
+#: models.py:861
+msgid ""
+"Dict of {model_name: [field_name, ...]}. Empty/missing entries export all "
+"exportable fields for that model."
+msgstr ""
+"Dict aus {model_name: [field_name, ...]}. Leere/fehlende Einträge "
+"exportieren alle exportierbaren Felder dieses Modells."
+
+#: models.py:864
+msgid "Fields"
+msgstr "Felder"
+
+#: models.py:868
+msgid "CSV"
+msgstr "CSV"
+
+#: models.py:868
+msgid "Excel"
+msgstr "Excel"
+
+#: models.py:868
+msgid "PDF"
+msgstr "PDF"
+
+#: models.py:869
+msgid "Export Format"
+msgstr "Exportformat"
+
+#: models.py:872 templates/export_schedule/schedule_modal.html:97
+msgid "Frequency"
+msgstr "Häufigkeit"
+
+#: models.py:879
+msgid "1-31 for monthly"
+msgstr "1–31 bei monatlich"
+
+#: models.py:880 models.py:895
+msgid "Day of Month"
+msgstr "Tag des Monats"
+
+#: models.py:887
+msgid "Day of Week"
+msgstr "Wochentag"
+
+#: models.py:890 templates/export_schedule/schedule_modal.html:259
+msgid "Start Date"
+msgstr "Startdatum"
+
+#: models.py:891
+msgid "End Date"
+msgstr "Enddatum"
+
+#: models.py:901 templates/export_schedule/schedule_modal.html:244
+msgid "Month"
+msgstr "Monat"
+
+#: models.py:905 views/export_schedule.py:524
+msgid "Last Executed On"
+msgstr "Zuletzt ausgeführt am"
+
+#: models.py:918 views/export_schedule.py:408 views/export_schedule.py:523
+msgid "Mail Server"
+msgstr "Mailserver"
+
+#: models.py:919
+msgid "Outgoing mail server used to email the exported file."
+msgstr ""
+"Postausgangsserver, über den die exportierte Datei per E-Mail versendet wird."
+
+#: models.py:925 models.py:993
+msgid "Success"
+msgstr "Erfolg"
+
+#: models.py:926 views/export_schedule.py:410 views/export_schedule.py:525
+msgid "Last Status"
+msgstr "Letzter Status"
+
+#: models.py:928
+msgid "Last Error"
+msgstr "Letzter Fehler"
+
+#: models.py:930
+msgid "Last Attempted On"
+msgstr "Zuletzt versucht am"
+
+#: models.py:938
+msgid "Export Schedule"
+msgstr "Exportplan"
+
+#: models.py:939
+msgid "Export Schedules"
+msgstr "Exportpläne"
+
+#: models.py:973
+msgid "Select a mail server."
+msgstr "Wählen Sie einen Mailserver aus."
+
+#: models.py:975
+msgid "Invalid mail server selected."
+msgstr "Ungültiger Mailserver ausgewählt."
+
+#: models.py:981
+msgid "Not set"
+msgstr "Nicht festgelegt"
+
+#: models.py:1010
+msgid "Not run yet"
+msgstr "Noch nicht ausgeführt"
+
+#: models.py:1035
+msgid "Every day"
+msgstr "Jeden Tag"
+
+#: models.py:1039
+msgid "Every"
+msgstr "Jeden"
+
+#: models.py:1042
+msgid "Day"
+msgstr "Tag"
+
+#: models.py:1042
+msgid "of every month"
+msgstr "jedes Monats"
+
+#: onboarding.py:15
+msgid "Connect your mail server"
+msgstr "Mailserver verbinden"
+
+#: onboarding.py:16
+#, python-brace-format
+msgid "Send emails on behalf of {company} straight from the app."
+msgstr "Senden Sie E-Mails im Namen von {company} direkt aus der App."
+
+#: templates/draft_save_modal.html:2
 msgid "Save Changes?"
-msgstr "Aenderungen speichern?"
+msgstr "Änderungen speichern?"
 
+#: templates/draft_save_modal.html:6
 msgid "Do you want to save your changes as a draft or discard them?"
-msgstr "Moechten Sie Ihre Aenderungen als Entwurf speichern oder verwerfen?"
+msgstr "Möchten Sie Ihre Änderungen als Entwurf speichern oder verwerfen?"
 
+#: templates/draft_save_modal.html:14
 msgid "Discard"
 msgstr "Verwerfen"
 
+#: templates/draft_save_modal.html:24
 msgid "Save as Draft"
 msgstr "Als Entwurf speichern"
 
+#: templates/email_suggestions.html:22
 msgid "No emails found for"
-msgstr "Keine E-Mails gefunden fuer"
+msgstr "Keine E-Mails gefunden für"
 
+#: templates/email_suggestions.html:24
 msgid "Start typing to search emails..."
 msgstr "Beginnen Sie mit der Eingabe, um E-Mails zu durchsuchen..."
 
-msgid "Insert Fields"
-msgstr "Felder einfuegen"
-
-msgid "Close"
-msgstr "Schliessen"
-
-msgid "Select fields to insert into your email template."
-msgstr ""
-"Waehlen Sie Felder aus, die in Ihre E-Mail-Vorlage eingefuegt werden sollen."
-
-msgid "Instance"
-msgstr "Instanz"
-
-msgid "User"
-msgstr "Benutzer"
-
-msgid "Company"
-msgstr "Firma"
-
-msgid "Request"
-msgstr "Anfrage"
-
-msgid "Direct Fields"
-msgstr "Direkte Felder"
-
-msgid "User Fields"
-msgstr "Benutzerfelder"
-
-msgid "Company Fields"
-msgstr "Firmenfelder"
-
-msgid "Request Fields"
-msgstr "Anfragefelder"
-
-msgid "Related Fields"
-msgstr "Verknuepfte Felder"
-
-msgid "Reverse Related Fields"
-msgstr "Umgekehrte verknuepfte Felder"
-
-msgid "No fields available for this model"
-msgstr "Keine Felder fuer dieses Modell verfuegbar"
-
-msgid "Insert Selected Fields"
-msgstr "Ausgewaehlte Felder einfuegen"
-
-msgid "Test Email Configuration"
-msgstr "Test-E-Mail-Konfiguration"
-
-msgid "Loading..."
-msgstr "Wird geladen..."
-
-msgid "Send Test Email"
-msgstr "Test-E-Mail senden"
-
-msgid "Select Mail Server Type"
-msgstr "Mail-Server-Typ auswaehlen"
-
-msgid "Outlook Mail Server"
-msgstr "Outlook-Mail-Server"
-
-msgid "Configure using Microsoft Azure/Office 365 OAuth authentication"
-msgstr "Konfigurieren mit Microsoft Azure/Office 365 OAuth-Authentifizierung"
-
-msgid "Select Outlook"
-msgstr "Outlook auswaehlen"
-
-msgid "mail"
-msgstr "E-Mail"
-
-msgid "Other Mail Servers"
-msgstr "Andere Mail-Server"
-
-msgid "Configure SMTP, Gmail, Yahoo, or any other mail server"
-msgstr "Konfigurieren Sie SMTP, Gmail, Yahoo oder einen anderen Mail-Server"
-
-msgid "Select Other"
-msgstr "Andere auswaehlen"
-
-msgid "Refresh Token"
-msgstr "Token aktualisieren"
-
-msgid "Login"
-msgstr "Anmelden"
-
-msgid "Send Test Mail"
-msgstr "Test-E-Mail senden"
-
-msgid "Edit"
-msgstr "Bearbeiten"
-
-msgid "Delete"
-msgstr "Loeschen"
-
+#: templates/export_schedule/schedule_mail_config_popup.html:5
+#: templates/mail_config_required.html:5
 msgid "Mail Configuration Required"
 msgstr "E-Mail-Konfiguration erforderlich"
 
+#: templates/export_schedule/schedule_mail_config_popup.html:28
+msgid "Cannot schedule export"
+msgstr "Export kann nicht geplant werden"
+
+#: templates/export_schedule/schedule_mail_config_popup.html:31
+msgid "Configure outgoing mail to receive scheduled exports by email."
+msgstr ""
+"Konfigurieren Sie den Postausgang, um geplante Exporte per E-Mail zu "
+"erhalten."
+
+#: templates/export_schedule/schedule_mail_config_popup.html:38
+msgid "Configure"
+msgstr "Konfigurieren"
+
+#: templates/export_schedule/schedule_mail_config_popup.html:43
+#: templates/mail_config_required.html:52
+msgid "Please contact your administrator to configure outgoing mail settings."
+msgstr ""
+"Bitte kontaktieren Sie Ihren Administrator, um die Einstellungen für "
+"ausgehende E-Mail zu konfigurieren."
+
+#: templates/export_schedule/schedule_modal.html:19
+msgid "Schedule Export"
+msgstr "Export planen"
+
+#: templates/export_schedule/schedule_modal.html:30
+msgid "Columns (Optional)"
+msgstr "Spalten (optional)"
+
+#: templates/export_schedule/schedule_modal.html:32
+#: templates/export_schedule/schedule_modal.html:328
+msgid "Unselect All"
+msgstr "Alle abwählen"
+
+#: templates/export_schedule/schedule_modal.html:164
+msgid "Day of week"
+msgstr "Wochentag"
+
+#: templates/export_schedule/schedule_modal.html:165
+msgid "The export runs every week on this day."
+msgstr "Der Export wird jede Woche an diesem Tag ausgeführt."
+
+#: templates/export_schedule/schedule_modal.html:191
+#: templates/export_schedule/schedule_modal.html:218
+msgid "Day of month"
+msgstr "Tag des Monats"
+
+#: templates/export_schedule/schedule_modal.html:192
+msgid ""
+"The export runs on this day every month. In months without this day (for "
+"example the 31st in April), it is skipped."
+msgstr ""
+"Der Export wird jeden Monat an diesem Tag ausgeführt. In Monaten ohne diesen "
+"Tag (zum Beispiel der 31. im April) wird er übersprungen."
+
+#: templates/export_schedule/schedule_modal.html:219
+msgid ""
+"The export runs on this day of the selected month every year. In years "
+"without this date (for example 29 February), it is skipped."
+msgstr ""
+"Der Export wird jedes Jahr an diesem Tag des ausgewählten Monats ausgeführt. "
+"In Jahren ohne dieses Datum (zum Beispiel der 29. Februar) wird er "
+"übersprungen."
+
+#: templates/export_schedule/schedule_modal.html:276
+msgid "End Date (optional)"
+msgstr "Enddatum (optional)"
+
+#: templates/export_schedule/schedule_modal.html:292
+msgid "Send via mail server"
+msgstr "Über Mailserver senden"
+
+#: templates/export_schedule/schedule_modal.html:296
+msgid "Primary"
+msgstr "Primär"
+
+#: templates/export_schedule/schedule_modal.html:306
+msgid "No mail server is set for this schedule. Choose one to resume sending."
+msgstr ""
+"Für diesen Zeitplan ist kein Mailserver festgelegt. Wählen Sie einen aus, um "
+"das Senden fortzusetzen."
+
+#: templates/export_schedule/schedule_modal.html:312
+msgid "Schedule "
+msgstr "Planen "
+
+#: templates/export_schedule/schedule_modal.html:327
+msgid "Select All"
+msgstr "Alle auswählen"
+
+#: templates/form_email_test.html:12
+msgid "Test Email Configuration"
+msgstr "Test-E-Mail-Konfiguration"
+
+#: templates/form_email_test.html:62
+msgid "Send Test Email"
+msgstr "Test-E-Mail senden"
+
+#: templates/incoming/inbox_preview_modal.html:4
+msgid "Email"
+msgstr "E-Mail"
+
+#: templates/incoming/inbox_preview_modal.html:9
+msgid "Mailbox:"
+msgstr "Postfach:"
+
+#: templates/incoming/inbox_preview_modal.html:14
+#: templates/mail_preview_modal.html:12
+msgid "From:"
+msgstr "Von:"
+
+#: templates/incoming/inbox_preview_modal.html:22
+msgid "Cc:"
+msgstr "Cc:"
+
+#: templates/incoming/inbox_preview_modal.html:27
+msgid "Subject:"
+msgstr "Betreff:"
+
+#: templates/incoming/inbox_preview_modal.html:29
+#: templates/mail_preview_modal.html:53
+msgid "No subject"
+msgstr "Kein Betreff"
+
+#: templates/incoming/inbox_preview_modal.html:33
+msgid "Received:"
+msgstr "Empfangen:"
+
+#: templates/incoming/inbox_preview_modal.html:51
+#: templates/mail_preview_modal.html:66
+msgid "No message content"
+msgstr "Kein Nachrichteninhalt"
+
+#: templates/incoming/inbox_preview_modal.html:99
+msgid "Already processed"
+msgstr "Bereits verarbeitet"
+
+#: templates/incoming/inbox_run_action_confirm.html:4
+#, python-format
+msgid "\"%(label)s\" will be run for <strong>%(sender)s</strong> (%(email)s)."
+msgstr ""
+"„%(label)s“ wird für <strong>%(sender)s</strong> (%(email)s) ausgeführt."
+
+#: templates/incoming/inbox_run_action_confirm.html:8
+msgid "Are you sure you want to proceed ?"
+msgstr "Sind Sie sicher, dass Sie fortfahren möchten?"
+
+#: templates/incoming/inbox_run_action_confirm.html:40
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: templates/incoming/inbox_run_action_confirm.html:41
+msgid "Confirm"
+msgstr "Bestätigen"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:2
+#: templates/mail_server_type_selection.html:2
+msgid "Select Mail Server Type"
+msgstr "Mail-Server-Typ auswählen"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:13
+#: templates/mail_server_type_selection.html:13
+msgid "Outlook Mail Server"
+msgstr "Outlook-Mail-Server"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:15
+#: templates/mail_server_type_selection.html:15
+msgid "Configure using Microsoft Azure/Office 365 OAuth authentication"
+msgstr "Konfigurieren mit Microsoft Azure/Office 365 OAuth-Authentifizierung"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:18
+#: templates/mail_server_type_selection.html:18
+msgid "Select Outlook"
+msgstr "Outlook auswählen"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:26
+#: templates/mail_server_type_selection.html:26
+msgid "mail"
+msgstr "E-Mail"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:29
+#: templates/mail_server_type_selection.html:29
+msgid "Other Mail Servers"
+msgstr "Andere Mail-Server"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:31
+#: templates/mail_server_type_selection.html:31
+msgid "Configure SMTP, Gmail, Yahoo, or any other mail server"
+msgstr "Konfigurieren Sie SMTP, Gmail, Yahoo oder einen anderen Mail-Server"
+
+#: templates/incoming/incoming_mail_server_type_selection.html:34
+#: templates/mail_server_type_selection.html:34
+msgid "Select Other"
+msgstr "Andere auswählen"
+
+#: templates/inject_html/schedule_button.html:2
+#: templates/schedule_mail_form.html:40
+msgid "Schedule"
+msgstr "Planen"
+
+#: templates/inject_html/schedule_section.html:16
+msgid "Scheduled Exports"
+msgstr "Geplante Exporte"
+
+#: templates/inject_html/schedule_section.html:30
+msgid "Export"
+msgstr "Exportieren"
+
+#: templates/inject_html/schedule_section.html:34
+msgid "Quick Tips"
+msgstr "Kurztipps"
+
+#: templates/inject_html/schedule_section.html:37
+msgid "Select multiple modules to export data from different sections at once"
+msgstr ""
+"Wählen Sie mehrere Module aus, um Daten aus verschiedenen Bereichen "
+"gleichzeitig zu exportieren"
+
+#: templates/inject_html/schedule_section.html:40
+msgid "Choose from Excel, CSV, or PDF formats based on your needs"
+msgstr "Wählen Sie je nach Bedarf zwischen den Formaten Excel, CSV oder PDF"
+
+#: templates/inject_html/schedule_section.html:43
+msgid ""
+"You can set an end date for scheduled exports or leave it blank for "
+"indefinite scheduling"
+msgstr ""
+"Sie können für geplante Exporte ein Enddatum festlegen oder das Feld für "
+"eine unbefristete Planung leer lassen"
+
+#: templates/inject_html/schedule_section.html:46
+msgid ""
+"Export immediately by clicking the Export button, or schedule for automated "
+"recurring exports"
+msgstr ""
+"Exportieren Sie sofort mit einem Klick auf die Schaltfläche „Exportieren“ "
+"oder planen Sie automatisierte, wiederkehrende Exporte"
+
+#: templates/mail_config_required.html:33
 msgid "Cannot send email"
 msgstr "E-Mail kann nicht gesendet werden"
 
+#: templates/mail_config_required.html:38
 msgid "Mail can only be sent after outgoing mail is configured."
 msgstr ""
 "E-Mail kann nur gesendet werden, nachdem ausgehende E-Mail konfiguriert "
 "wurde."
 
+#: templates/mail_config_required.html:47
 msgid "Configure Outgoing Mail"
 msgstr "Ausgehende E-Mail konfigurieren"
 
-msgid "Please contact your administrator to configure outgoing mail settings."
-msgstr ""
-"Bitte kontaktieren Sie Ihren Administrator, um die Einstellungen fuer "
-"ausgehende E-Mail zu konfigurieren."
-
+#: templates/mail_form.html:9 templates/mail_form.html:188
 msgid "Send Mail"
 msgstr "E-Mail senden"
 
+#: templates/mail_form.html:20
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/mail_form.html:34
 msgid "No mail server configured"
 msgstr "Kein Mail-Server konfiguriert"
 
+#: templates/mail_form.html:40
+msgid "To"
+msgstr "An"
+
+#: templates/mail_form.html:63
 msgid "Enter Subject"
 msgstr "Betreff eingeben"
 
+#: templates/mail_form.html:71
 msgid "Related to"
-msgstr "Verknuepft mit"
+msgstr "Verknüpft mit"
 
+#: templates/mail_form.html:77
 msgid "Message"
 msgstr "Nachricht"
 
-msgid "Insert Field"
-msgstr "Feld einfuegen"
-
+#: templates/mail_form.html:94
 msgid "Add mail template"
-msgstr "E-Mail-Vorlage hinzufuegen"
+msgstr "E-Mail-Vorlage hinzufügen"
 
+#: templates/mail_form.html:112
 msgid "Save as template"
 msgstr "Als Vorlage speichern"
 
-msgid "Preview"
-msgstr "Vorschau"
+#: templates/mail_form.html:186
+#: templates/mail_template/mail_template_form.html:98
+#: templates/schedule_mail_form.html:38
+msgid "Loading..."
+msgstr "Wird geladen..."
 
+#: templates/mail_preview_error.html:2
 msgid "Preview Error"
 msgstr "Vorschau-Fehler"
 
+#: templates/mail_preview_error.html:3
 msgid "Error generating preview:"
 msgstr "Fehler beim Erstellen der Vorschau:"
 
+#: templates/mail_preview_modal.html:3
 msgid "Mail Preview"
 msgstr "E-Mail-Vorschau"
 
+#: templates/mail_preview_modal.html:5
 msgid "Email Snapshot"
 msgstr "E-Mail-Schnappschuss"
 
-msgid "From:"
-msgstr "Von:"
-
+#: templates/mail_preview_modal.html:18
 msgid "No sender configured"
 msgstr "Kein Absender konfiguriert"
 
+#: templates/mail_preview_modal.html:23
 msgid "To:"
 msgstr "An:"
 
+#: templates/mail_preview_modal.html:28
 msgid "No recipient specified"
-msgstr ""
+msgstr "Kein Empfänger angegeben"
 
-msgid "No subject"
-msgstr "Kein Betreff"
-
-msgid "No message content"
-msgstr "Kein Nachrichteninhalt"
-
+#: templates/mail_preview_modal.html:116
 msgid "This is how your email will look when sent"
 msgstr "So wird Ihre E-Mail beim Senden aussehen"
 
+#: templates/mail_server_success.html:9
+#, python-format
+msgid "Hi %(user)s,"
+msgstr "Hallo %(user)s,"
+
+#: templates/mail_server_success.html:13
+#, python-format
+msgid ""
+"You have successfully configured your mail server in <strong>%(company)s</"
+"strong>. This test email confirms that your email settings are working "
+"correctly. You can now send and receive system notifications, approvals, and "
+"updates across all %(company)s applications."
+msgstr ""
+"Sie haben Ihren Mailserver in <strong>%(company)s</strong> erfolgreich "
+"konfiguriert. Diese Test-E-Mail bestätigt, dass Ihre E-Mail-Einstellungen "
+"korrekt funktionieren. Sie können nun Systembenachrichtigungen, "
+"Genehmigungen und Updates in allen %(company)s-Anwendungen senden und "
+"empfangen."
+
+#: templates/mail_server_success.html:41
+#, python-format
+msgid "This is a test mail message from <strong>%(company)s</strong>."
+msgstr "Dies ist eine Test-E-Mail von <strong>%(company)s</strong>."
+
+#: templates/mail_server_success.html:42
+msgid "If you did not request this, please ignore this email."
+msgstr ""
+"Wenn Sie dies nicht angefordert haben, ignorieren Sie bitte diese E-Mail."
+
+#: templates/mail_template/mail_template_form.html:27
 msgid "Enter Template Title"
 msgstr "Vorlagentitel eingeben"
 
+#: templates/mail_template/mail_template_form.html:44
 msgid "Enter email subject (optional)"
 msgstr "E-Mail-Betreff eingeben (optional)"
 
+#: templates/mail_template/mail_template_form.html:62
 msgid "Select content type (optional)"
-msgstr "Inhaltstyp auswaehlen (optional)"
+msgstr "Inhaltstyp auswählen (optional)"
 
-msgid "Save as mail template"
+#: templates/mail_template/save_mail_template.html:8
+msgid "Save as Mail Template"
 msgstr "Als E-Mail-Vorlage speichern"
 
+#: templates/mail_template/save_mail_template.html:10
 msgid "Title"
 msgstr "Titel"
 
+#: templates/mail_template/save_mail_template.html:14
 msgid "Enter Title"
 msgstr "Titel eingeben"
 
+#: templates/mail_template/save_mail_template.html:35
+#: views/mail_template.py:250
 msgid "Save Template"
 msgstr "Vorlage speichern"
 
+#: templates/mail_template/select_mail_template.html:8
 msgid "Select Template"
-msgstr "Vorlage auswaehlen"
+msgstr "Vorlage auswählen"
 
+#: templates/mail_template/template_preview.html:2
 msgid "Email Template Preview"
 msgstr "E-Mail-Vorlagen-Vorschau"
 
+#: templates/mail_template/template_preview.html:22
 msgid "No content to preview"
 msgstr "Kein Inhalt zur Vorschau"
 
+#: templates/schedule_mail_form.html:2
 msgid "Schedule Email"
 msgstr "E-Mail planen"
 
+#: templates/schedule_mail_form.html:8
 msgid "Schedule Date"
 msgstr "Planungsdatum"
 
-msgid "Schedule"
-msgstr "Planen"
-
+#: views/core/form.py:100
 msgid "Cannot send email. Outgoing mail must be configured first."
 msgstr ""
 "E-Mail kann nicht gesendet werden. Ausgehende E-Mail muss zuerst "
 "konfiguriert werden."
 
+#: views/core/form.py:147 views/core/schedule.py:257
 msgid "To email is required"
 msgstr "E-Mail-Adresse (An) ist erforderlich"
 
+#: views/core/form.py:149 views/core/schedule.py:259
 msgid "From mail configuration is required"
 msgstr "E-Mail-Konfiguration (Von) ist erforderlich"
 
+#: views/core/form.py:337
 msgid ""
 "Both model_name and object_id are required to send mail related to an object."
 msgstr ""
 "Sowohl model_name als auch object_id sind erforderlich, um eine E-Mail zu "
 "einem Objekt zu senden."
 
+#: views/core/form.py:364
 msgid ""
 "Cannot send mail: model information is missing. Please try again from the "
 "opportunity page."
@@ -615,188 +1427,336 @@ msgstr ""
 "E-Mail kann nicht gesendet werden: Modellinformationen fehlen. Bitte "
 "versuchen Sie es erneut von der Opportunity-Seite."
 
+#: views/core/form.py:436 views/outgoing_mail.py:387
 msgid "Mail sent successfully"
 msgstr "E-Mail erfolgreich gesendet"
 
+#: views/core/form.py:439
 msgid "Mail bounced: "
-msgstr "E-Mail zurueckgewiesen: "
+msgstr "E-Mail zurückgewiesen: "
 
+#: views/core/form.py:451
 msgid "Failed to send mail: "
 msgstr "Fehler beim Senden der E-Mail: "
 
+#: views/core/form.py:462
 msgid "Error sending mail: "
 msgstr "Fehler beim Senden der E-Mail: "
 
+#: views/core/preview_draft.py:212
 msgid "Subject contains dangerous content."
-msgstr "Der Betreff enthaelt gefaehrlichen Inhalt."
+msgstr "Der Betreff enthält gefährlichen Inhalt."
 
+#: views/core/preview_draft.py:221
 msgid "Message body contains dangerous content."
-msgstr "Der Nachrichtentext enthaelt gefaehrlichen Inhalt."
+msgstr "Der Nachrichtentext enthält gefährlichen Inhalt."
 
+#: views/core/preview_draft.py:271
 msgid "You do not have permission to access this record."
 msgstr "Sie haben keine Berechtigung, auf diesen Datensatz zuzugreifen."
 
+#: views/core/preview_draft.py:489 views/core/preview_draft.py:557
 msgid "Draft saved successfully"
 msgstr "Entwurf erfolgreich gespeichert"
 
+#: views/core/preview_draft.py:565
 msgid "Error saving draft: "
 msgstr "Fehler beim Speichern des Entwurfs: "
 
+#: views/core/preview_draft.py:622
 msgid "Draft discarded"
 msgstr "Entwurf verworfen"
 
+#: views/core/preview_draft.py:630
 msgid "Error discarding draft: "
 msgstr "Fehler beim Verwerfen des Entwurfs: "
 
-#, fuzzy
-#| msgid "Mail sent successfully"
+#: views/core/schedule.py:97
 msgid "Mail deleted successfully."
-msgstr "E-Mail erfolgreich gesendet"
+msgstr "E-Mail erfolgreich gelöscht."
 
+#: views/core/schedule.py:140 views/core/schedule.py:188
+#: views/core/schedule.py:261
 msgid "Schedule time is required"
 msgstr "Planungszeit ist erforderlich"
 
+#: views/core/schedule.py:153
 msgid "Scheduled time must be in the future"
 msgstr "Die geplante Zeit muss in der Zukunft liegen"
 
+#: views/core/schedule.py:158
 msgid "Invalid date/time format"
-msgstr "Ungueltiges Datums-/Zeitformat"
+msgstr "Ungültiges Datums-/Zeitformat"
 
+#: views/core/schedule.py:197
 msgid "Scheduled mail not found or you don't have permission"
 msgstr "Geplante E-Mail nicht gefunden oder Sie haben keine Berechtigung"
 
+#: views/core/schedule.py:220
 msgid "You do not have permission to reschedule this mail."
 msgstr "Sie haben keine Berechtigung, diese E-Mail neu zu planen."
 
+#: views/core/schedule.py:245
 msgid "Mail rescheduled successfully for "
-msgstr "E-Mail erfolgreich neu geplant fuer "
+msgstr "E-Mail erfolgreich neu geplant für "
 
+#: views/core/schedule.py:354
 msgid "Invalid mail configuration selected"
-msgstr "Ungueltige E-Mail-Konfiguration ausgewaehlt"
+msgstr "Ungültige E-Mail-Konfiguration ausgewählt"
 
+#: views/core/schedule.py:381 views/core/schedule.py:394
 msgid "You do not have permission to send mail for this record."
 msgstr ""
-"Sie haben keine Berechtigung, fuer diesen Datensatz eine E-Mail zu senden."
+"Sie haben keine Berechtigung, für diesen Datensatz eine E-Mail zu senden."
 
+#: views/core/schedule.py:438
 msgid "Mail scheduled successfully for "
-msgstr "E-Mail erfolgreich geplant fuer "
+msgstr "E-Mail erfolgreich geplant für "
 
+#: views/core/schedule.py:465
 msgid "Error scheduling mail: "
 msgstr "Fehler beim Planen der E-Mail: "
 
+#: views/export_schedule.py:60
+msgid "January"
+msgstr "Januar"
+
+#: views/export_schedule.py:61
+msgid "February"
+msgstr "Februar"
+
+#: views/export_schedule.py:62
+msgid "March"
+msgstr "März"
+
+#: views/export_schedule.py:63
+msgid "April"
+msgstr "April"
+
+#: views/export_schedule.py:64
+msgid "May"
+msgstr "Mai"
+
+#: views/export_schedule.py:65
+msgid "June"
+msgstr "Juni"
+
+#: views/export_schedule.py:66
+msgid "July"
+msgstr "Juli"
+
+#: views/export_schedule.py:67
+msgid "August"
+msgstr "August"
+
+#: views/export_schedule.py:68
+msgid "September"
+msgstr "September"
+
+#: views/export_schedule.py:69
+msgid "October"
+msgstr "Oktober"
+
+#: views/export_schedule.py:70
+msgid "November"
+msgstr "November"
+
+#: views/export_schedule.py:71
+msgid "December"
+msgstr "Dezember"
+
+#: views/export_schedule.py:130
+msgid "Schedule not found."
+msgstr "Zeitplan nicht gefunden."
+
+#: views/export_schedule.py:138
+msgid "Please select at least one module before scheduling."
+msgstr "Bitte wählen Sie vor dem Planen mindestens ein Modul aus."
+
+#: views/export_schedule.py:227
+msgid "Start date is required."
+msgstr "Ein Startdatum ist erforderlich."
+
+#: views/export_schedule.py:235
+msgid "Start date cannot be in the past."
+msgstr "Das Startdatum darf nicht in der Vergangenheit liegen."
+
+#: views/export_schedule.py:238 views/export_schedule.py:250
+msgid "Invalid date format."
+msgstr "Ungültiges Datumsformat."
+
+#: views/export_schedule.py:247
+msgid "End date must be after start date."
+msgstr "Das Enddatum muss nach dem Startdatum liegen."
+
+#: views/export_schedule.py:256
+msgid "Day of month and month are required for yearly schedule."
+msgstr ""
+"Tag des Monats und Monat sind für einen jährlichen Zeitplan erforderlich."
+
+#: views/export_schedule.py:262
+msgid "Day of week is required for weekly schedule."
+msgstr "Der Wochentag ist für einen wöchentlichen Zeitplan erforderlich."
+
+#: views/export_schedule.py:267
+msgid "Day of month is required for monthly schedule."
+msgstr "Der Tag des Monats ist für einen monatlichen Zeitplan erforderlich."
+
+#: views/export_schedule.py:305
+msgid "Scheduled export updated successfully."
+msgstr "Geplanter Export erfolgreich aktualisiert."
+
+#: views/export_schedule.py:326
+msgid "Scheduled export created successfully."
+msgstr "Geplanter Export erfolgreich erstellt."
+
+#: views/export_schedule.py:407
+msgid "Schedule Details"
+msgstr "Zeitplandetails"
+
+#: views/export_schedule.py:492
+msgid "Scheduled Export Details"
+msgstr "Details zum geplanten Export"
+
+#: views/inbox.py:110
+#, python-format
+msgid "Already added as %(noun)s"
+msgstr "Bereits als %(noun)s hinzugefügt"
+
+#: views/inbox.py:150
+msgid "Review emails fetched from your incoming mailboxes."
+msgstr "Prüfen Sie die E-Mails, die aus Ihren Posteingängen abgerufen wurden."
+
+#: views/inbox.py:200 views/server_actions.py:86
+msgid "Delete"
+msgstr "Löschen"
+
+#: views/incoming_mail.py:61
 msgid "Incoming Mail Configurations"
-msgstr "Einstellungen fuer eingehende E-Mails"
+msgstr "Einstellungen für eingehende E-Mails"
 
+#: views/incoming_mail.py:62
 msgid "Configure the IMAP server used to receive incoming emails."
-msgstr ""
+msgstr "Konfigurieren Sie den IMAP-Server zum Empfangen eingehender E-Mails."
 
-msgid "Channel"
-msgstr "Kanal"
+#: views/mail_history.py:58
+msgid "Review the emails sent from the system."
+msgstr "Prüfen Sie die vom System gesendeten E-Mails."
 
-msgid "Primary"
-msgstr "Primaer"
-
-msgid "From Email"
-msgstr "Von E-Mail"
-
-msgid "Dynamic Display Name"
-msgstr "Dynamischer Anzeigename"
-
-msgid "Timeout (seconds)"
-msgstr "Timeout (Sekunden)"
-
-msgid "Redirect URI"
-msgstr "Weiterleitungs-URI"
-
-msgid "Authorization URL"
-msgstr "Autorisierungs-URL"
-
-msgid "Token URL"
-msgstr "Token-URL"
-
-msgid "API Endpoint"
-msgstr "API-Endpunkt"
-
-msgid "Token Last Refreshed"
-msgstr "Token zuletzt aktualisiert"
-
-msgid "Review emails sent and received through Horilla."
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-#, fuzzy
-#| msgid "Sent"
-msgid "Sent At"
-msgstr "Gesendet"
-
+#: views/mail_template.py:79
 msgid "Create reusable email templates for common messages."
 msgstr ""
+"Erstellen Sie wiederverwendbare E-Mail-Vorlagen für häufige Nachrichten."
 
-msgid "Update Mail Template"
-msgstr "E-Mail-Vorlage aktualisieren"
+#: views/mail_template.py:245
+msgid "Edit Mail Template"
+msgstr "E-Mail-Vorlage bearbeiten"
 
-msgid "Update Template"
-msgstr "Vorlage aktualisieren"
+#: views/mail_template.py:246
+msgid "Edit Template"
+msgstr "Vorlage bearbeiten"
 
+#: views/mail_template.py:249
 msgid "Create Mail Template"
 msgstr "E-Mail-Vorlage erstellen"
 
+#: views/mail_template.py:285
 msgid "Mail template \"{}\" updated successfully."
 msgstr "E-Mail-Vorlage \"{}\" erfolgreich aktualisiert."
 
+#: views/mail_template.py:292 views/mail_template.py:472
 msgid "Mail template \"{}\" created successfully."
 msgstr "E-Mail-Vorlage \"{}\" erfolgreich erstellt."
 
+#: views/outgoing_mail.py:71
 msgid "Outgoing Mail Configurations"
-msgstr "Einstellungen fuer ausgehende E-Mails"
+msgstr "Einstellungen für ausgehende E-Mails"
 
+#: views/outgoing_mail.py:72
 msgid "Configure the SMTP server used to send outgoing emails."
-msgstr ""
+msgstr "Konfigurieren Sie den SMTP-Server zum Versenden ausgehender E-Mails."
 
+#: views/outgoing_mail.py:178
 msgid "Outgoing Mail Server Configuration"
 msgstr "Konfiguration des ausgehenden Mail-Servers"
 
-msgid "Something went wrong:"
-msgstr ""
+#: views/outgoing_mail.py:303
+msgid "Mail server did not send the message."
+msgstr "Der Mailserver hat die Nachricht nicht gesendet."
 
+#: views/outgoing_mail.py:375 views/outgoing_mail.py:377
+msgid "Unknown error occurred"
+msgstr "Ein unbekannter Fehler ist aufgetreten"
+
+#: views/outlook.py:103
 msgid "Not configured outlook"
 msgstr "Outlook nicht konfiguriert"
 
+#: views/outlook.py:108 views/outlook.py:185
 msgid "Outlook Client ID is not configured"
 msgstr "Outlook Client-ID ist nicht konfiguriert"
 
+#: views/outlook.py:112 views/outlook.py:189
 msgid "Outlook Redirect URI is not configured"
 msgstr "Outlook Weiterleitungs-URI ist nicht konfiguriert"
 
+#: views/outlook.py:116
 msgid "Outlook Authorization URL is not configured"
 msgstr "Outlook Autorisierungs-URL ist nicht konfiguriert"
 
+#: views/outlook.py:167
 msgid "Invalid Outlook configuration"
-msgstr "Ungueltige Outlook-Konfiguration"
+msgstr "Ungültige Outlook-Konfiguration"
 
+#: views/outlook.py:177
+#, python-brace-format
+msgid "Outlook authorization failed: {error}"
+msgstr "Outlook-Autorisierung fehlgeschlagen: {error}"
+
+#: views/outlook.py:193
 msgid "Outlook Token URL is not configured"
 msgstr "Outlook Token-URL ist nicht konfiguriert"
 
+#: views/outlook.py:198
 msgid "Outlook Client Secret is not configured"
 msgstr "Outlook Client-Geheimnis ist nicht konfiguriert"
 
+#: views/outlook.py:211
 msgid "Unable to build authorization response URI"
 msgstr "Autorisierungsantwort-URI kann nicht erstellt werden"
 
+#: views/outlook.py:290
 msgid "Token not refreshed, Login required"
 msgstr "Token nicht aktualisiert, Anmeldung erforderlich"
 
+#: views/outlook.py:292
 msgid "Token refreshed successfully"
 msgstr "Token erfolgreich aktualisiert"
 
+#: views/outlook.py:296
 #, python-brace-format
 msgid "Token refresh failed: {error}. Please re-authenticate."
 msgstr ""
 "Token-Aktualisierung fehlgeschlagen: {error}. Bitte authentifizieren Sie "
 "sich erneut."
 
+#: views/outlook.py:303
 #, python-brace-format
 msgid "Token refresh failed: {error}"
 msgstr "Token-Aktualisierung fehlgeschlagen: {error}"
+
+#: views/server_actions.py:35
+msgid "Refresh Token"
+msgstr "Token aktualisieren"
+
+#: views/server_actions.py:47
+msgid "Login"
+msgstr "Anmelden"
+
+#: views/server_actions.py:57
+msgid "Send Test Mail"
+msgstr "Test-E-Mail senden"
+
+#: views/server_actions.py:70
+msgid "Edit"
+msgstr "Bearbeiten"

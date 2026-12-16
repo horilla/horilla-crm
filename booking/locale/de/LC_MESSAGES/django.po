@@ -7,19 +7,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:6 apps.py:18 models.py:416
 msgid "Booking"
 msgstr "Buchung"
 
+#: __version__.py:9
 msgid ""
 "Public scheduling pages with slot availability, online meeting links (Zoom, "
 "Google Meet, Microsoft Teams), CRM lead integration, and confirmation, "
@@ -29,16 +31,121 @@ msgstr ""
 "Links (Zoom, Google Meet, Microsoft Teams), CRM-Lead-Integration sowie "
 "Bestätigungs-, Erinnerungs-, Umbuchungs- und Stornierungsmails."
 
-msgid "Registered Booking for export_data."
+#: __version__.py:16
+msgid ""
+"A booking's status changes inline from the list and the detail page, a "
+"cancellation asks for a reason, and the success message shows the old and "
+"new status. The booking page form puts Title first, and its meeting provider "
+"and status dropdowns use the shared select style."
 msgstr ""
+"Der Status einer Buchung lässt sich direkt in der Liste und auf der "
+"Detailseite ändern, eine Stornierung fragt nach einem Grund, und die "
+"Erfolgsmeldung zeigt den alten und den neuen Status. Das "
+"Buchungsseitenformular stellt den Titel an den Anfang, und die Dropdown-"
+"Listen für Meeting-Anbieter und Status verwenden den gemeinsamen Auswahlstil."
 
-#, fuzzy
-#| msgid ""
-#| "Added HorillaModalDetailView with clickable rows, prev/next navigation, "
-#| "and status change actions; replaced hardcoded modal colors with Horilla "
-#| "theme variables. Split booking/views.py into booking_page, booking_list, "
-#| "and public modules. Use load_branding() TITLE as the fallback company "
-#| "name in reminder and confirmation emails."
+#: __version__.py:23
+msgid "Demo data includes booking pages and bookings."
+msgstr "Die Demodaten enthalten Buchungsseiten und Buchungen."
+
+#: __version__.py:27
+msgid ""
+"Booking pages use the field-aware list search. Booking is included in global "
+"search, and list search covers booking fields."
+msgstr ""
+"Buchungsseiten verwenden die feldbezogene Listensuche. Buchungen sind in der "
+"globalen Suche enthalten, und die Listensuche deckt Buchungsfelder ab."
+
+#: __version__.py:32
+msgid ""
+"Booking page modals use Create and Update titles. Select and Enter "
+"placeholders are built from the field label."
+msgstr ""
+"Dialoge der Buchungsseiten verwenden die Titel „Erstellen“ und "
+"„Aktualisieren“. Platzhalter für „Auswählen“ und „Eingeben“ werden aus der "
+"Feldbezeichnung gebildet."
+
+#: __version__.py:37
+msgid ""
+"Public booking pages can be embedded on any site. Blocked dates and slots "
+"say why. Reschedule uses the booking page in the booker's timezone. A "
+"honeypot, a per-IP limit and a cap on active bookings per email cut off "
+"scripted bookings."
+msgstr ""
+"Öffentliche Buchungsseiten können auf jeder Website eingebettet werden. "
+"Gesperrte Termine und Zeitfenster nennen den Grund. Die Umbuchung verwendet "
+"die Buchungsseite in der Zeitzone des Buchenden. Ein Honeypot, ein Limit pro "
+"IP-Adresse und eine Obergrenze für aktive Buchungen pro E-Mail-Adresse "
+"stoppen automatisierte Buchungen."
+
+#: __version__.py:44
+msgid ""
+"Show My Bookings and the linked meeting activities to users who only have "
+"view-own booking access."
+msgstr ""
+"Zeigt „Meine Buchungen“ und die verknüpften Meeting-Aktivitäten für Benutzer "
+"an, die nur Zugriff auf eigene Buchungen haben."
+
+#: __version__.py:49
+msgid ""
+"Honor ShiftHour break windows in slot generation; fix public date-strip "
+"navigation; show Join actions for meeting links."
+msgstr ""
+"Pausenzeiten von ShiftHour werden bei der Zeitfenstererzeugung "
+"berücksichtigt; die Datumsleiste der öffentlichen Seite lässt sich wieder "
+"korrekt navigieren; für Meeting-Links werden Beitreten-Aktionen angezeigt."
+
+#: __version__.py:54
+msgid ""
+"Build public booking links from SITE_URL, matching web-to-lead and password-"
+"reset link generation."
+msgstr ""
+"Öffentliche Buchungslinks werden aus SITE_URL erstellt, passend zur "
+"Linkerzeugung bei Web-to-Lead und beim Zurücksetzen des Passworts."
+
+#: __version__.py:59
+msgid ""
+"Restrict meeting provider choices to connected integrations. Validate "
+"outgoing mail configuration before enabling email-dependent booking features."
+msgstr ""
+"Die Auswahl der Meeting-Anbieter wird auf verbundene Integrationen "
+"beschränkt. Die Konfiguration des E-Mail-Postausgangs wird geprüft, bevor E-"
+"Mail-abhängige Buchungsfunktionen aktiviert werden."
+
+#: __version__.py:64
+msgid ""
+"Adopt shared empty_state gate when Business Hours are missing. Derive list "
+"column labels from model verbose_name; add cursor-pointer on clickable "
+"controls."
+msgstr ""
+"Das gemeinsame empty_state-Gate wird übernommen, wenn Geschäftszeiten "
+"fehlen. Listenspaltenbezeichnungen werden aus verbose_name des Modells "
+"abgeleitet; anklickbare Steuerelemente erhalten cursor-pointer."
+
+#: __version__.py:69
+msgid ""
+"Use shared WEEK_ORDER / weekday choices and the Horilla generic View base. "
+"Apply runtime viewport fit on booking settings list and detail pages."
+msgstr ""
+"Verwendet die gemeinsame WEEK_ORDER / Wochentagsauswahl und die generische "
+"Horilla-View-Basisklasse. Wendet die Viewport-Anpassung zur Laufzeit auf die "
+"Listen- und Detailseiten der Buchungseinstellungen an."
+
+#: __version__.py:74
+msgid ""
+"Resolve public booking slots in the booker's timezone instead of the "
+"server's. New booking pages pick up the shared theme accent color instead of "
+"a hardcoded default."
+msgstr ""
+"Öffentliche Buchungszeitfenster werden in der Zeitzone des Buchenden statt "
+"in der des Servers aufgelöst. Neue Buchungsseiten übernehmen die gemeinsame "
+"Akzentfarbe des Themes statt eines fest codierten Standardwerts."
+
+#: __version__.py:78
+msgid "Registered Booking for export_data."
+msgstr "Buchung für export_data registriert."
+
+#: __version__.py:81
 msgid ""
 "Added ModalDetailView with clickable rows, prev/next navigation, and status "
 "change actions; replaced hardcoded modal colors with theme variables. Split "
@@ -46,19 +153,13 @@ msgid ""
 "load_branding() TITLE as the fallback company name in reminder and "
 "confirmation emails."
 msgstr ""
-"HorillaModalDetailView mit anklickbaren Zeilen, Vor-/Zurück-Navigation und "
-"Statusänderungsaktionen hinzugefügt; hartcodierte Modal-Farben durch Horilla-"
-"Theme-Variablen ersetzt. booking/views.py in die Module booking_page, "
-"booking_list und public aufgeteilt. load_branding() TITLE als Fallback-"
-"Firmenname in Erinnerungs- und Bestätigungsmails verwendet."
+"ModalDetailView mit anklickbaren Zeilen, Vor-/Zurück-Navigation und "
+"Statusänderungsaktionen hinzugefügt; fest codierte Modal-Farben durch Theme-"
+"Variablen ersetzt. booking/views.py in die Module booking_page, booking_list "
+"und public aufgeteilt. load_branding() TITLE wird als Fallback-Firmenname in "
+"Erinnerungs- und Bestätigungs-E-Mails verwendet."
 
-#, fuzzy
-#| msgid ""
-#| "Improved booking calendar UX with timezone-aware slot display and "
-#| "confirmation rendering. Fixed the public date-strip to read date-object "
-#| "properties instead of stale outer-scope month/day variables. Adopted the "
-#| "horilla.utils.timezone shim and standardized first-party import groups "
-#| "across booking models, tasks, utils, and views."
+#: __version__.py:88
 msgid ""
 "Improved booking calendar UX with timezone-aware slot display and "
 "confirmation rendering. Fixed the public date-strip to read date-object "
@@ -68,11 +169,12 @@ msgid ""
 msgstr ""
 "Buchungskalender-UX mit zeitzonenbewusster Slot-Anzeige und "
 "Bestätigungsdarstellung verbessert. Den öffentlichen Datumsstreifen "
-"korrigiert, sodass er Datumsobjekt-Eigenschaften statt veralteter äußerer "
-"month/day-Variablen liest. Den horilla.utils.timezone-Shim übernommen und "
-"First-Party-Importgruppen in Buchungsmodellen, Tasks, Utils und Views "
-"vereinheitlicht."
+"korrigiert, sodass er Eigenschaften des Datumsobjekts statt veralteter "
+"Monats-/Tagesvariablen aus dem äußeren Gültigkeitsbereich liest. Den Shim "
+"utils.timezone übernommen und die Importgruppen für eigenen Code in "
+"Buchungsmodellen, Tasks, Utils und Views vereinheitlicht."
 
+#: __version__.py:95
 msgid ""
 "Select2 timezone picker and clearer public scheduling layout. HTMX toggles "
 "for allow_cancel, allow_reschedule, and is_online with better online/offline "
@@ -87,6 +189,7 @@ msgstr ""
 "und Umbuchung – plus Celery-Erinnerungsmails, abgestimmt auf CRM-Lead-/"
 "Kontakt-/Aktivitäts-Hooks."
 
+#: __version__.py:103
 msgid ""
 "Initial release: booking pages with business-hour or shift-hour "
 "availability, public booking forms, embed URLs, custom questions and brand "
@@ -101,15 +204,63 @@ msgstr ""
 "Vorlagen für Bestätigung/Stornierung/Umbuchung, Celery-Erinnerungsaufgaben "
 "und automatische Lead- und Aktivitätserstellung bei Buchungseingang."
 
+#: dashboard.py:35
+msgid "Upcoming Bookings"
+msgstr "Anstehende Buchungen"
+
+#: dashboard.py:36
+msgid "Meetings booked with you"
+msgstr "Mit Ihnen gebuchte Meetings"
+
+#: dashboard.py:40
+msgid "Booker"
+msgstr "Buchender"
+
+#: dashboard.py:41
+msgid "Starts"
+msgstr "Beginn"
+
+#: dashboard.py:42 templates/public/booking_confirmed.html:66
+#: templates/public/booking_form.html:329
+msgid "Meeting"
+msgstr "Meeting"
+
+#: dashboard.py:51 models.py:417
+msgid "Bookings"
+msgstr "Buchungen"
+
+#: forms.py:131
 msgid "e.g. 30-Minute Intro Call"
 msgstr "z. B. 30-minütiges Einführungsgespräch"
 
+#: forms.py:221
+msgid ""
+"No outgoing mail server is set up. Add one under Mail settings before "
+"creating a booking page."
+msgstr ""
+"Es ist kein E-Mail-Postausgangsserver eingerichtet. Fügen Sie unter den E-"
+"Mail-Einstellungen einen hinzu, bevor Sie eine Buchungsseite erstellen."
+
+#: forms.py:267
 msgid "Booking Form Information"
 msgstr "Buchungsformular-Informationen"
 
+#: forms.py:281
+msgid "Team Booking"
+msgstr "Team-Buchung"
+
+#: forms.py:283
+msgid ""
+"Let several customers book the same time, each with a different team member."
+msgstr ""
+"Lassen Sie mehrere Kunden dieselbe Zeit buchen, jeweils mit einem anderen "
+"Teammitglied."
+
+#: forms.py:293
 msgid "Meeting Scheduling Settings"
 msgstr "Terminplanungseinstellungen"
 
+#: forms.py:295
 msgid ""
 "Meeting details that are not collected from the user but required for "
 "scheduling."
@@ -117,294 +268,590 @@ msgstr ""
 "Besprechungsdetails, die nicht vom Benutzer erfasst werden, aber für die "
 "Terminplanung erforderlich sind."
 
+#: forms.py:312
+msgid "Booking Confirmation"
+msgstr "Buchungsbestätigung"
+
+#: forms.py:314
+msgid "Optionally hold each booking until it is confirmed."
+msgstr "Optional jede Buchung zurückhalten, bis sie bestätigt ist."
+
+#: forms.py:420
 msgid "Minimum minutes before a slot can be booked"
 msgstr "Mindestminuten vor der Buchung eines Slots"
 
+#: forms.py:423
 msgid "How many days ahead visitors can book"
 msgstr "Wie viele Tage im Voraus Besucher buchen können"
 
+#: forms.py:425
 msgid "Minutes before each meeting"
 msgstr "Minuten vor jedem Meeting"
 
+#: forms.py:426
 msgid "Minutes after each meeting"
 msgstr "Minuten nach jedem Meeting"
 
+#: forms.py:428 models.py:144
 msgid "Send reminder email X hours before the meeting. Leave blank to disable."
 msgstr ""
 "Erinnerungsmail X Stunden vor dem Meeting senden. Leer lassen zum "
 "Deaktivieren."
 
+#: forms.py:504
+#, python-format
+msgid ""
+"These people still have pending or confirmed bookings and cannot be removed: "
+"%(names)s. Complete, cancel or reschedule those bookings first."
+msgstr ""
+"Diese Personen haben noch ausstehende oder bestätigte Buchungen und können "
+"nicht entfernt werden: %(names)s. Schließen Sie diese Buchungen zuerst ab, "
+"stornieren Sie sie oder buchen Sie sie um."
+
+#: forms.py:541
+msgid ""
+"A One-to-One page needs at least one participant. Choose the people who take "
+"its bookings."
+msgstr ""
+"Eine Einzelgespräch-Seite benötigt mindestens einen Teilnehmer. Wählen Sie "
+"die Personen aus, die ihre Buchungen entgegennehmen."
+
+#: forms.py:546
+msgid ""
+"A Group page needs at least one participant. Choose the people who join the "
+"meeting with the host."
+msgstr ""
+"Eine Gruppenseite benötigt mindestens einen Teilnehmer. Wählen Sie die "
+"Personen aus, die gemeinsam mit dem Gastgeber am Meeting teilnehmen."
+
+#: forms.py:556
 msgid "Meeting provider is required for online meetings."
 msgstr "Ein Meeting-Anbieter ist für Online-Meetings erforderlich."
 
+#: forms.py:559
+msgid ""
+"Connect a meeting account under My Settings, Meeting, then choose it here. "
+"An online meeting needs a meeting provider."
+msgstr ""
+"Verbinden Sie unter Meine Einstellungen, Meeting ein Meeting-Konto und "
+"wählen Sie es dann hier aus. Ein Online-Meeting benötigt einen Meeting-"
+"Anbieter."
+
+#: forms.py:572
 msgid "Your Name"
 msgstr "Ihr Name"
 
-msgid "Full name"
+#: forms.py:573 templates/public/booking_form.html:609
+msgid "Full Name"
 msgstr "Vollständiger Name"
 
+#: forms.py:576
 msgid "Your Email"
 msgstr "Ihre E-Mail"
 
+#: forms.py:577 templates/public/booking_form.html:628
 msgid "email@example.com"
 msgstr "email@beispiel.de"
 
+#: forms.py:581
 msgid "Notes"
 msgstr "Anmerkungen"
 
+#: forms.py:583 templates/public/booking_form.html:689
 msgid "Any Additional Information..."
 msgstr "Weitere Informationen..."
 
+#: menu.py:20 views/booking_list.py:199
 msgid "My Bookings"
 msgstr "Meine Buchungen"
 
-msgid "Calendar Booking"
-msgstr "Kalenderbuchung"
+#: menu.py:32 models.py:301
+msgid "Booking Pages"
+msgstr "Buchungsseiten"
 
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "Google Meet"
-msgstr "Google Meet"
-
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
-
+#: models.py:21
 msgid "Pending"
 msgstr "Ausstehend"
 
+#: models.py:22
 msgid "Confirmed"
 msgstr "Bestätigt"
 
+#: models.py:23
 msgid "Cancelled"
 msgstr "Storniert"
 
+#: models.py:24
 msgid "Completed"
 msgstr "Abgeschlossen"
 
+#: models.py:25
 msgid "No Show"
 msgstr "Nicht erschienen"
 
+#: models.py:29
+msgid "Group"
+msgstr "Gruppe"
+
+#: models.py:30
+msgid "One-to-One"
+msgstr "Einzelgespräch"
+
+#: models.py:34
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: models.py:35
+msgid "Manual"
+msgstr "Manuell"
+
+#: models.py:39
+msgid "Least Booked"
+msgstr "Am wenigsten gebucht"
+
+#: models.py:40
+msgid "Rotate"
+msgstr "Rotation"
+
+#: models.py:44
+msgid "Assigned Member"
+msgstr "Zugewiesenes Mitglied"
+
+#: models.py:45
+msgid "Page Host"
+msgstr "Seitengastgeber"
+
+#: models.py:62
 msgid "Business Hour"
 msgstr "Geschäftsstunde"
 
+#: models.py:63
 msgid "Company business hours that govern available booking slots."
 msgstr ""
 "Geschäftliche Öffnungszeiten des Unternehmens, die die verfügbaren "
 "Buchungsslots bestimmen."
 
+#: models.py:71 templates/settings/booking_availability.html:17
 msgid "Shift Hours"
 msgstr "Schichtstunden"
 
+#: models.py:73
 msgid ""
 "Use shift hours schedule for slot availability instead of business hours."
 msgstr ""
 "Schichtstundenplan statt Geschäftsstunden für die Slot-Verfügbarkeit "
 "verwenden."
 
+#: models.py:79
 msgid "Slug"
 msgstr "Slug"
 
+#: models.py:80
 msgid "Unique URL identifier for the booking page."
 msgstr "Eindeutiger URL-Bezeichner für die Buchungsseite."
 
+#: models.py:82
 msgid "Title"
 msgstr "Titel"
 
+#: models.py:83
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:86
 msgid "Duration (minutes)"
 msgstr "Dauer (Minuten)"
 
+#: models.py:90
 msgid "Online Meeting"
 msgstr "Online-Meeting"
 
+#: models.py:96 templates/partials/location_field.html:28
 msgid "Meeting Provider"
 msgstr "Meeting-Anbieter"
 
+#: models.py:97 templates/partials/location_field.html:32
+#: templates/partials/location_field.html:33
 msgid "Required when Online Meeting is enabled."
 msgstr "Erforderlich, wenn Online-Meeting aktiviert ist."
 
+#: models.py:102 templates/partials/location_field.html:5
+#: templates/public/booking_confirmed.html:86
+#: templates/public/booking_form.html:337
 msgid "Location"
 msgstr "Ort"
 
+#: models.py:103
 msgid "Physical address for in-person meetings."
 msgstr "Physische Adresse für persönliche Meetings."
 
+#: models.py:107
 msgid "Buffer Before (minutes)"
 msgstr "Puffer vor dem Meeting (Minuten)"
 
+#: models.py:111
 msgid "Buffer After (minutes)"
 msgstr "Puffer nach dem Meeting (Minuten)"
 
+#: models.py:116
 msgid "Max Bookings Per Day"
 msgstr "Max. Buchungen pro Tag"
 
-msgid "Leave blank for unlimited."
-msgstr "Leer lassen für unbegrenzt."
+#: models.py:118
+msgid ""
+"Leave blank for unlimited. Group: the most bookings the page takes in a day. "
+"One-to-One: the most bookings each person takes in a day, and a day closes "
+"when everyone has reached it."
+msgstr ""
+"Leer lassen für unbegrenzt. Gruppe: die maximale Anzahl an Buchungen, die "
+"die Seite pro Tag annimmt. Einzelgespräch: die maximale Anzahl an Buchungen, "
+"die jede Person pro Tag annimmt; ein Tag ist geschlossen, sobald alle diese "
+"erreicht haben."
 
+#: models.py:125
 msgid "Advance Notice (minutes)"
 msgstr "Vorlaufzeit (Minuten)"
 
+#: models.py:126
 msgid "Minimum notice required before a booking can be made."
 msgstr "Mindestvorlaufzeit, die vor einer Buchung erforderlich ist."
 
+#: models.py:130
 msgid "Booking Window (days)"
 msgstr "Buchungszeitraum (Tage)"
 
+#: models.py:131
 msgid "How many days into the future visitors can book."
 msgstr "Wie viele Tage in die Zukunft Besucher buchen können."
 
+#: models.py:136
 msgid "Custom Questions"
 msgstr "Benutzerdefinierte Fragen"
 
+#: models.py:137
 msgid "List of questions to ask the booker."
 msgstr "Liste der Fragen, die dem Buchenden gestellt werden."
 
+#: models.py:142
 msgid "Reminder (hours before)"
 msgstr "Erinnerung (Stunden vorher)"
 
+#: models.py:149
 msgid "Allow Rescheduling"
 msgstr "Umbuchung erlauben"
 
+#: models.py:153 templates/partials/reschedule_cutoff_field.html:5
 msgid "Reschedule Cutoff (days)"
 msgstr "Umbuchungsfrist (Tage)"
 
+#: models.py:154
 msgid "Prevent rescheduling if less than X days before the meeting."
 msgstr "Umbuchung verhindern, wenn weniger als X Tage vor dem Meeting."
 
+#: models.py:158
 msgid "Allow Cancellation"
 msgstr "Stornierung erlauben"
 
+#: models.py:162 templates/partials/cancel_cutoff_field.html:5
 msgid "Cancel Cutoff (days)"
 msgstr "Stornierungsfrist (Tage)"
 
+#: models.py:163
 msgid "Prevent cancellation if less than X days before the meeting."
 msgstr "Stornierung verhindern, wenn weniger als X Tage vor dem Meeting."
 
+#: models.py:168
 msgid "Brand Color"
 msgstr "Markenfarbe"
 
+#: models.py:169
 msgid "Hex color used on the public booking page (e.g. #e54f38)."
 msgstr "Hex-Farbe für die öffentliche Buchungsseite (z. B. #e54f38)."
 
+#: models.py:175 templates/public/booking_confirmed.html:91
 msgid "Host"
 msgstr "Gastgeber"
 
+#: models.py:181
 msgid "Participants"
 msgstr "Teilnehmer"
 
+#: models.py:183
 msgid ""
-"Users who will be added as participants to every meeting booked via this "
-"page."
+"People who join the meeting. Group: all of them join every meeting. One-to-"
+"One: one of them is picked for each booking. At least one participant is "
+"required. On a One-to-One page, a person with pending or confirmed bookings "
+"cannot be removed."
 msgstr ""
-"Benutzer, die als Teilnehmer zu jedem über diese Seite gebuchten Meeting "
-"hinzugefügt werden."
+"Personen, die am Meeting teilnehmen. Gruppe: Alle nehmen an jedem Meeting "
+"teil. Einzelgespräch: Für jede Buchung wird eine von ihnen ausgewählt. "
+"Mindestens ein Teilnehmer ist erforderlich. Auf einer Einzelgespräch-Seite "
+"kann eine Person mit ausstehenden oder bestätigten Buchungen nicht entfernt "
+"werden."
 
+#: models.py:193
 msgid "Confirmation Email Template"
 msgstr "Bestätigungs-E-Mail-Vorlage"
 
+#: models.py:194
 msgid "Optional. Overrides the default confirmation email design."
 msgstr "Optional. Überschreibt das Standard-Design der Bestätigungs-E-Mail."
 
+#: models.py:202
 msgid "Cancellation Email Template"
 msgstr "Stornierungsmail-Vorlage"
 
+#: models.py:203
 msgid "Optional. Overrides the default cancellation email design."
 msgstr "Optional. Überschreibt das Standard-Design der Stornierungsmail."
 
+#: models.py:211
 msgid "Reschedule Email Template"
 msgstr "Umbuchungsmail-Vorlage"
 
+#: models.py:212
 msgid "Optional. Overrides the default reschedule email design."
 msgstr "Optional. Überschreibt das Standard-Design der Umbuchungsmail."
 
+#: models.py:221
+msgid "Outgoing Mail Server"
+msgstr "E-Mail-Postausgangsserver"
+
+#: models.py:223
+msgid ""
+"Booking emails for this page are sent from this server. Pages created before "
+"this option existed keep using the company's primary outgoing mail server "
+"until one is chosen here."
+msgstr ""
+"Buchungs-E-Mails dieser Seite werden von diesem Server gesendet. Seiten, die "
+"vor dieser Option erstellt wurden, verwenden weiterhin den primären E-Mail-"
+"Postausgangsserver des Unternehmens, bis hier einer ausgewählt wird."
+
+#: models.py:233
+msgid "Meeting Type"
+msgstr "Meeting-Typ"
+
+#: models.py:235
+msgid ""
+"Group: the host and all participants join every meeting, and a time is shown "
+"only when all of them are free. One-to-One: one free participant is picked "
+"for each booking, and a time stays open while at least one participant is "
+"free."
+msgstr ""
+"Gruppe: Der Gastgeber und alle Teilnehmer nehmen an jedem Meeting teil, und "
+"eine Zeit wird nur angezeigt, wenn alle frei sind. Einzelgespräch: Für jede "
+"Buchung wird ein freier Teilnehmer ausgewählt, und eine Zeit bleibt "
+"verfügbar, solange mindestens ein Teilnehmer frei ist."
+
+#: models.py:242
+msgid "Assignment Mode"
+msgstr "Zuweisungsmodus"
+
+#: models.py:244
+msgid ""
+"One-to-One only. Customers do not choose the person. Automatic: the system "
+"picks one. Manual: a user with permission picks one after the booking is "
+"made."
+msgstr ""
+"Nur für Einzelgespräche. Kunden wählen die Person nicht selbst aus. "
+"Automatisch: Das System wählt eine aus. Manuell: Ein Benutzer mit "
+"Berechtigung wählt nach der Buchung eine aus."
+
+#: models.py:253
+msgid "Assignment Rule"
+msgstr "Zuweisungsregel"
+
+#: models.py:255
+msgid ""
+"Used when the assignment mode is automatic. Least Booked: the person with "
+"the fewest bookings in the last 30 days gets the next one, so bookings are "
+"shared evenly. Rotate: bookings go to each person in turn, starting with "
+"whoever was assigned longest ago."
+msgstr ""
+"Wird verwendet, wenn der Zuweisungsmodus automatisch ist. Am wenigsten "
+"gebucht: Die Person mit den wenigsten Buchungen in den letzten 30 Tagen "
+"erhält die nächste, sodass Buchungen gleichmäßig verteilt werden. Rotation: "
+"Buchungen gehen der Reihe nach an jede Person, beginnend mit derjenigen, der "
+"am längsten nichts zugewiesen wurde."
+
+#: models.py:263
+msgid "Require Confirmation"
+msgstr "Bestätigung erforderlich"
+
+#: models.py:265
+msgid ""
+"Bookings stay pending until they are confirmed. The meeting link and "
+"confirmation email are sent only after confirmation."
+msgstr ""
+"Buchungen bleiben ausstehend, bis sie bestätigt werden. Der Meeting-Link und "
+"die Bestätigungs-E-Mail werden erst nach der Bestätigung gesendet."
+
+#: models.py:273
+msgid "Confirmed By"
+msgstr "Bestätigt von"
+
+#: models.py:275
+msgid ""
+"Who confirms or rejects a pending booking. Assigned Member: the person the "
+"booking is assigned to. Page Host: the person who owns this booking page. "
+"Superusers can always confirm."
+msgstr ""
+"Wer eine ausstehende Buchung bestätigt oder ablehnt. Zugewiesenes Mitglied: "
+"die Person, der die Buchung zugewiesen ist. Seitengastgeber: die Person, der "
+"diese Buchungsseite gehört. Superuser können immer bestätigen."
+
+#: models.py:282
+msgid "Auto Cancel After Hours"
+msgstr "Automatisch stornieren nach (Stunden)"
+
+#: models.py:284
+msgid ""
+"Number of hours a pending booking waits for confirmation. After that it is "
+"cancelled and the slot is released. 0 means never auto cancel."
+msgstr ""
+"Anzahl der Stunden, die eine ausstehende Buchung auf Bestätigung wartet. "
+"Danach wird sie storniert und das Zeitfenster freigegeben. 0 bedeutet, dass "
+"nie automatisch storniert wird."
+
+#: models.py:290
+msgid "Pending Bookings Block the Slot"
+msgstr "Ausstehende Buchungen blockieren das Zeitfenster"
+
+#: models.py:292
+msgid ""
+"When on, a pending booking uses up its slot until it is confirmed or "
+"cancelled."
+msgstr ""
+"Wenn aktiviert, belegt eine ausstehende Buchung ihr Zeitfenster, bis sie "
+"bestätigt oder storniert wird."
+
+#: models.py:300 models.py:349
 msgid "Booking Page"
 msgstr "Buchungsseite"
 
-msgid "Booking Pages"
-msgstr "Buchungsseiten"
-
+#: models.py:351
 msgid "Booker Name"
 msgstr "Name des Buchenden"
 
+#: models.py:352
 msgid "Booker Email"
 msgstr "E-Mail des Buchenden"
 
+#: models.py:353
 msgid "Start Date & Time"
 msgstr "Startdatum und -uhrzeit"
 
+#: models.py:354
 msgid "End Date & Time"
 msgstr "Enddatum und -uhrzeit"
 
+#: models.py:359 views/booking_list.py:457
 msgid "Status"
 msgstr "Status"
 
+#: models.py:364
 msgid "Question Answers"
 msgstr "Antworten auf Fragen"
 
+#: models.py:368 views/booking_list.py:459
 msgid "Meeting URL"
 msgstr "Meeting-URL"
 
+#: models.py:374
 msgid "Cancellation Token"
 msgstr "Stornierungstoken"
 
+#: models.py:378 templates/partials/booking_cancel_reason_form.html:10
 msgid "Cancellation Reason"
 msgstr "Stornierungsgrund"
 
+#: models.py:384
 msgid "Booker Timezone"
 msgstr "Zeitzone des Buchenden"
 
+#: models.py:389
+msgid "Confirmation Requested At"
+msgstr "Bestätigung angefordert am"
+
+#: models.py:391
+msgid ""
+"When the booking started waiting for confirmation. Used by the auto-cancel "
+"timer."
+msgstr ""
+"Zeitpunkt, ab dem die Buchung auf Bestätigung wartete. Wird vom Timer für "
+"die automatische Stornierung verwendet."
+
+#: models.py:401 views/booking_list.py:458
+msgid "Assigned To"
+msgstr "Zugewiesen an"
+
+#: models.py:402
+msgid "Team member taking this booking. Empty on older bookings."
+msgstr "Teammitglied, das diese Buchung übernimmt. Bei älteren Buchungen leer."
+
+#: models.py:410
 msgid "Meeting Activity"
 msgstr "Meeting-Aktivität"
 
-msgid "Bookings"
-msgstr "Buchungen"
+#: templates/partials/booking_assign_col.html:13
+msgid "Select Person"
+msgstr "Person auswählen"
 
-msgid "Enter Meeting Location"
-msgstr "Meetingort eingeben"
-
-msgid "Select a date to see available times."
-msgstr "Wählen Sie ein Datum, um verfügbare Zeiten anzuzeigen."
-
-msgid "Available times"
-msgstr "Verfügbare Zeiten"
-
-msgid "No available slots for this date."
-msgstr "Keine verfügbaren Slots für dieses Datum."
-
+#: templates/partials/booking_cancel_reason_form.html:3
+#: templates/partials/booking_cancel_reason_form.html:35
+#: templates/public/booking_cancel.html:6
+#: templates/public/booking_confirmed.html:119
 msgid "Cancel Booking"
 msgstr "Buchung stornieren"
 
+#: templates/partials/booking_cancel_reason_form.html:16
+msgid "Why is this booking being cancelled?"
+msgstr "Warum wird diese Buchung storniert?"
+
+#: templates/partials/booking_cancel_reason_form.html:27
+msgid "Include this reason in the email to the customer"
+msgstr "Diesen Grund in die E-Mail an den Kunden aufnehmen"
+
+#: templates/partials/location_field.html:14
+msgid "Enter Meeting Location"
+msgstr "Meetingort eingeben"
+
+#: templates/partials/location_field.html:45
+msgid "Select Meeting Provider"
+msgstr "Meeting-Anbieter auswählen"
+
+#: templates/public/booking_cancel.html:29
 msgid "Booking Cancelled"
 msgstr "Buchung storniert"
 
+#: templates/public/booking_cancel.html:31
 msgid "Your booking for"
 msgstr "Ihre Buchung für"
 
+#: templates/public/booking_cancel.html:33
 msgid "has been cancelled."
 msgstr "wurde storniert."
 
+#: templates/public/booking_cancel.html:49
 msgid "Already "
 msgstr "Bereits "
 
+#: templates/public/booking_cancel.html:52
 msgid "This booking has already been"
 msgstr "Diese Buchung wurde bereits"
 
+#: templates/public/booking_cancel.html:55
+#: templates/public/booking_cancel.html:72
 msgid "Cancellation Unavailable"
 msgstr "Stornierung nicht möglich"
 
+#: templates/public/booking_cancel.html:57
 msgid "Cancellation is no longer available as the meeting is too soon."
 msgstr ""
 "Eine Stornierung ist nicht mehr möglich, da das Meeting zu kurzfristig ist."
 
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "            Cancellation is not allowed within %(days)s day(s) of the "
-#| "meeting.\n"
-#| "            "
+#: templates/public/booking_cancel.html:74
+#, python-format
 msgid ""
 "\n"
 "                        Cancellation is not allowed within %(days)s day(s) "
@@ -412,214 +859,324 @@ msgid ""
 "                    "
 msgstr ""
 "\n"
-"            Eine Stornierung ist nicht innerhalb von %(days)s Tag(en) vor "
-"dem Meeting möglich.\n"
-"            "
+"                        Eine Stornierung ist innerhalb von %(days)s Tag(en) "
+"vor dem Meeting nicht möglich.\n"
+"                    "
 
+#: templates/public/booking_cancel.html:79
+#: templates/public/booking_cancel.html:135
+#: templates/public/booking_form.html:495
+#: templates/public/booking_reschedule.html:47
+msgid "Back to booking"
+msgstr "Zurück zur Buchung"
+
+#: templates/public/booking_cancel.html:93
 msgid "Cancel Booking?"
 msgstr "Buchung stornieren?"
 
+#: templates/public/booking_cancel.html:97
 msgid "Meeting:"
 msgstr "Meeting:"
 
+#: templates/public/booking_cancel.html:101
 msgid "Date:"
 msgstr "Datum:"
 
+#: templates/public/booking_cancel.html:103
+#: templates/public/booking_form.html:350
+#: templates/public/booking_reschedule.html:26
 msgid "at"
 msgstr "um"
 
+#: templates/public/booking_cancel.html:106
 msgid "Host:"
 msgstr "Gastgeber:"
 
+#: templates/public/booking_cancel.html:117
 msgid "Reason for cancellation"
 msgstr "Grund der Stornierung"
 
+#: templates/public/booking_cancel.html:118
 msgid "optional"
 msgstr "optional"
 
+#: templates/public/booking_cancel.html:123
 msgid "Let the host know why you are cancelling..."
 msgstr "Teilen Sie dem Gastgeber den Grund Ihrer Stornierung mit..."
 
+#: templates/public/booking_cancel.html:131
 msgid "Yes, Cancel Booking"
 msgstr "Ja, Buchung stornieren"
 
+#: templates/public/booking_confirmed.html:6
 msgid "Booking Confirmed"
 msgstr "Buchung bestätigt"
 
-msgid "You're booked!"
-msgstr "Sie sind gebucht!"
-
-msgid "A confirmation has been sent to your email."
-msgstr "Eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet."
-
-msgid "Your booking has been rescheduled successfully."
-msgstr "Ihre Buchung wurde erfolgreich umgebucht."
-
-msgid "Meeting"
-msgstr "Meeting"
-
-msgid "Date & Time"
-msgstr "Datum und Uhrzeit"
-
-msgid "Duration"
-msgstr "Dauer"
-
-msgid "min"
-msgstr "Min."
-
-msgid "Meeting Link"
-msgstr "Meeting-Link"
-
-msgid "Join Meeting"
-msgstr "Meeting beitreten"
-
-msgid "Reschedule"
-msgstr "Umbuchen"
-
+#: templates/public/booking_confirmed.html:35
+#: templates/public/booking_form.html:321
 msgid "Hosted by"
 msgstr "Gehostet von"
 
+#: templates/public/booking_confirmed.html:49
+msgid "Request received"
+msgstr "Anfrage erhalten"
+
+#: templates/public/booking_confirmed.html:51
+msgid ""
+"Your booking is waiting for confirmation. We will email you the meeting "
+"details as soon as it is confirmed."
+msgstr ""
+"Ihre Buchung wartet auf Bestätigung. Sobald sie bestätigt ist, senden wir "
+"Ihnen die Meeting-Details per E-Mail."
+
+#: templates/public/booking_confirmed.html:54
+msgid "You're booked!"
+msgstr "Sie sind gebucht!"
+
+#: templates/public/booking_confirmed.html:55
+msgid "A confirmation has been sent to your email."
+msgstr "Eine Bestätigung wurde an Ihre E-Mail-Adresse gesendet."
+
+#: templates/public/booking_confirmed.html:60
+msgid "Your booking has been rescheduled successfully."
+msgstr "Ihre Buchung wurde erfolgreich umgebucht."
+
+#: templates/public/booking_confirmed.html:70
+#: templates/public/booking_form.html:324
+msgid "Duration"
+msgstr "Dauer"
+
+#: templates/public/booking_confirmed.html:71
+#: templates/public/booking_form.html:325
+msgid "min"
+msgstr "Min."
+
+#: templates/public/booking_confirmed.html:75
+msgid "Meeting Link"
+msgstr "Meeting-Link"
+
+#: templates/public/booking_confirmed.html:81
+msgid "Join Meeting"
+msgstr "Meeting beitreten"
+
+#: templates/public/booking_confirmed.html:97
+msgid "Date & Time"
+msgstr "Datum und Uhrzeit"
+
+#: templates/public/booking_confirmed.html:114
+#: templates/public/booking_reschedule.html:6
+msgid "Reschedule"
+msgstr "Umbuchen"
+
+#: templates/public/booking_form.html:333
 msgid "Online"
 msgstr "Online"
 
+#: templates/public/booking_form.html:341
+#: templates/public/booking_form.html:473
+msgid "Timezone"
+msgstr "Zeitzone"
+
+#: templates/public/booking_form.html:349
+msgid "Rescheduling"
+msgstr "Umbuchung"
+
+#: templates/public/booking_form.html:350
+msgid "Current time"
+msgstr "Aktuelle Zeit"
+
+#: templates/public/booking_form.html:363
 msgid "Select Date"
 msgstr "Datum auswählen"
 
+#: templates/public/booking_form.html:371
 msgid "Select Time"
 msgstr "Uhrzeit auswählen"
 
+#: templates/public/booking_form.html:379
+msgid "Confirm"
+msgstr "Bestätigen"
+
+#: templates/public/booking_form.html:379
 msgid "Your Details"
 msgstr "Ihre Angaben"
 
+#: templates/public/booking_form.html:518
 msgid "Back"
 msgstr "Zurück"
 
+#: templates/public/booking_form.html:524
+#: templates/public/booking_form.html:722
 msgid "12hr"
 msgstr "12-Std."
 
+#: templates/public/booking_form.html:526
+#: templates/public/booking_form.html:723
 msgid "24hr"
 msgstr "24-Std."
 
+#: templates/public/booking_form.html:532
 msgid "Pick a date first"
 msgstr "Wählen Sie zuerst ein Datum"
 
+#: templates/public/booking_form.html:541
+msgid "New Time"
+msgstr "Neue Zeit"
+
+#: templates/public/booking_form.html:541
 msgid "Booking Summary"
 msgstr "Buchungsübersicht"
 
+#: templates/public/booking_form.html:604
 msgid "Personal Details"
 msgstr "Persönliche Angaben"
 
-msgid "Full Name"
-msgstr "Vollständiger Name"
-
+#: templates/public/booking_form.html:615
 msgid "Enter your full name"
 msgstr "Geben Sie Ihren vollständigen Namen ein"
 
+#: templates/public/booking_form.html:622
 msgid "Email Address"
 msgstr "E-Mail-Adresse"
 
-msgid "Select"
-msgstr "Auswählen"
-
+#: templates/public/booking_form.html:685
 msgid "Additional Notes"
 msgstr "Weitere Anmerkungen"
 
+#: templates/public/booking_form.html:703
 msgid "Previous"
 msgstr "Zurück"
 
-msgid "Confirm Booking"
-msgstr "Buchung bestätigen"
-
-msgid "No slots available for this day"
-msgstr "Keine verfügbaren Slots für diesen Tag"
-
-msgid "Failed to load slots."
-msgstr "Slots konnten nicht geladen werden."
-
-msgid "Reschedule Booking"
-msgstr "Buchung umbuchen"
-
-msgid "Current:"
-msgstr "Aktuell:"
-
-msgid "Rescheduling Unavailable"
-msgstr "Umbuchung nicht möglich"
-
-msgid "This booking cannot be rescheduled."
-msgstr "Diese Buchung kann nicht umgebucht werden."
-
-msgid "Status:"
-msgstr "Status:"
-
-msgid "Loading..."
-msgstr "Wird geladen..."
-
+#: templates/public/booking_form.html:709
 msgid "Confirm Reschedule"
 msgstr "Umbuchung bestätigen"
 
-msgid "No slots available."
-msgstr "Keine Slots verfügbar."
+#: templates/public/booking_form.html:709
+msgid "Confirm Booking"
+msgstr "Buchung bestätigen"
 
+#: templates/public/booking_form.html:724
+msgid "No slots available for this day"
+msgstr "Keine verfügbaren Slots für diesen Tag"
+
+#: templates/public/booking_form.html:725
+msgid "Host is unavailable on this day"
+msgstr "Der Gastgeber ist an diesem Tag nicht verfügbar"
+
+#: templates/public/booking_form.html:726
+msgid "All slots are booked for this day"
+msgstr "Alle Zeitfenster sind an diesem Tag ausgebucht"
+
+#: templates/public/booking_form.html:727
+msgid "Host is unavailable at this time"
+msgstr "Der Gastgeber ist zu dieser Zeit nicht verfügbar"
+
+#: templates/public/booking_form.html:728
+msgid "This slot is already booked"
+msgstr "Dieses Zeitfenster ist bereits gebucht"
+
+#: templates/public/booking_form.html:729
+msgid "Failed to load slots."
+msgstr "Slots konnten nicht geladen werden."
+
+#: templates/public/booking_form.html:730
+msgid "No available slots for this date."
+msgstr "Keine verfügbaren Slots für dieses Datum."
+
+#: templates/public/booking_reschedule.html:21
+msgid "Reschedule Booking"
+msgstr "Buchung umbuchen"
+
+#: templates/public/booking_reschedule.html:24
+msgid "Current:"
+msgstr "Aktuell:"
+
+#: templates/public/booking_reschedule.html:38
+msgid "Rescheduling Unavailable"
+msgstr "Umbuchung nicht möglich"
+
+#: templates/public/booking_reschedule.html:40
+msgid "This booking cannot be rescheduled."
+msgstr "Diese Buchung kann nicht umgebucht werden."
+
+#: templates/public/booking_reschedule.html:41
+msgid "Status:"
+msgstr "Status:"
+
+#: templates/settings/booking_availability.html:4 views/booking_page.py:189
 msgid "Availability"
 msgstr "Verfügbarkeit"
 
-msgid "Close"
-msgstr "Schließen"
-
+#: templates/settings/booking_availability.html:26
 msgid "Business Hours"
 msgstr "Geschäftszeiten"
 
+#: templates/settings/booking_availability.html:33
 msgid "Weekly Schedule"
 msgstr "Wochenplan"
 
+#: templates/settings/booking_availability.html:47
 msgid "Closed"
 msgstr "Geschlossen"
 
+#: templates/settings/booking_availability.html:66
 msgid "Host Unavailability"
 msgstr "Abwesenheit des Gastgebers"
 
+#: templates/settings/booking_availability.html:73
 msgid "User"
 msgstr "Benutzer"
 
+#: templates/settings/booking_availability.html:74
 msgid "From"
 msgstr "Von"
 
+#: templates/settings/booking_availability.html:75
 msgid "To"
 msgstr "Bis"
 
+#: templates/settings/booking_availability.html:76
 msgid "Reason"
 msgstr "Grund"
 
+#: templates/settings/booking_availability.html:92
 msgid "Open-ended"
 msgstr "Unbegrenzt"
 
+#: templates/settings/booking_availability.html:106
 msgid "No unavailability blocks set."
 msgstr "Keine Abwesenheitsblöcke festgelegt."
 
+#: templates/settings/booking_embed.html:3
 msgid "Share & Embed"
 msgstr "Teilen und Einbetten"
 
+#: templates/settings/booking_embed.html:11
 msgid "Public Booking Link"
 msgstr "Öffentlicher Buchungslink"
 
+#: templates/settings/booking_embed.html:26
+#: templates/settings/booking_embed.html:49
 msgid "Copy"
 msgstr "Kopieren"
 
+#: templates/settings/booking_embed.html:29
 msgid "Link copied!"
 msgstr "Link kopiert!"
 
+#: templates/settings/booking_embed.html:35
 msgid "Embed Code"
 msgstr "Einbettungscode"
 
+#: templates/settings/booking_embed.html:52
 msgid "Embed code copied!"
 msgstr "Einbettungscode kopiert!"
 
-msgid "New Booking Page"
-msgstr "Neue Buchungsseite"
-
+#: templates/settings/booking_pages.html:5
 msgid "Business Hours Required"
 msgstr "Geschäftszeiten erforderlich"
 
+#: templates/settings/booking_pages.html:6
 msgid ""
 "Please configure Business Hours for your company before creating a Booking "
 "Page."
@@ -627,98 +1184,132 @@ msgstr ""
 "Bitte konfigurieren Sie die Geschäftszeiten Ihres Unternehmens, bevor Sie "
 "eine Buchungsseite erstellen."
 
+#: templates/settings/booking_pages.html:7
 msgid "Set up Business Hours"
 msgstr "Geschäftszeiten einrichten"
 
-msgid "Change Booking Status"
-msgstr "Buchungsstatus ändern"
+#: views/booking_list.py:290
+msgid "Invalid status."
+msgstr "Ungültiger Status."
 
-msgid "New Status"
-msgstr "Neuer Status"
+#: views/booking_list.py:303
+msgid "You are not allowed to change this booking's status."
+msgstr "Sie dürfen den Status dieser Buchung nicht ändern."
 
-msgid "Update"
-msgstr "Aktualisieren"
+#: views/booking_list.py:315
+msgid "A confirmed booking cannot be set back to Pending. Cancel it instead."
+msgstr ""
+"Eine bestätigte Buchung kann nicht wieder auf „Ausstehend“ gesetzt werden. "
+"Stornieren Sie sie stattdessen."
 
-msgid "Booker"
-msgstr "Buchender"
+#: views/booking_list.py:328
+msgid "You are not allowed to confirm or reject this booking."
+msgstr "Sie dürfen diese Buchung nicht bestätigen oder ablehnen."
 
-msgid "Email"
-msgstr "E-Mail"
+#: views/booking_list.py:338
+#, python-format
+msgid "%(problem)s Connect it before confirming this booking."
+msgstr ""
+"%(problem)s Verbinden Sie die Integration, bevor Sie diese Buchung "
+"bestätigen."
 
-msgid "Change Status"
-msgstr "Status ändern"
+#: views/booking_list.py:354
+msgid "This time is no longer free, so the booking cannot be confirmed."
+msgstr ""
+"Diese Zeit ist nicht mehr frei, daher kann die Buchung nicht bestätigt "
+"werden."
 
+#: views/booking_list.py:407
+#, python-format
+msgid "Status changed from %(old)s to %(new)s."
+msgstr "Status von %(old)s auf %(new)s geändert."
+
+#: views/booking_list.py:438
 msgid "Booking Detail"
 msgstr "Buchungsdetail"
 
-msgid "Start"
-msgstr "Start"
+#: views/booking_list.py:493
+msgid "This booking cannot be assigned."
+msgstr "Diese Buchung kann nicht zugewiesen werden."
 
-msgid "End"
-msgstr "Ende"
+#: views/booking_list.py:503
+msgid "A booking cannot be left unassigned. Choose another person."
+msgstr ""
+"Eine Buchung darf nicht unzugewiesen bleiben. Wählen Sie eine andere Person "
+"aus."
 
-msgid "Timezone"
-msgstr "Zeitzone"
+#: views/booking_list.py:518
+msgid "That team member is not free at this time."
+msgstr "Dieses Teammitglied ist zu dieser Zeit nicht frei."
 
-msgid "Monday"
-msgstr "Montag"
+#: views/booking_list.py:549
+msgid "Booking assigned."
+msgstr "Buchung zugewiesen."
 
-msgid "Tuesday"
-msgstr "Dienstag"
-
-msgid "Wednesday"
-msgstr "Mittwoch"
-
-msgid "Thursday"
-msgstr "Donnerstag"
-
-msgid "Friday"
-msgstr "Freitag"
-
-msgid "Saturday"
-msgstr "Samstag"
-
-msgid "Sunday"
-msgstr "Sonntag"
-
+#: views/booking_page.py:100
 msgid "Create booking pages so others can schedule time with you."
 msgstr ""
+"Erstellen Sie Buchungsseiten, damit andere Termine mit Ihnen vereinbaren "
+"können."
 
-msgid "Duration (min)"
-msgstr "Dauer (Min.)"
-
-msgid "Active"
-msgstr "Aktiv"
-
+#: views/booking_page.py:177
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: views/booking_page.py:201
 msgid "Embed"
 msgstr "Einbetten"
 
+#: views/booking_page.py:213
 msgid "Delete"
 msgstr "Löschen"
 
+#: views/booking_page.py:263
+msgid ""
+"No outgoing mail configuration is set up. Booking confirmation, reminder, "
+"and cancellation emails will not be delivered until a mail server is "
+"configured."
+msgstr ""
+"Es ist keine Konfiguration für ausgehende E-Mails eingerichtet. "
+"Buchungsbestätigungen, Erinnerungen und Stornierungs-E-Mails werden erst "
+"zugestellt, wenn ein Mailserver konfiguriert ist."
+
+#: views/public.py:234
 msgid "Your name is required."
 msgstr "Ihr Name ist erforderlich."
 
+#: views/public.py:236
 msgid "Your email is required."
 msgstr "Ihre E-Mail-Adresse ist erforderlich."
 
+#: views/public.py:238
 msgid "Please select a date."
 msgstr "Bitte wählen Sie ein Datum aus."
 
+#: views/public.py:240
 msgid "Please select a time slot."
 msgstr "Bitte wählen Sie einen Zeitslot aus."
 
+#: views/public.py:260 views/public.py:612
 msgid "Invalid date or time."
 msgstr "Ungültiges Datum oder ungültige Uhrzeit."
 
+#: views/public.py:270 views/public.py:359
 msgid "That slot is no longer available. Please choose another."
 msgstr "Dieser Slot ist nicht mehr verfügbar. Bitte wählen Sie einen anderen."
 
+#: views/public.py:283
+msgid ""
+"This email already has the maximum number of upcoming bookings for this "
+"page. Cancel one to book another."
+msgstr ""
+"Für diese E-Mail-Adresse gibt es bereits die maximale Anzahl bevorstehender "
+"Buchungen für diese Seite. Stornieren Sie eine, um eine weitere zu buchen."
+
+#: views/public.py:614
 msgid "Please select a date and time."
 msgstr "Bitte wählen Sie ein Datum und eine Uhrzeit aus."
 
+#: views/public.py:633 views/public.py:642
 msgid "That slot is no longer available."
 msgstr "Dieser Slot ist nicht mehr verfügbar."

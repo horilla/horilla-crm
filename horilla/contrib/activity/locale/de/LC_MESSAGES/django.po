@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:9
 msgid ""
 "Module for tracking and managing activities such as tasks,calls, events, and "
 "emails."
@@ -23,10 +24,162 @@ msgstr ""
 "Modul zur Nachverfolgung und Verwaltung von Aktivitäten wie Aufgaben, "
 "Anrufen, Ereignissen und E-Mails."
 
+#: __version__.py:14
+msgid ""
+"Activities listed on a record follow that record's access, and anyone can "
+"mark themselves unavailable in the calendar. A task requires a title. "
+"Location is optional, the Online Meeting toggle no longer shows errors, "
+"Meeting Provider is hidden for in-person meetings, and All Day keeps the "
+"entered values and shows real dates in the list. Dates are checked in the "
+"model, so Edit Details runs the same validation. The status message shows "
+"the old and new status, and only the status cell refreshes."
+msgstr ""
+"Auf einem Datensatz aufgelistete Aktivitäten folgen den Zugriffsrechten "
+"dieses Datensatzes, und jeder kann sich im Kalender als nicht verfügbar "
+"markieren. Eine Aufgabe erfordert einen Titel. Der Ort ist optional, der "
+"Schalter „Online-Meeting“ zeigt keine Fehler mehr an, der Meeting-Anbieter "
+"wird für Präsenz-Meetings ausgeblendet, und „Ganztägig“ behält die "
+"eingegebenen Werte bei und zeigt in der Liste echte Daten an. Daten werden "
+"im Modell geprüft, sodass „Details bearbeiten“ dieselbe Validierung "
+"ausführt. Die Statusmeldung zeigt den alten und den neuen Status, und nur "
+"die Statuszelle wird aktualisiert."
+
+#: __version__.py:25
+msgid ""
+"A product tour walks through activities. The home page shows overdue tasks, "
+"meetings today, open tasks by owner, today's meetings and events, and tasks "
+"due this week."
+msgstr ""
+"Eine Produkttour führt durch die Aktivitäten. Die Startseite zeigt "
+"überfällige Aufgaben, heutige Meetings, offene Aufgaben nach Besitzer, die "
+"heutigen Meetings und Ereignisse sowie diese Woche fällige Aufgaben."
+
+#: __version__.py:31
+msgid ""
+"Other apps can add tabs on the Activity tab. The task list loads once, so "
+"the saved Completed sub-tab stays selected. The log-call type is labelled "
+"Call. Activities are included in global search, and list search covers "
+"activity fields."
+msgstr ""
+"Andere Apps können Tabs zum Tab „Aktivität“ hinzufügen. Die Aufgabenliste "
+"wird nur einmal geladen, sodass der gespeicherte Unter-Tab „Abgeschlossen“ "
+"ausgewählt bleibt. Der Typ „Anruf protokollieren“ wird als Anruf bezeichnet. "
+"Aktivitäten sind in der globalen Suche enthalten, und die Listensuche "
+"umfasst Aktivitätsfelder."
+
+#: __version__.py:38
+msgid ""
+"Offer activities as report fields and dashboard components. Click-to-call on "
+"an activity follows call access."
+msgstr ""
+"Aktivitäten als Berichtsfelder und Dashboard-Komponenten anbieten. Click-to-"
+"Call bei einer Aktivität folgt den Anrufberechtigungen."
+
+#: __version__.py:43
+msgid ""
+"Treat participants and the meeting host as owners, so view-own, change-own "
+"and delete-own include them and meeting activities match the calendar."
+msgstr ""
+"Teilnehmer und den Meeting-Gastgeber als Besitzer behandeln, sodass „Eigene "
+"anzeigen“, „Eigene ändern“ und „Eigene löschen“ sie einschließen und Meeting-"
+"Aktivitäten mit dem Kalender übereinstimmen."
+
+#: __version__.py:49
+msgid ""
+"Limit related-object choices to records the user can view. Enable "
+"notification templates for Activity. Show a Related To cell and plain status "
+"on rows listed from another record. Use the field label when a date cannot "
+"be in the past."
+msgstr ""
+"Die Auswahl verknüpfter Objekte auf Datensätze beschränken, die der Benutzer "
+"anzeigen darf. Benachrichtigungsvorlagen für Aktivitäten aktivieren. Eine "
+"Zelle „Bezogen auf“ und einen einfachen Status in Zeilen anzeigen, die von "
+"einem anderen Datensatz aus aufgelistet werden. Die Feldbezeichnung "
+"verwenden, wenn ein Datum nicht in der Vergangenheit liegen darf."
+
+#: __version__.py:56
+msgid ""
+"Limit related-record and custom calendar modules to opted-in models; fix "
+"Assigned To for all activity types, Related To save from Edit Details, and "
+"detail breadcrumbs; all-day form and date handling with calendar."
+msgstr ""
+"Verknüpfte Datensätze und benutzerdefinierte Kalendermodule auf aktivierte "
+"Modelle beschränken; „Zugewiesen an“ für alle Aktivitätstypen, das Speichern "
+"von „Bezogen auf“ über „Details bearbeiten“ und die Detail-"
+"Brotkrümelnavigation korrigieren; ganztägige Formular- und Datumsbehandlung "
+"mit dem Kalender."
+
+#: __version__.py:62
+msgid ""
+"Add Related To tab and related-object list column; tighten field visibility "
+"and row-access checks; stop Add Column from offering unrelated fields."
+msgstr ""
+"Tab „Bezogen auf“ und Listenspalte für verknüpfte Objekte hinzufügen; "
+"Feldsichtbarkeit und Zeilenzugriffsprüfungen verschärfen; verhindern, dass "
+"„Spalte hinzufügen“ nicht verwandte Felder anbietet."
+
+#: __version__.py:67
+msgid ""
+"Let users with full model permission list Task/Meeting/Call/Event tabs on a "
+"record. Fix TypeError when sending meeting invite emails."
+msgstr ""
+"Benutzern mit vollständiger Modellberechtigung erlauben, die Tabs Aufgabe/"
+"Meeting/Anruf/Ereignis auf einem Datensatz aufzulisten. TypeError beim "
+"Senden von Meeting-Einladungs-E-Mails beheben."
+
+#: __version__.py:72
+msgid ""
+"Stop a false \"Due Date cannot be in the past\" error on Event creation. Use "
+"datetime.timedelta directly in the meeting reminder task."
+msgstr ""
+"Eine fälschliche Fehlermeldung „Fälligkeitsdatum darf nicht in der "
+"Vergangenheit liegen“ bei der Erstellung von Ereignissen verhindern. "
+"datetime.timedelta direkt in der Meeting-Erinnerungsaufgabe verwenden."
+
+#: __version__.py:77
+msgid ""
+"Reject past dates for task due date and meeting/event start-end. Fix email "
+"pill suggestion-click race on activity and meeting forms. Gate email "
+"features on outgoing mail configuration; close cross-tenant gaps in the "
+"Activity API."
+msgstr ""
+"Vergangene Daten für das Fälligkeitsdatum von Aufgaben und Start/Ende von "
+"Meetings/Ereignissen ablehnen. Race Condition beim Klick auf E-Mail-Pill-"
+"Vorschläge in Aktivitäts- und Meeting-Formularen beheben. E-Mail-Funktionen "
+"von der Konfiguration für ausgehende E-Mails abhängig machen; "
+"mandantenübergreifende Lücken in der Activity-API schließen."
+
+#: __version__.py:83
+msgid ""
+"Derive list column labels from model verbose_name; stop forcing create-view "
+"labels to title case; wrap remaining user-facing strings with gettext; "
+"quieter history/audit display for activity models."
+msgstr ""
+"Bezeichnungen der Listenspalten aus dem verbose_name des Modells ableiten; "
+"Bezeichnungen in Erstellungsansichten nicht mehr in Titelschreibweise "
+"erzwingen; verbleibende benutzerseitige Zeichenketten mit gettext "
+"umschließen; ruhigere Verlaufs-/Audit-Anzeige für Aktivitätsmodelle."
+
+#: __version__.py:89
+msgid "Stop duplicate HTMX loads and excess requests on activity tabs."
+msgstr ""
+"Doppelte HTMX-Ladevorgänge und überflüssige Anfragen auf Aktivitäts-Tabs "
+"unterbinden."
+
+#: __version__.py:93
+msgid "Apply runtime viewport fit on activity tabs and type-tab list views."
+msgstr ""
+"Laufzeit-Viewport-Anpassung auf Aktivitäts-Tabs und Listenansichten der Typ-"
+"Tabs anwenden."
+
+#: __version__.py:97
 msgid ""
 "Prioritize the Duplicate list action on global and tab activity list views."
 msgstr ""
+"Die Aktion „Duplizieren“ in den globalen Aktivitätslisten und den "
+"Listenansichten der Tabs wird priorisiert."
 
+#: __version__.py:101
 msgid ""
 "Fix TaskCreateForm refresh targeting #TaskTab so new tasks appear without a "
 "full reload; enable table_auto on activity tab list views so sticky Actions "
@@ -34,12 +187,23 @@ msgid ""
 "timezones, and Meet link handling. Clear email suggestions on blur for "
 "activity and meeting forms."
 msgstr ""
+"TaskCreateForm-Aktualisierung korrigiert, sodass #TaskTab angesprochen wird "
+"und neue Aufgaben ohne vollständiges Neuladen erscheinen; table_auto in den "
+"Listenansichten des Aktivitäts-Tabs aktiviert, damit fixierte Aktionsspalten "
+"nicht abgeschnitten werden. Meeting-Erstellung: Einladungsberechtigungen, "
+"Zeitzonen und Meet-Link-Verarbeitung gehärtet. E-Mail-Vorschläge werden in "
+"Aktivitäts- und Meeting-Formularen beim Verlassen des Felds gelöscht."
 
+#: __version__.py:108
 msgid ""
 "Registered Activity for export_data. Improved activity tab hover styles and "
 "replaced fixed viewport list widths with flex-based layout."
 msgstr ""
+"Aktivität für export_data registriert. Hover-Stile des Aktivitäts-Tabs "
+"verbessert und feste Viewport-Breiten der Listen durch ein Flex-basiertes "
+"Layout ersetzt."
 
+#: __version__.py:113
 msgid ""
 "Optional Calls integration without a hard dependency: calls_enabled and "
 "get_phone_number template tags gate Call Now in the activity tab when the "
@@ -47,19 +211,36 @@ msgid ""
 "the manual call history list. Activity create form excludes "
 "call_duration_display."
 msgstr ""
+"Optionale Anrufintegration ohne harte Abhängigkeit: Die Template-Tags "
+"calls_enabled und get_phone_number steuern „Jetzt anrufen“ im Aktivitäts-"
+"Tab, wenn die Calls-App installiert ist. CallListView schließt Telefonie-"
+"Protokolle aus der manuellen Anrufhistorie aus. Das Formular zur "
+"Aktivitätserstellung schließt call_duration_display aus."
 
+#: __version__.py:120
 msgid ""
 "Simplified mail visibility so can_send_mail and can_view_mail follow parent-"
 "record change and view access. Activity tab Edit/Delete actions and email "
 "Send/Cancel/Snooze actions are gated on parent-record change/delete access "
 "with subordinate-aware ownership via get_allowed_user_ids()."
 msgstr ""
+"E-Mail-Sichtbarkeit vereinfacht, sodass can_send_mail und can_view_mail dem "
+"Änderungs- und Anzeigezugriff auf den übergeordneten Datensatz folgen. Die "
+"Aktionen Bearbeiten/Löschen im Aktivitäts-Tab sowie Senden/Abbrechen/"
+"Zurückstellen bei E-Mails sind an den Änderungs-/Löschzugriff auf den "
+"übergeordneten Datensatz gebunden, mit Vorgesetztenlogik für die "
+"Eigentümerschaft über get_allowed_user_ids()."
 
+#: __version__.py:127
 msgid ""
 "Constrained activity tab list table height for consistent scrolling. Added "
 "cursor-pointer to Pending and Completed Calls sub-tabs."
 msgstr ""
+"Höhe der Listentabelle im Aktivitäts-Tab für gleichmäßiges Scrollen "
+"begrenzt. cursor-pointer zu den Unter-Tabs „Ausstehende Anrufe“ und "
+"„Abgeschlossene Anrufe“ hinzugefügt."
 
+#: __version__.py:132
 msgid ""
 "Disabled base owner_filtration on EmailListView. Centralised get_main_url in "
 "the list-view mixin and fixed tab-calls typo in status update and activity "
@@ -68,7 +249,16 @@ msgid ""
 "reload trigger with project-wide jQuery convention. Fixed delete and bulk-"
 "action views that reverted to the wrong tab."
 msgstr ""
+"Basis-owner_filtration in EmailListView deaktiviert. get_main_url im "
+"Listenansicht-Mixin zentralisiert und Tippfehler tab-calls in der "
+"Statusaktualisierung und im Template des Aktivitäts-Tabs behoben. Das "
+"Erstellen von Aufgaben und Aktivitäten navigiert nun direkt zum richtigen "
+"Tab, statt nach dem Neuladen zum ersten Tab zurückzukehren; Auslöser für das "
+"Neuladen bei der Aufgabenerstellung an die projektweite jQuery-Konvention "
+"angeglichen. Lösch- und Massenaktionsansichten behoben, die zum falschen Tab "
+"zurückkehrten."
 
+#: __version__.py:141
 msgid ""
 "Fixed call duration field ordering and removed redundant validation; history "
 "tab now correctly identifies CallLog entries and displays call status. Use "
@@ -77,37 +267,37 @@ msgid ""
 "view_activity. Added meeting provider choices (Zoom, Google Meet, Microsoft "
 "Teams) on the Activity model."
 msgstr ""
+"Reihenfolge des Anrufdauer-Felds korrigiert und überflüssige Validierung "
+"entfernt; der Verlauf-Tab erkennt CallLog-Einträge nun korrekt und zeigt den "
+"Anrufstatus an. load_branding() TITLE wird als Fallback-Firmenname in "
+"Meeting-Einladungs-E-Mails verwendet. ActivityView ist auch für Benutzer mit "
+"view_own_activity zugänglich, nicht nur mit view_activity. Meeting-Anbieter "
+"(Zoom, Google Meet, Microsoft Teams) als Auswahlmöglichkeiten im Activity-"
+"Modell hinzugefügt."
 
-#, fuzzy
-#| msgid ""
-#| "Email-tab permissions corrected to add/view/change/delete own-record "
-#| "checks. Removed redundant fields attributes from create-view forms "
-#| "superseded by form_class. Adopted the horilla.utils.timezone shim, "
-#| "standardized first-party imports, and added class and method docstrings "
-#| "for pylint compliance."
+#: __version__.py:149
 msgid ""
 "Email-tab permissions corrected to add/view/change/delete own-record checks. "
 "Removed redundant fields attributes from create-view forms superseded by "
 "form_class. Adopted the utils.timezone shim, standardized first-party "
 "imports, and added class and method docstrings for pylint compliance."
 msgstr ""
-"Berechtigungen des E-Mail-Tabs wurden korrigiert, um eigene Datensätze "
-"hinzuzufügen/anzuzeigen/zu ändern/zu löschen. Redundante Feldattribute aus "
-"Erstellungsformularen entfernt und durch form_class ersetzt."
+"Berechtigungen des E-Mail-Tabs auf Prüfungen für das Hinzufügen/Anzeigen/"
+"Ändern/Löschen eigener Datensätze korrigiert. Überflüssige fields-Attribute "
+"aus Erstellungsformularen entfernt, da sie durch form_class ersetzt wurden. "
+"Den Shim utils.timezone übernommen, Importe für eigenen Code vereinheitlicht "
+"und Klassen- und Methoden-Docstrings für die pylint-Konformität hinzugefügt."
 
-#, fuzzy
-#| msgid ""
-#| "Activity forms aligned with HorillaModelForm layout: field_order, "
-#| "Meta.fields = \"__all__\", and Meta.exclude; save logic and HTMX behavior "
-#| "unchanged."
+#: __version__.py:156
 msgid ""
 "Activity forms aligned with ModelForm layout: field_order, Meta.fields = "
 "\"__all__\", and Meta.exclude; save logic and HTMX behavior unchanged."
 msgstr ""
-"Aktivitätsformulare wurden am HorillaModelForm-Layout ausgerichtet: "
-"field_order, Meta.fields und Meta.exclude; Speicherlogik und HTMX-Verhalten "
+"Aktivitätsformulare am ModelForm-Layout ausgerichtet: field_order, Meta."
+"fields = \"__all__\" und Meta.exclude; Speicherlogik und HTMX-Verhalten "
 "unverändert."
 
+#: __version__.py:161
 msgid ""
 "Meeting integration in activities: schedule meetings from activities, send "
 "invites and reminders, and display generated Zoom/Teams meeting links on "
@@ -117,6 +307,7 @@ msgstr ""
 "planen, Einladungen und Erinnerungen senden und generierte Zoom/Teams-"
 "Besprechungslinks in Aktivitätsdatensätzen anzeigen."
 
+#: __version__.py:166
 msgid ""
 "Release 1.10: activity ships under contrib with app label activity. "
 "AppLauncher, imports, namespaces, registrations, templates, and metadata "
@@ -127,6 +318,7 @@ msgstr ""
 "ausgeliefert. AppLauncher, Importe, Namespaces, Registrierungen, Vorlagen "
 "und Metadatenreferenzen wurden aktualisiert."
 
+#: __version__.py:172
 msgid ""
 "Reduced redundant history entries, improved Many-to-Many field "
 "representation, and added cleaner labels for mail events and activity "
@@ -136,6 +328,7 @@ msgstr ""
 "verbessert und klarere Bezeichnungen für Mail-Ereignisse und "
 "Aktivitätserstellung mit neuen Vorlagenfiltern hinzugefügt."
 
+#: __version__.py:178
 msgid ""
 "Improved activity workflow behavior. The Pending tab now shows all "
 "incomplete activitiesregardless of status label, and activity type "
@@ -144,293 +337,567 @@ msgstr ""
 "Verbessertes Aktivitäts-Workflow-Verhalten. Der Tab 'Ausstehend' zeigt nun "
 "alle unvollständigen Aktivitäten unabhängig vom Statuslabel an."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
-#| "utilities withhorilla.utils.decorators, horilla.utils.translation, and "
-#| "horilla.shortcuts where applicable."
+#: __version__.py:185
 msgid ""
-"Migrated from AppConfig to AppLauncher and replaced utilities "
-"withutils.decorators, utils.translation, and shortcuts where applicable."
+"Migrated from AppConfig to AppLauncher and replaced utilities withutils."
+"decorators, utils.translation, and shortcuts where applicable."
 msgstr ""
-"Migration von Django AppConfig zu Horilla AppLauncher und Ersatz der Django-"
-"Hilfsprogramme durch horilla.utils.decorators, horilla.utils.translation und "
-"horilla.shortcuts wo anwendbar."
+"Von AppConfig auf AppLauncher migriert und Hilfsprogramme durch utils."
+"decorators, utils.translation und shortcuts ersetzt, wo anwendbar."
 
+#: apps.py:18 models.py:257
 msgid "Activity"
 msgstr "Aktivität"
 
-msgid "Meeting Provider"
-msgstr "Besprechungsanbieter"
+#: dashboard.py:58
+msgid "Overdue Tasks"
+msgstr "Überfällige Aufgaben"
 
-msgid "Activities"
-msgstr "Aktivitäten"
+#: dashboard.py:75
+msgid "Tasks Today"
+msgstr "Heutige Aufgaben"
 
-msgid "Event"
-msgstr "Ereignis"
+#: dashboard.py:90
+msgid "Meetings Today"
+msgstr "Heutige Meetings"
 
-msgid "Meeting"
-msgstr "Besprechung"
+#: dashboard.py:107
+msgid "Events Today"
+msgstr "Heutige Ereignisse"
 
-msgid "Task"
-msgstr "Aufgabe"
+#: dashboard.py:140 dashboard.py:254
+msgid "Open Tasks by Owner"
+msgstr "Offene Aufgaben nach Besitzer"
 
-msgid "Log Call"
-msgstr "Anruf protokollieren"
+#: dashboard.py:145
+msgid "Unassigned"
+msgstr "Nicht zugewiesen"
 
-msgid "Not Started"
-msgstr "Nicht begonnen"
+#: dashboard.py:163 dashboard.py:210 dashboard.py:240
+msgid "Owner"
+msgstr "Besitzer"
 
-msgid "Scheduled"
-msgstr "Geplant"
+#: dashboard.py:173 dashboard.py:254
+msgid "Open Tasks by Priority"
+msgstr "Offene Aufgaben nach Priorität"
 
-msgid "In Progress"
-msgstr "In Bearbeitung"
-
-msgid "Waiting on Someone"
-msgstr "Warten auf jemanden"
-
-msgid "Completed"
-msgstr "Abgeschlossen"
-
-msgid "Cancelled"
-msgstr "Abgebrochen"
-
-msgid "Deferred"
-msgstr "Zurückgestellt"
-
-msgid "High"
-msgstr "Hoch"
-
-msgid "Medium"
-msgstr "Mittel"
-
-msgid "Low"
-msgstr "Niedrig"
-
-msgid "Inbound"
-msgstr "Eingehend"
-
-msgid "Outbound"
-msgstr "Ausgehend"
-
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "Google Meet"
-msgstr "Google Meet"
-
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
-
-msgid "Subject"
-msgstr "Betreff"
-
-msgid "Description"
-msgstr "Beschreibung"
-
-msgid "Activity Type"
-msgstr "Aktivitätstyp"
-
-msgid "Related Content Type"
-msgstr "Zugehöriger Inhaltstyp"
-
-msgid "Related To"
-msgstr "Bezogen auf"
-
-msgid "Status"
-msgstr "Status"
-
-msgid "Title"
-msgstr "Titel"
-
-msgid "Start Date"
-msgstr "Startdatum"
-
-msgid "End Date"
-msgstr "Enddatum"
-
-msgid "Location"
-msgstr "Ort"
-
-msgid "Online Meeting"
-msgstr "Online-Besprechung"
-
-msgid "Meeting Link"
-msgstr "Besprechungslink"
-
-msgid "All Day"
-msgstr "Ganztägig"
-
-msgid "Assigned To"
-msgstr "Zugewiesen an"
-
-msgid "Participants"
-msgstr "Teilnehmer"
-
-msgid "Meeting Host"
-msgstr "Besprechungsleiter"
-
-msgid "Activity Owner"
-msgstr "Aktivitätsverantwortlicher"
-
+#: dashboard.py:175 dashboard.py:233 models.py:141
 msgid "Priority"
 msgstr "Priorität"
 
-msgid "Due Date"
-msgstr "Fälligkeitsdatum"
+#: dashboard.py:195
+msgid "Today's Meetings & Events"
+msgstr "Heutige Meetings und Ereignisse"
 
-msgid "Recipient Email"
-msgstr "E-Mail des Empfängers"
+#: dashboard.py:196
+msgid "Everything scheduled for today, earliest first"
+msgstr "Alles, was für heute geplant ist, früheste zuerst"
 
-msgid "Call Duration"
-msgstr "Anrufdauer"
+#: dashboard.py:202
+msgid "No meetings or events today."
+msgstr "Heute keine Meetings oder Ereignisse."
 
-msgid "Call Duration (Seconds)"
-msgstr "Anrufdauer (Sekunden)"
+#: dashboard.py:207 models.py:58
+msgid "Subject"
+msgstr "Betreff"
 
-msgid "Call Type"
-msgstr "Anruftyp"
-
-msgid "Notes"
-msgstr "Notizen"
-
-msgid "Google Calendar Event ID"
-msgstr "Google Kalender-Ereignis-ID"
-
-msgid "Call Purpose"
-msgstr "Anrufzweck"
-
-msgid "External Participants"
-msgstr "Externe Teilnehmer"
-
-msgid "No Reminder"
-msgstr "Keine Erinnerung"
-
-msgid "5 minutes before"
-msgstr "5 Minuten vorher"
-
-msgid "10 minutes before"
-msgstr "10 Minuten vorher"
-
-msgid "15 minutes before"
-msgstr "15 Minuten vorher"
-
-msgid "30 minutes before"
-msgstr "30 Minuten vorher"
-
-msgid "1 hour before"
-msgstr "1 Stunde vorher"
-
-msgid "1 day before"
-msgstr "1 Tag vorher"
-
-msgid "Reminder"
-msgstr "Erinnerung"
-
-msgid "Invitation Email Template"
-msgstr "Einladungs-E-Mail-Vorlage"
-
-msgid "External guests will receive a meeting invite email."
-msgstr "Externe Gäste erhalten eine Einladungs-E-Mail zur Besprechung."
-
-msgid "Tasks"
-msgstr "Aufgaben"
-
-msgid "Meetings"
-msgstr "Besprechungen"
-
-msgid "Call"
-msgstr "Anruf"
-
-msgid "Email"
-msgstr "E-Mail"
-
-msgid "Events"
-msgstr "Ereignisse"
-
-msgid "Pending Tasks"
-msgstr "Ausstehende Aufgaben"
-
-msgid "Completed Tasks"
-msgstr "Abgeschlossene Aufgaben"
-
-msgid "Add Task"
-msgstr "Aufgabe hinzufügen"
-
-msgid "Pending Meetings"
-msgstr "Ausstehende Besprechungen"
-
-msgid "Completed Meetings"
-msgstr "Abgeschlossene Besprechungen"
-
-msgid "Add Meetings"
-msgstr "Besprechungen hinzufügen"
-
-msgid "Pending Calls"
-msgstr "Ausstehende Anrufe"
-
-msgid "Completed Calls"
-msgstr "Abgeschlossene Anrufe"
-
-msgid "Call History"
-msgstr ""
-
-#, fuzzy
-#| msgid "Call"
-msgid "Call Now"
-msgstr "Anruf"
-
-msgid "Add Call"
-msgstr "Anruf hinzufügen"
-
-msgid "Mails"
-msgstr "E-Mails"
-
-msgid "Drafts"
-msgstr "Entwürfe"
-
-msgid "Pending Events"
-msgstr "Ausstehende Ereignisse"
-
-msgid "Completed Events"
-msgstr "Abgeschlossene Ereignisse"
-
-msgid "Add Events"
-msgstr "Ereignisse hinzufügen"
-
-msgid "Join"
-msgstr "Beitreten"
-
-msgid "Send Email"
-msgstr "E-Mail senden"
-
-msgid "Calls"
-msgstr "Anrufe"
-
-msgid "You do not have permission to modify this item."
-msgstr "Sie haben keine Berechtigung, dieses Element zu bearbeiten."
-
-msgid "Purpose"
-msgstr "Zweck"
-
+#: dashboard.py:208
 msgid "Type"
 msgstr "Typ"
 
-msgid "Duration"
-msgstr "Dauer"
+#: dashboard.py:209
+msgid "Starts At"
+msgstr "Beginnt um"
 
+#: dashboard.py:219
+msgid "Tasks Due This Week"
+msgstr "Diese Woche fällige Aufgaben"
+
+#: dashboard.py:220
+msgid "Overdue tasks and tasks due in the next 7 days"
+msgstr ""
+"Überfällige Aufgaben und Aufgaben, die in den nächsten 7 Tagen fällig sind"
+
+#: dashboard.py:227
+msgid "No tasks due this week. You're all caught up!"
+msgstr ""
+"Diese Woche sind keine Aufgaben fällig. Sie sind auf dem neuesten Stand!"
+
+#: dashboard.py:232 models.py:46
+msgid "Task"
+msgstr "Aufgabe"
+
+#: dashboard.py:234
+msgid "Due"
+msgstr "Fällig"
+
+#: dashboard.py:235 models.py:80
+msgid "Status"
+msgstr "Status"
+
+#: dashboard.py:249 dashboard.py:271 menu.py:24 models.py:258 tour.py:35
+#: tour.py:44 tour.py:131 views/core.py:718
+msgid "Activities"
+msgstr "Aktivitäten"
+
+#: dashboard.py:258
+msgid "Who has the most open tasks"
+msgstr "Wer die meisten offenen Aufgaben hat"
+
+#: dashboard.py:259
+msgid "Open tasks grouped by urgency"
+msgstr "Offene Aufgaben nach Dringlichkeit gruppiert"
+
+#: forms.py:59
+msgid "All day: select the date(s) this covers. Time is not needed."
+msgstr ""
+"Ganztägig: Wählen Sie das Datum bzw. die Daten aus, die dies abdeckt. Eine "
+"Uhrzeit ist nicht erforderlich."
+
+#: forms.py:103 models.py:101
+msgid "Meeting Provider"
+msgstr "Besprechungsanbieter"
+
+#: forms.py:602
+msgid "Select Activity Type"
+msgstr "Aktivitätstyp auswählen"
+
+#: forms.py:740 forms.py:793
+msgid "Select Related Object"
+msgstr "Verknüpftes Objekt auswählen"
+
+#: forms.py:975
+msgid "Select Provider"
+msgstr "Anbieter auswählen"
+
+#: models.py:44
+msgid "Event"
+msgstr "Ereignis"
+
+#: models.py:45
+msgid "Meeting"
+msgstr "Besprechung"
+
+#: models.py:47 templates/activity_tab.html:37
+msgid "Call"
+msgstr "Anruf"
+
+#: models.py:52
+msgid "Inbound"
+msgstr "Eingehend"
+
+#: models.py:53
+msgid "Outbound"
+msgstr "Ausgehend"
+
+#: models.py:59
+msgid "Description"
+msgstr "Beschreibung"
+
+#: models.py:61
+msgid "Activity Type"
+msgstr "Aktivitätstyp"
+
+#: models.py:67
+msgid "Related Content Type"
+msgstr "Zugehöriger Inhaltstyp"
+
+#: models.py:73 tour.py:87 tour.py:110 views/core.py:927
+#: views/list_view/all_activity.py:90 views/list_view/global_views.py:37
+#: views/list_view/global_views.py:67 views/list_view/global_views.py:97
+#: views/list_view/global_views.py:127 views/list_view/mixins.py:58
+msgid "Related To"
+msgstr "Bezogen auf"
+
+#: models.py:84
+msgid "Title"
+msgstr "Titel"
+
+#: models.py:87
+msgid "Start Date"
+msgstr "Startdatum"
+
+#: models.py:90
+msgid "End Date"
+msgstr "Enddatum"
+
+#: models.py:93
+msgid "Location"
+msgstr "Ort"
+
+#: models.py:95
+msgid "Online Meeting"
+msgstr "Online-Besprechung"
+
+#: models.py:104
+msgid "Meeting Link"
+msgstr "Besprechungslink"
+
+#: models.py:106
+msgid "All Day"
+msgstr "Ganztägig"
+
+#: models.py:111
+msgid "Assigned To"
+msgstr "Zugewiesen an"
+
+#: models.py:117
+msgid "Participants"
+msgstr "Teilnehmer"
+
+#: models.py:125
+msgid "Meeting Host"
+msgstr "Besprechungsleiter"
+
+#: models.py:133
+msgid "Activity Owner"
+msgstr "Aktivitätsverantwortlicher"
+
+#: models.py:144
+msgid "Due Date"
+msgstr "Fälligkeitsdatum"
+
+#: models.py:147
+msgid "Recipient Email"
+msgstr "E-Mail des Empfängers"
+
+#: models.py:152
+msgid "Call Duration"
+msgstr "Anrufdauer"
+
+#: models.py:155
+msgid "Call Duration (seconds)"
+msgstr "Anrufdauer (Sekunden)"
+
+#: models.py:162
+msgid "Call Type"
+msgstr "Anruftyp"
+
+#: models.py:164
+msgid "Notes"
+msgstr "Notizen"
+
+#: models.py:170
+msgid "Google Calendar Event ID"
+msgstr "Google Kalender-Ereignis-ID"
+
+#: models.py:173
+msgid "Call Purpose"
+msgstr "Anrufzweck"
+
+#: models.py:178 templates/activity_create_form.html:7
+#: templates/meeting_create_form.html:5
+msgid "External Participants"
+msgstr "Externe Teilnehmer"
+
+#: models.py:181
+msgid "No Reminder"
+msgstr "Keine Erinnerung"
+
+#: models.py:182
+msgid "5 minutes before"
+msgstr "5 Minuten vorher"
+
+#: models.py:183
+msgid "10 minutes before"
+msgstr "10 Minuten vorher"
+
+#: models.py:184
+msgid "15 minutes before"
+msgstr "15 Minuten vorher"
+
+#: models.py:185
+msgid "30 minutes before"
+msgstr "30 Minuten vorher"
+
+#: models.py:186
+msgid "1 hour before"
+msgstr "1 Stunde vorher"
+
+#: models.py:187
+msgid "1 day before"
+msgstr "1 Tag vorher"
+
+#: models.py:194
+msgid "Reminder"
+msgstr "Erinnerung"
+
+#: models.py:202
+msgid "Invitation Email Template"
+msgstr "Einladungs-E-Mail-Vorlage"
+
+#: models.py:287
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before selecting an invitation email template."
+msgstr ""
+"Es ist keine Konfiguration für ausgehende E-Mails eingerichtet. Bitte "
+"konfigurieren Sie einen Mailserver, bevor Sie eine Einladungs-E-Mail-Vorlage "
+"auswählen."
+
+#: models.py:328
+#, python-format
+msgid "%(field)s cannot be in the past."
+msgstr "%(field)s darf nicht in der Vergangenheit liegen."
+
+#: models.py:338
+msgid "End date cannot be before the start date."
+msgstr "Das Enddatum darf nicht vor dem Startdatum liegen."
+
+#: models.py:343
+msgid "End time must be later than start time on the same date."
+msgstr "Die Endzeit muss am selben Datum nach der Startzeit liegen."
+
+#: models.py:347
+msgid "End date and time must be later than start date and time."
+msgstr "Enddatum und -uhrzeit müssen nach Startdatum und -uhrzeit liegen."
+
+#: models.py:420 models.py:428
+msgid "All Day Event"
+msgstr "Ganztägiges Ereignis"
+
+#: templates/activity_create_form.html:16 templates/meeting_create_form.html:14
+msgid "External guests will receive a meeting invite email."
+msgstr "Externe Gäste erhalten eine Einladungs-E-Mail zur Besprechung."
+
+#: templates/activity_related_to_tab.html:30
+msgid "You do not have permission to view this."
+msgstr "Sie haben keine Berechtigung, dies anzuzeigen."
+
+#: templates/activity_related_to_tab.html:35
+msgid "This activity is not related to any record."
+msgstr "Diese Aktivität ist keinem Datensatz zugeordnet."
+
+#: templates/activity_status_col.html:3
+msgid "Read-only"
+msgstr "Schreibgeschützt"
+
+#: templates/activity_tab.html:19 views/core.py:276 views/core.py:591
+#: views/core.py:674
+msgid "Tasks"
+msgstr "Aufgaben"
+
+#: templates/activity_tab.html:28 views/core.py:281 views/core.py:596
+#: views/core.py:679
+msgid "Meetings"
+msgstr "Besprechungen"
+
+#: templates/activity_tab.html:47
+msgid "Email"
+msgstr "E-Mail"
+
+#: templates/activity_tab.html:57 views/core.py:291 views/core.py:606
+#: views/core.py:689
+msgid "Events"
+msgstr "Ereignisse"
+
+#: templates/activity_tab.html:98
+msgid "Pending Tasks"
+msgstr "Ausstehende Aufgaben"
+
+#: templates/activity_tab.html:111
+msgid "Completed Tasks"
+msgstr "Abgeschlossene Aufgaben"
+
+#: templates/activity_tab.html:127
+msgid "Add Task"
+msgstr "Aufgabe hinzufügen"
+
+#: templates/activity_tab.html:159
+msgid "Pending Meetings"
+msgstr "Ausstehende Besprechungen"
+
+#: templates/activity_tab.html:172
+msgid "Completed Meetings"
+msgstr "Abgeschlossene Besprechungen"
+
+#: templates/activity_tab.html:188
+msgid "Add Meetings"
+msgstr "Besprechungen hinzufügen"
+
+#: templates/activity_tab.html:219
+msgid "Pending Calls"
+msgstr "Ausstehende Anrufe"
+
+#: templates/activity_tab.html:232
+msgid "Completed Calls"
+msgstr "Abgeschlossene Anrufe"
+
+#: templates/activity_tab.html:247
+msgid "Call History"
+msgstr "Anrufverlauf"
+
+#: templates/activity_tab.html:262
+msgid "Call Now"
+msgstr "Jetzt anrufen"
+
+#: templates/activity_tab.html:277
+msgid "Add Call"
+msgstr "Anruf hinzufügen"
+
+#: templates/activity_tab.html:309
+msgid "Mails"
+msgstr "E-Mails"
+
+#: templates/activity_tab.html:321
+msgid "Drafts"
+msgstr "Entwürfe"
+
+#: templates/activity_tab.html:333
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: templates/activity_tab.html:380
+msgid "Pending Events"
+msgstr "Ausstehende Ereignisse"
+
+#: templates/activity_tab.html:392
+msgid "Completed Events"
+msgstr "Abgeschlossene Ereignisse"
+
+#: templates/activity_tab.html:408
+msgid "Add Events"
+msgstr "Ereignisse hinzufügen"
+
+#: tour.py:30
+msgid "Working with Activities"
+msgstr "Arbeiten mit Aktivitäten"
+
+#: tour.py:32
+msgid ""
+"Find your tasks, meetings, calls and events, and open the record each one is "
+"for."
+msgstr ""
+"Finden Sie Ihre Aufgaben, Meetings, Anrufe und Ereignisse und öffnen Sie den "
+"jeweils zugehörigen Datensatz."
+
+#: tour.py:45
+msgid "The tasks, meetings, calls and events you have to do, in one list."
+msgstr ""
+"Die Aufgaben, Meetings, Anrufe und Ereignisse, die Sie erledigen müssen, in "
+"einer Liste."
+
+#: tour.py:48
+msgid "Tabs"
+msgstr "Tabs"
+
+#: tour.py:49
+msgid "Each tab shows one kind of activity: Tasks, Meetings, Calls or Events."
+msgstr ""
+"Jeder Tab zeigt eine Art von Aktivität: Aufgaben, Meetings, Anrufe oder "
+"Ereignisse."
+
+#: tour.py:56
+msgid "New"
+msgstr "Neu"
+
+#: tour.py:57
+msgid "Add a task, meeting, call or event."
+msgstr "Eine Aufgabe, ein Meeting, einen Anruf oder ein Ereignis hinzufügen."
+
+#: tour.py:63
+msgid "Layouts"
+msgstr "Layouts"
+
+#: tour.py:64
+msgid "Open this menu to choose how the activities are shown."
+msgstr "Öffnen Sie dieses Menü, um die Darstellung der Aktivitäten zu wählen."
+
+#: tour.py:72
+msgid "Pick a Layout"
+msgstr "Layout auswählen"
+
+#: tour.py:73
+msgid "List shows rows. Kanban shows cards in columns."
+msgstr "Die Liste zeigt Zeilen. Kanban zeigt Karten in Spalten."
+
+#: tour.py:81
+msgid "Open an Activity"
+msgstr "Eine Aktivität öffnen"
+
+#: tour.py:82
+msgid "Click a subject to open the activity."
+msgstr "Klicken Sie auf einen Betreff, um die Aktivität zu öffnen."
+
+#: tour.py:88
+msgid "The record the activity is for. Click it to open that record."
+msgstr ""
+"Der Datensatz, zu dem die Aktivität gehört. Klicken Sie darauf, um diesen "
+"Datensatz zu öffnen."
+
+#: tour.py:93
+msgid "Actions"
+msgstr "Aktionen"
+
+#: tour.py:94
+msgid "Edit, duplicate or delete the activity."
+msgstr "Die Aktivität bearbeiten, duplizieren oder löschen."
+
+#: tour.py:104
+msgid "One activity in full: what it is, when it is due and who it is for."
+msgstr ""
+"Eine Aktivität im Detail: was sie ist, wann sie fällig ist und für wen sie "
+"bestimmt ist."
+
+#: tour.py:106
+msgid "The status of the activity. Click one to update where it stands."
+msgstr ""
+"Der Status der Aktivität. Klicken Sie auf einen Status, um den "
+"Bearbeitungsstand zu aktualisieren."
+
+#: tour.py:111
+msgid "The record this activity is for."
+msgstr "Der Datensatz, zu dem diese Aktivität gehört."
+
+#: tour.py:126
+msgid "Inside an Activity"
+msgstr "In einer Aktivität"
+
+#: tour.py:128
+msgid ""
+"The status, details and tabs of an activity: the record it is for, notes and "
+"history."
+msgstr ""
+"Status, Details und Tabs einer Aktivität: der zugehörige Datensatz, Notizen "
+"und Verlauf."
+
+#: views/core.py:208
+msgid "Send Email"
+msgstr "E-Mail senden"
+
+#: views/core.py:286 views/core.py:601 views/core.py:684
+msgid "Calls"
+msgstr "Anrufe"
+
+#: views/core.py:443
+msgid "You do not have permission to modify this item."
+msgstr "Sie haben keine Berechtigung, dieses Element zu bearbeiten."
+
+#: views/core.py:717
 msgid "Schedule"
 msgstr "Planen"
 
+#: views/list_view/all_activity.py:109 views/list_view/mixins.py:100
 msgid "Duplicate"
 msgstr "Duplizieren"
 
+#: views/list_view/all_activity.py:149
 msgid "Invalid status."
 msgstr "Ungültiger Status."
 
+#: views/list_view/all_activity.py:155
 msgid "Activity not found."
 msgstr "Aktivität nicht gefunden."
 
-msgid "Status Updated."
-msgstr "Status aktualisiert."
+#: views/list_view/all_activity.py:165
+msgid "You don't have permission to change this activity."
+msgstr "Sie haben keine Berechtigung, diese Aktivität zu ändern."
+
+#: views/list_view/all_activity.py:171
+msgid "This record is read-only."
+msgstr "Dieser Datensatz ist schreibgeschützt."
+
+#: views/list_view/all_activity.py:180
+#, python-format
+msgid "Status changed from %(old)s to %(new)s."
+msgstr "Status von %(old)s auf %(new)s geändert."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,773 +16,1206 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:20
 msgid "Approvals"
 msgstr "Genehmigungen"
 
+#: dashboard.py:47 dashboard.py:74
+msgid "Pending Approvals"
+msgstr "Ausstehende Genehmigungen"
+
+#: dashboard.py:48
+msgid "Waiting for your decision"
+msgstr "Wartet auf Ihre Entscheidung"
+
+#: dashboard.py:52 dashboard.py:98 models.py:307
+msgid "Record"
+msgstr "Datensatz"
+
+#: forms.py:112
+msgid "Start approval when a new record is created."
+msgstr "Die Genehmigung starten, wenn ein neuer Datensatz erstellt wird."
+
+#: forms.py:113
+msgid "Start approval when an existing record is edited."
+msgstr ""
+"Die Genehmigung starten, wenn ein vorhandener Datensatz bearbeitet wird."
+
+#: forms.py:115
+msgid "Only one process can be active per module at a time."
+msgstr "Pro Modul kann jeweils nur ein Prozess aktiv sein."
+
+#: forms.py:141
 #, python-format
 msgid ""
 "'%(name)s' is already the active approval process for this module. "
 "Deactivate it before activating another."
 msgstr ""
-"'%(name)s' ist bereits der aktive Genehmigungsprozess fuer dieses Modul. "
+"'%(name)s' ist bereits der aktive Genehmigungsprozess für dieses Modul. "
 "Deaktivieren Sie ihn, bevor Sie einen anderen aktivieren."
 
-msgid "Select action"
-msgstr "Aktion auswaehlen"
+#: forms.py:166 forms.py:172 templates/approval_process_rule_compose.html:32
+#: templates/approval_process_rule_compose.html:95
+#: templates/partials/rule_action_summary.html:7 views/process_detail.py:468
+msgid "Edit Field"
+msgstr "Feld bearbeiten"
 
-msgid "Update field"
-msgstr "Feld aktualisieren"
-
-msgid "Assign task"
+#: forms.py:167 forms.py:173 templates/approval_process_rule_compose.html:43
+#: templates/approval_process_rule_compose.html:106
+#: templates/partials/rule_action_summary.html:14 views/process_detail.py:469
+msgid "Assign Task"
 msgstr "Aufgabe zuweisen"
 
+#: forms.py:168 forms.py:174 templates/approval_process_rule_compose.html:54
+#: templates/approval_process_rule_compose.html:117 views/process_detail.py:470
 msgid "Mail"
 msgstr "E-Mail"
 
+#: forms.py:169 forms.py:175 templates/approval_process_detail.html:201
+#: templates/approval_process_rule_compose.html:65
+#: templates/approval_process_rule_compose.html:128
+#: templates/approval_process_rule_compose_dynamic_fragment.html:206
+#: views/process_detail.py:471
 msgid "Notification"
 msgstr "Benachrichtigung"
 
+#: forms.py:189
 msgid "Approval: field to update"
 msgstr "Genehmigung: zu aktualisierendes Feld"
 
+#: forms.py:193 forms.py:233
 msgid "Ex: status"
 msgstr "Bsp: Status"
 
+#: forms.py:199
 msgid "Approval: updated value"
 msgstr "Genehmigung: aktualisierter Wert"
 
+#: forms.py:203
 msgid "Ex: Approved"
 msgstr "Bsp: Genehmigt"
 
+#: forms.py:209
 msgid "Approval: task title"
 msgstr "Genehmigung: Aufgabentitel"
 
+#: forms.py:213
 msgid "Follow up with requester"
 msgstr "Nachverfolgung mit dem Antragsteller"
 
+#: forms.py:219
 msgid "Approval: task description"
 msgstr "Genehmigung: Aufgabenbeschreibung"
 
+#: forms.py:229
 msgid "Rejection: field to update"
 msgstr "Ablehnung: zu aktualisierendes Feld"
 
+#: forms.py:239
 msgid "Rejection: updated value"
 msgstr "Ablehnung: aktualisierter Wert"
 
+#: forms.py:243
 msgid "Ex: Rejected"
 msgstr "Bsp: Abgelehnt"
 
+#: forms.py:249
 msgid "Rejection: task title"
 msgstr "Ablehnung: Aufgabentitel"
 
+#: forms.py:253
 msgid "Resolve and Resubmit"
-msgstr "Loesen und erneut einreichen"
+msgstr "Lösen und erneut einreichen"
 
+#: forms.py:259
 msgid "Rejection: task description"
 msgstr "Ablehnung: Aufgabenbeschreibung"
 
+#: forms.py:271
 msgid "Approval: email subject"
 msgstr "Genehmigung: E-Mail-Betreff"
 
+#: forms.py:276
 msgid "Approval: email body"
 msgstr "Genehmigung: E-Mail-Text"
 
+#: forms.py:281
 msgid "Rejection: email subject"
 msgstr "Ablehnung: E-Mail-Betreff"
 
+#: forms.py:286
 msgid "Rejection: email body"
 msgstr "Ablehnung: E-Mail-Text"
 
-msgid "Ex: manager"
+#: forms.py:345
+msgid ""
+"Rules are checked in this order; the first rule whose conditions match is "
+"used."
 msgstr ""
+"Regeln werden in dieser Reihenfolge geprüft; die erste Regel, deren "
+"Bedingungen zutreffen, wird verwendet."
 
+#: forms.py:532
+msgid "Ex: manager"
+msgstr "Z. B.: Manager"
+
+#: forms.py:540
+msgid "Position of this step. Steps are approved in ascending order."
+msgstr ""
+"Position dieses Schritts. Die Schritte werden in aufsteigender Reihenfolge "
+"genehmigt."
+
+#: forms.py:542
+msgid "Who will approve at this step."
+msgstr "Wer in diesem Schritt genehmigt."
+
+#: forms.py:544
+msgid "Select the role whose members can approve (used when approver is Role)."
+msgstr ""
+"Wählen Sie die Rolle aus, deren Mitglieder genehmigen können (wird "
+"verwendet, wenn der Genehmiger eine Rolle ist)."
+
+#: forms.py:548
+#: templates/approval_process_rule_compose_dynamic_fragment.html:38
+#: views/process.py:517
 msgid "User"
 msgstr "Benutzer"
 
+#: forms.py:549 models.py:196
+#: templates/approval_process_rule_compose_dynamic_fragment.html:41
+#: views/process.py:514
 msgid "Role"
 msgstr "Rolle"
 
-msgid "Record owner"
-msgstr "Datensatzinhaber"
+#: forms.py:550
+#: templates/approval_process_rule_compose_dynamic_fragment.html:49
+msgid "Record Owner"
+msgstr "Datensatzbesitzer"
 
-msgid "Select role"
-msgstr "Rolle auswaehlen"
-
+#: menu.py:18 models.py:114 views/process.py:74
 msgid "Approval Processes"
 msgstr "Genehmigungsprozesse"
 
+#: menu.py:41 templates/approval_job_detail_body.html:14 views/jobs.py:65
 msgid "Approval Jobs"
 msgstr "Genehmigungsaufgaben"
 
+#: mixin_extensions.py:123
+#, python-format
+msgid ""
+"%(model)s \"%(record)s\" is pending approval and cannot be viewed until a "
+"decision is made."
+msgstr ""
+"%(model)s „%(record)s“ wartet auf Genehmigung und kann erst nach einer "
+"Entscheidung angezeigt werden."
+
+#: models.py:33
 msgid "Name"
 msgstr "Name"
 
+#: models.py:40
 msgid "Model this process applies to."
 msgstr "Das Modell, auf das dieser Prozess angewendet wird."
 
+#: models.py:41 templates/approval_process_detail.html:37
 msgid "Module"
 msgstr "Modul"
 
-msgid "When record is created"
-msgstr "Bei Erstellung des Datensatzes"
+#: models.py:47
+msgid "When Record Is Created"
+msgstr "Wenn ein Datensatz erstellt wird"
 
+#: models.py:48
 msgid "Run this process when a new record is created."
-msgstr "Diesen Prozess ausfuehren, wenn ein neuer Datensatz erstellt wird."
+msgstr "Diesen Prozess ausführen, wenn ein neuer Datensatz erstellt wird."
 
-msgid "When record is edited"
-msgstr "Bei Bearbeitung des Datensatzes"
+#: models.py:52
+msgid "When Record Is Edited"
+msgstr "Wenn ein Datensatz bearbeitet wird"
 
+#: models.py:53
 msgid "Run this process when a record is edited."
-msgstr "Diesen Prozess ausfuehren, wenn ein Datensatz bearbeitet wird."
+msgstr "Diesen Prozess ausführen, wenn ein Datensatz bearbeitet wird."
 
-msgid "Create and Edit"
-msgstr "Erstellen und Bearbeiten"
-
-msgid "Create only"
-msgstr "Nur erstellen"
-
-msgid "Edit only"
-msgstr "Nur bearbeiten"
-
-msgid "Not set"
-msgstr "Nicht festgelegt"
-
-msgid "Approval process"
-msgstr "Genehmigungsprozess"
-
-msgid "Approval processes"
-msgstr "Genehmigungsprozesse"
-
-msgid ""
-"Per-rule JSON: approval_actions, rejection_actions, record_modification, "
-"process_admins (or rule-level admin overrides)."
-msgstr ""
-"JSON pro Regel: approval_actions, rejection_actions, record_modification, "
-"process_admins (oder Regel-Ebene Admin-Ueberschreibungen)."
-
-msgid "Order"
-msgstr "Reihenfolge"
-
-msgid "Sequence of this rule within the process."
-msgstr "Sequenz dieser Regel innerhalb des Prozesses."
-
-msgid "Approval process rule"
-msgstr "Genehmigungsprozessregel"
-
-msgid "Approval process rules"
-msgstr "Genehmigungsprozessregeln"
-
-msgid "Rule"
-msgstr "Regel"
-
-msgid "Specific user"
-msgstr "Bestimmter Benutzer"
-
-msgid "Manager of record owner"
-msgstr "Vorgesetzter des Datensatzinhabers"
-
-msgid "Sequence order of this step within the rule."
-msgstr "Sequenzreihenfolge dieses Schritts innerhalb der Regel."
-
-msgid "Identifier for the role (implementation-specific)."
-msgstr "Bezeichner fuer die Rolle (implementierungsspezifisch)."
-
-msgid "Approval step"
-msgstr "Genehmigungsschritt"
-
-msgid "Approval steps"
-msgstr "Genehmigungsschritte"
-
-msgid "step"
-msgstr ""
-
-msgid "Process rule"
-msgstr "Prozessregel"
-
-msgid "Field Name"
-msgstr "Feldname"
-
-msgid "Operator"
-msgstr "Operator"
-
-msgid "Value"
-msgstr "Wert"
-
-msgid "AND"
-msgstr "UND"
-
-msgid "OR"
-msgstr "ODER"
-
-msgid "Logical Operator"
-msgstr "Logischer Operator"
-
-msgid "Approval Condition"
-msgstr "Genehmigungsbedingung"
-
-msgid "Approval Conditions"
-msgstr "Genehmigungsbedingungen"
-
-msgid "Pending"
-msgstr "Ausstehend"
-
-msgid "Approved"
-msgstr "Genehmigt"
-
-msgid "Rejected"
-msgstr "Abgelehnt"
-
-msgid "Cancelled"
-msgstr "Abgebrochen"
-
-msgid "Primary key of the target object, stored as string."
-msgstr "Primaerschluessel des Zielobjekts, als Zeichenkette gespeichert."
-
-msgid "Status"
-msgstr "Status"
-
-msgid "The step currently awaiting decision, if any."
-msgstr ""
-"Der Schritt, der derzeit auf eine Entscheidung wartet, falls vorhanden."
-
-msgid ""
-"When set, overrides current_step's approver for this instance only, without "
-"altering the shared process rule's step configuration."
-msgstr ""
-
-msgid "Approval instance"
-msgstr "Genehmigungsinstanz"
-
-msgid "Approval instances"
-msgstr "Genehmigungsinstanzen"
-
-msgid "Approve"
-msgstr "Genehmigen"
-
-msgid "Reject"
-msgstr "Ablehnen"
-
-msgid "Approval decision"
-msgstr "Genehmigungsentscheidung"
-
-msgid "Approval decisions"
-msgstr "Genehmigungsentscheidungen"
-
-msgid "This record is pending approval and cannot be edited."
-msgstr ""
-"Dieser Datensatz wartet auf Genehmigung und kann nicht bearbeitet werden."
-
-msgid "Record has been submitted for approval."
-msgstr "Datensatz wurde zur Genehmigung eingereicht."
-
-msgid "Configure approval action"
-msgstr "Genehmigungsaktion konfigurieren"
-
-msgid "Configure rejection action"
-msgstr "Ablehnungsaktion konfigurieren"
-
-msgid "Field"
-msgstr "Feld"
-
-msgid "Select field"
-msgstr "Feld auswaehlen"
-
-msgid "Task title"
-msgstr "Aufgabentitel"
-
-msgid "Due basis"
-msgstr "Faelligkeitsbasis"
-
-msgid "Record submission date"
-msgstr "Einreichungsdatum des Datensatzes"
-
-msgid "Approval date"
-msgstr "Genehmigungsdatum"
-
-msgid "Rejection date"
-msgstr "Ablehnungsdatum"
-
-msgid "Due in days"
-msgstr "Faellig in Tagen"
-
-msgid "Not Started"
-msgstr "Nicht begonnen"
-
-msgid "In Progress"
-msgstr "In Bearbeitung"
-
-msgid "Completed"
-msgstr "Abgeschlossen"
-
-msgid "Priority"
-msgstr "Prioritaet"
-
-msgid "Low"
-msgstr "Niedrig"
-
-msgid "Medium"
-msgstr "Mittel"
-
-msgid "High"
-msgstr "Hoch"
-
-msgid "Task description"
-msgstr "Aufgabenbeschreibung"
-
-msgid "Mail template"
-msgstr "E-Mail-Vorlage"
-
-msgid "Select template"
-msgstr "Vorlage auswaehlen"
-
-msgid "To (email field / email / self)"
-msgstr "An (E-Mail-Feld / E-Mail / Selbst)"
-
-msgid "Also send to"
-msgstr "Auch senden an"
-
-msgid "Notification template"
-msgstr "Benachrichtigungsvorlage"
-
-msgid "To (record field / self)"
-msgstr "An (Datensatzfeld / Selbst)"
-
-msgid "Also notify to"
-msgstr "Auch benachrichtigen"
-
-msgid "Custom message (optional, overrides template)"
-msgstr "Benutzerdefinierte Nachricht (optional, ueberschreibt Vorlage)"
-
-msgid "Cancel"
-msgstr "Abbrechen"
-
-msgid "Apply"
-msgstr "Anwenden"
-
-msgid "Select value"
-msgstr "Wert auswaehlen"
-
-msgid "Approval History"
-msgstr "Genehmigungsverlauf"
-
-msgid "Resubmit this record for approval?"
-msgstr "Diesen Datensatz erneut zur Genehmigung einreichen?"
-
-msgid "Resubmit"
-msgstr "Erneut einreichen"
-
-msgid "Process"
-msgstr "Prozess"
-
-msgid "Requested By"
-msgstr "Angefordert von"
-
-msgid "Respond"
-msgstr "Antworten"
-
-#, fuzzy
-#| msgid "Current"
-msgid "Current Step"
-msgstr "Aktuell"
-
-#, fuzzy
-#| msgid "Completed"
-msgid "Completed Steps"
-msgstr "Abgeschlossen"
-
-#, fuzzy
-#| msgid "In Progress"
-msgid "Progress"
-msgstr "In Bearbeitung"
-
-msgid "Respond to Approval"
-msgstr "Auf Genehmigung antworten"
-
-msgid "Close"
-msgstr "Schliessen"
-
-msgid "Decision"
-msgstr "Entscheidung"
-
-msgid "Delegate"
-msgstr "Delegieren"
-
-msgid "Delegate To"
-msgstr "Delegieren an"
-
-msgid "Select user"
-msgstr "Benutzer auswaehlen"
-
-msgid "Response Note (Optional)"
-msgstr "Antwortnotiz (optional)"
-
-msgid "Add comments for your decision"
-msgstr "Kommentare zu Ihrer Entscheidung hinzufuegen"
-
-msgid "Submit Response"
-msgstr "Antwort einreichen"
-
-msgid "Execute on"
-msgstr "Ausfuehren bei"
-
-msgid "Edit"
-msgstr "Bearbeiten"
-
-msgid "Delete"
-msgstr "Loeschen"
-
-msgid "Conditions"
-msgstr "Bedingungen"
-
-msgid "Approver"
-msgstr "Genehmiger"
-
-msgid "Notify approver"
-msgstr "Genehmiger benachrichtigen"
-
-msgid "Email"
-msgstr "E-Mail"
-
-msgid "On approval"
-msgstr "Bei Genehmigung"
-
-msgid "Actions"
-msgstr "Aktionen"
-
-msgid "Template"
-msgstr "Vorlage"
-
-msgid "To"
-msgstr "An"
-
-msgid "Custom message"
-msgstr "Benutzerdefinierte Nachricht"
-
-msgid "On rejection"
-msgstr "Bei Ablehnung"
-
-msgid "Record modification"
-msgstr "Datensatzaenderung"
-
-msgid "Stage"
-msgstr "Stufe"
-
-msgid "While waiting for approval"
-msgstr "Waehrend der Wartezeit auf Genehmigung"
-
-msgid "All Fields"
-msgstr "Alle Felder"
-
-msgid "No Fields"
-msgstr "Keine Felder"
-
-msgid "When record is in rejected state"
-msgstr "Wenn der Datensatz im abgelehnten Zustand ist"
-
-msgid "No process rules yet. Use Add rule in the header above."
-msgstr ""
-"Noch keine Prozessregeln. Verwenden Sie Regel hinzufuegen im Kopfbereich "
-"oben."
-
+#: models.py:80
 msgid "Are you sure you want to deactivate this approval process?"
 msgstr ""
-"Sind Sie sicher, dass Sie diesen Genehmigungsprozess deaktivieren moechten?"
+"Sind Sie sicher, dass Sie diesen Genehmigungsprozess deaktivieren möchten?"
 
+#: models.py:84
 #, python-format
 msgid ""
 "Activating this will deactivate any other active approval process for the "
 "%(module)s module. Do you want to continue?"
 msgstr ""
-"Die Aktivierung deaktiviert jeden anderen aktiven Genehmigungsprozess fuer "
-"das Modul %(module)s. Moechten Sie fortfahren?"
+"Die Aktivierung deaktiviert jeden anderen aktiven Genehmigungsprozess für "
+"das Modul %(module)s. Möchten Sie fortfahren?"
 
-msgid "Action on approval"
+#: models.py:103
+msgid "Create and Edit"
+msgstr "Erstellen und Bearbeiten"
+
+#: models.py:105
+msgid "Create only"
+msgstr "Nur erstellen"
+
+#: models.py:107
+msgid "Edit only"
+msgstr "Nur bearbeiten"
+
+#: models.py:108
+msgid "Not set"
+msgstr "Nicht festgelegt"
+
+#: models.py:113 models.py:141
+msgid "Approval Process"
+msgstr "Genehmigungsprozess"
+
+#: models.py:132
+msgid ""
+"Per-rule JSON: approval_actions, rejection_actions, record_modification, "
+"process_admins (or rule-level admin overrides)."
+msgstr ""
+"JSON pro Regel: approval_actions, rejection_actions, record_modification, "
+"process_admins (oder Regel-Ebene Admin-Überschreibungen)."
+
+#: models.py:145 models.py:263
+#: templates/approval_process_rule_compose_dynamic_fragment.html:10
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: models.py:146
+msgid "Sequence of this rule within the process."
+msgstr "Sequenz dieser Regel innerhalb des Prozesses."
+
+#: models.py:152
+msgid "Approval Process Rule"
+msgstr "Genehmigungsprozessregel"
+
+#: models.py:153
+msgid "Approval Process Rules"
+msgstr "Genehmigungsprozessregeln"
+
+#: models.py:194
+msgid "Specific user"
+msgstr "Bestimmter Benutzer"
+
+#: models.py:195
+msgid "Manager of record owner"
+msgstr "Vorgesetzter des Datensatzinhabers"
+
+#: models.py:206
+msgid "Sequence order of this step within the rule."
+msgstr "Sequenzreihenfolge dieses Schritts innerhalb der Regel."
+
+#: models.py:226
+msgid "Identifier for the role (implementation-specific)."
+msgstr "Bezeichner für die Rolle (implementierungsspezifisch)."
+
+#: models.py:232
+msgid "Approval Step"
+msgstr "Genehmigungsschritt"
+
+#: models.py:233
+msgid "Approval Steps"
+msgstr "Genehmigungsschritte"
+
+#: models.py:248
+msgid "Process Rule"
+msgstr "Prozessregel"
+
+#: models.py:250
+msgid "Field Name"
+msgstr "Feldname"
+
+#: models.py:254
+msgid "Operator"
+msgstr "Operator"
+
+#: models.py:256 templates/action_config_popup.html:37
+msgid "Value"
+msgstr "Wert"
+
+#: models.py:259
+msgid "AND"
+msgstr "UND"
+
+#: models.py:259
+msgid "OR"
+msgstr "ODER"
+
+#: models.py:261
+msgid "Logical Operator"
+msgstr "Logischer Operator"
+
+#: models.py:268
+msgid "Approval Condition"
+msgstr "Genehmigungsbedingung"
+
+#: models.py:269
+msgid "Approval Conditions"
+msgstr "Genehmigungsbedingungen"
+
+#: models.py:283
+msgid "Pending"
+msgstr "Ausstehend"
+
+#: models.py:284
+msgid "Approved"
+msgstr "Genehmigt"
+
+#: models.py:285
+msgid "Rejected"
+msgstr "Abgelehnt"
+
+#: models.py:286
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: models.py:293 templates/approval_process_detail.html:54
+msgid "Rule"
+msgstr "Regel"
+
+#: models.py:304
+msgid "Primary key of the target object, stored as string."
+msgstr "Primärschlüssel des Zielobjekts, als Zeichenkette gespeichert."
+
+#: models.py:316 templates/approval_history_detail.html:56
+msgid "Requested By"
+msgstr "Angefordert von"
+
+#: models.py:324 templates/action_config_popup.html:82
+#: templates/approval_history_detail.html:49
+#: templates/approval_job_detail_body.html:49
+msgid "Status"
+msgstr "Status"
+
+#: models.py:333
+msgid "The step currently awaiting decision, if any."
+msgstr ""
+"Der Schritt, der derzeit auf eine Entscheidung wartet, falls vorhanden."
+
+#: models.py:343
+msgid ""
+"When set, overrides current_step's approver for this instance only, without "
+"altering the shared process rule's step configuration."
+msgstr ""
+"Wenn gesetzt, überschreibt dies den Genehmiger von current_step nur für "
+"diese Instanz, ohne die Schrittkonfiguration der gemeinsamen Prozessregel zu "
+"ändern."
+
+#: models.py:351
+msgid "Approval Instance"
+msgstr "Genehmigungsinstanz"
+
+#: models.py:352
+msgid "Approval Instances"
+msgstr "Genehmigungsinstanzen"
+
+#: models.py:394 templates/approval_job_respond_modal.html:20
+msgid "Approve"
+msgstr "Genehmigen"
+
+#: models.py:395 templates/approval_job_respond_modal.html:21
+msgid "Reject"
+msgstr "Ablehnen"
+
+#: models.py:402
+msgid "Instance"
+msgstr "Instanz"
+
+#: models.py:408
+msgid "Step"
+msgstr "Schritt"
+
+#: models.py:417
+msgid "Decided By"
+msgstr "Entschieden von"
+
+#: models.py:423 templates/approval_job_respond_modal.html:13
+msgid "Decision"
+msgstr "Entscheidung"
+
+#: models.py:425
+msgid "Comment"
+msgstr "Kommentar"
+
+#: models.py:427
+msgid "Decided At"
+msgstr "Entschieden am"
+
+#: models.py:432
+msgid "Approval Decision"
+msgstr "Genehmigungsentscheidung"
+
+#: models.py:433
+msgid "Approval Decisions"
+msgstr "Genehmigungsentscheidungen"
+
+#: templates/action_config_popup.html:3
+msgid "Configure Approval Action"
+msgstr "Genehmigungsaktion konfigurieren"
+
+#: templates/action_config_popup.html:5
+msgid "Configure Rejection Action"
+msgstr "Ablehnungsaktion konfigurieren"
+
+#: templates/action_config_popup.html:17
+msgid "Field"
+msgstr "Feld"
+
+#: templates/action_config_popup.html:30
+msgid "Select Field"
+msgstr "Feld auswählen"
+
+#: templates/action_config_popup.html:50
+msgid "Task Title"
+msgstr "Aufgabentitel"
+
+#: templates/action_config_popup.html:59
+msgid "Due Basis"
+msgstr "Fälligkeitsbasis"
+
+#: templates/action_config_popup.html:64
+msgid "Record Submission Date"
+msgstr "Einreichungsdatum des Datensatzes"
+
+#: templates/action_config_popup.html:65
+msgid "Approval Date"
+msgstr "Genehmigungsdatum"
+
+#: templates/action_config_popup.html:66
+msgid "Rejection Date"
+msgstr "Ablehnungsdatum"
+
+#: templates/action_config_popup.html:70
+msgid "Due In Days"
+msgstr "Fällig in Tagen"
+
+#: templates/action_config_popup.html:87
+msgid "Not Started"
+msgstr "Nicht begonnen"
+
+#: templates/action_config_popup.html:88
+msgid "In Progress"
+msgstr "In Bearbeitung"
+
+#: templates/action_config_popup.html:89
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: templates/action_config_popup.html:93
+msgid "Priority"
+msgstr "Priorität"
+
+#: templates/action_config_popup.html:98
+msgid "Low"
+msgstr "Niedrig"
+
+#: templates/action_config_popup.html:99
+msgid "Medium"
+msgstr "Mittel"
+
+#: templates/action_config_popup.html:100
+msgid "High"
+msgstr "Hoch"
+
+#: templates/action_config_popup.html:105
+msgid "Task Description"
+msgstr "Aufgabenbeschreibung"
+
+#: templates/action_config_popup.html:116
+msgid "Mail Template"
+msgstr "E-Mail-Vorlage"
+
+#: templates/action_config_popup.html:120
+#: templates/action_config_popup.html:161
+msgid "Select Template"
+msgstr "Vorlage auswählen"
+
+#: templates/action_config_popup.html:130
+msgid "To (email field / email / self)"
+msgstr "An (E-Mail-Feld / E-Mail / Selbst)"
+
+#: templates/action_config_popup.html:142
+msgid "Also Send To"
+msgstr "Auch senden an"
+
+#: templates/action_config_popup.html:157
+msgid "Notification Template"
+msgstr "Benachrichtigungsvorlage"
+
+#: templates/action_config_popup.html:171
+msgid "To (record field / self)"
+msgstr "An (Datensatzfeld / Selbst)"
+
+#: templates/action_config_popup.html:183
+msgid "Also Notify To"
+msgstr "Auch benachrichtigen"
+
+#: templates/action_config_popup.html:197
+msgid "Custom message (optional, overrides template)"
+msgstr "Benutzerdefinierte Nachricht (optional, überschreibt Vorlage)"
+
+#: templates/action_config_popup.html:208
+msgid "Apply"
+msgstr "Anwenden"
+
+#: templates/action_config_popup.html:258
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: templates/action_value_widget_fragment.html:5
+msgid "Select Value"
+msgstr "Wert auswählen"
+
+#: templates/approval_history_detail.html:15 views/history.py:71
+#: views/jobs.py:71
+msgid "Approval History"
+msgstr "Genehmigungsverlauf"
+
+#: templates/approval_history_detail.html:25
+msgid "Resubmit this record for approval?"
+msgstr "Diesen Datensatz erneut zur Genehmigung einreichen?"
+
+#: templates/approval_history_detail.html:30
+msgid "Resubmit"
+msgstr "Erneut einreichen"
+
+#: templates/approval_history_detail.html:42
+#: templates/approval_job_detail_body.html:42
+msgid "Process"
+msgstr "Prozess"
+
+#: templates/approval_job_detail_body.html:29 views/jobs.py:146
+msgid "Respond"
+msgstr "Antworten"
+
+#: templates/approval_job_detail_body.html:56
+msgid "Current Step"
+msgstr "Aktueller Schritt"
+
+#: templates/approval_job_detail_body.html:63
+msgid "Completed Steps"
+msgstr "Abgeschlossene Schritte"
+
+#: templates/approval_job_detail_body.html:70
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: templates/approval_job_respond_modal.html:9
+msgid "Respond to Approval"
+msgstr "Auf Genehmigung antworten"
+
+#: templates/approval_job_respond_modal.html:22
+msgid "Delegate"
+msgstr "Delegieren"
+
+#: templates/approval_job_respond_modal.html:26
+msgid "Delegate To"
+msgstr "Delegieren an"
+
+#: templates/approval_job_respond_modal.html:28
+#: templates/approval_process_rule_compose_dynamic_fragment.html:84
+msgid "Select User"
+msgstr "Benutzer auswählen"
+
+#: templates/approval_job_respond_modal.html:42
+msgid "Response Note (Optional)"
+msgstr "Antwortnotiz (optional)"
+
+#: templates/approval_job_respond_modal.html:48
+msgid "Add comments for your decision"
+msgstr "Kommentare zu Ihrer Entscheidung hinzufügen"
+
+#: templates/approval_job_respond_modal.html:53
+msgid "Submit Response"
+msgstr "Antwort einreichen"
+
+#: templates/approval_process_detail.html:39 views/process.py:118
+msgid "Execute on"
+msgstr "Ausführen bei"
+
+#: templates/approval_process_detail.html:63
+#: templates/approval_process_detail.html:64 views/process.py:123
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: templates/approval_process_detail.html:81
+#: templates/approval_process_detail.html:82 views/history.py:101
+#: views/process.py:135
+msgid "Delete"
+msgstr "Löschen"
+
+#: templates/approval_process_detail.html:124
+msgid "Conditions"
+msgstr "Bedingungen"
+
+#: templates/approval_process_detail.html:164
+#: templates/approval_process_detail.html:180
+#: templates/approval_process_rule_compose_dynamic_fragment.html:12
+msgid "Approver"
+msgstr "Genehmiger"
+
+#: templates/approval_process_detail.html:193
+#: templates/approval_process_rule_compose_dynamic_fragment.html:183
+msgid "Notify Approver"
+msgstr "Genehmiger benachrichtigen"
+
+#: templates/approval_process_detail.html:197
+#: templates/approval_process_rule_compose_dynamic_fragment.html:195
+msgid "Email"
+msgstr "E-Mail"
+
+#: templates/approval_process_detail.html:214
+msgid "When Approved"
+msgstr "Bei Genehmigung"
+
+#: templates/approval_process_detail.html:214
+msgid "Actions run after the record is approved"
+msgstr "Aktionen, die nach der Genehmigung des Datensatzes ausgeführt werden"
+
+#: templates/approval_process_detail.html:232
+msgid "No actions run when the record is approved."
+msgstr "Bei Genehmigung des Datensatzes werden keine Aktionen ausgeführt."
+
+#: templates/approval_process_detail.html:241
+msgid "When Rejected"
+msgstr "Bei Ablehnung"
+
+#: templates/approval_process_detail.html:241
+msgid "Actions run after the record is rejected"
+msgstr "Aktionen, die nach der Ablehnung des Datensatzes ausgeführt werden"
+
+#: templates/approval_process_detail.html:259
+msgid "No actions run when the record is rejected."
+msgstr "Bei Ablehnung des Datensatzes werden keine Aktionen ausgeführt."
+
+#: templates/approval_process_detail.html:269
+#: templates/approval_process_rule_compose_dynamic_fragment.html:213
+msgid "Record Modification"
+msgstr "Datensatzänderung"
+
+#: templates/approval_process_detail.html:295
+#: templates/approval_process_rule_compose_dynamic_fragment.html:224
+#: templates/approval_process_rule_compose_dynamic_fragment.html:271
+msgid "Stage"
+msgstr "Stufe"
+
+#: templates/approval_process_detail.html:302
+#: templates/approval_process_detail.html:352
+#: templates/approval_process_rule_compose_dynamic_fragment.html:219
+#: templates/approval_process_rule_compose_dynamic_fragment.html:313
+msgid "While Waiting For Approval"
+msgstr "Während auf Genehmigung gewartet wird"
+
+#: templates/approval_process_detail.html:305
+#: templates/approval_process_detail.html:326
+#: templates/approval_process_detail.html:354
+#: templates/approval_process_detail.html:373
+#: templates/approval_process_rule_compose_dynamic_fragment.html:246
+#: templates/approval_process_rule_compose_dynamic_fragment.html:290
+#: templates/approval_process_rule_compose_dynamic_fragment.html:330
+#: templates/approval_process_rule_compose_dynamic_fragment.html:362
+msgid "All Fields"
+msgstr "Alle Felder"
+
+#: templates/approval_process_detail.html:316
+#: templates/approval_process_detail.html:337
+#: templates/approval_process_detail.html:365
+#: templates/approval_process_detail.html:384
+#: templates/approval_process_rule_compose_dynamic_fragment.html:238
+#: templates/approval_process_rule_compose_dynamic_fragment.html:293
+#: templates/approval_process_rule_compose_dynamic_fragment.html:327
+#: templates/approval_process_rule_compose_dynamic_fragment.html:365
+msgid "No Fields"
+msgstr "Keine Felder"
+
+#: templates/approval_process_detail.html:323
+#: templates/approval_process_detail.html:371
+#: templates/approval_process_rule_compose_dynamic_fragment.html:266
+#: templates/approval_process_rule_compose_dynamic_fragment.html:348
+msgid "When Record Is In Rejected State"
+msgstr "Wenn der Datensatz abgelehnt ist"
+
+#: templates/approval_process_detail.html:409
+msgid "No process rules yet. Use Add rule in the header above."
+msgstr ""
+"Noch keine Prozessregeln. Verwenden Sie Regel hinzufügen im Kopfbereich oben."
+
+#: templates/approval_process_rule_compose.html:15
+msgid "Action On Approval"
 msgstr "Aktion bei Genehmigung"
 
+#: templates/approval_process_rule_compose.html:16
+msgid ""
+"Runs automatically once the record is approved. You can select more than "
+"one. Edit Field: set a field on the record. Assign Task: create a follow-up "
+"task. Mail / Notification: send a message."
+msgstr ""
+"Wird automatisch ausgeführt, sobald der Datensatz genehmigt wurde. Sie "
+"können mehrere auswählen. Feld bearbeiten: ein Feld im Datensatz setzen. "
+"Aufgabe zuweisen: eine Folgeaufgabe erstellen. E-Mail / Benachrichtigung: "
+"eine Nachricht senden."
+
+#: templates/approval_process_rule_compose.html:20
+#: templates/approval_process_rule_compose.html:83
 msgid "Selected:"
-msgstr "Ausgewaehlt:"
+msgstr "Ausgewählt:"
 
-msgid "Update Field"
-msgstr "Feld aktualisieren"
+#: templates/approval_process_rule_compose.html:20
+#: templates/approval_process_rule_compose.html:83
+msgid "none"
+msgstr "keine"
 
-msgid "Assign Task"
-msgstr "Aufgabe zuweisen"
-
-msgid "Action on rejection"
+#: templates/approval_process_rule_compose.html:78
+msgid "Action On Rejection"
 msgstr "Aktion bei Ablehnung"
 
-msgid "Who should approve"
-msgstr "Wer soll genehmigen"
+#: templates/approval_process_rule_compose.html:79
+msgid ""
+"Runs automatically if the record is rejected. You can select more than one. "
+"Edit Field: set a field on the record. Assign Task: create a follow-up task. "
+"Mail / Notification: send a message."
+msgstr ""
+"Wird automatisch ausgeführt, wenn der Datensatz abgelehnt wird. Sie können "
+"mehrere auswählen. Feld bearbeiten: ein Feld im Datensatz setzen. Aufgabe "
+"zuweisen: eine Folgeaufgabe erstellen. E-Mail / Benachrichtigung: eine "
+"Nachricht senden."
 
-msgid "Approver type"
+#: templates/approval_process_rule_compose_dynamic_fragment.html:4
+msgid "Who Should Approve"
+msgstr "Wer genehmigen soll"
+
+#: templates/approval_process_rule_compose_dynamic_fragment.html:5
+msgid ""
+"Add the approvers for this rule. Each row is one approval step; the order "
+"number sets when that approver is asked."
+msgstr ""
+"Fügen Sie die Genehmiger für diese Regel hinzu. Jede Zeile ist ein "
+"Genehmigungsschritt; die Reihenfolgenummer legt fest, wann dieser Genehmiger "
+"angefragt wird."
+
+#: templates/approval_process_rule_compose_dynamic_fragment.html:11
+msgid "Approver Type"
 msgstr "Genehmigertyp"
 
+#: templates/approval_process_rule_compose_dynamic_fragment.html:73
 msgid "Approver will be resolved from the record owner at runtime."
 msgstr "Der Genehmiger wird zur Laufzeit aus dem Datensatzinhaber ermittelt."
 
-msgid "Add More Approvers"
-msgstr "Weitere Genehmiger hinzufuegen"
+#: templates/approval_process_rule_compose_dynamic_fragment.html:75
+msgid "Resolved From Record Owner"
+msgstr "Aus dem Datensatzbesitzer ermittelt"
 
-msgid "Set overall approval method"
+#: templates/approval_process_rule_compose_dynamic_fragment.html:96
+#: templates/approval_process_rule_compose_dynamic_fragment.html:97
+msgid "Remove approver"
+msgstr "Genehmiger entfernen"
+
+#: templates/approval_process_rule_compose_dynamic_fragment.html:120
+msgid "Add More Approvers"
+msgstr "Weitere Genehmiger hinzufügen"
+
+#: templates/approval_process_rule_compose_dynamic_fragment.html:128
+msgid "Set Overall Approval Method"
 msgstr "Gesamte Genehmigungsmethode festlegen"
 
+#: templates/approval_process_rule_compose_dynamic_fragment.html:129
+msgid "Anyone: one approval is enough. Everyone: all approvers must approve."
+msgstr ""
+"Jeder: Eine Genehmigung genügt. Alle: Alle Genehmiger müssen genehmigen."
+
+#: templates/approval_process_rule_compose_dynamic_fragment.html:142
 msgid "Anyone"
 msgstr "Jeder"
 
+#: templates/approval_process_rule_compose_dynamic_fragment.html:145
 msgid "Everyone"
 msgstr "Alle"
 
-msgid "Specify the order"
+#: templates/approval_process_rule_compose_dynamic_fragment.html:152
+msgid "Specify The Order"
 msgstr "Reihenfolge festlegen"
 
+#: templates/approval_process_rule_compose_dynamic_fragment.html:153
+msgid ""
+"Sequential: approvers are asked one by one in step order. Parallel: all "
+"approvers are asked at the same time."
+msgstr ""
+"Nacheinander: Die Genehmiger werden in der Reihenfolge der Schritte einzeln "
+"angefragt. Parallel: Alle Genehmiger werden gleichzeitig angefragt."
+
+#: templates/approval_process_rule_compose_dynamic_fragment.html:166
 msgid "Sequential"
 msgstr "Sequenziell"
 
+#: templates/approval_process_rule_compose_dynamic_fragment.html:169
 msgid "Parallel"
 msgstr "Parallel"
 
-msgid "Record Modification"
-msgstr "Datensatzaenderung"
+#: templates/approval_process_rule_compose_dynamic_fragment.html:184
+msgid "Tell approvers when a request is waiting for them."
+msgstr "Genehmiger benachrichtigen, wenn eine Anfrage auf sie wartet."
 
-msgid "Configure field access per approval stage (sequential approval)."
+#: templates/approval_process_rule_compose_dynamic_fragment.html:214
+msgid ""
+"Choose which fields users can edit at each approval stage, while the record "
+"is waiting for approval and after it is rejected."
 msgstr ""
-"Feldzugriff pro Genehmigungsstufe konfigurieren (sequenzielle Genehmigung)."
+"Legen Sie fest, welche Felder Benutzer in jeder Genehmigungsphase bearbeiten "
+"dürfen, während der Datensatz auf Genehmigung wartet und nachdem er "
+"abgelehnt wurde."
 
-msgid "Field access"
-msgstr "Feldzugriff"
+#: templates/approval_process_rule_compose_dynamic_fragment.html:214
+msgid ""
+"Choose which fields users can edit while the record is waiting for approval "
+"and after it is rejected. One setting applies to the whole process (Anyone, "
+"Parallel, or a single approver)."
+msgstr ""
+"Legen Sie fest, welche Felder Benutzer bearbeiten dürfen, während der "
+"Datensatz auf Genehmigung wartet und nachdem er abgelehnt wurde. Eine "
+"Einstellung gilt für den gesamten Prozess (Jeder, Parallel oder ein "
+"einzelner Genehmiger)."
 
+#: templates/approval_process_rule_compose_dynamic_fragment.html:254
+#: templates/approval_process_rule_compose_dynamic_fragment.html:301
+#: templates/approval_process_rule_compose_dynamic_fragment.html:338
+#: templates/approval_process_rule_compose_dynamic_fragment.html:373
 msgid "Specific Fields"
 msgstr "Bestimmte Felder"
 
-msgid ""
-"One setting applies to the whole process (Anyone, Parallel, or a single "
-"approver)."
-msgstr ""
-"Eine Einstellung gilt fuer den gesamten Prozess (Jeder, Parallel oder ein "
-"einzelner Genehmiger)."
-
+#: templates/approval_tabs/job_details_tab.html:4
 msgid "Edit Policy While Waiting"
-msgstr "Bearbeitungsrichtlinie waehrend des Wartens"
+msgstr "Bearbeitungsrichtlinie während des Wartens"
 
+#: templates/approval_tabs/job_details_tab.html:6
 msgid "All fields are editable."
 msgstr "Alle Felder sind bearbeitbar."
 
+#: templates/approval_tabs/job_details_tab.html:9
 msgid "Only specific fields are editable"
 msgstr "Nur bestimmte Felder sind bearbeitbar"
 
+#: templates/approval_tabs/job_details_tab.html:16
 msgid "No fields are editable while waiting."
-msgstr "Keine Felder sind waehrend des Wartens bearbeitbar."
+msgstr "Keine Felder sind während des Wartens bearbeitbar."
 
+#: templates/partials/rule_action_summary.html:8
+msgid "Set"
+msgstr "Setzen"
+
+#: templates/partials/rule_action_summary.html:8
+msgid "to"
+msgstr "auf"
+
+#: templates/partials/rule_action_summary.html:16
+msgid "Create task"
+msgstr "Aufgabe erstellen"
+
+#: templates/partials/rule_action_summary.html:18
+msgid "Due in"
+msgstr "Fällig in"
+
+#: templates/partials/rule_action_summary.html:19
+msgid "day(s)"
+msgstr "Tag(en)"
+
+#: templates/partials/rule_action_summary.html:21
+msgid "priority"
+msgstr "Priorität"
+
+#: templates/partials/rule_action_summary.html:31
+msgid "Send Mail"
+msgstr "E-Mail senden"
+
+#: templates/partials/rule_action_summary.html:35
+#: templates/partials/rule_action_summary.html:48
+msgid "To"
+msgstr "An"
+
+#: templates/partials/rule_action_summary.html:37
+#: templates/partials/rule_action_summary.html:50
+msgid "Also"
+msgstr "Außerdem"
+
+#: templates/partials/rule_action_summary.html:44
+msgid "Send Notification"
+msgstr "Benachrichtigung senden"
+
+#: templates/partials/rule_action_summary.html:53
+msgid "Custom message"
+msgstr "Benutzerdefinierte Nachricht"
+
+#: templates/record_fields_fragment.html:9
+#: templates/record_fields_fragment.html:14
 msgid "Select Fields"
-msgstr "Felder auswaehlen"
+msgstr "Felder auswählen"
 
-msgid "No fields available"
-msgstr "Keine Felder verfuegbar"
+#: templates/record_fields_fragment.html:22
+msgid "No Fields Available"
+msgstr "Keine Felder verfügbar"
 
+#: utils.py:783 view_extensions.py:130
+msgid "This record is pending approval and cannot be edited."
+msgstr ""
+"Dieser Datensatz wartet auf Genehmigung und kann nicht bearbeitet werden."
+
+#: view_extensions.py:156
+msgid "Record has been submitted for approval."
+msgstr "Datensatz wurde zur Genehmigung eingereicht."
+
+#: views/history.py:199 views/jobs_detail.py:217
 msgid "This approval no longer exists."
 msgstr "Diese Genehmigung existiert nicht mehr."
 
+#: views/history.py:230 views/jobs_detail.py:246
 msgid ""
 "Module not found: the linked record no longer exists. The approval entry has "
 "been removed."
 msgstr ""
-"Modul nicht gefunden: Der verknuepfte Datensatz existiert nicht mehr. Der "
+"Modul nicht gefunden: Der verknüpfte Datensatz existiert nicht mehr. Der "
 "Genehmigungseintrag wurde entfernt."
 
-msgid "Only the original requester can resubmit this record."
-msgstr ""
+#: views/history.py:334
+msgid "You do not have permission to resubmit this record."
+msgstr "Sie haben keine Berechtigung, diesen Datensatz erneut einzureichen."
 
+#: views/history.py:367
 msgid "No approver step configured."
-msgstr ""
+msgstr "Kein Genehmigerschritt konfiguriert."
 
+#: views/history.py:387
 msgid "Record resubmitted for approval."
 msgstr "Datensatz erneut zur Genehmigung eingereicht."
 
-msgid "Only the original requester can update this task."
-msgstr ""
+#: views/history.py:417
+msgid "You do not have permission to update this task."
+msgstr "Sie haben keine Berechtigung, diese Aufgabe zu aktualisieren."
 
+#: views/history.py:425
 msgid "Invalid task status."
-msgstr ""
+msgstr "Ungültiger Aufgabenstatus."
 
+#: views/history.py:431
 msgid "Invalid related record."
-msgstr ""
+msgstr "Ungültiger zugehöriger Datensatz."
 
+#: views/history.py:445
 msgid "Task status updated successfully."
 msgstr "Aufgabenstatus erfolgreich aktualisiert."
 
+#: views/history.py:466 views/jobs_detail_tabs.py:174
 msgid "Details"
 msgstr "Details"
 
+#: views/history.py:474 views/jobs_detail_tabs.py:180
 msgid "Decision Timeline"
 msgstr "Entscheidungszeitachse"
 
+#: views/history.py:482 views/jobs_detail_tabs.py:186
 msgid "Tasks"
 msgstr "Aufgaben"
 
-msgid "Step"
-msgstr "Schritt"
+#: views/history.py:503
+msgid "You do not have access to this approval."
+msgstr "Sie haben keinen Zugriff auf diese Genehmigung."
 
+#: views/history.py:567 views/jobs_detail_tabs.py:267
 msgid "Cycle"
 msgstr "Zyklus"
 
-msgid "Decided By"
-msgstr "Entschieden von"
-
-msgid "Comment"
-msgstr "Kommentar"
-
-msgid "Decided At"
-msgstr "Entschieden am"
-
+#: views/history.py:592 views/jobs_detail_tabs.py:296
 msgid "Current (After Resubmit)"
 msgstr "Aktuell (nach erneuter Einreichung)"
 
+#: views/history.py:594 views/jobs_detail_tabs.py:298
 msgid "Previous"
 msgstr "Vorherig"
 
+#: views/history.py:600 views/jobs_detail_tabs.py:304
 msgid "Current"
 msgstr "Aktuell"
 
-msgid "Subject"
-msgstr "Betreff"
-
-msgid "Due Date"
-msgstr "Faelligkeitsdatum"
-
+#: views/jobs.py:42
 msgid "My Approval Jobs"
 msgstr "Meine Genehmigungsaufgaben"
 
-msgid "You are not an approver for this job."
-msgstr "Sie sind kein Genehmiger fuer diese Aufgabe."
+#: views/jobs_detail.py:267 views/jobs_detail_tabs.py:209
+msgid "You do not have access to this approval job."
+msgstr "Sie haben keinen Zugriff auf diesen Genehmigungsauftrag."
 
+#: views/jobs_detail.py:391
+msgid "You are not an approver for this job."
+msgstr "Sie sind kein Genehmiger für diese Aufgabe."
+
+#: views/jobs_detail.py:458
 msgid "Module not found: the record linked to this approval no longer exists."
 msgstr ""
-"Modul nicht gefunden: Der mit dieser Genehmigung verknuepfte Datensatz "
+"Modul nicht gefunden: Der mit dieser Genehmigung verknüpfte Datensatz "
 "existiert nicht mehr."
 
-#, fuzzy
-#| msgid "You are not an approver for this job."
+#: views/jobs_detail.py:826
 msgid "You are not the approver for this job."
-msgstr "Sie sind kein Genehmiger fuer diese Aufgabe."
+msgstr "Sie sind nicht der Genehmiger für diesen Auftrag."
 
-#, fuzzy
-#| msgid "Approval decision"
+#: views/jobs_detail.py:830
 msgid "Invalid decision."
-msgstr "Genehmigungsentscheidung"
+msgstr "Ungültige Entscheidung."
 
+#: views/jobs_detail.py:835 views/jobs_detail.py:852
 msgid "No pending step found."
-msgstr ""
+msgstr "Kein ausstehender Schritt gefunden."
 
+#: views/jobs_detail.py:865
 msgid "Approval delegated successfully."
 msgstr "Genehmigung erfolgreich delegiert."
 
+#: views/jobs_detail.py:883
 msgid "Approval rejected."
 msgstr "Genehmigung abgelehnt."
 
+#: views/jobs_detail.py:906
 msgid "Approved. Waiting for other approvers."
 msgstr "Genehmigt. Warten auf andere Genehmiger."
 
+#: views/jobs_detail.py:925 views/jobs_detail.py:959
 msgid "Approval completed."
 msgstr "Genehmigung abgeschlossen."
 
+#: views/jobs_detail.py:941
 msgid "Approved and moved to next approver."
-msgstr "Genehmigt und zum naechsten Genehmiger verschoben."
+msgstr "Genehmigt und zum nächsten Genehmiger verschoben."
 
-#, fuzzy
-#| msgid "You are not an approver for this job."
+#: views/jobs_detail_tabs.py:64
 msgid "You are not the approver for this pending job."
-msgstr "Sie sind kein Genehmiger fuer diese Aufgabe."
+msgstr "Sie sind nicht der Genehmiger für diesen ausstehenden Auftrag."
 
-msgid "Only the original requester can edit this rejected record."
+#: views/jobs_detail_tabs.py:74
+msgid "You do not have permission to edit this rejected record."
 msgstr ""
+"Sie haben keine Berechtigung, diesen abgelehnten Datensatz zu bearbeiten."
 
-msgid "Only the original requester can edit this approved record."
+#: views/jobs_detail_tabs.py:84
+msgid "You do not have permission to edit this approved record."
 msgstr ""
+"Sie haben keine Berechtigung, diesen genehmigten Datensatz zu bearbeiten."
 
-#, fuzzy
-#| msgid "This record is pending approval and cannot be edited."
+#: views/jobs_detail_tabs.py:89
 msgid "This record's approval status does not allow edits."
-msgstr ""
-"Dieser Datensatz wartet auf Genehmigung und kann nicht bearbeitet werden."
+msgstr "Der Genehmigungsstatus dieses Datensatzes erlaubt keine Bearbeitung."
 
-#, fuzzy
-#| msgid "Record owner"
+#: views/jobs_detail_tabs.py:94
 msgid "Record not found."
-msgstr "Datensatzinhaber"
+msgstr "Datensatz nicht gefunden."
 
+#: views/jobs_detail_tabs.py:99
 msgid "Invalid field."
-msgstr ""
+msgstr "Ungültiges Feld."
 
-#, fuzzy
-#| msgid "All fields are editable."
+#: views/jobs_detail_tabs.py:105 views/jobs_detail_tabs.py:112
+#: views/jobs_detail_tabs.py:118
 msgid "Field is not editable."
-msgstr "Alle Felder sind bearbeitbar."
+msgstr "Das Feld ist nicht bearbeitbar."
 
+#: views/jobs_detail_tabs.py:124
 msgid "Unknown field."
-msgstr ""
+msgstr "Unbekanntes Feld."
 
+#: views/jobs_detail_tabs.py:147
 msgid "Invalid value."
-msgstr ""
+msgstr "Ungültiger Wert."
 
-#, fuzzy
-#| msgid "Update field"
+#: views/jobs_detail_tabs.py:150
 msgid "Failed to update field."
-msgstr "Feld aktualisieren"
+msgstr "Das Feld konnte nicht aktualisiert werden."
 
+#: views/jobs_detail_tabs.py:153
 msgid "Field updated successfully."
 msgstr "Feld erfolgreich aktualisiert."
 
-msgid "Model"
-msgstr "Modell"
+#: views/process.py:75
+msgid "Set up approval rules and routing for your records."
+msgstr ""
+"Richten Sie Genehmigungsregeln und Weiterleitungen für Ihre Datensätze ein."
 
-msgid "Active"
-msgstr "Aktiv"
-
-msgid "Approval Process"
-msgstr "Genehmigungsprozess"
-
-msgid "Rule criteria"
+#: views/process.py:216
+msgid "Rule Criteria"
 msgstr "Regelkriterien"
 
+#: views/process.py:224 views/process.py:326
 msgid "When should this rule apply?"
 msgstr "Wann soll diese Regel gelten?"
 
+#: views/process.py:251
 #, python-format
 msgid "Rule %(order)s — Criteria"
 msgstr "Regel %(order)s — Kriterien"
 
-msgid "Add process rule"
-msgstr "Prozessregel hinzufuegen"
+#: views/process.py:437
+msgid "Update Process Rule"
+msgstr "Prozessregel aktualisieren"
 
-msgid "Edit process rule"
-msgstr "Prozessregel bearbeiten"
+#: views/process.py:437
+msgid "Create Process Rule"
+msgstr "Prozessregel erstellen"
 
+#: views/process.py:511
+msgid "Record owner"
+msgstr "Datensatzinhaber"
+
+#: views/process.py:523
+#, python-format
+msgid ""
+"The same approver is added more than once (%(type)s). Each approver can be "
+"added only once per rule."
+msgstr ""
+"Derselbe Genehmiger wurde mehrfach hinzugefügt (%(type)s). Jeder Genehmiger "
+"kann pro Regel nur einmal hinzugefügt werden."
+
+#: views/process.py:528
+msgid "Add at least one approver in 'Who should approve'."
+msgstr ""
+"Fügen Sie unter „Wer genehmigen soll“ mindestens einen Genehmiger hinzu."
+
+#: views/process.py:572
 msgid "A rule with this order already exists for this process."
 msgstr ""
-"Eine Regel mit dieser Reihenfolge existiert bereits fuer diesen Prozess."
+"Eine Regel mit dieser Reihenfolge existiert bereits für diesen Prozess."
 
+#: views/process.py:590
 msgid "Process rule updated successfully."
 msgstr "Prozessregel erfolgreich aktualisiert."
 
+#: views/process.py:592
 msgid "Process rule created successfully."
 msgstr "Prozessregel erfolgreich erstellt."
 
+#: views/process.py:675
 msgid "activated"
 msgstr "aktiviert"
 
+#: views/process.py:675
 msgid "deactivated"
 msgstr "deaktiviert"
 
+#: views/process.py:680
 #, python-format
 msgid ""
 "%(name)s %(status)s successfully. %(deactivated)s deactivated for this "
 "module."
 msgstr ""
-"%(name)s %(status)s erfolgreich. %(deactivated)s fuer dieses Modul "
+"%(name)s %(status)s erfolgreich. %(deactivated)s für dieses Modul "
 "deaktiviert."
 
+#: views/process_detail.py:300
 msgid "Add Rule"
-msgstr "Regel hinzufuegen"
+msgstr "Regel hinzufügen"
 
+#: views/process_detail.py:321
 msgid "Edit Process"
 msgstr "Prozess bearbeiten"
+
+#: views/process_detail.py:394
+msgid "Self (User who triggered)"
+msgstr "Selbst (Benutzer, der ausgelöst hat)"

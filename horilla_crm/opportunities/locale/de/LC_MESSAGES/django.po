@@ -8,256 +8,518 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:15 dashboard.py:347 dashboard.py:367 menu.py:37 models.py:512
+#: tour.py:33 tour.py:62
 msgid "Opportunities"
 msgstr "Verkaufschancen"
 
-#, fuzzy
-#| msgid "Opportunity Score"
+#: dashboard.py:46 dashboard.py:84
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: dashboard.py:58
 msgid "Opportunities by Lead Source"
-msgstr "Bewertung der Verkaufschance"
+msgstr "Verkaufschancen nach Interessentenquelle"
 
-#, fuzzy
-#| msgid "Opportunity Stage"
+#: dashboard.py:64 models.py:428
+msgid "Lead Source"
+msgstr "Lead-Quelle"
+
+#: dashboard.py:88
 msgid "Opportunities by Stage"
-msgstr "Verkaufsphasen"
+msgstr "Verkaufschancen nach Phase"
 
-#, fuzzy
-#| msgid "Opportunity Name"
+#: dashboard.py:90 dashboard.py:206 dashboard.py:332 models.py:390
+msgid "Stage"
+msgstr "Phase"
+
+#: dashboard.py:100 dashboard.py:263
+#: templates/opportunities/select_closed_stage.html:48
+msgid "Won"
+msgstr "Gewonnen"
+
+#: dashboard.py:100
+msgid "In Progress/Lost"
+msgstr "In Bearbeitung/Verloren"
+
+#: dashboard.py:105
 msgid "Opportunity Win Rate"
-msgstr "Name der Verkaufschance"
+msgstr "Gewinnquote der Verkaufschancen"
 
-#, fuzzy
-#| msgid "Opportunity Stage"
+#: dashboard.py:110
+msgid "Status"
+msgstr "Status"
+
+#: dashboard.py:123
+msgid "<10K"
+msgstr "<10 Tsd."
+
+#: dashboard.py:123
+msgid "10K-50K"
+msgstr "10–50 Tsd."
+
+#: dashboard.py:123
+msgid "50K-100K"
+msgstr "50–100 Tsd."
+
+#: dashboard.py:123
+msgid "100K+"
+msgstr "100+ Tsd."
+
+#: dashboard.py:138
 msgid "Opportunities by Value Range"
-msgstr "Verkaufsphasen"
+msgstr "Verkaufschancen nach Wertbereich"
 
-msgid "Closed Won Opportunities"
-msgstr "Abgeschlossene gewonnene Chancen"
+#: dashboard.py:143
+msgid "Value Range"
+msgstr "Wertbereich"
 
+#: dashboard.py:195 dashboard.py:351
+msgid "Deals by Stage"
+msgstr "Deals nach Phase"
+
+#: dashboard.py:234 dashboard.py:351
+msgid "Won Revenue by Month"
+msgstr "Gewonnener Umsatz nach Monat"
+
+#: dashboard.py:240
+msgid "Won Revenue"
+msgstr "Gewonnener Umsatz"
+
+#: dashboard.py:258 dashboard.py:372
+msgid "My Win / Loss"
+msgstr "Meine Gewinn-/Verlustquote"
+
+#: dashboard.py:260
 #, python-format
-msgid "%(fields)s is required for each team member (row %(row_id)s)."
+msgid "Closed deals: %(rate)d%% won"
+msgstr "Abgeschlossene Deals: %(rate)d%% gewonnen"
+
+#: dashboard.py:263 templates/opportunities/select_closed_stage.html:75
+msgid "Lost"
+msgstr "Verloren"
+
+#: dashboard.py:269
+msgid "Closed deals"
+msgstr "Abgeschlossene Deals"
+
+#: dashboard.py:285
+msgid "Open Deals"
+msgstr "Offene Deals"
+
+#: dashboard.py:298
+msgid "Won Deals"
+msgstr "Gewonnene Deals"
+
+#: dashboard.py:316
+msgid "Deals Closing in the Next 30 Days"
+msgstr "Deals mit Abschluss in den nächsten 30 Tagen"
+
+#: dashboard.py:317
+msgid "Open deals expected to close soon, earliest first"
+msgstr "Offene Deals, deren Abschluss bald erwartet wird, die frühesten zuerst"
+
+#: dashboard.py:324
+msgid "No deals closing in the next 30 days."
+msgstr "Keine Deals mit Abschluss in den nächsten 30 Tagen."
+
+#: dashboard.py:329 menu.py:91 models.py:511 models.py:852 models.py:1346
+msgid "Opportunity"
+msgstr "Verkaufschance"
+
+#: dashboard.py:330 models.py:457
+msgid "Account"
+msgstr "Konto"
+
+#: dashboard.py:331 models.py:367
+#: templates/opportunity_split/split_tab_content.html:25
+msgid "Amount"
+msgstr "Betrag"
+
+#: dashboard.py:333 models.py:385
+msgid "Close Date"
+msgstr "Abschlussdatum"
+
+#: dashboard.py:338 models.py:421 models.py:791 models.py:805
+msgid "Owner"
+msgstr "Inhaber"
+
+#: dashboard.py:355
+msgid "Value of deals at each stage, including closed won and lost"
 msgstr ""
-"%(fields)s ist fuer jedes Teammitglied erforderlich (Zeile %(row_id)s)."
+"Wert der Deals in jeder Phase, einschließlich abgeschlossen gewonnen und "
+"verloren"
 
-msgid "At least one valid condition row must be provided."
-msgstr "Es muss mindestens eine gültige Bedingungszeile angegeben werden."
+#: dashboard.py:355
+msgid "Closed-won revenue over the last 6 months"
+msgstr "Abgeschlossener gewonnener Umsatz der letzten 6 Monate"
 
+#: dashboard.py:373
+msgid "Closed deals: won against lost"
+msgstr "Abgeschlossene Deals: gewonnen im Vergleich zu verloren"
+
+#: forms.py:46
+msgid "Auto-Calculated from Stage"
+msgstr "Automatisch aus der Phase berechnet"
+
+#: forms.py:113 forms.py:187
+msgid "e.g. Acme Corp - Annual License Renewal"
+msgstr "z. B. Acme Corp - Verlängerung der Jahreslizenz"
+
+#: forms.py:568
+#, python-format
+msgid "%(fields)s is required for member row %(row_id)s."
+msgstr "%(fields)s ist für Mitgliedszeile %(row_id)s erforderlich."
+
+#: forms.py:588 forms.py:649
+msgid "Add at least one member."
+msgstr "Fügen Sie mindestens ein Mitglied hinzu."
+
+#: forms.py:642
+#, python-format
+msgid "%(fields)s is required for member row %(row)s."
+msgstr "%(fields)s ist für Mitgliedszeile %(row)s erforderlich."
+
+#: forms.py:722
 msgid "Select Team"
 msgstr "Team auswählen"
 
+#: forms.py:723
 msgid "Select a team to add all its default members to this opportunity"
 msgstr ""
 "Wählen Sie ein Team aus, um alle Standardmitglieder dieser Verkaufschance "
 "hinzuzufügen"
 
+#: menu.py:70 models.py:813 tour.py:86
 msgid "Opportunity Team"
 msgstr "Verkaufsteam"
 
-msgid "Opportunity"
-msgstr "Verkaufschance"
-
+#: menu.py:105
 msgid "Opportunity Team Settings"
 msgstr "Einstellungen für Verkaufsteam"
 
+#: menu.py:114 views/opportunity_split/settings.py:122
 msgid "Opportunity Split Settings"
 msgstr "Einstellungen für Verkaufsaufteilung"
 
+#: menu.py:124 views/big_deal_alert.py:65
 msgid "Big Deal Alerts"
 msgstr "Großgeschäfts-Alarme"
 
-msgid "Open"
-msgstr "Offen"
+#: models.py:37 views/opportunity_stages/custom.py:75
+msgid "Prospecting"
+msgstr "Kundenakquise"
 
+#: models.py:38 views/opportunity_stages/custom.py:81
+msgid "Qualification"
+msgstr "Qualifizierung"
+
+#: models.py:39 views/opportunity_stages/custom.py:87
+msgid "Needs Analysis"
+msgstr "Bedarfsanalyse"
+
+#: models.py:40 views/opportunity_stages/custom.py:93
+msgid "Value Proposition"
+msgstr "Wertangebot"
+
+#: models.py:42 views/opportunity_stages/custom.py:99
+msgid "Id. Decision Makers"
+msgstr "Identifikation der Entscheidungsträger"
+
+#: models.py:48 views/opportunity_stages/custom.py:105
+msgid "Perception Analysis"
+msgstr "Wahrnehmungsanalyse"
+
+#: models.py:54 views/opportunity_stages/custom.py:111
+msgid "Proposal/Price Quote"
+msgstr "Angebot/Preisangebot"
+
+#: models.py:59 views/opportunity_stages/custom.py:117
+msgid "Negotiation/Review"
+msgstr "Verhandlung/Überprüfung"
+
+#: models.py:60 models.py:70 views/core/detail.py:68
+#: views/opportunity_stages/custom.py:123
 msgid "Closed Won"
 msgstr "Abgeschlossen - Gewonnen"
 
+#: models.py:61 models.py:71 views/core/detail.py:78
+#: views/opportunity_stages/custom.py:128
 msgid "Closed Lost"
 msgstr "Abgeschlossen - Verloren"
 
+#: models.py:69
+msgid "Open"
+msgstr "Offen"
+
+#: models.py:74
 msgid "Stage Name"
 msgstr "Phasenname"
 
+#: models.py:76
 msgid "Order"
 msgstr "Reihenfolge"
 
+#: models.py:81 models.py:397
 msgid "Probability"
 msgstr "Wahrscheinlichkeit"
 
+#: models.py:82
 msgid "Default probability percentage for this stage"
-msgstr "Standard-Wahrscheinlichkeitsprozentsatz fuer diese Stufe"
+msgstr "Standard-Wahrscheinlichkeitsprozentsatz für diese Stufe"
 
-msgid "Is Final Stage"
-msgstr "Ist Endphase"
-
+#: models.py:89
 msgid "Stage Type"
 msgstr "Phasentyp"
 
+#: models.py:90
 msgid "Type of stage - Open, Closed Won, or Closed Lost"
 msgstr "Phasentyp – Offen, Abgeschlossen Gewonnen oder Abgeschlossen Verloren"
 
+#: models.py:108
 msgid "Order must be a non-negative integer."
 msgstr "Die Reihenfolge muss eine ganze Zahl größer oder gleich Null sein."
 
+#: models.py:309
 msgid "Opportunity Stage"
 msgstr "Verkaufsphasen"
 
+#: models.py:310 templates/opportunity_stage/oppor_stages_initialize.html:25
 msgid "Opportunity Stages"
 msgstr "Verkaufsphasen"
 
+#: models.py:329
+msgid "Existing Customer - Upgrade"
+msgstr "Bestandskunde – Upgrade"
+
+#: models.py:330
+msgid "Existing Customer - Replacement"
+msgstr "Bestandskunde – Ersatz"
+
+#: models.py:331
+msgid "Existing Customer - Downgrade"
+msgstr "Bestandskunde – Downgrade"
+
+#: models.py:332
+msgid "New Customer"
+msgstr "Neukunde"
+
+#: models.py:336
 msgid "Website"
 msgstr "Webseite"
 
+#: models.py:337
 msgid "Referral"
 msgstr "Empfehlung"
 
+#: models.py:338
 msgid "Event"
 msgstr "Ereignis"
 
+#: models.py:339
 msgid "Campaign"
 msgstr "Kampagne"
 
+#: models.py:340
 msgid "Phone"
 msgstr "Telefon"
 
+#: models.py:341 models.py:363
 msgid "Email"
 msgstr "E-Mail"
 
+#: models.py:342
 msgid "Social Media"
 msgstr "Soziale Medien"
 
+#: models.py:343
 msgid "Partner"
 msgstr "Partner"
 
+#: models.py:344
 msgid "Other"
 msgstr "Andere"
 
+#: models.py:348
+msgid "Omitted"
+msgstr "Ausgelassen"
+
+#: models.py:349
+msgid "Pipeline"
+msgstr "Pipeline"
+
+#: models.py:350
+msgid "Best Case"
+msgstr "Bestes Szenario"
+
+#: models.py:351
+msgid "Commit"
+msgstr "Zugesagt"
+
+#: models.py:352 views/core/detail.py:223
+msgid "Closed"
+msgstr "Schließen"
+
+#: models.py:356
+msgid "Yet to Fulfill"
+msgstr "Noch zu erfüllen"
+
+#: models.py:357
+msgid "Partially Delivered"
+msgstr "Teilweise geliefert"
+
+#: models.py:358
+msgid "Completely Delivered"
+msgstr "Vollständig geliefert"
+
+#: models.py:361
 msgid "Opportunity Name"
 msgstr "Name der Verkaufschance"
 
-msgid "Amount"
-msgstr "Betrag"
-
+#: models.py:374 models.py:1245
 msgid "Expected Revenue"
 msgstr "Erwarteter Umsatz"
 
+#: models.py:381
 msgid "Quantity"
 msgstr "Menge"
 
+#: models.py:382
 msgid "Total Opportunity Quantity"
 msgstr "Gesamtanzahl der Chancen"
 
-msgid "Close Date"
-msgstr "Abschlussdatum"
-
-msgid "Stage"
-msgstr "Phase"
-
+#: models.py:398
 msgid "Probability percentage (0-100)"
 msgstr "Wahrscheinlichkeitsprozentsatz (0-100)"
 
+#: models.py:402 models.py:800 views/core/forms.py:137 views/core/forms.py:247
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:405
 msgid "Next Step"
 msgstr "Nächster Schritt"
 
+#: models.py:408
 msgid "Opportunity Score"
 msgstr "Bewertung der Verkaufschance"
 
+#: models.py:415
 msgid "Primary Campaign Source"
 msgstr "Primäre Kampagnenquelle"
 
-msgid "Owner"
-msgstr "Inhaber"
-
+#: models.py:422
 msgid "Opportunity Owner"
 msgstr "Inhaber der Chance"
 
+#: models.py:425
 msgid "Type"
 msgstr "Typ"
 
-msgid "Lead Source"
-msgstr "Lead-Quelle"
-
+#: models.py:435
 msgid "Forecast Category"
 msgstr "Prognosekategorie"
 
+#: models.py:441
 msgid "Delivery Installation Status"
 msgstr "Status Lieferung/Installation"
 
+#: models.py:444
 msgid "Main Competitors"
 msgstr "Hauptwettbewerber"
 
+#: models.py:447
 msgid "Order Number"
 msgstr "Bestellnummer"
 
+#: models.py:450
 msgid "Tracking Number"
 msgstr "Sendungsverfolgungsnummer"
 
-msgid "Account"
-msgstr "Konto"
+#: models.py:491
+msgid "Primary Contact"
+msgstr "Hauptkontakt"
 
-msgid "Role"
-msgstr "Rolle"
+#: models.py:740
+msgid "Customer Role"
+msgstr "Kundenrolle"
 
+#: models.py:764
 msgid "Opportunity Contact Role"
 msgstr "Kontaktrolle der Verkaufschance"
 
+#: models.py:765
 msgid "Opportunity Contact Roles"
 msgstr "Kontaktrollen der Verkaufschance"
 
+#: models.py:789
 msgid "Read Only"
 msgstr "Nur Lesen"
 
+#: models.py:790
 msgid "Read/Write"
 msgstr "Lesen/Schreiben"
 
+#: models.py:799 models.py:939
 msgid "Team Name"
 msgstr "Teamname"
 
+#: models.py:814
 msgid "Opportunity Teams"
 msgstr "Verkaufsteams"
 
+#: models.py:858
 msgid "Opportunity Access"
 msgstr "Zugriff auf Verkaufschance"
 
+#: models.py:864 models.py:953
 msgid "Member Role"
 msgstr "Mitgliederrolle"
 
+#: models.py:870
 msgid "Team Members"
 msgstr "Teammitglieder"
 
-msgid "Opportunity team member"
-msgstr "Mitglied des Verkaufsteams"
+#: models.py:876
+msgid "Opportunity Team Member"
+msgstr "Mitglied des Verkaufschancen-Teams"
 
-msgid "Opportunity team members"
-msgstr "Mitglieder des Verkaufsteams"
+#: models.py:877
+msgid "Opportunity Team Members"
+msgstr "Mitglieder des Verkaufschancen-Teams"
 
+#: models.py:946 models.py:1353
+#: templates/opportunity_split/split_tab_content.html:19
 msgid "Team Member"
 msgstr "Teammitglied"
 
+#: models.py:956
 msgid "Access Level"
 msgstr "Zugriffslevel"
 
+#: models.py:962
 msgid "Default Opportunity Member"
 msgstr "Standard-Verkaufschancenmitglied"
 
+#: models.py:963
 msgid "Default Opportunity Members"
 msgstr "Standard-Verkaufschancenmitglieder"
 
+#: models.py:995 templates/opportunity_team/team_selling_setup.html:33
 msgid "Enable Team Selling"
 msgstr "Teamverkauf aktivieren"
 
+#: models.py:997
 msgid ""
 "Enable Opportunity Teams to help multiple users collaborate on "
 "opportunities. When enabled, you can define roles for team members, set "
@@ -268,9 +530,39 @@ msgstr ""
 "Teammitglieder festlegen, Zugriffsrechte auf Datensatzebene definieren und "
 "Teams in Listenansichten und Berichten anzeigen."
 
+#: models.py:1006 templates/opportunity_team/team_selling_setup.html:113
+msgid "All Users"
+msgstr "Alle Benutzer"
+
+#: models.py:1007 templates/opportunity_team/team_selling_setup.html:166
+msgid "Specific Roles"
+msgstr "Bestimmte Rollen"
+
+#: models.py:1008 templates/opportunity_team/team_selling_setup.html:257
+msgid "Specific Users"
+msgstr "Bestimmte Benutzer"
+
+#: models.py:1011
+msgid "Team Selling Access Type"
+msgstr "Zugriffstyp für Team-Selling"
+
+#: models.py:1012
+msgid "Who can use opportunity teams."
+msgstr "Wer Verkaufschancen-Teams verwenden kann."
+
+#: models.py:1018
+msgid "Team Selling Allowed Roles"
+msgstr "Für Team-Selling zugelassene Rollen"
+
+#: models.py:1024
+msgid "Team Selling Allowed Users"
+msgstr "Für Team-Selling zugelassene Benutzer"
+
+#: models.py:1029
 msgid "Enable Opportunity Splits"
 msgstr "Verkaufsaufteilungen aktivieren"
 
+#: models.py:1031
 msgid ""
 "Allow multiple users to share credit for an opportunity. Splits can be based "
 "on revenue, overlay, or custom metrics."
@@ -279,11 +571,13 @@ msgstr ""
 "zu teilen. Aufteilungen können auf Umsatz, Overlay oder benutzerdefinierten "
 "Metriken basieren."
 
-msgid "Let users add members to opportunity teams while editing splits"
+#: models.py:1039
+msgid "Let Users Add Members to Opportunity Teams While Editing Splits"
 msgstr ""
-"Benutzern erlauben, Mitglieder zu Verkaufsteams hinzuzufügen, während sie "
-"Aufteilungen bearbeiten"
+"Benutzern erlauben, beim Bearbeiten von Aufteilungen Mitglieder zu "
+"Verkaufschancen-Teams hinzuzufügen"
 
+#: models.py:1042
 msgid ""
 "When enabled, users can assign splits to any active user in the company, not "
 "just opportunity team members. This allows adding new members while editing "
@@ -294,149 +588,212 @@ msgstr ""
 "ermöglicht das Hinzufügen neuer Mitglieder während der Bearbeitung von "
 "Aufteilungen."
 
+#: models.py:1050
 msgid "Opportunity Setting"
 msgstr "Verkaufseinstellung"
 
+#: models.py:1051 models.py:1055
 msgid "Opportunity Settings"
 msgstr "Verkaufseinstellungen"
 
+#: models.py:1236
 msgid "Expected Revenue Overlay"
 msgstr "Erwartetes Umsatz-Overlay"
 
+#: models.py:1255
 msgid "Overlay"
-msgstr "Overlay"
+msgstr "Überlagerung"
 
+#: models.py:1263
 msgid "Revenue"
 msgstr "Umsatz"
 
+#: models.py:1280
 msgid "Split Label"
 msgstr "Aufteilungsetikett"
 
+#: models.py:1281
 msgid "Name of the split type (e.g., Revenue, Overlay)"
 msgstr "Name des Aufteilungstyps (z. B. Umsatz, Overlay)"
 
+#: models.py:1287
 msgid "Split Field"
 msgstr "Aufteilungsfeld"
 
+#: models.py:1288
 msgid "Field to split: amount, expected_revenue, etc."
 msgstr "Feld zur Aufteilung: Betrag, erwarteter Umsatz, usw."
 
+#: models.py:1290
 msgid "Opportunity - Amount"
 msgstr "Verkaufschance - Betrag"
 
+#: models.py:1291
 msgid "Opportunity - Expected Revenue"
 msgstr "Verkaufschance - Erwarteter Umsatz"
 
+#: models.py:1297
 msgid "Totals 100%"
 msgstr "Summe 100%"
 
+#: models.py:1298
 msgid "Require splits of this type to total exactly 100%"
 msgstr "Aufteilungen dieses Typs müssen genau 100 % ergeben"
 
+#: models.py:1304
 msgid "Opportunity Split Type"
 msgstr "Typ der Verkaufsaufteilung"
 
+#: models.py:1305
 msgid "Opportunity Split Types"
 msgstr "Typen der Verkaufsaufteilungen"
 
+#: models.py:1354
 msgid "User receiving credit for this split."
 msgstr "Benutzer, der für diese Aufteilung anerkannt wird."
 
+#: models.py:1361
 msgid "Split Type"
 msgstr "Aufteilungstyp"
 
+#: models.py:1362
 msgid "Type of split, such as Revenue or Overlay."
 msgstr "Art der Aufteilung, z.B. Umsatz oder Overlay."
 
+#: models.py:1370
 msgid "Split Percentage"
 msgstr "Aufteilungsprozentsatz"
 
+#: models.py:1371
 msgid "Percentage of total credit (e.g., 25.00 for 25%)."
 msgstr "Prozentsatz des Gesamtkredits (z.B. 25,00 für 25 %)."
 
+#: models.py:1379
 msgid "Split Amount"
 msgstr "Aufteilungsbetrag"
 
+#: models.py:1381
 msgid "Calculated split amount based on percentage and opportunity amount."
 msgstr ""
 "Berechneter Aufteilungsbetrag basierend auf Prozentsatz und Verkaufsbetrag."
 
+#: models.py:1390
 msgid "Opportunity Split"
 msgstr "Verkaufsaufteilungen"
 
+#: models.py:1391 templates/opportunity_split/opportunity_split_view.html:16
+#: views/core/detail_sections.py:275
 msgid "Opportunity Splits"
 msgstr "Verkaufsaufteilungen"
 
-#, fuzzy
-#| msgid "Open"
+#: models.py:1431
+msgid "Opportunity (Historical)"
+msgstr "Verkaufschance (Verlauf)"
+
+#: models.py:1432
+msgid "Opportunities (Historical)"
+msgstr "Verkaufschancen (Verlauf)"
+
+#: onboarding.py:15
+msgid "Set up your opportunity stages"
+msgstr "Richten Sie Ihre Verkaufschancen-Phasen ein"
+
+#: onboarding.py:16
+msgid "Define the stages your deals move through."
+msgstr "Definieren Sie die Phasen, die Ihre Deals durchlaufen."
+
+#: registration.py:73
 msgid "Days Open"
-msgstr "Offen"
+msgstr "Tage offen"
 
-#, fuzzy
-#| msgid "Closed Won"
+#: registration.py:81
 msgid "Close Month"
-msgstr "Abgeschlossen - Gewonnen"
+msgstr "Abschlussmonat"
 
+#: registration.py:89
 msgid "Days to Close"
-msgstr ""
+msgstr "Tage bis zum Abschluss"
 
+#: templates/big_deal_alert_accordion.html:28 views/core/base.py:169
+#: views/opportunity_stages/base.py:145
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: templates/big_deal_alert_accordion.html:47
+#: templates/opportunity_split/actions.html:17
+#: templates/opportunity_split/split_row.html:74
+#: templates/opportunity_split/split_row.html:75
+#: templates/opportunity_split/split_tab_content.html:130
+#: templates/opportunity_split/split_tab_content.html:131
+#: views/opportunity_stages/base.py:157
 msgid "Delete"
 msgstr "Löschen"
 
+#: templates/big_deal_alert_accordion.html:74
 msgid "Trigger Amount"
 msgstr "Auslösebetrag"
 
+#: templates/big_deal_alert_accordion.html:76
 msgid "Trigger Probability"
 msgstr "Auslösewahrscheinlichkeit"
 
+#: templates/big_deal_alert_accordion.html:88
 msgid "Is Null"
 msgstr "Ist leer"
 
+#: templates/big_deal_alert_accordion.html:90
 msgid "Is Not Null"
 msgstr "Ist nicht leer"
 
+#: templates/big_deal_alert_accordion.html:109
 msgid "Notify Emails"
 msgstr "Benachrichtige E-Mails"
 
+#: templates/big_deal_alert_accordion.html:116
 msgid "Notify CC Emails"
 msgstr "Benachrichtige CC-E-Mails"
 
+#: templates/big_deal_alert_accordion.html:128
 msgid "Mail Template"
 msgstr "E-Mail-Vorlage"
 
+#: templates/big_deal_alert_accordion.html:136
 msgid "Sender Email"
 msgstr "E-Mail des Absenders"
 
+#: templates/big_deal_alert_accordion.html:144
 msgid "Trigger"
 msgstr "Auslösebetrag"
 
+#: templates/big_deal_alert_accordion.html:154
 msgid "Delivery Channel"
 msgstr "Lieferkanal"
 
+#: templates/big_deal_alert_accordion.html:167
 msgid "Nothing to show yet. Please add your big deal alerts"
 msgstr "Noch nichts zu zeigen. Bitte fügen Sie Ihre Deal-Alarme hinzu."
 
+#: templates/big_deal_alert_accordion.html:172
+msgid "Add New"
+msgstr "Neu hinzufügen"
+
+#: templates/opportunities/select_closed_stage.html:2
 msgid "Select Closed Stage"
 msgstr "Team auswählen"
 
-msgid "Close"
-msgstr "Schließen"
-
+#: templates/opportunities/select_closed_stage.html:14
 msgid "Please select whether this opportunity is Closed Won or Closed Lost:"
 msgstr "Phasentyp – Offen, Abgeschlossen Gewonnen oder Abgeschlossen Verloren"
 
+#: templates/opportunities/select_closed_stage.html:18
 msgid "Current stage:"
 msgstr "Aktuelle Phase:"
 
-msgid "Won"
-msgstr "Gewonnen"
+#: templates/opportunities/select_closed_stage.html:24
+msgid "Please select Closed Won or Closed Lost."
+msgstr "Bitte wählen Sie Abgeschlossen gewonnen oder Abgeschlossen verloren."
 
-msgid "Lost"
-msgstr "Verloren"
-
+#: templates/opportunities/select_closed_stage.html:87
 msgid ""
 "No closed stages are configured for this company. Please configure Closed "
 "Won and Closed Lost stages first."
@@ -445,24 +802,94 @@ msgstr ""
 "konfigurieren Sie zuerst die Phasen \"Abgeschlossen Gewonnen\" und "
 "\"Abgeschlossen Verloren\"."
 
-msgid "Update Stage"
-msgstr "Phase hinzufügen"
+#: templates/opportunities/select_closed_stage.html:98
+msgid "Close Opportunity"
+msgstr "Verkaufschance abschließen"
 
+#: templates/opportunity_split/actions.html:11
+#: templates/opportunity_split/split_tab_content.html:135
 msgid "Are you sure you want to delete this split?"
 msgstr "Sind Sie sicher, dass Sie diese Aufteilung löschen möchten?"
 
+#: templates/opportunity_split/actions.html:14
+#: templates/opportunity_split/actions.html:15
+#: templates/opportunity_split/split_tab_content.html:114
+#: templates/opportunity_split/split_tab_content.html:115
 msgid "Cannot delete opportunity owner"
 msgstr "Kann den Besitzer der Verkaufschance nicht löschen"
 
+#: templates/opportunity_split/actions.html:18
 msgid "Delete Split"
 msgstr "Aufteilung löschen"
 
+#: templates/opportunity_split/manage_opportunity_spilt.html:2
 msgid "Edit All Opportunity Splits"
 msgstr "Alle Verkaufsaufteilungen bearbeiten"
 
-msgid "Enable Opportunity split"
-msgstr "Verkaufsaufteilung aktivieren"
+#: templates/opportunity_split/opportunity_split_view.html:20
+msgid ""
+"Opportunity Splits let multiple team members share revenue and credit for an "
+"opportunity, tracked as Revenue, Overlay or Expected Revenue."
+msgstr ""
+"Mit Verkaufschancen-Aufteilungen können mehrere Teammitglieder Umsatz und "
+"Anrechnung einer Verkaufschance teilen, erfasst als Umsatz, Overlay oder "
+"erwarteter Umsatz."
 
+#: templates/opportunity_split/opportunity_split_view.html:23
+msgid ""
+"Set a percentage for each member, and choose whether all users or only "
+"opportunity team members can be added."
+msgstr ""
+"Legen Sie für jedes Mitglied einen Prozentsatz fest und wählen Sie, ob alle "
+"Benutzer oder nur Mitglieder des Verkaufschancen-Teams hinzugefügt werden "
+"können."
+
+#: templates/opportunity_split/opportunity_split_view.html:27
+msgid "Enable Opportunity Split"
+msgstr "Verkaufschancen-Aufteilung aktivieren"
+
+#: templates/opportunity_split/opportunity_split_view.html:38
+msgid "Are you sure you want to disable Opportunity Split?"
+msgstr "Möchten Sie die Verkaufschancen-Aufteilung wirklich deaktivieren?"
+
+#: templates/opportunity_split/opportunity_split_view.html:40
+msgid "Are you sure you want to enable Opportunity Split?"
+msgstr "Möchten Sie die Verkaufschancen-Aufteilung wirklich aktivieren?"
+
+#: templates/opportunity_split/opportunity_split_view.html:57
+msgid "Opportunity Splits enabled — users can now split opportunities"
+msgstr ""
+"Verkaufschancen-Aufteilungen aktiviert – Benutzer können Verkaufschancen "
+"jetzt aufteilen"
+
+#: templates/opportunity_split/opportunity_split_view.html:59
+msgid "Opportunity Splits disabled — users cannot split opportunities"
+msgstr ""
+"Verkaufschancen-Aufteilungen deaktiviert – Benutzer können Verkaufschancen "
+"nicht aufteilen"
+
+#: templates/opportunity_split/opportunity_split_view.html:84
+msgid ""
+"Are you sure you want to restrict split members to only opportunity team "
+"members?"
+msgstr ""
+"Möchten Sie die Mitglieder einer Aufteilung wirklich auf Mitglieder des "
+"Verkaufschancen-Teams beschränken?"
+
+#: templates/opportunity_split/opportunity_split_view.html:87
+msgid "Are you sure you want to allow all users to be added in splits?"
+msgstr ""
+"Möchten Sie wirklich zulassen, dass alle Benutzer zu Aufteilungen "
+"hinzugefügt werden können?"
+
+#: templates/opportunity_split/opportunity_split_view.html:104
+msgid "Let users add members to opportunity teams while editing splits"
+msgstr ""
+"Benutzern erlauben, Mitglieder zu Verkaufsteams hinzuzufügen, während sie "
+"Aufteilungen bearbeiten"
+
+#: templates/opportunity_split/opportunity_split_view.html:108
+#: templates/opportunity_split/opportunity_split_view.html:109
 msgid ""
 "When enabled, users can assign splits to any active user in the company,not "
 "just opportunity team members. This allows adding new members while editing "
@@ -472,58 +899,38 @@ msgstr ""
 "Unternehmen zuweisen, nicht nur Teammitgliedern. Dies ermöglicht das "
 "Hinzufügen neuer Mitglieder während der Bearbeitung von Aufteilungen."
 
-msgid "split"
-msgstr "Teilen"
-
-msgid "Quick Tips for Opportunity Splits"
-msgstr "Schnelle Tipps für Verkaufsaufteilungen"
-
-msgid ""
-"Enable opportunity splits to distribute revenue and credit among multiple "
-"team members"
-msgstr ""
-"Aktivieren Sie Verkaufsaufteilungen, um Umsatz und Anerkennung auf mehrere "
-"Teammitglieder zu verteilen"
-
-msgid ""
-"Configure split fields to track different revenue types (Revenue, Overlay, "
-"Expected Revenue)"
-msgstr ""
-"Konfigurieren Sie Aufteilungsfelder zur Verfolgung verschiedener Umsatztypen "
-"(Umsatz, Overlay, erwarteter Umsatz)"
-
-msgid ""
-"Set percentage allocations for each team member to ensure proper credit "
-"distribution"
-msgstr ""
-"Legen Sie prozentuale Zuweisungen für jedes Teammitglied fest, um eine "
-"korrekte Anerkennungsverteilung sicherzustellen"
-
-msgid ""
-"Choose whether to allow all users or restrict splits to opportunity team "
-"members only"
-msgstr ""
-"Wählen Sie, ob alle Benutzer zugelassen oder die Aufteilungen nur auf "
-"Teammitglieder beschränkt werden sollen"
-
+#: templates/opportunity_split/opportunity_split_view.html:123
 msgid "Please Activate opporunity team settings"
 msgstr "Bitte aktivieren Sie die Einstellungen für das Verkaufsteam"
 
+#: templates/opportunity_split/split_row.html:8
+#: templates/opportunity_split/split_tab_content.html:41
 msgid "Select User"
 msgstr "Benutzer auswählen"
 
+#: templates/opportunity_split/split_row.html:15
+#: templates/opportunity_split/split_tab_content.html:53
 msgid "Not in team"
 msgstr "Nicht im Team"
 
+#: templates/opportunity_split/split_tab_content.html:22
 msgid "Percent"
 msgstr "Prozent"
 
+#: templates/opportunity_split/split_tab_content.html:28
 msgid "Actions"
 msgstr "Aktionen"
 
+#: templates/opportunity_split/split_tab_content.html:146
+#: templates/opportunity_split/split_tab_content.html:147
+msgid "Remove"
+msgstr "Entfernen"
+
+#: templates/opportunity_split/split_tab_content.html:183
 msgid "Add Row"
 msgstr "Zeile hinzufügen"
 
+#: templates/opportunity_split/split_tab_content.html:202
 msgid ""
 "Only opportunity team members can be assigned splits.To allow all users, "
 "enable Let users add members to opportunity teams while editing splits in  "
@@ -534,66 +941,88 @@ msgstr ""
 "hinzuzufügen, während sie Aufteilungen bearbeiten' in den "
 "Verkaufseinstellungen."
 
+#: templates/opportunity_split/split_tab_content.html:206
 msgid "All active users in the company can be assigned splits."
 msgstr ""
 "Allen aktiven Benutzern im Unternehmen können Aufteilungen zugewiesen werden."
 
+#: templates/opportunity_split/split_tab_content.html:211
 #, python-format
 msgid "Total percentage must equal 100%% for this split type."
 msgstr "Der Gesamtprozentsatz muss für diesen Aufteilungstyp 100%% betragen."
 
-msgid "Save"
-msgstr "Speichern"
-
+#: templates/opportunity_split/split_tab_content.html:248
 msgid "Saving..."
 msgstr "Speichert..."
 
+#: templates/opportunity_split/totals_row.html:4
 msgid "TOTAL PERCENT"
 msgstr "GESAMTPROZENTSATZ"
 
+#: templates/opportunity_split/totals_row.html:16
 msgid "TOTAL AMOUNT"
 msgstr "GESAMTBETRAG"
 
+#: templates/opportunity_stage/custom_stages_form_opp.html:3
 msgid "Manage Custom Stages"
 msgstr "Benutzerdefinierte Phasen verwalten"
 
+#: templates/opportunity_stage/custom_stages_form_opp.html:21
 msgid "Drag"
 msgstr "Ziehen"
 
+#: templates/opportunity_stage/custom_stages_form_opp.html:62
 msgid "Final"
-msgstr "Abschliessend"
+msgstr "Abschließend"
 
+#: templates/opportunity_stage/custom_stages_form_opp.html:77
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/opportunity_stage/custom_stages_form_opp.html:94
 msgid "Add Stage"
 msgstr "Phase hinzufügen"
 
+#: templates/opportunity_stage/custom_stages_form_opp.html:98
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#: templates/opportunity_stage/is_final_col.html:29
+msgid "Are you sure you want to change the final stage?"
+msgstr "Möchten Sie die Endphase wirklich ändern?"
+
+#: templates/opportunity_stage/oppor_stages_initialize.html:5
 msgid "Initialize Database"
 msgstr "Datenbank initialisieren"
 
+#: templates/opportunity_stage/oppor_stages_initialize.html:27
 msgid "Get started by using default stages or adding your custom stages."
 msgstr ""
 "Beginnen Sie mit den Standardphasen oder fügen Sie eigene Phasen hinzu."
 
+#: templates/opportunity_stage/opportunity_stages_modal.html:29
 msgid "Default Stages"
 msgstr "Standardphasen"
 
+#: templates/opportunity_stage/opportunity_stages_modal.html:31
+#: templates/opportunity_stage/opportunity_stages_modal.html:43
 msgid "Stages"
 msgstr "Phasen"
 
-msgid "Select Opportunity Stages for"
-msgstr "Verkaufsphasen auswählen für"
+#: templates/opportunity_stage/opportunity_stages_modal.html:99
+#, python-format
+msgid "Select Opportunity Stages for %(company_name)s"
+msgstr "Verkaufschancen-Phasen für %(company_name)s auswählen"
 
+#: templates/opportunity_stage/opportunity_stages_modal.html:136
 msgid "Custom Stages"
 msgstr "Benutzerdefinierte Phasen"
 
-msgid "Enter Order"
-msgstr "Reihenfolge eingeben"
-
+#: templates/opportunity_team/team_selling_setup.html:11
 msgid "Team Selling Setup"
 msgstr "Teamverkauf Einrichtung"
 
+#: templates/opportunity_team/team_selling_setup.html:13
 msgid ""
 "Configure opportunity team settings to enable collaboration among sales team "
 "members"
@@ -601,21 +1030,11 @@ msgstr ""
 "Konfigurieren Sie die Einstellungen für Verkaufsteams, um die Zusammenarbeit "
 "der Vertriebsteams zu ermöglichen."
 
-msgid "Team Selling is Enabled"
-msgstr "Teamverkauf ist aktiviert"
+#: templates/opportunity_team/team_selling_setup.html:18
+msgid "Team Selling"
+msgstr "Team-Selling"
 
-msgid "Opportunity teams are available across your system"
-msgstr "Verkaufsteams sind im gesamten System verfügbar"
-
-msgid "Team Selling is Disabled"
-msgstr "Teamverkauf ist deaktiviert"
-
-msgid "Enable to start using opportunity teams"
-msgstr "Aktivieren, um Verkaufsteams zu verwenden"
-
-msgid "About Team Selling"
-msgstr "Über Teamverkauf"
-
+#: templates/opportunity_team/team_selling_setup.html:22
 msgid ""
 "Opportunity Teams help multiple users to better collaborate on opportunities "
 "by defining a role for each team member, setting record-level access "
@@ -626,13 +1045,15 @@ msgstr ""
 "Zugriff auf Datensatzebene individuell festgelegt und Teams in "
 "Listenansichten und Berichten angezeigt werden."
 
+#: templates/opportunity_team/team_selling_setup.html:26
 msgid ""
-"When disabled, all existing opportunity teams and their members have been "
+"When disabled, all existing opportunity teams and their members will be "
 "deleted."
 msgstr ""
-"Bei Deaktivierung wurden alle bestehenden Verkaufsteams und deren Mitglieder "
-"gelöscht."
+"Bei Deaktivierung werden alle vorhandenen Verkaufschancen-Teams und ihre "
+"Mitglieder gelöscht."
 
+#: templates/opportunity_team/team_selling_setup.html:28
 msgid ""
 "When enabled, opportunity teams are available throughout the application. "
 "Users may prepare default opportunity teams for speedy setup of new "
@@ -642,122 +1063,370 @@ msgstr ""
 "Benutzer können Standard-Verkaufsteams vorbereiten, um neue Verkaufschancen "
 "schnell einzurichten."
 
-msgid "Get notified automatically when a high-value opportunity is created."
+#: templates/opportunity_team/team_selling_setup.html:44
+msgid "Are you sure you want to disable Team Selling?"
+msgstr "Möchten Sie Team-Selling wirklich deaktivieren?"
+
+#: templates/opportunity_team/team_selling_setup.html:46
+msgid "Are you sure you want to enable Team Selling?"
+msgstr "Möchten Sie Team-Selling wirklich aktivieren?"
+
+#: templates/opportunity_team/team_selling_setup.html:64
+msgid ""
+"Team Selling enabled — opportunity teams are available across your system"
 msgstr ""
+"Team-Selling aktiviert – Verkaufschancen-Teams sind in Ihrem gesamten System "
+"verfügbar"
 
-msgid "Update Big Deal Alert"
-msgstr "Großes Geschäfts-Alarm"
+#: templates/opportunity_team/team_selling_setup.html:66
+msgid "Team Selling disabled — users cannot use opportunity teams"
+msgstr ""
+"Team-Selling deaktiviert – Benutzer können keine Verkaufschancen-Teams "
+"verwenden"
 
+#: templates/opportunity_team/team_selling_setup.html:75
+msgid "Access Control"
+msgstr "Zugriffssteuerung"
+
+#: templates/opportunity_team/team_selling_setup.html:78
+msgid "Choose who can use team selling."
+msgstr "Legen Sie fest, wer Team-Selling verwenden kann."
+
+#: templates/opportunity_team/team_selling_setup.html:102
+msgid "Set access to All Users?"
+msgstr "Zugriff auf Alle Benutzer festlegen?"
+
+#: templates/opportunity_team/team_selling_setup.html:102
+msgid "Every user in the company will be able to use team selling."
+msgstr "Jeder Benutzer im Unternehmen kann Team-Selling verwenden."
+
+#: templates/opportunity_team/team_selling_setup.html:115
+msgid "Every user in the company can use team selling."
+msgstr "Jeder Benutzer im Unternehmen kann Team-Selling verwenden."
+
+#: templates/opportunity_team/team_selling_setup.html:122
+#: templates/opportunity_team/team_selling_setup.html:213
+#: templates/opportunity_team/team_selling_setup.html:304
+msgid "Active"
+msgstr "Aktiv"
+
+#: templates/opportunity_team/team_selling_setup.html:124
+msgid "Click To Activate"
+msgstr "Zum Aktivieren klicken"
+
+#: templates/opportunity_team/team_selling_setup.html:150
+msgid "Select Specific Roles?"
+msgstr "Bestimmte Rollen auswählen?"
+
+#: templates/opportunity_team/team_selling_setup.html:150
+msgid "Only users with selected roles will be able to use team selling."
+msgstr ""
+"Nur Benutzer mit den ausgewählten Rollen können Team-Selling verwenden."
+
+#: templates/opportunity_team/team_selling_setup.html:168
+msgid "Only users with selected roles can use team selling."
+msgstr ""
+"Nur Benutzer mit den ausgewählten Rollen können Team-Selling verwenden."
+
+#: templates/opportunity_team/team_selling_setup.html:172
+msgid "· Click To Add Or Remove Roles"
+msgstr "· Klicken, um Rollen hinzuzufügen oder zu entfernen"
+
+#: templates/opportunity_team/team_selling_setup.html:207
+msgid "Role(s)"
+msgstr "Rolle(n)"
+
+#: templates/opportunity_team/team_selling_setup.html:215
+#: templates/opportunity_team/team_selling_setup.html:306
+msgid "Click To Select"
+msgstr "Zum Auswählen klicken"
+
+#: templates/opportunity_team/team_selling_setup.html:242
+msgid "Select Specific Users?"
+msgstr "Bestimmte Benutzer auswählen?"
+
+#: templates/opportunity_team/team_selling_setup.html:242
+msgid "Only selected users will be able to use team selling."
+msgstr "Nur ausgewählte Benutzer können Team-Selling verwenden."
+
+#: templates/opportunity_team/team_selling_setup.html:259
+msgid "Only selected individual users can use team selling."
+msgstr "Nur ausgewählte einzelne Benutzer können Team-Selling verwenden."
+
+#: templates/opportunity_team/team_selling_setup.html:263
+msgid "· Click To Add Or Remove Users"
+msgstr "· Klicken, um Benutzer hinzuzufügen oder zu entfernen"
+
+#: templates/opportunity_team/team_selling_setup.html:298
+msgid "User(s)"
+msgstr "Benutzer"
+
+#: tour.py:28
+msgid "Working with the Opportunities List"
+msgstr "Arbeiten mit der Verkaufschancenliste"
+
+#: tour.py:30
+msgid "Find your deals, switch layouts, select rows and add a new opportunity."
+msgstr ""
+"Finden Sie Ihre Deals, wechseln Sie das Layout, wählen Sie Zeilen aus und "
+"fügen Sie eine neue Verkaufschance hinzu."
+
+#: tour.py:43
+msgid "opportunities"
+msgstr "Verkaufschancen"
+
+#: tour.py:45
+msgid "An opportunity is a deal you are working to win."
+msgstr "Eine Verkaufschance ist ein Deal, den Sie gewinnen möchten."
+
+#: tour.py:48
+msgid "Add a new opportunity here. A short form opens."
+msgstr ""
+"Fügen Sie hier eine neue Verkaufschance hinzu. Es öffnet sich ein kurzes "
+"Formular."
+
+#: tour.py:57
+msgid "Inside an Opportunity"
+msgstr "In der Verkaufschance"
+
+#: tour.py:59
+msgid ""
+"The summary, stages and tabs of a deal: activity, related records, notes and "
+"history."
+msgstr ""
+"Die Zusammenfassung, die Phasen und die Registerkarten eines Deals: "
+"Aktivitäten, zugehörige Datensätze, Notizen und Verlauf."
+
+#: tour.py:73
+msgid "One deal in full: its value, stage and linked records."
+msgstr ""
+"Ein Deal im Überblick: sein Wert, seine Phase und verknüpfte Datensätze."
+
+#: tour.py:76
+msgid ""
+"Each stage is a step in your sales process. Click one to move the deal "
+"forward."
+msgstr ""
+"Jede Phase ist ein Schritt in Ihrem Verkaufsprozess. Klicken Sie auf eine "
+"Phase, um den Deal voranzubringen."
+
+#: tour.py:81 views/core/detail_sections.py:95
+msgid "Contact Roles"
+msgstr "Kontaktrollen"
+
+#: tour.py:82
+msgid "The people involved in the deal and the role each plays."
+msgstr "Die am Deal beteiligten Personen und die Rolle, die jede spielt."
+
+#: tour.py:87
+msgid "Colleagues who work on this deal with you."
+msgstr "Kollegen, die gemeinsam mit Ihnen an diesem Deal arbeiten."
+
+#: views/big_deal_alert.py:34
+msgid "Big Deal Alert"
+msgstr "Big-Deal-Alarm"
+
+#: views/big_deal_alert.py:35
+msgid "Big Deal Alert: {{ instance.name }}"
+msgstr "Big-Deal-Alarm: {{ instance.name }}"
+
+#: views/big_deal_alert.py:37
+msgid ""
+"<p>A big deal has landed in the pipeline!</p><p><strong>{{ instance.name }}</"
+"strong>, owned by {{ instance.owner }}, is worth <strong>{{ instance."
+"amount }}</strong> and is currently in the <strong>{{ instance.stage }}</"
+"strong> stage.</p>"
+msgstr ""
+"<p>Ein großer Deal ist in der Pipeline gelandet!</p><p><strong>{{ instance."
+"name }}</strong>, im Besitz von {{ instance.owner }}, hat einen Wert von "
+"<strong>{{ instance.amount }}</strong> und befindet sich derzeit in der "
+"Phase <strong>{{ instance.stage }}</strong>.</p>"
+
+#: views/big_deal_alert.py:67
+msgid ""
+"Get notified automatically when a high-value opportunity is created. Big "
+"deal alerts are automations, so who can view, add, edit or delete them is "
+"set with the Automation permissions."
+msgstr ""
+"Lassen Sie sich automatisch benachrichtigen, wenn eine hochwertige "
+"Verkaufschance erstellt wird. Big-Deal-Alarme sind Automatisierungen; wer "
+"sie anzeigen, hinzufügen, bearbeiten oder löschen darf, wird über die "
+"Automatisierungsberechtigungen festgelegt."
+
+#: views/big_deal_alert.py:146
+msgid "Edit Big Deal Alert"
+msgstr "Big-Deal-Alarm bearbeiten"
+
+#: views/big_deal_alert.py:147
 msgid "Create Big Deal Alert"
 msgstr "Großes Geschäfts-Alarm"
 
+#: views/big_deal_alert.py:202
+msgid "Threshold Value"
+msgstr "Schwellenwert"
+
+#: views/big_deal_alert.py:206
+msgid "Alert when the opportunity amount is greater than this value."
+msgstr "Alarm, wenn der Betrag der Verkaufschance größer als dieser Wert ist."
+
+#: views/big_deal_alert.py:211
+msgid "Enter Threshold Value"
+msgstr "Schwellenwert eingeben"
+
+#: views/big_deal_alert.py:392
 msgid "duplicated"
 msgstr "Duplizieren"
 
+#: views/big_deal_alert.py:395
 msgid "updated"
 msgstr "Aktualisieren"
 
+#: views/big_deal_alert.py:397
 msgid "created"
 msgstr "Erstellen"
 
+#: views/big_deal_alert.py:403
 #, python-format
 msgid "%(model)s %(action)s successfully!"
 msgstr "%(model)s erfolgreich %(action)s!"
 
+#: views/core/base.py:181 views/core/forms.py:385
 msgid "Change Owner"
 msgstr "Besitzer ändern"
 
+#: views/core/base.py:194
+msgid "Link Leads"
+msgstr "Interessenten verknüpfen"
+
+#: views/core/base.py:205
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-msgid "Closed"
-msgstr "Schließen"
-
-msgid "Contact Roles"
-msgstr "Kontaktrollen"
-
+#: views/core/detail_sections.py:180
 msgid "Add Team"
 msgstr "Team hinzufügen"
 
+#: views/core/detail_sections.py:192 views/opportunity_team.py:234
+#: views/opportunity_team.py:514 views/opportunity_team.py:1004
 msgid "Add Members"
 msgstr "Mitglieder hinzufügen"
 
+#: views/core/detail_sections.py:262
 msgid "Manage Opportunity Splits"
 msgstr "Verkaufsaufteilungen verwalten"
 
+#: views/core/detail_sections.py:349
 msgid "Add Contact Role"
 msgstr "Kontaktrolle hinzufügen"
 
+#: views/core/detail_sections.py:520
 msgid "Please select a stage"
-msgstr ""
+msgstr "Bitte wählen Sie eine Phase aus"
 
-#, fuzzy
-#| msgid "Invalid percentage value."
+#: views/core/detail_sections.py:527
 msgid "Invalid stage selected"
-msgstr "Ungültiger Prozentsatzwert."
+msgstr "Ungültige Phase ausgewählt"
 
-#, fuzzy
-#| msgid "Stage not found."
+#: views/core/detail_sections.py:536
 msgid "Stage not found"
-msgstr "Phase nicht gefunden."
+msgstr "Phase nicht gefunden"
 
+#: views/core/forms.py:109 views/core/forms.py:167 views/core/forms.py:223
+#: views/core/forms.py:317
+msgid "Single-Step Form"
+msgstr "Einstufiges Formular"
+
+#: views/core/forms.py:117 views/core/forms.py:175 views/core/forms.py:230
+#: views/core/forms.py:324
+msgid "Multi-Step Form"
+msgstr "Mehrstufiges Formular"
+
+#: views/core/forms.py:135 views/core/forms.py:245
 msgid "Opportunity Information"
 msgstr "Verkaufsinformationen"
 
+#: views/core/forms.py:136 views/core/forms.py:246
 msgid "Additional Information"
 msgstr "Zusätzliche Informationen"
 
+#: views/opportunity_split/manage.py:70
+msgid "You don't have permission to manage splits."
+msgstr "Sie haben keine Berechtigung, Aufteilungen zu verwalten."
+
+#: views/opportunity_split/manage.py:293
 msgid "Opportunity splits are not enabled."
 msgstr "Verkaufsaufteilungen sind nicht aktiviert."
 
+#: views/opportunity_split/manage.py:386
 msgid "Opportunity splits saved successfully"
 msgstr "Verkaufsaufteilungen erfolgreich gespeichert"
 
+#: views/opportunity_split/manage.py:426
 msgid "Added to opportunity team: {}"
 msgstr "Zum Verkaufsteam hinzugefügt: {}"
 
+#: views/opportunity_split/manage.py:452
 msgid "At least one split must be added."
 msgstr "Mindestens eine Aufteilung muss hinzugefügt werden."
 
+#: views/opportunity_split/manage.py:459
 msgid "Invalid percentage value."
 msgstr "Ungültiger Prozentsatzwert."
 
+#: views/opportunity_split/manage.py:466
+#, python-brace-format
+msgid "Total percentage must equal 100%. Current total: {total_percentage}%"
+msgstr ""
+"Gesamtprozentsatz muss 100 % betragen. Aktueller Gesamtwert: "
+"{total_percentage}%"
+
+#: views/opportunity_split/manage.py:475
 msgid "Percentage must be between 0 and 100."
 msgstr "Der Prozentsatz muss zwischen 0 und 100 liegen."
 
+#: views/opportunity_split/manage.py:483
 msgid "Cannot assign multiple splits to the same user for one split type."
 msgstr ""
 "Es können nicht mehrere Aufteilungen desselben Typs demselben Benutzer "
 "zugewiesen werden."
 
+#: views/opportunity_split/manage.py:623
 msgid "You don't have permission to delete this split."
 msgstr "Sie haben keine Berechtigung, diese Aufteilung zu loeschen."
 
+#: views/opportunity_split/settings.py:48 views/opportunity_team.py:91
+#: views/opportunity_team.py:353
 msgid "Team Selling is not enabled."
 msgstr "Teamverkauf ist nicht aktiviert."
 
+#: views/opportunity_split/settings.py:57 views/opportunity_team.py:100
+#: views/opportunity_team.py:362
 msgid "Team Selling has not been enabled by your administrator."
 msgstr "Teamverkauf wurde von Ihrem Administrator nicht aktiviert."
 
+#: views/opportunity_split/settings.py:77
 msgid "Opportunity Splits are not enabled."
 msgstr "Chancenaufteilungen sind nicht aktiviert."
 
+#: views/opportunity_split/settings.py:86
 msgid "Opportunity Splits have not been enabled by your administrator."
 msgstr "Chancenaufteilungen wurden von Ihrem Administrator nicht aktiviert."
 
+#: views/opportunity_split/settings.py:124
 msgid "Configure how revenue is split between team members on an opportunity."
 msgstr ""
+"Konfigurieren Sie, wie der Umsatz einer Verkaufschance auf die "
+"Teammitglieder aufgeteilt wird."
 
-msgid "Is Active"
-msgstr "Ist aktiv"
-
+#: views/opportunity_split/settings.py:189
 msgid ""
 "Opportunity Splits has been enabled successfully.Users can now split "
 "opportunities and assign percentages to team members."
 msgstr ""
-"Chancenaufteilungen wurden erfolgreich aktiviert. Benutzer koennen Chancen "
-"jetzt aufteilen und Prozentsaetze an Teammitglieder zuweisen."
+"Chancenaufteilungen wurden erfolgreich aktiviert. Benutzer können Chancen "
+"jetzt aufteilen und Prozentsätze an Teammitglieder zuweisen."
 
+#: views/opportunity_split/settings.py:199
 msgid ""
 "Opportunity Splits has been disabled. Existing splits will no longer be "
 "visible or accessible."
@@ -765,6 +1434,7 @@ msgstr ""
 "Verkaufsaufteilungen wurden deaktiviert. Bestehende Aufteilungen sind nicht "
 "mehr sichtbar oder zugänglich."
 
+#: views/opportunity_split/settings.py:229
 msgid ""
 "All users can now be added to opportunity splits. Users can assign splits to "
 "any active user in the company."
@@ -772,6 +1442,7 @@ msgstr ""
 "Alle Benutzer können jetzt zu Verkaufsaufteilungen hinzugefügt werden. "
 "Benutzer können Aufteilungen jedem aktiven Benutzer im Unternehmen zuweisen."
 
+#: views/opportunity_split/settings.py:240
 msgid ""
 "Only opportunity team members can now be added to splits. Adding other users "
 "has been restricted."
@@ -779,112 +1450,188 @@ msgstr ""
 "Nur Teammitglieder der Verkaufschance können jetzt zu Aufteilungen "
 "hinzugefügt werden. Das Hinzufügen anderer Benutzer wurde eingeschränkt."
 
+#: views/opportunity_split/settings.py:280
 msgid "You don’t have permission to change split types."
 msgstr "Sie haben keine Berechtigung, Aufteilungstypen zu aendern."
 
+#: views/opportunity_split/settings.py:285
 msgid "Split Type not found."
 msgstr "Aufteilungstyp nicht gefunden."
 
+#: views/opportunity_stages/base.py:59
 msgid "Define the stages an opportunity moves through before it closes."
 msgstr ""
+"Definieren Sie die Phasen, die eine Verkaufschance bis zum Abschluss "
+"durchläuft."
 
+#: views/opportunity_stages/base.py:138
+msgid "Is Final Stage"
+msgstr "Ist Endphase"
+
+#: views/opportunity_stages/base.py:211
 msgid "Final stage changed successfully."
 msgstr "Endphase erfolgreich geändert."
 
+#: views/opportunity_stages/base.py:215
 msgid "Stage not found."
 msgstr "Phase nicht gefunden."
 
-msgid "Prospecting"
-msgstr "Kundenakquise"
+#: views/opportunity_team.py:567
+msgid "Team is required."
+msgstr "Das Team ist erforderlich."
 
-msgid "Qualification"
-msgstr "Qualifizierung"
+#: views/opportunity_team.py:584
+msgid "User has already been added to this team."
+msgstr "Der Benutzer wurde diesem Team bereits hinzugefügt."
 
-msgid "Needs Analysis"
-msgstr "Bedarfsanalyse"
+#: views/opportunity_team.py:593
+#, python-format
+msgid "%(name)s is already a member of this team."
+msgstr "%(name)s ist bereits Mitglied dieses Teams."
 
-msgid "Value Proposition"
-msgstr "Wertangebot"
+#: views/opportunity_team.py:750 views/opportunity_team.py:787
+#: views/opportunity_team.py:818
+#, python-format
+msgid "You don't have permission to delete this %(model)s."
+msgstr "Sie haben keine Berechtigung, dieses Objekt (%(model)s) zu löschen."
 
-msgid "Id. Decision Makers"
-msgstr "Identifikation der Entscheidungsträger"
+#: views/opportunity_team.py:850
+msgid ""
+"Cannot delete {user.get_full_name() or user.username} from the opportunity "
+"team. "
+msgstr ""
+"Kann {user.get_full_name() or user.username} nicht aus dem Verkaufsteam "
+"löschen."
 
-msgid "Perception Analysis"
-msgstr "Wahrnehmungsanalyse"
-
-msgid "Proposal/Price Quote"
-msgstr "Angebot/Preisangebot"
-
-msgid "Negotiation/Review"
-msgstr "Verhandlung/Überprüfung"
-
-msgid "Create Opportunity Team"
-msgstr "Verkaufsteam erstellen"
-
-msgid "Update Team Member"
-msgstr "Teammitglied aktualisieren"
-
+#: views/opportunity_team.py:864
 msgid "An error occurred while deleting the team member."
 msgstr "Beim Löschen des Teammitglieds ist ein Fehler aufgetreten."
 
+#: views/opportunity_team.py:883
 msgid "Add Default Team"
 msgstr "Standardteam hinzufügen"
 
+#: views/opportunity_team.py:920
 msgid "Opportunity ID is required"
 msgstr "Verkaufschancen-ID ist erforderlich"
 
+#: views/opportunity_team.py:935
 msgid "The selected team has no default members configured."
 msgstr "Das ausgewählte Team hat keine Standardmitglieder konfiguriert."
 
+#: views/opportunity_team.py:966
+#, python-brace-format
+msgid ""
+"Successfully added {added_count} team member(s) from {selected_team."
+"team_name}."
+msgstr ""
+"{added_count} Teammitglied(er) erfolgreich von {selected_team.team_name} "
+"hinzugefügt."
+
+#: views/opportunity_team.py:974
+#, python-brace-format
+msgid "{skipped_count} member(s) were already part of the opportunity team."
+msgstr "{skipped_count} Mitglied(er) waren bereits Teil des Verkaufsteams."
+
+#: views/opportunity_team.py:982
+msgid "Error adding default team members: {str(e)}"
+msgstr "Fehler beim Hinzufügen der Standardteammitglieder: {str(e)}"
+
+#: views/opportunity_team.py:1002
 msgid "Add Opportunity Members"
 msgstr "Mitglieder zur Verkaufschance hinzufügen"
 
+#: views/opportunity_team.py:1044
+msgid "Opportunity is required."
+msgstr "Die Verkaufschance ist erforderlich."
+
+#: views/opportunity_team.py:1060
+msgid "Duplicate user in submission"
+msgstr "Doppelter Benutzer in der Übermittlung"
+
+#: views/opportunity_team.py:1069
+#, python-format
+msgid "%(name)s is already a member of this opportunity"
+msgstr "%(name)s ist bereits Mitglied dieser Verkaufschance"
+
+#: views/opportunity_team.py:1074
+#, python-format
+msgid "User ID %(user_id)s is already a member of this opportunity"
+msgstr "Benutzer-ID %(user_id)s ist bereits Mitglied dieser Verkaufschance"
+
+#: views/opportunity_team.py:1120
+msgid "Team Selling is disabled. Enable it to continue."
+msgstr "Team-Selling ist deaktiviert. Aktivieren Sie es, um fortzufahren."
+
+#: views/opportunity_team.py:1127
+msgid "Team Selling is disabled. Enable it to change access."
+msgstr ""
+"Team-Selling ist deaktiviert. Aktivieren Sie es, um den Zugriff zu ändern."
+
+#: views/opportunity_team.py:1154
+msgid "Access set to All Users."
+msgstr "Zugriff auf Alle Benutzer festgelegt."
+
+#: views/opportunity_team.py:1194
+msgid "No Matching Results"
+msgstr "Keine passenden Ergebnisse"
+
+#: views/opportunity_team.py:1194
+msgid "Nothing Selected Yet"
+msgstr "Noch nichts ausgewählt"
+
+#: views/opportunity_team.py:1211
+msgid "Users With Access"
+msgstr "Benutzer mit Zugriff"
+
+#: views/opportunity_team.py:1232
+msgid "Roles With Access"
+msgstr "Rollen mit Zugriff"
+
+#: views/opportunity_team.py:1302
+msgid "Select Roles"
+msgstr "Rollen auswählen"
+
+#: views/opportunity_team.py:1307
+msgid "Allowed roles updated."
+msgstr "Zugelassene Rollen aktualisiert."
+
+#: views/opportunity_team.py:1332
+msgid "Select Users"
+msgstr "Benutzer auswählen"
+
+#: views/opportunity_team.py:1337
+msgid "Allowed users updated."
+msgstr "Zugelassene Benutzer aktualisiert."
+
+#: views/opportunity_team.py:1375
 msgid "No active company found. Cannot save settings."
 msgstr ""
-"Kein aktives Unternehmen gefunden. Einstellungen koennen nicht gespeichert "
+"Kein aktives Unternehmen gefunden. Einstellungen können nicht gespeichert "
 "werden."
 
+#: views/opportunity_team.py:1386
 msgid ""
 "Team Selling has been enabled successfully. Users can now create opportunity "
 "teams and add team members."
 msgstr ""
-"Teamverkauf wurde erfolgreich aktiviert. Benutzer koennen jetzt "
-"Opportunitaetsteams erstellen und Teammitglieder hinzufuegen."
+"Teamverkauf wurde erfolgreich aktiviert. Benutzer können jetzt "
+"Opportunitätsteams erstellen und Teammitglieder hinzufuegen."
 
+#: views/opportunity_team.py:1402
+msgid ""
+"Team Selling has been disabled and all existing opportunity teams and their "
+"members have been deleted. Opportunity Splits, which require Team Selling, "
+"have also been disabled."
+msgstr ""
+"Team-Selling wurde deaktiviert und alle vorhandenen Verkaufschancen-Teams "
+"und ihre Mitglieder wurden gelöscht. Verkaufschancen-Aufteilungen, die Team-"
+"Selling voraussetzen, wurden ebenfalls deaktiviert."
+
+#: views/opportunity_team.py:1411
 msgid ""
 "Team Selling has been disabled and all existing opportunity teams and their "
 "members have been deleted."
 msgstr ""
 "Teamverkauf wurde deaktiviert und alle bestehenden Verkaufsteams sowie deren "
 "Mitglieder wurden gelöscht."
-
-#, python-brace-format
-#~ msgid "Total percentage must equal 100%. Current total: {total_percentage}%"
-#~ msgstr ""
-#~ "Gesamtprozentsatz muss 100 % betragen. Aktueller Gesamtwert: "
-#~ "{total_percentage}%"
-
-#~ msgid ""
-#~ "Cannot delete {user.get_full_name() or user.username} from the "
-#~ "opportunity team. "
-#~ msgstr ""
-#~ "Kann {user.get_full_name() or user.username} nicht aus dem Verkaufsteam "
-#~ "löschen."
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully added {added_count} team member(s) from "
-#~ "{selected_team.team_name}."
-#~ msgstr ""
-#~ "{added_count} Teammitglied(er) erfolgreich von {selected_team.team_name} "
-#~ "hinzugefügt."
-
-#, python-brace-format
-#~ msgid "{skipped_count} member(s) were already part of the opportunity team."
-#~ msgstr "{skipped_count} Mitglied(er) waren bereits Teil des Verkaufsteams."
-
-#~ msgid "Error adding default team members: {str(e)}"
-#~ msgstr "Fehler beim Hinzufügen der Standardteammitglieder: {str(e)}"
-
-#~ msgid " Changes"
-#~ msgstr " Änderungen"

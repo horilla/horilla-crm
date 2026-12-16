@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,40 +16,190 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:14
 msgid "Module for building and customizing interactive dashboards."
 msgstr "Modul zum Erstellen und Anpassen interaktiver Dashboards."
 
+#: __version__.py:18
+msgid ""
+"Components follow the dashboard's permissions and the own-record "
+"permissions, and folders show only what the user may view. Home tiles are "
+"limited to the records the user may view, by the rule of the list views, and "
+"home shows deal counts. Each component has a description under its title, "
+"and Is Default is explained. A component requires what it needs, with the "
+"required fields marked. A dashboard's toggles and favourite star update in "
+"place, and the drag handle and component menus sit below page overlays."
+msgstr ""
+"Komponenten folgen den Berechtigungen des Dashboards und den Berechtigungen "
+"für eigene Datensätze, und Ordner zeigen nur an, was der Benutzer ansehen "
+"darf. Die Kacheln der Startseite sind nach der Regel der Listenansichten auf "
+"die Datensätze beschränkt, die der Benutzer ansehen darf, und die Startseite "
+"zeigt die Anzahl der Abschlüsse an. Jede Komponente hat unter ihrem Titel "
+"eine Beschreibung, und „Ist Standard“ wird erklärt. Eine Komponente "
+"verlangt, was sie benötigt, wobei die erforderlichen Felder markiert sind. "
+"Die Schalter und der Favoritenstern eines Dashboards werden direkt "
+"aktualisiert, und der Ziehgriff sowie die Komponentenmenüs liegen unter den "
+"Seiten-Overlays."
+
+#: __version__.py:29
+msgid ""
+"The home page is a short set of KPIs, charts and tables. Created and updated "
+"fields are offered when a component picks its fields."
+msgstr ""
+"Die Startseite ist eine kompakte Zusammenstellung aus Kennzahlen, Diagrammen "
+"und Tabellen. Die Felder „Erstellt“ und „Aktualisiert“ werden angeboten, "
+"wenn eine Komponente ihre Felder auswählt."
+
+#: __version__.py:34
+msgid ""
+"Named date-range presets on the home and dashboard date filter. Table "
+"components load their columns when the type changes to table. Empty Leads "
+"charts on the home page keep their titles. A product tour walks through the "
+"Home page. Folder pages share one breadcrumb trail, and the sidebar uses "
+"hx_anchor."
+msgstr ""
+"Benannte Datumsbereichs-Voreinstellungen im Datumsfilter der Startseite und "
+"des Dashboards. Tabellenkomponenten laden ihre Spalten, wenn der Typ auf "
+"Tabelle wechselt. Leere Interessenten-Diagramme auf der Startseite behalten "
+"ihre Titel. Eine Produkttour führt durch die Startseite. Ordnerseiten teilen "
+"sich eine gemeinsame Brotkrümelnavigation, und die Seitenleiste verwendet "
+"hx_anchor."
+
+#: __version__.py:42
+msgid ""
+"Add a Get started guide on the home page, with steps contributed by each "
+"app. Skip For Now moves to the next step, the guide names the company, and "
+"its buttons use the default size. Search dashboard and folder pages. Enforce "
+"own-dashboard and own-component permissions. Delete follows the shared "
+"delete and delete-own rules. Dashboards are included in global search."
+msgstr ""
+"Fügt der Startseite eine Anleitung „Erste Schritte“ hinzu, mit Schritten, "
+"die von jeder App beigesteuert werden. „Vorerst überspringen“ wechselt zum "
+"nächsten Schritt, die Anleitung nennt das Unternehmen, und ihre "
+"Schaltflächen verwenden die Standardgröße. Dashboard- und Ordnerseiten "
+"durchsuchen. Berechtigungen für eigene Dashboards und eigene Komponenten "
+"durchsetzen. Das Löschen folgt den gemeinsamen Regeln für Löschen und "
+"Eigenes löschen. Dashboards sind in der globalen Suche enthalten."
+
+#: __version__.py:51
+msgid ""
+"Build table pages, sorting and exports from one queryset that respects "
+"record visibility. Report components use the report's filters, a report "
+"Detail Table can be placed on a dashboard, and activities can be added as "
+"components."
+msgstr ""
+"Tabellenseiten, Sortierung und Exporte aus einer einzigen Queryset aufbauen, "
+"die die Sichtbarkeit von Datensätzen berücksichtigt. Berichtskomponenten "
+"verwenden die Filter des Berichts, eine Berichts-Detailtabelle kann auf "
+"einem Dashboard platziert werden, und Aktivitäten können als Komponenten "
+"hinzugefügt werden."
+
+#: __version__.py:58
+msgid ""
+"Use the generic navbar on the dashboard detail page and the shared date-"
+"range filter on the home page."
+msgstr ""
+"Die generische Navigationsleiste auf der Dashboard-Detailseite und den "
+"gemeinsamen Datumsbereichsfilter auf der Startseite verwenden."
+
+#: __version__.py:63
+msgid "Hide Set to Default when the home layout already matches the default."
+msgstr ""
+"„Auf Standard setzen“ ausblenden, wenn das Startseitenlayout bereits dem "
+"Standard entspricht."
+
+#: __version__.py:67
+msgid ""
+"Return the 403 page instead of crashing when a user cannot toggle the "
+"default dashboard. Offer custom fields in dashboard pickers, grouping and "
+"charts."
+msgstr ""
+"Die 403-Seite zurückgeben, statt abzustürzen, wenn ein Benutzer das Standard-"
+"Dashboard nicht umschalten kann. Benutzerdefinierte Felder in Dashboard-"
+"Auswahllisten, Gruppierungen und Diagrammen anbieten."
+
+#: __version__.py:73
+msgid ""
+"Fix chart container collapse and resize after HTMX swap. Refresh the sub-"
+"sidebar via hx-select-oob when switching main sections."
+msgstr ""
+"Das Einklappen und Skalieren von Diagrammcontainern nach einem HTMX-"
+"Austausch korrigieren. Die Unter-Seitenleiste beim Wechsel zwischen "
+"Hauptbereichen über hx-select-oob aktualisieren."
+
+#: __version__.py:78
+msgid ""
+"Require HTMX on fragment-only dashboard component endpoints. Close cross-"
+"tenant and privilege-escalation gaps in the Dashboard API."
+msgstr ""
+"HTMX bei reinen Fragment-Endpunkten für Dashboard-Komponenten verlangen. "
+"Mandantenübergreifende Lücken und Lücken bei der Rechteausweitung in der "
+"Dashboard-API schließen."
+
+#: __version__.py:83
+msgid ""
+"Derive list column labels from model verbose_name; mark empty-state "
+"no_record_msg strings for translation; stop forcing form labels to title "
+"case; wrap remaining strings with gettext; add indexes on frequently "
+"filtered fields."
+msgstr ""
+"Spaltenbezeichnungen von Listen aus dem verbose_name des Modells ableiten; "
+"no_record_msg-Zeichenketten für leere Zustände zur Übersetzung markieren; "
+"Formularbeschriftungen nicht mehr erzwungen in Titelschreibweise setzen; "
+"verbleibende Zeichenketten mit gettext umschließen; Indizes für häufig "
+"gefilterte Felder hinzufügen."
+
+#: __version__.py:89
+msgid ""
+"RTL-aware widget reordering on home and dashboard detail. Translate default "
+"KPI and chart titles."
+msgstr ""
+"RTL-fähiges Neuanordnen von Widgets auf der Startseite und der Dashboard-"
+"Detailseite. Standardtitel von Kennzahlen und Diagrammen übersetzen."
+
+#: __version__.py:94
 msgid ""
 "Store relative referer URLs and fall back to full navigation from dashboard "
 "views. Use the theme primary color for the home dashboard record-count label."
 msgstr ""
+"Relative Referer-URLs werden gespeichert, mit Rückgriff auf die vollständige "
+"Navigation aus den Dashboard-Views. Die primäre Theme-Farbe wird für die "
+"Datensatzanzahl-Beschriftung des Start-Dashboards verwendet."
 
+#: __version__.py:99
 msgid ""
 "Handle missing component safely when moving a widget to another dashboard."
 msgstr ""
+"Fehlende Komponenten werden beim Verschieben eines Widgets auf ein anderes "
+"Dashboard sicher behandelt."
 
+#: __version__.py:103
 msgid ""
 "Re-raise HttpNotFound with exception chaining in dashboard detail views to "
 "preserve context."
 msgstr ""
+"HttpNotFound wird in den Dashboard-Detailansichten mit Ausnahmeverkettung "
+"erneut ausgelöst, um den Kontext zu erhalten."
 
+#: __version__.py:108
 msgid ""
 "Removed redundant fields attributes superseded by form_class on dashboard "
 "action views, and added admin and component view docstrings for pylint "
 "compliance."
 msgstr ""
 "Entfernung redundanter Feldattribute, die durch form_class in Dashboard-"
-"Aktionsansichten ersetzt wurden, und Hinzufuegen von Docstrings fuer pylint-"
-"Konformitaet."
+"Aktionsansichten ersetzt wurden, und Hinzufügen von Docstrings für pylint-"
+"Konformität."
 
+#: __version__.py:113
 msgid ""
-"Dashboard forms aligned with HorillaModelForm layout: field_order and "
-"Meta.fields = \"__all__\" with Meta.exclude; component form __init__ "
-"unchanged."
+"Dashboard forms aligned with HorillaModelForm layout: field_order and Meta."
+"fields = \"__all__\" with Meta.exclude; component form __init__ unchanged."
 msgstr ""
 "Dashboard-Formulare am HorillaModelForm-Layout ausgerichtet: field_order und "
 "Meta.fields mit Meta.exclude; __init__ des Komponentenformulars unveraendert."
 
+#: __version__.py:118
 msgid ""
 "Release 1.10: dashboards ship under contrib with app label dashboard. Widget "
 "and KPI wiring aligned to short app labels across contrib modules so filters "
@@ -58,30 +208,34 @@ msgstr ""
 "Version 1.10: Dashboards werden unter contrib mit dem App-Label dashboard "
 "ausgeliefert. Widget- und KPI-Verdrahtung auf kurze App-Labels abgestimmt."
 
+#: __version__.py:124
 msgid ""
 "Extended dashboard generator to support multiple charts, multiple table "
 "widgets, and custom KPI functions. Added more KPI widgets and improved "
 "charts and reporting components for the dashboard."
 msgstr ""
-"Dashboard-Generator erweitert zur Unterstuetzung mehrerer Diagramme, "
-"mehrerer Tabellen-Widgets und benutzerdefinierter KPI-Funktionen."
+"Dashboard-Generator erweitert zur Unterstützung mehrerer Diagramme, mehrerer "
+"Tabellen-Widgets und benutzerdefinierter KPI-Funktionen."
 
+#: __version__.py:130
 msgid ""
 "Added configurable Y-axis metrics for charts reusing KPI options, plus new "
 "chart types: Area, Tree Map, Heat Map, Radar, Sankey, and Scatter."
 msgstr ""
-"Konfigurierbare Y-Achsen-Metriken fuer Diagramme hinzugefuegt sowie neue "
-"Diagrammtypen: Flaeche, Baumkarte, Heatmap, Radar, Sankey und Streuung."
+"Konfigurierbare Y-Achsen-Metriken für Diagramme hinzugefügt sowie neue "
+"Diagrammtypen: Fläche, Baumkarte, Heatmap, Radar, Sankey und Streuung."
 
+#: __version__.py:135
 msgid ""
 "Added advanced visualization capabilities including multi-series charts, "
 "improved stacked chart rendering, interactive chart previews in dashboard "
 "editor, and enhanced analytics widgets for deeper insights."
 msgstr ""
-"Erweiterte Visualisierungsfaehigkeiten hinzugefuegt: Mehrreihen-Diagramme, "
+"Erweiterte Visualisierungsfähigkeiten hinzugefügt: Mehrreihen-Diagramme, "
 "verbessertes gestapeltes Diagramm-Rendering, interaktive Diagrammvorschauen "
 "und verbesserte Analyse-Widgets."
 
+#: __version__.py:141
 msgid ""
 "Migrated from Django AppConfig to Horilla AppLauncher and and replaced "
 "Django utilitieswith horilla.utils.decorators, horilla.utils.translation, "
@@ -91,562 +245,1404 @@ msgstr ""
 "Hilfsprogramme durch horilla.utils.decorators, horilla.utils.translation und "
 "horilla.shortcuts wo anwendbar."
 
+#: __version__.py:146
 msgid ""
 "Added drag and drop reordering from home page, date range filter,and set to "
 "default options for enhanced dashboard customization and data visualization."
 msgstr ""
 "Drag-and-Drop-Neuanordnung von der Startseite, Datumsbereichsfilter und Als-"
-"Standard-Optionen fuer verbesserte Dashboard-Anpassung hinzugefuegt."
+"Standard-Optionen für verbesserte Dashboard-Anpassung hinzugefuegt."
 
+#: apps.py:18 models.py:127 models.py:135 models.py:255 models.py:588
+#: tour.py:57 tour.py:75 tour.py:145 tour.py:214 views/component.py:564
+#: views/folder.py:329 views/folder.py:330
 msgid "Dashboard"
 msgstr "Dashboard"
 
+#: field_choice_helpers.py:268
+msgid "Descending"
+msgstr "Absteigend"
+
+#: field_choice_helpers.py:268
+msgid "Ascending"
+msgstr "Aufsteigend"
+
+#: forms.py:47
+msgid ""
+"The order the rows are listed in. Clicking a column header sorts by that "
+"column instead"
+msgstr ""
+"Die Reihenfolge, in der die Zeilen aufgelistet werden. Ein Klick auf eine "
+"Spaltenüberschrift sortiert stattdessen nach dieser Spalte"
+
+#: forms.py:59 templates/partials/column_field_select.html:9
+msgid "Add Columns"
+msgstr "Spalten hinzufügen"
+
+#: forms.py:89
+msgid ""
+"Turn this on to show the dashboard on your Home page. Only one dashboard can "
+"be the default, so your current default is turned off."
+msgstr ""
+"Aktivieren Sie dies, um das Dashboard auf Ihrer Startseite anzuzeigen. Es "
+"kann nur ein Dashboard das Standard-Dashboard sein, daher wird Ihr aktuelles "
+"Standard-Dashboard deaktiviert."
+
+#: forms.py:157
+msgid ""
+"One bar or slice per value of this field. Pick a date with (Month), "
+"(Quarter) or (Year), a number with (Range), or a related field such as Stage "
+"- Stage Type"
+msgstr ""
+"Ein Balken oder Segment pro Wert dieses Feldes. Wählen Sie ein Datum mit "
+"(Monat), (Quartal) oder (Jahr), eine Zahl mit (Bereich) oder ein verknüpftes "
+"Feld wie Phase - Phasentyp"
+
+#: forms.py:162
+msgid ""
+"Splits each bar or slice by a second field (stacked, radar, heatmap and "
+"sankey charts)"
+msgstr ""
+"Teilt jeden Balken oder jedes Segment nach einem zweiten Feld auf "
+"(gestapelte Diagramme, Radar-, Heatmap- und Sankey-Diagramme)"
+
+#: forms.py:166
+msgid ""
+"What the number shows: a count of records, or the sum, average, minimum or "
+"maximum of a number field"
+msgstr ""
+"Was die Zahl anzeigt: die Anzahl der Datensätze oder die Summe, den "
+"Durchschnitt, das Minimum oder das Maximum eines Zahlenfelds"
+
+#: forms.py:170
+msgid ""
+"What each bar or slice measures: a count of records, or the sum, average, "
+"minimum or maximum of a number field"
+msgstr ""
+"Was jeder Balken oder jedes Segment misst: die Anzahl der Datensätze oder "
+"die Summe, den Durchschnitt, das Minimum oder das Maximum eines Zahlenfelds"
+
+#: forms.py:173
+msgid "The fields shown as the columns of the table"
+msgstr "Die Felder, die als Spalten der Tabelle angezeigt werden"
+
+#: forms.py:182 views/component.py:558
+msgid "Enter a short description"
+msgstr "Kurze Beschreibung eingeben"
+
+#: forms.py:444 forms.py:683 views/field_choices.py:238
+msgid "Sort By"
+msgstr "Sortieren nach"
+
+#: forms.py:451
+msgid "Top N"
+msgstr "Top N"
+
+#: forms.py:453
+msgid "Show only the groups with the highest values, biggest first"
+msgstr "Nur die Gruppen mit den höchsten Werten anzeigen, die größten zuerst"
+
+#: forms.py:766
+msgid "Value is required when a field and operator are selected."
+msgstr ""
+"Ein Wert ist erforderlich, wenn ein Feld und ein Operator ausgewählt sind."
+
+#: forms.py:801
+msgid "Pick a target field: this module has no targets of its own"
+msgstr "Wählen Sie ein Zielfeld aus: Dieses Modul hat keine eigenen Ziele"
+
+#: forms.py:819
+msgid "Select a valid field. That choice is not one of the available fields."
+msgstr ""
+"Wählen Sie ein gültiges Feld aus. Diese Auswahl gehört nicht zu den "
+"verfügbaren Feldern."
+
+#: menu.py:24 tour.py:65
 msgid "Home"
 msgstr "Startseite"
 
+#: menu.py:43 models.py:128 templates/partials/dashboard_sidebar.html:4
+#: templates/partials/dashboard_sidebar.html:26 tour.py:154 views/core.py:225
 msgid "Dashboards"
 msgstr "Dashboards"
 
+#: models.py:32
 msgid "Folder Name"
 msgstr "Ordnername"
 
+#: models.py:33 models.py:102 models.py:262 views/component.py:553
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:40 models.py:69 models.py:109 views/folder.py:318
+#: views/folder.py:319
 msgid "Folder"
 msgstr "Ordner"
 
+#: models.py:46 models.py:118
 msgid "Favourited By"
 msgstr "Als Favorit markiert von"
 
+#: models.py:52
 msgid "Folder Owner"
 msgstr "Ordnerinhaber"
 
+#: models.py:61
 msgid "Dashboard Folder"
 msgstr "Dashboard-Ordner"
 
+#: models.py:62
 msgid "Dashboard Folders"
 msgstr "Dashboard-Ordner"
 
+#: models.py:99
 msgid "Dashboard Owner"
 msgstr "Dashboard-Inhaber"
 
+#: models.py:101
 msgid "Dashboard Name"
 msgstr "Dashboard-Name"
 
+#: models.py:112 tour.py:178
 msgid "Is Default"
 msgstr "Standard"
 
+#: models.py:224 tour.py:90
 msgid "Charts"
 msgstr "Diagramme"
 
+#: models.py:225
 msgid "Table Data"
 msgstr "Tabellendaten"
 
+#: models.py:226
 msgid "KPI"
 msgstr "KPI"
 
+#: models.py:230
 msgid "Column Chart"
-msgstr "Saeulendiagramm"
+msgstr "Säulendiagramm"
 
+#: models.py:231
 msgid "Line Chart"
 msgstr "Liniendiagramm"
 
+#: models.py:232
 msgid "Pie Chart"
 msgstr "Kreisdiagramm"
 
+#: models.py:233
 msgid "Funnel"
 msgstr "Trichter"
 
+#: models.py:234
 msgid "Bar Chart"
 msgstr "Balkendiagramm"
 
+#: models.py:235
 msgid "Donut"
 msgstr "Ringdiagramm"
 
+#: models.py:236
 msgid "Stacked Vertical Chart"
 msgstr "Gestapeltes vertikales Diagramm"
 
+#: models.py:237
 msgid "Stacked Horizontal Chart"
 msgstr "Gestapeltes horizontales Diagramm"
 
+#: models.py:238
 msgid "Scatter"
 msgstr "Streudiagramm"
 
+#: models.py:239
 msgid "Heat Map"
 msgstr "Heatmap"
 
+#: models.py:240
 msgid "Tree Map"
 msgstr "Baumkarte"
 
+#: models.py:241
 msgid "Area Chart"
-msgstr "Flaechendiagramm"
+msgstr "Flächendiagramm"
 
+#: models.py:242
 msgid "Sankey Chart"
 msgstr "Sankey-Diagramm"
 
+#: models.py:243
 msgid "Radar Chart"
 msgstr "Radardiagramm"
 
+#: models.py:245
+msgid "Gauge Chart"
+msgstr "Tachometerdiagramm"
+
+#: models.py:246
+msgid "Clustered Column Chart"
+msgstr "Gruppiertes Säulendiagramm"
+
+#: models.py:247
+msgid "Multi Line Chart"
+msgstr "Mehrfach-Liniendiagramm"
+
+#: models.py:248
+msgid "Stacked Target Chart"
+msgstr "Gestapeltes Zieldiagramm"
+
+#: models.py:257
 msgid "Component Name"
 msgstr "Komponentenname"
 
+#: models.py:268
 msgid "Component Type"
 msgstr "Komponententyp"
 
+#: models.py:276
 msgid "Chart Type"
 msgstr "Diagrammtyp"
 
+#: models.py:283
 msgid "Reports"
 msgstr "Berichte"
 
+#: models.py:294
 msgid "Module"
 msgstr "Modul"
 
+#: models.py:302
 msgid "Metric Type"
 msgstr "Metriktyp"
 
+#: models.py:307 templates/partials/grouping_field_select.html:2
+#: views/field_choices.py:242
 msgid "Grouping Field"
 msgstr "Gruppierungsfeld"
 
+#: models.py:313
 msgid "Secondary Grouping"
-msgstr "Sekundaere Gruppierung"
+msgstr "Sekundäre Gruppierung"
 
+#: models.py:322
 msgid "Y-axis Metric Type"
 msgstr "Y-Achsen-Metriktyp"
 
+#: models.py:325 templates/partials/column_field_select.html:2
 msgid "Table Columns"
 msgstr "Tabellenspalten"
 
+#: models.py:329 models.py:554
 msgid "Sequence"
 msgstr "Reihenfolge"
 
+#: models.py:335
 msgid "KPI Icon"
 msgstr "KPI-Symbol"
 
+#: models.py:341
+msgid "Row Limit"
+msgstr "Zeilenlimit"
+
+#: models.py:342
+msgid "Show only this many rows. Leave empty to show all"
+msgstr "Nur diese Anzahl an Zeilen anzeigen. Leer lassen, um alle anzuzeigen"
+
+#: models.py:350
+msgid "Divide By"
+msgstr "Teilen durch"
+
+#: models.py:352
+msgid ""
+"Divide each value by the same group's value in this other chart, for example "
+"won revenue by spend"
+msgstr ""
+"Teilt jeden Wert durch den Wert derselben Gruppe in diesem anderen Diagramm, "
+"zum Beispiel gewonnener Umsatz durch Ausgaben"
+
+#: models.py:360
+msgid "Target Field"
+msgstr "Zielfeld"
+
+#: models.py:362
+msgid ""
+"Use a field of the same records as the target, for example Budget Cost for "
+"Actual Cost. Each group gets its own target"
+msgstr ""
+"Verwenden Sie ein Feld derselben Datensätze als Ziel, zum Beispiel "
+"Budgetkosten für Istkosten. Jede Gruppe erhält ihr eigenes Ziel"
+
+#: models.py:371
 msgid "Component Owner"
 msgstr "Komponenteninhaber"
 
+#: models.py:380
 msgid "Dashboard Component"
 msgstr "Dashboard-Komponente"
 
+#: models.py:381
 msgid "Dashboard Components"
 msgstr "Dashboard-Komponenten"
 
+#: models.py:512
+msgid "Today"
+msgstr "Heute"
+
+#: models.py:513
+msgid "Yesterday"
+msgstr "Gestern"
+
+#: models.py:514
+msgid "This Week"
+msgstr "Diese Woche"
+
+#: models.py:515
+msgid "This Month"
+msgstr "Dieser Monat"
+
+#: models.py:516
+msgid "This Year"
+msgstr "Dieses Jahr"
+
+#: models.py:517
+msgid "This Fiscal Period"
+msgstr "Dieser Fiskalzeitraum"
+
+#: models.py:518
+msgid "This Fiscal Quarter"
+msgstr "Dieses Fiskalquartal"
+
+#: models.py:519
+msgid "This Fiscal Year"
+msgstr "Dieses Geschäftsjahr"
+
+#: models.py:520
+msgid "Next 7 Days"
+msgstr "Nächste 7 Tage"
+
+#: models.py:521
+msgid "Next 30 Days"
+msgstr "Nächste 30 Tage"
+
+#: models.py:522
+msgid "Last 7 Days"
+msgstr "Letzte 7 Tage"
+
+#: models.py:523
+msgid "Last 30 Days"
+msgstr "Letzte 30 Tage"
+
+#: models.py:524
+msgid "Last 6 Months"
+msgstr "Letzte 6 Monate"
+
+#: models.py:525
+msgid "In the Past"
+msgstr "In der Vergangenheit"
+
+#: models.py:526
+msgid "Up to Next 7 Days"
+msgstr "Bis zu den nächsten 7 Tagen"
+
+#: models.py:538
 msgid "Component"
 msgstr "Komponente"
 
+#: models.py:540
 msgid "Field Name"
 msgstr "Feldname"
 
+#: models.py:544
 msgid "Operator"
 msgstr "Operator"
 
+#: models.py:546
 msgid "Value"
 msgstr "Wert"
 
+#: models.py:550
+msgid "AND"
+msgstr "UND"
+
+#: models.py:550
+msgid "OR"
+msgstr "ODER"
+
+#: models.py:552
+msgid "Logical Operator"
+msgstr "Logischer Operator"
+
+#: models.py:560 models.py:561
 msgid "Component Criteria"
 msgstr "Komponentenkriterien"
 
+#: models.py:580 models.py:645
 msgid "User"
 msgstr "Benutzer"
 
-msgid ""
-"For default home: {\"kpi\": [\"default-kpi-0\", ...], \"chartsAndTables\": "
-"[...]}. For dashboard: {\"kpi\": [id, ...], \"components\": [id, ...]}."
-msgstr ""
-"Fuer die Standard-Startseite: {\"kpi\": [\"default-kpi-0\", ...], "
-"\"chartsAndTables\": [...]}. Fuer das Dashboard: {\"kpi\": [id, ...], "
-"\"components\": [id, ...]}."
+#: models.py:594 models.py:647
+msgid "Home dashboard"
+msgstr "Start-Dashboard"
 
+#: models.py:596
+msgid ""
+"Which default home dashboard the order is for: admin, manager or my. Empty "
+"for a custom dashboard."
+msgstr ""
+"Für welches Standard-Start-Dashboard die Reihenfolge gilt: Administrator, "
+"Manager oder „Mein“. Leer bei einem benutzerdefinierten Dashboard."
+
+#: models.py:604
+msgid ""
+"For default home: {\"kpis\": [\"<component key>\", ...], \"cards\": [...]}. "
+"For dashboard: {\"kpi\": [id, ...], \"components\": [id, ...]}."
+msgstr ""
+"Für die Standard-Startseite: {\"kpis\": [\"<component key>\", ...], "
+"\"cards\": [...]}. Für das Dashboard: {\"kpi\": [id, ...], \"components\": "
+"[id, ...]}."
+
+#: models.py:615
 msgid "Default Home Layout Order"
 msgstr "Standard-Startseitenlayout-Reihenfolge"
 
+#: models.py:616
 msgid "Default Home Layout Orders"
 msgstr "Standard-Startseitenlayout-Reihenfolgen"
 
+#: models.py:631
 #, python-format
 msgid "Layout order for %(user)s - %(dashboard)s"
-msgstr "Layout-Reihenfolge fuer %(user)s - %(dashboard)s"
+msgstr "Layout-Reihenfolge für %(user)s - %(dashboard)s"
 
+#: models.py:635
 #, python-format
 msgid "Default home layout order for %(user)s"
-msgstr "Standard-Startseitenlayout-Reihenfolge fuer %(user)s"
+msgstr "Standard-Startseitenlayout-Reihenfolge für %(user)s"
 
+#: models.py:652
+msgid "Default Home Scope Preference"
+msgstr "Bereichseinstellung der Standard-Startseite"
+
+#: models.py:653
+msgid "Default Home Scope Preferences"
+msgstr "Bereichseinstellungen der Standard-Startseite"
+
+#: models.py:670
+msgid "Company"
+msgstr "Unternehmen"
+
+#: models.py:672
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: models.py:673
+msgid "Updated At"
+msgstr "Aktualisiert am"
+
+#: models.py:678
+msgid "Onboarding State"
+msgstr "Onboarding-Status"
+
+#: models.py:679
+msgid "Onboarding States"
+msgstr "Onboarding-Status"
+
+#: scopes.py:30
+msgid "Admin Dashboard"
+msgstr "Administrator-Dashboard"
+
+#: scopes.py:31
+msgid "Manager Dashboard"
+msgstr "Manager-Dashboard"
+
+#: scopes.py:32
+msgid "My Dashboard"
+msgstr "Mein Dashboard"
+
+#: scopes.py:101
+msgid "All records across the company"
+msgstr "Alle Datensätze im gesamten Unternehmen"
+
+#: scopes.py:102
+#, python-format
+msgid "You and the %(count)d people who report to you"
+msgstr "Sie und die %(count)d Personen, die an Sie berichten"
+
+#: scopes.py:104
+msgid "Only the records you own"
+msgstr "Nur die Datensätze, die Ihnen gehören"
+
+#: target_charts.py:80
+msgid "Total"
+msgstr "Gesamt"
+
+#: target_charts.py:90
+#, python-format
+msgid "%(done)s of %(target)s target · %(left)s to go"
+msgstr "%(done)s von %(target)s Ziel · noch %(left)s"
+
+#: target_charts.py:92
+#, python-format
+msgid "%(done)s of %(target)s target · target reached"
+msgstr "%(done)s von %(target)s Ziel · Ziel erreicht"
+
+#: target_charts.py:102
+msgid "Progress to target"
+msgstr "Fortschritt zum Ziel"
+
+#: target_charts.py:137
+msgid "Target vs value"
+msgstr "Ziel im Vergleich zum Wert"
+
+#: target_charts.py:143 target_charts.py:187 target_charts.py:282
+msgid "Target"
+msgstr "Ziel"
+
+#: target_charts.py:151 target_charts.py:192 target_charts.py:253
+msgid "Achieved"
+msgstr "Erreicht"
+
+#: target_charts.py:248
+msgid "Cumulative vs target"
+msgstr "Kumuliert im Vergleich zum Ziel"
+
+#: target_charts.py:255
+msgid "Target (pro-rated)"
+msgstr "Ziel (anteilig)"
+
+#: templates/chart/preview_table.html:14
 msgid "Company Name"
 msgstr "Firmenname"
 
+#: templates/chart/preview_table.html:17
 msgid "Email"
 msgstr "E-Mail"
 
+#: templates/chart/preview_table.html:20
 msgid "Contact Number"
 msgstr "Kontaktnummer"
 
+#: templates/chart/preview_table.html:31
 msgid "Summit Logistics"
 msgstr "Summit Logistics"
 
+#: templates/chart/preview_table.html:32
 msgid "sales@summitlogistics.com"
 msgstr "sales@summitlogistics.com"
 
+#: templates/chart/preview_table.html:33
 msgid "+1 (415) 555-0182"
 msgstr "+1 (415) 555-0182"
 
+#: templates/chart/preview_table.html:41
 msgid "Brightline Media"
 msgstr "Brightline Media"
 
+#: templates/chart/preview_table.html:42
 msgid "hello@brightlinemedia.io"
 msgstr "hello@brightlinemedia.io"
 
+#: templates/chart/preview_table.html:43
 msgid "+1 (312) 555-0247"
 msgstr "+1 (312) 555-0247"
 
+#: templates/chart/preview_table.html:51
 msgid "Northstar Consulting"
 msgstr "Northstar Consulting"
 
+#: templates/chart/preview_table.html:53
 msgid "contact@northstarconsulting.co"
 msgstr "contact@northstarconsulting.co"
 
+#: templates/chart/preview_table.html:55
 msgid "+1 (646) 555-0119"
 msgstr "+1 (646) 555-0119"
 
+#: templates/chart/preview_table.html:63
 msgid "BluePeak Technologies"
 msgstr "BluePeak Technologies"
 
+#: templates/chart/preview_table.html:64
 msgid "info@bluepeaktech.ai"
 msgstr "info@bluepeaktech.ai"
 
+#: templates/chart/preview_table.html:65
 msgid "+1 (206) 555-0134"
 msgstr "+1 (206) 555-0134"
 
+#: templates/chart/preview_table.html:73
 msgid "Evergreen Retail Group"
 msgstr "Evergreen Retail Group"
 
+#: templates/chart/preview_table.html:75
 msgid "partnerships@evergreenretail.com"
 msgstr "partnerships@evergreenretail.com"
 
+#: templates/chart/preview_table.html:77
 msgid "+1 (718) 555-0176"
 msgstr "+1 (718) 555-0176"
 
+#: templates/dashboard_actions_detail.html:7
+#: templates/dashboard_actions_detail.html:8
+#: templates/dashboard_custom_actions.html:21
+#: templates/dashboard_custom_actions.html:22
+#: templates/dashboard_detail_view.html:142
+#: templates/folder_actions_detail.html:7
+#: templates/folder_actions_detail.html:8
+#: templates/folder_custom_actions.html:21
+#: templates/folder_custom_actions.html:22 templates/kpi_components.html:42
 msgid "Edit"
 msgstr "Bearbeiten"
 
-msgid "Change Owner"
-msgstr "Inhaber aendern"
+#: templates/dashboard_actions_detail.html:19
+#: templates/dashboard_actions_detail.html:20
+#: templates/dashboard_custom_actions.html:33
+#: templates/dashboard_custom_actions.html:34
+#: templates/folder_actions_detail.html:19
+#: templates/folder_actions_detail.html:20
+msgid "Move"
+msgstr "Verschieben"
 
+#: templates/dashboard_actions_detail.html:35
+#: templates/dashboard_actions_detail.html:36
+#: templates/dashboard_custom_actions.html:49
+#: templates/dashboard_custom_actions.html:50
+#: templates/dashboard_detail_view.html:174
+#: templates/folder_actions_detail.html:35
+#: templates/folder_actions_detail.html:36
+#: templates/folder_custom_actions.html:37
+#: templates/folder_custom_actions.html:38 templates/kpi_components.html:59
 msgid "Delete"
-msgstr "Loeschen"
+msgstr "Löschen"
 
-msgid "Close"
-msgstr "Schliessen"
+#: templates/dashboard_component_form.html:87
+msgid "Please check this field:"
+msgstr "Bitte überprüfen Sie dieses Feld:"
 
-msgid "Preview"
-msgstr "Vorschau"
+#: templates/dashboard_component_form.html:89
+msgid "Please check these fields:"
+msgstr "Bitte überprüfen Sie diese Felder:"
 
-msgid "Select component type to see preview"
-msgstr "Waehlen Sie einen Komponententyp, um eine Vorschau zu sehen"
-
-msgid "Choose File"
-msgstr "Datei auswaehlen"
-
-msgid "No file chosen"
-msgstr "Keine Datei ausgewaehlt"
-
+#: templates/dashboard_component_form.html:111
+#: templates/dashboard_component_form.html:339
 msgid "Conditions"
 msgstr "Bedingungen"
 
+#: templates/dashboard_component_form.html:245
+msgid "Preview"
+msgstr "Vorschau"
+
+#: templates/dashboard_component_form.html:251
+msgid "Select component type to see preview"
+msgstr "Wählen Sie einen Komponententyp, um eine Vorschau zu sehen"
+
+#: templates/dashboard_component_form.html:284
+msgid "Choose File"
+msgstr "Datei auswählen"
+
+#: templates/dashboard_component_form.html:292
+msgid "No file chosen"
+msgstr "Keine Datei ausgewählt"
+
+#: templates/dashboard_component_form.html:420
+#: templates/dashboard_component_form.html:489
 msgid "Remove"
 msgstr "Entfernen"
 
-msgid "Save"
-msgstr "Speichern"
+#: templates/dashboard_custom_actions.html:7
+#: templates/dashboard_custom_actions.html:8
+#: templates/folder_custom_actions.html:7
+#: templates/folder_custom_actions.html:8
+msgid "Favourite"
+msgstr "Favorit"
 
-msgid "Add components"
-msgstr "Komponenten hinzufuegen"
-
+#: templates/dashboard_detail_nav_actions.html:3 templates/home/home.html:80
+#: templates/home/home.html:103 tour.py:239
 msgid "Reorder"
 msgstr "Neu anordnen"
 
+#: templates/dashboard_detail_nav_actions.html:5 templates/home/home.html:91
+#: templates/home/home.html:115
 msgid "Cancel"
 msgstr "Abbrechen"
 
+#: templates/dashboard_detail_nav_actions.html:6 templates/home/home.html:82
+#: templates/home/home.html:106
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/dashboard_detail_view.html:36
+#: templates/dashboard_detail_view.html:76 templates/home/home.html:174
+#: templates/home/home.html:213 templates/home/home_cards.html:18
+#: templates/home/home_cards.html:68 templates/home/home_cards.html:108
 msgid "Drag to reorder"
 msgstr "Zum Neuanordnen ziehen"
 
+#: templates/dashboard_detail_view.html:47 templates/home/home.html:185
 msgid "Loading KPI..."
 msgstr "KPI wird geladen..."
 
+#: templates/dashboard_detail_view.html:63 templates/home/home.html:201
 msgid "Charts & Data"
 msgstr "Diagramme & Daten"
 
+#: templates/dashboard_detail_view.html:113
 msgid "Export as PNG"
 msgstr "Als PNG exportieren"
 
+#: templates/dashboard_detail_view.html:122
 msgid "Export as PDF"
 msgstr "Als PDF exportieren"
 
-msgid "Update"
-msgstr "Aktualisieren"
-
+#: templates/dashboard_detail_view.html:157 templates/kpi_components.html:75
 msgid "Add to Another Dashboard"
-msgstr "Zu einem anderen Dashboard hinzufuegen"
+msgstr "Zu einem anderen Dashboard hinzufügen"
 
+#: templates/dashboard_detail_view.html:195 templates/home/home.html:237
 msgid "Loading chart..."
 msgstr "Diagramm wird geladen..."
 
+#: templates/dashboard_detail_view.html:214 templates/home/home.html:249
 msgid "Created From report"
 msgstr "Aus Bericht erstellt"
 
+#: templates/dashboard_detail_view.html:254 templates/home/home.html:296
 msgid "No Components Added"
-msgstr "Keine Komponenten hinzugefuegt"
+msgstr "Keine Komponenten hinzugefügt"
 
+#: templates/dashboard_detail_view.html:257 templates/home/home.html:299
 msgid ""
 "This dashboard doesn't have any components yet. Add charts, tables, KPIs, or "
 "targets to visualize your data."
 msgstr ""
-"Dieses Dashboard enthaelt noch keine Komponenten. Fuegen Sie Diagramme, "
+"Dieses Dashboard enthält noch keine Komponenten. Fügen Sie Diagramme, "
 "Tabellen, KPIs oder Ziele hinzu, um Ihre Daten zu visualisieren."
 
-msgid "breadcrumb"
-msgstr ""
-
-msgid "All Dashboards"
-msgstr "Alle Dashboards"
-
-msgid "Folders"
-msgstr "Ordner"
-
-msgid "All Folders"
-msgstr "Alle Ordner"
-
-msgid "Favourites"
-msgstr "Favoriten"
-
-msgid "From"
-msgstr "Von"
-
-msgid "to"
-msgstr "bis"
-
-msgid "Until"
-msgstr "Bis"
-
-msgid "Custom"
-msgstr "Benutzerdefiniert"
-
-msgid "Last"
-msgstr "Letzte"
-
-msgid "Days"
-msgstr "Tage"
-
-msgid "All Time"
-msgstr "Gesamter Zeitraum"
-
-msgid "Reset Range"
-msgstr "Bereich zuruecksetzen"
-
-msgid "Custom Range"
-msgstr "Benutzerdefinierter Bereich"
-
-msgid "Start date"
-msgstr "Startdatum"
-
-msgid "End date"
-msgstr "Enddatum"
-
-msgid "Apply"
-msgstr "Anwenden"
-
+#: templates/home/home.html:21
 msgid "Welcome"
 msgstr "Willkommen"
 
+#: templates/home/home.html:89 templates/home/home.html:113
 msgid "Set to default"
 msgstr "Als Standard festlegen"
 
+#: templates/home/home.html:121
 msgid "View All Dashboards"
 msgstr "Alle Dashboards anzeigen"
 
-msgid ""
-"Get started by creating your first dashboard or explore the overview below."
-msgstr ""
-"Beginnen Sie mit der Erstellung Ihres ersten Dashboards oder erkunden Sie "
-"die Uebersicht unten."
-
+#: templates/home/home.html:128
 msgid ""
 "You currently don't have access to dashboard. Please contact your "
 "administrator to request permissions or explore available features."
 msgstr ""
 "Sie haben derzeit keinen Zugriff auf das Dashboard. Bitte wenden Sie sich an "
-"Ihren Administrator, um Berechtigungen anzufordern oder verfuegbare "
+"Ihren Administrator, um Berechtigungen anzufordern oder verfügbare "
 "Funktionen zu erkunden."
 
-msgid "Nothing to show yet. Please add your data."
-msgstr "Noch nichts anzuzeigen. Bitte fuegen Sie Ihre Daten hinzu."
+#: templates/home/home.html:133
+msgid ""
+"Here's your business at a glance. Track your leads, manage relationships, "
+"and stay on top of your sales performance."
+msgstr ""
+"Hier sehen Sie Ihr Geschäft auf einen Blick. Verfolgen Sie Ihre "
+"Interessenten, verwalten Sie Beziehungen und behalten Sie Ihre "
+"Vertriebsleistung im Blick."
 
-msgid "Records"
-msgstr "Datensaetze"
+#: templates/home/home.html:145
+msgid "Nothing to show yet"
+msgstr "Noch nichts anzuzeigen"
 
+#: templates/home/home.html:146
+msgid ""
+"Records you are allowed to see will appear here as soon as there are some."
+msgstr ""
+"Datensätze, die Sie sehen dürfen, erscheinen hier, sobald es welche gibt."
+
+#: templates/home/home.html:324
 msgid "Failed to reset layout to default."
-msgstr "Fehler beim Zuruecksetzen des Layouts auf den Standard."
+msgstr "Fehler beim Zurücksetzen des Layouts auf den Standard."
 
+#: templates/home/home_cards.html:84
+msgid "Nothing to show yet. Please add your data."
+msgstr "Noch nichts anzuzeigen. Bitte fügen Sie Ihre Daten hinzu."
+
+#: templates/home/home_cards.html:90
+msgid "No target set for this period"
+msgstr "Für diesen Zeitraum ist kein Ziel festgelegt"
+
+#: templates/home/home_cards.html:91
+msgid "Ask your manager to set a revenue target to track your progress."
+msgstr ""
+"Bitten Sie Ihren Manager, ein Umsatzziel festzulegen, um Ihren Fortschritt "
+"zu verfolgen."
+
+#: templates/home/home_cards.html:91
+msgid "Set a revenue target for this period in Forecast to track progress."
+msgstr ""
+"Legen Sie in der Prognose ein Umsatzziel für diesen Zeitraum fest, um den "
+"Fortschritt zu verfolgen."
+
+#: templates/home/home_cards.html:123
+msgid "Records"
+msgstr "Datensätze"
+
+#: templates/home/onboarding.html:5
+msgid "Get started"
+msgstr "Erste Schritte"
+
+#: templates/home/onboarding.html:12
+#, python-format
+msgid "Get started with %(company)s"
+msgstr "Erste Schritte mit %(company)s"
+
+#: templates/home/onboarding.html:14
+msgid ""
+"The setup steps are company wise, progress is tracked separately for each "
+"company."
+msgstr ""
+"Die Einrichtungsschritte gelten pro Unternehmen, der Fortschritt wird für "
+"jedes Unternehmen separat erfasst."
+
+#: templates/home/onboarding.html:27
+msgid "Dismiss Setup Guide"
+msgstr "Einrichtungsanleitung schließen"
+
+#: templates/home/onboarding.html:49
+msgid "done"
+msgstr "erledigt"
+
+#: templates/home/onboarding.html:54
+msgid "next step"
+msgstr "nächster Schritt"
+
+#: templates/home/onboarding.html:73
+#, python-format
+msgid "Next step · %(number)s of %(total)s"
+msgstr "Nächster Schritt · %(number)s von %(total)s"
+
+#: templates/home/onboarding.html:80
+msgid "Skip For Now"
+msgstr "Vorerst überspringen"
+
+#: templates/home/onboarding.html:82
+msgid "Set Up Now"
+msgstr "Jetzt einrichten"
+
+#: templates/home/onboarding.html:87
+msgid ""
+"You skipped the remaining steps. Click a step above whenever you are ready "
+"to set it up."
+msgstr ""
+"Sie haben die verbleibenden Schritte übersprungen. Klicken Sie oben auf "
+"einen Schritt, sobald Sie ihn einrichten möchten."
+
+#: templates/home/onboarding.html:106
+msgid "Show Setup Guide"
+msgstr "Einrichtungsanleitung anzeigen"
+
+#: templates/is_default_dashboard.html:7
+msgid ""
+"This dashboard is your Home page. Turn off to go back to the standard home "
+"page."
+msgstr ""
+"Dieses Dashboard ist Ihre Startseite. Deaktivieren Sie die Option, um zur "
+"Standard-Startseite zurückzukehren."
+
+#: templates/is_default_dashboard.html:7
+msgid ""
+"Turn on to show this dashboard on your Home page. Only one dashboard can be "
+"the default."
+msgstr ""
+"Aktivieren Sie dies, um dieses Dashboard auf Ihrer Startseite anzuzeigen. Es "
+"kann nur ein Dashboard das Standard-Dashboard sein."
+
+#: templates/is_default_dashboard.html:26
+msgid "You don't have permission to change this dashboard"
+msgstr "Sie haben keine Berechtigung, dieses Dashboard zu ändern"
+
+#: templates/kpi_components.html:96
 msgid "KPI icon"
 msgstr "KPI-Symbol"
 
+#: templates/partials/dashboard_sidebar.html:8 tour.py:117
+msgid "All Dashboards"
+msgstr "Alle Dashboards"
+
+#: templates/partials/dashboard_sidebar.html:11
+#: templates/partials/dashboard_sidebar.html:22
+msgid "Folders"
+msgstr "Ordner"
+
+#: templates/partials/dashboard_sidebar.html:15
+msgid "All Folders"
+msgstr "Alle Ordner"
+
+#: templates/partials/dashboard_sidebar.html:18
+msgid "Favourites"
+msgstr "Favoriten"
+
+#: templates/partials/grouping_field_select.html:5
+msgid "Select"
+msgstr "Auswählen"
+
+#: templates/partials/grouping_field_select_empty.html:5
+#: templates/partials/module_field_select.html:11
+#: templates/partials/secondary_grouping_field_select.html:5
+#: templates/partials/secondary_grouping_field_select_empty.html:5
+msgid "Select an Option"
+msgstr "Option auswählen"
+
+#: templates/partials/metric_field_select.html:3
 msgid "Metric type"
 msgstr "Metriktyp"
 
+#: templates/partials/secondary_grouping_field_select.html:2
 msgid "Secondary Grouping Field"
-msgstr "Sekundaeres Gruppierungsfeld"
+msgstr "Sekundäres Gruppierungsfeld"
 
+#: templates/partials/y_axis_metric_field_select.html:3
 msgid "Y-axis metric"
 msgstr "Y-Achsen-Metrik"
 
-#, python-format
-msgid "Total %(name)s"
-msgstr ""
+#: tour.py:52
+msgid "Your Home Page"
+msgstr "Ihre Startseite"
 
+#: tour.py:54
+msgid ""
+"The overview you land on after signing in: date range, key numbers and "
+"charts."
+msgstr ""
+"Die Übersicht, auf der Sie nach der Anmeldung landen: Datumsbereich, "
+"Kennzahlen und Diagramme."
+
+#: tour.py:66
+msgid "A quick look at how your business is doing today."
+msgstr "Ein schneller Blick darauf, wie Ihr Geschäft heute läuft."
+
+#: tour.py:69
+msgid "Date Range"
+msgstr "Datumsbereich"
+
+#: tour.py:70
+msgid "Change the period every number and chart is based on."
+msgstr "Ändern Sie den Zeitraum, auf dem jede Zahl und jedes Diagramm basiert."
+
+#: tour.py:77
+msgid ""
+"Switch between your dashboards here: the company or your team, and your own."
+msgstr ""
+"Wechseln Sie hier zwischen Ihren Dashboards: dem des Unternehmens oder Ihres "
+"Teams und Ihrem eigenen."
+
+#: tour.py:84
+msgid "Key Numbers"
+msgstr "Kennzahlen"
+
+#: tour.py:85
+msgid "Your most important figures, as cards."
+msgstr "Ihre wichtigsten Zahlen als Karten."
+
+#: tour.py:92
+msgid ""
+"Charts show your data at a glance. Each card sums up one part of the numbers "
+"above."
+msgstr ""
+"Diagramme zeigen Ihre Daten auf einen Blick. Jede Karte fasst einen Teil der "
+"obigen Zahlen zusammen."
+
+#: tour.py:102
+msgid "Tables"
+msgstr "Tabellen"
+
+#: tour.py:104
+msgid ""
+"Lists of records you can scroll through and open without leaving the page."
+msgstr ""
+"Listen von Datensätzen, durch die Sie scrollen und die Sie öffnen können, "
+"ohne die Seite zu verlassen."
+
+#: tour.py:111
+msgid "Arrange Your Page"
+msgstr "Seite anordnen"
+
+#: tour.py:112
+msgid "Reorder the cards and charts to suit the way you work."
+msgstr ""
+"Ordnen Sie die Karten und Diagramme so an, wie es zu Ihrer Arbeitsweise "
+"passt."
+
+#: tour.py:119
+msgid ""
+"This button leads to the list of all your dashboards, where you can create "
+"new ones, organise them in folders and mark your favourites."
+msgstr ""
+"Diese Schaltfläche führt zur Liste all Ihrer Dashboards. Dort können Sie "
+"neue erstellen, sie in Ordnern organisieren und Ihre Favoriten markieren."
+
+#: tour.py:128
+msgid "Get Started"
+msgstr "Erste Schritte"
+
+#: tour.py:129
+msgid "A short checklist to finish setting up your CRM."
+msgstr "Eine kurze Checkliste, um die Einrichtung Ihres CRM abzuschließen."
+
+#: tour.py:140
+msgid "Working with Dashboards"
+msgstr "Arbeiten mit Dashboards"
+
+#: tour.py:142
+msgid ""
+"Create a dashboard, keep dashboards in folders and choose the one you see on "
+"Home."
+msgstr ""
+"Erstellen Sie ein Dashboard, bewahren Sie Dashboards in Ordnern auf und "
+"wählen Sie das aus, das Sie auf der Startseite sehen."
+
+#: tour.py:155
+msgid "A dashboard puts your key numbers and charts on one page."
+msgstr ""
+"Ein Dashboard bringt Ihre Kennzahlen und Diagramme auf einer Seite zusammen."
+
+#: tour.py:158 views/core.py:104 views/core.py:217
+msgid "New Dashboard"
+msgstr "Neues Dashboard"
+
+#: tour.py:159
+msgid "Create a dashboard, then add numbers and charts to it."
+msgstr ""
+"Erstellen Sie ein Dashboard und fügen Sie ihm dann Zahlen und Diagramme "
+"hinzu."
+
+#: tour.py:165 views/core.py:117
+msgid "New Folder"
+msgstr "Neuer Ordner"
+
+#: tour.py:166
+msgid "Keep related dashboards together in a folder."
+msgstr "Halten Sie zusammengehörige Dashboards in einem Ordner zusammen."
+
+#: tour.py:172
+msgid "Open a Dashboard"
+msgstr "Dashboard öffnen"
+
+#: tour.py:173
+msgid "Click a name to open the dashboard."
+msgstr "Klicken Sie auf einen Namen, um das Dashboard zu öffnen."
+
+#: tour.py:180
+msgid ""
+"Turn this on to show the dashboard on your Home page. Only one dashboard can "
+"be the default."
+msgstr ""
+"Aktivieren Sie dies, um das Dashboard auf Ihrer Startseite anzuzeigen. Es "
+"kann nur ein Dashboard das Standard-Dashboard sein."
+
+#: tour.py:188
+msgid "Actions"
+msgstr "Aktionen"
+
+#: tour.py:190
+msgid "Mark it as a favourite, edit it, move it to a folder or delete it."
+msgstr ""
+"Als Favorit markieren, bearbeiten, in einen Ordner verschieben oder löschen."
+
+#: tour.py:197
+msgid "Browse"
+msgstr "Durchsuchen"
+
+#: tour.py:198
+msgid "See all dashboards, your folders or your favourites."
+msgstr "Alle Dashboards, Ihre Ordner oder Ihre Favoriten anzeigen."
+
+#: tour.py:209
+msgid "Inside a Dashboard"
+msgstr "In einem Dashboard"
+
+#: tour.py:211
+msgid ""
+"The numbers and charts of a dashboard, and how to add, arrange and change "
+"them."
+msgstr ""
+"Die Zahlen und Diagramme eines Dashboards und wie Sie sie hinzufügen, "
+"anordnen und ändern."
+
+#: tour.py:224
+msgid "Your Dashboard"
+msgstr "Ihr Dashboard"
+
+#: tour.py:225
+msgid "The name of the dashboard. The arrow goes back to the list."
+msgstr "Der Name des Dashboards. Der Pfeil führt zurück zur Liste."
+
+#: tour.py:232 views/core.py:183
+msgid "Add Components"
+msgstr "Komponenten hinzufügen"
+
+#: tour.py:233
+msgid "Add a number, a chart or a table to this dashboard."
+msgstr ""
+"Fügen Sie diesem Dashboard eine Zahl, ein Diagramm oder eine Tabelle hinzu."
+
+#: tour.py:240
+msgid "Click it to move the cards around."
+msgstr "Klicken Sie darauf, um die Karten zu verschieben."
+
+#: tour.py:250
+msgid "Save or Cancel"
+msgstr "Speichern oder Abbrechen"
+
+#: tour.py:251
+msgid "Click Save to keep the new order, or Cancel to leave it as it was."
+msgstr ""
+"Klicken Sie auf Speichern, um die neue Reihenfolge beizubehalten, oder auf "
+"Abbrechen, um sie unverändert zu lassen."
+
+#: tour.py:259
+msgid "Drag"
+msgstr "Ziehen"
+
+#: tour.py:260
+msgid "Hold these dots and drag the card where you want it."
+msgstr ""
+"Halten Sie diese Punkte gedrückt und ziehen Sie die Karte an die gewünschte "
+"Stelle."
+
+#: tour.py:266
+msgid "A Number"
+msgstr "Eine Zahl"
+
+#: tour.py:267
+msgid "A key figure. Click it to see the records behind it."
+msgstr ""
+"Eine Kennzahl. Klicken Sie darauf, um die zugrunde liegenden Datensätze zu "
+"sehen."
+
+#: tour.py:272
+msgid "Number Options"
+msgstr "Zahlenoptionen"
+
+#: tour.py:273 tour.py:298
+msgid "Edit it, add it to another dashboard or delete it."
+msgstr "Bearbeiten, zu einem anderen Dashboard hinzufügen oder löschen."
+
+#: tour.py:277
+msgid "A Chart"
+msgstr "Ein Diagramm"
+
+#: tour.py:278
+msgid "Your data at a glance."
+msgstr "Ihre Daten auf einen Blick."
+
+#: tour.py:283
+msgid "Chart Options"
+msgstr "Diagrammoptionen"
+
+#: tour.py:285
+msgid ""
+"Edit it, save it as a PNG or PDF, add it to another dashboard or delete it."
+msgstr ""
+"Bearbeiten, als PNG oder PDF speichern, zu einem anderen Dashboard "
+"hinzufügen oder löschen."
+
+#: tour.py:291
+msgid "A Table"
+msgstr "Eine Tabelle"
+
+#: tour.py:292
+msgid "A list of records from your CRM."
+msgstr "Eine Liste von Datensätzen aus Ihrem CRM."
+
+#: tour.py:297
+msgid "Table Options"
+msgstr "Tabellenoptionen"
+
+#: utils.py:860
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: utils.py:1284
 #, python-format
 msgid "%(name)s (%(index)d)"
-msgstr ""
+msgstr "%(name)s (%(index)d)"
 
+#: utils.py:1296
 #, python-format
 msgid "No %(name)s found."
-msgstr ""
+msgstr "Keine %(name)s gefunden."
 
+#: views/component.py:302
+msgid "You don't have permission to delete this component."
+msgstr "Sie haben keine Berechtigung, diese Komponente zu löschen."
+
+#: views/component.py:317
 msgid "Move to Dashboard"
 msgstr "In Dashboard verschieben"
 
+#: views/component.py:339 views/component.py:393
 msgid "Original component not found."
-msgstr "Urspruengliche Komponente nicht gefunden."
+msgstr "Ursprüngliche Komponente nicht gefunden."
 
+#: views/component.py:414
 msgid "Chart successfully added to another dashboard."
 msgstr "Diagramm erfolgreich zu einem anderen Dashboard hinzugefuegt."
 
+#: views/component.py:427 views/component.py:630
 msgid "Add to Dashboard"
-msgstr "Zum Dashboard hinzufuegen"
+msgstr "Zum Dashboard hinzufügen"
 
+#: views/component.py:505
 msgid "This report '{}' is already added to the '{}' dashboard."
 msgstr "Dieser Bericht '{}' ist bereits dem Dashboard '{}' hinzugefuegt."
 
+#: views/component.py:528
 msgid "Report added to dashboard successfully."
 msgstr "Bericht erfolgreich zum Dashboard hinzugefuegt."
 
+#: views/component.py:532
 msgid "Report not found."
 msgstr "Bericht nicht gefunden."
 
+#: views/component.py:541
 msgid "Component name"
 msgstr "Komponentenname"
 
+#: views/component.py:547
 msgid "Enter Component Name"
 msgstr "Komponentennamen eingeben"
 
+#: views/component.py:666
 msgid "Missing module or grouping field; reload the chart and try again."
 msgstr ""
 "Modul oder Gruppierungsfeld fehlt; laden Sie das Diagramm neu und versuchen "
 "Sie es erneut."
 
+#: views/component.py:673
 msgid "Invalid module."
-msgstr "Ungueltiges Modul."
+msgstr "Ungültiges Modul."
 
+#: views/component.py:685
 msgid "Please enter a component name."
 msgstr "Bitte geben Sie einen Komponentennamen ein."
 
+#: views/component.py:702
 msgid "Chart added to dashboard successfully."
 msgstr "Diagramm erfolgreich zum Dashboard hinzugefuegt."
 
+#: views/component.py:730
 msgid "No component order provided. Please try reordering again."
 msgstr ""
 "Keine Komponentenreihenfolge angegeben. Bitte versuchen Sie, neu anzuordnen."
 
+#: views/component.py:735
 msgid "No component order provided."
 msgstr "Keine Komponentenreihenfolge angegeben."
 
+#: views/component.py:758
 msgid "Invalid component order. Please refresh and try again."
 msgstr ""
-"Ungueltige Komponentenreihenfolge. Bitte aktualisieren Sie die Seite und "
+"Ungültige Komponentenreihenfolge. Bitte aktualisieren Sie die Seite und "
 "versuchen Sie es erneut."
 
+#: views/component.py:761
 msgid "Invalid component order."
-msgstr "Ungueltige Komponentenreihenfolge."
+msgstr "Ungültige Komponentenreihenfolge."
 
+#: views/component.py:782
 msgid "Components reordered successfully."
 msgstr "Komponenten erfolgreich neu angeordnet."
 
-msgid "New Dashboard"
-msgstr "Neues Dashboard"
+#: views/condition_widget.py:87
+msgid "Current User"
+msgstr "Aktueller Benutzer"
 
-msgid "New Folder"
-msgstr "Neuer Ordner"
+#: views/dashboard_actions.py:47 views/dashboard_actions.py:83
+msgid "This dashboard no longer exists."
+msgstr "Dieses Dashboard existiert nicht mehr."
 
+#: views/dashboard_actions.py:55
+#, python-format
+msgid "%(name)s set as default."
+msgstr "%(name)s als Standard festgelegt."
+
+#: views/dashboard_actions.py:60
+#, python-format
+msgid "%(name)s removed from default."
+msgstr "%(name)s als Standard entfernt."
+
+#: views/dashboard_actions.py:64 views/dashboard_actions.py:89
+msgid "You don't have permission to change this dashboard."
+msgstr "Sie haben keine Berechtigung, dieses Dashboard zu ändern."
+
+#: views/dashboard_actions.py:162
+#, python-format
+msgid "%(model)s matching query does not exist."
+msgstr "%(model)s mit dieser Abfrage existiert nicht."
+
+#: views/dashboard_actions.py:170
 msgid "Dashboard layout reset to default order."
 msgstr "Dashboard-Layout auf Standardreihenfolge zurueckgesetzt."
 
-msgid "Dashboard layout reset to default."
-msgstr "Dashboard-Layout auf Standard zurueckgesetzt."
+#: views/dashboard_actions.py:173
+msgid "Could not reset the dashboard layout."
+msgstr "Das Dashboard-Layout konnte nicht zurückgesetzt werden."
 
+#: views/dashboard_helper.py:590
+#, python-brace-format
+msgid ""
+"No {model._meta.verbose_name_plural} found matching the specified criteria."
+msgstr ""
+"Keine {model._meta.verbose_name_plural} gefunden, die den angegebenen "
+"Kriterien entsprechen."
+
+#: views/favourite.py:52
 msgid "Favourite Dashboards"
 msgstr "Favoritendashboards"
 
-msgid "Select Grouping Field"
-msgstr "Gruppierungsfeld auswaehlen"
+#: views/field_choices.py:244
+#, python-format
+msgid "Select %(label)s"
+msgstr "%(label)s auswählen"
 
+#: views/field_choices.py:286
 msgid "Select Secondary Grouping Field"
-msgstr "Sekundaeres Gruppierungsfeld auswaehlen"
+msgstr "Sekundäres Gruppierungsfeld auswählen"
 
+#: views/folder.py:205
 msgid "Name"
 msgstr "Name"
 
+#: views/folder.py:206
 msgid "Type"
 msgstr "Typ"
 
-msgid ""
-"Your saved layout order was invalid and has been reset. Please reorder the "
-"dashboard again if needed."
+#: views/home.py:139 views/home.py:233 views/home.py:304 views/home.py:308
+msgid "You don't have access to that dashboard."
+msgstr "Sie haben keinen Zugriff auf dieses Dashboard."
+
+#: views/home.py:240
+msgid "The layout is missing in the request"
+msgstr "Das Layout fehlt in der Anfrage"
+
+#: views/home.py:247
+msgid "The layout is invalid."
+msgstr "Das Layout ist ungültig."
+
+#: views/home.py:264
+msgid "Invalid layout: the components must match the ones on the dashboard."
 msgstr ""
-"Ihre gespeicherte Layout-Reihenfolge war ungueltig und wurde zurueckgesetzt. "
-"Bitte ordnen Sie das Dashboard bei Bedarf erneut an."
+"Ungültiges Layout: Die Komponenten müssen mit denen des Dashboards "
+"übereinstimmen."
 
-msgid "KPI data is missing in the request"
-msgstr "KPI-Daten fehlen in der Anfrage"
-
-msgid "Charts and tables data is missing in the request"
-msgstr "Diagramm- und Tabellendaten fehlen in der Anfrage"
-
-msgid "KPI data is invalid. Expected a list"
-msgstr "KPI-Daten sind ungueltig. Eine Liste wird erwartet"
-
-msgid "Charts and tables data is invalid. Expected a list"
-msgstr "Diagramm- und Tabellendaten sind ungueltig. Eine Liste wird erwartet"
-
-msgid "KPI order is empty."
-msgstr "KPI-Reihenfolge ist leer."
-
-msgid "Charts and tables order cannot be empty."
-msgstr "Die Reihenfolge der Diagramme und Tabellen darf nicht leer sein."
-
-msgid "Invalid KPI id in order."
-msgstr "Ungueltige KPI-ID in der Reihenfolge."
-
-msgid "Invalid chart or table id in order."
-msgstr "Ungueltige Diagramm- oder Tabellen-ID in der Reihenfolge."
-
-msgid "Invalid KPI order: IDs must match the current default home KPIs."
-msgstr ""
-"Ungueltige KPI-Reihenfolge: IDs muessen mit den aktuellen Standard-Start-"
-"KPIs uebereinstimmen."
-
-msgid ""
-"Invalid charts/tables order: IDs must match the current default home charts "
-"and tables."
-msgstr ""
-"Ungueltige Diagramm-/Tabellenreihenfolge: IDs muessen mit den aktuellen "
-"Standard-Startseiten-Diagrammen und -Tabellen uebereinstimmen."
-
+#: views/home.py:282
 msgid "Layout order saved successfully"
 msgstr "Layout-Reihenfolge erfolgreich gespeichert"
 
+#: views/home.py:286
 msgid "Layout order saved."
 msgstr "Layout-Reihenfolge gespeichert."
 
+#: views/home.py:314 views/home.py:316
 msgid "Layout reset to default."
 msgstr "Layout auf Standard zurueckgesetzt."

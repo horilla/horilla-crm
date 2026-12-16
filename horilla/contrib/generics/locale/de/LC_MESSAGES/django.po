@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,167 +16,336 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: applied_filters.py:105 templates/partials/filter_row.html:230
+#: templates/partials/value_field.html:142
+msgid "True"
+msgstr "Wahr"
+
+#: applied_filters.py:105 templates/partials/filter_row.html:243
+#: templates/partials/value_field.html:147
+msgid "False"
+msgstr "Falsch"
+
+#: applied_filters.py:187 applied_filters.py:207
+#: templates/global_search_suggest.html:4
+#: templates/global_search_suggest.html:16
+#: templates/global_search_suggest.html:49
+#: templates/global_search_suggest.html:69 templates/navbar.html:200
+#: templates/navbar.html:221 templates/notes_attachments.html:15
+#: templates/partials/list_search_suggest.html:5
+#: templates/partials/list_search_suggest.html:16
+#: templates/partials/list_search_suggest.html:27
+#: templates/partials/m2m_user_chips.html:49
+#: templates/partials/m2m_user_chips.html:50
+#: templates/partials/picker_toolbar.html:14
+#: templates/partials/picker_toolbar.html:24
+msgid "Search"
+msgstr "Suchen"
+
+#: applied_filters.py:188 applied_filters.py:221 filters.py:49 filters.py:140
 msgid "Contains"
-msgstr ""
+msgstr "Enthält"
 
+#: filters.py:50 filters.py:58 filters.py:69 filters.py:80 filters.py:91
+#: filters.py:108 filters.py:124 filters.py:126 filters.py:132 filters.py:138
 msgid "Equals"
-msgstr ""
+msgstr "Ist gleich"
 
+#: filters.py:51 filters.py:59 filters.py:70 filters.py:81 filters.py:92
+#: filters.py:109 filters.py:124 filters.py:127 filters.py:133 filters.py:139
 msgid "Not Equals"
-msgstr ""
+msgstr "Ist nicht gleich"
 
-#, fuzzy
-#| msgid "Start"
+#: filters.py:52
 msgid "Starts with"
-msgstr "Start"
+msgstr "Beginnt mit"
 
+#: filters.py:53
 msgid "Ends with"
-msgstr ""
+msgstr "Endet mit"
 
-#, fuzzy
-#| msgid "(empty)"
-msgid "Is empty"
-msgstr "(leer)"
+#: filters.py:54 filters.py:65 filters.py:76 filters.py:87 filters.py:104
+#: filters.py:121 filters.py:128 filters.py:134 filters.py:141
+msgid "Is Empty"
+msgstr "Ist leer"
 
-msgid "Is not empty"
-msgstr ""
+#: filters.py:55 filters.py:66 filters.py:77 filters.py:88 filters.py:105
+#: filters.py:122 filters.py:129 filters.py:135 filters.py:142
+msgid "Is Not Empty"
+msgstr "Ist nicht leer"
 
-#, fuzzy
-#| msgid "Created At"
+#: filters.py:60 filters.py:71 filters.py:82
 msgid "Greater than"
-msgstr "Erstellt am"
+msgstr "Größer als"
 
+#: filters.py:61 filters.py:72 filters.py:83
 msgid "Less than"
-msgstr ""
+msgstr "Kleiner als"
 
+#: filters.py:62 filters.py:73 filters.py:84
 msgid "Greater than or equal"
-msgstr ""
+msgstr "Größer oder gleich"
 
+#: filters.py:63 filters.py:74 filters.py:85
 msgid "Less than or equal"
-msgstr ""
+msgstr "Kleiner oder gleich"
 
+#: filters.py:64 filters.py:75 filters.py:86 filters.py:95 filters.py:112
 msgid "Between"
-msgstr ""
+msgstr "Zwischen"
 
+#: filters.py:93 filters.py:110
 msgid "After"
-msgstr ""
+msgstr "Nach"
 
+#: filters.py:94 filters.py:111
 msgid "Before"
-msgstr ""
+msgstr "Vor"
 
+#: filters.py:96 filters.py:113 views/attachments.py:88
 msgid "Today"
-msgstr ""
+msgstr "Heute"
 
+#: filters.py:97 filters.py:114 views/attachments.py:90
 msgid "Yesterday"
-msgstr ""
+msgstr "Gestern"
 
+#: filters.py:98 filters.py:115
 msgid "This Week"
-msgstr ""
+msgstr "Diese Woche"
 
-#, fuzzy
-#| msgid "Months"
+#: filters.py:99 filters.py:116
 msgid "This Month"
-msgstr "Monate"
+msgstr "Dieser Monat"
 
-#, python-format
-msgid "Select %(field)s"
-msgstr "%(field)s auswaehlen"
+#: filters.py:100 filters.py:117
+msgid "This Year"
+msgstr "Dieses Jahr"
 
+#: filters.py:101 filters.py:118
+msgid "This FP"
+msgstr "Dieser Fiskalzeitraum"
+
+#: filters.py:102 filters.py:119
+msgid "This FQ"
+msgstr "Dieses Fiskalquartal"
+
+#: filters.py:103 filters.py:120
+msgid "This FY"
+msgstr "Dieses Geschäftsjahr"
+
+#: forms/condition_fields.py:202 forms/multi_step.py:585
+#: forms/multi_step.py:598 forms/multi_step.py:605 forms/single_step.py:185
+#: templates/partials/bulk_update_form.html:36
+#: templates/partials/bulk_update_form.html:44
+#: templates/partials/bulk_update_form.html:53
+#: templates/partials/bulk_update_form.html:145
 #, python-format
 msgid "Enter %(field)s"
 msgstr "%(field)s eingeben"
 
+#: forms/condition_fields.py:941
 msgid "Operator is required when a field is selected."
-msgstr "Operator ist erforderlich, wenn ein Feld ausgewaehlt ist."
+msgstr "Operator ist erforderlich, wenn ein Feld ausgewählt ist."
 
+#: forms/condition_fields.py:963
+msgid "Field is required when an operator or value is given."
+msgstr ""
+"Das Feld ist erforderlich, wenn ein Operator oder ein Wert angegeben ist."
+
+#: forms/condition_fields.py:1001
 msgid "Select a valid field. That choice is not one of the available fields."
 msgstr ""
-"Waehlen Sie ein gueltiges Feld. Diese Auswahl ist keines der verfuegbaren "
+"Wählen Sie ein gültiges Feld. Diese Auswahl ist keines der verfügbaren "
 "Felder."
 
+#: forms/condition_fields.py:1070
 msgid "Value is required when a field and operator are selected."
-msgstr ""
-"Wert ist erforderlich, wenn ein Feld und ein Operator ausgewaehlt sind."
+msgstr "Wert ist erforderlich, wenn ein Feld und ein Operator ausgewählt sind."
 
+#: forms/form_class_mixin.py:301 views/toolkit/single_form_builder.py:185
 msgid "This field is read-only and cannot be modified."
-msgstr "Dieses Feld ist schreibgeschuetzt und kann nicht geaendert werden."
+msgstr "Dieses Feld ist schreibgeschützt und kann nicht geändert werden."
 
+#: forms/generics.py:73
+msgid "Field Name"
+msgstr "Feldname"
+
+#: forms/generics.py:144 views/navbar.py:277
+msgid "Group By"
+msgstr "Gruppieren nach"
+
+#: forms/generics.py:328 templates/save_filter_form.html:85
 msgid "List View Name"
 msgstr "Listenansicht-Name"
 
-#, fuzzy
-#| msgid "Select an item from the list to view details"
+#: forms/generics.py:332
 msgid "Specify the list view name"
-msgstr "Element aus der Liste auswaehlen, um Details anzuzeigen"
+msgstr "Namen der Listenansicht angeben"
 
+#: forms/generics.py:344 templates/save_filter_form.html:93
 msgid "Make as public"
-msgstr "Oeffentlich machen"
+msgstr "Öffentlich machen"
 
-#, fuzzy
-#| msgid "Select Fields to Display"
-msgid "Select date to filter"
-msgstr "Anzuzeigende Felder auswaehlen"
+#: forms/generics.py:357
+msgid "List name cannot be empty."
+msgstr "Der Listenname darf nicht leer sein."
 
-#, fuzzy
-#| msgid "Enter Number"
-msgid "Enter Phone Number"
-msgstr "Zahl eingeben"
+#: forms/generics.py:376
+msgid "Invalid date range"
+msgstr "Ungültiger Datumsbereich"
 
+#: forms/generics.py:480 forms/generics.py:492 forms/generics.py:496
 msgid "Enter a valid phone number."
+msgstr "Geben Sie eine gültige Telefonnummer ein."
+
+#: forms/generics.py:575
+msgid "e.g. Signed Contract"
+msgstr "z. B. Unterschriebener Vertrag"
+
+#: forms/generics.py:624
+msgid "Title (optional)"
+msgstr "Titel (optional)"
+
+#: forms/generics.py:638
+msgid "Log a note…"
+msgstr "Notiz erfassen …"
+
+#: forms/generics.py:662
+#, python-format
+msgid "File is too large. Maximum size is %(mb)s MB."
+msgstr "Die Datei ist zu groß. Die maximale Größe beträgt %(mb)s MB."
+
+#: forms/generics.py:669
+msgid "This file type is not allowed."
+msgstr "Dieser Dateityp ist nicht zulässig."
+
+#: forms/generics.py:673
+msgid "The file content does not match its extension."
+msgstr "Der Dateiinhalt stimmt nicht mit der Dateiendung überein."
+
+#: forms/generics.py:703
+msgid "Write a note or attach a file to log it."
 msgstr ""
+"Schreiben Sie eine Notiz oder hängen Sie eine Datei an, um sie zu erfassen."
 
-#, fuzzy
-#| msgid "Enter value"
-msgid "Enter title"
-msgstr "Wert eingeben"
-
+#: forms/multi_step.py:535
 #, python-format
 msgid "Upload %(field)s"
 msgstr "%(field)s hochladen"
 
+#: forms/multi_step.py:873 views/helpers/edit_field.py:291
+#: views/helpers/edit_field.py:308
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: forms/multi_step.py:921
+msgid "Invalid selection. You don't have permission to select this option."
+msgstr ""
+"Ungültige Auswahl. Sie haben keine Berechtigung, diese Option auszuwählen."
+
+#: forms/multi_step.py:936
+msgid "Invalid selection. You don't have permission to select some options."
+msgstr ""
+"Ungültige Auswahl. Sie haben keine Berechtigung, einige der Optionen "
+"auszuwählen."
+
+#: forms/single_step.py:400
 #, python-format
 msgid "Enter %(field)s here..."
 msgstr "%(field)s hier eingeben..."
 
-msgid "Select Fields to Display"
-msgstr "Anzuzeigende Felder auswaehlen"
+#: forms/single_step.py:559
+msgid ""
+"A value is already saved and hidden for security. Leave blank to keep it, or "
+"enter a new one to replace it."
+msgstr ""
+"Ein Wert ist bereits gespeichert und aus Sicherheitsgründen ausgeblendet. "
+"Lassen Sie das Feld leer, um ihn beizubehalten, oder geben Sie einen neuen "
+"Wert ein, um ihn zu ersetzen."
 
-msgid "Close"
-msgstr "Schliessen"
+#: forms/widgets.py:151 templates/kanban_settings_form.html:23
+#: templates/kanban_settings_form.html:60
+#: templates/partials/field_select_empty.html:13
+#: templates/partials/user_picker_value_field.html:10
+msgid "Select an Option"
+msgstr "Option auswählen"
 
-msgid "Available Fields"
-msgstr "Verfuegbare Felder"
+#: forms/widgets.py:180
+msgid "Leave blank to keep current"
+msgstr "Leer lassen, um den aktuellen Wert beizubehalten"
 
-msgid "Search Fields..."
-msgstr "Felder suchen..."
+#: forms/widgets.py:405
+msgid "Enter Phone Number"
+msgstr "Telefonnummer eingeben"
 
-msgid "Visible Fields"
-msgstr "Sichtbare Felder"
+#: history.py:90 templates/components/toggle_active_col.html:25
+#: templates/details_tab.html:10
+msgid "Read-only"
+msgstr "Schreibgeschützt"
 
-msgid "Reset to Default"
-msgstr "Auf Standard zuruecksetzen"
+#: history.py:106
+msgid "Self"
+msgstr "Selbst"
 
-msgid "Save"
-msgstr "Speichern"
-
+#: templates/add_field_to_detail.html:97
 msgid "Change Detail View Fields"
-msgstr "Detailansicht-Felder aendern"
+msgstr "Detailansicht-Felder ändern"
 
+#: templates/add_field_to_detail.html:104
 msgid "Header Portion Fields"
 msgstr "Kopfbereich-Felder"
 
+#: templates/add_field_to_detail.html:110
+#: templates/add_field_to_detail.html:187
+#: templates/field_selector_modal.html:42
+msgid "Available Fields"
+msgstr "Verfügbare Felder"
+
+#: templates/add_field_to_detail.html:114
+#: templates/add_field_to_detail.html:149
+#: templates/add_field_to_detail.html:191
+#: templates/add_field_to_detail.html:226
 msgid "Search..."
 msgstr "Suchen..."
 
+#: templates/add_field_to_detail.html:123
+#: templates/add_field_to_detail.html:135
+#: templates/add_field_to_detail.html:200
+#: templates/add_field_to_detail.html:212
 msgid "All fields added"
-msgstr "Alle Felder hinzugefuegt"
+msgstr "Alle Felder hinzugefügt"
 
+#: templates/add_field_to_detail.html:145
+#: templates/add_field_to_detail.html:222
+#: templates/field_selector_modal.html:69
+msgid "Visible Fields"
+msgstr "Sichtbare Felder"
+
+#: templates/add_field_to_detail.html:169
+#: templates/add_field_to_detail.html:246
 msgid "No fields"
 msgstr "Keine Felder"
 
+#: templates/add_field_to_detail.html:181
 msgid "Details Tab Fields"
 msgstr "Felder des Details-Tabs"
 
+#: templates/add_field_to_detail.html:270
+#: templates/field_selector_modal.html:119
+msgid "Reset to Default"
+msgstr "Auf Standard zurücksetzen"
+
+#: templates/card_view.html:59 templates/chart_view.html:259
+#: templates/group_by_view.html:202 templates/kanban_view.html:69
+#: templates/list_view.html:470 templates/split_view.html:104
+#: templates/timeline_view.html:253
+msgid "No matching records found. Try adjusting your search or filters."
+msgstr ""
+"Keine passenden Datensätze gefunden. Passen Sie Ihre Suche oder Ihre Filter "
+"an."
+
+#: templates/card_view.html:63
 #, python-format
 msgid ""
 "\n"
@@ -186,860 +355,1787 @@ msgid ""
 msgstr ""
 "\n"
 "                            Noch nichts anzuzeigen. Die %(view)s-Liste "
-"enthaelt keine Daten.\n"
+"enthält keine Daten.\n"
 "                        "
 
-msgid "Nothing to show yet. Please add your"
-msgstr "Noch nichts anzuzeigen. Bitte fuegen Sie Ihre"
+#: templates/card_view.html:85 templates/chart_view.html:296
+#: templates/list_view.html:292 templates/list_view.html:507
+#: templates/split_view.html:141
+msgid "Are you sure you want to delete this saved list?"
+msgstr "Sind Sie sicher, dass Sie diese gespeicherte Liste löschen möchten?"
 
+#: templates/card_view.html:88 templates/chart_view.html:299
+#: templates/list_view.html:295 templates/list_view.html:510
+#: templates/split_view.html:144
 msgid "Delete List"
-msgstr "Liste loeschen"
+msgstr "Liste löschen"
 
+#: templates/card_view.html:103 templates/chart_view.html:314
+#: templates/group_by_view.html:218 templates/kanban_view.html:85
+#: templates/list_view.html:525 templates/split_view.html:159
+#: templates/timeline_view.html:270
 msgid "Add New"
-msgstr "Neu hinzufuegen"
+msgstr "Neu hinzufügen"
 
+#: templates/chart_view.html:26
 msgid "Chart view"
 msgstr "Diagrammansicht"
 
+#: templates/chart_view.html:32
 msgid "X-axis (Group by)"
 msgstr "X-Achse (Gruppieren nach)"
 
+#: templates/chart_view.html:58
 msgid "Y-axis (Value)"
 msgstr "Y-Achse (Wert)"
 
+#: templates/chart_view.html:84
 msgid "Stack by"
 msgstr "Stapeln nach"
 
+#: templates/chart_view.html:105
 msgid "Single dimension"
 msgstr "Einzelne Dimension"
 
+#: templates/chart_view.html:119
 msgid "Chart type"
 msgstr "Diagrammtyp"
 
+#: templates/chart_view.html:154 templates/group_by_view.html:182
+#: templates/list_view.html:436 templates/list_view.html:441
+#: templates/navbar.html:291 templates/navbar.html:296
+#: templates/related_list_content.html:35
+#: templates/related_list_content.html:37
 msgid "Actions"
 msgstr "Aktionen"
 
+#: templates/chart_view.html:165
 msgid "Export as PDF"
 msgstr "Als PDF exportieren"
 
+#: templates/chart_view.html:174
 msgid "Export as PNG"
 msgstr "Als PNG exportieren"
 
+#: templates/chart_view.html:188
 msgid "Add to Dashboard"
-msgstr "Zum Dashboard hinzufuegen"
+msgstr "Zum Dashboard hinzufügen"
 
-msgid "Fields"
-msgstr "Felder"
-
-msgid "Previous"
-msgstr "Zurueck"
-
-msgid "Next"
-msgstr "Weiter"
-
-msgid "Menu"
-msgstr "Menue"
-
-msgid "Edit"
-msgstr "Bearbeiten"
-
-msgid "Read Only"
-msgstr "Schreibgeschuetzt"
-
-msgid "Drag to move"
-msgstr "Zum Verschieben ziehen"
-
-msgid "Filters"
-msgstr "Filter"
-
-msgid "Shrink panel"
-msgstr "Bereich verkleinern"
-
-msgid "Expand panel"
-msgstr "Bereich erweitern"
-
-msgid "Filter"
-msgstr "Filter"
-
-msgid "Add more filter"
-msgstr "Weiteren Filter hinzufuegen"
-
-msgid "Applied Filters"
-msgstr "Angewandte Filter"
-
-msgid "Clear All"
-msgstr "Alle loeschen"
-
-msgid "Save to List"
-msgstr "In Liste speichern"
-
-msgid "Cancel"
-msgstr "Abbrechen"
-
-msgid "OR"
+#: templates/chart_view.html:263
+#, python-format
+msgid ""
+"\n"
+"                                    Nothing to show yet. The %(view)s list "
+"does not have any data.\n"
+"                                "
 msgstr ""
+"\n"
+"                                    Noch nichts anzuzeigen. Die %(view)s-"
+"Liste enthält keine Daten.\n"
+"                                "
 
-msgid "AND"
-msgstr ""
-
-msgid "Drag to resize width (left)"
-msgstr "Zum Aendern der Breite ziehen (links)"
-
-msgid "Resize width left"
-msgstr "Breite links aendern"
-
-msgid "Drag to resize width (right)"
-msgstr "Zum Aendern der Breite ziehen (rechts)"
-
-msgid "Resize width right"
-msgstr "Breite rechts aendern"
-
-msgid "Drag to resize height"
-msgstr "Zum Aendern der Hoehe ziehen"
-
-msgid "Resize height"
-msgstr "Hoehe aendern"
-
-msgid "Multi-Step Form"
-msgstr "Mehrstufiges Formular"
-
-msgid "Single-Step Form"
-msgstr "Einstufiges Formular"
-
-msgid "JPG or PNG"
-msgstr ""
-
-#, fuzzy
-#| msgid "Remove"
-msgid "Remove photo"
-msgstr "Entfernen"
-
-msgid "Choose File"
-msgstr "Datei auswaehlen"
-
-msgid "No file chosen"
-msgstr "Keine Datei ausgewaehlt"
-
-msgid "Clear"
-msgstr "Loeschen"
-
-msgid "Add"
-msgstr "Hinzufuegen"
-
-msgid "Save & New"
-msgstr "Speichern und neu"
-
-msgid "Add Notes and Attachment"
-msgstr "Notizen und Anhang hinzufuegen"
-
-msgid "Upload File"
-msgstr "Datei hochladen"
-
-msgid "File already uploaded"
-msgstr "Datei bereits hochgeladen"
-
-msgid "Click to upload or drag & drop"
-msgstr "Klicken zum Hochladen oder Drag & Drop"
-
-msgid "Any file (Max 10MB)"
-msgstr "Beliebige Datei (Max. 10 MB)"
-
-msgid "Clear file"
-msgstr "Datei loeschen"
-
-msgid "File selected"
-msgstr "Datei ausgewaehlt"
-
-msgid "We searched for"
-msgstr "Wir haben gesucht nach"
-
-msgid "No search results found"
-msgstr "Keine Suchergebnisse gefunden"
-
-msgid "Select Visible Items"
-msgstr "Sichtbare Elemente auswaehlen"
-
-msgid "No items in this group."
-msgstr "Keine Elemente in dieser Gruppe."
-
-msgid "Clear Filters"
-msgstr "Filter loeschen"
-
-msgid "Call"
-msgstr "Anruf"
-
-msgid "Email"
-msgstr "E-Mail"
-
-msgid "Status"
-msgstr "Status"
-
-msgid "Initiated"
-msgstr "Gestartet"
-
-msgid "New"
-msgstr "Neu"
-
-msgid "created"
-msgstr "erstellt"
-
-msgid "status"
-msgstr "Status"
-
-msgid "Added call task to this"
-msgstr "Anrufaufgabe hinzugefuegt zu diesem"
-
-msgid "Send email to this"
-msgstr "E-Mail senden an diesen"
-
-msgid "Activity logged for this"
-msgstr "Aktivitaet protokolliert fuer diesen"
-
-msgid "Event scheduled for this"
-msgstr "Ereignis geplant fuer diesen"
-
-msgid "Meeting scheduled with this"
-msgstr "Besprechung geplant mit diesem"
-
-msgid "Action performed by"
-msgstr "Aktion ausgefuehrt von"
-
-msgid "No history available for this object."
-msgstr "Kein Verlauf fuer dieses Objekt verfuegbar."
-
-msgid "Kanban Settings"
-msgstr "Kanban-Einstellungen"
-
-msgid "Select Columns to Export (Optional)"
-msgstr "Zu exportierende Spalten auswaehlen (Optional)"
-
-msgid "Export Format"
-msgstr "Exportformat"
-
-msgid "Excel"
-msgstr "Excel"
-
-msgid "CSV"
-msgstr "CSV"
-
-msgid "PDF"
-msgstr "PDF"
-
-msgid "Available Columns"
-msgstr "Verfuegbare Spalten"
-
-msgid "Select which columns to export"
-msgstr "Auswaehlen, welche Spalten exportiert werden sollen"
-
-msgid "Add Additional Columns"
-msgstr "Zusaetzliche Spalten hinzufuegen"
-
-msgid "Select more fields you want to export"
-msgstr "Weitere zu exportierende Felder auswaehlen"
-
-msgid "Export"
-msgstr "Exportieren"
-
-msgid "Select"
-msgstr "Auswaehlen"
-
-msgid "Unselect"
-msgstr "Abwaehlen"
-
-msgid "Export Selected"
-msgstr "Auswahl exportieren"
-
-msgid "Bulk Update"
-msgstr "Massenaktualisierung"
-
-msgid "Bulk Delete"
-msgstr "Massenloesch-Vorgang"
-
+#: templates/chart_view.html:284 templates/list_view.html:280
+#: templates/list_view.html:495 templates/split_view.html:129
 msgid "Edit List"
 msgstr "Liste bearbeiten"
 
-#, python-format
-msgid ""
-"\n"
-"                        Nothing to show yet. The %(view)s list does not have "
-"any data.\n"
-"                    "
-msgstr ""
-"\n"
-"                        Noch nichts anzuzeigen. Die %(view)s-Liste enthaelt "
-"keine Daten.\n"
-"                    "
+#: templates/components/_breadcrumbs.html:1
+msgid "breadcrumb"
+msgstr "Brotkrümelnavigation"
 
-msgid " Nothing to show yet. Please add your"
-msgstr " Noch nichts anzuzeigen. Bitte fuegen Sie Ihre"
-
-msgid "All Items"
-msgstr "Alle Elemente"
-
-msgid "Recently Viewed"
-msgstr "Kuerzlich angesehen"
-
-msgid "Recently Created"
-msgstr "Kuerzlich erstellt"
-
-msgid "Recently Modified"
-msgstr "Kuerzlich geaendert"
-
-msgid "List View"
-msgstr "Listenansicht"
-
-msgid "Unpin default view"
-msgstr "Standardansicht losloesen"
-
-msgid "Unpin"
-msgstr "Losloesen"
-
-msgid "Set as default view"
-msgstr "Als Standardansicht festlegen"
-
-msgid "Pin as default"
-msgstr "Als Standard anheften"
-
-msgid "Search"
-msgstr "Suchen"
-
-msgid "Reload"
-msgstr "Neu laden"
-
-msgid "Applied filters"
-msgstr "Angewandte Filter"
-
-msgid "Views"
-msgstr "Ansichten"
-
-msgid "Layout"
-msgstr "Layout"
-
-msgid "Split View"
-msgstr "Geteilte Ansicht"
-
-msgid "Chart"
-msgstr "Diagramm"
-
-msgid "List"
-msgstr "Liste"
-
-msgid "Card"
-msgstr "Karte"
-
-msgid "Kanban"
-msgstr "Kanban"
-
-msgid "Timeline"
-msgstr "Zeitachse"
-
-msgid "Group By"
-msgstr "Gruppieren nach"
-
-msgid "Chart View"
-msgstr "Diagrammansicht"
-
-msgid "Notes and Attachments"
-msgstr "Notizen und Anhaenge"
-
-msgid "Open file in new tab"
-msgstr "Datei in neuem Tab oeffnen"
-
-msgid "Notes"
-msgstr "Notizen"
-
-msgid "Created By"
-msgstr "Erstellt von"
-
-msgid "Created At"
-msgstr "Erstellt am"
-
-msgid "File Size"
-msgstr "Dateigroesse"
-
-msgid "Related To"
-msgstr "Bezogen auf"
-
-msgid "Delete Attachment"
-msgstr "Anhang loeschen"
-
-msgid "Delete"
-msgstr "Loeschen"
-
-msgid "Add Quick Filter"
-msgstr "Schnellfilter hinzufuegen"
-
-msgid "Select Fields"
-msgstr "Felder auswaehlen"
-
-msgid "No available fields to add as quick filter."
-msgstr "Keine verfuegbaren Felder als Schnellfilter hinzufuegbar."
-
+#: templates/components/_btn.html:7 templates/partials/delete_mode_form.html:34
+#: templates/partials/delete_mode_form.html:52
+#: templates/partials/single_delete/bulk_reassign_form.html:42
+#: templates/partials/single_delete/delete_dependency_modal.html:95
+#: templates/partials/single_delete/delete_dependency_modal.html:116
+#: templates/partials/single_delete/delete_dependency_modal.html:136
+#: templates/partials/single_delete/delete_dependency_modal.html:167
+#: templates/partials/single_delete/delete_mode_modal.html:39
+#: templates/partials/single_delete/delete_mode_modal.html:66
+#: templates/single_form_view.html:283
 msgid "Loading..."
 msgstr "Wird geladen..."
 
-msgid "Hard Delete Confirmation"
-msgstr "Bestaetigung der endgueltigen Loeschung"
-
-msgid "Are you sure you want to hard delete the selected"
-msgstr "Sind Sie sicher, dass Sie die Auswahl endgueltig loeschen moechten"
-
-msgid "Deletable Records"
-msgstr "Loeschbare Datensaetze"
-
-msgid "Protected Records"
-msgstr "Geschuetzte Datensaetze"
-
-msgid "Delete All"
-msgstr "Alle loeschen"
-
-msgid " Confirm"
-msgstr " Bestaetigen"
-
-msgid "Bulk Update Selected"
-msgstr "Auswahl massenweise aktualisieren"
-
-msgid "Yes"
-msgstr "Ja"
-
-msgid "No"
-msgstr "Nein"
-
-#, python-format
-msgid ""
-"Select\n"
-"                                            %(field)s"
-msgstr ""
-"Auswaehlen\n"
-"                                            %(field)s"
-
-#, python-format
-msgid ""
-"Select\n"
-"                                                %(field)s"
-msgstr ""
-"Auswaehlen\n"
-"                                                %(field)s"
-
-msgid "No fields available for bulk update."
-msgstr "Keine Felder fuer die Massenaktualisierung verfuegbar."
-
-msgid "Update"
-msgstr "Aktualisieren"
-
-msgid "Remove"
-msgstr "Entfernen"
-
-msgid "Select Delete Mode"
-msgstr "Loesch-Modus auswaehlen"
-
-msgid "Choose the deletion mode for the selected records"
-msgstr "Loesch-Modus fuer die ausgewaehlten Datensaetze auswaehlen"
-
-msgid "Hard Delete will permanently delete data."
-msgstr "Endgueltige Loeschung wird Daten dauerhaft loeschen."
-
-msgid "Soft Delete allows you to restore deleted records."
-msgstr ""
-"Sanfte Loeschung erlaubt die Wiederherstellung geloeschter Datensaetze."
-
-msgid "Hard Delete"
-msgstr "Endgueltig loeschen"
-
-msgid "Soft Delete"
-msgstr "Sanft loeschen"
-
-msgid "Select Field"
-msgstr "Feld auswaehlen"
-
-msgid "No value needed"
-msgstr "Kein Wert erforderlich"
-
-msgid "Start"
-msgstr "Start"
-
-msgid "End"
-msgstr "Ende"
-
-msgid "and"
-msgstr "und"
-
-msgid "True"
-msgstr "Wahr"
-
-msgid "False"
-msgstr "Falsch"
-
-msgid "Enter value"
-msgstr "Wert eingeben"
-
-msgid "Remove filter"
-msgstr "Filter entfernen"
-
-msgid "Apply"
-msgstr "Anwenden"
-
-msgid "Drag"
-msgstr "Ziehen"
-
-msgid "More actions"
-msgstr "Weitere Aktionen"
-
-msgid "Select Operator"
-msgstr "Operator auswaehlen"
-
-msgid "All"
-msgstr "Alle"
-
-msgid "Are you sure you want to delete this quick filter"
-msgstr "Sind Sie sicher, dass Sie diesen Schnellfilter loeschen moechten"
-
-msgid "Bulk Reassign Dependencies"
-msgstr "Abhaengigkeiten massenweise neu zuweisen"
-
-msgid "Reassign all dependent"
-msgstr "Alle abhaengigen neu zuweisen"
-
-msgid "to a new target before deleting"
-msgstr "einem neuen Ziel zuweisen vor dem Loeschen"
-
-msgid "New Target"
-msgstr "Neues Ziel"
-
-msgid "No other targets available"
-msgstr "Keine weiteren Ziele verfuegbar"
-
-msgid "Confirm"
-msgstr "Bestaetigen"
-
-msgid "Confirm Deletion"
-msgstr "Loeschung bestaetigen"
-
-msgid "Soft deleting this"
-msgstr "Sanftes Loeschen dieses"
-
-msgid "will also soft delete all its related"
-msgstr "wird auch alle zugehoerigen Elemente sanft loeschen"
-
-msgid "Permanently deleting this"
-msgstr "Dauerhaftes Loeschen dieses"
-
-msgid "will also permanently delete all its related"
-msgstr "wird auch alle zugehoerigen Elemente dauerhaft loeschen"
-
-msgid "Are you sure you want to proceed ?"
-msgstr "Sind Sie sicher, dass Sie fortfahren moechten?"
-
-msgid "with Dependencies"
-msgstr "mit Abhaengigkeiten"
-
-msgid "Confirm Delete"
-msgstr "Loeschung bestaetigen"
-
-msgid "The"
-msgstr "Das/Die/Der"
-
-msgid "has dependencies and cannot be deleted directly."
-msgstr "hat Abhaengigkeiten und kann nicht direkt geloescht werden."
-
-msgid "Reassign All"
-msgstr "Alle neu zuweisen"
-
-msgid "Reassign Individually"
-msgstr "Einzeln neu zuweisen"
-
-msgid "Are you sure you want to delete the"
-msgstr "Sind Sie sicher, dass Sie loeschen moechten"
-
-msgid "Choose the deletion mode for"
-msgstr "Loesch-Modus auswaehlen fuer"
-
-msgid "Individual Reassign or Delete Dependencies"
-msgstr "Einzelne Neuzuweisung oder Loeschung von Abhaengigkeiten"
-
-msgid "Choose actions for each dependent"
-msgstr "Aktionen fuer jede Abhaengigkeit auswaehlen"
-
-msgid "before deleting"
-msgstr "vor dem Loeschen"
-
-msgid "Dependent Data"
-msgstr "Abhaengige Daten"
-
-msgid "Select Target"
-msgstr "Ziel auswaehlen"
-
-msgid "Set null for all"
-msgstr "Null fuer alle setzen"
-
-msgid "Set to Null"
-msgstr "Auf Null setzen"
-
-msgid "Delete all"
-msgstr "Alle loeschen"
-
-msgid "Set Null"
-msgstr "Null setzen"
-
-msgid "Are you sure you want to soft delete this dependency ?"
-msgstr ""
-"Sind Sie sicher, dass Sie diese Abhaengigkeit sanft loeschen moechten? "
-
-msgid "Are you sure you want to hard delete this dependency ?"
-msgstr ""
-"Sind Sie sicher, dass Sie diese Abhaengigkeit endgueltig loeschen moechten? "
-
-msgid "No dependent records found."
-msgstr "Keine abhaengigen Datensaetze gefunden."
-
-msgid "Soft Delete Confirmation"
-msgstr "Bestaetigung der sanften Loeschung"
-
-msgid "Are you sure you want to soft delete the selected"
-msgstr "Sind Sie sicher, dass Sie die Auswahl sanft loeschen moechten"
-
-msgid "Are you sure you want to soft delete all dependencies of this record ?"
-msgstr ""
-"Sind Sie sicher, dass Sie alle Abhaengigkeiten dieses Datensatzes sanft "
-"loeschen moechten? "
-
-msgid "No Records to Delete"
-msgstr "Keine Datensaetze zum Loeschen"
-
-msgid "Value"
-msgstr "Wert"
-
-msgid "No results found"
-msgstr "Keine Ergebnisse gefunden"
-
-msgid "Select All"
-msgstr "Alle auswaehlen"
-
-msgid "Select an option"
-msgstr "Option auswaehlen"
-
+#: templates/components/_modal_header.html:6 templates/filterpanel.html:33
+#: templates/filterpanel.html:34
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/components/date_range_filter.html:11
+#: templates/components/date_range_filter.html:12
+#: templates/partials/user_picker_value_field.html:50
 msgid "From"
 msgstr "Von"
 
-msgid "To"
+#: templates/components/date_range_filter.html:12
+msgid "to"
+msgstr "bis"
+
+#: templates/components/date_range_filter.html:13
+msgid "Until"
 msgstr "Bis"
 
-msgid "No related lists found for this"
-msgstr "Keine verwandten Listen fuer diesen gefunden"
+#: templates/components/date_range_filter.html:14
+msgid "Custom"
+msgstr "Benutzerdefiniert"
 
-msgid "Add Column to List"
-msgstr "Spalte zur Liste hinzufuegen"
+#: templates/components/date_range_filter.html:18
+#: templates/components/date_range_filter.html:37
+msgid "All Time"
+msgstr "Gesamter Zeitraum"
 
-msgid "Edit List View"
-msgstr "Listenansicht bearbeiten"
+#: templates/components/date_range_filter.html:59
+msgid "Custom Range"
+msgstr "Benutzerdefinierter Bereich"
 
-msgid "New List View"
-msgstr "Neue Listenansicht"
+#: templates/components/date_range_filter.html:80
+msgid "Start Date"
+msgstr "Startdatum"
 
-msgid "Add filter"
-msgstr "Filter hinzufuegen"
+#: templates/components/date_range_filter.html:93
+msgid "End Date"
+msgstr "Enddatum"
 
-msgid "No filter parameters available."
-msgstr "Keine Filterparameter verfuegbar."
+#: templates/components/date_range_filter.html:102
+#: templates/filterpanel.html:128
+#: templates/forms/widgets/day_quick_fill.html:56
+#: templates/partials/picker_toolbar.html:68
+msgid "Apply"
+msgstr "Anwenden"
 
-msgid "Conditions"
-msgstr "Bedingungen"
+#: templates/components/field_tools/insert_field.html:3
+msgid "Insert Field"
+msgstr "Feld einfügen"
 
-msgid "Add More"
-msgstr "Mehr hinzufuegen"
+#: templates/components/field_tools/preview.html:3
+msgid "Preview"
+msgstr "Vorschau"
 
-msgid "Select an item from the list to view details"
-msgstr "Element aus der Liste auswaehlen, um Details anzuzeigen"
+#: templates/detail_view.html:43
+msgid "Fields"
+msgstr "Felder"
 
-msgid "Timeline settings"
-msgstr "Zeitachsen-Einstellungen"
+#: templates/detail_view.html:60 templates/navbar.html:356
+msgid "New"
+msgstr "Neu"
 
+#: templates/detail_view.html:107 templates/detail_view.html:115
+#: templates/detail_view_split_fragment.html:30 templates/form_view.html:319
+msgid "Previous"
+msgstr "Zurück"
+
+#: templates/detail_view.html:137 templates/detail_view.html:145
+#: templates/detail_view_split_fragment.html:44 templates/form_view.html:322
+msgid "Next"
+msgstr "Weiter"
+
+#: templates/detail_view.html:159 templates/partials/card_view_cards.html:38
+#: templates/partials/kanban_items.html:36
+msgid "Menu"
+msgstr "Menü"
+
+#: templates/details_tab.html:5
+#, python-format
+msgid "Last edited %(time)s ago by %(user)s"
+msgstr "Zuletzt bearbeitet vor %(time)s von %(user)s"
+
+#: templates/details_tab.html:7
+#, python-format
+msgid "Last edited %(time)s ago"
+msgstr "Zuletzt bearbeitet vor %(time)s"
+
+#: templates/details_tab.html:13
+#, python-format
+msgid ""
+"%(edit_base)s?"
+"pipeline_field=%(pipeline_field)s&return_url=%(return_url)s&detail_url_name=%(detail_url_name)s"
+msgstr ""
+"%(edit_base)s?"
+"pipeline_field=%(pipeline_field)s&return_url=%(return_url)s&detail_url_name=%(detail_url_name)s"
+
+#: templates/details_tab.html:47 templates/details_tab.html:51
+#: templates/partials/notes_entry_bubble.html:14
+#: templates/partials/notes_entry_bubble.html:17
+msgid "Show more"
+msgstr "Mehr anzeigen"
+
+#: templates/details_tab.html:48
+#: templates/partials/applied_filters_slot.html:154
+#: templates/partials/notes_entry_bubble.html:15
+msgid "Show less"
+msgstr "Weniger anzeigen"
+
+#: templates/dynamic_form_view.html:39 templates/form_view.html:154
+#: templates/form_view.html:213 templates/partials/boolean_segmented.html:13
+#: templates/single_form_view.html:208
+msgid "Read Only"
+msgstr "Schreibgeschützt"
+
+#: templates/email_pills_field.html:28
+msgid "Enter recipient"
+msgstr "Empfänger eingeben"
+
+#: templates/field_selection_modal.html:2
+msgid "Insert Fields"
+msgstr "Felder einfügen"
+
+#: templates/field_selection_modal.html:6
+msgid "Select fields to insert into your email template."
+msgstr ""
+"Wählen Sie Felder aus, die in Ihre E-Mail-Vorlage eingefügt werden sollen."
+
+#: templates/field_selection_modal.html:31
+msgid "Instance"
+msgstr "Instanz"
+
+#: templates/field_selection_modal.html:55
+msgid "User"
+msgstr "Benutzer"
+
+#: templates/field_selection_modal.html:78
+msgid "Company"
+msgstr "Unternehmen"
+
+#: templates/field_selection_modal.html:101
+msgid "Request"
+msgstr "Anfrage"
+
+#: templates/field_selection_modal.html:127
+msgid "Direct Fields"
+msgstr "Direkte Felder"
+
+#: templates/field_selection_modal.html:129
+msgid "User Fields"
+msgstr "Benutzerfelder"
+
+#: templates/field_selection_modal.html:131
+msgid "Company Fields"
+msgstr "Unternehmensfelder"
+
+#: templates/field_selection_modal.html:133
+msgid "Request Fields"
+msgstr "Anfragefelder"
+
+#: templates/field_selection_modal.html:170
+msgid "Related Fields"
+msgstr "Verknüpfte Felder"
+
+#: templates/field_selection_modal.html:239
+msgid "Reverse Related Fields"
+msgstr "Rückwärts verknüpfte Felder"
+
+#: templates/field_selection_modal.html:313
+msgid "No fields available for this model"
+msgstr "Für dieses Modell sind keine Felder verfügbar"
+
+#: templates/field_selection_modal.html:325
+msgid "Insert Selected Fields"
+msgstr "Ausgewählte Felder einfügen"
+
+#: templates/field_selector_modal.html:46
+#: templates/field_selector_modal.html:77
+msgid "Search Fields..."
+msgstr "Felder suchen..."
+
+#: templates/field_selector_modal.html:71
+msgid "Body"
+msgstr "Inhalt"
+
+#: templates/filterpanel.html:9
+msgid "Drag to move"
+msgstr "Zum Verschieben ziehen"
+
+#: templates/filterpanel.html:11 templates/save_filter_form.html:9
+msgid "Filters"
+msgstr "Filter"
+
+#: templates/filterpanel.html:16 templates/filterpanel.html:17
+msgid "Shrink panel"
+msgstr "Bereich verkleinern"
+
+#: templates/filterpanel.html:25 templates/filterpanel.html:26
+msgid "Expand panel"
+msgstr "Bereich erweitern"
+
+#: templates/filterpanel.html:85 templates/partials/picker_toolbar.html:54
+msgid "Add more filter"
+msgstr "Weiteren Filter hinzufügen"
+
+#: templates/filterpanel.html:109
+#: templates/partials/applied_filters_slot.html:92
+#: templates/partials/applied_filters_slot.html:93
+msgid "Clear All"
+msgstr "Alle löschen"
+
+#: templates/filterpanel.html:124
+#: templates/partials/applied_filters_slot.html:191
+msgid "Save to List"
+msgstr "In Liste speichern"
+
+#: templates/filterpanel.html:137
+msgid "Drag to resize width (left)"
+msgstr "Zum Ändern der Breite ziehen (links)"
+
+#: templates/filterpanel.html:138
+msgid "Resize width left"
+msgstr "Breite links ändern"
+
+#: templates/filterpanel.html:143
+msgid "Drag to resize width (right)"
+msgstr "Zum Ändern der Breite ziehen (rechts)"
+
+#: templates/filterpanel.html:144
+msgid "Resize width right"
+msgstr "Breite rechts ändern"
+
+#: templates/filterpanel.html:149
+msgid "Drag to resize height"
+msgstr "Zum Ändern der Höhe ziehen"
+
+#: templates/filterpanel.html:150
+msgid "Resize height"
+msgstr "Höhe ändern"
+
+#: templates/form_view.html:125
+#: templates/partials/inline_edit_form_sections.html:58
+#: templates/single_form_view.html:124
+msgid "JPG or PNG"
+msgstr "JPG oder PNG"
+
+#: templates/form_view.html:134
+#: templates/partials/inline_edit_form_sections.html:65
+#: templates/single_form_view.html:131
+msgid "Remove photo"
+msgstr "Foto entfernen"
+
+#: templates/form_view.html:166 templates/single_form_view.html:162
+msgid "Choose File"
+msgstr "Datei auswählen"
+
+#: templates/form_view.html:176 templates/form_view.html:188
+#: templates/single_form_view.html:171
+msgid "No file chosen"
+msgstr "Keine Datei ausgewählt"
+
+#: templates/form_view.html:190
+#: templates/forms/widgets/custom_file_input.html:57 templates/navbar.html:193
+#: templates/partials/picker_toolbar.html:66
+#: templates/single_form_view.html:189
+msgid "Clear"
+msgstr "Löschen"
+
+#: templates/form_view.html:227 templates/group_by_view.html:74
+#: templates/related_list_content.html:68 templates/single_form_view.html:222
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: templates/form_view.html:257 templates/navbar.html:250
+#: templates/navbar.html:251 templates/partials/picker_toolbar.html:37
+#: templates/partials/picker_toolbar.html:38
+#: templates/single_form_view.html:252
+msgid "Filter"
+msgstr "Filter"
+
+#: templates/form_view.html:325 templates/single_form_view.html:492
+msgid "Save & New"
+msgstr "Speichern und neu"
+
+#: templates/forms/notes_attachment_composer.html:20
+msgid "New note"
+msgstr "Neue Notiz"
+
+#: templates/forms/notes_attachment_composer.html:35
+#: templates/forms/notes_attachment_composer.html:38
+#: templates/forms/notes_attachment_inline_edit.html:27
+#: templates/forms/notes_attachment_inline_edit.html:31
+msgid "Aa Format"
+msgstr "Aa Format"
+
+#: templates/forms/notes_attachment_composer.html:36
+#: templates/forms/notes_attachment_inline_edit.html:28
+msgid "Hide format"
+msgstr "Format ausblenden"
+
+#: templates/forms/notes_attachment_composer.html:45
+#: templates/forms/notes_attachment_inline_edit.html:38
+msgid "Attach File"
+msgstr "Datei anhängen"
+
+#: templates/forms/notes_attachment_composer.html:47
+msgid "Pin this note to the top"
+msgstr "Diese Notiz oben anheften"
+
+#: templates/forms/notes_attachment_composer.html:50
+#: templates/notes_attachments.html:208 templates/notes_attachments.html:209
+msgid "Pin"
+msgstr "Anheften"
+
+#: templates/forms/notes_attachment_composer.html:56
+msgid "Remove file"
+msgstr "Datei entfernen"
+
+#: templates/forms/notes_attachment_composer.html:59
+#: templates/forms/notes_attachment_inline_edit.html:64
+#: templates/global_search.html:45 templates/global_search.html:98
+#: templates/partials/_bulk_delete_confirm.html:135
+#: templates/partials/inline_edit_banner.html:30
+#: templates/partials/single_delete/bulk_reassign_form.html:31
+#: templates/partials/single_delete/delete_all_confirm.html:15
+#: templates/partials/single_delete/delete_dependency_modal.html:150
+#: templates/partials/single_delete/individual_reassign_form.html:199
+#: views/inline_edit.py:299
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: templates/forms/notes_attachment_composer.html:60
+#: templates/forms/notes_attachment_inline_edit.html:66
+#: templatetags/horilla_tags/components.py:481 views/inline_edit.py:277
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/forms/notes_attachment_inline_edit.html:15
+msgid "Edit note"
+msgstr "Notiz bearbeiten"
+
+#: templates/forms/notes_attachment_inline_edit.html:55
+#: templates/forms/notes_attachment_inline_edit.html:56
+#: templates/forms/notes_attachment_inline_edit.html:89
+msgid "Remove File"
+msgstr "Datei entfernen"
+
+#: templates/forms/notes_attachment_inline_edit.html:89
+msgid "Undo Remove"
+msgstr "Entfernen rückgängig machen"
+
+#: templates/forms/widgets/custom_file_input.html:6
+msgid "File selected"
+msgstr "Datei ausgewählt"
+
+#: templates/forms/widgets/custom_file_input.html:7
+#: templates/forms/widgets/custom_file_input.html:31
+msgid "Click to upload or drag & drop"
+msgstr "Klicken zum Hochladen oder Drag & Drop"
+
+#: templates/forms/widgets/custom_file_input.html:8
+#: templates/forms/widgets/custom_file_input.html:32
+msgid "Any file (Max 10MB)"
+msgstr "Beliebige Datei (Max. 10 MB)"
+
+#: templates/forms/widgets/custom_file_input.html:12
+#: templates/forms/widgets/custom_file_input.html:42
+msgid "Upload File"
+msgstr "Datei hochladen"
+
+#: templates/forms/widgets/custom_file_input.html:28
+msgid "File already uploaded"
+msgstr "Datei bereits hochgeladen"
+
+#: templates/forms/widgets/custom_file_input.html:55
+msgid "Clear file"
+msgstr "Datei löschen"
+
+#: templates/forms/widgets/day_quick_fill.html:9
+msgid ""
+"Set a time range once and apply it to several days. You can still edit each "
+"day afterwards."
+msgstr ""
+"Legen Sie einmal einen Zeitraum fest und wenden Sie ihn auf mehrere Tage an. "
+"Sie können jeden Tag anschließend noch bearbeiten."
+
+#: templates/forms/widgets/day_quick_fill.html:13
+#: templates/partials/filter_row.html:91 templates/partials/filter_row.html:112
+#: templates/partials/filter_row.html:134
+#: templates/partials/filter_row.html:157
+#: templates/partials/filter_row.html:180
+#: templates/partials/filter_row.html:202
+#: templates/partials/value_field.html:21
+#: templates/partials/value_field.html:40
+#: templates/partials/value_field.html:60
+#: templates/partials/value_field.html:81
+#: templates/partials/value_field.html:102
+#: templates/partials/value_field.html:122
+msgid "Start"
+msgstr "Start"
+
+#: templates/forms/widgets/day_quick_fill.html:22
+#: templates/partials/filter_row.html:100
+#: templates/partials/filter_row.html:121
+#: templates/partials/filter_row.html:144
+#: templates/partials/filter_row.html:167
+#: templates/partials/filter_row.html:191
+#: templates/partials/filter_row.html:210
+#: templates/partials/value_field.html:29
+#: templates/partials/value_field.html:48
+#: templates/partials/value_field.html:69
+#: templates/partials/value_field.html:90
+#: templates/partials/value_field.html:111
+#: templates/partials/value_field.html:130
+msgid "End"
+msgstr "Ende"
+
+#: templates/forms/widgets/day_quick_fill.html:95
+msgid "Select at least one day."
+msgstr "Wählen Sie mindestens einen Tag aus."
+
+#: templates/forms/widgets/day_quick_fill.html:97
+msgid "Enter both a start and an end time."
+msgstr "Geben Sie sowohl eine Start- als auch eine Endzeit ein."
+
+#: templates/forms/widgets/day_quick_fill.html:101
+msgid "End time must be after start time."
+msgstr "Die Endzeit muss nach der Startzeit liegen."
+
+#: templates/global_search.html:19 templates/global_search.html:86
+msgid "We searched for"
+msgstr "Wir haben gesucht nach"
+
+#: templates/global_search.html:41 templates/global_search.html:94
+#: templates/navbar.html:215 templates/navbar.html:216
+#: templates/partials/applied_filters_slot.html:73
+msgid "Clear search"
+msgstr "Suche zurücksetzen"
+
+#: templates/global_search.html:110
+msgid "No records match this filter"
+msgstr "Keine Datensätze entsprechen diesem Filter"
+
+#: templates/global_search.html:110
+msgid "No search results found"
+msgstr "Keine Suchergebnisse gefunden"
+
+#: templates/global_search_suggest.html:16 templates/notes_attachments.html:29
+#: templates/partials/quick_filters_bar.html:46 views/list.py:1010
+#: views/timeline.py:431
+msgid "All"
+msgstr "Alle"
+
+#: templates/global_search_suggest.html:16
+#: templates/global_search_suggest.html:49
+#: templates/global_search_suggest.html:69
+#: templates/partials/list_search_suggest.html:16
+#: templates/partials/list_search_suggest.html:27
+msgid "for"
+msgstr "für"
+
+#: templates/global_search_suggest.html:28 templates/notes_attachments.html:178
+#: templates/notes_attachments.html:179 templates/tab_view.html:1
+msgid "Expand"
+msgstr "Erweitern"
+
+#: templates/global_search_suggest.html:81
+msgid "Press Enter to see all results"
+msgstr "Drücken Sie die Eingabetaste, um alle Ergebnisse anzuzeigen"
+
+#: templates/global_search_suggest.html:85
+msgid "No results for"
+msgstr "Keine Ergebnisse für"
+
+#: templates/group_by_view.html:44 templates/timeline_view.html:42
 msgid "Group by"
 msgstr "Gruppieren nach"
 
+#: templates/group_by_view.html:60 templates/group_by_view.html:95
+#: templates/partials/condition_row.html:50
+#: templates/partials/user_picker_filter_row.html:85
+#: templates/single_form_view.html:386 templates/single_form_view.html:457
+msgid "Remove"
+msgstr "Entfernen"
+
+#: templates/group_by_view.html:77
+msgid "Expand All"
+msgstr "Alle erweitern"
+
+#: templates/group_by_view.html:78
+msgid "Collapse All"
+msgstr "Alle reduzieren"
+
+#: templates/group_by_view.html:87
+msgid "Select field"
+msgstr "Feld auswählen"
+
+#: templates/group_by_view.html:149 templates/list_view.html:355
+msgid "Select Visible Items"
+msgstr "Sichtbare Elemente auswählen"
+
+#: templates/history_tab.html:18
+msgid "Show Full Text"
+msgstr "Vollständigen Text anzeigen"
+
+#: templates/history_tab.html:54
+#, python-format
+msgid "%(counter)s event"
+msgid_plural "%(counter)s events"
+msgstr[0] "%(counter)s Ereignis"
+msgstr[1] "%(counter)s Ereignisse"
+
+#: templates/history_tab.html:76
+msgid "Status"
+msgstr "Status"
+
+#: templates/history_tab.html:84
+#, python-format
+msgid "New %(model)s created"
+msgstr "Neu erstellt: %(model)s"
+
+#: templates/history_tab.html:173 views/single_form.py:715
+msgid "updated"
+msgstr "aktualisiert"
+
+#: templates/history_tab.html:197
+msgid "No history available for this object."
+msgstr "Kein Verlauf für dieses Objekt verfuegbar."
+
+#: templates/kanban_settings_form.html:10 views/helpers/kanban_groupby.py:143
+#: views/navbar.py:514
+msgid "Kanban Group By"
+msgstr "Kanban gruppieren nach"
+
+#: templates/list_view.html:44 templates/partials/group_by_bulk_actions.html:15
+msgid "Select Columns to Export (Optional)"
+msgstr "Zu exportierende Spalten auswählen (Optional)"
+
+#: templates/list_view.html:64 templates/partials/group_by_bulk_actions.html:35
+msgid "Export Format"
+msgstr "Exportformat"
+
+#: templates/list_view.html:73 templates/partials/group_by_bulk_actions.html:44
+msgid "Excel"
+msgstr "Excel"
+
+#: templates/list_view.html:74 templates/partials/group_by_bulk_actions.html:45
+msgid "CSV"
+msgstr "CSV"
+
+#: templates/list_view.html:75 templates/partials/group_by_bulk_actions.html:46
+msgid "PDF"
+msgstr "PDF"
+
+#: templates/list_view.html:79 templates/partials/group_by_bulk_actions.html:50
+msgid "Available Columns"
+msgstr "Verfügbare Spalten"
+
+#: templates/list_view.html:80 templates/partials/group_by_bulk_actions.html:51
+msgid "Select which columns to export"
+msgstr "Auswählen, welche Spalten exportiert werden sollen"
+
+#: templates/list_view.html:83 templates/list_view.html:114
+#: templates/partials/group_by_bulk_actions.html:54
+#: templates/partials/group_by_bulk_actions.html:85
+msgid "Select all"
+msgstr "Alle auswählen"
+
+#: templates/list_view.html:109
+#: templates/partials/group_by_bulk_actions.html:80
+msgid "Add Additional Columns"
+msgstr "Zusätzliche Spalten hinzufügen"
+
+#: templates/list_view.html:110
+#: templates/partials/group_by_bulk_actions.html:81
+msgid "Select more fields you want to export"
+msgstr "Weitere zu exportierende Felder auswählen"
+
+#: templates/list_view.html:140
+#: templates/partials/group_by_bulk_actions.html:111
+msgid "Export"
+msgstr "Exportieren"
+
+#: templates/list_view.html:163 templates/partials/edit_all_fields.html:40
+#: templates/partials/user_picker_modal.html:49
+msgid "Select"
+msgstr "Auswählen"
+
+#: templates/list_view.html:173
+#: templates/partials/group_by_bulk_actions.html:131
+msgid "Unselect"
+msgstr "Abwählen"
+
+#: templates/list_view.html:187
+#: templates/partials/group_by_bulk_actions.html:145
+msgid "Export Selected"
+msgstr "Auswahl exportieren"
+
+#: templates/list_view.html:208
+#: templates/partials/group_by_bulk_actions.html:166
+msgid "Bulk Update"
+msgstr "Massenaktualisierung"
+
+#: templates/list_view.html:234
+#: templates/partials/group_by_bulk_actions.html:192
+msgid "Bulk Delete"
+msgstr "Massenlösch-Vorgang"
+
+#: templates/list_view.html:474
+#, python-format
+msgid ""
+"\n"
+"                            Nothing to show yet. The %(view)s list does not "
+"have any data.\n"
+"                        "
+msgstr ""
+"\n"
+"                            Noch nichts anzuzeigen. Die %(view)s-Liste "
+"enthält keine Daten.\n"
+"                        "
+
+#: templates/navbar.html:66
+msgid "All Items"
+msgstr "Alle Elemente"
+
+#: templates/navbar.html:75
+msgid "Recently Viewed"
+msgstr "Kürzlich angesehen"
+
+#: templates/navbar.html:84
+msgid "Recently Created"
+msgstr "Kürzlich erstellt"
+
+#: templates/navbar.html:92
+msgid "Recently Modified"
+msgstr "Kürzlich geändert"
+
+#: templates/navbar.html:100
+msgid "Oldest First"
+msgstr "Älteste zuerst"
+
+#: templates/navbar.html:128
+msgid "List View"
+msgstr "Listenansicht"
+
+#: templates/navbar.html:137 templates/navbar.html:138
+msgid "Unpin default view"
+msgstr "Standardansicht loslösen"
+
+#: templates/navbar.html:149 templates/notes_attachments.html:208
+#: templates/notes_attachments.html:209
+msgid "Unpin"
+msgstr "Loslösen"
+
+#: templates/navbar.html:158 templates/navbar.html:159
+msgid "Set as default view"
+msgstr "Als Standardansicht festlegen"
+
+#: templates/navbar.html:170
+msgid "Pin as default"
+msgstr "Als Standard anheften"
+
+#: templates/navbar.html:193
+msgid "Recent Searches"
+msgstr "Letzte Suchanfragen"
+
+#: templates/navbar.html:237 templates/related_list_content.html:22
+#: templates/related_list_content.html:25
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#: templates/navbar.html:256
+msgid "Applied filters"
+msgstr "Angewandte Filter"
+
+#: templates/navbar.html:268 templates/navbar.html:269
+msgid "Views"
+msgstr "Ansichten"
+
+#: templates/navbar.html:273
+msgid "Layout"
+msgstr "Layout"
+
+#: templates/notes_attachments.html:4
+msgid "Notes and Attachments"
+msgstr "Notizen und Anhänge"
+
+#: templates/notes_attachments.html:14
+msgid "Search notes and files"
+msgstr "Notizen und Dateien durchsuchen"
+
+#: templates/notes_attachments.html:37
+#: templates/notes_attachments_detail.html:65
+msgid "Notes"
+msgstr "Notizen"
+
+#: templates/notes_attachments.html:45
+msgid "Files"
+msgstr "Dateien"
+
+#: templates/notes_attachments.html:164
+#: templates/notes_attachments_detail.html:13
+msgid "Note"
+msgstr "Notiz"
+
+#: templates/notes_attachments.html:164
+msgid "File"
+msgstr "Datei"
+
+#: templates/notes_attachments.html:196 templates/notes_attachments.html:197
+msgid "Download"
+msgstr "Herunterladen"
+
+#: templates/notes_attachments.html:229 templates/notes_attachments.html:230
+#: templates/notes_attachments_detail.html:136
+#: templatetags/horilla_tags/history_display.py:848 views/inline_edit.py:284
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: templates/notes_attachments.html:243 templates/notes_attachments.html:244
+#: templates/notes_attachments_detail.html:127
+#: templates/notes_attachments_detail.html:129
+#: templates/partials/_bulk_delete_confirm.html:99
+#: templates/partials/single_delete/delete_dependency_modal.html:3
+#: templates/partials/single_delete/individual_reassign_form.html:95
+#: templates/partials/single_delete/individual_reassign_form.html:176
+#: templates/partials/single_delete/individual_reassign_partial.html:56
+#: templates/partials/single_delete/individual_reassign_partial.html:59
+msgid "Delete"
+msgstr "Löschen"
+
+#: templates/notes_attachments.html:267
+msgid "Nothing to show yet. Please add your Attachments."
+msgstr "Noch nichts anzuzeigen. Bitte fügen Sie Ihre Anhänge hinzu."
+
+#: templates/notes_attachments.html:273
+msgid "No entries match your search."
+msgstr "Keine Einträge entsprechen Ihrer Suche."
+
+#: templates/notes_attachments.html:274
+msgid "No notes yet."
+msgstr "Noch keine Notizen."
+
+#: templates/notes_attachments.html:275
+msgid "No files attached yet."
+msgstr "Noch keine Dateien angehängt."
+
+#: templates/notes_attachments.html:276
+msgid "Nothing to show yet."
+msgstr "Noch nichts anzuzeigen."
+
+#: templates/notes_attachments_detail.html:52
+msgid "Open file in new tab"
+msgstr "Datei in neuem Tab öffnen"
+
+#: templates/notes_attachments_detail.html:75
+msgid "Created By"
+msgstr "Erstellt von"
+
+#: templates/notes_attachments_detail.html:79
+msgid "Created At"
+msgstr "Erstellt am"
+
+#: templates/notes_attachments_detail.html:84
+msgid "File Size"
+msgstr "Dateigröße"
+
+#: templates/notes_attachments_detail.html:89
+msgid "Related To"
+msgstr "Bezogen auf"
+
+#: templates/partials/_bulk_delete_confirm.html:4
+msgid "Soft Delete Confirmation"
+msgstr "Bestätigung der sanften Löschung"
+
+#: templates/partials/_bulk_delete_confirm.html:4
+msgid "Hard Delete Confirmation"
+msgstr "Bestätigung der endgültigen Löschung"
+
+#: templates/partials/_bulk_delete_confirm.html:8
+#, python-format
+msgid "Are you sure you want to soft delete the selected %(model)s?"
+msgstr ""
+"Sind Sie sicher, dass Sie die ausgewählten %(model)s sanft löschen möchten?"
+
+#: templates/partials/_bulk_delete_confirm.html:8
+#, python-format
+msgid "Are you sure you want to hard delete the selected %(model)s?"
+msgstr ""
+"Sind Sie sicher, dass Sie die ausgewählten %(model)s endgültig löschen "
+"möchten?"
+
+#: templates/partials/_bulk_delete_confirm.html:12
+msgid "Deletable Records"
+msgstr "Löschbare Datensätze"
+
+#: templates/partials/_bulk_delete_confirm.html:16
+msgid "Protected Records"
+msgstr "Geschützte Datensätze"
+
+#: templates/partials/_bulk_delete_confirm.html:61
+msgid "Are you sure you want to soft delete all dependencies of this record ?"
+msgstr ""
+"Sind Sie sicher, dass Sie alle Abhängigkeiten dieses Datensatzes sanft "
+"löschen möchten? "
+
+#: templates/partials/_bulk_delete_confirm.html:61
+msgid "Are you sure you want to hard delete all dependencies of this record ?"
+msgstr ""
+"Sind Sie sicher, dass Sie alle Abhängigkeiten dieses Datensatzes endgültig "
+"löschen möchten?"
+
+#: templates/partials/_bulk_delete_confirm.html:63
+#: templates/partials/single_delete/delete_dependency_modal.html:140
+msgid "Delete All"
+msgstr "Alle löschen"
+
+#: templates/partials/_bulk_delete_confirm.html:95
+#: templates/partials/single_delete/individual_reassign_form.html:172
+#: templates/partials/single_delete/individual_reassign_partial.html:57
+msgid "Are you sure you want to soft delete this dependency ?"
+msgstr "Sind Sie sicher, dass Sie diese Abhängigkeit sanft löschen möchten? "
+
+#: templates/partials/_bulk_delete_confirm.html:95
+#: templates/partials/single_delete/individual_reassign_form.html:172
+#: templates/partials/single_delete/individual_reassign_partial.html:57
+msgid "Are you sure you want to hard delete this dependency ?"
+msgstr ""
+"Sind Sie sicher, dass Sie diese Abhängigkeit endgültig löschen möchten? "
+
+#: templates/partials/_bulk_delete_confirm.html:151
+#: templates/partials/single_delete/bulk_reassign_form.html:44
+#: templates/partials/single_delete/delete_all_confirm.html:26
+#: templates/partials/single_delete/delete_dependency_modal.html:171
+#: templates/partials/single_delete/individual_reassign_form.html:200
+msgid "Confirm"
+msgstr "Bestätigen"
+
+#: templates/partials/_bulk_delete_confirm.html:151
+msgid " Confirm"
+msgstr " Bestätigen"
+
+#: templates/partials/add_quick_filter_form.html:16 views/navbar.py:570
+msgid "Add Quick Filter"
+msgstr "Schnellfilter hinzufügen"
+
+#: templates/partials/add_quick_filter_form.html:25
+msgid "Select Fields"
+msgstr "Felder auswählen"
+
+#: templates/partials/add_quick_filter_form.html:46
+msgid "No available fields to add as quick filter."
+msgstr "Keine verfügbaren Felder als Schnellfilter hinzufuegbar."
+
+#: templates/partials/applied_filters_slot.html:38
+#: templates/partials/applied_filters_slot.html:120
+msgid "Applied Filters"
+msgstr "Angewandte Filter"
+
+#: templates/partials/applied_filters_slot.html:50
+#: templates/partials/applied_filters_slot.html:141
+#: templates/partials/filter_row.html:204
+msgid "and"
+msgstr "und"
+
+#: templates/partials/applied_filters_slot.html:122
+#, python-format
+msgid "%(counter)s filter"
+msgid_plural "%(counter)s filters"
+msgstr[0] "%(counter)s Filter"
+msgstr[1] "%(counter)s Filter"
+
+#: templates/partials/applied_filters_slot.html:132
+msgid "where"
+msgstr "wobei"
+
+#: templates/partials/applied_filters_slot.html:132
+#: templates/partials/filter_row.html:10
+#: templates/partials/user_picker_filter_row.html:11
+msgid "OR"
+msgstr "ODER"
+
+#: templates/partials/applied_filters_slot.html:132
+#: templates/partials/filter_row.html:9
+#: templates/partials/user_picker_filter_row.html:10
+msgid "AND"
+msgstr "UND"
+
+#: templates/partials/applied_filters_slot.html:162
+#: templates/partials/filter_row.html:375
+#: templates/partials/quick_filters_bar.html:71
+msgid "Remove filter"
+msgstr "Filter entfernen"
+
+#: templates/partials/boolean_segmented.html:30
+#: templates/partials/bulk_update_form.html:67
+#: templates/partials/user_picker_value_field.html:15
+#: templatetags/horilla_tags/field_filters.py:102 views/chart.py:362
+#: views/inline_edit.py:119 views/toolkit/quick_filter.py:112
+msgid "No"
+msgstr "Nein"
+
+#: templates/partials/boolean_segmented.html:31
+#: templates/partials/bulk_update_form.html:66
+#: templates/partials/user_picker_value_field.html:14
+#: templatetags/horilla_tags/field_filters.py:102 views/chart.py:360
+#: views/inline_edit.py:119 views/toolkit/quick_filter.py:111
+msgid "Yes"
+msgstr "Ja"
+
+#: templates/partials/bulk_update_form.html:2
+msgid "Bulk Update Selected"
+msgstr "Auswahl massenweise aktualisieren"
+
+#: templates/partials/bulk_update_form.html:24
+msgid "Select state/province"
+msgstr "Bundesland/Region auswählen"
+
+#: templates/partials/bulk_update_form.html:62
+#: templates/partials/bulk_update_form.html:83
+#: templates/partials/bulk_update_form.html:114
+#, python-format
+msgid "Select %(field)s"
+msgstr "%(field)s auswählen"
+
+#: templates/partials/bulk_update_form.html:129
+#, python-format
+msgid "Select %(name)s"
+msgstr "%(name)s auswählen"
+
+#: templates/partials/bulk_update_form.html:152
+msgid "No fields available for bulk update."
+msgstr "Keine Felder für die Massenaktualisierung verfuegbar."
+
+#: templates/partials/bulk_update_form.html:157 views/multi_form.py:490
+#: views/single_form.py:279
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: templates/partials/condition_row.html:33
+#, python-format
+msgid "Enter %(name)s"
+msgstr "%(name)s eingeben"
+
+#: templates/partials/delete_mode_form.html:2
+#: templates/partials/single_delete/delete_mode_modal.html:2
+msgid "Select Delete Mode"
+msgstr "Lösch-Modus auswählen"
+
+#: templates/partials/delete_mode_form.html:5
+msgid "Choose the deletion mode for the selected records"
+msgstr "Lösch-Modus für die ausgewählten Datensätze auswählen"
+
+#: templates/partials/delete_mode_form.html:12
+#: templates/partials/single_delete/delete_mode_modal.html:11
+msgid "Hard Delete will permanently delete data."
+msgstr "Endgültige Löschung wird Daten dauerhaft loeschen."
+
+#: templates/partials/delete_mode_form.html:15
+#: templates/partials/single_delete/delete_mode_modal.html:14
+msgid "Soft Delete allows you to restore deleted records."
+msgstr "Sanfte Löschung erlaubt die Wiederherstellung gelöschter Datensaetze."
+
+#: templates/partials/delete_mode_form.html:36
+#: templates/partials/single_delete/delete_mode_modal.html:43
+msgid "Hard Delete"
+msgstr "Endgültig löschen"
+
+#: templates/partials/delete_mode_form.html:54
+#: templates/partials/single_delete/delete_mode_modal.html:70
+msgid "Soft Delete"
+msgstr "Sanft löschen"
+
+#: templates/partials/filter_row.html:35
+#: templates/partials/user_picker_filter_row.html:31
+msgid "Select Field"
+msgstr "Feld auswählen"
+
+#: templates/partials/filter_row.html:78
+#: templates/partials/user_picker_value_field.html:6
+#: templates/partials/value_field.html:8
+msgid "No value needed"
+msgstr "Kein Wert erforderlich"
+
+#: templates/partials/filter_row.html:362
+#: templates/partials/value_field.html:248
+#: templatetags/horilla_tags/field_filters.py:583
+#: views/helpers/condition_widget.py:426 views/helpers/condition_widget.py:649
+msgid "Enter Value"
+msgstr "Wert eingeben"
+
+#: templates/partials/form_error_summary.html:4
+msgid "Please check this field:"
+msgstr "Bitte überprüfen Sie dieses Feld:"
+
+#: templates/partials/form_error_summary.html:4
+msgid "Please check these fields:"
+msgstr "Bitte überprüfen Sie diese Felder:"
+
+#: templates/partials/group_by_node.html:52
+#: templates/partials/group_by_node.html:53
+msgid "Select all in this group"
+msgstr "Alle in dieser Gruppe auswählen"
+
+#: templates/partials/group_by_node.html:122
+msgid "No items in this group."
+msgstr "Keine Elemente in dieser Gruppe."
+
+#: templates/partials/history_entry_actor.html:3
+msgid "by"
+msgstr "von"
+
+#: templates/partials/inline_edit_banner.html:13
+msgid "Editing — unsaved changes"
+msgstr "Bearbeitung – ungespeicherte Änderungen"
+
+#: templates/partials/inline_edit_banner.html:54
+msgid "Edit Details"
+msgstr "Details bearbeiten"
+
+#: templates/partials/kanban_blocks.html:41
+#: templates/partials/kanban_blocks.html:95
+msgid "Fold"
+msgstr "Einklappen"
+
+#: templates/partials/list_search_suggest.html:34
+msgid "No matches in this list."
+msgstr "Keine Treffer in dieser Liste."
+
+#: templates/partials/list_search_suggest.html:35
+msgid "Search all modules"
+msgstr "Alle Module durchsuchen"
+
+#: templates/partials/list_search_suggest.html:40
+msgid "Quick Filters"
+msgstr "Schnellfilter"
+
+#: templates/partials/list_view_rows.html:106
+msgid "Drag"
+msgstr "Ziehen"
+
+#: templates/partials/list_view_rows.html:142
+#: templates/partials/list_view_rows.html:143
+msgid "More actions"
+msgstr "Weitere Aktionen"
+
+#: templates/partials/meeting_join_link.html:17
+msgid "Join"
+msgstr "Beitreten"
+
+#: templates/partials/meeting_join_link.html:21
+#: templates/partials/meeting_join_link.html:22
+msgid "Copy meeting URL"
+msgstr "Meeting-URL kopieren"
+
+#: templates/partials/meeting_join_link.html:24
+msgid "Copied"
+msgstr "Kopiert"
+
+#: templates/partials/notes_entry_bubble.html:43
+msgid "Click to download"
+msgstr "Zum Herunterladen klicken"
+
+#: templates/partials/operator_select.html:13
+#: templates/partials/user_picker_filter_row.html:56
+#: templates/partials/user_picker_operator_select.html:13
+msgid "Select Operator"
+msgstr "Operator auswählen"
+
+#: templates/partials/order_field.html:3
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: templates/partials/order_field.html:10
+msgid "Enter Order"
+msgstr "Reihenfolge eingeben"
+
+#: templates/partials/pipeline_choices.html:26
+#: templates/partials/pipeline_choices.html:57
+#, python-format
+msgid ""
+"Are you sure you want to change the <span class=&quot;text-primary-600&quot;"
+">%(field)s</span> to <span class=&quot;text-primary-600&quot;>%(stage)s</"
+"span>?"
+msgstr ""
+"Sind Sie sicher, dass Sie <span class=&quot;text-primary-600&quot;"
+">%(field)s</span> auf <span class=&quot;text-primary-600&quot;>%(stage)s</"
+"span> ändern möchten?"
+
+#: templates/partials/quick_filters_bar.html:69
+msgid "Are you sure you want to delete this quick filter"
+msgstr "Sind Sie sicher, dass Sie diesen Schnellfilter löschen möchten"
+
+#: templates/partials/single_delete/bulk_reassign_form.html:2
+msgid "Bulk Reassign Dependencies"
+msgstr "Abhängigkeiten massenweise neu zuweisen"
+
+#: templates/partials/single_delete/bulk_reassign_form.html:4
+#, python-format
+msgid ""
+"Reassign all dependent %(model)s to a new target before deleting \"%(obj)s\"."
+msgstr ""
+"Weisen Sie alle abhängigen %(model)s einem neuen Ziel zu, bevor Sie "
+"„%(obj)s“ löschen."
+
+#: templates/partials/single_delete/bulk_reassign_form.html:12
+msgid "New Target"
+msgstr "Neues Ziel"
+
+#: templates/partials/single_delete/bulk_reassign_form.html:24
+msgid "No other targets available"
+msgstr "Keine weiteren Ziele verfügbar"
+
+#: templates/partials/single_delete/delete_all_confirm.html:3
+msgid "Confirm Deletion"
+msgstr "Löschung bestätigen"
+
+#: templates/partials/single_delete/delete_all_confirm.html:7
+#, python-format
+msgid ""
+"Soft deleting this <strong>%(model)s</strong> will also soft delete all its "
+"related <strong>%(related)s</strong>."
+msgstr ""
+"Beim sanften Löschen von <strong>%(model)s</strong> werden auch alle "
+"zugehörigen <strong>%(related)s</strong> sanft gelöscht."
+
+#: templates/partials/single_delete/delete_all_confirm.html:9
+#, python-format
+msgid ""
+"Permanently deleting this <strong>%(model)s</strong> will also permanently "
+"delete all its related <strong>%(related)s</strong>."
+msgstr ""
+"Beim endgültigen Löschen von <strong>%(model)s</strong> werden auch alle "
+"zugehörigen <strong>%(related)s</strong> endgültig gelöscht."
+
+#: templates/partials/single_delete/delete_all_confirm.html:12
+msgid "Are you sure you want to proceed ?"
+msgstr "Sind Sie sicher, dass Sie fortfahren möchten?"
+
+#: templates/partials/single_delete/delete_dependency_modal.html:5
+msgid "with Dependencies"
+msgstr "mit Abhängigkeiten"
+
+#: templates/partials/single_delete/delete_dependency_modal.html:8
+msgid "Confirm Delete"
+msgstr "Löschung bestätigen"
+
+#: templates/partials/single_delete/delete_dependency_modal.html:13
+#, python-format
+msgid ""
+"The %(model)s \"%(obj)s\" has dependencies and cannot be deleted directly."
+msgstr ""
+"%(model)s „%(obj)s“ hat Abhängigkeiten und kann nicht direkt gelöscht werden."
+
+#: templates/partials/single_delete/delete_dependency_modal.html:99
+msgid "Reassign All"
+msgstr "Alle neu zuweisen"
+
+#: templates/partials/single_delete/delete_dependency_modal.html:120
+msgid "Reassign Individually"
+msgstr "Einzeln neu zuweisen"
+
+#: templates/partials/single_delete/delete_dependency_modal.html:147
+#, python-format
+msgid "Are you sure you want to delete the %(model)s \"%(obj)s\"?"
+msgstr "Sind Sie sicher, dass Sie %(model)s „%(obj)s“ löschen möchten?"
+
+#: templates/partials/single_delete/delete_mode_modal.html:5
+#, python-format
+msgid "Choose the deletion mode for %(model)s \"%(obj)s\"."
+msgstr "Wählen Sie den Löschmodus für %(model)s „%(obj)s“ aus."
+
+#: templates/partials/single_delete/individual_reassign_form.html:8
+msgid "Individual Reassign or Delete Dependencies"
+msgstr "Einzelne Neuzuweisung oder Löschung von Abhängigkeiten"
+
+#: templates/partials/single_delete/individual_reassign_form.html:10
+#, python-format
+msgid ""
+"Choose actions for each dependent %(model)s before deleting \"%(obj)s\"."
+msgstr ""
+"Wählen Sie vor dem Löschen von „%(obj)s“ Aktionen für jede Abhängigkeit "
+"(%(model)s) aus."
+
+#: templates/partials/single_delete/individual_reassign_form.html:32
+msgid "Dependent Data"
+msgstr "Abhängige Daten"
+
+#: templates/partials/single_delete/individual_reassign_form.html:38
+#: templates/partials/single_delete/individual_reassign_form.html:115
+#: templates/partials/single_delete/individual_reassign_partial.html:7
+msgid "Select Target"
+msgstr "Ziel auswählen"
+
+#: templates/partials/single_delete/individual_reassign_form.html:65
+msgid "Set null for all"
+msgstr "Null für alle setzen"
+
+#: templates/partials/single_delete/individual_reassign_form.html:70
+#: templates/partials/single_delete/individual_reassign_form.html:141
+#: templates/partials/single_delete/individual_reassign_partial.html:30
+msgid "Set to Null"
+msgstr "Auf Null setzen"
+
+#: templates/partials/single_delete/individual_reassign_form.html:92
+msgid "Delete all"
+msgstr "Alle löschen"
+
+#: templates/partials/single_delete/individual_reassign_form.html:145
+#: templates/partials/single_delete/individual_reassign_partial.html:32
+msgid "Set Null"
+msgstr "Null setzen"
+
+#: templates/partials/single_delete/individual_reassign_form.html:189
+msgid "No dependent records found."
+msgstr "Keine abhängigen Datensätze gefunden."
+
+#: templates/partials/user_picker_filter_row.html:76
+#: templates/partials/user_picker_value_field.html:65
+msgid "Value"
+msgstr "Wert"
+
+#: templates/partials/user_picker_list.html:36
+msgid "No results found"
+msgstr "Keine Ergebnisse gefunden"
+
+#: templates/partials/user_picker_modal.html:23
+msgid "Select All"
+msgstr "Alle auswählen"
+
+#: templates/partials/user_picker_value_field.html:56
+msgid "To"
+msgstr "Bis"
+
+#: templates/related_list.html:72
+msgid "No related lists found for this"
+msgstr "Keine verwandten Listen für diesen gefunden"
+
+#: templates/related_list_content.html:9
+#, python-format
+msgid "View and manage %(title)s related to this %(name)s."
+msgstr ""
+"Zeigen Sie %(title)s zu diesem Datensatz (%(name)s) an und verwalten Sie sie."
+
+#: templates/related_list_content.html:92 views/helpers/list_column.py:279
+#: views/navbar.py:545
+msgid "List Fields"
+msgstr "Listenfelder"
+
+#: templates/related_list_content.html:116
+#, python-format
+msgid "No %(title)s found."
+msgstr "Keine %(title)s gefunden."
+
+#: templates/save_filter_form.html:3
+msgid "Update List View"
+msgstr "Listenansicht aktualisieren"
+
+#: templates/save_filter_form.html:3
+msgid "Create List View"
+msgstr "Listenansicht erstellen"
+
+#: templates/save_filter_form.html:31
+msgid "Add filter"
+msgstr "Filter hinzufügen"
+
+#: templates/save_filter_form.html:78
+msgid "No filter parameters available."
+msgstr "Keine Filterparameter verfuegbar."
+
+#: templates/single_form_view.html:325
+msgid "Conditions"
+msgstr "Bedingungen"
+
+#: templates/single_form_view.html:478
+msgid "Add More"
+msgstr "Mehr hinzufügen"
+
+#: templates/split_view.html:85
+msgid "Select an item from the list to view details"
+msgstr "Element aus der Liste auswählen, um Details anzuzeigen"
+
+#: templates/split_view.html:108
+#, python-format
+msgid ""
+"\n"
+"                                Nothing to show yet. The %(view)s list does "
+"not have any data.\n"
+"                            "
+msgstr ""
+"\n"
+"                                Noch nichts anzuzeigen. Die %(view)s-Liste "
+"enthält keine Daten.\n"
+"                            "
+
+#: templates/tab_view.html:2
+msgid "Collapse"
+msgstr "Reduzieren"
+
+#: templates/timeline_span_form.html:9 views/helpers/timeline_settings.py:80
+msgid "Timeline Settings"
+msgstr "Zeitachsen-Einstellungen"
+
+#: templates/timeline_view.html:84
 msgid "View"
 msgstr "Ansicht"
 
+#: templates/timeline_view.html:118 views/navbar.py:267
+msgid "Timeline"
+msgstr "Zeitachse"
+
+#: templates/timeline_view.html:125
 msgid "Timeline bar start and end are taken from these record fields."
 msgstr ""
 "Anfang und Ende der Zeitachsenleiste werden aus diesen Datensatzfeldern "
 "entnommen."
 
-msgid "Enter Value"
-msgstr "Wert eingeben"
+#: templatetags/horilla_tags/history_display.py:385
+#, python-format
+msgid "Deleted '%(model)s' (%(pk)s)"
+msgstr "„%(model)s“ (%(pk)s) gelöscht"
 
-msgid "Task added"
-msgstr "Aufgabe hinzugefuegt"
+#: templatetags/horilla_tags/history_display.py:497
+msgid "Added"
+msgstr "Hinzugefügt"
 
-msgid "Event added"
-msgstr "Ereignis hinzugefuegt"
+#: templatetags/horilla_tags/history_display.py:499
+msgid "Removed"
+msgstr "Entfernt"
 
-msgid "Meeting added"
-msgstr "Besprechung hinzugefuegt"
+#: templatetags/horilla_tags/history_display.py:706
+#, python-format
+msgid "%(model)s %(label)s edited"
+msgstr "%(model)s %(label)s bearbeitet"
 
-msgid "Call added"
-msgstr "Anruf hinzugefuegt"
+#: templatetags/horilla_tags/history_display.py:710
+#, python-format
+msgid "%(model)s edited"
+msgstr "%(model)s bearbeitet"
 
-msgid "Email sent"
-msgstr "E-Mail gesendet"
+#: templatetags/horilla_tags/history_display.py:812
+#, python-format
+msgid "New %(type)s created"
+msgstr "Neu erstellt: %(type)s"
 
-msgid "Draft saved"
-msgstr "Entwurf gespeichert"
+#: templatetags/horilla_tags/history_display.py:848
+msgid "Edits"
+msgstr "Bearbeitungen"
 
-msgid "Scheduled mail"
-msgstr "Geplante E-Mail"
+#: templatetags/horilla_tags/history_display.py:849
+msgid "Created"
+msgstr "Erstellt"
 
-msgid "Mail failed"
-msgstr "E-Mail fehlgeschlagen"
+#: templatetags/horilla_tags/history_display.py:850
+msgid "Event"
+msgstr "Ereignis"
 
+#: templatetags/horilla_tags/history_display.py:850
+msgid "Events"
+msgstr "Ereignisse"
+
+#: templatetags/horilla_tags/misc_tags.py:36
+#, python-format
+msgid "Nothing to show yet. Please add your %(model)s."
+msgstr "Noch nichts anzuzeigen. Bitte fügen Sie Ihre %(model)s hinzu."
+
+#: tests.py:1052
+msgid "Error loading fields"
+msgstr "Fehler beim Laden der Felder"
+
+#: tests.py:1578 views/timeline.py:521
+#, python-format
+msgid "From %(start)s → %(end)s"
+msgstr "Von %(start)s → %(end)s"
+
+#: views/attachments.py:118
+msgid "Pinned"
+msgstr "Angeheftet"
+
+#: views/attachments.py:144
 msgid "Notes and Attachment"
 msgstr "Notizen und Anhang"
 
-msgid "You don't have permission to edit this attachment."
-msgstr "Sie haben keine Berechtigung, diesen Anhang zu bearbeiten."
-
+#: views/attachments.py:155 views/attachments.py:264 views/attachments.py:335
+#: views/attachments.py:387
 msgid "The requested attachment does not exist."
 msgstr "Der angeforderte Anhang existiert nicht."
 
-msgid "You don't have permission to add attachments to this record."
-msgstr "Sie haben keine Berechtigung, diesem Datensatz Anhaenge hinzuzufuegen."
-
-msgid "Invalid related object."
-msgstr "Ungueltiges verwandtes Objekt."
-
-#, fuzzy
-#| msgid "You don't have permission to edit this attachment."
-msgid "You don't have permission to delete this attachment."
+#: views/attachments.py:260
+msgid "You don't have permission to edit this attachment."
 msgstr "Sie haben keine Berechtigung, diesen Anhang zu bearbeiten."
 
-msgid "Column Chart"
-msgstr "Saeulendiagramm"
+#: views/attachments.py:273 views/attachments.py:299
+msgid "Invalid related object."
+msgstr "Ungültiges verwandtes Objekt."
 
+#: views/attachments.py:289
+msgid "You don't have permission to add attachments to this record."
+msgstr "Sie haben keine Berechtigung, diesem Datensatz Anhänge hinzuzufügen."
+
+#: views/attachments.py:365
+msgid "You don't have permission to pin this attachment."
+msgstr "Sie haben keine Berechtigung, diesen Anhang anzuheften."
+
+#: views/attachments.py:403
+msgid "You don't have permission to delete this attachment."
+msgstr "Sie haben keine Berechtigung, diesen Anhang zu löschen."
+
+#: views/chart.py:44
+msgid "Column Chart"
+msgstr "Säulendiagramm"
+
+#: views/chart.py:45
 msgid "Line Chart"
 msgstr "Liniendiagramm"
 
+#: views/chart.py:46
 msgid "Pie Chart"
 msgstr "Kreisdiagramm"
 
+#: views/chart.py:47
 msgid "Funnel"
 msgstr "Trichter"
 
+#: views/chart.py:48
 msgid "Bar Chart"
 msgstr "Balkendiagramm"
 
+#: views/chart.py:49
 msgid "Donut"
 msgstr "Ringdiagramm"
 
+#: views/chart.py:50
 msgid "Stacked Vertical"
 msgstr "Gestapelt vertikal"
 
+#: views/chart.py:51
 msgid "Stacked Horizontal"
 msgstr "Gestapelt horizontal"
 
+#: views/chart.py:52
 msgid "Scatter"
 msgstr "Streudiagramm"
 
+#: views/chart.py:53
 msgid "Treemap"
 msgstr "Baumkarte"
 
+#: views/chart.py:54
 msgid "Area Chart"
-msgstr "Flaechendiagramm"
+msgstr "Flächendiagramm"
 
+#: views/chart.py:55
 msgid "Heatmap"
 msgstr "Heatmap"
 
+#: views/chart.py:56
 msgid "Sankey"
 msgstr "Sankey"
 
+#: views/chart.py:57
 msgid "Radar Chart"
 msgstr "Radardiagramm"
 
+#: views/chart.py:62
 msgid "Sum"
 msgstr "Summe"
 
+#: views/chart.py:63
 msgid "Average"
 msgstr "Durchschnitt"
 
+#: views/chart.py:64
 msgid "Minimum"
 msgstr "Minimum"
 
+#: views/chart.py:65
 msgid "Maximum"
 msgstr "Maximum"
 
+#: views/chart.py:273
 msgid "Record count"
 msgstr "Datensatzanzahl"
 
+#: views/chart.py:280
 #, python-format
 msgid "%(metric)s of %(field)s"
 msgstr "%(metric)s von %(field)s"
 
+#: views/chart.py:357 views/chart.py:363 views/chart.py:538 views/chart.py:659
 msgid "(empty)"
 msgstr "(leer)"
 
+#: views/chart.py:488
 msgid "This field cannot be used as chart dimension."
 msgstr "Dieses Feld kann nicht als Diagrammdimension verwendet werden."
 
+#: views/chart.py:509 views/chart.py:623
 msgid "Selected Y-axis field must be numeric."
-msgstr "Das ausgewaehlte Y-Achsen-Feld muss numerisch sein."
+msgstr "Das ausgewählte Y-Achsen-Feld muss numerisch sein."
 
+#: views/chart.py:597
 msgid "Both fields must support chart grouping."
-msgstr "Beide Felder muessen die Diagrammgruppierung unterstuetzen."
+msgstr "Beide Felder müssen die Diagrammgruppierung unterstuetzen."
 
+#: views/chart.py:653
 msgid "Not enough data for stacked chart."
-msgstr "Nicht genug Daten fuer das gestapelte Diagramm."
+msgstr "Nicht genug Daten für das gestapelte Diagramm."
 
+#: views/chart.py:754
 msgid ""
 "No suitable field for chart grouping (need a choice, foreign key, or boolean "
 "field)."
 msgstr ""
-"Kein geeignetes Feld fuer die Diagrammgruppierung (Auswahl-, "
-"Fremdschluessel- oder boolesches Feld erforderlich)."
+"Kein geeignetes Feld für die Diagrammgruppierung (Auswahl-, Fremdschlüssel- "
+"oder boolesches Feld erforderlich)."
 
+#: views/core.py:398
+msgid "Invalid model or fields"
+msgstr "Ungültiges Modell oder ungültige Felder"
+
+#: views/core.py:512
+#, python-format
+msgid "Create %(name)s"
+msgstr "%(name)s erstellen"
+
+#: views/core.py:611
+msgid "Please correct the errors below."
+msgstr "Bitte korrigieren Sie die unten stehenden Fehler."
+
+#: views/delete.py:67 views/delete.py:87 views/toolkit/bulk_delete.py:79
+#: views/toolkit/bulk_update.py:87
+#, fuzzy
+#| msgid "The requested attachment does not exist."
+msgid "The requested data does not exist."
+msgstr "Der angeforderte Anhang existiert nicht."
+
+#: views/delete.py:69
+msgid "Something went wrong while deleting. Please try again."
+msgstr ""
+
+#: views/delete.py:77
+msgid "The record was deleted successfully."
+msgstr "Der Datensatz wurde erfolgreich gelöscht."
+
+#: views/delete.py:311
+#, python-format
+msgid "You don't have permission to delete this %(model)s."
+msgstr "Sie haben keine Berechtigung, diesen Datensatz (%(model)s) zu löschen."
+
+#: views/delete.py:321
+#, python-format
+msgid "You don't have permission to delete %(model)s."
+msgstr "Sie haben keine Berechtigung, %(model)s zu löschen."
+
+#: views/delete.py:416 views/delete.py:735
 msgid ""
 "Selected record is not associated with any company. Activate a company to "
 "proceed with deletion."
 msgstr ""
-"Der ausgewaehlte Datensatz ist keinem Unternehmen zugeordnet. Aktivieren Sie "
-"ein Unternehmen, um mit der Loeschung fortzufahren."
+"Der ausgewählte Datensatz ist keinem Unternehmen zugeordnet. Aktivieren Sie "
+"ein Unternehmen, um mit der Löschung fortzufahren."
 
-#, fuzzy
-#| msgid "Invalid saved list ID."
+#: views/delete.py:465
+#, python-format
+msgid "Successfully reassigned %(count)d records and deleted the %(model)s."
+msgstr ""
+"%(count)d Datensätze erfolgreich neu zugewiesen und %(model)s gelöscht."
+
+#: views/delete.py:526 views/delete.py:551
 msgid "Invalid target ID"
-msgstr "Ungueltige gespeicherte Listen-ID."
+msgstr "Ungültige Ziel-ID"
 
+#: views/delete.py:581
+#, python-format
+msgid "Reassigned %(count)d records and deleted %(record)s"
+msgstr "%(count)d Datensätze neu zugewiesen und %(record)s gelöscht"
+
+#: views/delete.py:590
+#, python-format
+msgid "Processed dependency records and deleted %(record)s"
+msgstr "Abhängige Datensätze verarbeitet und %(record)s gelöscht"
+
+#: views/delete.py:597
+#, python-format
+msgid "Reassigned %(count)d records"
+msgstr "%(count)d Datensätze neu zugewiesen"
+
+#: views/delete.py:602
+msgid "Processed dependency records"
+msgstr "Abhängige Datensätze verarbeitet"
+
+#: views/delete.py:647
+#, python-format
+msgid "Successfully soft deleted %(record)s."
+msgstr "%(record)s erfolgreich sanft gelöscht."
+
+#: views/delete.py:676
+#, python-format
+msgid "Successfully deleted %(record)s."
+msgstr "%(record)s erfolgreich gelöscht."
+
+#: views/delete.py:701
+#, python-format
+msgid "Successfully deleted the %(model)s and all its related records."
+msgstr "%(model)s und alle zugehörigen Datensätze erfolgreich gelöscht."
+
+#: views/delete.py:839
+msgid "Successfully set record to null."
+msgstr "Datensatz erfolgreich auf null gesetzt."
+
+#: views/delete.py:882
+msgid "Error in delete method"
+msgstr "Fehler in der Löschmethode"
+
+#: views/detail_tabs.py:91 views/helpers/detail_field.py:706
 msgid "Details"
 msgstr "Details"
 
+#: views/detail_tabs.py:100
 msgid "Activity"
-msgstr "Aktivitaet"
+msgstr "Aktivität"
 
-msgid "Cadence"
-msgstr "Kadenz"
-
+#: views/detail_tabs.py:111
 msgid "Related Lists"
 msgstr "Verwandte Listen"
 
+#: views/detail_tabs.py:121
 msgid "Notes & Attachments"
-msgstr "Notizen und Anhaenge"
+msgstr "Notizen und Anhänge"
 
+#: views/detail_tabs.py:131
 msgid "History"
 msgstr "Verlauf"
 
-msgid "View full detail"
-msgstr "Vollstaendige Details anzeigen"
+#: views/details.py:920 views/details.py:951 views/details.py:1121
+msgid "Back"
+msgstr "Zurück"
 
+#: views/details.py:1323
+msgid "View full detail"
+msgstr "Vollständige Details anzeigen"
+
+#: views/details.py:1400 views/helpers/edit_field.py:713
+#: views/helpers/edit_field.py:996
+msgid "This record is read-only."
+msgstr "Dieser Datensatz ist schreibgeschützt."
+
+#: views/details.py:1414
 msgid "You don't have permission to update this record."
 msgstr "Sie haben keine Berechtigung, diesen Datensatz zu aktualisieren."
 
+#: views/details.py:1423
 msgid "Invalid choice"
-msgstr "Ungueltige Auswahl"
+msgstr "Ungültige Auswahl"
 
+#: views/details.py:1439
+#, python-brace-format
+msgid "{self.model._meta.verbose_name} Stage Updated Successfully"
+msgstr "{self.model._meta.verbose_name} Stufe erfolgreich aktualisiert"
+
+#: views/details.py:1481
 msgid "Detailed View"
 msgstr "Detailansicht"
 
+#: views/details.py:1525
 msgid "The requested record does not exist."
 msgstr "Der angeforderte Datensatz existiert nicht."
 
+#: views/groupby.py:193 views/kanban.py:609
+#, python-format
+msgid "Field '%(field)s' is not a Choice field or ForeignKey field."
+msgstr "Feld '%(field)s' ist kein Auswahlfeld oder Fremdschluesselfeld."
+
+#: views/groupby.py:211 views/groupby.py:286 views/kanban.py:284
+#: views/kanban.py:286 views/timeline.py:254 views/timeline.py:261
+msgid "None"
+msgstr "Keine"
+
+#: views/groupby.py:493 views/kanban.py:598
 msgid ""
 "No grouping field specified or you don't have permission to view any "
 "grouping fields."
@@ -1047,155 +2143,357 @@ msgstr ""
 "Kein Gruppierungsfeld angegeben oder Sie haben keine Berechtigung, "
 "Gruppierungsfelder anzuzeigen."
 
+#: views/groupby.py:515
 #, python-format
-msgid "Field '%(field)s' is not a Choice field or ForeignKey field."
-msgstr "Feld '%(field)s' ist kein Auswahlfeld oder Fremdschluesselfeld."
+msgid "Invalid grouping field: %(err)s"
+msgstr "Ungültiges Gruppierungsfeld: %(err)s"
 
-msgid "None"
-msgstr "Keine"
-
+#: views/groupby.py:517
 #, python-format
-msgid "Invalid grouping field '%(field)s': %(err)s"
-msgstr "Ungueltiges Gruppierungsfeld '%(field)s': %(err)s"
+msgid "Error grouping data: %(err)s"
+msgstr "Fehler beim Gruppieren der Daten: %(err)s"
 
-#, python-format
-msgid "Error grouping by field '%(field)s': %(err)s"
-msgstr "Fehler beim Gruppieren nach Feld '%(field)s': %(err)s"
+#: views/helpers/condition_widget.py:478 views/helpers/condition_widget.py:524
+msgid "Select Value"
+msgstr "Wert auswählen"
 
+#: views/helpers/condition_widget.py:509
 msgid "Select value(s)"
-msgstr "Wert(e) auswaehlen"
+msgstr "Wert(e) auswählen"
 
+#: views/helpers/condition_widget.py:620
 msgid "Enter Number"
 msgstr "Zahl eingeben"
 
+#: views/helpers/condition_widget.py:630
 msgid "Enter Email"
 msgstr "E-Mail eingeben"
 
+#: views/helpers/condition_widget.py:640
 msgid "Enter URL"
 msgstr "URL eingeben"
 
+#: views/helpers/detail_field.py:204
+msgid "Select at least one field to display."
+msgstr "Wählen Sie mindestens ein anzuzeigendes Feld aus."
+
+#: views/helpers/detail_field.py:205
+#, python-format
+msgid "Select at least %(count)d fields to display."
+msgstr "Wählen Sie mindestens %(count)d anzuzeigende Felder aus."
+
+#: views/helpers/detail_field.py:462
+msgid "Detail Fields"
+msgstr "Detailfelder"
+
+#: views/helpers/detail_field.py:704 views/helpers/detail_field.py:942
+#: views/helpers/detail_field.py:943
+msgid "Header"
+msgstr "Kopfzeile"
+
+#: views/helpers/detail_field.py:712
+#, python-format
+msgid "%(section)s needs at least %(count)d fields."
+msgstr "%(section)s benötigt mindestens %(count)d Felder."
+
+#: views/helpers/detail_field.py:759 views/navbar.py:555
+msgid "Split View Fields"
+msgstr "Felder der geteilten Ansicht"
+
+#: views/helpers/detail_field.py:770 views/navbar.py:523
+msgid "Kanban Card Fields"
+msgstr "Felder der Kanban-Karte"
+
+#: views/helpers/detail_field.py:930
+msgid "Select at least two fields: a header and one more field."
+msgstr ""
+"Wählen Sie mindestens zwei Felder aus: eine Kopfzeile und ein weiteres Feld."
+
+#: views/helpers/detail_field.py:942
+msgid "Sub Title"
+msgstr "Untertitel"
+
+#: views/helpers/edit_field.py:299 views/helpers/edit_field.py:443
+#, python-format
+msgid "Error updating field: %(message)s"
+msgstr "Fehler beim Aktualisieren des Felds: %(message)s"
+
+#: views/helpers/edit_field.py:348
+#, python-format
+msgid "Invalid decimal value: %(value)s"
+msgstr "Ungültiger Dezimalwert: %(value)s"
+
+#: views/helpers/edit_field.py:401
+#, python-format
+msgid "Invalid datetime format: %(value)s"
+msgstr "Ungültiges Datums-/Zeitformat: %(value)s"
+
+#: views/helpers/edit_field.py:417
+#, python-format
+msgid "Invalid date format: %(value)s"
+msgstr "Ungültiges Datumsformat: %(value)s"
+
+#: views/helpers/edit_field.py:717 views/helpers/edit_field.py:1000
+#: views/inline_edit.py:140
 msgid "You do not have permission to edit this."
 msgstr "Sie haben keine Berechtigung, dies zu bearbeiten."
 
-#, fuzzy, python-format
-#| msgid "Error grouping by field '%(field)s': %(err)s"
-msgid "Error updating field: %(message)s"
-msgstr "Fehler beim Gruppieren nach Feld '%(field)s': %(err)s"
+#: views/helpers/filter_list.py:181
+msgid "At least one filter is required."
+msgstr "Mindestens ein Filter ist erforderlich."
 
-#, python-format
-msgid "Invalid decimal value: %(value)s"
-msgstr ""
-
-#, python-format
-msgid "Invalid datetime format: %(value)s"
-msgstr ""
-
-#, python-format
-msgid "Invalid date format: %(value)s"
-msgstr ""
-
-msgid "You do not have permission to view this."
-msgstr "Sie haben keine Berechtigung, dies anzuzeigen."
-
+#: views/helpers/filter_list.py:281
 msgid "Invalid saved list ID."
-msgstr "Ungueltige gespeicherte Listen-ID."
+msgstr "Ungültige gespeicherte Listen-ID."
 
+#: views/helpers/kanban_groupby.py:143
 msgid "Group By Settings"
 msgstr "Gruppierungseinstellungen"
 
-#, fuzzy
-#| msgid "You do not have permission to view this."
-msgid "You don't have permission to configure columns for this list."
+#: views/helpers/kanban_groupby.py:185 views/helpers/kanban_groupby.py:221
+#: views/helpers/kanban_groupby.py:257
+msgid "You do not have permission to view this."
 msgstr "Sie haben keine Berechtigung, dies anzuzeigen."
 
-msgid "Equals (case insensitive)"
+#: views/helpers/list_column.py:296
+msgid "You don't have permission to configure columns for this list."
 msgstr ""
+"Sie haben keine Berechtigung, Spalten für diese Liste zu konfigurieren."
 
-msgid "Greater than or equal to"
-msgstr ""
+#: views/inline_edit.py:53
+msgid "Details updated successfully."
+msgstr "Details erfolgreich aktualisiert."
 
-msgid "Less than or equal to"
-msgstr ""
+#: views/kanban.py:290
+#, python-format
+msgid "%(field)s changed from %(old)s to %(new)s."
+msgstr "%(field)s von %(old)s auf %(new)s geändert."
 
+#: views/kanban.py:383
+msgid "You don't have permission to change the order."
+msgstr "Sie haben keine Berechtigung, die Reihenfolge zu ändern."
+
+#: views/kanban.py:426
+msgid "Invalid stage order."
+msgstr "Ungültige Phasenreihenfolge."
+
+#: views/kanban.py:446
+msgid "Stage order updated successfully."
+msgstr "Phasenreihenfolge erfolgreich aktualisiert."
+
+#: views/multi_form.py:490 views/single_form.py:281
 msgid "Create"
 msgstr "Erstellen"
 
+#: views/navbar.py:237
+msgid "List"
+msgstr "Liste"
+
+#: views/navbar.py:247
+msgid "Card"
+msgstr "Karte"
+
+#: views/navbar.py:257
+msgid "Kanban"
+msgstr "Kanban"
+
+#: views/navbar.py:287
+msgid "Chart View"
+msgstr "Diagrammansicht"
+
+#: views/navbar.py:297
+msgid "Split View"
+msgstr "Geteilte Ansicht"
+
+#: views/navbar.py:464
 msgid "Import"
 msgstr "Importieren"
 
+#: views/navbar.py:501
+msgid "Timeline settings"
+msgstr "Zeitachsen-Einstellungen"
+
+#: views/single_form.py:277
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: views/single_form.py:510
+msgid "At least one instance must be added."
+msgstr "Mindestens eine Instanz muss hinzugefügt werden."
+
+#: views/single_form.py:712
 msgid "duplicated"
 msgstr "dupliziert"
 
-msgid "updated"
-msgstr "aktualisiert"
+#: views/single_form.py:717
+msgid "created"
+msgstr "erstellt"
 
+#: views/single_form.py:723
 #, python-format
 msgid "%(model)s %(action)s successfully."
 msgstr "%(model)s %(action)s erfolgreich."
 
+#: views/single_form.py:801
 #, python-format
 msgid "A %(model)s with this %(field)s already exists."
 msgstr "Ein %(model)s mit diesem %(field)s existiert bereits."
 
+#: views/single_form.py:811
 #, python-format
 msgid "A %(model)s with this combination of %(fields)s already exists."
 msgstr "Ein %(model)s mit dieser Kombination von %(fields)s existiert bereits."
 
+#: views/single_form.py:825
 #, python-format
 msgid ""
 "This %(model)s could not be saved due to a duplicate entry. Please check "
 "your input and try again."
 msgstr ""
 "Dieses %(model)s konnte aufgrund eines doppelten Eintrags nicht gespeichert "
-"werden. Bitte ueberpruefen Sie Ihre Eingabe und versuchen Sie es erneut."
+"werden. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es erneut."
 
+#: views/single_form.py:881
 msgid "An error occurred while saving. Please try again or contact support."
 msgstr ""
 "Beim Speichern ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut "
 "oder kontaktieren Sie den Support."
 
+#: views/timeline.py:276
 msgid "Timeline view requires timeline_start_field to be set."
 msgstr ""
 "Die Zeitachsenansicht erfordert, dass timeline_start_field gesetzt ist."
 
+#: views/timeline.py:288
 #, python-format
 msgid "Invalid timeline_start_field: %(field)s."
-msgstr "Ungueltiges timeline_start_field: %(field)s."
+msgstr "Ungültiges timeline_start_field: %(field)s."
 
+#: views/timeline.py:463
 msgid "Days"
 msgstr "Tage"
 
+#: views/timeline.py:464
 msgid "Weeks"
 msgstr "Wochen"
 
+#: views/timeline.py:465
 msgid "Months"
 msgstr "Monate"
 
+#: views/timeline.py:466
 msgid "Quarters"
 msgstr "Quartale"
 
+#: views/timeline.py:520
 #, python-format
 msgid "Bars use: %(field)s"
 msgstr "Balken verwenden: %(field)s"
 
-#, python-format
-msgid "From %(start)s → %(end)s"
-msgstr "Von %(start)s → %(end)s"
-
-msgid "No rows selected for deletion."
-msgstr "Keine Zeilen fuer die Loeschung ausgewaehlt."
-
-#, fuzzy
-#| msgid "You do not have permission to edit this."
+#: views/toolkit/bulk_delete.py:104 views/toolkit/bulk_delete.py:271
 msgid "You do not have permission to delete this data."
-msgstr "Sie haben keine Berechtigung, dies zu bearbeiten."
+msgstr "Sie haben keine Berechtigung, diese Daten zu löschen."
 
+#: views/toolkit/bulk_delete.py:366
+#, python-format
+msgid ""
+"Successfully soft deleted %(deleted)d record(s). %(skipped)d record(s) were "
+"skipped because you do not have permission to delete them."
+msgstr ""
+"%(deleted)d Datensatz/Datensätze erfolgreich sanft gelöscht. %(skipped)d "
+"Datensatz/Datensätze wurden übersprungen, da Sie keine Berechtigung zum "
+"Löschen haben."
+
+#: views/toolkit/bulk_delete.py:378
+#, python-format
+msgid "Successfully soft deleted %(count)d records."
+msgstr "%(count)d Datensätze erfolgreich sanft gelöscht."
+
+#: views/toolkit/bulk_delete.py:395
+#, python-format
+msgid ""
+"Successfully hard deleted %(deleted)d record(s). %(skipped)d record(s) were "
+"skipped because you do not have permission to delete them."
+msgstr ""
+"%(deleted)d Datensatz/Datensätze erfolgreich endgültig gelöscht. %(skipped)d "
+"Datensatz/Datensätze wurden übersprungen, da Sie keine Berechtigung zum "
+"Löschen haben."
+
+#: views/toolkit/bulk_delete.py:407
+#, python-format
+msgid "Successfully hard deleted %(count)d records."
+msgstr "%(count)d Datensätze erfolgreich endgültig gelöscht."
+
+#: views/toolkit/bulk_delete.py:675
+#, python-format
+msgid "Successfully hard deleted %(count)d dependencies: %(summary)s"
+msgstr "%(count)d Abhängigkeiten erfolgreich endgültig gelöscht: %(summary)s"
+
+#: views/toolkit/bulk_delete.py:678 views/toolkit/bulk_delete.py:876
+#, python-format
+msgid "No dependencies found for '%(record)s'"
+msgstr "Keine Abhängigkeiten für „%(record)s“ gefunden"
+
+#: views/toolkit/bulk_delete.py:780
+#, python-format
+msgid ""
+"Successfully hard deleted %(count)d '%(model)s' dependencies of '%(record)s'."
+msgstr ""
+"%(count)d Abhängigkeiten vom Typ „%(model)s“ von „%(record)s“ erfolgreich "
+"endgültig gelöscht."
+
+#: views/toolkit/bulk_delete.py:873
+#, python-format
+msgid "Successfully soft deleted %(count)d dependencies: %(summary)s"
+msgstr "%(count)d Abhängigkeiten erfolgreich sanft gelöscht: %(summary)s"
+
+#: views/toolkit/bulk_delete.py:980
+#, python-format
+msgid ""
+"Successfully soft deleted %(count)d '%(model)s' dependencies of '%(record)s'."
+msgstr ""
+"%(count)d Abhängigkeiten vom Typ „%(model)s“ von „%(record)s“ erfolgreich "
+"sanft gelöscht."
+
+#: views/toolkit/bulk_export.py:53
+msgid "Invalid data for the selected records."
+msgstr "Ungültige Daten für die ausgewählten Datensätze."
+
+#: views/toolkit/bulk_export.py:115
+msgid "Invalid export format specified."
+msgstr "Ungültiges Exportformat angegeben."
+
+#: views/toolkit/bulk_export.py:120
+msgid "An error occurred during export."
+msgstr "Beim Export ist ein Fehler aufgetreten."
+
+#: views/toolkit/bulk_export.py:149
+msgid "No matching records found to export."
+msgstr "Keine passenden Datensätze zum Exportieren gefunden."
+
+#: views/toolkit/bulk_update.py:448
+#, python-format
+msgid ""
+"Updated %(updated)d record(s) successfully. %(skipped)d record(s) were "
+"skipped because you do not have permission to update them."
+msgstr ""
+"%(updated)d Datensatz/Datensätze erfolgreich aktualisiert. %(skipped)d "
+"Datensatz/Datensätze wurden übersprungen, da Sie keine Berechtigung zum "
+"Aktualisieren haben."
+
+#: views/toolkit/bulk_update.py:457
+#, python-format
+msgid "Updated %(count)d records successfully."
+msgstr "%(count)d Datensätze erfolgreich aktualisiert."
+
+#: views/toolkit/form_mixin.py:200
+msgid "Default Form"
+msgstr "Standardformular"
+
+#: views/toolkit/single_form_builder.py:693
 msgid "Please select a valid choice for the operator field."
-msgstr "Bitte waehlen Sie eine gueltige Auswahl fuer das Operatorfeld."
+msgstr "Bitte wählen Sie eine gültige Auswahl für das Operatorfeld."
 
+#: views/toolkit/single_form_builder.py:730
 msgid "Please select a valid choice for the field."
-msgstr "Bitte waehlen Sie eine gueltige Auswahl fuer das Feld."
-
-#, python-brace-format
-#~ msgid "{self.model._meta.verbose_name} Stage Updated Successfully"
-#~ msgstr "{self.model._meta.verbose_name} Stufe erfolgreich aktualisiert"
+msgstr "Bitte wählen Sie eine gültige Auswahl für das Feld."

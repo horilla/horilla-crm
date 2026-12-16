@@ -8,35 +8,211 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language-Team: German\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-msgid "Calls Integration"
-msgstr ""
 
+#: __version__.py:6 apps.py:14
+msgid "Calls Integration"
+msgstr "Anrufintegration"
+
+#: __version__.py:9
 msgid ""
 "Telephony integration for click-to-call from CRM records, multi-provider "
 "support (Twilio, SignalWire(Beta), Telnyx(Beta), Sinch(Beta), Exotel(Beta), "
 "call logging, agent mapping, and company-level access control."
 msgstr ""
+"Telefonieintegration für Click-to-Call aus CRM-Datensätzen, Unterstützung "
+"mehrerer Anbieter (Twilio, SignalWire (Beta), Telnyx (Beta), Sinch (Beta), "
+"Exotel (Beta)), Anrufprotokollierung, Agentenzuordnung und Zugriffskontrolle "
+"auf Unternehmensebene."
 
+#: __version__.py:17
+msgid ""
+"Caller ID is required in My Settings, and each provider card shows its form "
+"and status. A new provider needs an auth token, and the access lists need a "
+"role or a user. The integration settings check the right permissions and "
+"hide the provider controls a user cannot use, and the browser no longer "
+"restores the switches to an old state. A user who can change a record can "
+"call from it without call-log permissions, and one who can view it sees its "
+"calls. Call forms use the shared error box."
+msgstr ""
+"Die Anrufer-ID ist in „Meine Einstellungen“ erforderlich, und jede "
+"Anbieterkarte zeigt ihr Formular und ihren Status. Ein neuer Anbieter "
+"benötigt ein Auth-Token, und die Zugriffslisten benötigen eine Rolle oder "
+"einen Benutzer. Die Einstellungen der Anrufintegration prüfen die richtigen "
+"Berechtigungen und blenden Anbietersteuerelemente aus, die ein Benutzer "
+"nicht verwenden kann, und der Browser stellt die Schalter nicht mehr auf "
+"einen alten Zustand zurück. Ein Benutzer, der einen Datensatz ändern darf, "
+"kann daraus ohne Anrufprotokoll-Berechtigungen anrufen, und wer ihn ansehen "
+"darf, sieht dessen Anrufe. Anrufformulare verwenden das gemeinsame "
+"Fehlerfeld."
+
+#: __version__.py:28
+msgid ""
+"Restyle the access control cards to match the other settings cards. Enabled "
+"and disabled states use the shared status badge."
+msgstr ""
+"Die Zugriffssteuerungskarten wurden optisch an die übrigen "
+"Einstellungskarten angepasst. Aktivierte und deaktivierte Zustände verwenden "
+"das gemeinsame Statusabzeichen."
+
+#: __version__.py:33
+msgid ""
+"Call integration settings no longer fail when no company is active, and the "
+"access modals return to that page. Calls are included in global search, and "
+"list search covers call fields."
+msgstr ""
+"Die Einstellungen der Anrufintegration schlagen nicht mehr fehl, wenn kein "
+"Unternehmen aktiv ist, und die Zugriffsdialoge kehren zu dieser Seite "
+"zurück. Anrufe sind in der globalen Suche enthalten, und die Listensuche "
+"deckt Anruffelder ab."
+
+#: __version__.py:39
+msgid ""
+"Reject provider webhooks that cannot be verified. Limit click-to-call to "
+"users with call access, and handle a missing or disabled provider. Refresh "
+"the call status modal from webhooks and show the real call outcome. Use one "
+"Call Settings card for the enabled and disabled states, with the feature-"
+"disabled empty state when integration is off."
+msgstr ""
+"Anbieter-Webhooks, die nicht verifiziert werden können, werden abgelehnt. "
+"Click-to-Call ist auf Benutzer mit Anrufzugriff beschränkt, und ein "
+"fehlender oder deaktivierter Anbieter wird behandelt. Der Anrufstatus-Dialog "
+"wird über Webhooks aktualisiert und zeigt das tatsächliche Anrufergebnis. "
+"Für aktivierte und deaktivierte Zustände wird eine einzige "
+"Anrufeinstellungskarte verwendet, mit dem Leerzustand „Funktion "
+"deaktiviert“, wenn die Integration ausgeschaltet ist."
+
+#: __version__.py:47
+msgid ""
+"Use the shared empty states on call integration settings. Access options "
+"show how to activate them and open roles and users in a modal. The providers "
+"tab keeps a labeled Setup Guide, and the provider list scrolls instead of "
+"stretching its empty state."
+msgstr ""
+"Die gemeinsamen Leerzustände werden in den Einstellungen der "
+"Anrufintegration verwendet. Zugriffsoptionen zeigen, wie sie aktiviert "
+"werden, und öffnen Rollen und Benutzer in einem Dialog. Der Reiter "
+"„Anbieter“ behält eine beschriftete Einrichtungsanleitung, und die "
+"Anbieterliste scrollt, statt ihren Leerzustand zu dehnen."
+
+#: __version__.py:54
+msgid ""
+"Show a success message when call access settings are saved. Block access and "
+"provider changes when call integration is already disabled."
+msgstr ""
+"Beim Speichern der Anrufzugriffseinstellungen wird eine Erfolgsmeldung "
+"angezeigt. Änderungen an Zugriff und Anbietern werden blockiert, wenn die "
+"Anrufintegration bereits deaktiviert ist."
+
+#: __version__.py:59
+msgid ""
+"Open call log details in a modal and clarify the provider setup guides. Stop "
+"the Call History empty state from covering the tab buttons. Show allowed "
+"users and roles as pills. Disable Call Now on a locked record."
+msgstr ""
+"Anrufprotokoll-Details werden in einem Dialog geöffnet, und die "
+"Einrichtungsanleitungen der Anbieter wurden präzisiert. Der Leerzustand des "
+"Anrufverlaufs verdeckt die Reiterschaltflächen nicht mehr. Zugelassene "
+"Benutzer und Rollen werden als Pills angezeigt. „Jetzt anrufen“ ist bei "
+"einem gesperrten Datensatz deaktiviert."
+
+#: __version__.py:65
+msgid ""
+"Gate the Call History tab on the related record's own access; stop "
+"registering Call Log as an always-on related activity target."
+msgstr ""
+"Der Reiter „Anrufverlauf“ richtet sich nach dem eigenen Zugriff auf den "
+"zugehörigen Datensatz; das Anrufprotokoll wird nicht mehr als permanentes "
+"Ziel für zugehörige Aktivitäten registriert."
+
+#: __version__.py:70
+msgid ""
+"Return an empty queryset instead of 500 when Object Call Log list lacks a "
+"valid object_id."
+msgstr ""
+"Gibt ein leeres Queryset zurück statt eines 500-Fehlers, wenn der Objekt-"
+"Anrufprotokoll-Liste eine gültige object_id fehlt."
+
+#: __version__.py:75
+msgid ""
+"Replace shared action-list mutation with a MixinExtension for list actions."
+msgstr ""
+"Ersetzt die gemeinsame Änderung der Aktionsliste durch eine MixinExtension "
+"für Listenaktionen."
+
+#: __version__.py:79
+msgid ""
+"Cache call integration settings per company via the shared company settings "
+"cache helpers."
+msgstr ""
+"Zwischenspeichern der Einstellungen der Anrufintegration pro Unternehmen "
+"über die gemeinsamen Cache-Hilfsfunktionen für Unternehmenseinstellungen."
+
+#: __version__.py:84
+msgid ""
+"Prefer Horilla import shims for apps, signals, and timezone. Close cross-"
+"tenant and privilege-escalation gaps in the Calls API."
+msgstr ""
+"Horilla-Import-Shims für Apps, Signale und Zeitzone werden bevorzugt. Lücken "
+"bei mandantenübergreifendem Zugriff und Rechteausweitung in der Calls-API "
+"wurden geschlossen."
+
+#: __version__.py:89
+msgid ""
+"Derive call-log list column labels from model verbose_name instead of "
+"hardcoded translations."
+msgstr ""
+"Die Spaltenbezeichnungen der Anrufprotokoll-Liste werden aus verbose_name "
+"des Modells abgeleitet statt aus fest codierten Übersetzungen."
+
+#: __version__.py:94
+msgid ""
+"Raise requests.HTTPError and ValueError instead of bare Exception in Exotel "
+"adapter error handling."
+msgstr ""
+"Löst requests.HTTPError und ValueError statt einer allgemeinen Exception bei "
+"der Fehlerbehandlung im Exotel-Adapter aus."
+
+#: __version__.py:99
+msgid ""
+"Apply runtime viewport fit on Calls integration settings and provider tabs."
+msgstr ""
+"Wendet die Viewport-Anpassung zur Laufzeit auf die Einstellungen der "
+"Anrufintegration und die Anbieter-Reiter an."
+
+#: __version__.py:103
+msgid "Fix TemplateSyntaxError crashing the calls user-settings page."
+msgstr ""
+"Behebt einen TemplateSyntaxError, der die Benutzereinstellungsseite der "
+"Anrufe zum Absturz brachte."
+
+#: __version__.py:107
 msgid ""
 "Lock down the calls API to company members with granted access.Seed default "
 "call reports for the report engine."
 msgstr ""
+"Die Anruf-API auf Unternehmensmitglieder mit gewährtem Zugriff beschränkt. "
+"Standard-Anrufberichte für die Berichts-Engine angelegt."
 
+#: __version__.py:112
 msgid ""
 "Adopted ScriptResponse and HxTriggerResponse for provider and call-log "
 "actions. Preserved exception context when Exotel and SignalWire return non-"
 "JSON responses."
 msgstr ""
+"ScriptResponse und HxTriggerResponse für Anbieter- und Anrufprotokoll-"
+"Aktionen übernommen. Ausnahmekontext bleibt erhalten, wenn Exotel und "
+"SignalWire Antworten ohne JSON zurückgeben."
 
+#: __version__.py:117
 msgid ""
 "Initial release: multi-provider telephony (Twilio, SignalWire(Beta), "
 "Telnyx(Beta), Sinch(Beta), Exotel(Beta), Mock) with adapter factory; company "
@@ -45,692 +221,1915 @@ msgid ""
 "Timeline integration; agent mapping; secure credential storage; Settings → "
 "Integrations and My Settings UIs; REST API and webhook/WebSocket consumers."
 msgstr ""
+"Erstveröffentlichung: Telefonie mit mehreren Anbietern (Twilio, SignalWire "
+"(Beta), Telnyx (Beta), Sinch (Beta), Exotel (Beta), Mock) mit Adapter-"
+"Factory; Aktivierung/Deaktivierung pro Unternehmen und Zugriffskontrolle "
+"nach Rolle/Benutzer; Click-to-Call-Modal mit HTMX-Live-Status sowie "
+"Umschaltern für Abbrechen und Aufzeichnung; Anrufprotokoll-Verlauf mit "
+"Integration in die Aktivitätszeitleiste; Agentenzuordnung; sichere "
+"Speicherung von Zugangsdaten; Oberflächen unter Einstellungen → "
+"Integrationen und Meine Einstellungen; REST-API sowie Webhook-/WebSocket-"
+"Consumer."
 
+#: forms.py:111 templates/calls/_provider_config_help.html:109
+#: templates/calls/_provider_config_help.html:233
+#: templates/calls/_provider_config_help.html:471
+#: templates/calls/_provider_config_help.html:574
 msgid "Account SID"
-msgstr ""
+msgstr "Account-SID"
 
+#: forms.py:112 models.py:252 templates/calls/_provider_config_help.html:578
+#: templates/calls/provider_fields_oob.html:16
 msgid "API Key"
-msgstr ""
+msgstr "API-Schlüssel"
 
+#: forms.py:113 templates/calls/_provider_config_help.html:113
+#: templates/calls/_provider_config_help.html:237
+#: templates/calls/_provider_config_help.html:361
+#: templates/calls/_provider_config_help.html:475
+#: templates/calls/_provider_config_help.html:582
 msgid "Auth Token / API Secret"
-msgstr ""
+msgstr "Auth-Token / API-Secret"
 
+#: forms.py:114 models.py:262 templates/calls/_provider_config_help.html:241
 msgid "API Base URL"
-msgstr ""
+msgstr "API-Basis-URL"
 
+#: forms.py:115 models.py:281 templates/calls/_provider_config_help.html:245
+#: templates/calls/_provider_config_help.html:369
 msgid "Webhook Secret"
-msgstr ""
+msgstr "Webhook-Secret"
 
+#: forms.py:134 templates/calls/_provider_config_help.html:365
+#: templates/calls/provider_fields_oob.html:14
+msgid "Connection ID"
+msgstr "Verbindungs-ID"
+
+#: forms.py:167
+msgid "Enter the auth token / API secret."
+msgstr "Geben Sie das Auth-Token / API-Secret ein."
+
+#: forms.py:176
 msgid "Leave blank to keep existing"
-msgstr ""
+msgstr "Leer lassen, um den bestehenden Wert beizubehalten"
 
+#: forms.py:238
 msgid "Roles"
-msgstr ""
+msgstr "Rollen"
 
-msgid "Select roles"
-msgstr ""
+#: forms.py:239
+msgid "Select at least one role."
+msgstr "Wählen Sie mindestens eine Rolle aus."
 
+#: forms.py:247 views/core.py:221
+msgid "Select Roles"
+msgstr "Rollen auswählen"
+
+#: forms.py:271
 msgid "Users"
-msgstr ""
+msgstr "Benutzer"
 
-msgid "Select users"
-msgstr ""
+#: forms.py:272
+msgid "Select at least one user."
+msgstr "Wählen Sie mindestens einen Benutzer aus."
 
+#: forms.py:283 views/core.py:262
+msgid "Select Users"
+msgstr "Benutzer auswählen"
+
+#: menu.py:18 templates/calls/integration_settings.html:10
 msgid "Call Integration"
-msgstr ""
+msgstr "Anrufintegration"
 
+#: menu.py:38
 msgid "Calls"
-msgstr ""
+msgstr "Anrufe"
 
-msgid "All Users"
-msgstr ""
-
-msgid "Specific Roles"
-msgstr ""
-
-msgid "Specific Users"
-msgstr ""
-
+#: models.py:41
 msgid "Enabled"
-msgstr ""
+msgstr "Aktiviert"
 
+#: models.py:47
 msgid "Access Type"
-msgstr ""
+msgstr "Zugriffstyp"
 
+#: models.py:48
 msgid "Who can initiate calls."
-msgstr ""
+msgstr "Wer Anrufe initiieren darf."
 
+#: models.py:53
 msgid "Allowed Roles"
-msgstr ""
+msgstr "Zugelassene Rollen"
 
+#: models.py:59
 msgid "Allowed Users"
-msgstr ""
+msgstr "Zugelassene Benutzer"
 
+#: models.py:66
 msgid "Call Integration Setting"
-msgstr ""
+msgstr "Einstellung der Anrufintegration"
 
+#: models.py:67
 msgid "Call Integration Settings"
-msgstr ""
+msgstr "Einstellungen der Anrufintegration"
 
+#: models.py:208
 msgid "Twilio"
-msgstr ""
+msgstr "Twilio"
 
+#: models.py:209
 msgid "SignalWire (Beta)"
-msgstr ""
+msgstr "SignalWire (Beta)"
 
+#: models.py:210
 msgid "Telnyx (Beta)"
-msgstr ""
+msgstr "Telnyx (Beta)"
 
+#: models.py:211
 msgid "Sinch (Beta)"
-msgstr ""
+msgstr "Sinch (Beta)"
 
+#: models.py:212
 msgid "Exotel (Beta)"
-msgstr ""
+msgstr "Exotel (Beta)"
 
+#: models.py:213
 msgid "Mock (Testing)"
-msgstr ""
+msgstr "Mock (Test)"
 
+#: models.py:221 templates/calls/tab_access_control.html:67
+#: templates/calls/tab_access_control.html:136
+#: templates/calls/tab_access_control.html:201
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
+#: models.py:222
 msgid "Inactive"
-msgstr ""
+msgstr "Inaktiv"
 
+#: models.py:223
 msgid "Testing"
-msgstr ""
+msgstr "Test"
 
+#: models.py:228 templates/calls/_provider_config_help.html:94
+#: templates/calls/_provider_config_help.html:218
+#: templates/calls/_provider_config_help.html:346
+#: templates/calls/_provider_config_help.html:456
+#: templates/calls/_provider_config_help.html:559
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
+#: models.py:233 models.py:349 models.py:421
+#: templates/calls/_provider_config_help.html:98
+#: templates/calls/_provider_config_help.html:222
+#: templates/calls/_provider_config_help.html:350
+#: templates/calls/_provider_config_help.html:460
+#: templates/calls/_provider_config_help.html:563
+#: templates/calls/click_to_call_modal.html:52
+#: templates/calls/click_to_call_modal.html:69
 msgid "Provider"
-msgstr ""
+msgstr "Anbieter"
 
+#: models.py:239 models.py:440 templates/calls/_provider_config_help.html:101
+#: templates/calls/_provider_config_help.html:225
+#: templates/calls/_provider_config_help.html:353
+#: templates/calls/_provider_config_help.html:463
+#: templates/calls/_provider_config_help.html:566 views/provider.py:54
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
+#: models.py:244
 msgid "Account SID / App ID"
-msgstr ""
+msgstr "Account-SID / App-ID"
 
+#: models.py:246
 msgid ""
 "Twilio AccountSID, Plivo Auth ID, Ozonetel username, or equivalent "
 "identifier."
 msgstr ""
+"Twilio-AccountSID, Plivo-Auth-ID, Ozonetel-Benutzername oder eine "
+"gleichwertige Kennung."
 
+#: models.py:257
 msgid "API Secret / Auth Token"
-msgstr ""
+msgstr "API-Secret / Auth-Token"
 
+#: models.py:263
 msgid "Optional override for Ozonetel or custom API endpoints."
 msgstr ""
+"Optionale Überschreibung für Ozonetel oder benutzerdefinierte API-Endpunkte."
 
+#: models.py:268 templates/calls/_provider_config_help.html:105
+#: templates/calls/_provider_config_help.html:229
+#: templates/calls/_provider_config_help.html:357
+#: templates/calls/_provider_config_help.html:467
+#: templates/calls/_provider_config_help.html:570
+#: templates/calls/_provider_config_help.html:623
 msgid "Default Caller ID"
-msgstr ""
+msgstr "Standard-Anrufer-ID"
 
+#: models.py:269
 msgid "Default outbound phone number or SIP caller ID."
-msgstr ""
+msgstr "Standardmäßige ausgehende Telefonnummer oder SIP-Anrufer-ID."
 
+#: models.py:273
 msgid "Enable Call Recording"
-msgstr ""
+msgstr "Anrufaufzeichnung aktivieren"
 
+#: models.py:275
 msgid ""
 "Record calls via this provider. Requires recording support on the provider "
 "side."
 msgstr ""
+"Anrufe über diesen Anbieter aufzeichnen. Erfordert "
+"Aufzeichnungsunterstützung auf Anbieterseite."
 
+#: models.py:282
 msgid "Used to validate incoming webhook signatures."
-msgstr ""
+msgstr "Wird zur Validierung der Signaturen eingehender Webhooks verwendet."
 
+#: models.py:287
 msgid "Extra Configuration"
-msgstr ""
+msgstr "Zusätzliche Konfiguration"
 
+#: models.py:293
 msgid "Call Provider"
-msgstr ""
+msgstr "Anrufanbieter"
 
+#: models.py:294
 msgid "Call Providers"
-msgstr ""
+msgstr "Anrufanbieter"
 
-msgid "User"
-msgstr ""
-
-msgid "Extension / SIP Extension"
-msgstr ""
-
-msgid "Agent / Caller ID"
-msgstr ""
-
-msgid "Provider's internal agent or caller identifier."
-msgstr ""
-
-msgid "Agent Mapping"
-msgstr ""
-
-msgid "Agent Mappings"
-msgstr ""
-
-msgid "Inbound"
-msgstr ""
-
-msgid "Outbound"
-msgstr ""
-
-msgid "Initiated"
-msgstr ""
-
-msgid "Ringing"
-msgstr ""
-
-msgid "In Progress"
-msgstr ""
-
-msgid "Completed"
-msgstr ""
-
-msgid "No Answer"
-msgstr ""
-
-msgid "Busy"
-msgstr ""
-
-msgid "Failed"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Agent"
-msgstr ""
-
-msgid "Direction"
-msgstr ""
-
-msgid "From Number"
-msgstr ""
-
-msgid "To Number"
-msgstr ""
-
-msgid "Duration (seconds)"
-msgstr ""
-
-msgid "Started At"
-msgstr ""
-
-msgid "Ended At"
-msgstr ""
-
-msgid "Provider Call ID"
-msgstr ""
-
-msgid "Twilio CallSID, Plivo RequestUUID, Vonage UUID, Ozonetel UCID, etc."
-msgstr ""
-
-msgid "Recording URL"
-msgstr ""
-
-msgid "Related Model"
-msgstr ""
-
-msgid "'lead' or 'contact'"
-msgstr ""
-
-msgid "Related Object ID"
-msgstr ""
-
-msgid "Call Log"
-msgstr ""
-
-msgid "Call Logs"
-msgstr ""
-
-msgid "How to configure your Caller ID"
-msgstr ""
-
-msgid "Log in to Twilio Console"
-msgstr ""
-
-msgid "Visit"
-msgstr ""
-
-msgid "and sign in."
-msgstr ""
-
-msgid "Go to Phone Numbers"
-msgstr ""
-
-msgid "Navigate to Phone Numbers → Manage → Active Numbers."
-msgstr ""
-
-msgid "Copy your number"
-msgstr ""
-
-msgid "Copy the number in E.164 format (e.g. +12125551234)."
-msgstr ""
-
-msgid "Paste below"
-msgstr ""
-
-msgid "Enter the number as your Caller ID and click Save."
-msgstr ""
-
-msgid "Log in to SignalWire Dashboard"
-msgstr ""
-
-msgid "and sign in to your Space."
-msgstr ""
-
-msgid "Click Phone Numbers in the left menu → select an active number."
-msgstr ""
-
-msgid "Log in to Telnyx Portal"
-msgstr ""
-
-msgid "Go to Numbers"
-msgstr ""
-
-msgid "Click Numbers in the left menu → My Numbers."
-msgstr ""
-
-msgid "Log in to Sinch Dashboard"
-msgstr ""
-
-msgid "Navigate to Numbers → Your Virtual Numbers."
-msgstr ""
-
-msgid "Log in to Exotel Dashboard"
-msgstr ""
-
-msgid "Click Numbers → Exophone Numbers in the left menu."
-msgstr ""
-
-msgid "Copy your Exophone"
-msgstr ""
-
-msgid "Copy the outbound Exophone number assigned to your account."
-msgstr ""
-
+#: models.py:314
+#, python-format
 msgid ""
-"Mock provider is for testing only. Enter any phone number in E.164 format "
-"(e.g. +919XXXXXXXXX) as your Caller ID."
+"%(label)s is required for %(provider)s so that call status callbacks can be "
+"verified. Callbacks are rejected without it."
 msgstr ""
+"%(label)s ist für %(provider)s erforderlich, damit Anrufstatus-Callbacks "
+"verifiziert werden können. Ohne diese Angabe werden Callbacks abgelehnt."
 
+#: models.py:355
+msgid "User"
+msgstr "Benutzer"
+
+#: models.py:360
+msgid "Extension / SIP Extension"
+msgstr "Durchwahl / SIP-Durchwahl"
+
+#: models.py:365
+msgid "Agent / Caller ID"
+msgstr "Agent / Anrufer-ID"
+
+#: models.py:366
+msgid "Provider's internal agent or caller identifier."
+msgstr "Interne Agenten- oder Anrufer-Kennung des Anbieters."
+
+#: models.py:373
+msgid "Agent Mapping"
+msgstr "Agentenzuordnung"
+
+#: models.py:374
+msgid "Agent Mappings"
+msgstr "Agentenzuordnungen"
+
+#: models.py:391
+msgid "Inbound"
+msgstr "Eingehend"
+
+#: models.py:392
+msgid "Outbound"
+msgstr "Ausgehend"
+
+#: models.py:405
+msgid "Initiated"
+msgstr "Initiiert"
+
+#: models.py:406
+msgid "Ringing"
+msgstr "Klingelt"
+
+#: models.py:407 views/call_log.py:420
+msgid "In Progress"
+msgstr "In Bearbeitung"
+
+#: models.py:408
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: models.py:409 views/call_log.py:422
+msgid "No Answer"
+msgstr "Keine Antwort"
+
+#: models.py:410
+msgid "Busy"
+msgstr "Besetzt"
+
+#: models.py:411
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: models.py:412
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: models.py:429
+msgid "Agent"
+msgstr "Agent"
+
+#: models.py:434
+msgid "Direction"
+msgstr "Richtung"
+
+#: models.py:444
+msgid "From Number"
+msgstr "Von Nummer"
+
+#: models.py:448
+msgid "To Number"
+msgstr "An Nummer"
+
+#: models.py:453
+msgid "Duration (seconds)"
+msgstr "Dauer (Sekunden)"
+
+#: models.py:458
+msgid "Started At"
+msgstr "Gestartet am"
+
+#: models.py:463
+msgid "Ended At"
+msgstr "Beendet am"
+
+#: models.py:469
+msgid "Provider Call ID"
+msgstr "Anruf-ID des Anbieters"
+
+#: models.py:471
+msgid "Twilio CallSID, Plivo RequestUUID, Vonage UUID, Ozonetel UCID, etc."
+msgstr "Twilio-CallSID, Plivo-RequestUUID, Vonage-UUID, Ozonetel-UCID usw."
+
+#: models.py:478
+msgid "Recording URL"
+msgstr "Aufzeichnungs-URL"
+
+#: models.py:483
+msgid "Related Model"
+msgstr "Zugehöriges Modell"
+
+#: models.py:484
+msgid "'lead' or 'contact'"
+msgstr "„lead“ oder „contact“"
+
+#: models.py:489
+msgid "Related Object ID"
+msgstr "ID des zugehörigen Objekts"
+
+#: models.py:495
+msgid "Call Log"
+msgstr "Anrufprotokoll"
+
+#: models.py:496
+msgid "Call Logs"
+msgstr "Anrufprotokolle"
+
+#: templates/calls/_caller_id_help.html:12
+msgid "How to configure your Caller ID"
+msgstr "So konfigurieren Sie Ihre Anrufer-ID"
+
+#: templates/calls/_caller_id_help.html:19
+msgid "Log in to Twilio Console"
+msgstr "Bei der Twilio-Konsole anmelden"
+
+#: templates/calls/_caller_id_help.html:19
+#: templates/calls/_caller_id_help.html:45
+#: templates/calls/_caller_id_help.html:66
+msgid "Visit"
+msgstr "Besuchen Sie"
+
+#: templates/calls/_caller_id_help.html:22
+#: templates/calls/_caller_id_help.html:69
+#: templates/calls/_provider_config_help.html:417
+msgid "and sign in."
+msgstr "und melden Sie sich an."
+
+#: templates/calls/_caller_id_help.html:25
+#: templates/calls/_caller_id_help.html:51
+msgid "Go to Phone Numbers"
+msgstr "Zu Telefonnummern wechseln"
+
+#: templates/calls/_caller_id_help.html:26
+msgid "Navigate to Phone Numbers → Manage → Active numbers."
+msgstr "Navigieren Sie zu Phone Numbers → Manage → Active numbers."
+
+#: templates/calls/_caller_id_help.html:29
+#: templates/calls/_caller_id_help.html:55
+#: templates/calls/_caller_id_help.html:76
+msgid "Copy your number"
+msgstr "Nummer kopieren"
+
+#: templates/calls/_caller_id_help.html:30
+msgid ""
+"Copy a number you own in Twilio, in E.164 format (e.g. +12125551234). On a "
+"trial account you can also use a number listed under Phone Numbers → Manage "
+"→ Verified Caller IDs."
+msgstr ""
+"Kopieren Sie eine Nummer, die Ihnen bei Twilio gehört, im E.164-Format (z. "
+"B. +12125551234). Bei einem Testkonto können Sie auch eine Nummer verwenden, "
+"die unter Phone Numbers → Manage → Verified Caller IDs aufgeführt ist."
+
+#: templates/calls/_caller_id_help.html:33
+#: templates/calls/_caller_id_help.html:59
+#: templates/calls/_caller_id_help.html:80
+msgid "Paste below"
+msgstr "Unten einfügen"
+
+#: templates/calls/_caller_id_help.html:34
+msgid ""
+"Enter the number as your Caller ID and click Save. Do not enter your "
+"personal mobile number unless it is a Verified Caller ID — Twilio rejects "
+"calls from numbers it does not recognise."
+msgstr ""
+"Geben Sie die Nummer als Ihre Anrufer-ID ein und klicken Sie auf Speichern. "
+"Geben Sie nicht Ihre persönliche Mobilnummer ein, es sei denn, sie ist eine "
+"verifizierte Anrufer-ID — Twilio lehnt Anrufe von Nummern ab, die es nicht "
+"erkennt."
+
+#: templates/calls/_caller_id_help.html:37
+msgid "Not sure?"
+msgstr "Nicht sicher?"
+
+#: templates/calls/_caller_id_help.html:38
+msgid ""
+"Leave this blank. Calls then use the Default Caller ID set by your "
+"administrator."
+msgstr ""
+"Lassen Sie dieses Feld leer. Anrufe verwenden dann die von Ihrem "
+"Administrator festgelegte Standard-Anrufer-ID."
+
+#: templates/calls/_caller_id_help.html:44
+msgid "Log in to SignalWire Dashboard"
+msgstr "Beim SignalWire-Dashboard anmelden"
+
+#: templates/calls/_caller_id_help.html:48
+msgid "and sign in to your Space."
+msgstr "und melden Sie sich bei Ihrem Space an."
+
+#: templates/calls/_caller_id_help.html:52
+msgid ""
+"Click Phone Numbers in the left menu. Your numbers are listed under "
+"Purchased Numbers."
+msgstr ""
+"Klicken Sie im linken Menü auf Phone Numbers. Ihre Nummern sind unter "
+"Purchased Numbers aufgeführt."
+
+#: templates/calls/_caller_id_help.html:56
+msgid ""
+"Copy the number in E.164 format, without spaces, brackets or dashes (e.g. "
+"+12029004429)."
+msgstr ""
+"Kopieren Sie die Nummer im E.164-Format, ohne Leerzeichen, Klammern oder "
+"Bindestriche (z. B. +12029004429)."
+
+#: templates/calls/_caller_id_help.html:60
+#: templates/calls/_caller_id_help.html:81
+msgid "Enter the number as your Caller ID and click Save."
+msgstr "Geben Sie die Nummer als Anrufer-ID ein und klicken Sie auf Speichern."
+
+#: templates/calls/_caller_id_help.html:66
+msgid "Log in to Telnyx Portal"
+msgstr "Beim Telnyx-Portal anmelden"
+
+#: templates/calls/_caller_id_help.html:72
+msgid "Go to Numbers"
+msgstr "Zu Nummern wechseln"
+
+#: templates/calls/_caller_id_help.html:73
+msgid ""
+"In the left menu open Numbers → Phone Numbers. Only numbers you bought from "
+"Telnyx are listed there."
+msgstr ""
+"Öffnen Sie im linken Menü Numbers → Phone Numbers. Dort sind nur Nummern "
+"aufgeführt, die Sie bei Telnyx gekauft haben."
+
+#: templates/calls/_caller_id_help.html:77
+msgid ""
+"Copy the number in E.164 format, without spaces, brackets or dashes (e.g. "
+"+12125551234)."
+msgstr ""
+"Kopieren Sie die Nummer im E.164-Format, ohne Leerzeichen, Klammern oder "
+"Bindestriche (z. B. +12125551234)."
+
+#: templates/calls/_caller_id_help.html:86
+msgid ""
+"Leave this blank to use the Default Caller ID set by your administrator. "
+"Only enter a number if it is a Sinch number on the same account, in E.164 "
+"format (e.g. +12125551234)."
+msgstr ""
+"Lassen Sie dieses Feld leer, um die von Ihrem Administrator festgelegte "
+"Standard-Anrufer-ID zu verwenden. Geben Sie nur dann eine Nummer ein, wenn "
+"es sich um eine Sinch-Nummer desselben Kontos handelt, im E.164-Format (z. "
+"B. +12125551234)."
+
+#: templates/calls/_caller_id_help.html:91
+msgid "Enter your own phone number"
+msgstr "Geben Sie Ihre eigene Telefonnummer ein"
+
+#: templates/calls/_caller_id_help.html:92
+msgid ""
+"Exotel rings your phone first, then connects the customer. Enter your mobile "
+"number with the country code (e.g. +919876543210)."
+msgstr ""
+"Exotel ruft zuerst Ihr Telefon an und verbindet dann den Kunden. Geben Sie "
+"Ihre Mobilnummer mit Landesvorwahl ein (z. B. +919876543210)."
+
+#: templates/calls/_caller_id_help.html:95
+msgid "Do not enter the ExoPhone"
+msgstr "Geben Sie nicht das ExoPhone ein"
+
+#: templates/calls/_caller_id_help.html:96
+msgid ""
+"The ExoPhone is set by your administrator and is shown to the customer as "
+"the caller ID."
+msgstr ""
+"Das ExoPhone wird von Ihrem Administrator festgelegt und dem Kunden als "
+"Anrufer-ID angezeigt."
+
+#: templates/calls/_caller_id_help.html:99
+msgid "Save"
+msgstr "Speichern"
+
+#: templates/calls/_caller_id_help.html:100
+msgid ""
+"Click Save. If your account is a trial account, make sure this number is "
+"added or verified in the Exotel dashboard."
+msgstr ""
+"Klicken Sie auf Speichern. Wenn es sich bei Ihrem Konto um ein Testkonto "
+"handelt, stellen Sie sicher, dass diese Nummer im Exotel-Dashboard "
+"hinzugefügt oder verifiziert ist."
+
+#: templates/calls/_caller_id_help.html:105
+msgid ""
+"Mock provider is for testing only. Enter any phone number in E.164 format (e."
+"g. +919XXXXXXXXX) as your Caller ID."
+msgstr ""
+"Der Mock-Anbieter dient nur zu Testzwecken. Geben Sie als Anrufer-ID eine "
+"beliebige Telefonnummer im E.164-Format ein (z. B. +919XXXXXXXXX)."
+
+#: templates/calls/_caller_id_help.html:109
 msgid ""
 "Enter the outbound phone number assigned to your account by your provider in "
 "E.164 format (e.g. +12125551234)."
 msgstr ""
+"Geben Sie die Ihrem Konto von Ihrem Anbieter zugewiesene ausgehende "
+"Telefonnummer im E.164-Format ein (z. B. +12125551234)."
 
+#: templates/calls/_provider_config_help.html:14
 msgid "How to configure Twilio"
-msgstr ""
+msgstr "So konfigurieren Sie Twilio"
 
-msgid "Found on the Console home page under Account Info. Starts with AC."
-msgstr ""
+#: templates/calls/_provider_config_help.html:18
+#: templates/calls/_provider_config_help.html:142
+#: templates/calls/_provider_config_help.html:270
+#: templates/calls/_provider_config_help.html:394
+#: templates/calls/_provider_config_help.html:500
+msgid "Before you start"
+msgstr "Bevor Sie beginnen"
 
-msgid "Found on the same page. Click the eye icon to reveal it."
+#: templates/calls/_provider_config_help.html:21
+msgid "You need a Twilio account. Sign twilio.com/try-twilio up free at"
 msgstr ""
+"Sie benötigen ein Twilio-Konto. Registrieren Sie sich kostenlos unter twilio."
+"com/try-twilio"
 
+#: templates/calls/_provider_config_help.html:24
+#: templates/calls/_provider_config_help.html:148
+msgid "(a trial account is enough for testing)."
+msgstr "(ein Testkonto genügt zum Testen)."
+
+#: templates/calls/_provider_config_help.html:30
+msgid "Part 1 — Collect your details from Twilio"
+msgstr "Teil 1 — Ihre Angaben bei Twilio sammeln"
+
+#: templates/calls/_provider_config_help.html:34
+msgid "Sign in to the Twilio Console"
+msgstr "Bei der Twilio-Konsole anmelden"
+
+#: templates/calls/_provider_config_help.html:35
+msgid "Sign in, then open the classic Console layout, which this guide uses:"
+msgstr ""
+"Melden Sie sich an und öffnen Sie dann das klassische Console-Layout, das "
+"diese Anleitung verwendet:"
+
+#: templates/calls/_provider_config_help.html:41
 msgid ""
-"Go to Phone Numbers → Active Numbers and copy your outbound number in E.164 "
-"format (e.g. +12125551234)."
+"You land on the Account Dashboard, with Develop and Monitor tabs in the "
+"sidebar. If Twilio shows a different layout, look for the same items under "
+"the Communications menu."
 msgstr ""
+"Sie gelangen zum Account Dashboard mit den Reitern Develop und Monitor in "
+"der Seitenleiste. Wenn Twilio ein anderes Layout anzeigt, suchen Sie "
+"dieselben Einträge im Menü Communications."
 
+#: templates/calls/_provider_config_help.html:44
+#: templates/calls/_provider_config_help.html:527
+msgid "Copy the Account SID"
+msgstr "Account-SID kopieren"
+
+#: templates/calls/_provider_config_help.html:45
 msgid ""
-"Optional. Used to validate signed webhook requests. Set one in your Twilio "
-"webhook config and paste the same value here."
+"On the dashboard, scroll to the Account Info box. Copy the Account SID (a 34-"
+"character value starting with AC)."
 msgstr ""
+"Scrollen Sie im Dashboard zum Feld Account Info. Kopieren Sie die Account-"
+"SID (ein 34-stelliger Wert, der mit AC beginnt)."
 
+#: templates/calls/_provider_config_help.html:48
+msgid "Copy the Auth Token"
+msgstr "Auth-Token kopieren"
+
+#: templates/calls/_provider_config_help.html:49
+msgid ""
+"In the same Account Info box, click Show next to Auth Token and copy it. "
+"Treat it like a password."
+msgstr ""
+"Klicken Sie im selben Feld Account Info neben Auth Token auf Show und "
+"kopieren Sie es. Behandeln Sie es wie ein Passwort."
+
+#: templates/calls/_provider_config_help.html:52
+msgid "Get a Twilio phone number"
+msgstr "Twilio-Telefonnummer besorgen"
+
+#: templates/calls/_provider_config_help.html:53
+msgid ""
+"On the Account Dashboard, under Connect to 3rd-party applications, the item "
+"Twilio phone number must be ticked. If it is not, click Get a trial phone "
+"number and accept the number Twilio suggests (a paid account can buy one "
+"under Phone Numbers → Manage → Buy a number)."
+msgstr ""
+"Im Account Dashboard muss unter Connect to 3rd-party applications der "
+"Eintrag Twilio phone number abgehakt sein. Ist das nicht der Fall, klicken "
+"Sie auf Get a trial phone number und akzeptieren Sie die von Twilio "
+"vorgeschlagene Nummer (bei einem kostenpflichtigen Konto können Sie unter "
+"Phone Numbers → Manage → Buy a number eine Nummer kaufen)."
+
+#: templates/calls/_provider_config_help.html:56
+#: templates/calls/_provider_config_help.html:181
+msgid "Copy that number"
+msgstr "Diese Nummer kopieren"
+
+#: templates/calls/_provider_config_help.html:57
+msgid ""
+"Go to Phone Numbers → Manage → Active numbers and copy the number in E.164 "
+"format: a plus sign, the country code, then the digits with no spaces or "
+"dashes (e.g. +12125551234). This is your Default Caller ID."
+msgstr ""
+"Gehen Sie zu Phone Numbers → Manage → Active numbers und kopieren Sie die "
+"Nummer im E.164-Format: ein Pluszeichen, die Landesvorwahl, dann die Ziffern "
+"ohne Leerzeichen oder Bindestriche (z. B. +12125551234). Dies ist Ihre "
+"Standard-Anrufer-ID."
+
+#: templates/calls/_provider_config_help.html:60
+msgid "Allow calls to your country"
+msgstr "Anrufe in Ihr Land zulassen"
+
+#: templates/calls/_provider_config_help.html:61
+msgid ""
+"Go to Voice → Settings → Geo permissions and enable the country you will be "
+"calling (for example India or United Kingdom). Calls to a disabled country "
+"fail with error 21215."
+msgstr ""
+"Gehen Sie zu Voice → Settings → Geo permissions und aktivieren Sie das Land, "
+"das Sie anrufen werden (zum Beispiel Indien oder das Vereinigte Königreich). "
+"Anrufe in ein deaktiviertes Land schlagen mit dem Fehler 21215 fehl."
+
+#: templates/calls/_provider_config_help.html:67
+#: templates/calls/_provider_config_help.html:188
+msgid "Part 2 — Trial accounts only: verify the phone you will call"
+msgstr "Teil 2 — Nur Testkonten: das anzurufende Telefon verifizieren"
+
+#: templates/calls/_provider_config_help.html:70
+msgid ""
+"A Twilio trial account can only call numbers you have verified. Skip this "
+"part if you have upgraded to a paid account."
+msgstr ""
+"Ein Twilio-Testkonto kann nur Nummern anrufen, die Sie verifiziert haben. "
+"Überspringen Sie diesen Teil, wenn Sie auf ein kostenpflichtiges Konto "
+"umgestellt haben."
+
+#: templates/calls/_provider_config_help.html:74
+msgid ""
+"In the Twilio Console open Phone Numbers → Manage → Verified Caller IDs. The "
+"phone number you signed up with is normally already verified."
+msgstr ""
+"Öffnen Sie in der Twilio-Konsole Phone Numbers → Manage → Verified Caller "
+"IDs. Die Telefonnummer, mit der Sie sich registriert haben, ist "
+"normalerweise bereits verifiziert."
+
+#: templates/calls/_provider_config_help.html:77
+msgid ""
+"Click Add a new Caller ID, choose your country, enter the mobile number you "
+"want to test with, and choose Call or SMS."
+msgstr ""
+"Klicken Sie auf Add a new Caller ID, wählen Sie Ihr Land, geben Sie die "
+"Mobilnummer ein, mit der Sie testen möchten, und wählen Sie Call oder SMS."
+
+#: templates/calls/_provider_config_help.html:80
+msgid ""
+"Enter the verification code Twilio sends or reads out. The number now shows "
+"in the Verified Caller IDs list."
+msgstr ""
+"Geben Sie den Bestätigungscode ein, den Twilio sendet oder vorliest. Die "
+"Nummer erscheint nun in der Liste Verified Caller IDs."
+
+#: templates/calls/_provider_config_help.html:83
+msgid ""
+"Use this verified number as the phone number on the Lead or Contact you test "
+"with. Calling any other number fails with error 21608."
+msgstr ""
+"Verwenden Sie diese verifizierte Nummer als Telefonnummer beim Interessenten "
+"oder Kontakt, mit dem Sie testen. Der Anruf bei jeder anderen Nummer schlägt "
+"mit dem Fehler 21608 fehl."
+
+#: templates/calls/_provider_config_help.html:89
+#: templates/calls/_provider_config_help.html:213
+#: templates/calls/_provider_config_help.html:341
+#: templates/calls/_provider_config_help.html:451
+#: templates/calls/_provider_config_help.html:554
+msgid "Part 3 — Enter the details in this form"
+msgstr "Teil 3 — Die Angaben in diesem Formular eingeben"
+
+#: templates/calls/_provider_config_help.html:91
+#: templates/calls/_provider_config_help.html:215
+#: templates/calls/_provider_config_help.html:343
+#: templates/calls/_provider_config_help.html:453
+#: templates/calls/_provider_config_help.html:556
+msgid "Click Add above and fill in the form:"
+msgstr "Klicken Sie oben auf Hinzufügen und füllen Sie das Formular aus:"
+
+#: templates/calls/_provider_config_help.html:95
+msgid "Any label, for example Twilio Main."
+msgstr "Eine beliebige Bezeichnung, zum Beispiel Twilio Main."
+
+#: templates/calls/_provider_config_help.html:98
+msgid "Select Twilio."
+msgstr "Wählen Sie Twilio aus."
+
+#: templates/calls/_provider_config_help.html:102
+#: templates/calls/_provider_config_help.html:226
+#: templates/calls/_provider_config_help.html:354
+#: templates/calls/_provider_config_help.html:464
+#: templates/calls/_provider_config_help.html:567
+msgid ""
+"Set to Active. The default is Inactive, and an Inactive provider is not "
+"offered when users click Call Now."
+msgstr ""
+"Auf „Aktiv“ setzen. Der Standard ist „Inaktiv“, und ein inaktiver Anbieter "
+"wird nicht angeboten, wenn Benutzer auf „Jetzt anrufen“ klicken."
+
+#: templates/calls/_provider_config_help.html:106
+msgid ""
+"Paste the Twilio phone number from Part 1. It must be a number you own in "
+"Twilio — a personal mobile number is rejected (error 21210 or 21212)."
+msgstr ""
+"Fügen Sie die Twilio-Telefonnummer aus Teil 1 ein. Es muss eine Nummer sein, "
+"die Ihnen bei Twilio gehört — eine persönliche Mobilnummer wird abgelehnt "
+"(Fehler 21210 oder 21212)."
+
+#: templates/calls/_provider_config_help.html:110
+msgid "Paste the value starting with AC."
+msgstr "Fügen Sie den mit AC beginnenden Wert ein."
+
+#: templates/calls/_provider_config_help.html:114
+msgid "Paste the Auth Token."
+msgstr "Fügen Sie das Auth-Token ein."
+
+#: templates/calls/_provider_config_help.html:117
+msgid "Webhook verification"
+msgstr "Webhook-Verifizierung"
+
+#: templates/calls/_provider_config_help.html:118
+msgid ""
+"Nothing extra to enter. Twilio signs its status callbacks with your Auth "
+"Token, and the CRM rejects any callback that is not signed with it. Trial "
+"accounts have an Auth Token too."
+msgstr ""
+"Hier ist nichts weiter einzugeben. Twilio signiert seine Status-Callbacks "
+"mit Ihrem Auth-Token, und das CRM lehnt jeden Callback ab, der nicht damit "
+"signiert ist. Auch Testkonten haben ein Auth-Token."
+
+#: templates/calls/_provider_config_help.html:122
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. If you see HTTP 401, the Account SID or "
+"Auth Token is wrong or has extra spaces."
+msgstr ""
+"Klicken Sie auf Speichern und verwenden Sie dann die Aktion Verbindung "
+"testen in der Anbieterzeile. Sie sollten „Verbindung erfolgreich“ sehen. Bei "
+"HTTP 401 ist die Account-SID oder das Auth-Token falsch oder enthält "
+"zusätzliche Leerzeichen."
+
+#: templates/calls/_provider_config_help.html:138
 msgid "How to configure SignalWire (Beta)"
-msgstr ""
+msgstr "So konfigurieren Sie SignalWire (Beta)"
 
-msgid "Log in to SignalWire"
+#: templates/calls/_provider_config_help.html:145
+msgid "You need a SignalWire account. Sign up free at"
 msgstr ""
+"Sie benötigen ein SignalWire-Konto. Registrieren Sie sich kostenlos unter"
 
-msgid "and open your Space."
-msgstr ""
+#: templates/calls/_provider_config_help.html:154
+msgid "Part 1 — Collect your details from SignalWire"
+msgstr "Teil 1 — Ihre Angaben bei SignalWire sammeln"
 
+#: templates/calls/_provider_config_help.html:158
+msgid "Sign in to SignalWire"
+msgstr "Bei SignalWire anmelden"
+
+#: templates/calls/_provider_config_help.html:159
+#: templates/calls/_provider_config_help.html:414
+msgid "Go to"
+msgstr "Gehen Sie zu"
+
+#: templates/calls/_provider_config_help.html:162
 msgid ""
-"Go to Settings → General. Copy the Project ID (this is your Account SID)."
+"click Log in, and open your Space. You land on the Dashboard at https://your-"
+"space.signalwire.com/dashboard."
 msgstr ""
+"klicken Sie auf Log in und öffnen Sie Ihren Space. Sie gelangen zum "
+"Dashboard unter https://your-space.signalwire.com/dashboard."
 
-msgid "Same Settings page — copy the Auth Token."
-msgstr ""
+#: templates/calls/_provider_config_help.html:165
+msgid "Copy the Project ID"
+msgstr "Projekt-ID kopieren"
 
+#: templates/calls/_provider_config_help.html:166
 msgid ""
-"Your Space URL, e.g. https://yourspace.signalwire.com. Found in the browser "
-"address bar when inside your Space."
+"On the Dashboard, find the line Project ID near the top and copy it (a long "
+"value like 797923a2-413f-416c-830f-bbf5b5c215d3). This is the Account SID in "
+"the CRM form."
 msgstr ""
+"Suchen Sie im Dashboard oben die Zeile Project ID und kopieren Sie sie (ein "
+"langer Wert wie 797923a2-413f-416c-830f-bbf5b5c215d3). Dies ist die Account-"
+"SID im CRM-Formular."
 
-msgid "Go to Phone Numbers and copy your outbound number in E.164 format."
-msgstr ""
+#: templates/calls/_provider_config_help.html:169
+msgid "Copy the Space URL"
+msgstr "Space-URL kopieren"
 
+#: templates/calls/_provider_config_help.html:170
 msgid ""
-"Optional. Set in your SignalWire webhook configuration and paste the same "
-"value here."
+"On the same Dashboard, find the line URL (for example your-space.signalwire."
+"com) and copy it. This is the API Base URL in the CRM form."
 msgstr ""
+"Suchen Sie im selben Dashboard die Zeile URL (zum Beispiel your-space."
+"signalwire.com) und kopieren Sie sie. Dies ist die API-Basis-URL im CRM-"
+"Formular."
 
+#: templates/calls/_provider_config_help.html:173
+msgid "Create an API token"
+msgstr "API-Token erstellen"
+
+#: templates/calls/_provider_config_help.html:174
+msgid ""
+"In the left sidebar click API Credentials. Under Tokens click New, give it a "
+"name such as CRM, tick the permission for the Compatibility API (or Voice) "
+"if asked, and save. Copy the token straight away — it is shown only once. "
+"This is the Auth Token in the CRM form. Your login password and the Project "
+"ID are not tokens."
+msgstr ""
+"Klicken Sie in der linken Seitenleiste auf API Credentials. Klicken Sie "
+"unter Tokens auf New, geben Sie einen Namen wie CRM ein, setzen Sie bei "
+"Bedarf den Haken für die Berechtigung Compatibility API (oder Voice) und "
+"speichern Sie. Kopieren Sie das Token sofort — es wird nur einmal angezeigt. "
+"Dies ist das Auth-Token im CRM-Formular. Ihr Anmeldepasswort und die Projekt-"
+"ID sind keine Tokens."
+
+#: templates/calls/_provider_config_help.html:177
+msgid "Find your phone number"
+msgstr "Ihre Telefonnummer finden"
+
+#: templates/calls/_provider_config_help.html:178
+msgid ""
+"In the left sidebar click Phone Numbers. Your numbers are listed under "
+"Purchased Numbers; a trial account normally includes one. If the list is "
+"empty, click Buy and choose a number with Voice enabled."
+msgstr ""
+"Klicken Sie in der linken Seitenleiste auf Phone Numbers. Ihre Nummern sind "
+"unter Purchased Numbers aufgeführt; ein Testkonto enthält normalerweise "
+"eine. Ist die Liste leer, klicken Sie auf Buy und wählen Sie eine Nummer mit "
+"aktiviertem Voice."
+
+#: templates/calls/_provider_config_help.html:182
+msgid ""
+"Copy it in E.164 format: a plus sign, the country code, then the digits with "
+"no spaces, brackets or dashes. For example +1 (202) 900-4429 becomes "
+"+12029004429. This is your Default Caller ID."
+msgstr ""
+"Kopieren Sie sie im E.164-Format: ein Pluszeichen, die Landesvorwahl, dann "
+"die Ziffern ohne Leerzeichen, Klammern oder Bindestriche. Aus +1 (202) "
+"900-4429 wird beispielsweise +12029004429. Dies ist Ihre Standard-Anrufer-ID."
+
+#: templates/calls/_provider_config_help.html:191
+msgid ""
+"A SignalWire trial account can only call numbers you have verified. Skip "
+"this part if you have exited trial mode."
+msgstr ""
+"Ein SignalWire-Testkonto kann nur Nummern anrufen, die Sie verifiziert "
+"haben. Überspringen Sie diesen Teil, wenn Sie den Testmodus verlassen haben."
+
+#: templates/calls/_provider_config_help.html:195
+msgid "In the left sidebar open Phone Numbers → Verified and add a new number."
+msgstr ""
+"Öffnen Sie in der linken Seitenleiste Phone Numbers → Verified und fügen Sie "
+"eine neue Nummer hinzu."
+
+#: templates/calls/_provider_config_help.html:198
+msgid ""
+"Enter the mobile number you want to test with, including the country code (e."
+"g. +14155550123), then click Call Me."
+msgstr ""
+"Geben Sie die Mobilnummer ein, mit der Sie testen möchten, einschließlich "
+"der Landesvorwahl (z. B. +14155550123), und klicken Sie dann auf Call Me."
+
+#: templates/calls/_provider_config_help.html:201
+msgid ""
+"Answer the call and enter the verification code it reads out. The number now "
+"shows in the Verified list."
+msgstr ""
+"Nehmen Sie den Anruf an und geben Sie den vorgelesenen Bestätigungscode ein. "
+"Die Nummer erscheint nun in der Liste Verified."
+
+#: templates/calls/_provider_config_help.html:204
+msgid ""
+"If you see Number must be from an allowed region, trial accounts only accept "
+"numbers from certain countries. Use a number from an allowed country, or "
+"click Exit Trial Mode (add a credit card and top up your balance) to remove "
+"the restriction."
+msgstr ""
+"Wenn Number must be from an allowed region angezeigt wird, akzeptieren "
+"Testkonten nur Nummern aus bestimmten Ländern. Verwenden Sie eine Nummer aus "
+"einem zugelassenen Land oder klicken Sie auf Exit Trial Mode (Kreditkarte "
+"hinterlegen und Guthaben aufladen), um die Einschränkung aufzuheben."
+
+#: templates/calls/_provider_config_help.html:207
+#: templates/calls/_provider_config_help.html:335
+msgid ""
+"Use this verified number as the phone number on the Lead or Contact you test "
+"with."
+msgstr ""
+"Verwenden Sie diese verifizierte Nummer als Telefonnummer beim Interessenten "
+"oder Kontakt, mit dem Sie testen."
+
+#: templates/calls/_provider_config_help.html:219
+msgid "Any label, for example SignalWire Main."
+msgstr "Eine beliebige Bezeichnung, zum Beispiel SignalWire Main."
+
+#: templates/calls/_provider_config_help.html:222
+msgid "Select SignalWire (Beta)."
+msgstr "Wählen Sie SignalWire (Beta) aus."
+
+#: templates/calls/_provider_config_help.html:230
+msgid ""
+"Paste the SignalWire phone number from Part 1 (for example +12029004429)."
+msgstr ""
+"Fügen Sie die SignalWire-Telefonnummer aus Teil 1 ein (zum Beispiel "
+"+12029004429)."
+
+#: templates/calls/_provider_config_help.html:234
+msgid "Paste the Project ID."
+msgstr "Fügen Sie die Projekt-ID ein."
+
+#: templates/calls/_provider_config_help.html:238
+msgid "Paste the API token you created."
+msgstr "Fügen Sie das von Ihnen erstellte API-Token ein."
+
+#: templates/calls/_provider_config_help.html:242
+msgid ""
+"Paste the Space URL, for example your-space.signalwire.com. Adding https:// "
+"in front is optional."
+msgstr ""
+"Fügen Sie die Space-URL ein, zum Beispiel your-space.signalwire.com. Ein "
+"vorangestelltes https:// ist optional."
+
+#: templates/calls/_provider_config_help.html:246
+msgid ""
+"Required. Paste the Signing Key from your SignalWire project's API page. "
+"Status callbacks that are not signed with it are rejected."
+msgstr ""
+"Erforderlich. Fügen Sie den Signing Key von der API-Seite Ihres SignalWire-"
+"Projekts ein. Status-Callbacks, die nicht damit signiert sind, werden "
+"abgelehnt."
+
+#: templates/calls/_provider_config_help.html:250
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the Project ID or API token "
+"is wrong or has extra spaces; a connection error or HTTP 404 usually means "
+"the Space URL is wrong."
+msgstr ""
+"Klicken Sie auf Speichern und verwenden Sie dann die Aktion Verbindung "
+"testen in der Anbieterzeile. Sie sollten „Verbindung erfolgreich“ sehen. "
+"HTTP 401 bedeutet, dass die Projekt-ID oder das API-Token falsch ist oder "
+"zusätzliche Leerzeichen enthält; ein Verbindungsfehler oder HTTP 404 "
+"bedeutet meist, dass die Space-URL falsch ist."
+
+#: templates/calls/_provider_config_help.html:266
 msgid "How to configure Telnyx (Beta)"
-msgstr ""
+msgstr "So konfigurieren Sie Telnyx (Beta)"
 
-msgid "Go to Auth → API Keys → Create API Key. Copy the generated key."
-msgstr ""
+#: templates/calls/_provider_config_help.html:273
+msgid "You need a Telnyx account. Sign up free at"
+msgstr "Sie benötigen ein Telnyx-Konto. Registrieren Sie sich kostenlos unter"
 
-msgid "Connection ID"
-msgstr ""
+#: templates/calls/_provider_config_help.html:276
+msgid "and sign in to the portal at"
+msgstr "und melden Sie sich im Portal an unter"
 
+#: templates/calls/_provider_config_help.html:281
 msgid ""
-"Go to Voice → Connections → create or select a TeXML App. Copy the "
-"Connection ID from the app details."
+"New accounts start at the Pretrial level (shown next to the Upgrade link at "
+"the top of the portal). Some features, such as Verified Numbers, are blocked "
+"at that level — see Part 2."
 msgstr ""
+"Neue Konten starten auf der Stufe Pretrial (neben dem Link Upgrade oben im "
+"Portal angezeigt). Einige Funktionen, wie Verified Numbers, sind auf dieser "
+"Stufe gesperrt — siehe Teil 2."
 
-msgid "Go to Numbers → My Numbers and copy your number in E.164 format."
-msgstr ""
+#: templates/calls/_provider_config_help.html:287
+msgid "Part 1 — Collect your details from Telnyx"
+msgstr "Teil 1 — Ihre Angaben bei Telnyx sammeln"
 
+#: templates/calls/_provider_config_help.html:291
+msgid "Create an API key"
+msgstr "API-Schlüssel erstellen"
+
+#: templates/calls/_provider_config_help.html:292
 msgid ""
-"Optional. Set in your Telnyx webhook URL settings and enter the same secret "
-"here."
+"Click the profile icon at the top right and choose API keys. Click Create "
+"API Key and copy the key straight away — it is shown only once. It starts "
+"with KEY. This is the Auth Token / API Secret in the CRM form."
 msgstr ""
+"Klicken Sie oben rechts auf das Profilsymbol und wählen Sie API keys. "
+"Klicken Sie auf Create API Key und kopieren Sie den Schlüssel sofort — er "
+"wird nur einmal angezeigt. Er beginnt mit KEY. Dies ist das Auth-Token / API-"
+"Secret im CRM-Formular."
 
+#: templates/calls/_provider_config_help.html:295
+msgid "Create a Voice API application"
+msgstr "Voice-API-Anwendung erstellen"
+
+#: templates/calls/_provider_config_help.html:296
+msgid ""
+"In the left sidebar open Programmable Voice → Applications and click Add new "
+"application (choose the Voice API / Call Control type, not TeXML). Give it a "
+"name such as CRM Calls. If the form asks for a webhook URL, enter any valid "
+"https:// address; the CRM supplies its own webhook for every call."
+msgstr ""
+"Öffnen Sie in der linken Seitenleiste Programmable Voice → Applications und "
+"klicken Sie auf Add new application (wählen Sie den Typ Voice API / Call "
+"Control, nicht TeXML). Geben Sie einen Namen wie CRM Calls ein. Wenn das "
+"Formular nach einer Webhook-URL fragt, geben Sie eine beliebige gültige "
+"https://-Adresse ein; das CRM stellt für jeden Anruf einen eigenen Webhook "
+"bereit."
+
+#: templates/calls/_provider_config_help.html:299
+msgid "Set up outbound calling on the application"
+msgstr "Ausgehende Anrufe in der Anwendung einrichten"
+
+#: templates/calls/_provider_config_help.html:300
+msgid ""
+"In the application's settings find the Outbound tab (or Outbound Voice "
+"Profile) and select an Outbound Voice Profile. If none exists, create one "
+"under Outbound Voice in the sidebar and allow the countries you will call. "
+"Save the application."
+msgstr ""
+"Suchen Sie in den Einstellungen der Anwendung den Reiter Outbound (oder "
+"Outbound Voice Profile) und wählen Sie ein Outbound Voice Profile aus. Falls "
+"keines vorhanden ist, erstellen Sie eines unter Outbound Voice in der "
+"Seitenleiste und lassen Sie die Länder zu, die Sie anrufen werden. Speichern "
+"Sie die Anwendung."
+
+#: templates/calls/_provider_config_help.html:303
+msgid "Copy the Connection ID"
+msgstr "Verbindungs-ID kopieren"
+
+#: templates/calls/_provider_config_help.html:304
+msgid ""
+"Open the application again and copy its ID (a long value like "
+"1234567890123456789). This is the Connection ID in the CRM form."
+msgstr ""
+"Öffnen Sie die Anwendung erneut und kopieren Sie ihre ID (ein langer Wert "
+"wie 1234567890123456789). Dies ist die Verbindungs-ID im CRM-Formular."
+
+#: templates/calls/_provider_config_help.html:307
+msgid "Buy a phone number"
+msgstr "Telefonnummer kaufen"
+
+#: templates/calls/_provider_config_help.html:308
+msgid ""
+"In the sidebar open Numbers → Phone Numbers and click Buy number. Pick a "
+"number with Voice enabled and complete the order. Phone Numbers only lists "
+"numbers you buy from Telnyx — your personal mobile number will not appear "
+"there."
+msgstr ""
+"Öffnen Sie in der Seitenleiste Numbers → Phone Numbers und klicken Sie auf "
+"Buy number. Wählen Sie eine Nummer mit aktiviertem Voice und schließen Sie "
+"die Bestellung ab. Unter Phone Numbers werden nur Nummern aufgeführt, die "
+"Sie bei Telnyx kaufen — Ihre persönliche Mobilnummer erscheint dort nicht."
+
+#: templates/calls/_provider_config_help.html:311
+msgid "Link the number to your application"
+msgstr "Nummer mit Ihrer Anwendung verknüpfen"
+
+#: templates/calls/_provider_config_help.html:312
+msgid ""
+"In Numbers → Phone Numbers, open the number and set its Voice connection to "
+"the application you created."
+msgstr ""
+"Öffnen Sie unter Numbers → Phone Numbers die Nummer und setzen Sie ihre "
+"Voice connection auf die von Ihnen erstellte Anwendung."
+
+#: templates/calls/_provider_config_help.html:315
+#: templates/calls/_provider_config_help.html:436
+msgid "Copy the number"
+msgstr "Nummer kopieren"
+
+#: templates/calls/_provider_config_help.html:316
+#: templates/calls/_provider_config_help.html:437
+msgid ""
+"Copy it in E.164 format: a plus sign, the country code, then the digits with "
+"no spaces, brackets or dashes (e.g. +12125551234). This is your Default "
+"Caller ID."
+msgstr ""
+"Kopieren Sie sie im E.164-Format: ein Pluszeichen, die Landesvorwahl, dann "
+"die Ziffern ohne Leerzeichen, Klammern oder Bindestriche (z. B. "
+"+12125551234). Dies ist Ihre Standard-Anrufer-ID."
+
+#: templates/calls/_provider_config_help.html:322
+msgid "Part 2 — Pretrial accounts: upgrade before you test"
+msgstr "Teil 2 — Pretrial-Konten: vor dem Testen upgraden"
+
+#: templates/calls/_provider_config_help.html:325
+msgid ""
+"Open Numbers → Verified Numbers. If it shows “This feature is not permitted "
+"at this account level”, your account is still at the Pretrial level. Click "
+"Upgrade at the top of the portal and complete the steps Telnyx asks for "
+"(such as account verification or adding a payment method). After the upgrade:"
+msgstr ""
+"Öffnen Sie Numbers → Verified Numbers. Wenn „This feature is not permitted "
+"at this account level“ angezeigt wird, befindet sich Ihr Konto noch auf der "
+"Stufe Pretrial. Klicken Sie oben im Portal auf Upgrade und führen Sie die "
+"von Telnyx verlangten Schritte aus (etwa Kontoverifizierung oder Hinterlegen "
+"einer Zahlungsmethode). Nach dem Upgrade:"
+
+#: templates/calls/_provider_config_help.html:329
+msgid ""
+"Open Numbers → Verified Numbers → Verify Number and add the mobile number "
+"you want to test with, including the country code."
+msgstr ""
+"Öffnen Sie Numbers → Verified Numbers → Verify Number und fügen Sie die "
+"Mobilnummer hinzu, mit der Sie testen möchten, einschließlich der "
+"Landesvorwahl."
+
+#: templates/calls/_provider_config_help.html:332
+msgid "Enter the verification code Telnyx sends or reads out."
+msgstr "Geben Sie den Bestätigungscode ein, den Telnyx sendet oder vorliest."
+
+#: templates/calls/_provider_config_help.html:347
+msgid "Any label, for example Telnyx Main."
+msgstr "Eine beliebige Bezeichnung, zum Beispiel Telnyx Main."
+
+#: templates/calls/_provider_config_help.html:350
+msgid "Select Telnyx (Beta)."
+msgstr "Wählen Sie Telnyx (Beta) aus."
+
+#: templates/calls/_provider_config_help.html:358
+msgid "Paste the Telnyx phone number you bought in Part 1."
+msgstr "Fügen Sie die in Teil 1 gekaufte Telnyx-Telefonnummer ein."
+
+#: templates/calls/_provider_config_help.html:362
+msgid "Paste the API key (starts with KEY)."
+msgstr "Fügen Sie den API-Schlüssel ein (beginnt mit KEY)."
+
+#: templates/calls/_provider_config_help.html:366
+msgid "Paste the application ID from Part 1."
+msgstr "Fügen Sie die Anwendungs-ID aus Teil 1 ein."
+
+#: templates/calls/_provider_config_help.html:370
+msgid ""
+"Required. Paste your Telnyx Public Key (profile icon → API keys → Public "
+"Key) — it is not a password you make up. Status callbacks that fail the "
+"signature check are rejected."
+msgstr ""
+"Erforderlich. Fügen Sie Ihren Telnyx Public Key ein (Profilsymbol → API keys "
+"→ Public Key) — es ist kein Passwort, das Sie sich ausdenken. Status-"
+"Callbacks, die die Signaturprüfung nicht bestehen, werden abgelehnt."
+
+#: templates/calls/_provider_config_help.html:374
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the API key is wrong or has "
+"extra spaces; HTTP 403 means your account level does not allow the request."
+msgstr ""
+"Klicken Sie auf Speichern und verwenden Sie dann die Aktion Verbindung "
+"testen in der Anbieterzeile. Sie sollten „Verbindung erfolgreich“ sehen. "
+"HTTP 401 bedeutet, dass der API-Schlüssel falsch ist oder zusätzliche "
+"Leerzeichen enthält; HTTP 403 bedeutet, dass Ihre Kontostufe die Anfrage "
+"nicht zulässt."
+
+#: templates/calls/_provider_config_help.html:390
 msgid "How to configure Sinch (Beta)"
-msgstr ""
+msgstr "So konfigurieren Sie Sinch (Beta)"
 
-msgid "Account SID (Project ID)"
-msgstr ""
+#: templates/calls/_provider_config_help.html:397
+msgid "You need a Sinch account. Sign up at"
+msgstr "Sie benötigen ein Sinch-Konto. Registrieren Sie sich unter"
 
-msgid "Found at the top of the Dashboard under your project name."
-msgstr ""
+#: templates/calls/_provider_config_help.html:400
+msgid "(new accounts get free trial credit)."
+msgstr "(neue Konten erhalten ein kostenloses Testguthaben)."
 
+#: templates/calls/_provider_config_help.html:403
 msgid ""
-"Go to Settings → Access Keys → New Key. Copy the Key Secret (shown only "
-"once)."
+"The CRM uses the Sinch Voice API, so you need a Voice app — not an Access "
+"Key or the Project ID."
 msgstr ""
+"Das CRM verwendet die Sinch Voice API, daher benötigen Sie eine Voice-App — "
+"keinen Access Key und nicht die Projekt-ID."
 
+#: templates/calls/_provider_config_help.html:409
+msgid "Part 1 — Collect your details from Sinch"
+msgstr "Teil 1 — Ihre Angaben bei Sinch sammeln"
+
+#: templates/calls/_provider_config_help.html:413
+msgid "Sign in to the Sinch Dashboard"
+msgstr "Beim Sinch-Dashboard anmelden"
+
+#: templates/calls/_provider_config_help.html:420
+msgid "Create a Voice app"
+msgstr "Voice-App erstellen"
+
+#: templates/calls/_provider_config_help.html:421
 msgid ""
-"Go to Numbers → Your Virtual Numbers and copy your outbound number in E.164 "
-"format."
+"In the left menu open Voice → Apps and click Create new app. Give it a name "
+"such as CRM Calls and save it. If it asks for a callback URL you can leave "
+"it empty."
 msgstr ""
+"Öffnen Sie im linken Menü Voice → Apps und klicken Sie auf Create new app. "
+"Geben Sie einen Namen wie CRM Calls ein und speichern Sie sie. Wenn nach "
+"einer Callback-URL gefragt wird, können Sie das Feld leer lassen."
 
+#: templates/calls/_provider_config_help.html:424
+msgid "Copy the Application Key"
+msgstr "Application Key kopieren"
+
+#: templates/calls/_provider_config_help.html:425
+msgid ""
+"Open the app you just created. The Application Key is shown on its page. "
+"This is the Account SID in the CRM form."
+msgstr ""
+"Öffnen Sie die soeben erstellte App. Der Application Key wird auf ihrer "
+"Seite angezeigt. Dies ist die Account-SID im CRM-Formular."
+
+#: templates/calls/_provider_config_help.html:428
+msgid "Copy the Application Secret"
+msgstr "Application Secret kopieren"
+
+#: templates/calls/_provider_config_help.html:429
+msgid ""
+"On the same page copy the Application Secret (reveal it first if it is "
+"hidden). This is the Auth Token / API Secret in the CRM form. Treat it like "
+"a password."
+msgstr ""
+"Kopieren Sie auf derselben Seite das Application Secret (blenden Sie es "
+"zuerst ein, falls es verborgen ist). Dies ist das Auth-Token / API-Secret im "
+"CRM-Formular. Behandeln Sie es wie ein Passwort."
+
+#: templates/calls/_provider_config_help.html:432
+msgid "Get a phone number"
+msgstr "Telefonnummer besorgen"
+
+#: templates/calls/_provider_config_help.html:433
+msgid ""
+"Open Numbers → Your virtual numbers. If the list is empty, rent a number "
+"with Voice capability. Then assign that number to your Voice app. Calls can "
+"only be placed from a number on your account."
+msgstr ""
+"Öffnen Sie Numbers → Your virtual numbers. Ist die Liste leer, mieten Sie "
+"eine Nummer mit Voice-Funktion. Weisen Sie diese Nummer anschließend Ihrer "
+"Voice-App zu. Anrufe können nur von einer Nummer Ihres Kontos aus getätigt "
+"werden."
+
+#: templates/calls/_provider_config_help.html:443
+msgid "Part 2 — Trial accounts: the number you will call"
+msgstr "Teil 2 — Testkonten: die anzurufende Nummer"
+
+#: templates/calls/_provider_config_help.html:446
+msgid ""
+"On a trial account Sinch usually lets you call only the phone number you "
+"verified when you signed up. Use that number on the Lead or Contact you test "
+"with. Calls to other numbers are rejected until you add funds."
+msgstr ""
+"Bei einem Testkonto erlaubt Sinch in der Regel nur Anrufe an die "
+"Telefonnummer, die Sie bei der Registrierung verifiziert haben. Verwenden "
+"Sie diese Nummer bei dem Interessenten oder Kontakt, mit dem Sie testen. "
+"Anrufe an andere Nummern werden abgelehnt, bis Sie Guthaben hinzufügen."
+
+#: templates/calls/_provider_config_help.html:457
+msgid "Any label, for example Sinch Main."
+msgstr "Eine beliebige Bezeichnung, zum Beispiel Sinch Main."
+
+#: templates/calls/_provider_config_help.html:460
+msgid "Select Sinch (Beta)."
+msgstr "Wählen Sie Sinch (Beta) aus."
+
+#: templates/calls/_provider_config_help.html:468
+msgid "Paste the Sinch phone number from Part 1."
+msgstr "Fügen Sie die Sinch-Telefonnummer aus Teil 1 ein."
+
+#: templates/calls/_provider_config_help.html:472
+msgid "Paste the Application Key."
+msgstr "Fügen Sie den Application Key ein."
+
+#: templates/calls/_provider_config_help.html:476
+msgid "Paste the Application Secret."
+msgstr "Fügen Sie das Application Secret ein."
+
+#: templates/calls/_provider_config_help.html:480
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the Application Key or "
+"Secret is wrong or has extra spaces."
+msgstr ""
+"Klicken Sie auf Speichern und verwenden Sie dann die Aktion Verbindung "
+"testen in der Anbieterzeile. Sie sollten „Verbindung erfolgreich“ sehen. "
+"HTTP 401 bedeutet, dass der Application Key oder das Secret falsch ist oder "
+"zusätzliche Leerzeichen enthält."
+
+#: templates/calls/_provider_config_help.html:496
 msgid "How to configure Exotel (Beta)"
-msgstr ""
+msgstr "So konfigurieren Sie Exotel (Beta)"
 
-msgid "Account SID (SID)"
-msgstr ""
+#: templates/calls/_provider_config_help.html:503
+msgid "You need an Exotel account. Sign up at"
+msgstr "Sie benötigen ein Exotel-Konto. Registrieren Sie sich unter"
 
-msgid "Go to Settings → API → Your SID. This is your Exotel account SID."
-msgstr ""
+#: templates/calls/_provider_config_help.html:505
+msgid "and sign in to the dashboard at"
+msgstr "und melden Sie sich im Dashboard an unter"
 
-msgid "Same API Settings page — copy the API Token."
-msgstr ""
-
+#: templates/calls/_provider_config_help.html:510
 msgid ""
-"Go to Settings → API Keys → Create a new key and copy the generated API Key."
+"Exotel may ask you to complete verification (KYC) before your ExoPhone can "
+"be used for calls."
 msgstr ""
+"Exotel verlangt möglicherweise, dass Sie die Verifizierung (KYC) "
+"abschließen, bevor Ihr ExoPhone für Anrufe verwendet werden kann."
 
-msgid "Go to Numbers → Exophone Numbers and copy your Exophone number."
+#: templates/calls/_provider_config_help.html:513
+msgid ""
+"How calls work: Exotel first rings the agent's own phone, and when the agent "
+"answers it connects the customer. The ExoPhone is shown to both as the "
+"caller ID. So you need an ExoPhone (admin) and each agent needs to enter "
+"their own mobile number (Part 4)."
 msgstr ""
+"So funktionieren Anrufe: Exotel ruft zuerst das eigene Telefon des Agenten "
+"an und verbindet den Kunden, sobald der Agent abnimmt. Das ExoPhone wird "
+"beiden als Anrufer-ID angezeigt. Sie benötigen also ein ExoPhone "
+"(Administrator), und jeder Agent muss seine eigene Mobilnummer eingeben "
+"(Teil 4)."
 
+#: templates/calls/_provider_config_help.html:519
+msgid "Part 1 — Collect your details from Exotel"
+msgstr "Teil 1 — Ihre Angaben bei Exotel sammeln"
+
+#: templates/calls/_provider_config_help.html:523
+msgid "Open the API settings"
+msgstr "API-Einstellungen öffnen"
+
+#: templates/calls/_provider_config_help.html:524
+msgid ""
+"In the dashboard open Settings → API Settings (it may be listed under API in "
+"the menu). This page shows your Account SID, API Key and API Token."
+msgstr ""
+"Öffnen Sie im Dashboard Settings → API Settings (möglicherweise im Menü "
+"unter API aufgeführt). Diese Seite zeigt Ihre Account SID, den API Key und "
+"das API Token."
+
+#: templates/calls/_provider_config_help.html:528
+msgid ""
+"Copy the value labelled Account SID. This is the Account SID in the CRM form."
+msgstr ""
+"Kopieren Sie den mit Account SID beschrifteten Wert. Dies ist die Account-"
+"SID im CRM-Formular."
+
+#: templates/calls/_provider_config_help.html:531
+msgid "Copy the API Key"
+msgstr "API-Schlüssel kopieren"
+
+#: templates/calls/_provider_config_help.html:532
+msgid ""
+"Copy the API Key. If there is none, click the button to create one. This is "
+"the API Key in the CRM form."
+msgstr ""
+"Kopieren Sie den API Key. Falls keiner vorhanden ist, klicken Sie auf die "
+"Schaltfläche, um einen zu erstellen. Dies ist der API-Schlüssel im CRM-"
+"Formular."
+
+#: templates/calls/_provider_config_help.html:535
+msgid "Copy the API Token"
+msgstr "API-Token kopieren"
+
+#: templates/calls/_provider_config_help.html:536
+msgid ""
+"Copy the API Token (reveal it first if it is hidden). This is the Auth "
+"Token / API Secret in the CRM form. Treat it like a password."
+msgstr ""
+"Kopieren Sie das API Token (blenden Sie es zuerst ein, falls es verborgen "
+"ist). Dies ist das Auth-Token / API-Secret im CRM-Formular. Behandeln Sie es "
+"wie ein Passwort."
+
+#: templates/calls/_provider_config_help.html:539
+msgid "Find your ExoPhone"
+msgstr "Ihr ExoPhone finden"
+
+#: templates/calls/_provider_config_help.html:540
+msgid ""
+"In the dashboard open the ExoPhones page (under Numbers or Phone Numbers). "
+"Copy the number assigned to your account. This is your Default Caller ID."
+msgstr ""
+"Öffnen Sie im Dashboard die Seite ExoPhones (unter Numbers oder Phone "
+"Numbers). Kopieren Sie die Nummer, die Ihrem Konto zugewiesen ist. Dies ist "
+"Ihre Standard-Anrufer-ID."
+
+#: templates/calls/_provider_config_help.html:546
+msgid "Part 2 — Trial accounts: the numbers you will call"
+msgstr "Teil 2 — Testkonten: die anzurufenden Nummern"
+
+#: templates/calls/_provider_config_help.html:549
+msgid ""
+"A trial Exotel account can usually call only numbers that you have added or "
+"verified in the dashboard. Add the agent's phone and the test customer's "
+"phone there before you test."
+msgstr ""
+"Ein Exotel-Testkonto kann in der Regel nur Nummern anrufen, die Sie im "
+"Dashboard hinzugefügt oder verifiziert haben. Fügen Sie dort das Telefon des "
+"Agenten und das Telefon des Testkunden hinzu, bevor Sie testen."
+
+#: templates/calls/_provider_config_help.html:560
+msgid "Any label, for example Exotel Main."
+msgstr "Eine beliebige Bezeichnung, zum Beispiel Exotel Main."
+
+#: templates/calls/_provider_config_help.html:563
+msgid "Select Exotel (Beta)."
+msgstr "Wählen Sie Exotel (Beta) aus."
+
+#: templates/calls/_provider_config_help.html:571
+msgid "Paste the ExoPhone number."
+msgstr "Fügen Sie die ExoPhone-Nummer ein."
+
+#: templates/calls/_provider_config_help.html:575
+msgid "Paste the Account SID."
+msgstr "Fügen Sie die Account-SID ein."
+
+#: templates/calls/_provider_config_help.html:579
+msgid "Paste the API Key."
+msgstr "Fügen Sie den API-Schlüssel ein."
+
+#: templates/calls/_provider_config_help.html:583
+msgid "Paste the API Token."
+msgstr "Fügen Sie das API-Token ein."
+
+#: templates/calls/_provider_config_help.html:587
+msgid ""
+"Click Save, then use the Test Connection action on the provider row. You "
+"should see Connection successful. HTTP 401 means the API Key, API Token or "
+"Account SID is wrong or has extra spaces."
+msgstr ""
+"Klicken Sie auf Speichern und verwenden Sie dann die Aktion Verbindung "
+"testen in der Anbieterzeile. Sie sollten „Verbindung erfolgreich“ sehen. "
+"HTTP 401 bedeutet, dass der API-Schlüssel, das API-Token oder die Account-"
+"SID falsch ist oder zusätzliche Leerzeichen enthält."
+
+#: templates/calls/_provider_config_help.html:592
+msgid "Part 4 — Each agent enters their own phone number"
+msgstr "Teil 4 — Jeder Agent gibt seine eigene Telefonnummer ein"
+
+#: templates/calls/_provider_config_help.html:595
+msgid ""
+"Every user who will place calls opens My Settings → Calls, finds this "
+"provider, enters their own mobile number (the phone Exotel should ring "
+"first, with country code, e.g. +919876543210) and clicks Save. Without it, "
+"Exotel has no agent phone to ring."
+msgstr ""
+"Jeder Benutzer, der Anrufe tätigen wird, öffnet Meine Einstellungen → "
+"Anrufe, sucht diesen Anbieter, gibt seine eigene Mobilnummer ein (das "
+"Telefon, das Exotel zuerst anrufen soll, mit Landesvorwahl, z. B. "
+"+919876543210) und klickt auf Speichern. Ohne diese Angabe hat Exotel kein "
+"Agententelefon, das es anrufen kann."
+
+#: templates/calls/_provider_config_help.html:611
 msgid "How to configure Mock (Testing)"
-msgstr ""
+msgstr "So konfigurieren Sie Mock (Test)"
 
+#: templates/calls/_provider_config_help.html:615
 msgid ""
 "Mock provider requires no real credentials. It simulates calls locally for "
 "development and testing."
 msgstr ""
+"Der Mock-Anbieter benötigt keine echten Zugangsdaten. Er simuliert Anrufe "
+"lokal für Entwicklung und Tests."
 
+#: templates/calls/_provider_config_help.html:619
 msgid "Auth Token"
-msgstr ""
+msgstr "Auth-Token"
 
+#: templates/calls/_provider_config_help.html:620
 msgid "Enter any value (e.g. test-token)."
-msgstr ""
+msgstr "Geben Sie einen beliebigen Wert ein (z. B. test-token)."
 
+#: templates/calls/_provider_config_help.html:624
 msgid "Enter any phone number in E.164 format (e.g. +919XXXXXXXXX)."
 msgstr ""
+"Geben Sie eine beliebige Telefonnummer im E.164-Format ein (z. B. "
+"+919XXXXXXXXX)."
 
+#: templates/calls/_provider_form.html:13
 msgid "Caller ID"
-msgstr ""
+msgstr "Anrufer-ID"
 
-msgid "(optional)"
-msgstr ""
-
+#: templates/calls/_provider_form.html:23
 msgid "Your phone number (e.g. +919XXXXXXXXX)"
-msgstr ""
+msgstr "Ihre Telefonnummer (z. B. +919XXXXXXXXX)"
 
-msgid ""
-"Leave blank to use the provider's default number set by your administrator."
-msgstr ""
+#: templates/calls/access_detail_modal.html:9
+msgid "Search"
+msgstr "Suchen"
 
-msgid "Save"
-msgstr ""
-
-msgid "Close"
-msgstr ""
-
-msgid "Call Log Detail"
-msgstr ""
-
-msgid "From"
-msgstr ""
-
-msgid "To"
-msgstr ""
-
-msgid "Duration"
-msgstr ""
-
-msgid "Started"
-msgstr ""
-
-msgid "Ended"
-msgstr ""
-
-msgid "Related"
-msgstr ""
-
-msgid "Recording"
-msgstr ""
-
+#: templates/calls/call_status_modal.html:28
 msgid "via"
-msgstr ""
+msgstr "über"
 
+#: templates/calls/call_status_modal.html:49
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/calls/call_status_modal.html:59
 msgid "Hang Up"
-msgstr ""
+msgstr "Auflegen"
 
+#: templates/calls/call_status_modal.html:69
 msgid "Cancel Call"
-msgstr ""
+msgstr "Anruf abbrechen"
 
+#: templates/calls/calls_user_settings.html:7
 msgid "Call Accounts"
-msgstr ""
+msgstr "Anrufkonten"
 
+#: templates/calls/calls_user_settings.html:8
 msgid "Manage the calling accounts connected to your profile."
-msgstr ""
+msgstr "Verwalten Sie die mit Ihrem Profil verbundenen Anrufkonten."
 
-msgid "Call Integration Disabled"
-msgstr ""
-
+#: templates/calls/calls_user_settings.html:12
 msgid ""
 "Call integration is not currently enabled for your account. Please contact "
 "your administrator."
 msgstr ""
+"Die Anrufintegration ist für Ihr Konto derzeit nicht aktiviert. Bitte wenden "
+"Sie sich an Ihren Administrator."
 
-msgid "No Providers Configured"
-msgstr ""
-
+#: templates/calls/calls_user_settings.html:15
 msgid ""
-"Ask your administrator to add a provider under Settings → Integrations → "
-"Call Integration."
+"No calling provider is available yet. Please contact your administrator."
 msgstr ""
+"Es ist noch kein Anrufanbieter verfügbar. Bitte wenden Sie sich an Ihren "
+"Administrator."
 
-msgid "Configuration saved."
+#: templates/calls/calls_user_settings.html:31
+msgid "Configured"
+msgstr "Konfiguriert"
+
+#: templates/calls/calls_user_settings.html:35
+msgid "Not configured"
+msgstr "Nicht konfiguriert"
+
+#: templates/calls/calls_user_settings.html:54
+msgid "By default, the number set by your administrator is used."
 msgstr ""
+"Standardmäßig wird die von Ihrem Administrator festgelegte Nummer verwendet."
 
-msgid "Edit Configuration"
-msgstr ""
-
+#: templates/calls/click_to_call_modal.html:15
 msgid "Call"
-msgstr ""
+msgstr "Anrufen"
 
+#: templates/calls/click_to_call_modal.html:20
 msgid "Make a Call"
-msgstr ""
+msgstr "Anruf tätigen"
 
+#: templates/calls/click_to_call_modal.html:30
 msgid "Phone Number"
-msgstr ""
+msgstr "Telefonnummer"
 
+#: templates/calls/click_to_call_modal.html:37
 msgid "+1234567890"
-msgstr ""
+msgstr "+1234567890"
 
+#: templates/calls/click_to_call_modal.html:42
 msgid "No phone number found on this record. Please enter one."
 msgstr ""
+"Für diesen Datensatz wurde keine Telefonnummer gefunden. Bitte geben Sie "
+"eine ein."
 
+#: templates/calls/click_to_call_modal.html:77
 msgid "Select Provider"
-msgstr ""
+msgstr "Anbieter auswählen"
 
-msgid "Cancel"
+#: templates/calls/click_to_call_modal.html:87
+msgid "No calling provider is available. Please contact your administrator."
 msgstr ""
+"Es ist kein Anrufanbieter verfügbar. Bitte wenden Sie sich an Ihren "
+"Administrator."
 
+#: templates/calls/click_to_call_modal.html:94
 msgid "Call Now"
-msgstr ""
+msgstr "Jetzt anrufen"
 
-msgid "Connect a calling provider to make and log calls from Horilla."
+#: templates/calls/integration_settings.html:12
+msgid "Connect a calling provider to make and log calls."
 msgstr ""
+"Verbinden Sie einen Anrufanbieter, um Anrufe zu tätigen und zu "
+"protokollieren."
 
+#: templates/calls/integration_settings.html:18
 msgid "Call Settings"
-msgstr ""
+msgstr "Anrufeinstellungen"
 
+#: templates/calls/integration_settings.html:22
 msgid ""
 "Enable call integration to allow users to make and receive calls directly "
 "from any record."
 msgstr ""
+"Aktivieren Sie die Anrufintegration, damit Benutzer direkt aus jedem "
+"Datensatz Anrufe tätigen und empfangen können."
 
+#: templates/calls/integration_settings.html:25
 msgid "Enable Call Integration"
-msgstr ""
+msgstr "Anrufintegration aktivieren"
 
-msgid "Enable Call Integration?"
-msgstr ""
-
-msgid "Disabled — users cannot make calls"
-msgstr ""
-
-msgid "Let users make & receive calls directly from any record."
-msgstr ""
-
-msgid "Enabled — users can make and receive calls"
-msgstr ""
-
+#: templates/calls/integration_settings.html:38
 msgid "Disable Call Integration?"
-msgstr ""
+msgstr "Anrufintegration deaktivieren?"
 
+#: templates/calls/integration_settings.html:38
 msgid "Users will no longer be able to make calls from the CRM."
-msgstr ""
+msgstr "Benutzer können im CRM keine Anrufe mehr tätigen."
 
+#: templates/calls/integration_settings.html:40
+msgid "Enable Call Integration?"
+msgstr "Anrufintegration aktivieren?"
+
+#: templates/calls/integration_settings.html:75
+msgid "Enabled — users can make and receive calls"
+msgstr "Aktiviert – Benutzer können Anrufe tätigen und empfangen"
+
+#: templates/calls/integration_settings.html:77
+msgid "Disabled — users cannot make calls"
+msgstr "Deaktiviert – Benutzer können keine Anrufe tätigen"
+
+#: templates/calls/tab_access_control.html:38
 msgid "Choose who can initiate calls."
-msgstr ""
+msgstr "Legen Sie fest, wer Anrufe initiieren darf."
 
+#: templates/calls/tab_access_control.html:51
 msgid "Set access to All Users?"
-msgstr ""
+msgstr "Zugriff auf „Alle Benutzer“ setzen?"
 
+#: templates/calls/tab_access_control.html:51
 msgid "Every user in the company will be able to initiate calls."
-msgstr ""
+msgstr "Jeder Benutzer im Unternehmen kann Anrufe initiieren."
 
+#: templates/calls/tab_access_control.html:60
+msgid "All Users"
+msgstr "Alle Benutzer"
+
+#: templates/calls/tab_access_control.html:62
 msgid "Every user in the company can use call integration."
-msgstr ""
+msgstr "Jeder Benutzer im Unternehmen kann die Anrufintegration nutzen."
 
+#: templates/calls/tab_access_control.html:67
+msgid "Click To Activate"
+msgstr "Zum Aktivieren klicken"
+
+#: templates/calls/tab_access_control.html:83
 msgid "Switch to Specific Roles?"
-msgstr ""
+msgstr "Zu „Bestimmte Rollen“ wechseln?"
 
+#: templates/calls/tab_access_control.html:83
 msgid "Only users with selected roles will be able to make calls."
-msgstr ""
+msgstr "Nur Benutzer mit den ausgewählten Rollen können Anrufe tätigen."
 
+#: templates/calls/tab_access_control.html:97
+msgid "Specific Roles"
+msgstr "Bestimmte Rollen"
+
+#: templates/calls/tab_access_control.html:99
 msgid "Only users with selected roles can use call integration."
 msgstr ""
+"Nur Benutzer mit den ausgewählten Rollen können die Anrufintegration nutzen."
 
-msgid "Click to add or remove roles."
-msgstr ""
+#: templates/calls/tab_access_control.html:102
+msgid "· Click To Add Or Remove Roles"
+msgstr "· Klicken, um Rollen hinzuzufügen oder zu entfernen"
 
-msgid "role"
-msgstr ""
+#: templates/calls/tab_access_control.html:131
+msgid "Role(s)"
+msgstr "Rolle(n)"
 
-msgid "roles"
-msgstr ""
+#: templates/calls/tab_access_control.html:136
+#: templates/calls/tab_access_control.html:201
+msgid "Click To Select"
+msgstr "Zum Auswählen klicken"
 
+#: templates/calls/tab_access_control.html:153
 msgid "Switch to Specific Users?"
-msgstr ""
+msgstr "Zu „Bestimmte Benutzer“ wechseln?"
 
+#: templates/calls/tab_access_control.html:153
 msgid "Only individually selected users will be able to make calls."
-msgstr ""
+msgstr "Nur einzeln ausgewählte Benutzer können Anrufe tätigen."
 
+#: templates/calls/tab_access_control.html:162
+msgid "Specific Users"
+msgstr "Bestimmte Benutzer"
+
+#: templates/calls/tab_access_control.html:164
 msgid "Only selected individual users can use call integration."
-msgstr ""
+msgstr "Nur einzeln ausgewählte Benutzer können die Anrufintegration nutzen."
 
-msgid "Click to add or remove users."
-msgstr ""
+#: templates/calls/tab_access_control.html:167
+msgid "· Click To Add Or Remove Users"
+msgstr "· Klicken, um Benutzer hinzuzufügen oder zu entfernen"
 
-msgid "user"
-msgstr ""
+#: templates/calls/tab_access_control.html:196
+msgid "User(s)"
+msgstr "Benutzer"
 
-msgid "users"
-msgstr ""
+#: templates/calls/tab_providers.html:4
+msgid "Show or hide the provider setup guides"
+msgstr "Einrichtungsanleitungen der Anbieter ein- oder ausblenden"
 
-msgid "Setup guides"
-msgstr ""
+#: templates/calls/tab_providers.html:19
+msgid "Setup Guide"
+msgstr "Einrichtungsanleitung"
 
+#: templates/calls/tab_providers.html:31
 msgid "Add"
-msgstr ""
+msgstr "Hinzufügen"
 
+#: views/call_log.py:210
+msgid "Call integration is not enabled for you."
+msgstr "Die Anrufintegration ist für Sie nicht aktiviert."
+
+#: views/call_log.py:260
 msgid "Please enter a phone number to call."
-msgstr ""
+msgstr "Bitte geben Sie eine Telefonnummer zum Anrufen ein."
 
+#: views/call_log.py:266
 msgid "Provider not found."
-msgstr ""
+msgstr "Anbieter nicht gefunden."
 
+#: views/call_log.py:316
+msgid "Could not reach the calling provider. Please try again later."
+msgstr ""
+"Der Anrufanbieter ist nicht erreichbar. Bitte versuchen Sie es später erneut."
+
+#: views/call_log.py:344 views/call_log.py:418
 msgid "Initiating…"
-msgstr ""
+msgstr "Wird initiiert…"
 
+#: views/call_log.py:362
+msgid "This record is read-only."
+msgstr "Dieser Datensatz ist schreibgeschützt."
+
+#: views/call_log.py:419
 msgid "Ringing…"
-msgstr ""
+msgstr "Klingelt…"
 
+#: views/call_log.py:421
 msgid "Call Ended"
-msgstr ""
+msgstr "Anruf beendet"
 
+#: views/call_log.py:423
 msgid "Call Declined"
-msgstr ""
+msgstr "Anruf abgelehnt"
 
+#: views/call_log.py:424
 msgid "Call Failed"
-msgstr ""
+msgstr "Anruf fehlgeschlagen"
 
+#: views/call_log.py:425
 msgid "Call Cancelled"
-msgstr ""
+msgstr "Anruf abgebrochen"
 
-msgid "Date & Time"
+#: views/call_log.py:524
+msgid "Could not cancel the call. Please try again."
 msgstr ""
+"Der Anruf konnte nicht abgebrochen werden. Bitte versuchen Sie es erneut."
 
+#: views/call_log.py:675
+msgid "Details"
+msgstr "Details"
+
+#: views/core.py:101
+msgid "Call integration is disabled. Enable it to continue."
+msgstr ""
+"Die Anrufintegration ist deaktiviert. Aktivieren Sie sie, um fortzufahren."
+
+#: views/core.py:114
+msgid "enabled"
+msgstr "aktiviert"
+
+#: views/core.py:114
+msgid "disabled"
+msgstr "deaktiviert"
+
+#: views/core.py:116
+#, python-format
+msgid "Call integration is already %(state)s."
+msgstr "Die Anrufintegration ist bereits %(state)s."
+
+#: views/core.py:122
+msgid "Call integration is disabled. Enable it to change access."
+msgstr ""
+"Die Anrufintegration ist deaktiviert. Aktivieren Sie sie, um den Zugriff zu "
+"ändern."
+
+#: views/core.py:130
+msgid "Access set to All Users."
+msgstr "Zugriff auf „Alle Benutzer“ gesetzt."
+
+#: views/core.py:149
 msgid "Access Control"
-msgstr ""
+msgstr "Zugriffskontrolle"
 
+#: views/core.py:157
 msgid "Providers"
-msgstr ""
+msgstr "Anbieter"
 
-msgid "Select Roles"
-msgstr ""
+#: views/core.py:252
+msgid "Allowed roles updated."
+msgstr "Zugelassene Rollen aktualisiert."
 
-msgid "Select Users"
-msgstr ""
+#: views/core.py:295
+msgid "Allowed users updated."
+msgstr "Zugelassene Benutzer aktualisiert."
 
-msgid "Roles with Call Access"
-msgstr ""
+#: views/core.py:330
+msgid "No Matching Results"
+msgstr "Keine passenden Ergebnisse"
 
-msgid "No roles selected yet."
-msgstr ""
+#: views/core.py:330
+msgid "Nothing Selected Yet"
+msgstr "Noch nichts ausgewählt"
 
-msgid "Users with Call Access"
-msgstr ""
+#: views/core.py:349
+msgid "Roles With Call Access"
+msgstr "Rollen mit Anrufzugriff"
 
-msgid "No users selected yet."
-msgstr ""
+#: views/core.py:372
+msgid "Users With Call Access"
+msgstr "Benutzer mit Anrufzugriff"
 
+#: views/core.py:457
+msgid ""
+"This calling provider no longer exists or is inactive. Your changes were not "
+"saved."
+msgstr ""
+"Dieser Anrufanbieter existiert nicht mehr oder ist inaktiv. Ihre Änderungen "
+"wurden nicht gespeichert."
+
+#: views/core.py:468
+msgid "Caller ID is required. Your changes were not saved."
+msgstr ""
+"Die Anrufer-ID ist erforderlich. Ihre Änderungen wurden nicht gespeichert."
+
+#: views/provider.py:181
 msgid "Provider not found"
-msgstr ""
+msgstr "Anbieter nicht gefunden"
 
+#: views/provider.py:187
 msgid "Connection successful"
-msgstr ""
+msgstr "Verbindung erfolgreich"
 
+#: views/provider.py:189
 msgid "Connection failed"
-msgstr ""
+msgstr "Verbindung fehlgeschlagen"
 
+#: views/provider.py:222
 msgid "Provider status updated successfully."
-msgstr ""
+msgstr "Anbieterstatus erfolgreich aktualisiert."
+
+#: views/provider.py:343
+msgid "Invalid or missing webhook signature."
+msgstr "Ungültige oder fehlende Webhook-Signatur."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,37 +16,172 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:10
 msgid "Module for creating and customizing reports across all system modules."
 msgstr ""
-"Modul zum Erstellen und Anpassen von Berichten ueber alle Systemmodule "
-"hinweg."
+"Modul zum Erstellen und Anpassen von Berichten über alle Systemmodule hinweg."
 
+#: __version__.py:15
+msgid ""
+"Report and folder actions follow the own-record permissions, and chart and "
+"dashboard actions a user cannot use are hidden. The favourite star toggles "
+"in the browser, the discard button of a report has its own icon, and the "
+"reload button is called Refresh."
+msgstr ""
+"Berichts- und Ordneraktionen folgen den Berechtigungen für eigene "
+"Datensätze, und Diagramm- und Dashboard-Aktionen, die ein Benutzer nicht "
+"verwenden kann, werden ausgeblendet. Der Favoritenstern lässt sich im "
+"Browser umschalten, die Schaltfläche „Verwerfen“ eines Berichts hat ein "
+"eigenes Symbol, und die Schaltfläche zum Neuladen heißt „Aktualisieren“."
+
+#: __version__.py:22
+msgid "A product tour walks through reports."
+msgstr "Eine Produkttour führt durch die Berichte."
+
+#: __version__.py:26
+msgid ""
+"The reports sidebar is shared, and the chart menu uses hx_anchor. Folder "
+"pages share one breadcrumb trail."
+msgstr ""
+"Die Berichts-Seitenleiste wird gemeinsam genutzt, und das Diagrammmenü "
+"verwendet hx_anchor. Ordnerseiten teilen sich eine gemeinsame "
+"Brotkrümelnavigation."
+
+#: __version__.py:31
+msgid ""
+"Search reports and report folders. A missing filtered report returns 404. "
+"Delete follows the shared delete and delete-own rules. Reports are included "
+"in global search, and list search covers report fields."
+msgstr ""
+"Berichte und Berichtsordner durchsuchen. Ein fehlender gefilterter Bericht "
+"liefert 404. Das Löschen folgt den gemeinsamen Regeln für Löschen und "
+"Eigenes löschen. Berichte sind in der globalen Suche enthalten, und die "
+"Listensuche umfasst Berichtsfelder."
+
+#: __version__.py:37
+msgid ""
+"Redesign the report page, filter panel and related-field filters, and limit "
+"related fields in pickers to user relations. Apply view-own and export-own "
+"to report rows, exports and lists. The Detail Table uses the generic list "
+"scroll, can be added to a dashboard, and Save and Discard return to the "
+"detail URL."
+msgstr ""
+"Die Berichtsseite, das Filterfenster und die Filter für verknüpfte Felder "
+"neu gestalten und verknüpfte Felder in Auswahllisten auf Benutzerbeziehungen "
+"beschränken. Die Berechtigungen „Eigene ansehen“ und „Eigene exportieren“ "
+"auf Berichtszeilen, Exporte und Listen anwenden. Die Detailtabelle verwendet "
+"das generische Listen-Scrolling, kann zu einem Dashboard hinzugefügt werden, "
+"und Speichern und Verwerfen führen zur Detail-URL zurück."
+
+#: __version__.py:45
+msgid "Show the close button as soon as the report edit panel opens."
+msgstr ""
+"Die Schaltfläche „Schließen“ anzeigen, sobald das Bearbeitungsfenster des "
+"Berichts geöffnet wird."
+
+#: __version__.py:49
+msgid "Convert lazy field labels to strings when exporting a report to Excel."
+msgstr ""
+"Verzögerte Feldbezeichnungen beim Export eines Berichts nach Excel in "
+"Zeichenketten umwandeln."
+
+#: __version__.py:53
+msgid ""
+"Accept custom fields as report columns, including detail virtual fields."
+msgstr ""
+"Benutzerdefinierte Felder als Berichtsspalten akzeptieren, einschließlich "
+"virtueller Detailfelder."
+
+#: __version__.py:57
+msgid ""
+"Reduce default-report database queries. Refresh the sub-sidebar when "
+"switching main sections."
+msgstr ""
+"Datenbankabfragen für Standardberichte reduzieren. Die Unter-Seitenleiste "
+"beim Wechsel zwischen Hauptbereichen aktualisieren."
+
+#: __version__.py:62
+msgid ""
+"Show a single empty-state message when a report has no data. Close cross-"
+"tenant and privilege-escalation gaps in the Reports API."
+msgstr ""
+"Eine einzelne Meldung für den leeren Zustand anzeigen, wenn ein Bericht "
+"keine Daten enthält. Mandantenübergreifende Lücken und Lücken bei der "
+"Rechteausweitung in der Reports-API schließen."
+
+#: __version__.py:67
+msgid ""
+"Derive list column labels from model verbose_name; mark empty-state "
+"no_record_msg strings for translation; stop forcing labels to title case; "
+"wrap remaining user-facing strings with gettext."
+msgstr ""
+"Spaltenbezeichnungen von Listen aus dem verbose_name des Modells ableiten; "
+"no_record_msg-Zeichenketten für leere Zustände zur Übersetzung markieren; "
+"Beschriftungen nicht mehr erzwungen in Titelschreibweise setzen; "
+"verbleibende benutzersichtbare Zeichenketten mit gettext umschließen."
+
+#: __version__.py:73
+msgid ""
+"Fit reports folder and list views to the viewport instead of overflowing."
+msgstr ""
+"Berichtsordner und Listenansichten an den Viewport anpassen, statt "
+"überlaufen zu lassen."
+
+#: __version__.py:77
+msgid ""
+"Pass the viewing user into currency display helpers so report pivot amounts "
+"respect the user's number_format preference."
+msgstr ""
+"Den ansehenden Benutzer an die Hilfsfunktionen zur Währungsanzeige "
+"übergeben, damit Pivot-Beträge in Berichten die Einstellung number_format "
+"des Benutzers berücksichtigen."
+
+#: __version__.py:82
 msgid ""
 "Seed default CRM reports and extend the engine to load them. Add an empty "
 "state for report filters and refresh report-detail navbar button styles. "
 "Store relative referer URLs with a full-nav fallback from report detail."
 msgstr ""
+"Standard-CRM-Berichte angelegt und die Engine erweitert, um sie zu laden. "
+"Leerzustand für Berichtsfilter hinzugefügt und die Stile der "
+"Navigationsleisten-Schaltflächen in der Berichtsdetailansicht aktualisiert. "
+"Relative Referer-URLs werden gespeichert, mit Rückgriff auf die vollständige "
+"Navigation aus der Berichtsdetailansicht."
 
+#: __version__.py:88
 msgid ""
 "Gate report export through export permissions and get_export_queryset / "
 "is_exportable_field helpers."
 msgstr ""
+"Der Berichtsexport läuft über Exportberechtigungen und die Helfer "
+"get_export_queryset / is_exportable_field."
 
+#: __version__.py:93
 msgid ""
 "Avoid RelatedObjectDoesNotExist in create-report form_invalid when related "
 "objects are missing."
 msgstr ""
+"RelatedObjectDoesNotExist in form_invalid beim Erstellen von Berichten wird "
+"vermieden, wenn zugehörige Objekte fehlen."
 
+#: __version__.py:98
 msgid ""
 "Re-raise HttpNotFound with exception chaining in report detail, export, and "
 "CRUD views to preserve context."
 msgstr ""
+"HttpNotFound wird in den Detail-, Export- und CRUD-Ansichten von Berichten "
+"mit Ausnahmeverkettung erneut ausgelöst, um den Kontext zu erhalten."
 
+#: __version__.py:103
 msgid ""
 "Added pivot cell active state and filter badge with clear action. Fixed "
 "detail table filtering for empty and null pivot group values."
 msgstr ""
+"Aktiven Zustand für Pivot-Zellen und Filter-Badge mit Löschaktion "
+"hinzugefügt. Filterung der Detailtabelle für leere und Null-Werte der Pivot-"
+"Gruppen korrigiert."
 
+#: __version__.py:108
 msgid ""
 "Removed redundant fields attributes superseded by form_class on report CRUD "
 "views, standardized first-party import groups, and added docstrings for "
@@ -54,396 +189,1056 @@ msgid ""
 msgstr ""
 "Entfernung redundanter Feldattribute, die durch form_class in den CRUD-"
 "Ansichten der Berichte ersetzt wurden, Standardisierung der Importgruppen "
-"und Hinzufuegen von Docstrings fuer pylint-Konformitaet."
+"und Hinzufügen von Docstrings für pylint-Konformität."
 
-#, fuzzy
-#| msgid ""
-#| "Report forms aligned with HorillaModelForm layout: field_order and "
-#| "Meta.fields = \"__all__\" with Meta.exclude; folder and column HTMX "
-#| "unchanged."
+#: __version__.py:113
 msgid ""
 "Report forms aligned with ModelForm layout: field_order and Meta.fields = "
 "\"__all__\" with Meta.exclude; folder and column HTMX unchanged."
 msgstr ""
-"Berichtsformulare am HorillaModelForm-Layout ausgerichtet: field_order und "
-"Meta.fields mit Meta.exclude; Ordner und Spalten-HTMX unveraendert."
+"Berichtsformulare am ModelForm-Layout ausgerichtet: field_order und Meta."
+"fields = \"__all__\" mit Meta.exclude; Ordner- und Spalten-HTMX unverändert."
 
+#: __version__.py:118
 msgid ""
 "Release 1.10: reports ship under contrib with app label reports. Cross-app "
 "report wiring, ContentType references, namespaces, and registrations updated "
 "for the contrib naming scheme."
 msgstr ""
 "Version 1.10: Berichte werden unter contrib mit dem App-Label reports "
-"ausgeliefert. App-uebergreifende Berichtsverdrahtung, ContentType-"
-"Referenzen, Namespaces und Registrierungen wurden aktualisiert."
+"ausgeliefert. App-übergreifende Berichtsverdrahtung, ContentType-Referenzen, "
+"Namespaces und Registrierungen wurden aktualisiert."
 
+#: __version__.py:124
 msgid ""
 "Improved report compatibility with dashboard multi-widget support, enhanced "
 "chart_value_field handling, and minor stability improvements for report "
 "rendering and filter processing."
 msgstr ""
 "Verbesserte Berichtskompatibilitaet mit Dashboard-Multi-Widget-"
-"Unterstuetzung, verbesserter chart_value_field-Handhabung und geringfuegigen "
-"Stabilitaetsverbesserungen fuer die Berichtsdarstellung."
+"Unterstützung, verbesserter chart_value_field-Handhabung und geringfügigen "
+"Stabilitätsverbesserungen für die Berichtsdarstellung."
 
+#: __version__.py:130
 msgid ""
 "Added support for advanced chart types including Treemap, Area charts, "
 "Heatmaps, Sankey diagrams, and Radar charts. Improved compatibility with the "
 "new visualization and analytics framework."
 msgstr ""
-"Unterstuetzung fuer erweiterte Diagrammtypen hinzugefuegt, einschliesslich "
-"Baumkarte, Flaechendiagramme, Heatmaps, Sankey-Diagramme und Radardiagramme. "
-"Verbesserte Kompatibilitaet mit dem neuen Visualisierungs-Framework."
+"Unterstützung für erweiterte Diagrammtypen hinzugefügt, einschließlich "
+"Baumkarte, Flächendiagramme, Heatmaps, Sankey-Diagramme und Radardiagramme. "
+"Verbesserte Kompatibilität mit dem neuen Visualisierungs-Framework."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and and "
-#| "replacedDjango utilities with horilla.utils.decorators, "
-#| "horilla.utils.translation,and horilla.shortcuts where applicable."
+#: __version__.py:136
 msgid ""
-"Migrated from AppConfig to AppLauncher and and replacedutilities with "
-"utils.decorators, utils.translation,and shortcuts where applicable."
+"Migrated from AppConfig to AppLauncher and and replacedutilities with utils."
+"decorators, utils.translation,and shortcuts where applicable."
 msgstr ""
-"Migration von Django AppConfig zu Horilla AppLauncher und Ersatz der Django-"
-"Hilfsprogramme durch horilla.utils.decorators, horilla.utils.translation und "
-"horilla.shortcuts wo anwendbar."
+"Von AppConfig auf AppLauncher migriert und Hilfsprogramme durch utils."
+"decorators, utils.translation und shortcuts ersetzt, wo anwendbar."
 
+#: apps.py:21 menu.py:42 models.py:212 templates/partials/report_sidebar.html:4
+#: templates/partials/report_sidebar.html:26 tour.py:43 tour.py:52 tour.py:128
 msgid "Reports"
 msgstr "Berichte"
 
+#: menu.py:24
 msgid "Analytics"
 msgstr "Analysen"
 
+#: models.py:61
 msgid "Folder Name"
 msgstr "Ordnername"
 
+#: models.py:67 models.py:96 models.py:163
 msgid "Folder"
 msgstr "Ordner"
 
+#: models.py:73 models.py:200
+msgid "Favourited By"
+msgstr "Favorisiert von"
+
+#: models.py:79
 msgid "Folder Owner"
 msgstr "Ordnerinhaber"
 
+#: models.py:87
 msgid "Report Folder"
 msgstr "Berichtsordner"
 
+#: models.py:88
 msgid "Report Folders"
 msgstr "Berichtsordner"
 
+#: models.py:129
 msgid "Column Chart"
-msgstr "Saeulendiagramm"
+msgstr "Säulendiagramm"
 
+#: models.py:130
 msgid "Line Chart"
 msgstr "Liniendiagramm"
 
+#: models.py:131
 msgid "Pie Chart"
 msgstr "Kreisdiagramm"
 
+#: models.py:132
 msgid "Funnel"
 msgstr "Trichterdiagramm"
 
+#: models.py:133
 msgid "Bar Chart"
 msgstr "Balkendiagramm"
 
+#: models.py:134
 msgid "Donut"
 msgstr "Ringdiagramm"
 
+#: models.py:135
 msgid "Stacked Vertical Chart"
 msgstr "Gestapeltes vertikales Diagramm"
 
+#: models.py:136
 msgid "Stacked Horizontal Chart"
 msgstr "Gestapeltes horizontales Diagramm"
 
+#: models.py:137
 msgid "Scatter Chart"
 msgstr "Streudiagramm"
 
+#: models.py:138
 msgid "Treemap"
 msgstr "Baumkarte"
 
+#: models.py:139
 msgid "Area Chart"
-msgstr "Flaechendiagramm"
+msgstr "Flächendiagramm"
 
+#: models.py:140
 msgid "Heatmap"
 msgstr "Heatmap"
 
+#: models.py:141
 msgid "Sankey"
 msgstr "Sankey-Diagramm"
 
+#: models.py:142
 msgid "Radar Chart"
 msgstr "Radardiagramm"
 
+#: models.py:148
 msgid "Report Owner"
 msgstr "Berichtsinhaber"
 
+#: models.py:151
 msgid "Report Name"
 msgstr "Berichtsname"
 
+#: models.py:155
 msgid "Module"
 msgstr "Modul"
 
+#: models.py:174
 msgid "Chart Field"
 msgstr "Diagrammfeld"
 
+#: models.py:177
 msgid "Secondary Field"
-msgstr "Sekundaeres Feld"
+msgstr "Sekundäres Feld"
 
+#: models.py:183
 msgid "Value Field (Y-axis)"
 msgstr "Wertfeld (Y-Achse)"
 
+#: models.py:188 templates/partials/report_panel.html:341
+msgid "Show Largest Groups"
+msgstr "Größte Gruppen anzeigen"
+
+#: models.py:190
+msgid ""
+"Keep only the largest groups of the first row group, ranked by the first "
+"aggregate column (record count when there is none). The chart, pivot and "
+"details all show only these groups; empty shows all."
+msgstr ""
+"Nur die größten Gruppen der ersten Zeilengruppe behalten, gereiht nach der "
+"ersten Aggregatspalte (Datensatzanzahl, wenn keine vorhanden ist). Diagramm, "
+"Pivot und Details zeigen nur diese Gruppen; leer zeigt alle."
+
+#: models.py:211 models.py:220
 msgid "Report"
 msgstr "Bericht"
 
-msgid "breadcrumb"
-msgstr ""
+#: models.py:574
+msgid "Model"
+msgstr "Modell"
 
-msgid "Folders"
-msgstr "Ordner"
+#: models.py:576
+msgid "Record ID"
+msgstr "Datensatz-ID"
 
-msgid "All Folders"
-msgstr "Alle Ordner"
+#: models.py:577
+msgid "Snapshot Date"
+msgstr "Stichtag des Snapshots"
 
-msgid "Favourites"
-msgstr "Favoriten"
+#: models.py:578
+msgid "Values"
+msgstr "Werte"
 
-msgid "All Reports"
-msgstr "Alle Berichte"
+#: models.py:585
+msgid "Company"
+msgstr "Unternehmen"
 
-msgid "You are already selected this field"
-msgstr "Dieses Feld wurde bereits ausgewaehlt"
+#: models.py:591
+msgid "Historical Snapshot"
+msgstr "Historischer Snapshot"
 
+#: models.py:592
+msgid "Historical Snapshots"
+msgstr "Historische Snapshots"
+
+#: models.py:895
+msgid "Record"
+msgstr "Datensatz"
+
+#: templates/partials/available_columns_list.html:19
 msgid "No matching columns found"
 msgstr "Keine passenden Spalten gefunden"
 
+#: templates/partials/available_filter_list.html:15
+#: templates/partials/available_grouping_list.html:54
 msgid "No fields found matching your search"
 msgstr "Keine Felder gefunden, die Ihrer Suche entsprechen"
 
+#: templates/partials/available_grouping_list.html:19
+#: templates/partials/report_panel.html:194
 msgid "R"
 msgstr "R"
 
+#: templates/partials/available_grouping_list.html:30
+#: templates/partials/report_panel.html:207
 msgid "C"
 msgstr "C"
 
+#: templates/partials/available_grouping_list.html:47
+#: templates/partials/report_panel.html:225
 msgid "A"
 msgstr "A"
 
+#: templates/partials/pivot_table.html:4
 msgid "Summary Report"
 msgstr "Zusammenfassender Bericht"
 
+#: templates/partials/pivot_table.html:12 templates/report_detail.html:190
+#: tour.py:175
 msgid "Total Count"
 msgstr "Gesamtanzahl"
 
+#: templates/partials/pivot_table.html:61
+#: templates/partials/pivot_table.html:99
+#: templates/partials/pivot_table.html:131
+#: templates/partials/pivot_table.html:180
+#: templates/partials/pivot_table.html:221
+#: templates/partials/pivot_table.html:270
+#: templates/partials/pivot_table.html:385
+#: templates/partials/pivot_table.html:554
+#: templates/partials/pivot_table.html:585
 msgid "Total"
 msgstr "Gesamt"
 
+#: templates/partials/pivot_table.html:311
+#: templates/partials/pivot_table.html:426
 msgid "Subtotal"
 msgstr "Zwischensumme"
 
+#: templates/partials/pivot_table.html:335
+#: templates/partials/pivot_table.html:450
 msgid "Grand Total"
 msgstr "Gesamtsumme"
 
+#: templates/partials/pivot_table.html:492
+#: templates/partials/report_panel.html:325 templatetags/reports_tags.py:739
 msgid "Count"
 msgstr "Anzahl"
 
+#: templates/partials/pivot_table.html:616
 msgid "Overall Grand Total"
 msgstr "Gesamtsumme insgesamt"
 
+#: templates/partials/pivot_table.html:649
 msgid "Error"
 msgstr "Fehler"
 
+#: templates/partials/pivot_table.html:651
 msgid "Configuration not supported"
-msgstr "Konfiguration wird nicht unterstuetzt"
+msgstr "Konfiguration wird nicht unterstützt"
 
+#: templates/partials/report_filter_row.html:10
+msgid "AND"
+msgstr "UND"
+
+#: templates/partials/report_filter_row.html:11
+msgid "OR"
+msgstr "ODER"
+
+#: templates/partials/report_filter_row.html:26
+msgid "Select Field"
+msgstr "Feld auswählen"
+
+#: templates/partials/report_filter_row.html:40
+#: templates/partials/report_panel.html:415
+msgid "Remove Filter"
+msgstr "Filter entfernen"
+
+#: templates/partials/report_filter_row_body.html:10
+msgid "In"
+msgstr "In"
+
+#: templates/partials/report_filter_row_body.html:16
+msgid "Select Value(s)"
+msgstr "Wert(e) auswählen"
+
+#: templates/partials/report_filter_row_body.html:26
+#: templates/partials/report_filter_row_body.html:50
+msgid "Value"
+msgstr "Wert"
+
+#: templates/partials/report_filter_row_body.html:32
+msgid "Start"
+msgstr "Start"
+
+#: templates/partials/report_filter_row_body.html:33
+msgid "End"
+msgstr "Ende"
+
+#: templates/partials/report_filter_row_body.html:39
+msgid "No Value Needed"
+msgstr "Kein Wert erforderlich"
+
+#: templates/partials/report_filter_row_body.html:47
+msgid "Operator"
+msgstr "Operator"
+
+#: templates/partials/report_filter_row_body.html:50
+msgid "Enter Value"
+msgstr "Wert eingeben"
+
+#: templates/partials/report_panel.html:42
+#: templates/partials/report_panel.html:83
+#: templates/partials/report_panel.html:152 templates/report_detail.html:211
 msgid "Columns"
 msgstr "Spalten"
 
+#: templates/partials/report_panel.html:56 templates/report_detail.html:201
+#: tour.py:181
 msgid "Grouping"
 msgstr "Gruppierung"
 
+#: templates/partials/report_panel.html:70
 msgid "Filter"
 msgstr "Filter"
 
+#: templates/partials/report_panel.html:87
+#: templates/partials/report_panel.html:156
 msgid "Search Columns"
 msgstr "Spalten suchen"
 
+#: templates/partials/report_panel.html:97
+#: templates/partials/report_panel.html:167
+#: templates/reports/load_default_reports.html:12
 msgid "Search"
 msgstr "Suchen"
 
+#: templates/partials/report_panel.html:124
 msgid "Selected Columns"
-msgstr "Ausgewaehlte Spalten"
+msgstr "Ausgewählte Spalten"
 
+#: templates/partials/report_panel.html:140
+msgid "No Columns Selected"
+msgstr "Keine Spalten ausgewählt"
+
+#: templates/partials/report_panel.html:140
+msgid "Click + next to a column above to show it in the report."
+msgstr ""
+"Klicken Sie oben neben einer Spalte auf +, um sie im Bericht anzuzeigen."
+
+#: templates/partials/report_panel.html:233
 msgid "Grouped Columns"
 msgstr "Gruppierte Spalten"
 
+#: templates/partials/report_panel.html:237
 msgid "Row Groups"
 msgstr "Zeilengruppen"
 
+#: templates/partials/report_panel.html:262
 msgid "Column Groups"
 msgstr "Spaltengruppen"
 
+#: templates/partials/report_panel.html:281
 msgid "Aggregate Columns"
 msgstr "Aggregierte Spalten"
 
+#: templates/partials/report_panel.html:319 views/report_crud.py:139
 msgid "Sum"
 msgstr "Summe"
 
+#: templates/partials/report_panel.html:322
 msgid "Avg"
 msgstr "Durchschnitt"
 
+#: templates/partials/report_panel.html:328
 msgid "Max"
 msgstr "Maximum"
 
+#: templates/partials/report_panel.html:331
 msgid "Min"
 msgstr "Minimum"
 
-msgid "Seacrch"
-msgstr "Suchen"
-
-msgid "Apply Filters"
-msgstr "Filter anwenden"
-
-msgid "value1,value2"
+#: templates/partials/report_panel.html:342
+msgid ""
+"Keeps only the largest groups of the first row group, ranked by the first "
+"aggregate column (record count when there is none). The chart, pivot and "
+"details all show only these groups."
 msgstr ""
+"Behält nur die größten Gruppen der ersten Zeilengruppe, gereiht nach der "
+"ersten Aggregatspalte (Datensatzanzahl, wenn keine vorhanden ist). Diagramm, "
+"Pivot und Details zeigen nur diese Gruppen."
 
-msgid "Select..."
-msgstr "Auswaehlen..."
+#: templates/partials/report_panel.html:359
+msgid "All groups"
+msgstr "Alle Gruppen"
 
-msgid "No filters applied. Add a filter to refine your results."
+#: templates/partials/report_panel.html:361
+msgid "Top"
+msgstr "Top"
+
+#: templates/partials/report_panel.html:368
+msgid "No Grouped Columns Added"
+msgstr "Keine gruppierten Spalten hinzugefügt"
+
+#: templates/partials/report_panel.html:368
+msgid ""
+"Click R, C or A next to a column to group rows, split columns or aggregate."
 msgstr ""
+"Klicken Sie neben einer Spalte auf R, C oder A, um Zeilen zu gruppieren, "
+"Spalten zu teilen oder zu aggregieren."
 
+#: templates/partials/report_panel.html:384
+msgid "Applied Filters"
+msgstr "Angewendete Filter"
+
+#: templates/partials/report_panel.html:398
+msgid "Clear All"
+msgstr "Alle löschen"
+
+#: templates/partials/report_panel.html:425
+msgid "Remove"
+msgstr "Entfernen"
+
+#: templates/partials/report_panel.html:438
+msgid "No Filters Added"
+msgstr "Keine Filter hinzugefügt"
+
+#: templates/partials/report_panel.html:439
+msgid "Use Add Filter to narrow down the records in this report."
+msgstr ""
+"Verwenden Sie „Filter hinzufügen“, um die Datensätze in diesem Bericht "
+"einzugrenzen."
+
+#: templates/partials/report_panel.html:450
+msgid "Add Filter"
+msgstr "Filter hinzufügen"
+
+#: templates/partials/report_panel.html:462
+msgid "Drag to move"
+msgstr "Zum Verschieben ziehen"
+
+#: templates/partials/report_panel.html:464 templates/report_detail.html:230
+#: tour.py:190
+msgid "Filters"
+msgstr "Filter"
+
+#: templates/partials/report_panel.html:466
+msgid "Shrink panel"
+msgstr "Bereich verkleinern"
+
+#: templates/partials/report_panel.html:469
+msgid "Expand panel"
+msgstr "Bereich erweitern"
+
+#: templates/partials/report_panel.html:472 templates/report_detail.html:89
+msgid "Close"
+msgstr "Schließen"
+
+#: templates/partials/report_panel.html:509
+msgid "Add More Filter"
+msgstr "Weiteren Filter hinzufügen"
+
+#: templates/partials/report_panel.html:513
+msgid "Apply"
+msgstr "Anwenden"
+
+#: templates/partials/report_panel.html:519
+msgid "Drag to resize width (left)"
+msgstr "Ziehen, um die Breite zu ändern (links)"
+
+#: templates/partials/report_panel.html:520
+msgid "Drag to resize width (right)"
+msgstr "Ziehen, um die Breite zu ändern (rechts)"
+
+#: templates/partials/report_panel.html:521
+msgid "Drag to resize height"
+msgstr "Ziehen, um die Höhe zu ändern"
+
+#: templates/partials/report_sidebar.html:8
+msgid "All Reports"
+msgstr "Alle Berichte"
+
+#: templates/partials/report_sidebar.html:11
+#: templates/partials/report_sidebar.html:22
+msgid "Folders"
+msgstr "Ordner"
+
+#: templates/partials/report_sidebar.html:15
+msgid "All Folders"
+msgstr "Alle Ordner"
+
+#: templates/partials/report_sidebar.html:18
+msgid "Favourites"
+msgstr "Favoriten"
+
+#: templates/report_detail.html:29
 msgid "Report:"
 msgstr "Bericht:"
 
+#: templates/report_detail.html:38 tour.py:150
 msgid "Refresh"
 msgstr "Aktualisieren"
 
+#: templates/report_detail.html:46 templates/report_detail.html:56
+#: templates/report_detail.html:175
 msgid "Save"
 msgstr "Speichern"
 
+#: templates/report_detail.html:64 templates/report_detail.html:71
 msgid "Discard Changes"
-msgstr "Aenderungen verwerfen"
+msgstr "Änderungen verwerfen"
 
-msgid "Close"
-msgstr "Schliessen"
-
+#: templates/report_detail.html:80
 msgid "Close Panel"
-msgstr "Bereich schliessen"
+msgstr "Bereich schließen"
 
+#: templates/report_detail.html:100
 msgid "Edit Report"
 msgstr "Bericht bearbeiten"
 
+#: templates/report_detail.html:107 templates/reports/object_actions.html:43
+#: templates/reports/object_actions.html:44 tour.py:157
 msgid "Edit"
 msgstr "Bearbeiten"
 
-msgid "Actions"
-msgstr "Aktionen"
-
+#: templates/report_detail.html:174
 msgid "You have unsaved changes. Click"
 msgstr "Sie haben nicht gespeicherte Aenderungen. Klicken Sie auf"
 
+#: templates/report_detail.html:176
 msgid "to keep your changes or"
-msgstr "um Ihre Aenderungen zu behalten oder"
+msgstr "um Ihre Änderungen zu behalten oder"
 
+#: templates/report_detail.html:177
 msgid "Discard"
 msgstr "Verwerfen"
 
+#: templates/report_detail.html:178
 msgid "to revert."
 msgstr "um zurueckzusetzen."
 
-msgid "Detail table"
+#: templates/report_detail.html:197
+msgid "Edit Grouping"
+msgstr "Gruppierung bearbeiten"
+
+#: templates/report_detail.html:205
+msgid "Rows"
+msgstr "Zeilen"
+
+#: templates/report_detail.html:215 templates/report_detail.html:242
+msgid "None"
+msgstr "Keine"
+
+#: templates/report_detail.html:225
+msgid "Edit Filters"
+msgstr "Filter bearbeiten"
+
+#: templates/report_detail.html:260 tour.py:216
+msgid "Pivot"
+msgstr "Pivot"
+
+#: templates/report_detail.html:269 tour.py:224
+msgid "Details"
+msgstr "Details"
+
+#: templates/report_detail.html:278
+#: templates/reports/load_default_reports.html:53 tour.py:253
+msgid "Chart"
+msgstr "Diagramm"
+
+#: templates/report_detail.html:285
+msgid "No data available"
+msgstr "Keine Daten verfügbar"
+
+#: templates/report_detail.html:294
+msgid "Detail Table"
 msgstr "Detailtabelle"
 
-msgid "Filtered by pivot:"
+#: templates/report_detail.html:295 templates/report_detail.html:352
+#: templates/report_detail.html:370
+#, python-format
+msgid "Top %(shown)s of %(total)s %(field)s"
+msgstr "Top %(shown)s von %(total)s %(field)s"
+
+#: templates/report_detail.html:301
+msgid "Filtered By Pivot:"
 msgstr "Gefiltert nach Pivot:"
 
-msgid "Clear pivot filter"
-msgstr "Pivot-Filter loeschen"
+#: templates/report_detail.html:306
+msgid "Clear Pivot Filter"
+msgstr "Pivot-Filter zurücksetzen"
 
-msgid "Pivot table"
+#: templates/report_detail.html:331 templates/report_detail.html:399
+#: tour.py:232
+msgid "Add to Dashboard"
+msgstr "Zum Dashboard hinzufügen"
+
+#: templates/report_detail.html:351
+msgid "Pivot Table"
 msgstr "Pivot-Tabelle"
 
+#: templates/report_detail.html:358
+msgid "All"
+msgstr "Alle"
+
+#: templates/report_detail.html:370
 msgid "Report Chart"
 msgstr "Berichtsdiagramm"
 
+#: templates/report_detail.html:385
 msgid "Change Chart"
-msgstr "Diagramm aendern"
+msgstr "Diagramm ändern"
 
+#: templates/report_detail.html:390
 msgid "Export as PDF"
 msgstr "Als PDF exportieren"
 
+#: templates/report_detail.html:393
 msgid "Export as PNG"
 msgstr "Als PNG exportieren"
 
-msgid "Add to Dashboard"
-msgstr "Zum Dashboard hinzufuegen"
-
+#: templates/report_detail.html:407
 msgid "Record Count:"
-msgstr "Anzahl der Datensaetze:"
+msgstr "Anzahl der Datensätze:"
 
-msgid "Favourite"
-msgstr "Favorit"
-
-msgid "Move"
-msgstr "Verschieben"
-
-msgid "Delete"
-msgstr "Loeschen"
-
+#: templates/reports/load_default_reports.html:2 tour.py:86
 msgid "Select Default Reports"
-msgstr "Standardberichte auswaehlen"
+msgstr "Standardberichte auswählen"
 
+#: templates/reports/load_default_reports.html:21 tour.py:98
 msgid "Select All"
-msgstr "Alle auswaehlen"
+msgstr "Alle auswählen"
 
-msgid "Create"
-msgstr "Erstellen"
+#: templates/reports/load_default_reports.html:23
+#: templates/reports/load_default_reports.html:155
+msgid "selected"
+msgstr "ausgewählt"
 
+#: templates/reports/load_default_reports.html:76
 msgid "No reports found."
 msgstr "Keine Berichte gefunden."
 
-msgid "New Report"
-msgstr "Neuer Bericht"
+#: templates/reports/load_default_reports.html:81 tour.py:110
+msgid "Create"
+msgstr "Erstellen"
 
+#: templates/reports/load_default_reports.html:85
+msgid "All default reports are already added."
+msgstr "Alle Standardberichte wurden bereits hinzugefügt."
+
+#: templates/reports/object_actions.html:28
+#: templates/reports/object_actions.html:29
+msgid "Favourite"
+msgstr "Favorit"
+
+#: templates/reports/object_actions.html:57
+#: templates/reports/object_actions.html:58
+msgid "Move"
+msgstr "Verschieben"
+
+#: templates/reports/object_actions.html:74
+#: templates/reports/object_actions.html:75
+msgid "Delete"
+msgstr "Löschen"
+
+#: templatetags/reports_tags.py:728
+#, fuzzy, python-format
+#| msgid "%(metric)s of %(field)s"
+msgid "Sum of %(field)s"
+msgstr "%(metric)s von %(field)s"
+
+#: templatetags/reports_tags.py:729
+#, fuzzy, python-format
+#| msgid "%(metric)s of %(field)s"
+msgid "Avg of %(field)s"
+msgstr "%(metric)s von %(field)s"
+
+#: templatetags/reports_tags.py:730
+#, fuzzy, python-format
+#| msgid "%(metric)s of %(field)s"
+msgid "Count of %(field)s"
+msgstr "%(metric)s von %(field)s"
+
+#: templatetags/reports_tags.py:731
+#, fuzzy, python-format
+#| msgid "%(metric)s of %(field)s"
+msgid "Max of %(field)s"
+msgstr "%(metric)s von %(field)s"
+
+#: templatetags/reports_tags.py:732
+#, fuzzy, python-format
+#| msgid "%(metric)s of %(field)s"
+msgid "Min of %(field)s"
+msgstr "%(metric)s von %(field)s"
+
+#: tour.py:38
+msgid "Getting Started with Reports"
+msgstr "Erste Schritte mit Berichten"
+
+#: tour.py:40
+msgid ""
+"Open the gear to load ready-made reports, so you do not have to start from "
+"scratch."
+msgstr ""
+"Öffnen Sie das Zahnrad, um vorgefertigte Berichte zu laden, damit Sie nicht "
+"bei null anfangen müssen."
+
+#: tour.py:53
+msgid "Reports turn your CRM data into tables and charts."
+msgstr "Berichte machen aus Ihren CRM-Daten Tabellen und Diagramme."
+
+#: tour.py:56
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: tour.py:57
+msgid "Click the gear for more options."
+msgstr "Klicken Sie auf das Zahnrad für weitere Optionen."
+
+#: tour.py:69 views/core.py:166 views/core.py:228
 msgid "Load Default Reports"
 msgstr "Standardberichte laden"
 
+#: tour.py:71
+msgid "Adds ready-made reports so you do not have to start from scratch."
+msgstr ""
+"Fügt vorgefertigte Berichte hinzu, damit Sie nicht bei null anfangen müssen."
+
+#: tour.py:87
+msgid "Choose the ready-made reports you want to add."
+msgstr ""
+"Wählen Sie die vorgefertigten Berichte aus, die Sie hinzufügen möchten."
+
+#: tour.py:99
+msgid "Tick this to choose every report at once."
+msgstr "Aktivieren Sie dies, um alle Berichte auf einmal auszuwählen."
+
+#: tour.py:104
+msgid "The Reports"
+msgstr "Die Berichte"
+
+#: tour.py:105
+msgid "Or tick only the ones you need."
+msgstr "Oder aktivieren Sie nur die, die Sie benötigen."
+
+#: tour.py:111
+msgid "Click Create to add them to your reports."
+msgstr "Klicken Sie auf „Erstellen“, um sie Ihren Berichten hinzuzufügen."
+
+#: tour.py:123
+msgid "Inside a Report"
+msgstr "In einem Bericht"
+
+#: tour.py:125
+msgid ""
+"The summary, the pivot table, the list of records and the chart of a report."
+msgstr ""
+"Die Zusammenfassung, die Pivot-Tabelle, die Datensatzliste und das Diagramm "
+"eines Berichts."
+
+#: tour.py:138
+msgid "Your Report"
+msgstr "Ihr Bericht"
+
+#: tour.py:139
+msgid "The report's name, and the kind of record it covers."
+msgstr "Der Name des Berichts und die Art der Datensätze, die er abdeckt."
+
+#: tour.py:144
+msgid "Back"
+msgstr "Zurück"
+
+#: tour.py:145
+msgid "Go back to the list of reports."
+msgstr "Zurück zur Berichtsliste."
+
+#: tour.py:151
+msgid "Refresh the report with the latest data."
+msgstr "Den Bericht mit den neuesten Daten aktualisieren."
+
+#: tour.py:158
+msgid "Change the report: its columns, grouping and filters."
+msgstr "Den Bericht ändern: seine Spalten, Gruppierung und Filter."
+
+#: tour.py:164
+msgid "Download"
+msgstr "Herunterladen"
+
+#: tour.py:165
+msgid "Save the report as an Excel or CSV file."
+msgstr "Den Bericht als Excel- oder CSV-Datei speichern."
+
+#: tour.py:176
+msgid "How many records are in this report."
+msgstr "Wie viele Datensätze in diesem Bericht enthalten sind."
+
+#: tour.py:183
+msgid ""
+"How the records are grouped, for example by industry. Click it to change it."
+msgstr ""
+"Wie die Datensätze gruppiert sind, zum Beispiel nach Branche. Klicken Sie "
+"darauf, um dies zu ändern."
+
+#: tour.py:192
+msgid ""
+"The conditions that narrow the records. None means every record is included."
+msgstr ""
+"Die Bedingungen, die die Datensätze eingrenzen. „Keine“ bedeutet, dass jeder "
+"Datensatz enthalten ist."
+
+#: tour.py:199
+msgid "No Data Yet"
+msgstr "Noch keine Daten"
+
+#: tour.py:201
+msgid ""
+"This report has no records yet. It fills in when there is data to show; use "
+"Refresh to update it."
+msgstr ""
+"Dieser Bericht enthält noch keine Datensätze. Er füllt sich, sobald Daten "
+"vorhanden sind; verwenden Sie „Aktualisieren“, um ihn zu aktualisieren."
+
+#: tour.py:209
+msgid "Pivot, Details, Chart"
+msgstr "Pivot, Details, Diagramm"
+
+#: tour.py:210
+msgid "Show the same data as a table of totals, a list or a chart."
+msgstr ""
+"Dieselben Daten als Summentabelle, als Liste oder als Diagramm anzeigen."
+
+#: tour.py:217
+msgid "The records counted and added up for each group."
+msgstr "Die gezählten und für jede Gruppe aufsummierten Datensätze."
+
+#: tour.py:225
+msgid "Every record behind the numbers. Click a heading to sort."
+msgstr ""
+"Jeder Datensatz hinter den Zahlen. Klicken Sie auf eine Überschrift, um zu "
+"sortieren."
+
+#: tour.py:233
+msgid "Show this table on a dashboard."
+msgstr "Diese Tabelle auf einem Dashboard anzeigen."
+
+#: tour.py:254
+msgid "The same numbers as a chart."
+msgstr "Dieselben Zahlen als Diagramm."
+
+#: tour.py:261
+msgid "Chart Options"
+msgstr "Diagrammoptionen"
+
+#: tour.py:263
+msgid ""
+"Change the chart type, save it as a PDF or PNG, or add it to a dashboard."
+msgstr ""
+"Ändern Sie den Diagrammtyp, speichern Sie es als PDF oder PNG oder fügen Sie "
+"es einem Dashboard hinzu."
+
+#: utils.py:337
+msgid "Last 7 Days"
+msgstr "Letzte 7 Tage"
+
+#: utils.py:338
+msgid "Last 30 Days"
+msgstr "Letzte 30 Tage"
+
+#: utils.py:339
+msgid "Last 90 Days"
+msgstr "Letzte 90 Tage"
+
+#: utils.py:340
+msgid "Next 7 Days"
+msgstr "Nächste 7 Tage"
+
+#: utils.py:341
+msgid "Next 30 Days"
+msgstr "Nächste 30 Tage"
+
+#: utils.py:342
+msgid "Next 90 Days"
+msgstr "Nächste 90 Tage"
+
+#: utils.py:343
+msgid "Last Week"
+msgstr "Letzte Woche"
+
+#: utils.py:344
+msgid "Next Week"
+msgstr "Nächste Woche"
+
+#: utils.py:345
+msgid "Last Month"
+msgstr "Letzter Monat"
+
+#: utils.py:346
+msgid "Next Month"
+msgstr "Nächster Monat"
+
+#: utils.py:347
+msgid "This Quarter"
+msgstr "Dieses Quartal"
+
+#: utils.py:348
+msgid "Last Quarter"
+msgstr "Letztes Quartal"
+
+#: utils.py:349
+msgid "Next Quarter"
+msgstr "Nächstes Quartal"
+
+#: utils.py:350
+msgid "Last Year"
+msgstr "Letztes Jahr"
+
+#: utils.py:351
+msgid "Next Year"
+msgstr "Nächstes Jahr"
+
+#: utils.py:471
+msgid "Is Me"
+msgstr "Ist aktueller Benutzer"
+
+#: views/core.py:152
+msgid "New Report"
+msgstr "Neuer Bericht"
+
+#: views/core.py:185
 msgid "New Folder"
 msgstr "Neuer Ordner"
 
-msgid "Name"
-msgstr "Name"
-
+#: views/core.py:553
 msgid "Type"
 msgstr "Typ"
 
+#: views/core.py:860
+msgid "You don't have permission to delete this folder."
+msgstr "Sie haben keine Berechtigung, diesen Ordner zu löschen."
+
+#: views/default_reports.py:220
+#, python-format
+msgid ""
+"%(created)s report(s) loaded successfully. %(skipped)s report(s) already "
+"exist and were skipped."
+msgstr ""
+"%(created)s Bericht(e) erfolgreich geladen. %(skipped)s Bericht(e) sind "
+"bereits vorhanden und wurden übersprungen."
+
+#: views/default_reports.py:225
+msgid "Reports loaded successfully"
+msgstr "Berichte erfolgreich geladen"
+
+#: views/default_reports.py:227
+msgid "All selected reports already exist"
+msgstr "Alle ausgewählten Berichte sind bereits vorhanden"
+
+#: views/default_reports.py:229
+msgid "No reports were processed"
+msgstr "Es wurden keine Berichte verarbeitet"
+
+#: views/report_crud.py:140
 msgid "Average"
 msgstr "Durchschnitt"
 
+#: views/report_crud.py:141
 msgid "Minimum"
 msgstr "Minimum"
 
+#: views/report_crud.py:142
 msgid "Maximum"
 msgstr "Maximum"
 
+#: views/report_crud.py:145
 msgid "Record count"
-msgstr "Anzahl der Datensaetze"
+msgstr "Anzahl der Datensätze"
 
+#: views/report_crud.py:155
 #, python-format
 msgid "%(metric)s of %(field)s"
 msgstr "%(metric)s von %(field)s"
 
+#: views/report_crud.py:168
 msgid "Chart type"
 msgstr "Diagrammtyp"
 
+#: views/report_crud.py:175
 msgid "X-axis (Group by)"
 msgstr "X-Achse (Gruppieren nach)"
 
+#: views/report_crud.py:182
 msgid "Stack by (second group)"
 msgstr "Stapeln nach (zweite Gruppe)"
 
+#: views/report_crud.py:189
 msgid "Y-axis (Value)"
 msgstr "Y-Achse (Wert)"
 
-msgid "Invalid field '{}'. This field does not exist on the model."
-msgstr "Ungueltiges Feld '{}'. Dieses Feld existiert nicht im Modell."
+#: views/report_crud.py:198
+msgid "Second Y-axis (compare with)"
+msgstr "Zweite Y-Achse (Vergleich mit)"
 
+#: views/report_detail.py:116
+msgid ""
+"Module not found: the model linked to this report no longer exists. The "
+"report has been deleted."
+msgstr ""
+
+#: views/report_detail.py:123
+msgid ""
+"Module not found: the model linked to this report no longer exists, and the "
+"report is used by a dashboard component, so it could not be deleted."
+msgstr ""
+
+#: views/report_filter_detail.py:392
+msgid "No records found"
+msgstr "Keine Datensätze gefunden"
+
+#: views/report_preview.py:72 views/report_preview.py:220
+#: views/report_preview.py:322 views/report_preview.py:646
+#: views/report_preview.py:752
+msgid "Invalid field '{}'. This field does not exist on the model."
+msgstr "Ungültiges Feld '{}'. Dieses Feld existiert nicht im Modell."
+
+#: views/report_preview.py:475
 msgid "Invalid filter value: {}"
-msgstr "Ungueltiger Filterwert: {}"
+msgstr "Ungültiger Filterwert: {}"
+
+#: views/toolkit/report_helper.py:199
+msgid "Unspecified (-)"
+msgstr "Nicht angegeben (-)"

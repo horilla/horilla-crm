@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,19 +16,63 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:12
 msgid "Module providing customizable color themes and UI personalization."
 msgstr ""
 "Modul zur Bereitstellung anpassbarer Farbdesigns und UI-Personalisierung."
 
+#: __version__.py:17
+msgid "The Theme page follows the Company Theme permissions only."
+msgstr ""
+"Die Theme-Seite folgt ausschließlich den Berechtigungen für das Unternehmens-"
+"Theme."
+
+#: __version__.py:21
+msgid ""
+"The selected Select2 option uses the same highlight as the hovered option."
+msgstr ""
+"Die ausgewählte Select2-Option verwendet dieselbe Hervorhebung wie die "
+"Option beim Darüberfahren."
+
+#: __version__.py:26
+msgid ""
+"Apply the theme colours to outline buttons and badges in the dark theme."
+msgstr ""
+"Die Theme-Farben im dunklen Theme auf Umriss-Schaltflächen und Badges "
+"anwenden."
+
+#: __version__.py:30
+msgid "Adopt the shared empty_state partial on theme cards."
+msgstr ""
+"Die gemeinsame Partial-Vorlage empty_state auf Theme-Karten übernehmen."
+
+#: __version__.py:34
+msgid ""
+"Fix dark-mode contrast regressions in the history tab, detail modal, and "
+"related surfaces."
+msgstr ""
+"Kontrastrückschritte im Dunkelmodus im Verlaufs-Tab, im Detail-Modal und in "
+"verwandten Oberflächen beheben."
+
+#: __version__.py:39
+msgid ""
+"Restore hover and active text contrast in dark mode. Fix invisible empty-"
+"state text on theme cards."
+msgstr ""
+"Kontrast von Hover- und Aktiv-Text im Dunkelmodus wiederherstellen. "
+"Unsichtbaren Text im leeren Zustand auf Theme-Karten beheben."
+
+#: __version__.py:44
 msgid ""
 "Migrated signal imports to the horilla.db.models.signals shim, standardized "
 "first-party import groups, and added docstrings for pylint compliance; theme "
 "behavior unchanged."
 msgstr ""
 "Signal-Imports zum horilla.db.models.signals-Shim migriert, interne "
-"Importgruppen standardisiert und Docstrings fuer pylint-Konformitaet "
-"hinzugefuegt; Design-Verhalten unveraendert."
+"Importgruppen standardisiert und Docstrings für pylint-Konformität "
+"hinzugefügt; Design-Verhalten unveraendert."
 
+#: __version__.py:50
 msgid ""
 "Release 1.10: theme management ships under contrib with app label theme. "
 "Static assets served under theme/ URLs, signals aligned to the core contrib "
@@ -39,107 +83,138 @@ msgstr ""
 "ausgeliefert. Statische Assets werden unter theme/-URLs bereitgestellt, "
 "Signale sind auf die contrib-Kernapp ausgerichtet."
 
+#: __version__.py:56
 msgid ""
 "Improved dynamic Tailwind theme integration with adoption of primary_600 for "
 "dynamic theme coloring, improved fallback handling for theme variables, and "
 "brand-aligned icon color updates across modules."
 msgstr ""
-"Verbesserte dynamische Tailwind-Design-Integration mit Einfuehrung von "
-"primary_600 fuer dynamische Design-Farbgebung, verbesserte Fallback-"
-"Behandlung fuer Design-Variablen und markenkonforme Icon-Farb-Updates."
+"Verbesserte dynamische Tailwind-Design-Integration mit Einführung von "
+"primary_600 für dynamische Design-Farbgebung, verbesserte Fallback-"
+"Behandlung für Design-Variablen und markenkonforme Icon-Farb-Updates."
 
+#: __version__.py:62
 msgid ""
 "Introduced fully dynamic Theme Manager with per-company theme customization, "
 "global default theme support, dynamic Tailwind config injection, and surface "
 "color system for advanced UI backgrounds."
 msgstr ""
-"Einfuehrung eines vollstaendig dynamischen Design-Managers mit "
+"Einführung eines vollständig dynamischen Design-Managers mit "
 "unternehmensweiser Design-Anpassung, globalem Standard-Design-Support, "
-"dynamischer Tailwind-Konfigurationseinschleusung und Oberflaechenfarb-System "
-"fuer erweiterte UI-Hintergruende."
+"dynamischer Tailwind-Konfigurationseinschleusung und Oberflächenfarb-System "
+"für erweiterte UI-Hintergruende."
 
+#: apps.py:18
 msgid "Theme Manager"
 msgstr "Design-Manager"
 
+#: models.py:23
 msgid "Name"
 msgstr "Name"
 
+#: models.py:24
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:125
 msgid "Is Default"
 msgstr "Standard"
 
+#: models.py:126
 msgid ""
 "Set as default theme for login page.            Only one theme can be "
 "default across all companies."
 msgstr ""
-"Als Standard-Design fuer die Anmeldeseite festlegen. Nur ein Design kann "
-"unternehmensuebergreifend als Standard festgelegt werden."
+"Als Standard-Design für die Anmeldeseite festlegen. Nur ein Design kann "
+"unternehmensübergreifend als Standard festgelegt werden."
 
+#: models.py:136
 msgid "Color Theme"
 msgstr "Farbdesign"
 
+#: models.py:137
 msgid "Color Themes"
 msgstr "Farbdesigns"
 
+#: models.py:196
 msgid "Theme"
 msgstr "Design"
 
+#: models.py:204
 msgid "Company Theme"
 msgstr "Unternehmensdesign"
 
+#: models.py:205
 msgid "Company Themes"
 msgstr "Unternehmensdesigns"
 
+#: templates/theme/theme_cards.html:38 templates/theme/theme_cards.html:67
 msgid "Active"
 msgstr "Aktiv"
 
+#: templates/theme/theme_cards.html:91
 msgid "Remove as default"
 msgstr "Als Standard entfernen"
 
+#: templates/theme/theme_cards.html:94
 msgid "Default Theme"
 msgstr "Standard-Design"
 
+#: templates/theme/theme_cards.html:106
 msgid "Set as default for login page"
-msgstr "Als Standard fuer die Anmeldeseite festlegen"
+msgstr "Als Standard für die Anmeldeseite festlegen"
 
+#: templates/theme/theme_cards.html:109
 msgid "Set as Default"
 msgstr "Als Standard festlegen"
 
-msgid "No records"
-msgstr ""
-
+#: templates/theme/theme_cards.html:117
 msgid "No themes available"
-msgstr "Keine Designs verfuegbar"
+msgstr "Keine Designs verfügbar"
 
+#: templates/theme/theme_view.html:5
 msgid "Theme Management"
 msgstr "Design-Verwaltung"
 
+#: templates/theme/theme_view.html:7
 msgid "Select a theme to customize the appearance of your application"
 msgstr ""
-"Waehlen Sie ein Design, um das Erscheinungsbild Ihrer Anwendung anzupassen"
+"Wählen Sie ein Design, um das Erscheinungsbild Ihrer Anwendung anzupassen"
 
+#: views.py:75 views.py:180
 msgid "Theme ID is required"
 msgstr "Design-ID ist erforderlich"
 
+#: views.py:79 views.py:184
+msgid "Invalid theme ID"
+msgstr "Ungültige Theme-ID"
+
+#: views.py:83 views.py:188
 msgid "No active company found"
 msgstr "Kein aktives Unternehmen gefunden"
 
+#: views.py:92
 msgid "Theme changed successfully and set as default for login page"
 msgstr ""
-"Design erfolgreich geaendert und als Standard fuer die Anmeldeseite "
-"festgelegt"
+"Design erfolgreich geändert und als Standard für die Anmeldeseite festgelegt"
 
+#: views.py:95
 msgid "Theme changed successfully"
-msgstr "Design erfolgreich geaendert"
+msgstr "Design erfolgreich geändert"
 
+#: views.py:100 views.py:210
+msgid "Theme not found"
+msgstr "Theme nicht gefunden"
+
+#: views.py:200
 msgid "Theme removed as default for login page"
-msgstr "Design als Standard fuer die Anmeldeseite entfernt"
+msgstr "Design als Standard für die Anmeldeseite entfernt"
 
+#: views.py:205
 msgid "Theme set as default for login page"
-msgstr "Design als Standard fuer die Anmeldeseite festgelegt"
+msgstr "Design als Standard für die Anmeldeseite festgelegt"
 
+#: views.py:214
 #, python-format
 msgid "An error occurred while setting the default theme: %(error)s"
 msgstr ""

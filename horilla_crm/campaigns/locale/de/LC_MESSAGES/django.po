@@ -8,253 +8,446 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:15 dashboard.py:222 menu.py:44 models.py:393 tour.py:33 tour.py:62
 msgid "Campaigns"
 msgstr "Kampagnen"
 
-#, fuzzy
-#| msgid "Campaigns"
+#: dashboard.py:84
 msgid "Campaigns by Type"
-msgstr "Kampagnen"
+msgstr "Kampagnen nach Typ"
 
-#, fuzzy
-#| msgid "Campaigns"
+#: dashboard.py:104
 msgid "Campaigns by Status"
-msgstr "Kampagnen"
+msgstr "Kampagnen nach Status"
 
+#: dashboard.py:125
 msgid "Campaign Activity Status"
-msgstr ""
+msgstr "Status der Kampagnenaktivität"
 
-msgid ""
-"Invalid parent campaign. This relationship would create a circular hierarchy."
-msgstr ""
+#: dashboard.py:172 dashboard.py:226
+msgid "Actual Return by Campaign Type"
+msgstr "Tatsächlicher Ertrag nach Kampagnentyp"
 
-msgid "Select Campaign"
-msgstr "Kampagne auswählen"
+#: dashboard.py:181
+msgid "Return (won revenue ÷ spend)"
+msgstr "Ertrag (gewonnener Umsatz ÷ Ausgaben)"
 
-msgid "Select campaign"
-msgstr "Kampagne auswählen"
+#: dashboard.py:193 dashboard.py:203
+msgid "Running Campaigns"
+msgstr "Laufende Kampagnen"
 
-msgid "Please select campaign."
-msgstr "Bitte wählen Sie eine Kampagne aus."
+#: dashboard.py:194
+msgid "Campaign Spend"
+msgstr "Kampagnenausgaben"
 
-msgid "This campaign already has a parent campaign assigned."
-msgstr "Diese Kampagne hat bereits eine übergeordnete Kampagne."
+#: dashboard.py:195
+msgid "Expected Campaign Revenue"
+msgstr "Erwarteter Kampagnenumsatz"
 
-msgid "An campaign cannot be its own parent."
-msgstr "Eine Kampagne kann nicht ihre eigene übergeordnete Kampagne sein."
+#: dashboard.py:206
+msgid "No campaigns are running."
+msgstr "Es laufen keine Kampagnen."
 
-msgid "Please select a valid campaign."
-msgstr "Bitte wählen Sie eine gültige Kampagne aus."
-
-msgid "Planned"
-msgstr "Geplant"
-
-msgid "Sent"
-msgstr "Gesendet"
-
-msgid "Recieved"
-msgstr "Empfangen"
-
-msgid "Responded"
-msgstr "Reagiert"
-
-msgid "Lead"
-msgstr "Lead"
-
-msgid "Contact"
-msgstr "Kontakt"
-
+#: dashboard.py:210 models.py:44 models.py:392
 msgid "Campaign"
 msgstr "Kampagne"
 
-msgid "Member Status"
-msgstr "Mitgliederstatus"
-
+#: dashboard.py:211 models.py:71 models.py:277
 msgid "Type"
 msgstr "Typ"
 
+#: dashboard.py:212
+msgid "Ends On"
+msgstr "Endet am"
+
+#: dashboard.py:213
+msgid "Budget"
+msgstr "Budget"
+
+#: dashboard.py:214
+msgid "Spent"
+msgstr "Ausgegeben"
+
+#: dashboard.py:229
+msgid "Revenue actually won divided by money spent, for each channel"
+msgstr ""
+"Tatsächlich gewonnener Umsatz geteilt durch die ausgegebenen Mittel, je Kanal"
+
+#: forms.py:69 forms.py:120 models.py:404 models.py:418
+msgid ""
+"Invalid parent campaign. This relationship would create a circular hierarchy."
+msgstr ""
+"Ungültige übergeordnete Kampagne. Diese Beziehung würde eine zirkuläre "
+"Hierarchie erzeugen."
+
+#: forms.py:186
+msgid "Select a lead."
+msgstr "Wählen Sie einen Interessenten aus."
+
+#: forms.py:188
+msgid "Select a contact."
+msgstr "Wählen Sie einen Kontakt aus."
+
+#: forms.py:207
+msgid "Select Campaign"
+msgstr "Kampagne auswählen"
+
+#: forms.py:286
+msgid "Please select campaign."
+msgstr "Bitte wählen Sie eine Kampagne aus."
+
+#: forms.py:290
+msgid "This campaign already has a parent campaign assigned."
+msgstr "Diese Kampagne hat bereits eine übergeordnete Kampagne."
+
+#: forms.py:296
+msgid "An campaign cannot be its own parent."
+msgstr "Eine Kampagne kann nicht ihre eigene übergeordnete Kampagne sein."
+
+#: forms.py:306
+msgid "Please select a valid campaign."
+msgstr "Bitte wählen Sie eine gültige Kampagne aus."
+
+#: models.py:31 models.py:247
+msgid "Planned"
+msgstr "Geplant"
+
+#: models.py:32
+msgid "Sent"
+msgstr "Gesendet"
+
+#: models.py:33
+msgid "Recieved"
+msgstr "Empfangen"
+
+#: models.py:34
+msgid "Responded"
+msgstr "Reagiert"
+
+#: models.py:37 models.py:52
+msgid "Lead"
+msgstr "Interessent"
+
+#: models.py:38 models.py:66
+msgid "Contact"
+msgstr "Kontakt"
+
+#: models.py:58
+msgid "Member Status"
+msgstr "Mitgliederstatus"
+
+#: models.py:181
 msgid "Campaign Member"
 msgstr "Kampagnenmitglied"
 
+#: models.py:182 tour.py:81 views/core.py:677
 msgid "Campaign Members"
 msgstr "Kampagnenmitglieder"
 
+#: models.py:197
 msgid "This lead already has this campaign."
 msgstr "Dieser Lead ist bereits dieser Kampagne zugeordnet."
 
+#: models.py:206
 msgid "This contact already has this campaign."
 msgstr "Dieser Kontakt ist bereits dieser Kampagne zugeordnet."
 
+#: models.py:246
 msgid "New"
 msgstr "Neu"
 
+#: models.py:248
 msgid "In Progress"
 msgstr "In Bearbeitung"
 
+#: models.py:249
 msgid "Completed"
 msgstr "Abgeschlossen"
 
+#: models.py:250
 msgid "Aborted"
 msgstr "Abgebrochen"
 
+#: models.py:254
 msgid "Email"
 msgstr "E-Mail"
 
+#: models.py:255
 msgid "Event"
 msgstr "Veranstaltung"
 
+#: models.py:256
 msgid "Social Media"
 msgstr "Soziale Medien"
 
+#: models.py:257
 msgid "Other"
 msgstr "Andere"
 
+#: models.py:258
 msgid "Webinar"
 msgstr "Webinar"
 
+#: models.py:259
 msgid "Referral"
 msgstr "Empfehlung"
 
+#: models.py:260
 msgid "Advertisement"
 msgstr "Werbung"
 
+#: models.py:263
 msgid "Campaign Name"
 msgstr "Kampagnenname"
 
+#: models.py:267
 msgid "Campaign Owner"
 msgstr "Kampagneninhaber"
 
+#: models.py:274
 msgid "Status"
 msgstr "Status"
 
+#: models.py:279
 msgid "Start Date"
 msgstr "Startdatum"
 
+#: models.py:280
 msgid "End Date"
 msgstr "Enddatum"
 
+#: models.py:286
 msgid "Expected Revenue"
 msgstr "Erwarteter Umsatz"
 
+#: models.py:293
 msgid "Budget Cost"
 msgstr "Budgetkosten"
 
+#: models.py:300
 msgid "Actual Cost"
 msgstr "Tatsächliche Kosten"
 
+#: models.py:303
 msgid "Expected Response (%)"
 msgstr "Erwartete Rücklaufquote (%)"
 
+#: models.py:306
 msgid "Number Sent in Campaign"
 msgstr "Anzahl gesendet in der Kampagne"
 
+#: models.py:308
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:315
 msgid "Parent Campaign"
 msgstr "Übergeordnete Kampagne"
 
+#: models.py:319
 msgid "Leads in Campaign"
 msgstr "Leads in der Kampagne"
 
+#: models.py:322
 msgid "Converted Leads in Campaign"
 msgstr "Konvertierte Leads in der Kampagne"
 
+#: models.py:325
 msgid "Contacts in Campaign"
 msgstr "Kontakte in der Kampagne"
 
+#: models.py:328
 msgid "Opportunities in Campaign"
 msgstr "Verkaufschancen in der Kampagne"
 
+#: models.py:331
 msgid "Won Opportunities in Campaign"
 msgstr "Gewonnene Verkaufschancen in der Kampagne"
 
+#: models.py:337
 msgid "Value Opportunities in Campaign"
 msgstr "Wert der Verkaufschancen in der Kampagne"
 
+#: models.py:343
 msgid "Value Won Opportunities in Campaign"
 msgstr "Wert der gewonnenen Verkaufschancen in der Kampagne"
 
+#: models.py:346
 msgid "Responses in Campaign"
 msgstr "Rückmeldungen in der Kampagne"
 
+#: registration.py:49
 msgid "ROI %"
-msgstr ""
+msgstr "ROI %"
 
+#: templates/campaigns/campaign_hierarchy_modal.html:31
 msgid "Campaign Hierarchy"
 msgstr "Kampagnenhierarchie"
 
-msgid "Close"
-msgstr "Schließen"
+#: tour.py:28
+msgid "Working with the Campaigns List"
+msgstr "Arbeiten mit der Kampagnenliste"
 
+#: tour.py:30
+msgid ""
+"Find your marketing campaigns, switch layouts, select rows and add a new "
+"campaign."
+msgstr ""
+"Finden Sie Ihre Marketingkampagnen, wechseln Sie das Layout, wählen Sie "
+"Zeilen aus und fügen Sie eine neue Kampagne hinzu."
+
+#: tour.py:43
+msgid "campaigns"
+msgstr "Kampagnen"
+
+#: tour.py:45
+msgid "A campaign is a marketing effort, like an email, webinar or ad."
+msgstr ""
+"Eine Kampagne ist eine Marketingmaßnahme, zum Beispiel eine E-Mail, ein "
+"Webinar oder eine Anzeige."
+
+#: tour.py:48
+msgid "Add a new campaign here. A short form opens."
+msgstr ""
+"Fügen Sie hier eine neue Kampagne hinzu. Es öffnet sich ein kurzes Formular."
+
+#: tour.py:57
+msgid "Inside a Campaign"
+msgstr "In der Kampagne"
+
+#: tour.py:59
+msgid ""
+"The summary, status and tabs of a campaign: activity, members, related "
+"opportunities, notes and history."
+msgstr ""
+"Die Zusammenfassung, der Status und die Registerkarten einer Kampagne: "
+"Aktivitäten, Mitglieder, zugehörige Verkaufschancen, Notizen und Verlauf."
+
+#: tour.py:73
+msgid "One campaign in full: its dates, status and linked records."
+msgstr ""
+"Eine Kampagne im Überblick: ihre Termine, ihr Status und verknüpfte "
+"Datensätze."
+
+#: tour.py:76
+msgid ""
+"The campaign's status: New, Planned, In Progress, Completed or Aborted. "
+"Click one to update it."
+msgstr ""
+"Der Status der Kampagne: Neu, Geplant, In Bearbeitung, Abgeschlossen oder "
+"Abgebrochen. Klicken Sie auf einen Status, um ihn zu aktualisieren."
+
+#: tour.py:82
+msgid "The leads and contacts you are reaching."
+msgstr "Die Interessenten und Kontakte, die Sie erreichen."
+
+#: tour.py:86 views/core.py:718
+msgid "Child Campaigns"
+msgstr "Untergeordnete Kampagnen"
+
+#: tour.py:87
+msgid "Smaller campaigns that belong to this one."
+msgstr "Kleinere Kampagnen, die zu dieser gehören."
+
+#: tour.py:91 views/core.py:798
+msgid "Related Opportunities"
+msgstr "Zugehörige Verkaufschancen"
+
+#: tour.py:92
+msgid "Deals this campaign helped create."
+msgstr "Deals, zu denen diese Kampagne beigetragen hat."
+
+#: views/actions.py:69
 msgid "Campaign Information"
 msgstr "Kampagneninformationen"
 
+#: views/actions.py:70
 msgid "Financial Information"
 msgstr "Finanzinformationen"
 
+#: views/actions.py:71
 msgid "Additional Information"
 msgstr "Zusätzliche Informationen"
 
+#: views/actions.py:76 views/actions.py:115
+msgid "Single-Step Form"
+msgstr "Einstufiges Formular"
+
+#: views/actions.py:84 views/actions.py:123
+msgid "Multi-Step Form"
+msgstr "Mehrstufiges Formular"
+
+#: views/actions.py:151
 msgid "Change Owner"
 msgstr "Besitzer ändern"
 
+#: views/actions.py:214
 msgid "Add Child Campaign"
 msgstr "Unterkampagne hinzufügen"
 
-msgid "You must be logged in to perform this action."
-msgstr "Sie müssen angemeldet sein, um diese Aktion auszuführen."
-
+#: views/actions.py:242
 msgid "No parent campaign specified in the request."
 msgstr "Im Anfragevorgang wurde keine übergeordnete Kampagne angegeben."
 
+#: views/actions.py:250
 msgid "A campaign cannot be its own parent."
 msgstr "Eine Kampagne kann nicht ihre eigene übergeordnete Kampagne sein."
 
+#: views/actions.py:255
 msgid "This campaign already has a parent campaign."
 msgstr "Diese Kampagne hat bereits eine übergeordnete Kampagne."
 
+#: views/actions.py:265
 msgid "Child campaign assigned successfully."
 msgstr "Untergeordnete Kampagne erfolgreich zugewiesen."
 
+#: views/actions.py:276
 msgid "Invalid parent campaign ID format."
 msgstr "Ungültiges Format der übergeordneten Kampagnen-ID."
 
+#: views/actions.py:309
 msgid "You don't have permission to perform this action."
 msgstr "Sie haben keine Berechtigung, diese Aktion auszuführen."
 
+#: views/actions.py:317
 msgid "This campaign doesn't have a parent campaign."
 msgstr "Diese Kampagne hat keine übergeordnete Kampagne."
 
+#: views/actions.py:330
+#, python-brace-format
+msgid ""
+"Successfully removed {child_campaign.campaign_name} from {parent_campaign."
+"campaign_name}'s child campaigns."
+msgstr ""
+"{child_campaign.campaign_name} wurde erfolgreich aus den Unterkampagnen von "
+"{parent_campaign.campaign_name} entfernt."
+
+#: views/actions.py:339
 msgid "An error occurred while removing the child campaign."
 msgstr "Beim Entfernen der Unterkampagne ist ein Fehler aufgetreten."
 
+#: views/actions.py:354 views/actions.py:535
 msgid "Add to Campaign"
 msgstr "Zur Kampagne hinzufügen"
 
+#: views/actions.py:428
 msgid "Add Campaign Members"
 msgstr "Kampagnenmitglieder hinzufügen"
 
+#: views/core.py:205
 msgid "Duplicate"
 msgstr "Duplizieren"
 
+#: views/core.py:764
 msgid "View Hierarchy"
 msgstr "Hierarchie anzeigen"
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_campaign.campaign_name} from "
-#~ "{parent_campaign.campaign_name}'s child campaigns."
-#~ msgstr ""
-#~ "{child_campaign.campaign_name} wurde erfolgreich aus den Unterkampagnen "
-#~ "von {parent_campaign.campaign_name} entfernt."

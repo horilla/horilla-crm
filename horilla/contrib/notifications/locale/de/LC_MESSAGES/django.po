@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,114 +16,180 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:29 menu.py:19 models.py:83 templates/notification_list.html:4
+#: templates/notification_list.html:5 templates/notification_list.html:22
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
+#: delivery.py:101
+msgid "Send as Notification"
+msgstr "Als Benachrichtigung senden"
+
+#: forms.py:59
 msgid "Template title is required."
 msgstr "Vorlagentitel ist erforderlich."
 
+#: forms.py:74
 msgid "Template message is required."
 msgstr "Vorlagennachricht ist erforderlich."
 
+#: models.py:68
 msgid ""
 "URL contains potentially dangerous content. Please remove any scripts or "
 "malicious code."
 msgstr ""
-"Die URL enthaelt potenziell gefaehrlichen Inhalt. Bitte entfernen Sie alle "
-"Skripte oder schaedlichen Code."
+"Die URL enthält potenziell gefährlichen Inhalt. Bitte entfernen Sie alle "
+"Skripte oder schädlichen Code."
 
+#: models.py:82
 msgid "Notification"
 msgstr "Benachrichtigung"
 
+#: models.py:99
 msgid "muted"
 msgstr "stummgeschaltet"
 
+#: models.py:99
 msgid "unmuted"
 msgstr "nicht stummgeschaltet"
 
+#: models.py:105
 msgid "Notification Sound Preference"
 msgstr "Benachrichtigungston-Einstellung"
 
+#: models.py:106
 msgid "Notification Sound Preferences"
 msgstr "Benachrichtigungston-Einstellungen"
 
+#: models.py:114
 msgid "Template Title"
 msgstr "Vorlagentitel"
 
+#: models.py:115
 msgid "Message"
 msgstr "Nachricht"
 
+#: models.py:122
 msgid "Related Model"
-msgstr "Verknuepftes Modell"
+msgstr "Verknüpftes Modell"
 
+#: models.py:146
+msgid "A notification template with this title already exists in this company."
+msgstr ""
+"In diesem Unternehmen existiert bereits eine Benachrichtigungsvorlage mit "
+"diesem Titel."
+
+#: models.py:160
 msgid "Notification Template"
 msgstr "Benachrichtigungsvorlage"
 
+#: models.py:161
 msgid "Notification Templates"
 msgstr "Benachrichtigungsvorlagen"
 
+#: models.py:168
+msgid "General"
+msgstr "Allgemein"
+
+#: templates/notification_list.html:28 templates/notification_list.html:29
 msgid "Unmute notifications"
 msgstr "Benachrichtigungen nicht stummschalten"
 
+#: templates/notification_list.html:28 templates/notification_list.html:29
 msgid "Mute notifications"
 msgstr "Benachrichtigungen stummschalten"
 
+#: templates/notification_list.html:43 templates/notification_list.html:44
 msgid "Mark all as read"
 msgstr "Alle als gelesen markieren"
 
+#: templates/notification_list.html:87 templates/notification_list.html:162
+#: templates/sidebar_list.html:48
+#, python-format
+msgid "%(time)s ago by %(sender)s"
+msgstr "vor %(time)s von %(sender)s"
+
+#: templates/notification_list.html:89 templates/notification_list.html:164
+#: templates/sidebar_list.html:50
+#, python-format
+msgid "%(time)s ago by "
+msgstr "vor %(time)s von "
+
+#: templates/notification_list.html:89 templates/notification_list.html:164
+#: templates/sidebar_list.html:50
+msgid "System"
+msgstr "System"
+
+#: templates/notification_list.html:95
 msgid "No unread notifications"
 msgstr "Keine ungelesenen Benachrichtigungen"
 
+#: templates/notification_list.html:106
 msgid "View all Notification"
 msgstr "Alle Benachrichtigungen anzeigen"
 
+#: templates/notification_list.html:119 templates/sidebar_list.html:7
 msgid "All Notifications"
 msgstr "Alle Benachrichtigungen"
 
+#: templates/notification_list.html:133 templates/sidebar_list.html:21
 msgid "Clear All"
-msgstr "Alle loeschen"
+msgstr "Alle löschen"
 
+#: templates/notification_list.html:172 templates/sidebar_list.html:57
 msgid "No notifications"
 msgstr "Keine Benachrichtigungen"
 
-msgid "Close"
-msgstr "Schliessen"
-
+#: templates/notification_template/template_form.html:33
 msgid "Enter Template Title"
 msgstr "Vorlagentitel eingeben"
 
+#: templates/notification_template/template_form.html:54
 msgid "Select content type (optional)"
-msgstr "Inhaltstyp auswaehlen (optional)"
+msgstr "Inhaltstyp auswählen (optional)"
 
-msgid "Insert Field"
-msgstr "Feld einfuegen"
-
+#: templates/notification_template/template_form.html:85
 msgid "Loading..."
 msgstr "Wird geladen..."
 
+#: views/core.py:41 views/core.py:95
+msgid "The requested record does not exist."
+msgstr "Der angeforderte Datensatz existiert nicht."
+
+#: views/core.py:62
 msgid "All notifications marked as read."
 msgstr "Alle Benachrichtigungen als gelesen markiert."
 
+#: views/core.py:97
 msgid "Notification Deleted."
 msgstr "Benachrichtigung geloescht."
 
+#: views/notification_template.py:65
 msgid "Customize the content of notifications sent to your users."
 msgstr ""
+"Passen Sie den Inhalt der Benachrichtigungen an, die an Ihre Benutzer "
+"gesendet werden."
 
-msgid "Update Notification Template"
-msgstr "Benachrichtigungsvorlage aktualisieren"
+#: views/notification_template.py:225
+msgid "Edit Notification Template"
+msgstr "Benachrichtigungsvorlage bearbeiten"
 
-msgid "Update Template"
-msgstr "Vorlage aktualisieren"
+#: views/notification_template.py:226
+msgid "Edit Template"
+msgstr "Vorlage bearbeiten"
 
+#: views/notification_template.py:229
 msgid "Create Notification Template"
 msgstr "Benachrichtigungsvorlage erstellen"
 
+#: views/notification_template.py:230
 msgid "Save Template"
 msgstr "Vorlage speichern"
 
+#: views/notification_template.py:257
 msgid "Notification template \"{}\" updated successfully."
 msgstr "Benachrichtigungsvorlage \"{}\" erfolgreich aktualisiert."
 
+#: views/notification_template.py:264
 msgid "Notification template \"{}\" created successfully."
 msgstr "Benachrichtigungsvorlage \"{}\" erfolgreich erstellt."

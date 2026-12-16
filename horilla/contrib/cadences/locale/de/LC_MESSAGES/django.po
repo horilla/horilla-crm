@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,24 +16,151 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:12
 msgid "Module for managing cadence workflows and runtime activity sequences."
 msgstr ""
 "Modul zur Verwaltung von Kadenz-Workflows und Laufzeit-Aktivitaetssequenzen."
 
+#: __version__.py:17
+msgid ""
+"Cadence enrolment and the Cadences tab follow the record's access like its "
+"other tabs, without cadence permissions, and enrolment is blocked on locked "
+"records. Follow-ups follow the cadence permissions. The cadence report "
+"counts only the activities and mails a user may see and no longer needs the "
+"activity permission. The follow-up fields a type needs are required, with "
+"one standard error per field."
+msgstr ""
+"Die Kadenz-Einschreibung und der Tab „Kadenzen“ folgen wie die anderen Tabs "
+"den Zugriffsrechten des Datensatzes, ohne Kadenzberechtigungen, und die "
+"Einschreibung wird bei gesperrten Datensätzen blockiert. Folgeaktionen "
+"folgen den Kadenzberechtigungen. Der Kadenzbericht zählt nur die Aktivitäten "
+"und E-Mails, die ein Benutzer sehen darf, und benötigt die "
+"Aktivitätsberechtigung nicht mehr. Die für einen Typ benötigten Felder der "
+"Folgeaktion sind erforderlich, mit einer Standardfehlermeldung pro Feld."
+
+#: __version__.py:26
+msgid ""
+"Add spacing between the Edit and View Reports buttons on the cadence detail "
+"board."
+msgstr ""
+"Abstand zwischen den Schaltflächen „Bearbeiten“ und „Berichte anzeigen“ auf "
+"dem Kadenz-Detailboard hinzufügen."
+
+#: __version__.py:31
+msgid ""
+"Assign task and call follow-ups to the record owner. Stop an automatic run "
+"when the record no longer meets the cadence conditions, and cancel what is "
+"still pending. List search covers cadence fields."
+msgstr ""
+"Aufgaben- und Anruf-Folgeaktionen dem Datensatzbesitzer zuweisen. Einen "
+"automatischen Lauf stoppen, wenn der Datensatz die Kadenzbedingungen nicht "
+"mehr erfüllt, und noch ausstehende Aktionen abbrechen. Die Listensuche "
+"umfasst Kadenzfelder."
+
+#: __version__.py:37
+msgid ""
+"Honor the Do This delay (minutes, hours, days, months) of a follow-up. "
+"Delayed follow-ups are scheduled and created by a Celery beat task, and the "
+"enrollment stays ongoing while one is pending. A follow-up can also send "
+"through a registered delivery channel, such as a notification, besides a "
+"task, a call or an email. The add button reads Add Follow Up."
+msgstr ""
+"Die Verzögerung „Do This“ (Minuten, Stunden, Tage, Monate) einer Folgeaktion "
+"berücksichtigen. Verzögerte Folgeaktionen werden von einer Celery-Beat-"
+"Aufgabe geplant und erstellt, und die Einschreibung bleibt laufend, solange "
+"eine aussteht. Eine Folgeaktion kann zusätzlich zu einer Aufgabe, einem "
+"Anruf oder einer E-Mail auch über einen registrierten Zustellkanal senden, "
+"etwa eine Benachrichtigung. Die Schaltfläche zum Hinzufügen heißt "
+"„Folgeaktion hinzufügen“."
+
+#: __version__.py:45
+msgid ""
+"Add cadence enrollments, so a record can be enrolled and un-enrolled by hand "
+"from its Cadence tab, and each run keeps its own activities. Allow several "
+"first follow-ups, rework the add buttons and highlight the path on hover. "
+"The detail page uses the shared navbar, and the feature registers without "
+"auto-registering every model."
+msgstr ""
+"Kadenz-Einschreibungen hinzufügen, sodass ein Datensatz über seinen Kadenz-"
+"Tab manuell ein- und ausgeschrieben werden kann und jeder Lauf seine eigenen "
+"Aktivitäten behält. Mehrere erste Folgeaktionen zulassen, die Schaltflächen "
+"zum Hinzufügen überarbeiten und den Pfad beim Überfahren hervorheben. Die "
+"Detailseite verwendet die gemeinsame Navigationsleiste, und die Funktion "
+"registriert sich, ohne automatisch jedes Modell zu registrieren."
+
+#: __version__.py:53
+msgid ""
+"Require cadences.view_cadence on the cadence report and navbar. Show the 404 "
+"page when the cadence in a report is missing."
+msgstr ""
+"cadences.view_cadence für den Kadenzbericht und die Navigationsleiste "
+"verlangen. Die 404-Seite anzeigen, wenn die Kadenz in einem Bericht fehlt."
+
+#: __version__.py:58
+msgid "Add settings nav description for Cadence."
+msgstr "Beschreibung in der Einstellungsnavigation für Kadenz hinzufügen."
+
+#: __version__.py:62
+msgid ""
+"Replace runtime injection with a ViewExtension. Reuse prefetched cadence "
+"conditions on lead record tabs."
+msgstr ""
+"Laufzeit-Injektion durch eine ViewExtension ersetzen. Vorab geladene "
+"Kadenzbedingungen auf den Tabs von Interessenten-Datensätzen wiederverwenden."
+
+#: __version__.py:67
+msgid ""
+"Validate outgoing mail configuration before enabling cadence email features."
+msgstr ""
+"Die Konfiguration für ausgehende E-Mails prüfen, bevor E-Mail-Funktionen der "
+"Kadenz aktiviert werden."
+
+#: __version__.py:71
+msgid ""
+"Use the shared is_active toggle column partial. Derive list column labels "
+"from model verbose_name; wrap remaining form strings with gettext."
+msgstr ""
+"Die gemeinsame Teilvorlage der is_active-Umschaltspalte verwenden. "
+"Bezeichnungen der Listenspalten aus dem verbose_name des Modells ableiten; "
+"verbleibende Formularzeichenketten mit gettext umschließen."
+
+#: __version__.py:76
+msgid ""
+"Decouple the Cadence tab from generics/CRM into a cadences extension. Apply "
+"runtime viewport fit on the cadence settings view."
+msgstr ""
+"Den Kadenz-Tab von generics/CRM entkoppeln und in eine Kadenz-Erweiterung "
+"auslagern. Laufzeit-Viewport-Anpassung auf die Kadenz-Einstellungsansicht "
+"anwenden."
+
+#: __version__.py:81
+msgid ""
+"Stop rendering blank cards for branch parents without a continuation. Extend "
+"the New Lead Outreach demo cadence with a multi-stage follow-up flow."
+msgstr ""
+"Keine leeren Karten mehr für Verzweigungs-Elternelemente ohne Fortsetzung "
+"darstellen. Die Demo-Kadenz „Neuer Interessent – Outreach“ um einen "
+"mehrstufigen Folgeablauf erweitern."
+
+#: __version__.py:86
 msgid ""
 "Standardized exception chaining in cadence forms to preserve root-cause "
 "tracebacks."
 msgstr ""
+"Ausnahmeverkettung in Kadenz-Formularen vereinheitlicht, damit die Traceback-"
+"Informationen zur Ursache erhalten bleiben."
 
+#: __version__.py:90
 msgid ""
 "Migrated signal and timezone imports to the horilla shims, standardized "
 "first-party import groups, and added class and method docstrings for pylint "
 "compliance."
 msgstr ""
 "Signal- und Zeitzonenimporte zu den horilla-Shims migriert, interne "
-"Importgruppen standardisiert und Docstrings fuer Klassen und Methoden zur "
-"pylint-Konformitaet hinzugefuegt."
+"Importgruppen standardisiert und Docstrings für Klassen und Methoden zur "
+"pylint-Konformität hinzugefuegt."
 
+#: __version__.py:95
 msgid ""
 "Cadence forms aligned with HorillaModelForm layout: field_order, Meta.fields "
 "= \"__all__\", Meta.exclude, and keep_on_form; save logic and HTMX unchanged."
@@ -42,6 +169,7 @@ msgstr ""
 "Meta.fields, Meta.exclude und keep_on_form; Speicherlogik und HTMX "
 "unveraendert."
 
+#: __version__.py:100
 msgid ""
 "Release 1.10: cadences ship under contrib with app label cadences. Signals, "
 "registrations, URLs, and static paths updated to match the new contrib "
@@ -51,406 +179,906 @@ msgstr ""
 "ausgeliefert. Signale, Registrierungen, URLs und statische Pfade wurden "
 "aktualisiert."
 
+#: __version__.py:105
 msgid ""
 "Implemented cadence signals for runtime activities, enabling automated "
 "cadence-driven workflow execution and activity tracking."
 msgstr ""
-"Kadenzsignale fuer Laufzeitaktivitaeten implementiert, die automatisierte "
-"kadenzgesteuerte Workflow-Ausfuehrung und Aktivitaetsverfolgung ermoeglichen."
+"Kadenzsignale für Laufzeitaktivitäten implementiert, die automatisierte "
+"kadenzgesteuerte Workflow-Ausführung und Aktivitätsverfolgung ermoeglichen."
 
+#: apps.py:20 forms.py:841 menu.py:17 models.py:54 views/core.py:58
+#: views/record_tab.py:86
 msgid "Cadences"
 msgstr "Kadenzen"
 
-msgid "At least one condition is required."
-msgstr "Mindestens eine Bedingung ist erforderlich."
-
-msgid "Each condition row must include Field, Operator, and Value."
-msgstr "Jede Bedingungszeile muss Feld, Operator und Wert enthalten."
-
-msgid "Mail to"
-msgstr "Mail senden an"
-
-msgid ""
-"Choose which user or email field on the record should receive this mail."
-msgstr ""
-"Waehlen Sie, welches Benutzer- oder E-Mail-Feld im Datensatz diese E-Mail "
-"erhalten soll."
-
-msgid ""
-"Email follow-up is unavailable until an outgoing mail server is configured."
-msgstr ""
-"E-Mail-Follow-up ist nicht verfuegbar, bis ein ausgehender Mailserver "
-"konfiguriert ist."
-
-msgid "Parent follow-up is required for this stage."
-msgstr "Uebergeordnetes Follow-up ist fuer diese Stufe erforderlich."
-
-msgid "Invalid cadence for branch."
-msgstr "Ungueltige Kadenz fuer den Zweig."
-
-msgid "Parent must belong to the previous follow-up stage."
-msgstr ""
-"Das uebergeordnete Element muss zur vorherigen Follow-up-Stufe gehoeren."
-
-msgid "Name"
-msgstr "Name"
-
-msgid "Module"
-msgstr "Modul"
-
-msgid "Target module"
-msgstr "Zielmodul"
-
-msgid "Description"
-msgstr "Beschreibung"
-
-msgid "Cadence"
-msgstr "Kadenz"
-
-msgid "Field Name"
-msgstr "Feldname"
-
-msgid "Operator"
-msgstr "Operator"
-
-msgid "Value"
-msgstr "Wert"
-
-msgid "AND"
-msgstr "UND"
-
-msgid "OR"
-msgstr "ODER"
-
-msgid "Logical Operator"
-msgstr "Logischer Operator"
-
-msgid "Order"
-msgstr "Reihenfolge"
-
-msgid "Cadence Condition"
-msgstr "Kadenzbedingung"
-
-msgid "Cadence Conditions"
-msgstr "Kadenzbedingungen"
-
+#: followup_types.py:21 views/cadence_report.py:150 views/detail.py:239
+#: views/record_tab.py:213
 msgid "Task"
 msgstr "Aufgabe"
 
+#: followup_types.py:22 views/cadence_report.py:157 views/detail.py:239
+#: views/record_tab.py:213
 msgid "Call"
 msgstr "Anruf"
 
+#: followup_types.py:23 views/cadence_report.py:164 views/detail.py:239
+#: views/record_tab.py:213
 msgid "Email"
 msgstr "E-Mail"
 
-msgid "Overdue"
-msgstr "Ueberfaellig"
+#: forms.py:187 forms.py:209
+msgid "At least one condition is required."
+msgstr "Mindestens eine Bedingung ist erforderlich."
 
-msgid "Immediately"
-msgstr "Sofort"
+#: forms.py:206
+msgid "Each condition row must include Field, Operator, and Value."
+msgstr "Jede Bedingungszeile muss Feld, Operator und Wert enthalten."
 
-msgid "Minute"
-msgstr "Minute"
+#: forms.py:288
+msgid "Enter number of days"
+msgstr "Anzahl der Tage eingeben"
 
-msgid "Hour"
-msgstr "Stunde"
+#: forms.py:292
+msgid "Enter a number"
+msgstr "Zahl eingeben"
 
-msgid "Day"
-msgstr "Tag"
-
-msgid "Month"
-msgstr "Monat"
-
-msgid "Follow up"
-msgstr "Follow-up"
-
-msgid "Stage number (1 = first follow-up)."
-msgstr "Stufennummer (1 = erstes Follow-up)."
-
-msgid "Follow up Type"
-msgstr "Follow-up-Typ"
-
-msgid "Branched from"
-msgstr "Abgezweigt von"
-
-#, fuzzy
-#| msgid ""
-#| "Set when this step was created from a specific parent card's + (next "
-#| "stage)."
-msgid ""
-"Set when this step was created from a specific parent card’s + (next stage)."
-msgstr ""
-"Wird gesetzt, wenn dieser Schritt ueber das +-Symbol einer uebergeordneten "
-"Karte erstellt wurde."
-
-msgid "Do This"
-msgstr "Dies tun"
-
-msgid "Do This Value"
-msgstr "Wert fuer Dies tun"
-
-msgid "Required for minute/hour/day/month."
-msgstr "Erforderlich fuer Minute/Stunde/Tag/Monat."
-
-msgid "After Previous Status Is"
-msgstr "Nachdem der vorherige Status ist"
-
-msgid "Required from follow up 2 onwards."
-msgstr "Ab Follow-up 2 erforderlich."
-
-msgid "Subject"
-msgstr "Betreff"
-
-msgid "Trigger Date + Days"
-msgstr "Ausloesedatum + Tage"
-
-msgid "Status"
-msgstr "Status"
-
-msgid "Priority"
-msgstr "Prioritaet"
-
-msgid "Task Owner"
-msgstr "Aufgabenverantwortlicher"
-
-msgid "Call Type"
-msgstr "Anruftyp"
-
-msgid "Call Status"
-msgstr "Anrufstatus"
-
-msgid "Call Start + Days"
-msgstr "Anrufbeginn + Tage"
-
-msgid "Call Owner"
-msgstr "Anrufverantwortlicher"
-
-msgid "Purpose"
-msgstr "Zweck"
-
-msgid "Recipients for this step. Choose user/email fields from the record"
-msgstr ""
-"Empfaenger fuer diesen Schritt. Waehlen Sie Benutzer-/E-Mail-Felder aus dem "
-"Datensatz."
-
+#: forms.py:473 models.py:319
 msgid "Mail Template"
 msgstr "E-Mail-Vorlage"
 
-msgid "Cadence Follow up"
-msgstr "Kadenz-Follow-up"
+#: forms.py:473 templates/cadence_detail.html:177
+msgid "Template"
+msgstr "Vorlage"
 
-msgid "Cadence Follow ups"
-msgstr "Kadenz-Follow-ups"
+#: forms.py:474
+msgid "The text of the message, rendered for the record."
+msgstr "Der Text der Nachricht, für den Datensatz aufbereitet."
 
-msgid "Follow up 1 can only contain one item."
-msgstr "Follow-up 1 kann nur einen Eintrag enthalten."
+#: forms.py:494
+msgid "Send to"
+msgstr "Senden an"
 
+#: forms.py:495
+msgid "Who on the record receives this message."
+msgstr "Wer im Datensatz diese Nachricht erhält."
+
+#: forms.py:513
+#, python-format
+msgid "%(followup_type)s is not an available follow-up type."
+msgstr "%(followup_type)s ist kein verfügbarer Folgeaktionstyp."
+
+#: forms.py:564
+msgid "Mail to"
+msgstr "Mail senden an"
+
+#: forms.py:566
+msgid ""
+"Choose which user or email field on the record should receive this mail."
+msgstr ""
+"Wählen Sie, welches Benutzer- oder E-Mail-Feld im Datensatz diese E-Mail "
+"erhalten soll."
+
+#: forms.py:612
+msgid ""
+"Email follow-up is unavailable until an outgoing mail server is configured."
+msgstr ""
+"E-Mail-Follow-up ist nicht verfügbar, bis ein ausgehender Mailserver "
+"konfiguriert ist."
+
+#: forms.py:618 forms.py:623 models.py:442 models.py:450
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: forms.py:641
+msgid "Parent follow-up is required for this stage."
+msgstr "Übergeordnetes Follow-up ist für diese Stufe erforderlich."
+
+#: forms.py:645
+msgid "Invalid cadence for branch."
+msgstr "Ungültige Kadenz für den Zweig."
+
+#: forms.py:649
+msgid "Parent must belong to the previous follow-up stage."
+msgstr ""
+"Das übergeordnete Element muss zur vorherigen Follow-up-Stufe gehoeren."
+
+#: forms.py:705
+msgid "When the previous Task is"
+msgstr "Wenn die vorherige Aufgabe"
+
+#: forms.py:706
+msgid "When the previous Call is"
+msgstr "Wenn der vorherige Anruf"
+
+#: forms.py:707
+msgid "When the previous Email is"
+msgstr "Wenn die vorherige E-Mail"
+
+#: forms.py:710
+msgid "When the previous message is"
+msgstr "Wenn die vorherige Nachricht"
+
+#: forms.py:711
+msgid "When the previous follow-up is"
+msgstr "Wenn die vorherige Folgeaktion"
+
+#: forms.py:741 forms.py:755 views/cadence_report.py:378
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: forms.py:742 forms.py:756 models.py:502 models.py:654
+#: views/cadence_report.py:245 views/cadence_report.py:377
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: forms.py:743 forms.py:757 models.py:155 views/cadence_report.py:379
+msgid "Overdue"
+msgstr "Überfällig"
+
+#: forms.py:744 forms.py:758 models.py:656 views/cadence_report.py:380
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: forms.py:752 services.py:1140 views/detail.py:271
+msgid "Sent"
+msgstr "Gesendet"
+
+#: forms.py:759
+msgid "In Progress"
+msgstr "In Bearbeitung"
+
+#: forms.py:760
+msgid "Not Started"
+msgstr "Nicht begonnen"
+
+#: forms.py:843
+msgid ""
+"Select one or more cadences. Each starts from its first follow-up, even if "
+"the cadence conditions are not met."
+msgstr ""
+"Wählen Sie eine oder mehrere Kadenzen aus. Jede beginnt mit ihrer ersten "
+"Folgeaktion, auch wenn die Kadenzbedingungen nicht erfüllt sind."
+
+#: forms.py:853
+msgid "Select cadences"
+msgstr "Kadenzen auswählen"
+
+#: forms.py:912
+#, python-format
+msgid ""
+"Could not start %(cadence)s: no follow-up could be created. Check that an "
+"outgoing mail server is set up for email follow-ups."
+msgstr ""
+"%(cadence)s konnte nicht gestartet werden: Es konnte keine Folgeaktion "
+"erstellt werden. Prüfen Sie, ob für E-Mail-Folgeaktionen ein "
+"Postausgangsserver eingerichtet ist."
+
+#: models.py:40
+msgid "Name"
+msgstr "Name"
+
+#: models.py:44
+msgid "Module"
+msgstr "Modul"
+
+#: models.py:46
+msgid "Target module"
+msgstr "Zielmodul"
+
+#: models.py:48
+msgid "Description"
+msgstr "Beschreibung"
+
+#: models.py:53 models.py:120 models.py:169 models.py:515 view_extensions.py:87
+msgid "Cadence"
+msgstr "Kadenz"
+
+#: models.py:122
+msgid "Field Name"
+msgstr "Feldname"
+
+#: models.py:124
+msgid "Operator"
+msgstr "Operator"
+
+#: models.py:126
+msgid "Value"
+msgstr "Wert"
+
+#: models.py:129
+msgid "AND"
+msgstr "UND"
+
+#: models.py:129
+msgid "OR"
+msgstr "ODER"
+
+#: models.py:131
+msgid "Logical Operator"
+msgstr "Logischer Operator"
+
+#: models.py:133 models.py:180
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: models.py:138
+msgid "Cadence Condition"
+msgstr "Kadenzbedingung"
+
+#: models.py:139
+msgid "Cadence Conditions"
+msgstr "Kadenzbedingungen"
+
+#: models.py:158 templates/cadence_detail.html:136
+msgid "Immediately"
+msgstr "Sofort"
+
+#: models.py:159
+msgid "Minute"
+msgstr "Minute"
+
+#: models.py:160
+msgid "Hour"
+msgstr "Stunde"
+
+#: models.py:161
+msgid "Day"
+msgstr "Tag"
+
+#: models.py:162
+msgid "Month"
+msgstr "Monat"
+
+#: models.py:173 models.py:669
+msgid "Follow Up"
+msgstr "Folgeaktion"
+
+#: models.py:174
+msgid "Stage number (1 = first follow-up)."
+msgstr "Stufennummer (1 = erstes Follow-up)."
+
+#: models.py:178
+msgid "Follow Up Type"
+msgstr "Folgeaktionstyp"
+
+#: models.py:187
+msgid "Branched From"
+msgstr "Verzweigt von"
+
+#: models.py:189
+msgid ""
+"Set when this step was created from a specific parent card’s + (next stage)."
+msgstr ""
+"Wird gesetzt, wenn dieser Schritt über das + (nächste Phase) einer "
+"bestimmten übergeordneten Karte erstellt wurde."
+
+#: models.py:197
+msgid "Do This"
+msgstr "Dies tun"
+
+#: models.py:199
+msgid ""
+"When to create this follow-up once it is triggered: immediately, or after a "
+"delay of minutes, hours, days or months."
+msgstr ""
+"Wann diese Folgeaktion nach ihrer Auslösung erstellt wird: sofort oder nach "
+"einer Verzögerung von Minuten, Stunden, Tagen oder Monaten."
+
+#: models.py:206
+msgid "Wait for"
+msgstr "Warten auf"
+
+#: models.py:208
+msgid ""
+"Number of minutes, hours, days or months (the unit chosen in Do This) to "
+"wait before this follow-up is created."
+msgstr ""
+"Anzahl der Minuten, Stunden, Tage oder Monate (die unter „Do This“ gewählte "
+"Einheit), die gewartet wird, bevor diese Folgeaktion erstellt wird."
+
+#: models.py:217
+msgid "After Previous Status Is"
+msgstr "Nachdem der vorherige Status ist"
+
+#: models.py:219
+msgid ""
+"Create this follow-up when the previous follow-up reaches this status. "
+"Several follow-ups can use the same status; they are all created together."
+msgstr ""
+"Diese Folgeaktion erstellen, wenn die vorherige Folgeaktion diesen Status "
+"erreicht. Mehrere Folgeaktionen können denselben Status verwenden; sie "
+"werden alle zusammen erstellt."
+
+#: models.py:226 templates/cadence_detail.html:163
+msgid "Subject"
+msgstr "Betreff"
+
+#: models.py:231
+msgid "Due Date (days after trigger)"
+msgstr "Fälligkeitsdatum (Tage nach Auslösung)"
+
+#: models.py:233
+msgid ""
+"Due date of the task, counted in days from the moment this follow-up is "
+"triggered. 0 = due the same day, 1 = due the next day."
+msgstr ""
+"Fälligkeitsdatum der Aufgabe, gezählt in Tagen ab dem Zeitpunkt, zu dem "
+"diese Folgeaktion ausgelöst wird. 0 = am selben Tag fällig, 1 = am nächsten "
+"Tag fällig."
+
+#: models.py:242 models.py:677
+msgid "Status"
+msgstr "Status"
+
+#: models.py:249
+msgid "Priority"
+msgstr "Priorität"
+
+#: models.py:257
+msgid "Task Owner"
+msgstr "Aufgabenverantwortlicher"
+
+#: models.py:261
+msgid "Assign Task to Record Owner"
+msgstr "Aufgabe dem Datensatzbesitzer zuweisen"
+
+#: models.py:263
+msgid ""
+"Give the task to the owner of the enrolled record. Task Owner is used when "
+"the record has no owner, then the creator of the cadence."
+msgstr ""
+"Die Aufgabe dem Besitzer des eingeschriebenen Datensatzes geben. Hat der "
+"Datensatz keinen Besitzer, wird der Aufgabenbesitzer verwendet, danach der "
+"Ersteller der Kadenz."
+
+#: models.py:270
+msgid "Call Type"
+msgstr "Anruftyp"
+
+#: models.py:273
+msgid "Call Status"
+msgstr "Anrufstatus"
+
+#: models.py:278
+msgid "Call Date (days after trigger)"
+msgstr "Anrufdatum (Tage nach Auslösung)"
+
+#: models.py:280
+msgid ""
+"Start date of the call, counted in days from the moment this follow-up is "
+"triggered. 0 = same day, 1 = next day."
+msgstr ""
+"Startdatum des Anrufs, gezählt in Tagen ab dem Zeitpunkt, zu dem diese "
+"Folgeaktion ausgelöst wird. 0 = am selben Tag, 1 = am nächsten Tag."
+
+#: models.py:290
+msgid "Call Owner"
+msgstr "Anrufverantwortlicher"
+
+#: models.py:294
+msgid "Assign Call to Record Owner"
+msgstr "Anruf dem Datensatzbesitzer zuweisen"
+
+#: models.py:296
+msgid ""
+"Give the call to the owner of the enrolled record. Call Owner is used when "
+"the record has no owner, then the creator of the cadence."
+msgstr ""
+"Den Anruf dem Besitzer des eingeschriebenen Datensatzes geben. Hat der "
+"Datensatz keinen Besitzer, wird der Anrufbesitzer verwendet, danach der "
+"Ersteller der Kadenz."
+
+#: models.py:301 templates/cadence_detail.html:170
+msgid "Purpose"
+msgstr "Zweck"
+
+#: models.py:308
+msgid "Mail To"
+msgstr "E-Mail an"
+
+#: models.py:310
+msgid "Recipients for this step. Choose user/email fields from the record"
+msgstr ""
+"Empfänger für diesen Schritt. Wählen Sie Benutzer-/E-Mail-Felder aus dem "
+"Datensatz."
+
+#: models.py:326
+msgid "Channel Settings"
+msgstr "Kanaleinstellungen"
+
+#: models.py:328
+msgid ""
+"A delivery channel follow-up: {template_id, to}. template_id is a "
+"notification template, or a mail template for a channel that sends mail."
+msgstr ""
+"Eine Folgeaktion über einen Zustellkanal: {template_id, to}. template_id ist "
+"eine Benachrichtigungsvorlage oder, bei einem Kanal, der E-Mails sendet, "
+"eine E-Mail-Vorlage."
+
+#: models.py:336
+msgid "Cadence Follow Up"
+msgstr "Kadenz-Folgeaktion"
+
+#: models.py:337
+msgid "Cadence Follow Ups"
+msgstr "Kadenz-Folgeaktionen"
+
+#: models.py:426
 msgid "Select status condition from previous follow-up."
 msgstr "Statusbedingung aus dem vorherigen Follow-up auswaehlen."
 
+#: models.py:435
 msgid "Cannot add this follow-up before creating previous follow-up bucket."
 msgstr ""
-"Dieses Follow-up kann nicht hinzugefuegt werden, bevor der vorherige Follow-"
+"Dieses Follow-up kann nicht hinzugefügt werden, bevor der vorherige Follow-"
 "up-Bereich erstellt wurde."
 
-msgid "Enter value for selected Do This unit."
-msgstr "Geben Sie den Wert fuer die ausgewaehlte Einheit von Dies tun ein."
+#: models.py:465
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before adding an email follow-up."
+msgstr ""
+"Es ist keine Konfiguration für ausgehende E-Mails eingerichtet. Bitte "
+"konfigurieren Sie einen Mailserver, bevor Sie eine E-Mail-Folgeaktion "
+"hinzufügen."
 
-msgid "This field is required for selected follow-up type."
-msgstr "Dieses Feld ist fuer den ausgewaehlten Follow-up-Typ erforderlich."
-
+#: models.py:478
 msgid "Invalid follow-up type."
-msgstr "Ungueltiger Follow-up-Typ."
+msgstr "Ungültiger Follow-up-Typ."
 
-msgid "Back"
-msgstr "Zurueck"
+#: models.py:501
+msgid "Ongoing"
+msgstr "Laufend"
 
-msgid "Edit"
-msgstr "Bearbeiten"
+#: models.py:503 models.py:640
+msgid "Un-enrolled"
+msgstr "Ausgeschrieben"
 
-msgid "View Reports"
-msgstr "Berichte anzeigen"
+#: models.py:504 models.py:655 views/cadence_report.py:531
+msgid "Failed"
+msgstr "Fehlgeschlagen"
 
+#: models.py:507 models.py:629
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: models.py:508
+msgid "Manual"
+msgstr "Manuell"
+
+#: models.py:520
+msgid "Related Content Type"
+msgstr "Verknüpfter Inhaltstyp"
+
+#: models.py:522
+msgid "Related To"
+msgstr "Bezogen auf"
+
+#: models.py:528 views/record_tab.py:158
+msgid "Cadence Status"
+msgstr "Kadenzstatus"
+
+#: models.py:534
+msgid "Source"
+msgstr "Quelle"
+
+#: models.py:538
+msgid "Run"
+msgstr "Lauf"
+
+#: models.py:540
+msgid "1 for the first enrollment, increases each time it is enrolled again."
+msgstr ""
+"1 für die erste Einschreibung, erhöht sich bei jeder erneuten Einschreibung."
+
+#: models.py:543 views/record_tab.py:154
+msgid "Start Date"
+msgstr "Startdatum"
+
+#: models.py:547
+msgid "End Date"
+msgstr "Enddatum"
+
+#: models.py:548
+msgid "When the enrollment completed, failed or was un-enrolled."
+msgstr ""
+"Wann die Einschreibung abgeschlossen wurde, fehlgeschlagen ist oder "
+"ausgeschrieben wurde."
+
+#: models.py:556
+msgid "Un-enrolled By"
+msgstr "Ausgeschrieben von"
+
+#: models.py:562
+msgid "Cadence Enrollment"
+msgstr "Kadenz-Einschreibung"
+
+#: models.py:563
+msgid "Cadence Enrollments"
+msgstr "Kadenz-Einschreibungen"
+
+#: models.py:635
+msgid "Stopped"
+msgstr "Gestoppt"
+
+#: models.py:640
+msgid "Enrolled"
+msgstr "Eingeschrieben"
+
+#: models.py:653 views/cadence_report.py:246
+msgid "Pending"
+msgstr "Ausstehend"
+
+#: models.py:663
+msgid "Enrollment"
+msgstr "Einschreibung"
+
+#: models.py:671
+msgid "Scheduled At"
+msgstr "Geplant für"
+
+#: models.py:680
+msgid "Executed At"
+msgstr "Ausgeführt am"
+
+#: models.py:682
+msgid "Error"
+msgstr "Fehler"
+
+#: models.py:687
+msgid "Cadence Scheduled Follow Up"
+msgstr "Geplante Kadenz-Folgeaktion"
+
+#: models.py:688
+msgid "Cadence Scheduled Follow Ups"
+msgstr "Geplante Kadenz-Folgeaktionen"
+
+#: services.py:63
+msgid "The cadence is inactive."
+msgstr "Die Kadenz ist inaktiv."
+
+#: services.py:64
+msgid "The record no longer meets the cadence conditions."
+msgstr "Der Datensatz erfüllt die Kadenzbedingungen nicht mehr."
+
+#: services.py:418
+msgid "The follow-up's template was not found."
+msgstr "Die Vorlage der Folgeaktion wurde nicht gefunden."
+
+#: services.py:423
+msgid "No recipient could be resolved."
+msgstr "Es konnte kein Empfänger ermittelt werden."
+
+#: services.py:534
+#, python-format
+msgid ""
+"The follow-up type %(followup_type)s is not a built-in or a registered "
+"delivery channel."
+msgstr ""
+"Der Folgeaktionstyp %(followup_type)s ist weder ein integrierter noch ein "
+"registrierter Zustellkanal."
+
+#: services.py:769
+msgid "Nothing could be created."
+msgstr "Es konnte nichts erstellt werden."
+
+#: services.py:1016
+msgid "This cadence is not active."
+msgstr "Diese Kadenz ist nicht aktiv."
+
+#: services.py:1018
+msgid "This cadence belongs to a different module."
+msgstr "Diese Kadenz gehört zu einem anderen Modul."
+
+#: services.py:1020
+msgid "No follow-ups are configured in this cadence."
+msgstr "In dieser Kadenz sind keine Folgeaktionen konfiguriert."
+
+#: services.py:1026 services.py:1060
+msgid "This record is already enrolled in this cadence."
+msgstr "Dieser Datensatz ist bereits in dieser Kadenz eingeschrieben."
+
+#: services.py:1077
+msgid "Records enrolled automatically cannot be un-enrolled."
+msgstr ""
+"Automatisch eingeschriebene Datensätze können nicht ausgeschrieben werden."
+
+#: services.py:1080
+msgid "Only a running enrollment can be un-enrolled."
+msgstr "Nur eine laufende Einschreibung kann ausgeschrieben werden."
+
+#: templates/cadence_detail.html:29
+msgid "Follow up"
+msgstr "Follow-up"
+
+#: templates/cadence_detail.html:55
 msgid "Actions"
 msgstr "Aktionen"
 
+#: templates/cadence_detail.html:56
 msgid "Menu"
-msgstr "Menue"
+msgstr "Menü"
 
+#: templates/cadence_detail.html:91 views/core.py:129 views/detail.py:392
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: templates/cadence_detail.html:105 views/core.py:141
 msgid "Delete"
-msgstr "Loeschen"
+msgstr "Löschen"
 
+#: templates/cadence_detail.html:128
 msgid "Do this"
 msgstr "Dies tun"
 
+#: templates/cadence_detail.html:132
 msgid "After previous status is"
 msgstr "Nachdem der vorherige Status ist"
 
+#: templates/cadence_detail.html:146
 msgid "Due Date"
-msgstr "Faelligkeitsdatum"
+msgstr "Fälligkeitsdatum"
 
+#: templates/cadence_detail.html:149
 msgid "Trigger date +"
-msgstr "Ausloesedatum +"
+msgstr "Auslösedatum +"
 
+#: templates/cadence_detail.html:151 templates/cadence_detail.html:154
 msgid "day(s)"
 msgstr "Tag(e)"
 
+#: templates/cadence_detail.html:186
 msgid "Mail template"
 msgstr "E-Mail-Vorlage"
 
+#: templates/cadence_detail.html:198
 msgid "Add follow-up in next stage"
-msgstr "Follow-up in naechster Stufe hinzufuegen"
+msgstr "Follow-up in nächster Stufe hinzufügen"
 
-msgid "Add follow-up in this stage"
-msgstr "Follow-up in dieser Stufe hinzufuegen"
+#: templates/cadence_detail.html:225
+msgid "Add another follow-up here"
+msgstr "Hier eine weitere Folgeaktion hinzufügen"
 
+#: templates/cadence_detail.html:257
 msgid "Add another follow-up in this stage"
-msgstr "Weiteres Follow-up in dieser Stufe hinzufuegen"
+msgstr "Weiteres Follow-up in dieser Stufe hinzufügen"
 
+#: templates/cadence_detail.html:284
 msgid ""
 "Get started by adding an Email, Task, or Call follow-up to your Cadence."
 msgstr ""
 "Beginnen Sie damit, ein E-Mail-, Aufgaben- oder Anruf-Follow-up zu Ihrer "
 "Kadenz hinzuzufuegen."
 
+#: templates/cadence_detail.html:302
 msgid "Add Follow Ups"
-msgstr "Follow-ups hinzufuegen"
+msgstr "Follow-ups hinzufügen"
 
-msgid "Add Follow-up"
-msgstr "Follow-up hinzufuegen"
+#: templates/cadence_detail.html:302
+msgid "Add Follow Up"
+msgstr "Folgeaktion hinzufügen"
 
-msgid "Cadence Name"
-msgstr "Kadenzname"
-
-msgid "Start Date"
-msgstr "Startdatum"
-
-msgid "Last Follow-up Response"
-msgstr "Letzte Follow-up-Antwort"
-
-msgid "Next Follow-up"
-msgstr "Naechstes Follow-up"
-
-msgid "No active cadences match this record right now."
-msgstr "Derzeit stimmt keine aktive Kadenz mit diesem Datensatz ueberein."
-
+#: templates/cadence_report/cadence_call_tab.html:6
 msgid "Total Triggered Calls"
-msgstr "Gesamtzahl ausgeloester Anrufe"
+msgstr "Gesamtzahl ausgelöster Anrufe"
 
+#: templates/cadence_report/cadence_call_tab.html:12
 msgid "Completed Calls"
 msgstr "Abgeschlossene Anrufe"
 
+#: templates/cadence_report/cadence_call_tab.html:20
 msgid "Scheduled Calls"
 msgstr "Geplante Anrufe"
 
+#: templates/cadence_report/cadence_call_tab.html:26
 msgid "Cancelled Calls"
 msgstr "Abgebrochene Anrufe"
 
+#: templates/cadence_report/cadence_email_tab.html:6
 msgid "Total Triggered Mails"
-msgstr "Gesamtzahl ausgeloester E-Mails"
+msgstr "Gesamtzahl ausgelöster E-Mails"
 
+#: templates/cadence_report/cadence_email_tab.html:12
 msgid "Email Delivered"
 msgstr "E-Mail zugestellt"
 
+#: templates/cadence_report/cadence_email_tab.html:20
 msgid "Bounced Emails"
-msgstr "Zurueckgewiesene E-Mails"
+msgstr "Zurückgewiesene E-Mails"
 
+#: templates/cadence_report/cadence_email_tab.html:28
 msgid "Opened Emails"
-msgstr "Geoeffnete E-Mails"
+msgstr "Geöffnete E-Mails"
 
+#: templates/cadence_report/cadence_email_tab.html:36
 msgid "Failed Mails"
 msgstr "Fehlgeschlagene E-Mails"
 
+#: templates/cadence_report/cadence_report_view.html:13 views/detail.py:371
+msgid "Back"
+msgstr "Zurück"
+
+#: templates/cadence_report/cadence_report_view.html:23
 msgid "Report"
 msgstr "Bericht"
 
+#: templates/cadence_report/cadence_report_view.html:24
 msgid "Cadences Report"
 msgstr "Kadenzbericht"
 
+#: templates/cadence_report/cadence_task_tab.html:6
 msgid "Total Triggered Tasks"
-msgstr "Gesamtzahl ausgeloester Aufgaben"
+msgstr "Gesamtzahl ausgelöster Aufgaben"
 
+#: templates/cadence_report/cadence_task_tab.html:12
 msgid "Completed Tasks"
 msgstr "Abgeschlossene Aufgaben"
 
+#: templates/cadence_report/cadence_task_tab.html:20
 msgid "Pending Tasks"
 msgstr "Ausstehende Aufgaben"
 
+#: templates/cadence_report/cadence_task_tab.html:28
+#: views/cadence_report.py:247
 msgid "Unresolved"
-msgstr "Ungeloest"
+msgstr "Ungelöst"
 
+#: templates/cadence_unenroll_action_col.html:9
+msgid "Un-enroll this record? Its open follow-ups will be cancelled."
+msgstr ""
+"Diesen Datensatz ausschreiben? Seine offenen Folgeaktionen werden "
+"abgebrochen."
+
+#: templates/cadence_unenroll_action_col.html:11
+#: templates/cadence_unenroll_action_col.html:19
+msgid "Un-enroll"
+msgstr "Ausschreiben"
+
+#: templates/partials/cadence_mail_config_popup.html:5
 msgid "Mail Configuration Required"
 msgstr "E-Mail-Konfiguration erforderlich"
 
-msgid "Close"
-msgstr "Schliessen"
-
+#: templates/partials/cadence_mail_config_popup.html:28
 msgid "Cannot add Email Follow-up"
-msgstr "E-Mail-Follow-up kann nicht hinzugefuegt werden"
+msgstr "E-Mail-Follow-up kann nicht hinzugefügt werden"
 
+#: templates/partials/cadence_mail_config_popup.html:31
 msgid "Configure outgoing mail to use Email follow-ups in cadence."
 msgstr ""
 "Konfigurieren Sie ausgehende E-Mails, um E-Mail-Follow-ups in der Kadenz zu "
 "verwenden."
 
+#: templates/partials/cadence_mail_config_popup.html:38
 msgid "Configure"
 msgstr "Konfigurieren"
 
+#: views/cadence_report.py:240 views/cadence_report.py:372
+#: views/cadence_report.py:523
+msgid "No follow-ups have been triggered yet."
+msgstr "Es wurden noch keine Folgeaktionen ausgelöst."
+
+#: views/cadence_report.py:243 views/cadence_report.py:375
+#: views/cadence_report.py:526
 msgid "Follow-Up"
 msgstr "Follow-up"
 
-msgid "Completed"
-msgstr "Abgeschlossen"
-
-msgid "Pending"
-msgstr "Ausstehend"
-
-msgid "Scheduled"
-msgstr "Geplant"
-
-msgid "Cancelled"
-msgstr "Abgebrochen"
-
+#: views/cadence_report.py:527
 msgid "Email Template"
 msgstr "E-Mail-Vorlage"
 
+#: views/cadence_report.py:528
 msgid "Delivered"
 msgstr "Zugestellt"
 
+#: views/cadence_report.py:529
 msgid "Bounced"
-msgstr "Zurueckgewiesen"
+msgstr "Zurückgewiesen"
 
+#: views/cadence_report.py:530
 msgid "Opened"
-msgstr "Geoeffnet"
+msgstr "Geöffnet"
 
-msgid "Failed"
-msgstr "Fehlgeschlagen"
+#: views/core.py:59 views/detail.py:384
+msgid "Automate sequences of follow-ups for your records."
+msgstr "Automatisieren Sie Abfolgen von Folgeaktionen für Ihre Datensätze."
 
+#: views/core.py:78
 msgid "New"
 msgstr "Neu"
 
-#, fuzzy
-#| msgid "Cadence Conditions"
-msgid "Conditions"
-msgstr "Kadenzbedingungen"
+#: views/detail.py:402
+msgid "View Reports"
+msgstr "Berichte anzeigen"
 
+#: views/enrollment.py:37
+msgid "Invalid model for cadence."
+msgstr "Ungültiges Modell für die Kadenz."
+
+#: views/enrollment.py:39
+msgid "Cadences are not enabled for this model."
+msgstr "Kadenzen sind für dieses Modell nicht aktiviert."
+
+#: views/enrollment.py:57
+msgid "You don't have permission to change this record."
+msgstr "Sie haben keine Berechtigung, diesen Datensatz zu ändern."
+
+#: views/enrollment.py:71
+msgid "Enroll Cadence"
+msgstr "In Kadenz einschreiben"
+
+#: views/enrollment.py:120
+#, python-format
+msgid "Enrolled in %(cadences)s."
+msgstr "In %(cadences)s eingeschrieben."
+
+#: views/enrollment.py:143
+#, python-format
+msgid "Un-enrolled from %(cadence)s."
+msgstr "Aus %(cadence)s ausgeschrieben."
+
+#: views/followups.py:167
 msgid "Follow-up removed."
 msgstr "Follow-up entfernt."
 
+#: views/followups.py:174
 msgid ""
 "Remove or reassign follow-ups in later stages before deleting this step."
 msgstr ""
-"Entfernen oder weisen Sie Follow-ups in spaetere Stufen neu zu, bevor Sie "
+"Entfernen oder weisen Sie Follow-ups in spätere Stufen neu zu, bevor Sie "
 "diesen Schritt loeschen."
 
-msgid "Next Follow-up Response"
-msgstr "Naechste Follow-up-Antwort"
-
+#: views/record_tab.py:46
 msgid "Invalid model for cadence tab."
-msgstr "Ungueltiges Modell fuer den Kadenz-Tab."
+msgstr "Ungültiges Modell für den Kadenz-Tab."
 
+#: views/record_tab.py:49
 msgid "Object not found."
 msgstr "Objekt nicht gefunden."
 
+#: views/record_tab.py:51
 msgid "You don't have permission to view this item."
 msgstr "Sie haben keine Berechtigung, dieses Element anzuzeigen."
+
+#: views/record_tab.py:101
+#, python-format
+msgid "View and manage the cadences this %(name)s is enrolled in."
+msgstr ""
+"Die Kadenzen anzeigen und verwalten, in die dieses Element (%(name)s) "
+"eingeschrieben ist."
+
+#: views/record_tab.py:121
+msgid "Enroll"
+msgstr "Einschreiben"
+
+#: views/record_tab.py:130
+msgid "List Fields"
+msgstr "Felder auflisten"
+
+#: views/record_tab.py:153
+msgid "Cadence Name"
+msgstr "Kadenzname"
+
+#: views/record_tab.py:155
+msgid "Completed Date"
+msgstr "Abschlussdatum"
+
+#: views/record_tab.py:156
+msgid "Enrolled By"
+msgstr "Eingeschrieben von"
+
+#: views/record_tab.py:157
+msgid "Un-enrolled Date"
+msgstr "Ausschreibungsdatum"
+
+#: views/record_tab.py:159
+msgid "Member Status"
+msgstr "Mitgliedsstatus"
+
+#: views/record_tab.py:160
+msgid "Last Follow-up"
+msgstr "Letzte Folgeaktion"
+
+#: views/record_tab.py:168
+msgid "This record is not enrolled in any cadence yet."
+msgstr "Dieser Datensatz ist noch in keiner Kadenz eingeschrieben."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:09+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,26 +16,153 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:14
 msgid "Module for managing calendar events and schedules."
 msgstr "Modul zur Verwaltung von Kalenderereignissen und Zeitplaenen."
 
+#: __version__.py:18
+msgid ""
+"The calendar shows dates and times in the user's own format. Anyone can mark "
+"themselves unavailable, and the Team members picker opens for anyone who can "
+"view activities. The browser no longer restores the integration switches to "
+"an old state."
+msgstr ""
+"Der Kalender zeigt Daten und Uhrzeiten im eigenen Format des Benutzers an. "
+"Jeder kann sich als nicht verfügbar markieren, und die Auswahl "
+"„Teammitglieder“ steht allen offen, die Aktivitäten anzeigen dürfen. Der "
+"Browser stellt die Integrationsschalter nicht mehr auf einen alten Zustand "
+"zurück."
+
+#: __version__.py:25
+msgid ""
+"A product tour walks through the calendar. The side panel keeps a fixed "
+"width and the grid uses the remaining space."
+msgstr ""
+"Eine Produkttour führt durch den Kalender. Das Seitenpanel behält eine feste "
+"Breite, und das Raster nutzt den verbleibenden Platz."
+
+#: __version__.py:30
+msgid ""
+"Allow an unavailability that ends earlier today. An earlier day is still "
+"refused."
+msgstr ""
+"Eine Nichtverfügbarkeit zulassen, die heute früher endet. Ein früherer Tag "
+"wird weiterhin abgelehnt."
+
+#: __version__.py:35
+msgid ""
+"Google integration settings ask for an active company and send the access "
+"modals back. The calendar side panel uses the width of its column."
+msgstr ""
+"Die Google-Integrationseinstellungen verlangen ein aktives Unternehmen und "
+"senden die Zugriffsdialoge zurück. Das Kalender-Seitenpanel nutzt die Breite "
+"seiner Spalte."
+
+#: __version__.py:41
+msgid ""
+"Choose who can use Google Calendar: all users, specific roles or specific "
+"users."
+msgstr ""
+"Festlegen, wer Google Calendar verwenden darf: alle Benutzer, bestimmte "
+"Rollen oder bestimmte Benutzer."
+
+#: __version__.py:46
+msgid ""
+"Rebuild the calendar grid after a reload swap. Warn when Google Calendar "
+"sync is toggled to the state it is already in. Keep long event-popup text "
+"inside the card and hide the reload buttons."
+msgstr ""
+"Das Kalenderraster nach einem Austausch beim Neuladen neu aufbauen. Warnen, "
+"wenn die Google-Calendar-Synchronisierung auf den Zustand umgeschaltet wird, "
+"in dem sie bereits ist. Langen Text in Ereignis-Popups innerhalb der Karte "
+"halten und die Schaltflächen zum Neuladen ausblenden."
+
+#: __version__.py:52
+msgid ""
+"Show multi-day events in the all-day row and block past unavailability. "
+"Activity assignees modal with user pills and search (hidden on short lists). "
+"Keep the detail URL and menu section on refresh; require change permission "
+"to mark complete and view permission to open assignees."
+msgstr ""
+"Mehrtägige Ereignisse in der ganztägigen Zeile anzeigen und vergangene "
+"Nichtverfügbarkeit blockieren. Dialog für Aktivitätszuständige mit Benutzer-"
+"Pills und Suche (bei kurzen Listen ausgeblendet). Detail-URL und Menübereich "
+"beim Aktualisieren beibehalten; Änderungsberechtigung zum Als-abgeschlossen-"
+"Markieren und Anzeigeberechtigung zum Öffnen der Zuständigen verlangen."
+
+#: __version__.py:59
+msgid ""
+"Team calendar: members filter (user picker), status filter, unavailability "
+"for filtered members, applied members first; rebuild custom calendars around "
+"module activities with event text colors; fix duplicate custom/standard "
+"events and all-day date spanning/creation; action-button layout."
+msgstr ""
+"Teamkalender: Mitgliederfilter (Benutzerauswahl), Statusfilter, "
+"Nichtverfügbarkeit für gefilterte Mitglieder, angewendete Mitglieder zuerst; "
+"benutzerdefinierte Kalender rund um Modulaktivitäten mit Ereignistextfarben "
+"neu aufbauen; doppelte benutzerdefinierte/Standardereignisse sowie die "
+"Datumsspanne und Erstellung ganztägiger Ereignisse korrigieren; Layout der "
+"Aktionsschaltflächen."
+
+#: __version__.py:66
+msgid ""
+"Color by Type/Status sidebar toggle; Open Related Record on activity events; "
+"show Google credentials validation errors; harden OAuth callback state; skip "
+"Google push enqueue under manage.py test."
+msgstr ""
+"Seitenleisten-Umschalter „Farbe nach Typ/Status“; „Verknüpften Datensatz "
+"öffnen“ bei Aktivitätsereignissen; Validierungsfehler der Google-"
+"Zugangsdaten anzeigen; OAuth-Callback-State absichern; Google-Push-"
+"Einreihung unter manage.py test überspringen."
+
+#: __version__.py:72
+msgid ""
+"Reduce preference and assignee queries. Cache Google Calendar integration "
+"settings per company. Refresh the sub-sidebar when switching main sections."
+msgstr ""
+"Anzahl der Abfragen für Einstellungen und Zuständige reduzieren. Google-"
+"Calendar-Integrationseinstellungen pro Unternehmen zwischenspeichern. Die "
+"Unter-Seitenleiste beim Wechsel der Hauptbereiche aktualisieren."
+
+#: __version__.py:77
+msgid "Close cross-tenant and privilege-escalation gaps in the Calendar API."
+msgstr ""
+"Mandantenübergreifende Lücken und Rechteausweitungslücken in der Calendar-"
+"API schließen."
+
+#: __version__.py:81
 msgid ""
 "Harden Google Calendar sync (service, sync, and views) and surface meeting "
 "links more reliably when events are created or updated."
 msgstr ""
+"Google-Calendar-Synchronisierung (Dienst, Sync und Views) gehärtet und "
+"Meeting-Links beim Erstellen oder Aktualisieren von Ereignissen "
+"zuverlässiger angezeigt."
 
+#: __version__.py:86
 msgid ""
 "Google Calendar sync uses max() to ensure end datetime is never before "
 "start. Standardized exception chaining in calendar forms."
 msgstr ""
+"Die Google-Calendar-Synchronisierung verwendet max(), damit das Enddatum/die "
+"Endzeit nie vor dem Beginn liegt. Ausnahmeverkettung in Kalenderformularen "
+"vereinheitlicht."
 
+#: __version__.py:91
 msgid ""
 "Resolve Google Calendar integration settings from the user's company with "
 "all_objects. Use all_objects for GoogleCalendarConfig lookups to prevent "
 "missing config and UNIQUE constraint errors when admins switch company "
 "context. Scope disconnect to active company when admin disables integration."
 msgstr ""
+"Einstellungen der Google-Calendar-Integration werden mit all_objects aus dem "
+"Unternehmen des Benutzers ermittelt. all_objects für GoogleCalendarConfig-"
+"Abfragen verwendet, um fehlende Konfigurationen und UNIQUE-Constraint-Fehler "
+"zu vermeiden, wenn Administratoren den Unternehmenskontext wechseln. Das "
+"Trennen wird auf das aktive Unternehmen begrenzt, wenn Administratoren die "
+"Integration deaktivieren."
 
+#: __version__.py:98
 msgid ""
 "Restored CSRF protection on SaveCalendarPreferencesView (removed "
 "@csrf_exempt). Migrated signal and timezone imports to the horilla shims and "
@@ -44,23 +171,26 @@ msgstr ""
 "CSRF-Schutz in SaveCalendarPreferencesView wiederhergestellt. Signal- und "
 "Zeitzonenimporte zu den horilla-Shims migriert; Verhalten unveraendert."
 
+#: __version__.py:104
 msgid ""
-"Custom calendar form aligned with HorillaModelForm layout: field_order, "
-"Meta.fields = \"__all__\", and Meta.exclude; save logic and HTMX behavior "
+"Custom calendar form aligned with HorillaModelForm layout: field_order, Meta."
+"fields = \"__all__\", and Meta.exclude; save logic and HTMX behavior "
 "unchanged."
 msgstr ""
 "Benutzerdefiniertes Kalenderformular am HorillaModelForm-Layout "
 "ausgerichtet: field_order, Meta.fields und Meta.exclude; Speicherlogik und "
 "HTMX unveraendert."
 
+#: __version__.py:109
 msgid ""
 "Google Calendar integration settings now pass the full request on POST so "
 "get_or_create uses the active company consistently with GET."
 msgstr ""
-"Die Google Calendar-Integrationseinstellungen uebermitteln jetzt die "
-"vollstaendige Anfrage bei POST, sodass get_or_create das aktive Unternehmen "
+"Die Google Calendar-Integrationseinstellungen übermitteln jetzt die "
+"vollständige Anfrage bei POST, sodass get_or_create das aktive Unternehmen "
 "konsistent mit GET verwendet."
 
+#: __version__.py:114
 msgid ""
 "Release 1.10: calendar ships under contrib with app label calendar. Google "
 "Calendar sync, webhook settings, namespaces, templates, and integrations "
@@ -70,522 +200,848 @@ msgstr ""
 "ausgeliefert. Google Calendar-Synchronisierung, Webhook-Einstellungen, "
 "Namespaces, Vorlagen und Integrationen wurden aktualisiert."
 
+#: __version__.py:120
 msgid ""
 "Introduced Google Calendar integration with sync capabilities, service "
 "configuration, and settings management for seamless external calendar "
 "connectivity."
 msgstr ""
-"Einfuehrung der Google Calendar-Integration mit "
-"Synchronisierungsmoeglichkeiten, Dienstkonfiguration und "
-"Einstellungsverwaltung fuer nahtlose externe Kalenderverbindung."
+"Einführung der Google Calendar-Integration mit "
+"Synchronisierungsmöglichkeiten, Dienstkonfiguration und "
+"Einstellungsverwaltung für nahtlose externe Kalenderverbindung."
 
+#: __version__.py:126
 msgid ""
 "Compatibility updates and minor internal improvements to align with platform "
 "architecture and generics framework updates."
 msgstr ""
-"Kompatibilitaetsupdates und geringfuegige interne Verbesserungen zur "
+"Kompatibilitätsupdates und geringfügige interne Verbesserungen zur "
 "Ausrichtung an der Plattformarchitektur und Generics-Framework-Updates."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
-#| "utilities with horilla.utils.decorators, horilla.utils.translation, and "
-#| "horilla.shortcuts where applicable."
+#: __version__.py:131
 msgid ""
 "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
 "utilitieswith horilla.utils.decorators, horilla.utils.translation, and "
 "horilla.shortcuts where applicable."
 msgstr ""
-"Migration von Django AppConfig zu Horilla AppLauncher und Ersatz der Django-"
+"Von Django AppConfig auf Horilla AppLauncher migriert und Django-"
 "Hilfsprogramme durch horilla.utils.decorators, horilla.utils.translation und "
-"horilla.shortcuts wo anwendbar."
+"horilla.shortcuts ersetzt, wo anwendbar."
 
+#: apps.py:16 menu.py:78 templates/calendar.html:13 tour.py:55 tour.py:64
 msgid "Calendar"
 msgstr "Kalender"
 
+#: forms.py:121
+msgid "Select Activity Types"
+msgstr "Aktivitätstypen auswählen"
+
+#: forms.py:143
 msgid "Please select a module."
-msgstr "Bitte waehlen Sie ein Modul."
+msgstr "Bitte wählen Sie ein Modul."
 
-msgid "End date field must differ from start date field."
-msgstr "Das Enddatumsfeld muss sich vom Startdatumsfeld unterscheiden."
+#: forms.py:151
+msgid "Select a valid activity type."
+msgstr "Wählen Sie einen gültigen Aktivitätstyp aus."
 
+#: forms.py:181
+msgid "From cannot be in the past."
+msgstr "„Von“ darf nicht in der Vergangenheit liegen."
+
+#: forms.py:187
+msgid "To cannot be in the past."
+msgstr "„Bis“ darf nicht in der Vergangenheit liegen."
+
+#: forms.py:191
+msgid "To cannot be earlier than From."
+msgstr "„Bis“ darf nicht vor „Von“ liegen."
+
+#: forms.py:254
 msgid "Google OAuth JSON file"
 msgstr "Google OAuth JSON-Datei"
 
+#: forms.py:256
 msgid ""
 "Upload the client_secret_*.json file downloaded from Google Cloud Console."
 msgstr ""
+"Laden Sie die aus der Google Cloud Console heruntergeladene Datei "
+"client_secret_*.json hoch."
 
+#: forms.py:261 models.py:392
 msgid "Redirect URI"
 msgstr "Weiterleitungs-URI"
 
+#: forms.py:263
 msgid ""
 "Must match exactly what you registered in Google Cloud Console. E.g. https://"
 "yourdomain.com/calendar/google-calendar/callback/"
 msgstr ""
+"Muss exakt mit dem in der Google Cloud Console registrierten Wert "
+"übereinstimmen. Z. B. https://yourdomain.com/calendar/google-calendar/"
+"callback/"
 
+#: forms.py:280
 msgid "Invalid JSON file."
-msgstr "Ungueltige JSON-Datei."
+msgstr "Ungültige JSON-Datei."
 
+#: forms.py:284
 msgid ""
 "Not a valid Google OAuth2 credentials file. Expected a JSON with a 'web' or "
 "'installed' key."
 msgstr ""
+"Keine gültige Google-OAuth2-Anmeldedatendatei. Erwartet wird eine JSON-Datei "
+"mit einem Schlüssel „web“ oder „installed“."
 
+#: forms.py:320
+msgid "Roles"
+msgstr "Rollen"
+
+#: forms.py:328 google_calendar/views.py:980
+msgid "Select Roles"
+msgstr "Rollen auswählen"
+
+#: forms.py:346
+msgid "Users"
+msgstr "Benutzer"
+
+#: forms.py:357 google_calendar/views.py:1030
+msgid "Select Users"
+msgstr "Benutzer auswählen"
+
+#: google_calendar/views.py:110 google_calendar/views.py:382
+msgid "You do not have access to Google Calendar integration."
+msgstr "Sie haben keinen Zugriff auf die Google-Calendar-Integration."
+
+#: google_calendar/views.py:243
 msgid "Google Calendar integration is not enabled."
 msgstr "Google Calendar-Integration ist nicht aktiviert."
 
+#: google_calendar/views.py:253
 msgid "Google Calendar integration has not been enabled by your administrator."
 msgstr ""
 "Die Google Calendar-Integration wurde von Ihrem Administrator nicht "
 "aktiviert."
 
+#: google_calendar/views.py:286
 msgid "Google credentials saved. Click 'Connect Google Account' to authorize."
 msgstr ""
 "Google-Anmeldedaten gespeichert. Klicken Sie auf 'Google-Konto verbinden' "
 "zum Autorisieren."
 
+#: google_calendar/views.py:308
 msgid "Please upload your Google OAuth credentials first."
 msgstr "Bitte laden Sie zuerst Ihre Google OAuth-Anmeldedaten hoch."
 
+#: google_calendar/views.py:363
 #, python-format
 msgid "Google authorization was denied: %(error)s"
 msgstr "Google-Autorisierung wurde abgelehnt: %(error)s"
 
+#: google_calendar/views.py:368
 msgid "Invalid OAuth2 callback parameters."
-msgstr "Ungueltige OAuth2-Rueckrufparameter."
+msgstr "Ungültige OAuth2-Rueckrufparameter."
 
-msgid "OAuth state mismatch. Please try again."
-msgstr "OAuth-Status stimmt nicht ueberein. Bitte versuchen Sie es erneut."
+#: google_calendar/views.py:376
+msgid "OAuth state mismatch or invalid OAuth state. Please try again."
+msgstr ""
+"OAuth-Status stimmt nicht überein oder ist ungültig. Bitte versuchen Sie es "
+"erneut."
 
+#: google_calendar/views.py:421
 msgid "Failed to connect Google Calendar. Please try again."
 msgstr ""
 "Verbindung mit Google Calendar fehlgeschlagen. Bitte versuchen Sie es erneut."
 
+#: google_calendar/views.py:453
 #, python-format
 msgid "Google Calendar connected as %(email)s."
 msgstr "Google Calendar verbunden als %(email)s."
 
+#: google_calendar/views.py:468
 msgid "Sync direction saved."
 msgstr "Synchronisierungsrichtung gespeichert."
 
+#: google_calendar/views.py:486
 msgid "Google Calendar is already disconnected."
 msgstr "Google Calendar ist bereits getrennt."
 
+#: google_calendar/views.py:509
 msgid "Google Calendar disconnected."
 msgstr "Google Calendar getrennt."
 
+#: google_calendar/views.py:530
 msgid "Google Calendar is not connected."
 msgstr "Google Calendar ist nicht verbunden."
 
+#: google_calendar/views.py:548
 msgid ""
 "Webhook registered. Google Calendar will now push changes automatically."
 msgstr ""
+"Webhook registriert. Google Calendar sendet Änderungen jetzt automatisch."
 
+#: google_calendar/views.py:555
 #, python-format
 msgid ""
 "Webhook registration failed: the URL %(url)s is not HTTPS. Access the app "
 "via an HTTPS URL (e.g. your dev tunnel) and try again."
 msgstr ""
+"Webhook-Registrierung fehlgeschlagen: Die URL %(url)s ist nicht HTTPS. Rufen "
+"Sie die App über eine HTTPS-URL auf (z. B. Ihren Dev-Tunnel) und versuchen "
+"Sie es erneut."
 
+#: google_calendar/views.py:566
 #, python-format
 msgid "Failed to register webhook: %(error)s"
 msgstr "Webhook-Registrierung fehlgeschlagen: %(error)s"
 
+#: google_calendar/views.py:751
+msgid "Google Calendar integration is disabled. Enable it to change access."
+msgstr ""
+"Die Google-Calendar-Integration ist deaktiviert. Aktivieren Sie sie, um den "
+"Zugriff zu ändern."
+
+#: google_calendar/views.py:807
 msgid "No active company found. Cannot save settings."
 msgstr ""
-"Kein aktives Unternehmen gefunden. Einstellungen koennen nicht gespeichert "
+"Kein aktives Unternehmen gefunden. Einstellungen können nicht gespeichert "
 "werden."
 
-msgid "Google Calendar integration has been enabled for users."
-msgstr "Google Calendar-Integration wurde fuer Benutzer aktiviert."
+#: google_calendar/views.py:816
+msgid "Access set to All Users."
+msgstr "Zugriff auf „Alle Benutzer“ festgelegt."
 
-#, fuzzy
-#| msgid "Google Calendar integration has been enabled for users."
+#: google_calendar/views.py:824
+msgid "Google Calendar integration is already enabled."
+msgstr "Die Google-Calendar-Integration ist bereits aktiviert."
+
+#: google_calendar/views.py:828
+msgid "Google Calendar integration is already disabled."
+msgstr "Die Google-Calendar-Integration ist bereits deaktiviert."
+
+#: google_calendar/views.py:837
+msgid "Google Calendar integration has been enabled for users."
+msgstr "Google Calendar-Integration wurde für Benutzer aktiviert."
+
+#: google_calendar/views.py:844
 msgid ""
 "Google Calendar integration has been disabled. All user connections have "
 "been removed."
-msgstr "Google Calendar-Integration wurde fuer Benutzer aktiviert."
+msgstr ""
+"Die Google-Calendar-Integration wurde deaktiviert. Alle Benutzerverbindungen "
+"wurden entfernt."
 
+#: google_calendar/views.py:892
+msgid "No Matching Results"
+msgstr "Keine passenden Ergebnisse"
+
+#: google_calendar/views.py:892
+msgid "Nothing Selected Yet"
+msgstr "Noch nichts ausgewählt"
+
+#: google_calendar/views.py:907
+msgid "Users With Access"
+msgstr "Benutzer mit Zugriff"
+
+#: google_calendar/views.py:932
+msgid "Roles With Access"
+msgstr "Rollen mit Zugriff"
+
+#: google_calendar/views.py:1021
+msgid "Allowed roles updated."
+msgstr "Zugelassene Rollen aktualisiert."
+
+#: google_calendar/views.py:1068
+msgid "Allowed users updated."
+msgstr "Zugelassene Benutzer aktualisiert."
+
+#: menu.py:24
 msgid "Google Calendar Sync"
 msgstr "Google Calendar-Synchronisierung"
 
+#: menu.py:42
 msgid "Schedule"
 msgstr "Zeitplan"
 
+#: menu.py:52 templates/google_calendar/google_calendar_settings.html:6
+#: templates/google_calendar/google_integration_settings.html:16
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
+#: models.py:50
 msgid "Task"
 msgstr "Aufgabe"
 
+#: models.py:51
 msgid "Event"
 msgstr "Ereignis"
 
+#: models.py:52
 msgid "Meeting"
 msgstr "Besprechung"
 
+#: models.py:53
 msgid "Un Availability"
-msgstr "Nichtverfuegbarkeit"
+msgstr "Nichtverfügbarkeit"
 
+#: models.py:55 views/core.py:87
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: models.py:56 views/core.py:92
+msgid "Not completed"
+msgstr "Nicht abgeschlossen"
+
+#: models.py:63 models.py:95 models.py:151 models.py:381
 msgid "User"
 msgstr "Benutzer"
 
+#: models.py:66
 msgid "Calendar Type"
 msgstr "Kalendertyp"
 
+#: models.py:68 models.py:154 templates/calendar.html:277
+#: templates/calendar.html:346 templates/calendar.html:438
 msgid "Color"
 msgstr "Farbe"
 
+#: models.py:69 models.py:167
 msgid "Is Selected"
-msgstr "Ausgewaehlt"
+msgstr "Ausgewählt"
 
+#: models.py:79
 msgid "User Calendar Preference"
-msgstr "Benutzerkalenderpraeferenz"
+msgstr "Benutzerkalenderpräferenz"
 
+#: models.py:80
 msgid "User Calendar Preferences"
-msgstr "Benutzerkalenderpraeferenzen"
+msgstr "Benutzerkalenderpräferenzen"
 
+#: models.py:97
 msgid "From"
 msgstr "Von"
 
+#: models.py:98
 msgid "To"
 msgstr "Bis"
 
+#: models.py:99 templates/calendar.html:502
 msgid "Reason"
 msgstr "Grund"
 
+#: models.py:104
 msgid "User Unavailability"
-msgstr "Nichtverfuegbarkeit des Benutzers"
+msgstr "Nichtverfügbarkeit des Benutzers"
 
+#: models.py:105
 msgid "User Unavailabilities"
-msgstr "Nichtverfuegbarkeiten des Benutzers"
+msgstr "Nichtverfügbarkeiten des Benutzers"
 
+#: models.py:139
 msgid "Google Calendar Event ID"
 msgstr "Google Calendar-Ereignis-ID"
 
+#: models.py:153
 msgid "Calendar Name"
 msgstr "Kalendername"
 
+#: models.py:159
 msgid "Module"
 msgstr "Modul"
 
-msgid "Start Date Field"
-msgstr "Startdatumsfeld"
+#: models.py:165
+msgid "Activity Types"
+msgstr "Aktivitätstypen"
 
-msgid "End Date Field"
-msgstr "Enddatumsfeld"
-
-msgid "Display Name Field"
-msgstr "Anzeigenamensfeld"
-
+#: models.py:174 models.py:194
 msgid "Custom Calendar"
 msgstr "Benutzerdefinierter Kalender"
 
+#: models.py:175
 msgid "Custom Calendars"
 msgstr "Benutzerdefinierte Kalender"
 
+#: models.py:196
 msgid "Field Name"
 msgstr "Feldname"
 
+#: models.py:198
 msgid "Operator"
 msgstr "Operator"
 
+#: models.py:200
 msgid "Value"
 msgstr "Wert"
 
+#: models.py:201
 msgid "Sequence"
 msgstr "Reihenfolge"
 
+#: models.py:207
 msgid "Custom Calendar Condition"
 msgstr "Benutzerdefinierte Kalenderbedingung"
 
+#: models.py:208
 msgid "Custom Calendar Conditions"
 msgstr "Benutzerdefinierte Kalenderbedingungen"
 
+#: models.py:222
 msgid "Enable Google Calendar Integration"
 msgstr "Google Calendar-Integration aktivieren"
 
+#: models.py:224
 msgid "When enabled, users in this company can connect their Google Calendar."
 msgstr ""
-"Wenn aktiviert, koennen Benutzer in diesem Unternehmen ihren Google Calendar "
+"Wenn aktiviert, können Benutzer in diesem Unternehmen ihren Google Calendar "
 "verbinden."
 
+#: models.py:231
+msgid "Access Type"
+msgstr "Zugriffstyp"
+
+#: models.py:232
+msgid "Who can connect Google Calendar."
+msgstr "Wer Google Calendar verbinden darf."
+
+#: models.py:237
+msgid "Allowed Roles"
+msgstr "Zugelassene Rollen"
+
+#: models.py:243
+msgid "Allowed Users"
+msgstr "Zugelassene Benutzer"
+
+#: models.py:250
 msgid "Google Integration Setting"
 msgstr "Google-Integrationseinstellung"
 
+#: models.py:251
 msgid "Google Integration Settings"
 msgstr "Google-Integrationseinstellungen"
 
+#: models.py:369
 msgid "enabled"
 msgstr "aktiviert"
 
+#: models.py:369
 msgid "disabled"
 msgstr "deaktiviert"
 
+#: models.py:387
 msgid "Credentials JSON"
 msgstr "Anmeldedaten JSON"
 
+#: models.py:398
 msgid "Connected Google Account"
 msgstr "Verbundenes Google-Konto"
 
+#: models.py:404
 msgid "OAuth Token"
 msgstr "OAuth-Token"
 
+#: models.py:412
 msgid "OAuth State"
 msgstr "OAuth-Status"
 
+#: models.py:415
 msgid "One-way: App → Google Calendar"
 msgstr "Einweg: App → Google Calendar"
 
+#: models.py:416
 msgid "Two-way: App ↔ Google Calendar"
 msgstr "Zweiweg: App ↔ Google Calendar"
 
+#: models.py:422 templates/google_calendar/google_calendar_settings.html:481
 msgid "Sync Direction"
 msgstr "Synchronisierungsrichtung"
 
+#: models.py:427
 msgid "Last Synced At"
 msgstr "Zuletzt synchronisiert am"
 
+#: models.py:434
 msgid "Google Sync Token"
 msgstr "Google-Synchronisierungstoken"
 
+#: models.py:441
 msgid "Watch Channel ID"
-msgstr "Ueberwachungskanal-ID"
+msgstr "Überwachungskanal-ID"
 
+#: models.py:447
 msgid "Watch Resource ID"
-msgstr "Ueberwachungsressourcen-ID"
+msgstr "Überwachungsressourcen-ID"
 
+#: models.py:452
 msgid "Watch Channel Expiration"
-msgstr "Ablauf des Ueberwachungskanals"
+msgstr "Ablauf des Überwachungskanals"
 
+#: models.py:458
 msgid "Watch Channel Token"
-msgstr "Ueberwachungskanal-Token"
+msgstr "Überwachungskanal-Token"
 
+#: models.py:464
 msgid "Google Calendar Configuration"
 msgstr "Google Calendar-Konfiguration"
 
+#: models.py:465
 msgid "Google Calendar Configurations"
 msgstr "Google Calendar-Konfigurationen"
 
-msgid "Mark Unavailable"
-msgstr "Als nicht verfuegbar markieren"
+#: templates/activity_assignees_modal.html:16
+#: templates/google_calendar/allowed_access_modal.html:15
+msgid "Search"
+msgstr "Suchen"
 
-msgid "New Activity"
-msgstr "Neue Aktivitaet"
-
+#: templates/calendar.html:36
 msgid "Today"
 msgstr "Heute"
 
+#: templates/calendar.html:51
 msgid "Day"
 msgstr "Tag"
 
+#: templates/calendar.html:57
 msgid "Week"
 msgstr "Woche"
 
+#: templates/calendar.html:63
 msgid "Month"
 msgstr "Monat"
 
+#: templates/calendar.html:69
 msgid "Year"
 msgstr "Jahr"
 
-msgid "Failed to load edit form"
-msgstr "Bearbeitungsformular konnte nicht geladen werden"
+#: templates/calendar.html:88
+msgid "Mark Unavailable"
+msgstr "Als nicht verfügbar markieren"
 
-msgid "Start Date"
-msgstr "Startdatum"
+#: templates/calendar.html:98 templates/calendar.html:516 tour.py:107
+msgid "New Activity"
+msgstr "Neue Aktivität"
 
-msgid "End Date"
-msgstr "Enddatum"
+#: templates/calendar.html:125 tour.py:145
+msgid "Show"
+msgstr "Anzeigen"
 
-msgid "Edit"
-msgstr "Bearbeiten"
+#: templates/calendar.html:132
+msgid "Mine"
+msgstr "Meine"
 
-msgid "Delete"
-msgstr "Loeschen"
+#: templates/calendar.html:139
+msgid "Team"
+msgstr "Team"
 
-msgid "Info"
-msgstr "Info"
+#: templates/calendar.html:142 templates/calendar.html:145
+msgid "Team members"
+msgstr "Teammitglieder"
 
-msgid "Due Date"
-msgstr "Faelligkeitsdatum"
+#: templates/calendar.html:151
+msgid "Clear filter"
+msgstr "Filter zurücksetzen"
 
-msgid "Subject"
-msgstr "Betreff"
+#: templates/calendar.html:171 templates/calendar.html:173
+msgid "All members"
+msgstr "Alle Mitglieder"
 
-msgid "Assigned to"
-msgstr "Zugewiesen an"
+#: templates/calendar.html:172
+msgid "selected"
+msgstr "ausgewählt"
 
+#: templates/calendar.html:189 tour.py:185
+msgid "Color by"
+msgstr "Farbe nach"
+
+#: templates/calendar.html:196
+msgid "Type"
+msgstr "Typ"
+
+#: templates/calendar.html:203 templates/calendar.html:512
 msgid "Status"
 msgstr "Status"
 
-msgid "Mark as Complete"
-msgstr "Als abgeschlossen markieren"
-
-msgid "Mark as Unavailable"
-msgstr "Als nicht verfuegbar markieren"
-
+#: templates/calendar.html:217 tour.py:205
 msgid "My Calendars"
 msgstr "Meine Kalender"
 
+#: templates/calendar.html:226 templates/calendar.html:227
 msgid "Add custom calendar"
-msgstr "Benutzerdefinierten Kalender hinzufuegen"
+msgstr "Benutzerdefinierten Kalender hinzufügen"
 
+#: templates/calendar.html:258 templates/calendar.html:326
+#: templates/calendar.html:421
 msgid "Dropdown"
-msgstr "Dropdown"
+msgstr "Aufklappen"
 
+#: templates/calendar.html:271 templates/calendar.html:340
+#: templates/calendar.html:432
 msgid "Display This Only"
 msgstr "Nur dies anzeigen"
 
-msgid "Update"
-msgstr "Aktualisieren"
+#: templates/calendar.html:288 templates/calendar.html:357
+#: templates/calendar.html:449
+msgid "Text Color"
+msgstr "Textfarbe"
 
+#: templates/calendar.html:374 templates/calendar.html:505
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: templates/calendar.html:387 templates/calendar.html:506
+msgid "Delete"
+msgstr "Löschen"
+
+#: templates/calendar.html:500
+msgid "Failed to load edit form"
+msgstr "Bearbeitungsformular konnte nicht geladen werden"
+
+#: templates/calendar.html:501
+msgid "All Day"
+msgstr "Ganztägig"
+
+#: templates/calendar.html:503
+msgid "Start Date"
+msgstr "Startdatum"
+
+#: templates/calendar.html:504
+msgid "End Date"
+msgstr "Enddatum"
+
+#: templates/calendar.html:507
+msgid "Due Date"
+msgstr "Fälligkeitsdatum"
+
+#: templates/calendar.html:508
+msgid "Subject"
+msgstr "Betreff"
+
+#: templates/calendar.html:509 views/core.py:350
+msgid "Assigned to"
+msgstr "Zugewiesen an"
+
+#: templates/calendar.html:510
+msgid "View all assignees"
+msgstr "Alle Zuständigen anzeigen"
+
+#: templates/calendar.html:511
+msgid "users"
+msgstr "Benutzer"
+
+#: templates/calendar.html:513
+msgid "Mark as Complete"
+msgstr "Als abgeschlossen markieren"
+
+#: templates/calendar.html:514
+msgid "Info"
+msgstr "Info"
+
+#: templates/calendar.html:515
+msgid "Open Related Record"
+msgstr "Verknüpften Datensatz öffnen"
+
+#: templates/calendar.html:517 tour.py:115
+msgid "Mark as Unavailable"
+msgstr "Als nicht verfügbar markieren"
+
+#: templates/google_calendar/google_calendar_settings.html:8
 msgid "Connect your Google account to sync your calendar and meetings."
 msgstr ""
+"Verbinden Sie Ihr Google-Konto, um Ihren Kalender und Ihre Meetings zu "
+"synchronisieren."
 
+#: templates/google_calendar/google_calendar_settings.html:15
 msgid "OAuth Credentials"
 msgstr "OAuth-Anmeldedaten"
 
+#: templates/google_calendar/google_calendar_settings.html:37
+#: templates/google_calendar/google_calendar_settings.html:340
 msgid "Choose File"
-msgstr "Datei auswaehlen"
+msgstr "Datei auswählen"
 
+#: templates/google_calendar/google_calendar_settings.html:42
+#: templates/google_calendar/google_calendar_settings.html:60
+#: templates/google_calendar/google_calendar_settings.html:345
+#: templates/google_calendar/google_calendar_settings.html:355
 msgid "No file chosen"
-msgstr "Keine Datei ausgewaehlt"
+msgstr "Keine Datei ausgewählt"
 
+#: templates/google_calendar/google_calendar_settings.html:103
+#: templates/google_calendar/google_calendar_settings.html:396
 msgid "How to configure Google Cloud Console"
 msgstr "So konfigurieren Sie die Google Cloud Console"
 
+#: templates/google_calendar/google_calendar_settings.html:110
+#: templates/google_calendar/google_calendar_settings.html:403
 msgid "Go to Google Cloud Console"
 msgstr "Zur Google Cloud Console wechseln"
 
+#: templates/google_calendar/google_calendar_settings.html:111
+#: templates/google_calendar/google_calendar_settings.html:404
 msgid "Visit"
 msgstr "Besuchen"
 
+#: templates/google_calendar/google_calendar_settings.html:118
+#: templates/google_calendar/google_calendar_settings.html:411
 msgid "and sign in."
 msgstr "und anmelden."
 
+#: templates/google_calendar/google_calendar_settings.html:123
+#: templates/google_calendar/google_calendar_settings.html:416
 msgid "Create or select a project"
-msgstr "Projekt erstellen oder auswaehlen"
+msgstr "Projekt erstellen oder auswählen"
 
-msgid ""
-"Click the project dropdown at the top → \"New Project\" (or choose an "
-"existing one)."
-msgstr ""
+#: templates/google_calendar/google_calendar_settings.html:124
+#: templates/google_calendar/google_calendar_settings.html:417
+msgid "Click the project dropdown at the top → \\"
+msgstr "Klicken Sie oben auf das Projekt-Dropdown → \\"
 
+#: templates/google_calendar/google_calendar_settings.html:127
+#: templates/google_calendar/google_calendar_settings.html:422
 msgid "Enable the required APIs"
 msgstr "Erforderliche APIs aktivieren"
 
-msgid ""
-"Navigate to \"APIs &amp; Services\" → \"Library\". Search for and enable:"
-msgstr ""
+#: templates/google_calendar/google_calendar_settings.html:129
+#: templates/google_calendar/google_calendar_settings.html:423
+msgid "Navigate to \\"
+msgstr "Navigieren Sie zu \\"
 
+#: templates/google_calendar/google_calendar_settings.html:131
+#: templates/google_calendar/google_calendar_settings.html:425
 msgid "Google Calendar API"
 msgstr "Google Calendar API"
 
+#: templates/google_calendar/google_calendar_settings.html:132
+#: templates/google_calendar/google_calendar_settings.html:426
 msgid "Tasks API"
 msgstr "Tasks API"
 
+#: templates/google_calendar/google_calendar_settings.html:138
+#: templates/google_calendar/google_calendar_settings.html:432
 msgid "Configure the OAuth consent screen"
 msgstr "OAuth-Zustimmungsbildschirm konfigurieren"
 
-msgid ""
-"Go to \"APIs &amp; Services\" → \"OAuth consent screen\". Choose "
-"\"External\" (or \"Internal\" for Google Workspace), fill in App name, "
-"support email, and developer contact. Save."
-msgstr ""
+#: templates/google_calendar/google_calendar_settings.html:139
+#: templates/google_calendar/google_calendar_settings.html:145
+#: templates/google_calendar/google_calendar_settings.html:434
+#: templates/google_calendar/google_calendar_settings.html:440
+msgid "Go to \\"
+msgstr "Gehen Sie zu \\"
 
+#: templates/google_calendar/google_calendar_settings.html:144
+#: templates/google_calendar/google_calendar_settings.html:439
 msgid "Create OAuth 2.0 credentials"
 msgstr "OAuth 2.0-Anmeldedaten erstellen"
 
-msgid ""
-"Go to \"APIs &amp; Services\" → \"Credentials\" → \"+ Create Credentials\" → "
-"\"OAuth client ID\". Select Application type: Web application. Under "
-"\"Authorized redirect URIs\", click \"+ Add URI\" and paste the URI below."
-msgstr ""
-
+#: templates/google_calendar/google_calendar_settings.html:150
+#: templates/google_calendar/google_calendar_settings.html:445
 msgid "Copy this exact redirect URI:"
 msgstr "Kopieren Sie diesen genauen Weiterleitungs-URI:"
 
+#: templates/google_calendar/google_calendar_settings.html:160
+#: templates/google_calendar/google_calendar_settings.html:455
 msgid "Download and upload credentials"
 msgstr "Anmeldedaten herunterladen und hochladen"
 
-#, fuzzy
-#| msgid ""
-#| "After creating the OAuth client, click the download icon (↓) to get the\n"
-#| "file. Upload that file using the field above."
+#: templates/google_calendar/google_calendar_settings.html:161
+#: templates/google_calendar/google_calendar_settings.html:457
 msgid "After creating the OAuth client, click the download icon (↓) to get the"
 msgstr ""
 "Klicken Sie nach dem Erstellen des OAuth-Clients auf das Download-Symbol "
-"(↓), um die Datei zu erhalten. Laden Sie diese Datei ueber das Feld oben "
-"hoch."
+"(↓), um die Datei"
 
+#: templates/google_calendar/google_calendar_settings.html:163
+#: templates/google_calendar/google_calendar_settings.html:459
 msgid "file. Upload that file using the field above."
-msgstr ""
+msgstr "zu erhalten. Laden Sie diese Datei über das Feld oben hoch."
 
+#: templates/google_calendar/google_calendar_settings.html:171
+#: templates/google_calendar/google_calendar_settings.html:467
 msgid "Save Credentials"
 msgstr "Anmeldedaten speichern"
 
+#: templates/google_calendar/google_calendar_settings.html:179
 msgid "Connection Status"
 msgstr "Verbindungsstatus"
 
+#: templates/google_calendar/google_calendar_settings.html:184
 msgid "Connected Account"
 msgstr "Verbundenes Konto"
 
+#: templates/google_calendar/google_calendar_settings.html:197
 msgid "Last Synced"
 msgstr "Zuletzt synchronisiert"
 
+#: templates/google_calendar/google_calendar_settings.html:202
 msgid "Never"
 msgstr "Nie"
 
+#: templates/google_calendar/google_calendar_settings.html:208
 msgid "Auto-sync (Webhook)"
 msgstr "Automatische Synchronisierung (Webhook)"
 
+#: templates/google_calendar/google_calendar_settings.html:218
+#: templates/google_calendar/google_integration_settings.html:138
+#: templates/google_calendar/google_integration_settings.html:229
+#: templates/google_calendar/google_integration_settings.html:320
 msgid "Active"
 msgstr "Aktiv"
 
+#: templates/google_calendar/google_calendar_settings.html:218
 msgid "expires"
 msgstr "lauft ab"
 
+#: templates/google_calendar/google_calendar_settings.html:230
 msgid "Not registered"
 msgstr "Nicht registriert"
 
+#: templates/google_calendar/google_calendar_settings.html:232
 msgid "must access via HTTPS"
-msgstr "muss ueber HTTPS zugegriffen werden"
+msgstr "muss über HTTPS zugegriffen werden"
 
+#: templates/google_calendar/google_calendar_settings.html:237
 msgid "Google will push changes to:"
-msgstr "Google wird Aenderungen uebertragen an:"
+msgstr "Google wird Änderungen übertragen an:"
 
+#: templates/google_calendar/google_calendar_settings.html:243
 msgid "Open the app via your HTTPS dev tunnel URL and click \\"
 msgstr ""
-"Oeffnen Sie die App ueber Ihre HTTPS-Entwicklungstunnel-URL und klicken Sie "
+"Öffnen Sie die App über Ihre HTTPS-Entwicklungstunnel-URL und klicken Sie "
 "auf \\"
 
+#: templates/google_calendar/google_calendar_settings.html:260
 msgid "Open via HTTPS to register webhook"
-msgstr "Ueber HTTPS oeffnen, um Webhook zu registrieren"
+msgstr "Über HTTPS öffnen, um Webhook zu registrieren"
 
+#: templates/google_calendar/google_calendar_settings.html:268
 msgid "Loading..."
 msgstr "Wird geladen..."
 
+#: templates/google_calendar/google_calendar_settings.html:272
 msgid "Renew Webhook"
 msgstr "Webhook erneuern"
 
+#: templates/google_calendar/google_calendar_settings.html:272
 msgid "Register Webhook"
 msgstr "Webhook registrieren"
 
+#: templates/google_calendar/google_calendar_settings.html:284
 msgid "Disconnect"
 msgstr "Trennen"
 
+#: templates/google_calendar/google_calendar_settings.html:290
 msgid "Not connected. Click the button to authorize with Google."
 msgstr ""
-"Nicht verbunden. Klicken Sie auf die Schaltflaeche, um mit Google zu "
+"Nicht verbunden. Klicken Sie auf die Schaltfläche, um mit Google zu "
 "autorisieren."
 
+#: templates/google_calendar/google_calendar_settings.html:293
 msgid "Connect Google Account"
 msgstr "Google-Konto verbinden"
 
+#: templates/google_calendar/google_calendar_settings.html:318
 msgid "Change Credentials"
-msgstr "Anmeldedaten aendern"
+msgstr "Anmeldedaten ändern"
 
+#: templates/google_calendar/google_calendar_settings.html:487
 #, python-format
 msgid ""
 "Switch to one-way sync?\n"
@@ -593,26 +1049,34 @@ msgid ""
 "longer sync to\n"
 "                                        %(title)s."
 msgstr ""
+"Zur unidirektionalen Synchronisierung wechseln? Änderungen in Google "
+"Calendar werden nicht mehr mit %(title)s synchronisiert."
 
+#: templates/google_calendar/google_calendar_settings.html:491
 #, python-format
 msgid ""
 "Switch to two-way sync?\n"
 "                                        Changes in Google Calendar will sync "
 "to %(title)s."
 msgstr ""
+"Zur bidirektionalen Synchronisierung wechseln? Änderungen in Google Calendar "
+"werden mit %(title)s synchronisiert."
 
+#: templates/google_calendar/google_calendar_settings.html:519
 #, python-format
 msgid ""
 "One-way: %(title)s →\n"
 "                                                    Google"
-msgstr ""
+msgstr "Unidirektional: %(title)s → Google"
 
+#: templates/google_calendar/google_calendar_settings.html:522
 #, python-format
 msgid ""
 "Two-way: %(title)s ↔\n"
 "                                                    Google"
-msgstr ""
+msgstr "Bidirektional: %(title)s ↔ Google"
 
+#: templates/google_calendar/google_calendar_settings.html:528
 #, python-format
 msgid ""
 "%(title)s activities are pushed\n"
@@ -620,20 +1084,29 @@ msgid ""
 "Changes made in Google are\n"
 "                                                    ignored."
 msgstr ""
+"%(title)s-Aktivitäten werden an Google Calendar übertragen. In Google "
+"vorgenommene Änderungen werden ignoriert."
 
+#: templates/google_calendar/google_calendar_settings.html:534
 #, python-format
 msgid ""
 "Changes sync in both directions\n"
 "                                                    between %(title)s and "
 "Google Calendar."
 msgstr ""
+"Änderungen werden in beide Richtungen zwischen %(title)s und Google Calendar "
+"synchronisiert."
 
+#: templates/google_calendar/google_integration_settings.html:9
 msgid "Google Integration"
 msgstr "Google-Integration"
 
+#: templates/google_calendar/google_integration_settings.html:11
 msgid "Sync your calendar and meetings with your Google account."
 msgstr ""
+"Synchronisieren Sie Ihren Kalender und Ihre Meetings mit Ihrem Google-Konto."
 
+#: templates/google_calendar/google_integration_settings.html:20
 msgid ""
 "Enable Google Calendar integration to allow users in your company to connect "
 "their Google account and sync calendar events."
@@ -641,48 +1114,317 @@ msgstr ""
 "Google Calendar-Integration aktivieren, damit Benutzer in Ihrem Unternehmen "
 "ihr Google-Konto verbinden und Kalenderereignisse synchronisieren koennen."
 
+#: templates/google_calendar/google_integration_settings.html:24
 msgid "Enable Google Calendar"
 msgstr "Google Calendar aktivieren"
 
+#: templates/google_calendar/google_integration_settings.html:37
 msgid "Disable Google Calendar integration?"
 msgstr "Google Calendar-Integration deaktivieren?"
 
+#: templates/google_calendar/google_integration_settings.html:37
 msgid ""
 "All user connections and credentials under this company will be permanently "
 "removed."
 msgstr ""
+"Alle Benutzerverbindungen und Anmeldedaten dieses Unternehmens werden "
+"dauerhaft entfernt."
 
+#: templates/google_calendar/google_integration_settings.html:39
 msgid "Enable Google Calendar integration?"
 msgstr "Google Calendar-Integration aktivieren?"
 
+#: templates/google_calendar/google_integration_settings.html:80
 msgid "Integration enabled — users can now connect Google Calendar"
 msgstr ""
-"Integration aktiviert — Benutzer koennen jetzt Google Calendar verbinden"
+"Integration aktiviert — Benutzer können jetzt Google Calendar verbinden"
 
+#: templates/google_calendar/google_integration_settings.html:82
 msgid "Integration disabled — users cannot connect Google Calendar"
 msgstr ""
-"Integration deaktiviert — Benutzer koennen Google Calendar nicht verbinden"
+"Integration deaktiviert — Benutzer können Google Calendar nicht verbinden"
 
-msgid "Tasks"
-msgstr "Aufgaben"
+#: templates/google_calendar/google_integration_settings.html:91
+msgid "Access Control"
+msgstr "Zugriffskontrolle"
 
-msgid "Events"
-msgstr "Ereignisse"
+#: templates/google_calendar/google_integration_settings.html:94
+msgid "Choose who can connect Google Calendar."
+msgstr "Legen Sie fest, wer Google Calendar verbinden darf."
 
-msgid "Meetings"
-msgstr "Besprechungen"
+#: templates/google_calendar/google_integration_settings.html:118
+msgid "Set access to All Users?"
+msgstr "Zugriff auf „Alle Benutzer“ festlegen?"
 
-msgid "Unavailability"
-msgstr "Nichtverfuegbarkeit"
+#: templates/google_calendar/google_integration_settings.html:118
+msgid "Every user in the company will be able to connect Google Calendar."
+msgstr ""
+"Jeder Benutzer im Unternehmen wird künftig Google Calendar verbinden können."
 
-msgid "Preferences saved successfully"
-msgstr "Einstellungen erfolgreich gespeichert"
+#: templates/google_calendar/google_integration_settings.html:129
+msgid "All Users"
+msgstr "Alle Benutzer"
 
+#: templates/google_calendar/google_integration_settings.html:131
+msgid "Every user in the company can connect Google Calendar."
+msgstr "Jeder Benutzer im Unternehmen kann Google Calendar verbinden."
+
+#: templates/google_calendar/google_integration_settings.html:140
+msgid "Click To Activate"
+msgstr "Zum Aktivieren klicken"
+
+#: templates/google_calendar/google_integration_settings.html:166
+msgid "Select Specific Roles?"
+msgstr "Bestimmte Rollen auswählen?"
+
+#: templates/google_calendar/google_integration_settings.html:166
+msgid "Only users with selected roles will be able to connect Google Calendar."
+msgstr ""
+"Nur Benutzer mit den ausgewählten Rollen werden Google Calendar verbinden "
+"können."
+
+#: templates/google_calendar/google_integration_settings.html:182
+msgid "Specific Roles"
+msgstr "Bestimmte Rollen"
+
+#: templates/google_calendar/google_integration_settings.html:184
+msgid "Only users with selected roles can connect Google Calendar."
+msgstr ""
+"Nur Benutzer mit den ausgewählten Rollen können Google Calendar verbinden."
+
+#: templates/google_calendar/google_integration_settings.html:188
+msgid "· Click To Add Or Remove Roles"
+msgstr "· Klicken, um Rollen hinzuzufügen oder zu entfernen"
+
+#: templates/google_calendar/google_integration_settings.html:223
+msgid "Role(s)"
+msgstr "Rolle(n)"
+
+#: templates/google_calendar/google_integration_settings.html:231
+#: templates/google_calendar/google_integration_settings.html:322
+msgid "Click To Select"
+msgstr "Zum Auswählen klicken"
+
+#: templates/google_calendar/google_integration_settings.html:258
+msgid "Select Specific Users?"
+msgstr "Bestimmte Benutzer auswählen?"
+
+#: templates/google_calendar/google_integration_settings.html:258
+msgid "Only selected users will be able to connect Google Calendar."
+msgstr "Nur ausgewählte Benutzer werden Google Calendar verbinden können."
+
+#: templates/google_calendar/google_integration_settings.html:273
+msgid "Specific Users"
+msgstr "Bestimmte Benutzer"
+
+#: templates/google_calendar/google_integration_settings.html:275
+msgid "Only selected individual users can connect Google Calendar."
+msgstr "Nur ausgewählte einzelne Benutzer können Google Calendar verbinden."
+
+#: templates/google_calendar/google_integration_settings.html:279
+msgid "· Click To Add Or Remove Users"
+msgstr "· Klicken, um Benutzer hinzuzufügen oder zu entfernen"
+
+#: templates/google_calendar/google_integration_settings.html:314
+msgid "User(s)"
+msgstr "Benutzer"
+
+#: tour.py:50
+msgid "Using the Calendar"
+msgstr "Den Kalender verwenden"
+
+#: tour.py:52
+msgid ""
+"See your tasks, meetings and time off, add to them and choose what shows."
+msgstr ""
+"Sehen Sie Ihre Aufgaben, Meetings und Abwesenheiten, fügen Sie neue hinzu "
+"und wählen Sie aus, was angezeigt wird."
+
+#: tour.py:65
+msgid "Your tasks, meetings, events and time off in one place."
+msgstr "Ihre Aufgaben, Meetings, Ereignisse und Abwesenheiten an einem Ort."
+
+#: tour.py:68
+msgid "This Period"
+msgstr "Dieser Zeitraum"
+
+#: tour.py:69
+msgid "The month, week or day you are looking at."
+msgstr "Der Monat, die Woche oder der Tag, den Sie gerade ansehen."
+
+#: tour.py:74
+msgid "Move Around"
+msgstr "Navigieren"
+
+#: tour.py:75
+msgid "Go to the previous or next period. Today brings you back to now."
+msgstr ""
+"Wechseln Sie zum vorherigen oder nächsten Zeitraum. „Heute“ bringt Sie "
+"zurück zum aktuellen Tag."
+
+#: tour.py:83
+msgid "Day, Week, Month, Year"
+msgstr "Tag, Woche, Monat, Jahr"
+
+#: tour.py:84
+msgid "Choose how much time you see at once."
+msgstr "Wählen Sie, wie viel Zeit Sie auf einmal sehen."
+
+#: tour.py:94
+msgid "Click Any Day"
+msgstr "Auf einen beliebigen Tag klicken"
+
+#: tour.py:96
+msgid ""
+"Click any day, or any time slot in the day and week views, to open this "
+"small menu."
+msgstr ""
+"Klicken Sie auf einen beliebigen Tag oder in der Tages- und Wochenansicht "
+"auf ein beliebiges Zeitfenster, um dieses kleine Menü zu öffnen."
+
+#: tour.py:108
+msgid "Add a task, call, meeting or event on that day."
+msgstr ""
+"Eine Aufgabe, einen Anruf, ein Meeting oder ein Ereignis an diesem Tag "
+"hinzufügen."
+
+#: tour.py:116
+msgid "Block out the time when you are not available."
+msgstr "Die Zeit blockieren, in der Sie nicht verfügbar sind."
+
+#: tour.py:124
+msgid "An Event"
+msgstr "Ein Ereignis"
+
+#: tour.py:125
+msgid "Click an event to see its details."
+msgstr "Klicken Sie auf ein Ereignis, um dessen Details anzuzeigen."
+
+#: tour.py:132
+msgid "Event Details"
+msgstr "Ereignisdetails"
+
+#: tour.py:134
+msgid ""
+"See the details and act on them: mark a task as complete, edit it, delete it "
+"or open its record."
+msgstr ""
+"Sehen Sie die Details und handeln Sie danach: eine Aufgabe als abgeschlossen "
+"markieren, bearbeiten, löschen oder den zugehörigen Datensatz öffnen."
+
+#: tour.py:146
+msgid "Mine shows your own events. Team adds the events of your team."
+msgstr ""
+"„Meine“ zeigt Ihre eigenen Ereignisse. „Team“ ergänzt die Ereignisse Ihres "
+"Teams."
+
+#: tour.py:155
+msgid "Team Members"
+msgstr "Teammitglieder"
+
+#: tour.py:157
+msgid ""
+"In Team view, choose whose events to show. All members shows everyone in "
+"your team."
+msgstr ""
+"Wählen Sie in der Teamansicht, wessen Ereignisse angezeigt werden. „Alle "
+"Mitglieder“ zeigt alle in Ihrem Team."
+
+#: tour.py:166
+msgid "Choose Members"
+msgstr "Mitglieder auswählen"
+
+#: tour.py:168
+msgid ""
+"Search for a name, tick the members you want and click Select. The calendar "
+"then shows only their events."
+msgstr ""
+"Suchen Sie nach einem Namen, haken Sie die gewünschten Mitglieder an und "
+"klicken Sie auf „Auswählen“. Der Kalender zeigt dann nur deren Ereignisse."
+
+#: tour.py:186
+msgid "Colour the events by their type or by their status."
+msgstr "Färben Sie die Ereignisse nach Typ oder nach Status ein."
+
+#: tour.py:192
+msgid "Status Colours"
+msgstr "Statusfarben"
+
+#: tour.py:194
+msgid ""
+"Completed and Not completed each get a colour. Tick one to show those "
+"events, untick it to hide them."
+msgstr ""
+"„Abgeschlossen“ und „Nicht abgeschlossen“ erhalten jeweils eine Farbe. Haken "
+"Sie einen Status an, um diese Ereignisse anzuzeigen, und entfernen Sie den "
+"Haken, um sie auszublenden."
+
+#: tour.py:206
+msgid "Tick a calendar to show its events. Untick it to hide them."
+msgstr ""
+"Haken Sie einen Kalender an, um seine Ereignisse anzuzeigen. Entfernen Sie "
+"den Haken, um sie auszublenden."
+
+#: tour.py:213
+msgid "Add a Calendar"
+msgstr "Einen Kalender hinzufügen"
+
+#: tour.py:214
+msgid "Add a calendar of your own."
+msgstr "Einen eigenen Kalender hinzufügen."
+
+#: tour.py:219
+msgid "Calendar Options"
+msgstr "Kalenderoptionen"
+
+#: tour.py:220
+msgid "Show only this calendar, or change its colours."
+msgstr "Nur diesen Kalender anzeigen oder seine Farben ändern."
+
+#: views/calendar_events.py:159
 msgid "User Unavailable"
-msgstr "Benutzer nicht verfuegbar"
+msgstr "Benutzer nicht verfügbar"
 
+#: views/calendar_events.py:274
 msgid "Marked as completed successfully."
 msgstr "Erfolgreich als abgeschlossen markiert."
 
+#: views/core.py:53
+msgid "Tasks"
+msgstr "Aufgaben"
+
+#: views/core.py:58
+msgid "Events"
+msgstr "Ereignisse"
+
+#: views/core.py:63
+msgid "Meetings"
+msgstr "Besprechungen"
+
+#: views/core.py:68
+msgid "Unavailability"
+msgstr "Nichtverfügbarkeit"
+
+#: views/core.py:301
+msgid "Preferences saved successfully"
+msgstr "Einstellungen erfolgreich gespeichert"
+
+#: views/core.py:336
+msgid "The requested record does not exist."
+msgstr "Der angeforderte Datensatz existiert nicht."
+
+#: views/core.py:356
+msgid "No matching users."
+msgstr "Keine passenden Benutzer."
+
+#: views/core.py:356
+msgid "No users assigned yet."
+msgstr "Noch keine Benutzer zugewiesen."
+
+#: views/unavailability.py:38
 msgid "Mark Unavailability"
-msgstr "Nichtverfuegbarkeit markieren"
+msgstr "Nichtverfügbarkeit markieren"
+
+#: views/unavailability.py:131
+msgid "You can only delete your own unavailability."
+msgstr "Sie können nur Ihre eigene Nichtverfügbarkeit löschen."

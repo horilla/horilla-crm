@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: German\n"
@@ -16,29 +16,126 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: __version__.py:6 apps.py:19
 msgid "Workflow"
 msgstr "Workflow"
 
+#: __version__.py:9
 msgid ""
 "Record-triggered workflow rules with field conditions, immediate actions "
 "(update field, assign task, email, notification), and time-based triggers "
 "scheduled relative to record or rule dates."
 msgstr ""
-"Datensatz-ausgeloeste Workflow-Regeln mit Feldbedingungen, sofortigen "
+"Datensatz-ausgelöste Workflow-Regeln mit Feldbedingungen, sofortigen "
 "Aktionen (Feld aktualisieren, Aufgabe zuweisen, E-Mail, Benachrichtigung) "
-"und zeitbasierten Ausloesern, die relativ zu Datensatz- oder Regeldaten "
+"und zeitbasierten Auslösern, die relativ zu Datensatz- oder Regeldaten "
 "geplant sind."
 
+#: __version__.py:16
+msgid ""
+"Actions and time triggers follow the add, change and delete permissions of "
+"the workflow rule. A workflow action requires what it needs to run, its "
+"errors show under each field, and the labels have help icons. The field is "
+"labelled Action Type, the rule navbar uses the lowercase app label, forms "
+"use the shared error box, and the action modal closes when the rule is "
+"missing."
+msgstr ""
+"Aktionen und Zeitauslöser folgen den Berechtigungen zum Hinzufügen, Ändern "
+"und Löschen der Workflow-Regel. Eine Workflow-Aktion verlangt, was sie zur "
+"Ausführung benötigt, ihre Fehler werden unter jedem Feld angezeigt, und die "
+"Bezeichnungen haben Hilfesymbole. Das Feld heißt „Aktionstyp“, die "
+"Navigationsleiste der Regel verwendet das kleingeschriebene App-Label, "
+"Formulare verwenden das gemeinsame Fehlerfeld, und der Aktionsdialog "
+"schließt sich, wenn die Regel fehlt."
+
+#: __version__.py:25
+msgid ""
+"A time trigger can repeat while the record still meets the rule, and it "
+"stops when the record leaves. An edit rule runs when the record enters the "
+"criteria, and a due time trigger is skipped once the record no longer "
+"matches. Only models that opt in are offered. List search covers workflow "
+"fields."
+msgstr ""
+"Ein Zeitauslöser kann sich wiederholen, solange der Datensatz die Regel noch "
+"erfüllt, und er stoppt, wenn der Datensatz sie verlässt. Eine "
+"Bearbeitungsregel wird ausgeführt, wenn der Datensatz die Kriterien "
+"erreicht, und ein fälliger Zeitauslöser wird übersprungen, sobald der "
+"Datensatz nicht mehr passt. Es werden nur Modelle angeboten, die sich "
+"aktiviert haben. Die Listensuche umfasst Workflow-Felder."
+
+#: __version__.py:33
+msgid ""
+"Workflow actions send through registered delivery channels, including "
+"channels added by other apps. Mail and notification stay the built-in email "
+"and notification actions. The email action explains when outgoing mail is "
+"not configured."
+msgstr ""
+"Workflow-Aktionen senden über registrierte Zustellkanäle, einschließlich "
+"Kanälen, die von anderen Apps hinzugefügt wurden. E-Mail und "
+"Benachrichtigung bleiben die integrierten Aktionen für E-Mail und "
+"Benachrichtigung. Die E-Mail-Aktion erklärt, wenn ausgehende E-Mails nicht "
+"konfiguriert sind."
+
+#: __version__.py:40
+msgid "Show readable condition values on workflow rule details."
+msgstr "Lesbare Bedingungswerte in den Details der Workflow-Regel anzeigen."
+
+#: __version__.py:44
+msgid ""
+"Evaluate custom fields in workflow conditions and show their labels on rule "
+"details."
+msgstr ""
+"Benutzerdefinierte Felder in Workflow-Bedingungen auswerten und ihre "
+"Bezeichnungen in den Regeldetails anzeigen."
+
+#: __version__.py:49
+msgid "Add settings nav description for Workflow Rules."
+msgstr ""
+"Beschreibung in der Einstellungsnavigation für Workflow-Regeln hinzufügen."
+
+#: __version__.py:53
+msgid ""
+"Prevent NoReverseMatch when saving an action or time-trigger with an invalid "
+"rule. Remove orphaned WorkflowCondition CRUD view, form, and template. Gate "
+"email actions on outgoing mail configuration."
+msgstr ""
+"NoReverseMatch verhindern, wenn eine Aktion oder ein Zeitauslöser mit einer "
+"ungültigen Regel gespeichert wird. Verwaiste WorkflowCondition-CRUD-Ansicht, "
+"-Formular und -Vorlage entfernen. E-Mail-Aktionen von der Konfiguration für "
+"ausgehende E-Mails abhängig machen."
+
+#: __version__.py:59
+msgid ""
+"Use the shared is_active toggle column partial. Derive list column labels "
+"from model verbose_name; stop forcing labels to title case."
+msgstr ""
+"Die gemeinsame Teilvorlage der is_active-Umschaltspalte verwenden. "
+"Bezeichnungen der Listenspalten aus dem verbose_name des Modells ableiten; "
+"Bezeichnungen nicht mehr in Titelschreibweise erzwingen."
+
+#: __version__.py:64
+msgid "Apply runtime viewport fit on the workflow rules settings list."
+msgstr ""
+"Laufzeit-Viewport-Anpassung auf die Einstellungsliste der Workflow-Regeln "
+"anwenden."
+
+#: __version__.py:68
 msgid ""
 "Re-raise HttpNotFound with exception chaining in workflow detail views to "
 "preserve context."
 msgstr ""
+"HttpNotFound wird in den Workflow-Detailansichten mit Ausnahmeverkettung "
+"erneut ausgelöst, um den Kontext zu erhalten."
 
+#: __version__.py:73
 msgid ""
 "Migrated workflow execution engine transaction imports from django.db to "
 "horilla.db."
 msgstr ""
+"Transaktionsimporte der Workflow-Ausführungs-Engine von django.db auf "
+"horilla.db umgestellt."
 
+#: __version__.py:77
 msgid ""
 "Migrated signal imports to the horilla.db.models.signals shim and "
 "standardized first-party import groups; behavior unchanged."
@@ -46,16 +143,7 @@ msgstr ""
 "Signal-Imports zum horilla.db.models.signals-Shim migriert und interne "
 "Importgruppen standardisiert; Verhalten unveraendert."
 
-#, fuzzy
-#| msgid ""
-#| "Workflow automation engine: WorkflowRule / WorkflowCondition / "
-#| "WorkflowAction models, dynamic condition evaluation, immediate dispatch "
-#| "on record saves, Celery WorkflowTimeTriggerAction and "
-#| "ScheduledWorkflowExecution, execution history modal, FilterSet support, "
-#| "auto-registration for workflow-enabled CRM models (leads, accounts, "
-#| "campaigns, contacts, opportunities), modular views, hidden-field action "
-#| "configuration fixes, restored workflow detail pages, and improved routing "
-#| "namespaces."
+#: __version__.py:82
 msgid ""
 "Workflow automation engine: WorkflowRule / WorkflowCondition / "
 "WorkflowAction models, dynamic condition evaluation, immediate dispatch on "
@@ -66,427 +154,800 @@ msgid ""
 "configuration fixes, restored workflow detail pages, and improved routing "
 "namespaces."
 msgstr ""
-"Workflow-Automatisierungsmotor: WorkflowRule / WorkflowCondition / "
-"WorkflowAction-Modelle, dynamische Bedingungsauswertung, sofortige "
-"Verteilung beim Speichern von Datensaetzen, Celery WorkflowTimeTriggerAction "
-"und ScheduledWorkflowExecution, Ausfuehrungsverlaufs-Modal, FilterSet-"
-"Unterstuetzung, automatische Registrierung fuer Workflow-faehige CRM-Modelle."
+"Workflow-Automatisierungs-Engine: Modelle WorkflowRule / WorkflowCondition / "
+"WorkflowAction, dynamische Bedingungsauswertung, sofortige Ausführung beim "
+"Speichern von Datensätzen, Celery-WorkflowTimeTriggerAction und "
+"ScheduledWorkflowExecution, Modal mit Ausführungsverlauf, FilterSet-"
+"Unterstützung, automatische Registrierung workflowfähiger Modelle über die "
+"Feature-Registrierung (z. B. Benutzer, Abteilungen, Feiertage), modulare "
+"Ansichten, Korrekturen an der Aktionskonfiguration bei ausgeblendeten "
+"Feldern, wiederhergestellte Workflow-Detailseiten und verbesserte Routing-"
+"Namespaces."
 
+#: __version__.py:91
 msgid ""
-"WorkflowRuleForm aligned with HorillaModelForm layout: field_order, "
-"Meta.fields = \"__all__\", and keep_on_form for is_active; action forms "
-"unchanged."
+"WorkflowRuleForm aligned with HorillaModelForm layout: field_order, Meta."
+"fields = \"__all__\", and keep_on_form for is_active; action forms unchanged."
 msgstr ""
-"WorkflowRuleForm am HorillaModelForm-Layout ausgerichtet: field_order, "
-"Meta.fields und keep_on_form fuer is_active; Aktionsformulare unveraendert."
+"WorkflowRuleForm am HorillaModelForm-Layout ausgerichtet: field_order, Meta."
+"fields und keep_on_form für is_active; Aktionsformulare unveraendert."
 
-#, fuzzy
-#| msgid ""
-#| "Initial release: workflow rules per ContentType with create/edit "
-#| "triggers, AND/OR conditions, ordered immediate actions, time-trigger "
-#| "actions with Celery scheduling and execution history, Settings → "
-#| "Automations → Workflow Rules, and integration with registered CRM models "
-#| "via feature registration."
+#: __version__.py:96
 msgid ""
 "Initial release: workflow rules per ContentType with create/edit triggers, "
 "AND/OR conditions, ordered immediate actions, time-trigger actions with "
 "Celery scheduling and execution history, Settings → Automations → Workflow "
 "Rules, and integration with registered models via feature registration."
 msgstr ""
-"Erstveroeffentlichung: Workflow-Regeln pro ContentType mit Erstell-/"
-"Bearbeitungs-Ausloesern, AND/OR-Bedingungen, geordneten sofortigen Aktionen, "
-"Zeitausloeser-Aktionen mit Celery-Planung und Ausfuehrungsverlauf, "
-"Einstellungen → Automatisierungen → Workflow-Regeln."
+"Erstveröffentlichung: Workflow-Regeln pro ContentType mit Auslösern beim "
+"Erstellen/Bearbeiten, UND/ODER-Bedingungen, geordneten Sofortaktionen, "
+"zeitgesteuerten Aktionen mit Celery-Planung und Ausführungsverlauf, "
+"Einstellungen → Automatisierungen → Workflow-Regeln sowie Integration mit "
+"registrierten Modellen über die Feature-Registrierung."
 
-msgid "Rule Trigger Date"
-msgstr "Regelausloese-Datum"
+#: action_types.py:23
+msgid "Edit Field"
+msgstr "Feld bearbeiten"
 
-msgid "Workflow Rules"
-msgstr "Workflow-Regeln"
-
-msgid "Rule Name"
-msgstr "Regelname"
-
-msgid "Module"
-msgstr "Modul"
-
-msgid "The module (record type) this rule applies to."
-msgstr "Das Modul (Datensatztyp), auf das diese Regel angewendet wird."
-
-msgid "Description"
-msgstr "Beschreibung"
-
-msgid "When record is created"
-msgstr "Bei Erstellung des Datensatzes"
-
-msgid "Run this workflow when a new record is created."
-msgstr "Diesen Workflow ausfuehren, wenn ein neuer Datensatz erstellt wird."
-
-msgid "When record is edited"
-msgstr "Bei Bearbeitung des Datensatzes"
-
-msgid "Run this workflow when an existing record is edited."
-msgstr ""
-"Diesen Workflow ausfuehren, wenn ein bestehender Datensatz bearbeitet wird."
-
-msgid "Workflow Rule"
-msgstr "Workflow-Regel"
-
-msgid "Create and Edit"
-msgstr "Erstellen und Bearbeiten"
-
-msgid "Create only"
-msgstr "Nur erstellen"
-
-msgid "Edit only"
-msgstr "Nur bearbeiten"
-
-msgid "Not set"
-msgstr "Nicht festgelegt"
-
-msgid "Field Name"
-msgstr "Feldname"
-
-msgid "Operator"
-msgstr "Operator"
-
-msgid "Value"
-msgstr "Wert"
-
-msgid "AND"
-msgstr "UND"
-
-msgid "OR"
-msgstr "ODER"
-
-msgid "Logical Operator"
-msgstr "Logischer Operator"
-
-msgid "Order"
-msgstr "Reihenfolge"
-
-msgid "Workflow Condition"
-msgstr "Workflow-Bedingung"
-
-msgid "Workflow Conditions"
-msgstr "Workflow-Bedingungen"
-
-msgid "Update Field"
-msgstr "Feld aktualisieren"
-
+#: action_types.py:24
 msgid "Assign Task"
 msgstr "Aufgabe zuweisen"
 
-msgid "Email"
+#: action_types.py:25
+msgid "Mail"
 msgstr "E-Mail"
 
+#: action_types.py:26
 msgid "Notification"
 msgstr "Benachrichtigung"
 
+#: forms.py:140
+msgid "Select an action type."
+msgstr "Wählen Sie einen Aktionstyp aus."
+
+#: forms.py:210
+#, python-format
+msgid "%(action_type)s is not an available action."
+msgstr "%(action_type)s ist keine verfügbare Aktion."
+
+#: forms.py:217
+msgid "Select a template."
+msgstr "Wählen Sie eine Vorlage aus."
+
+#: forms.py:232
+msgid "Select at least one recipient in To or Also send to."
+msgstr ""
+"Wählen Sie mindestens einen Empfänger unter „An“ oder „Auch senden an“ aus."
+
+#: forms.py:235
+msgid "Select a field."
+msgstr "Wählen Sie ein Feld aus."
+
+#: forms.py:237
+msgid "Enter the value to set."
+msgstr "Geben Sie den zu setzenden Wert ein."
+
+#: forms.py:240
+msgid "Enter a task title."
+msgstr "Geben Sie einen Aufgabentitel ein."
+
+#: forms.py:243
+msgid "Select a mail template."
+msgstr "Wählen Sie eine E-Mail-Vorlage aus."
+
+#: forms.py:252
+msgid "Select a notification template or enter a custom message."
+msgstr ""
+"Wählen Sie eine Benachrichtigungsvorlage aus oder geben Sie eine eigene "
+"Nachricht ein."
+
+#: forms.py:277
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before adding an email action."
+msgstr ""
+"Es ist keine Konfiguration für ausgehende E-Mails eingerichtet. Bitte "
+"konfigurieren Sie einen Mailserver, bevor Sie eine E-Mail-Aktion hinzufügen."
+
+#: forms.py:397 views/core.py:452 views/core.py:536
+msgid "Rule Trigger Date"
+msgstr "Regelauslöse-Datum"
+
+#: menu.py:16 models.py:61 views/core.py:74
+msgid "Workflow Rules"
+msgstr "Workflow-Regeln"
+
+#: models.py:32
+msgid "Rule Name"
+msgstr "Regelname"
+
+#: models.py:39
+msgid "Module"
+msgstr "Modul"
+
+#: models.py:40
+msgid "The module (record type) this rule applies to."
+msgstr "Das Modul (Datensatztyp), auf das diese Regel angewendet wird."
+
+#: models.py:44 views/core.py:520
+msgid "Description"
+msgstr "Beschreibung"
+
+#: models.py:48
+msgid "When Record Is Created"
+msgstr "Wenn ein Datensatz erstellt wird"
+
+#: models.py:49
+msgid "Run this workflow when a new record is created."
+msgstr "Diesen Workflow ausführen, wenn ein neuer Datensatz erstellt wird."
+
+#: models.py:53
+msgid "When Record Is Edited"
+msgstr "Wenn ein Datensatz bearbeitet wird"
+
+#: models.py:54
+msgid "Run this workflow when an existing record is edited."
+msgstr ""
+"Diesen Workflow ausführen, wenn ein bestehender Datensatz bearbeitet wird."
+
+#: models.py:60 models.py:129 models.py:183 models.py:250
+msgid "Workflow Rule"
+msgstr "Workflow-Regel"
+
+#: models.py:71
+msgid "Are you sure you want to deactivate this workflow rule?"
+msgstr "Sind Sie sicher, dass Sie diese Workflow-Regel deaktivieren möchten?"
+
+#: models.py:74
+msgid "Are you sure you want to activate this workflow rule?"
+msgstr "Sind Sie sicher, dass Sie diese Workflow-Regel aktivieren möchten?"
+
+#: models.py:92
+msgid "Create and Edit"
+msgstr "Erstellen und Bearbeiten"
+
+#: models.py:94
+msgid "Create only"
+msgstr "Nur erstellen"
+
+#: models.py:96
+msgid "Edit only"
+msgstr "Nur bearbeiten"
+
+#: models.py:97
+msgid "Not set"
+msgstr "Nicht festgelegt"
+
+#: models.py:133
+msgid "Field Name"
+msgstr "Feldname"
+
+#: models.py:138
+msgid "Operator"
+msgstr "Operator"
+
+#: models.py:143 templates/workflow_action_fields_fragment.html:28
+#: views/core.py:499
+msgid "Value"
+msgstr "Wert"
+
+#: models.py:147
+msgid "AND"
+msgstr "UND"
+
+#: models.py:147
+msgid "OR"
+msgstr "ODER"
+
+#: models.py:149
+msgid "Logical Operator"
+msgstr "Logischer Operator"
+
+#: models.py:153 models.py:203 models.py:303
+msgid "Order"
+msgstr "Reihenfolge"
+
+#: models.py:159
+msgid "Workflow Condition"
+msgstr "Workflow-Bedingung"
+
+#: models.py:160
+msgid "Workflow Conditions"
+msgstr "Workflow-Bedingungen"
+
+#: models.py:187
 msgid "Action"
 msgstr "Aktion"
 
+#: models.py:193
 msgid ""
 "Type-specific configuration. update_field: {field, value}. assign_task: "
-"{subject, due_days, priority, owner_id}. email: {template_id, to}. "
-"notification: {message, user_ids}."
+"{title, due_basis, due_in_days, status, priority, description}. email: "
+"{template_id, to, also_send_to}. notification: {template_id, to, "
+"also_notify_to, custom_message}. A delivery channel: {template_id, to, "
+"also_send_to}."
 msgstr ""
 "Typspezifische Konfiguration. update_field: {field, value}. assign_task: "
-"{subject, due_days, priority, owner_id}. email: {template_id, to}. "
-"notification: {message, user_ids}."
+"{title, due_basis, due_in_days, status, priority, description}. email: "
+"{template_id, to, also_send_to}. notification: {template_id, to, "
+"also_notify_to, custom_message}. Ein Zustellkanal: {template_id, to, "
+"also_send_to}."
 
+#: models.py:209
 msgid "Workflow Action"
 msgstr "Workflow-Aktion"
 
+#: models.py:210
 msgid "Workflow Actions"
 msgstr "Workflow-Aktionen"
 
+#: models.py:236
 msgid "Minutes"
 msgstr "Minuten"
 
+#: models.py:237
 msgid "Hours"
 msgstr "Stunden"
 
+#: models.py:238
 msgid "Days"
 msgstr "Tage"
 
+#: models.py:242
 msgid "After"
 msgstr "Nach"
 
+#: models.py:243
 msgid "Before"
 msgstr "Vor"
 
+#: models.py:254
 msgid "Delay"
-msgstr "Verzoegerung"
+msgstr "Verzögerung"
 
+#: models.py:260
 msgid "Unit"
 msgstr "Einheit"
 
+#: models.py:266
 msgid "Direction"
 msgstr "Richtung"
 
+#: models.py:270
 msgid "Trigger Date"
-msgstr "Ausloesedatum"
+msgstr "Auslösedatum"
 
+#: models.py:272
 msgid ""
 "Use 'rule_trigger_date' to fire relative to when the rule triggered, or "
 "enter a date field name from the target model."
 msgstr ""
 "Verwenden Sie 'rule_trigger_date', um relativ zum Zeitpunkt der "
-"Regelauslosung auszufuehren, oder geben Sie den Namen eines Datumsfelds aus "
+"Regelauslosung auszuführen, oder geben Sie den Namen eines Datumsfelds aus "
 "dem Zielmodell ein."
 
+#: models.py:280
+msgid "Repeat Every"
+msgstr "Wiederholen alle"
+
+#: models.py:282
+msgid ""
+"Leave empty to run once. Otherwise the action runs again at this interval "
+"while the record still meets the rule's criteria."
+msgstr ""
+"Leer lassen, um nur einmal auszuführen. Andernfalls wird die Aktion in "
+"diesem Intervall erneut ausgeführt, solange der Datensatz die Kriterien der "
+"Regel noch erfüllt."
+
+#: models.py:290
+msgid "Repeat Unit"
+msgstr "Wiederholungseinheit"
+
+#: models.py:294 templates/workflow_action_form.html:18
+#: templates/workflow_time_trigger_form.html:85
 msgid "Action Type"
 msgstr "Aktionstyp"
 
+#: models.py:299
 msgid "Action Config"
 msgstr "Aktionskonfiguration"
 
+#: models.py:309
 msgid "Workflow Time Trigger Action"
-msgstr "Workflow-Zeitausloeser-Aktion"
+msgstr "Workflow-Zeitauslöser-Aktion"
 
+#: models.py:310
 msgid "Workflow Time Trigger Actions"
-msgstr "Workflow-Zeitausloeser-Aktionen"
+msgstr "Workflow-Zeitauslöser-Aktionen"
 
+#: models.py:327
+#, python-format
+msgid "Repeats every %(value)s %(unit)s"
+msgstr "Wiederholt sich alle %(value)s %(unit)s"
+
+#: models.py:352
 msgid "Pending"
 msgstr "Ausstehend"
 
+#: models.py:353 templates/workflow_action_fields_fragment.html:108
 msgid "Completed"
 msgstr "Abgeschlossen"
 
+#: models.py:354
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-msgid "Time Trigger"
-msgstr "Zeitausloeser"
+#: models.py:355
+msgid "Skipped"
+msgstr "Übersprungen"
 
+#: models.py:362
+msgid "Time Trigger"
+msgstr "Zeitauslöser"
+
+#: models.py:364
 msgid "Record ID"
 msgstr "Datensatz-ID"
 
+#: models.py:367
 msgid "Scheduled At"
 msgstr "Geplant am"
 
+#: models.py:374 templates/workflow_action_fields_fragment.html:91
+#: views/core.py:519
 msgid "Status"
 msgstr "Status"
 
+#: models.py:377
 msgid "Executed At"
-msgstr "Ausgefuehrt am"
+msgstr "Ausgeführt am"
 
+#: models.py:379
 msgid "Error"
 msgstr "Fehler"
 
+#: models.py:384
 msgid "Scheduled Workflow Execution"
-msgstr "Geplante Workflow-Ausfuehrung"
+msgstr "Geplante Workflow-Ausführung"
 
+#: models.py:385
 msgid "Scheduled Workflow Executions"
-msgstr "Geplante Workflow-Ausfuehrungen"
+msgstr "Geplante Workflow-Ausführungen"
 
-msgid "Field"
-msgstr "Feld"
-
-msgid "Select field"
-msgstr "Feld auswaehlen"
-
-msgid "Task title"
-msgstr "Aufgabentitel"
-
-msgid "Due basis"
-msgstr "Faelligkeitsbasis"
-
-msgid "Record submission date"
-msgstr "Einreichungsdatum des Datensatzes"
-
-msgid "Record update date"
-msgstr "Aktualisierungsdatum des Datensatzes"
-
-msgid "Due in days"
-msgstr "Faellig in Tagen"
-
-msgid "Not Started"
-msgstr "Nicht begonnen"
-
-msgid "In Progress"
-msgstr "In Bearbeitung"
-
-msgid "Priority"
-msgstr "Prioritaet"
-
-msgid "Low"
-msgstr "Niedrig"
-
-msgid "Medium"
-msgstr "Mittel"
-
-msgid "High"
-msgstr "Hoch"
-
-msgid "Task description"
-msgstr "Aufgabenbeschreibung"
-
-msgid "Mail template"
-msgstr "E-Mail-Vorlage"
-
-msgid "Select template"
-msgstr "Vorlage auswaehlen"
-
-msgid "To (email field / email / self)"
-msgstr "An (E-Mail-Feld / E-Mail / Selbst)"
-
-msgid "Also send to"
-msgstr "Auch senden an"
-
-msgid "Notification template"
-msgstr "Benachrichtigungsvorlage"
-
-msgid "To (record field / self)"
-msgstr "An (Datensatzfeld / Selbst)"
-
-msgid "Also notify to"
-msgstr "Auch benachrichtigen"
-
-msgid "Custom message (optional, overrides template)"
-msgstr "Benutzerdefinierte Nachricht (optional, ueberschreibt Vorlage)"
-
-msgid "Edit Action"
-msgstr "Aktion bearbeiten"
-
-msgid "Add Action"
-msgstr "Aktion hinzufuegen"
-
-msgid "Close"
-msgstr "Schliessen"
-
-msgid "Action type"
-msgstr "Aktionstyp"
-
-msgid "Select action type"
-msgstr "Aktionstyp auswaehlen"
-
-msgid "Mail"
-msgstr "E-Mail"
-
-msgid "Cancel"
-msgstr "Abbrechen"
-
-msgid "Save"
-msgstr "Speichern"
-
-msgid "Select value"
-msgstr "Wert auswaehlen"
-
-msgid "Edit Condition"
-msgstr "Bedingung bearbeiten"
-
-msgid "Add Condition"
-msgstr "Bedingung hinzufuegen"
-
-msgid "---------"
-msgstr "---------"
-
-msgid "Logical Operator (join with next condition)"
-msgstr "Logischer Operator (mit naechster Bedingung verbinden)"
-
-msgid "Are you sure you want to deactivate this workflow rule?"
-msgstr "Sind Sie sicher, dass Sie diese Workflow-Regel deaktivieren moechten?"
-
-msgid "Are you sure you want to activate this workflow rule?"
-msgstr "Sind Sie sicher, dass Sie diese Workflow-Regel aktivieren moechten?"
-
-msgid "Entry Criteria"
-msgstr "Eingabekriterien"
-
-msgid "No conditions set."
-msgstr "Keine Bedingungen festgelegt."
-
-msgid "Immediate Actions"
-msgstr "Sofortige Aktionen"
-
-msgid "Add"
-msgstr "Hinzufuegen"
-
-msgid "Delete Action"
-msgstr "Aktion loeschen"
-
-msgid "No actions added yet"
-msgstr "Noch keine Aktionen hinzugefuegt"
-
-msgid "Use the Add button to configure what happens when this rule fires."
-msgstr ""
-"Verwenden Sie die Schaltflaeche Hinzufuegen, um zu konfigurieren, was "
-"passiert, wenn diese Regel ausgeloest wird."
-
-msgid "Time Trigger Actions"
-msgstr "Zeitausloeser-Aktionen"
-
-msgid "Execution History"
-msgstr "Ausfuehrungsverlauf"
-
+#: templates/partials/workflow_action_row.html:72
+#: templates/partials/workflow_action_row.html:73 views/core.py:124
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: templates/partials/workflow_action_row.html:72
+msgid "Edit Action"
+msgstr "Aktion bearbeiten"
+
+#: templates/partials/workflow_action_row.html:86
+#: templates/partials/workflow_action_row.html:87 views/core.py:136
 msgid "Delete"
-msgstr "Loeschen"
+msgstr "Löschen"
 
+#: templates/partials/workflow_action_row.html:86
+msgid "Delete Action"
+msgstr "Aktion löschen"
+
+#: templates/workflow_action_fields_fragment.html:4 views/core.py:498
+msgid "Field"
+msgstr "Feld"
+
+#: templates/workflow_action_fields_fragment.html:4
+msgid "The field on the record that this action will change."
+msgstr "Das Feld im Datensatz, das diese Aktion ändert."
+
+#: templates/workflow_action_fields_fragment.html:14
+msgid "Select field"
+msgstr "Feld auswählen"
+
+#: templates/workflow_action_fields_fragment.html:28
+msgid "The new value set on that field each time the rule runs this action."
+msgstr ""
+"Der neue Wert, der bei jeder Ausführung dieser Aktion durch die Regel in "
+"diesem Feld gesetzt wird."
+
+#: templates/workflow_action_fields_fragment.html:44
+msgid "Task title"
+msgstr "Aufgabentitel"
+
+#: templates/workflow_action_fields_fragment.html:44
+msgid "Title of the task that is created for the record."
+msgstr "Titel der Aufgabe, die für den Datensatz erstellt wird."
+
+#: templates/workflow_action_fields_fragment.html:55
+msgid "Due basis"
+msgstr "Fälligkeitsbasis"
+
+#: templates/workflow_action_fields_fragment.html:55
+msgid ""
+"The date the due date is counted from: when the record was created or when "
+"it was last updated."
+msgstr ""
+"Das Datum, ab dem das Fälligkeitsdatum gezählt wird: wann der Datensatz "
+"erstellt oder zuletzt aktualisiert wurde."
+
+#: templates/workflow_action_fields_fragment.html:66
+msgid "Record submission date"
+msgstr "Einreichungsdatum des Datensatzes"
+
+#: templates/workflow_action_fields_fragment.html:74
+msgid "Record update date"
+msgstr "Aktualisierungsdatum des Datensatzes"
+
+#: templates/workflow_action_fields_fragment.html:79
+msgid "Due in days"
+msgstr "Fällig in Tagen"
+
+#: templates/workflow_action_fields_fragment.html:79
+msgid "Days after the basis date that the task is due. 0 means the same day."
+msgstr ""
+"Tage nach dem Basisdatum, an denen die Aufgabe fällig ist. 0 bedeutet am "
+"selben Tag."
+
+#: templates/workflow_action_fields_fragment.html:91
+msgid "Status the task starts with."
+msgstr "Status, mit dem die Aufgabe beginnt."
+
+#: templates/workflow_action_fields_fragment.html:102
+msgid "Not Started"
+msgstr "Nicht begonnen"
+
+#: templates/workflow_action_fields_fragment.html:105
+msgid "In Progress"
+msgstr "In Bearbeitung"
+
+#: templates/workflow_action_fields_fragment.html:113 views/core.py:518
+msgid "Priority"
+msgstr "Priorität"
+
+#: templates/workflow_action_fields_fragment.html:113
+msgid "Priority given to the task."
+msgstr "Der Aufgabe zugewiesene Priorität."
+
+#: templates/workflow_action_fields_fragment.html:124
+msgid "Low"
+msgstr "Niedrig"
+
+#: templates/workflow_action_fields_fragment.html:127
+msgid "Medium"
+msgstr "Mittel"
+
+#: templates/workflow_action_fields_fragment.html:130
+msgid "High"
+msgstr "Hoch"
+
+#: templates/workflow_action_fields_fragment.html:136
+msgid "Task description"
+msgstr "Aufgabenbeschreibung"
+
+#: templates/workflow_action_fields_fragment.html:136
+msgid "Optional details added to the task."
+msgstr "Optionale Details, die der Aufgabe hinzugefügt werden."
+
+#: templates/workflow_action_fields_fragment.html:147
+#: templates/workflow_action_fields_fragment.html:326
+msgid "Mail template"
+msgstr "E-Mail-Vorlage"
+
+#: templates/workflow_action_fields_fragment.html:147
+#: templates/workflow_action_fields_fragment.html:326
+msgid ""
+"The mail template that is sent. Merge fields in it are filled in from the "
+"record."
+msgstr ""
+"Die E-Mail-Vorlage, die gesendet wird. Platzhalterfelder darin werden aus "
+"dem Datensatz befüllt."
+
+#: templates/workflow_action_fields_fragment.html:152
+#: templates/workflow_action_fields_fragment.html:233
+#: templates/workflow_action_fields_fragment.html:334
+msgid "Select template"
+msgstr "Vorlage auswählen"
+
+#: templates/workflow_action_fields_fragment.html:170
+msgid "To (email field / email / self)"
+msgstr "An (E-Mail-Feld / E-Mail / Selbst)"
+
+#: templates/workflow_action_fields_fragment.html:170
+msgid ""
+"Who receives the mail: an email field of the record, or the user who "
+"triggered the rule."
+msgstr ""
+"Wer die E-Mail erhält: ein E-Mail-Feld des Datensatzes oder der Benutzer, "
+"der die Regel ausgelöst hat."
+
+#: templates/workflow_action_fields_fragment.html:184
+#: templates/workflow_action_fields_fragment.html:384
+msgid "Also send to"
+msgstr "Auch senden an"
+
+#: templates/workflow_action_fields_fragment.html:184
+#: templates/workflow_action_fields_fragment.html:384
+msgid "Extra users who also receive it, in addition to the recipients above."
+msgstr ""
+"Zusätzliche Benutzer, die sie ebenfalls erhalten, zusätzlich zu den oben "
+"genannten Empfängern."
+
+#: templates/workflow_action_fields_fragment.html:229
+#: templates/workflow_action_fields_fragment.html:328
+msgid "Notification template"
+msgstr "Benachrichtigungsvorlage"
+
+#: templates/workflow_action_fields_fragment.html:229
+#: templates/workflow_action_fields_fragment.html:328
+msgid ""
+"The notification template that is sent. Merge fields in it are filled in "
+"from the record."
+msgstr ""
+"Die Benachrichtigungsvorlage, die gesendet wird. Platzhalterfelder darin "
+"werden aus dem Datensatz befüllt."
+
+#: templates/workflow_action_fields_fragment.html:251
+msgid "To (record field / self)"
+msgstr "An (Datensatzfeld / Selbst)"
+
+#: templates/workflow_action_fields_fragment.html:251
+msgid ""
+"Who is notified: a user field of the record, or the user who triggered the "
+"rule."
+msgstr ""
+"Wer benachrichtigt wird: ein Benutzerfeld des Datensatzes oder der Benutzer, "
+"der die Regel ausgelöst hat."
+
+#: templates/workflow_action_fields_fragment.html:270
+msgid "Also notify to"
+msgstr "Auch benachrichtigen"
+
+#: templates/workflow_action_fields_fragment.html:270
+msgid "Extra users who are also notified, in addition to the recipients above."
+msgstr ""
+"Zusätzliche Benutzer, die ebenfalls benachrichtigt werden, zusätzlich zu den "
+"oben genannten Empfängern."
+
+#: templates/workflow_action_fields_fragment.html:288
+msgid "Custom message (optional, overrides template)"
+msgstr "Benutzerdefinierte Nachricht (optional, überschreibt Vorlage)"
+
+#: templates/workflow_action_fields_fragment.html:288
+msgid ""
+"If filled in, this text is sent instead of the template's message. Leave "
+"empty to use the template."
+msgstr ""
+"Wenn ausgefüllt, wird dieser Text anstelle der Nachricht der Vorlage "
+"gesendet. Leer lassen, um die Vorlage zu verwenden."
+
+#: templates/workflow_action_fields_fragment.html:365 views/core.py:525
+msgid "To"
+msgstr "An"
+
+#: templates/workflow_action_fields_fragment.html:365
+msgid ""
+"Who receives the message: a field of the record, or type a phone number or "
+"address."
+msgstr ""
+"Wer die Nachricht erhält: ein Feld des Datensatzes, oder geben Sie eine "
+"Telefonnummer oder Adresse ein."
+
+#: templates/workflow_action_form.html:3
+msgid "Update Action"
+msgstr "Aktion aktualisieren"
+
+#: templates/workflow_action_form.html:3
+msgid "Create Action"
+msgstr "Aktion erstellen"
+
+#: templates/workflow_action_form.html:18
+msgid ""
+"What the workflow does when the rule fires: change a field, create a task, "
+"or send a mail, notification or other message."
+msgstr ""
+"Was der Workflow tut, wenn die Regel ausgelöst wird: ein Feld ändern, eine "
+"Aufgabe erstellen oder eine E-Mail, Benachrichtigung oder andere Nachricht "
+"senden."
+
+#: templates/workflow_action_form.html:28
+#: templates/workflow_time_trigger_form.html:95
+msgid "Select action type"
+msgstr "Aktionstyp auswählen"
+
+#: templates/workflow_action_value_widget_fragment.html:6
+msgid "Select value"
+msgstr "Wert auswählen"
+
+#: templates/workflow_rule_detail_view.html:24
+msgid "Entry Criteria"
+msgstr "Eingabekriterien"
+
+#: templates/workflow_rule_detail_view.html:45
+msgid "No conditions set."
+msgstr "Keine Bedingungen festgelegt."
+
+#: templates/workflow_rule_detail_view.html:52
+msgid "Immediate Actions"
+msgstr "Sofortige Aktionen"
+
+#: templates/workflow_rule_detail_view.html:55
+#: templates/workflow_rule_detail_view.html:99
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: templates/workflow_rule_detail_view.html:66
+msgid "No actions added yet"
+msgstr "Noch keine Aktionen hinzugefügt"
+
+#: templates/workflow_rule_detail_view.html:69
+msgid "Use the Add button to configure what happens when this rule fires."
+msgstr ""
+"Verwenden Sie die Schaltfläche Hinzufügen, um zu konfigurieren, was "
+"passiert, wenn diese Regel ausgelöst wird."
+
+#: templates/workflow_rule_detail_view.html:78
+msgid "Time Trigger Actions"
+msgstr "Zeitauslöser-Aktionen"
+
+#: templates/workflow_rule_detail_view.html:83
+msgid "Execution History"
+msgstr "Ausführungsverlauf"
+
+#: templates/workflow_rule_detail_view.html:111
 msgid "No time triggers added yet"
-msgstr "Noch keine Zeitausloeser hinzugefuegt"
+msgstr "Noch keine Zeitauslöser hinzugefügt"
 
+#: templates/workflow_rule_detail_view.html:114
 msgid "Use the Add button to schedule actions after a delay."
 msgstr ""
-"Verwenden Sie die Schaltflaeche Hinzufuegen, um Aktionen nach einer "
-"Verzoegerung zu planen."
+"Verwenden Sie die Schaltfläche Hinzufügen, um Aktionen nach einer "
+"Verzögerung zu planen."
 
-msgid "Edit Time Trigger"
-msgstr "Zeitausloeser bearbeiten"
+#: templates/workflow_time_trigger_form.html:3
+msgid "Update Time Trigger"
+msgstr "Zeitauslöser aktualisieren"
 
-msgid "Add Time Trigger"
-msgstr "Zeitausloeser hinzufuegen"
+#: templates/workflow_time_trigger_form.html:3
+msgid "Create Time Trigger"
+msgstr "Zeitauslöser erstellen"
 
+#: templates/workflow_time_trigger_form.html:18
 msgid "Trigger Timing"
-msgstr "Ausloese-Timing"
+msgstr "Auslöse-Timing"
 
+#: templates/workflow_time_trigger_form.html:53
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: templates/workflow_time_trigger_form.html:54
+msgid ""
+"Leave empty to run once. A repeat runs while the record still meets the "
+"rule's criteria and stops when it leaves them."
+msgstr ""
+"Leer lassen, um nur einmal auszuführen. Eine Wiederholung läuft, solange der "
+"Datensatz die Kriterien der Regel noch erfüllt, und stoppt, wenn er sie "
+"verlässt."
+
+#: templates/workflow_time_trigger_form.html:69
+msgid "Every"
+msgstr "Alle"
+
+#: templates/workflow_time_trigger_form.html:85
+msgid ""
+"What the workflow does when this time trigger fires: change a field, create "
+"a task, or send a mail, notification or other message."
+msgstr ""
+"Was der Workflow tut, wenn dieser Zeitauslöser ausgelöst wird: ein Feld "
+"ändern, eine Aufgabe erstellen oder eine E-Mail, Benachrichtigung oder "
+"andere Nachricht senden."
+
+#: templates/workflow_tt_history_modal.html:3
 msgid "Time Trigger Execution History"
-msgstr "Ausfuehrungsverlauf des Zeitausloesers"
+msgstr "Ausführungsverlauf des Zeitauslösers"
 
+#: views/actions.py:53
 msgid "activated"
 msgstr "aktiviert"
 
+#: views/actions.py:53
 msgid "deactivated"
 msgstr "deaktiviert"
 
+#: views/actions.py:55
+#, python-brace-format
+msgid "Workflow rule \"{rule.name}\" has been {status}."
+msgstr "Workflow-Regel \"{rule.name}\" wurde {status}."
+
+#: views/actions.py:60
+msgid "An error occurred while toggling the workflow rule: {str(e)}"
+msgstr ""
+"Beim Umschalten der Workflow-Regel ist ein Fehler aufgetreten: {str(e)}"
+
+#: views/actions.py:80
 msgid "When should this rule apply?"
 msgstr "Wann soll diese Regel gelten?"
 
+#: views/actions.py:95
 msgid "At least one condition is required."
 msgstr "Mindestens eine Bedingung ist erforderlich."
 
-msgid "Model"
-msgstr "Modell"
+#: views/core.py:75
+msgid "Automate actions when records meet the conditions you set."
+msgstr ""
+"Automatisieren Sie Aktionen, wenn Datensätze die von Ihnen festgelegten "
+"Bedingungen erfüllen."
 
+#: views/core.py:119
 msgid "Execute on"
-msgstr "Ausfuehren bei"
+msgstr "Ausführen bei"
 
-msgid "Active"
-msgstr "Aktiv"
+#: views/core.py:368
+msgid "Self (User who triggered)"
+msgstr "Selbst (Benutzer, der ausgelöst hat)"
 
+#: views/core.py:453
+msgid "Record Submission Date"
+msgstr "Einreichungsdatum des Datensatzes"
+
+#: views/core.py:454
+msgid "Record Update Date"
+msgstr "Aktualisierungsdatum des Datensatzes"
+
+#: views/core.py:506
+#, python-format
+msgid "%(days)s day(s) after %(basis)s"
+msgstr "%(days)s Tag(e) nach %(basis)s"
+
+#: views/core.py:516
+msgid "Task Title"
+msgstr "Aufgabentitel"
+
+#: views/core.py:517
+msgid "Due"
+msgstr "Fällig"
+
+#: views/core.py:524
+msgid "Template"
+msgstr "Vorlage"
+
+#: views/core.py:528
+msgid "Also Notify"
+msgstr "Auch benachrichtigen"
+
+#: views/core.py:528
+msgid "Also Send To"
+msgstr "Auch senden an"
+
+#: views/core.py:532
+msgid "Custom Message"
+msgstr "Eigene Nachricht"
+
+#: views/core.py:542
+#, python-format
+msgid "%(delay)s %(unit)s %(direction)s %(field)s"
+msgstr "%(delay)s %(unit)s %(direction)s %(field)s"
+
+#: views/core.py:548
+msgid "Runs"
+msgstr "Läufe"
+
+#: views/core.py:597
 msgid "Record"
 msgstr "Datensatz"
 
+#: views/core.py:601
+msgid "Details"
+msgstr "Details"
+
+#: views/fragments.py:435 views/fragments.py:472 views/fragments.py:531
+#: views/fragments.py:571
 msgid "Workflow rule not found."
 msgstr "Workflow-Regel nicht gefunden."
 
-msgid "Condition saved."
-msgstr "Bedingung gespeichert."
-
+#: views/fragments.py:481
 msgid "Action saved."
 msgstr "Aktion gespeichert."
 
+#: views/fragments.py:583
 msgid "Time trigger action saved."
-msgstr "Zeitausloeser-Aktion gespeichert."
-
-#, python-brace-format
-#~ msgid "Workflow rule \"{rule.name}\" has been {status}."
-#~ msgstr "Workflow-Regel \"{rule.name}\" wurde {status}."
-
-#~ msgid "An error occurred while toggling the workflow rule: {str(e)}"
-#~ msgstr ""
-#~ "Beim Umschalten der Workflow-Regel ist ein Fehler aufgetreten: {str(e)}"
+msgstr "Zeitauslöser-Aktion gespeichert."

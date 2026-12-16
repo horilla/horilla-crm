@@ -8,224 +8,347 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: apps.py:15 menu.py:42 models.py:146 tour.py:30 tour.py:59
 msgid "Contacts"
 msgstr "Kontakte"
 
+#: forms.py:112 forms.py:190 models.py:251 models.py:265
 msgid ""
 "Invalid parent contact. This relationship would create a circular hierarchy."
 msgstr ""
+"Ungültiger übergeordneter Kontakt. Diese Beziehung würde eine zirkuläre "
+"Hierarchie erzeugen."
 
+#: forms.py:203
 msgid "Select Contact"
 msgstr "Kontakt auswählen"
 
+#: forms.py:216
 msgid "Select the contact to assign as a child contact."
 msgstr ""
 "Wählen Sie den Kontakt aus, der als untergeordneter Kontakt zugewiesen "
 "werden soll."
 
+#: forms.py:285
 msgid "Please select contact."
 msgstr "Bitte wählen Sie einen Kontakt aus."
 
+#: forms.py:290
 msgid "This contact already has a parent contact assigned."
 msgstr "Dieser Kontakt hat bereits einen übergeordneten Kontakt zugewiesen."
 
+#: forms.py:296
 msgid "An contact cannot be its own parent."
 msgstr "Ein Kontakt kann nicht sein eigener übergeordneter Kontakt sein."
 
+#: forms.py:306
 msgid "Please select a valid contact."
 msgstr "Bitte wählen Sie einen gültigen Kontakt aus."
 
+#: models.py:28
 msgid "Web"
 msgstr "Web"
 
+#: models.py:29
 msgid "Phone Inquiry"
 msgstr "Telefonische Anfrage"
 
+#: models.py:30
 msgid "Partner Referral"
 msgstr "Partnerempfehlung"
 
+#: models.py:31
 msgid "Purchased List"
 msgstr "Gekaufte Liste"
 
-msgid "Other"
-msgstr "Andere"
-
-msgid "Contact Owner"
-msgstr "Kontaktinhaber"
-
-msgid "Title"
-msgstr "Titel"
-
-msgid "First Name"
-msgstr "Vorname"
-
-msgid "Last Name"
-msgstr "Nachname"
-
+#: models.py:32 models.py:56
 msgid "Email"
 msgstr "E-Mail"
 
-#, fuzzy
-#| msgid "Contact Owner"
-msgid "Contact Number"
+#: models.py:33
+msgid "Other"
+msgstr "Andere"
+
+#: models.py:48
+msgid "Contact Owner"
 msgstr "Kontaktinhaber"
 
-#, fuzzy
-#| msgid "Secondary Phone"
+#: models.py:52
+msgid "Title"
+msgstr "Titel"
+
+#: models.py:54
+msgid "First Name"
+msgstr "Vorname"
+
+#: models.py:55
+msgid "Last Name"
+msgstr "Nachname"
+
+#: models.py:58
+msgid "Contact Number"
+msgstr "Kontaktnummer"
+
+#: models.py:61
 msgid "Secondary Contact Number"
-msgstr "Sekundäre Telefonnummer"
+msgstr "Zweite Kontaktnummer"
 
-msgid "City"
-msgstr "Stadt"
-
-msgid "State"
-msgstr "Bundesland"
-
+#: models.py:63
 msgid "Country"
 msgstr "Land"
 
+#: models.py:65
+msgid "State"
+msgstr "Bundesland"
+
+#: models.py:68
+msgid "City"
+msgstr "Stadt"
+
+#: models.py:71
 msgid "Zip"
 msgstr "Postleitzahl"
 
+#: models.py:75
 msgid "Parent Contact"
 msgstr "Übergeordneter Kontakt"
 
+#: models.py:82
 msgid "Contact Source"
 msgstr "Kontaktquelle"
 
+#: models.py:88
 msgid "Description"
 msgstr "Beschreibung"
 
+#: models.py:89
 msgid "Birth Date"
 msgstr "Geburtsdatum"
 
+#: models.py:91
 msgid "Assistant"
 msgstr "Assistent"
 
-#, fuzzy
-#| msgid "Assistant Phone"
+#: models.py:94
 msgid "Assistant Contact Number"
-msgstr "Telefon des Assistenten"
+msgstr "Kontaktnummer des Assistenten"
 
+#: models.py:97
 msgid "Languages"
 msgstr "Sprachen"
 
+#: models.py:103
 msgid "Is Primary"
 msgstr "Ist Hauptkontakt"
 
+#: models.py:104
 msgid "Contact Score"
 msgstr "Kontaktbewertung"
 
+#: models.py:145 models.py:333
 msgid "Contact"
 msgstr "Kontakt"
 
+#: models.py:242
+msgid "Birth date cannot be in the future."
+msgstr "Das Geburtsdatum darf nicht in der Zukunft liegen."
+
+#: models.py:339
 msgid "Account"
 msgstr "Konto"
 
-msgid "Role"
-msgstr "Rolle"
+#: models.py:346
+msgid "Customer Role"
+msgstr "Kundenrolle"
 
+#: models.py:353
 msgid "Contact Account Relationship"
 msgstr "Kontakt-Konto-Beziehung"
 
+#: models.py:354
 msgid "Contact Account Relationships"
 msgstr "Kontakt-Konto-Beziehungen"
 
-msgid "contact Hierarchy"
-msgstr "Kontaktinhaber"
+#: registration.py:61
+msgid "Add as Contact"
+msgstr "Als Kontakt hinzufügen"
 
-msgid "Close"
-msgstr "Schließen"
+#: templates/contact_hierarchy_modal.html:31
+msgid "Contact Hierarchy"
+msgstr "Kontakthierarchie"
 
+#: tour.py:25
+msgid "Working with the Contacts List"
+msgstr "Arbeiten mit der Kontaktliste"
+
+#: tour.py:27
+msgid ""
+"Find the people you deal with, switch layouts, select rows and add a new "
+"contact."
+msgstr ""
+"Finden Sie die Personen, mit denen Sie zu tun haben, wechseln Sie das "
+"Layout, wählen Sie Zeilen aus und fügen Sie einen neuen Kontakt hinzu."
+
+#: tour.py:40
+msgid "contacts"
+msgstr "Kontakte"
+
+#: tour.py:42
+msgid "A contact is a person you deal with, usually at an account."
+msgstr ""
+"Ein Kontakt ist eine Person, mit der Sie zu tun haben, meist bei einem Konto."
+
+#: tour.py:45
+msgid "Add a new contact here. A short form opens."
+msgstr ""
+"Fügen Sie hier einen neuen Kontakt hinzu. Es öffnet sich ein kurzes Formular."
+
+#: tour.py:54
+msgid "Inside a Contact"
+msgstr "Im Kontakt"
+
+#: tour.py:56
+msgid ""
+"The summary and tabs of a contact: activity, related records, notes and "
+"history."
+msgstr ""
+"Die Zusammenfassung und die Registerkarten eines Kontakts: Aktivitäten, "
+"zugehörige Datensätze, Notizen und Verlauf."
+
+#: tour.py:70
+msgid "One contact in full: the person and everything linked to them."
+msgstr ""
+"Ein Kontakt im Überblick: die Person und alles, was mit ihr verknüpft ist."
+
+#: tour.py:75 views/detail.py:522
+msgid "Child Contacts"
+msgstr "Untergeordnete Kontakte"
+
+#: tour.py:76
+msgid "Contacts grouped under this one."
+msgstr "Kontakte, die diesem untergeordnet sind."
+
+#: tour.py:80 views/detail.py:217
+msgid "Related Campaigns"
+msgstr "Zugehörige Kampagnen"
+
+#: tour.py:81
+msgid "Campaigns this person is part of."
+msgstr "Kampagnen, an denen diese Person beteiligt ist."
+
+#: tour.py:85 views/detail.py:312
+msgid "Related Opportunities"
+msgstr "Zugehörige Chancen"
+
+#: tour.py:86
+msgid "Deals this person takes part in."
+msgstr "Deals, an denen diese Person beteiligt ist."
+
+#: tour.py:90 views/detail.py:432
+msgid "Related Accounts"
+msgstr "Zugehörige Konten"
+
+#: tour.py:91
+msgid "The companies this person belongs to."
+msgstr "Die Unternehmen, zu denen diese Person gehört."
+
+#: views/actions.py:56 views/actions.py:162
 msgid "Contact Information"
 msgstr "Kontaktinformationen"
 
+#: views/actions.py:57 views/actions.py:163
 msgid "Address Information"
 msgstr "Adressinformationen"
 
+#: views/actions.py:58 views/actions.py:164
 msgid "Additional Information"
 msgstr "Zusätzliche Informationen"
 
+#: views/actions.py:63 views/actions.py:100 views/actions.py:169
+#: views/actions.py:222
+msgid "Single-Step Form"
+msgstr "Einstufiges Formular"
+
+#: views/actions.py:71 views/actions.py:108 views/actions.py:176
+#: views/actions.py:229
+msgid "Multi-Step Form"
+msgstr "Mehrstufiges Formular"
+
+#: views/actions.py:263 views/core.py:173
 msgid "Change Owner"
 msgstr "Besitzer ändern"
 
+#: views/actions.py:297
 msgid "Add Account Contact Relationships"
 msgstr "Kontakt-Konto-Beziehungen hinzufügen"
 
+#: views/actions.py:398
 msgid "Add Child Contact"
 msgstr "Untergeordneten Kontakt hinzufügen"
 
-msgid "You must be logged in to perform this action."
-msgstr "Sie müssen angemeldet sein, um diese Aktion auszuführen."
-
+#: views/actions.py:426
 msgid "No parent contact specified in the request."
 msgstr "Kein übergeordneter Kontakt in der Anfrage angegeben."
 
+#: views/actions.py:434
 msgid "A contact cannot be its own parent."
 msgstr "Ein Kontakt kann nicht sein eigener übergeordneter Kontakt sein."
 
+#: views/actions.py:438
 msgid "This contact already has a parent contact."
 msgstr "Dieser Kontakt hat bereits einen übergeordneten Kontakt."
 
+#: views/actions.py:447
 msgid "Child contact assigned successfully."
 msgstr "Untergeordneter Kontakt erfolgreich zugewiesen."
 
+#: views/actions.py:462
 msgid "Invalid parent contact ID format."
 msgstr "Ungültiges Format der übergeordneten Kontakt-ID."
 
+#: views/actions.py:491
 msgid "You don't have permission to perform this action."
 msgstr "Sie haben keine Berechtigung, diese Aktion auszuführen."
 
+#: views/actions.py:498
 msgid "This contact doesn't have a parent contact."
 msgstr "Dieser Kontakt hat keinen übergeordneten Kontakt."
 
+#: views/actions.py:510
+#, python-brace-format
+msgid ""
+"Successfully removed {child_contact} from {parent_contact}'s child contacts."
+msgstr ""
+"{child_contact} wurde erfolgreich aus den untergeordneten Kontakten von "
+"{parent_contact} entfernt."
+
+#: views/actions.py:517
 msgid "An error occurred while removing the child contact."
 msgstr ""
 "Beim Entfernen des untergeordneten Kontakts ist ein Fehler aufgetreten."
 
+#: views/core.py:161 views/detail.py:465
 msgid "Edit"
 msgstr "Bearbeiten"
 
+#: views/core.py:186
+msgid "Link Leads"
+msgstr "Interessenten verknüpfen"
+
+#: views/core.py:197
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-msgid "Related Campaigns"
-msgstr "Zugehörige Kampagnen"
-
-msgid "Related Opportunities"
-msgstr "Zugehörige Chancen"
-
-msgid "Related Accounts"
-msgstr "Zugehörige Konten"
-
-msgid "Child Contacts"
-msgstr "Untergeordnete Kontakte"
-
+#: views/detail.py:566
 msgid "View Hierarchy"
 msgstr "Hierarchie anzeigen"
-
-#~ msgid "Phone"
-#~ msgstr "Telefon"
-
-#~ msgid "An unexpected error occurred while assigning the child contact."
-#~ msgstr ""
-#~ "Beim Zuweisen des untergeordneten Kontakts ist ein unerwarteter Fehler "
-#~ "aufgetreten."
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_contact} from {parent_contact}'s child "
-#~ "contacts."
-#~ msgstr ""
-#~ "{child_contact} wurde erfolgreich aus den untergeordneten Kontakten von "
-#~ "{parent_contact} entfernt."

@@ -9,6 +9,7 @@ import logging
 # Third-party imports (Django)
 from django.contrib import messages
 from django.contrib.messages import get_messages
+from django.core.exceptions import ValidationError
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db import IntegrityError
 from django.template.loader import render_to_string
@@ -50,6 +51,10 @@ class HorillaKanbanView(HorillaListView):
     supports_quick_filters = False
     group_by_field = None
     MAX_EMPTY_COLUMNS_RELATED = 100
+    # Board column keys that are not records: the empty column and the
+    # action ("link") columns, whose keys start with the prefix.
+    EMPTY_COLUMN_KEY = "None"
+    LINK_COLUMN_PREFIX = "link-"
     # FK field names (e.g. stage/status) that always show every column.
     group_expand_fields = ()
     paginate_by = 30
@@ -249,17 +254,18 @@ class HorillaKanbanView(HorillaListView):
                                 )
                                 return view._kanban_rejected_response(request)
                             setattr(item, group_by, related_obj)
-                        except related_model.DoesNotExist:
-                            return HttpResponse(
-                                status=400,
-                                content=f"Invalid related object: {new_column}",
-                            )
+                        except (related_model.DoesNotExist, ValueError, TypeError):
+                            messages.error(request, "Invalid column value")
+                            return ScriptResponse(reload=True)
 
                 item.save()
                 view.persist_group_value(item, group_by)
 
-            except view.model.DoesNotExist:
-                messages.error(request, "Item Not found")
+            except view.model.DoesNotExist as e:
+                messages.error(request, e)
+                return ScriptResponse(reload=True)
+            except (ValueError, TypeError, ValidationError) as e:
+                messages.error(request, e)
                 return ScriptResponse(reload=True)
 
             # The card was already moved in the browser and the column counts are
@@ -338,9 +344,16 @@ class HorillaKanbanView(HorillaListView):
             # Instantiate the view class
             view = view_class()
             view.request = request
-            view.model = apps.get_model(
-                app_label=app_label.split(".")[-1], model_name=model_name
-            )
+            try:
+                view.model = apps.get_model(
+                    app_label=app_label.split(".")[-1], model_name=model_name
+                )
+            except (LookupError, ValueError, AttributeError):
+                messages.error(
+                    request,
+                    f"Invalid app_label/model_name: {app_label}/{model_name}",
+                )
+                return ScriptResponse(reload=True)
             main_url = getattr(view, "main_url")
 
             group_by = view.get_group_by_field()
@@ -380,8 +393,9 @@ class HorillaKanbanView(HorillaListView):
                 column_order = json.loads(column_order)
                 if not isinstance(column_order, list):
                     raise ValueError("column_order must be a list")
-            except json.JSONDecodeError:
-                return HttpResponse(status=400, content="Invalid column_order format")
+            except (json.JSONDecodeError, TypeError, ValueError):
+                messages.error(request, "Invalid column order")
+                return ScriptResponse(reload=True)
 
             try:
                 with transaction.atomic():
@@ -390,16 +404,26 @@ class HorillaKanbanView(HorillaListView):
                     )
                     temp_offset = max_order + 1000
                     valid_pks = []
+                    has_invalid = False
                     for index, column_key in enumerate(column_order):
-                        if column_key == "None":
+                        # The empty column and link columns are not stage records.
+                        if column_key == view.EMPTY_COLUMN_KEY or str(
+                            column_key
+                        ).startswith(view.LINK_COLUMN_PREFIX):
                             continue
                         try:
                             related_obj = related_model.objects.get(pk=column_key)
                             related_obj.order = temp_offset + index
                             related_obj.save()
                             valid_pks.append(column_key)
-                        except related_model.DoesNotExist:
-                            continue
+                        except (related_model.DoesNotExist, ValueError, TypeError):
+                            has_invalid = True
+                            break
+
+                    if has_invalid:
+                        transaction.set_rollback(True)
+                        messages.error(request, _("Invalid stage order."))
+                        return ScriptResponse(reload=True)
 
                     for index, column_key in enumerate(valid_pks, start=1):
                         related_obj = related_model.objects.get(pk=column_key)
@@ -412,6 +436,7 @@ class HorillaKanbanView(HorillaListView):
                     content="Failed to update column order due to a unique constraint violation.",
                 )
             except Exception as e:
+                logger.exception("update_kanban_column_order failed: %s", e)
                 return HttpResponse(status=500, content=f"Error: {str(e)}")
 
             # The columns were already moved in the browser, so the board is not

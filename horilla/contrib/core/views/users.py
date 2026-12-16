@@ -8,6 +8,8 @@ from urllib.parse import urlencode, urlparse
 
 # Third-party imports (Django)
 from django.apps import apps
+from django.db import DataError
+from django.http import Http404
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
@@ -30,7 +32,7 @@ from horilla.contrib.generics.views import (
 )
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.shortcuts import get_object_or_404, render
-from horilla.urls import reverse, reverse_lazy
+from horilla.urls import NoReverseMatch, reverse, reverse_lazy
 from horilla.utils.choices import get_allowed_language_choices
 from horilla.utils.decorators import (
     htmx_required,
@@ -850,7 +852,15 @@ class UserLoginHistoryTab(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["user_pk"] = self.kwargs["pk"]
+        pk = self.kwargs["pk"]
+        try:
+            user_exists = User.objects.filter(pk=pk).exists()
+        except (OverflowError, DataError):
+            # Number too large for the database integer: no such user.
+            user_exists = False
+        if not user_exists:
+            raise Http404
+        context["user_pk"] = pk
         return context
 
 
@@ -965,9 +975,14 @@ class LoginHistoryNavbar(LoginRequiredMixin, HorillaNavView):
     def get_navbar_indication_attrs(self):
         # When viewing a specific user's login history (?pk=), back goes to that user's detail view
         pk = self.request.GET.get("pk")
+        back_url = None
         if pk:
-            back_url = reverse("core:user_detail_view", kwargs={"pk": pk})
-        else:
+            try:
+                back_url = reverse("core:user_detail_view", kwargs={"pk": pk})
+            except NoReverseMatch:
+                # Non-numeric pk: fall back to the last visited page.
+                back_url = None
+        if not back_url:
             back_url = self.request.session.get("last_visited_url")
 
         if not back_url:
@@ -1019,16 +1034,19 @@ class LoginHistoryListView(LoginRequiredMixin, HorillaListView):
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        return (
-            queryset.filter(user_id=self.request.GET.get("pk"))
-            if self.request.GET.get("pk")
-            else queryset
-        )
+        pk = self.request.GET.get("pk")
+        if not pk:
+            return queryset
+        try:
+            return queryset.filter(user_id=int(pk))
+        except (ValueError, TypeError, OverflowError):
+            # Invalid user id: show nothing rather than erroring.
+            return queryset.none()
 
     columns = [
         (_("Browser"), "short_user_agent"),
         (_("Login Time"), "formatted_datetime"),
         (_("Is Active"), "is_login_icon"),
         (_("IP"), "ip"),
-        (_("Status"), "user_status"),
+        (_("Login Status"), "user_status"),
     ]

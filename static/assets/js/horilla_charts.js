@@ -1,3 +1,10 @@
+// The chart labels are translated with Django's JS catalog (/jsi18n/). If the
+// catalog did not load, fall back to the English text instead of aborting the
+// chart render.
+if (typeof window.gettext !== 'function') {
+    window.gettext = function (msg) { return msg; };
+}
+
 var EChartsConfig = {
 
     // Default colors palette
@@ -94,7 +101,7 @@ var EChartsConfig = {
         return function(params) {
             var hasUrl = (urls && urls.length > 0) || self._dataHasUrl(params.data);
             return params.marker + ' ' + EChartsConfig.escapeHtml(params.seriesName) + ': ' + EChartsConfig.escapeHtml(params.value) +
-                (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : '');
+                (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>' : '');
         };
     },
 
@@ -111,7 +118,7 @@ var EChartsConfig = {
                 var hasUrl = param.data && param.data.url && param.data.url !== '#';
                 tooltip += param.marker + ' ' + EChartsConfig.escapeHtml(param.seriesName) + ': ' + EChartsConfig.escapeHtml(v);
                 if (hasUrl) {
-                    tooltip += '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>';
+                    tooltip += '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>';
                 }
                 tooltip += '<br/>';
             }
@@ -140,7 +147,17 @@ var EChartsConfig = {
     },
 
     commonStyles: {
-        fontFamily: "'Inter', sans-serif",
+        // Canvas text is measured and drawn with this font. On a right-to-left
+        // page the text is Persian or Arabic, which 'Inter' does not have, so
+        // use the page's own font stack (Vazirmatn first). With 'Inter' alone
+        // the browser measures one fallback font and draws another, the legend
+        // items get too little room and their markers overlap the next label.
+        get fontFamily() {
+            if (document.documentElement.dir === 'rtl' && document.body) {
+                return getComputedStyle(document.body).fontFamily || "'Inter', sans-serif";
+            }
+            return "'Inter', sans-serif";
+        },
         fontSize: 12,
         legendFontSize: 12,
         axisFontSize: 11
@@ -288,7 +305,7 @@ var EChartsConfig = {
                 formatter: function(params) {
                     var hasUrl = self._dataHasUrl(params.data);
                     return EChartsConfig.escapeHtml(params.seriesName) + '<br/>' + EChartsConfig.escapeHtml(params.name) + ': ' + EChartsConfig.escapeHtml(params.value) + ' (' + params.percent + '%)' +
-                        (hasUrl ? '<br/><i>Click to view details</i>' : '');
+                        (hasUrl ? '<br/><i>' + gettext('Click to view details') + '</i>' : '');
                 }
             },
             legend: this.getLegendConfig(),
@@ -341,7 +358,7 @@ var EChartsConfig = {
                 formatter: function(params) {
                     var hasUrl = self._dataHasUrl(params.data);
                     return EChartsConfig.escapeHtml(params.seriesName) + '<br/>' + EChartsConfig.escapeHtml(params.name) + ': ' + EChartsConfig.escapeHtml(params.value) + ' (' + params.percent + '%)' +
-                        (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : '');
+                        (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>' : '');
                 }
             },
             legend: Object.assign({}, this.getLegendConfig(), { data: pieData.map(function(d) { return d.name; }) }),
@@ -390,7 +407,7 @@ var EChartsConfig = {
                 label: {
                     show: true,
                     position: 'center',
-                    formatter: '{label|Total}\n{value|' + total + '}',
+                    formatter: '{label|' + gettext('Total') + '}\n{value|' + total + '}',
                     rich: {
                         label: { fontSize: 14, color: '#8a8f98', lineHeight: 22, align: 'center' },
                         value: { fontSize: 28, fontWeight: 'bold', color: this.getTextColor(), lineHeight: 36, align: 'center' }
@@ -828,7 +845,7 @@ var EChartsConfig = {
                 formatter: function(params) {
                     var hasUrl = self._dataHasUrl(params.data);
                     return EChartsConfig.escapeHtml(params.seriesName) + '<br/>' + EChartsConfig.escapeHtml(params.name) + ': ' + EChartsConfig.escapeHtml(params.value) +
-                        (hasUrl ? '<br/><i>Click to view details</i>' : '');
+                        (hasUrl ? '<br/><i>' + gettext('Click to view details') + '</i>' : '');
                 }
             },
             legend: this.getLegendConfig(),
@@ -913,7 +930,7 @@ var EChartsConfig = {
                 trigger: 'item',
                 formatter: function(params) {
                     const hasUrl = params.data[2] && params.data[2] !== '#';
-                    return `${EChartsConfig.escapeHtml(params.seriesName)}: ${EChartsConfig.escapeHtml(params.data[1])}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : ''}`;
+                    return `${EChartsConfig.escapeHtml(params.seriesName)}: ${EChartsConfig.escapeHtml(params.data[1])}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>' : ''}`;
                 }
             },
             legend: {
@@ -988,7 +1005,7 @@ var EChartsConfig = {
                         '<br/>' +
                         (labelField ? EChartsConfig.escapeHtml(labelField) + ': ' : '') +
                         EChartsConfig.escapeHtml(params.value) +
-                        (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : '')
+                        (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>' : '')
                     );
                 }
             },
@@ -1150,7 +1167,7 @@ var EChartsConfig = {
 
     getStackedVerticalChartOption: function(stackedData, colors, labelField, urls, opts) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         opts = opts || {};
@@ -1247,7 +1264,7 @@ var EChartsConfig = {
                         ? param.data.value
                         : param.value;
                     const hasUrl = param.data && param.data.url && param.data.url !== '#';
-                    return `<strong>${EChartsConfig.escapeHtml(param.name)}</strong><br/>${param.marker} ${EChartsConfig.escapeHtml(param.seriesName)}: ${EChartsConfig.escapeHtml(v)}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : ''}`;
+                    return `<strong>${EChartsConfig.escapeHtml(param.name)}</strong><br/>${param.marker} ${EChartsConfig.escapeHtml(param.seriesName)}: ${EChartsConfig.escapeHtml(v)}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>' : ''}`;
                 }
             },
             legend: dualLegend,
@@ -1291,7 +1308,7 @@ var EChartsConfig = {
     // Stacked Horizontal Chart Configuration (dual legend when two groups)
     getStackedHorizontalChartOption: function(stackedData, colors, labelField, urls, opts) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getBarChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getBarChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         opts = opts || {};
@@ -1387,7 +1404,7 @@ var EChartsConfig = {
                     const v = param.data && typeof param.data === 'object' && param.data.value !== undefined
                         ? param.data.value : param.value;
                     const hasUrl = param.data && param.data.url && param.data.url !== '#';
-                    return `<strong>${EChartsConfig.escapeHtml(param.name)}</strong><br/>${param.marker} ${EChartsConfig.escapeHtml(param.seriesName)}: ${EChartsConfig.escapeHtml(v)}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : ''}`;
+                    return `<strong>${EChartsConfig.escapeHtml(param.name)}</strong><br/>${param.marker} ${EChartsConfig.escapeHtml(param.seriesName)}: ${EChartsConfig.escapeHtml(v)}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>' : ''}`;
                 }
             },
             legend: dualLegend,
@@ -1468,7 +1485,7 @@ var EChartsConfig = {
     // Heatmap Configuration
     getHeatmapChartOption: function(stackedData, colors, labelField, urls, opts) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         opts = opts || {};
@@ -1483,7 +1500,7 @@ var EChartsConfig = {
         let heatData = built.heatData;
         let maxVal = built.maxVal;
         if (categories.length === 0 || yNames.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         const catIds = originalCats.map(function(_, i) { return '__g_' + i + '__'; });
@@ -1559,7 +1576,7 @@ var EChartsConfig = {
                     const yLabel = yNames[yIdx] != null ? yNames[yIdx] : yIdx;
                     let s = EChartsConfig.escapeHtml(xLabel) + ' × ' + EChartsConfig.escapeHtml(yLabel) + '<br/><strong>' + EChartsConfig.escapeHtml(val) + '</strong>';
                     if (urls && urls[xIdx] && urls[xIdx] !== '#') {
-                        s += '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>';
+                        s += '<br/><i style="color: #999; font-size: 11px;">' + gettext('Click to view details') + '</i>';
                     }
                     return s;
                 }
@@ -1734,7 +1751,7 @@ var EChartsConfig = {
 
     getSankeyChartOption: function(stackedData, colors, labelField, urls) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         const palette = this.defaultColors;
@@ -1745,7 +1762,7 @@ var EChartsConfig = {
         const rightTargets = built.rightTargets || [];
 
         if (links.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         const textColor = this.getTextColor();
@@ -1899,7 +1916,7 @@ var EChartsConfig = {
     // Radar chart — single dimension: one polygon over labels as axes
     getRadarChartOption: function(labels, data, colors, labelField, urls) {
         if (!labels || labels.length === 0) {
-            return this.getPieChartOption(['No Data'], [0], colors, labelField, urls);
+            return this.getPieChartOption([gettext('No Data')], [0], colors, labelField, urls);
         }
 
         function toNum(v) {
@@ -2032,7 +2049,7 @@ var EChartsConfig = {
         const categories = stackedData.categories;
         const seriesList = stackedData.series;
         if (!categories || categories.length === 0 || !seriesList || seriesList.length === 0) {
-            return this.getRadarChartOption(['No Data'], [0], this.defaultColors, labelField, urls);
+            return this.getRadarChartOption([gettext('No Data')], [0], this.defaultColors, labelField, urls);
         }
 
         opts = opts || {};
@@ -2052,7 +2069,7 @@ var EChartsConfig = {
 
         const built = this.buildRadarFromStacked(originalStacked, palette, opts.legendSelected || null);
         if (!built.indicator.length || !built.radarData.length) {
-            return this.getRadarChartOption(['No Data'], [0], this.defaultColors, labelField, urls);
+            return this.getRadarChartOption([gettext('No Data')], [0], this.defaultColors, labelField, urls);
         }
 
         const textColor = this.getTextColor();

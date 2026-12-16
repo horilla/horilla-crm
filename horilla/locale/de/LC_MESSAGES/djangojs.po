@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-02 12:30+0530\n"
+"POT-Creation-Date: 2026-12-17 05:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,59 +18,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Confirm"
-msgstr "Bestätigen"
-
-msgid "Close"
-msgstr "Schließen"
-
-msgid "Cancel"
-msgstr "stornieren"
-
-msgid "Selected"
-msgstr "ausgewählt"
-
-msgid "Do you want to download the excel file?"
-msgstr "Möchten Sie die Excel-Datei herunterladen?"
-
-msgid "Do you want to download the template?"
-msgstr "Möchten Sie die Vorlage herunterladen?"
-
-msgid "No rows are selected from the records."
-msgstr "Aus den Datensätzen sind keine Zeilen ausgewählt."
-
-msgid "Do you really want to delete all the selected records?"
-msgstr "Möchten Sie wirklich alle ausgewählten Datensätze löschen?"
-
-msgid "Do you really want to archive all the selected records?"
-msgstr "Möchten Sie wirklich alle ausgewählten Datensätze archivieren?"
-
-msgid "Do you really want to unarchive all the selected records?"
+#: contrib/tour/static/tour/assets/vendor/driver/driver.js.iife.js:1
+msgid "overlayClick"
 msgstr ""
-"Möchten Sie wirklich alle ausgewählten Datensätze aus dem Archiv entfernen?"
 
-msgid "Select an option"
-msgstr "Option auswählen"
+#: contrib/tour/static/tour/assets/vendor/driver/driver.js.iife.js:2
+msgid "escapePress"
+msgstr ""
 
-msgid "Connection Lost"
-msgstr "Verbindung verloren"
+#: contrib/tour/static/tour/assets/vendor/driver/driver.js.iife.js:2
+msgid "arrowRightPress"
+msgstr ""
 
-msgid ""
-"We can't reach the server right now. Check your internet connection and try "
-"again."
-msgstr "Der Server ist derzeit nicht erreichbar. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+#: contrib/tour/static/tour/assets/vendor/driver/driver.js.iife.js:2
+msgid "arrowLeftPress"
+msgstr ""
 
-msgid "Offline"
-msgstr "Offline"
+#: contrib/tour/static/tour/assets/vendor/driver/driver.js.iife.js:2
+msgid "nextClick"
+msgstr ""
 
-msgid "Retry"
-msgstr "Wiederholen"
+#: contrib/tour/static/tour/assets/vendor/driver/driver.js.iife.js:2
+msgid "prevClick"
+msgstr ""
 
-msgid "Error code:"
-msgstr "Fehlercode:"
-
-msgid "No unread notifications"
-msgstr "Keine ungelesenen Benachrichtigungen"
-
-msgid "No notifications"
-msgstr "Keine Benachrichtigungen"
+#: contrib/tour/static/tour/assets/vendor/driver/driver.js.iife.js:2
+msgid "closeClick"
+msgstr ""

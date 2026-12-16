@@ -86,5 +86,5 @@ class UserloginHistoryListView(LoginRequiredMixin, HorillaListView):
         (_("Login Time"), "formatted_datetime"),
         (_("Is Active"), "is_login_icon"),
         (_("IP"), "ip"),
-        (_("Status"), "user_status"),
+        (_("Login Status"), "user_status"),
     ]

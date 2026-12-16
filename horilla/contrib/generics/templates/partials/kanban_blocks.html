@@ -1,3 +1,4 @@
+{% load i18n %}
 {% for key, group in grouped_items.items %}
     <div
         id="kanban-block-{{ key|safe }}"
@@ -37,7 +38,7 @@
                 <button
                     type="button"
                     class="kanban-fold-btn flex-shrink-0 text-[#727C93] hover:text-primary-600 transition group-[.kanban-folded]/kanban:order-first group-[.kanban-folded]/kanban:mb-2"
-                    data-tooltip="Fold"
+                    data-tooltip="{% trans 'Fold' %}"
                     draggable="false"
                     onclick="toggleKanbanFold(event, this)"
                 >
@@ -91,7 +92,7 @@
                 <button
                     type="button"
                     class="kanban-fold-btn flex-shrink-0 text-[#727C93] hover:text-primary-600 transition group-[.kanban-folded]/kanban:order-first group-[.kanban-folded]/kanban:mb-2"
-                    data-tooltip="Fold"
+                    data-tooltip="{% trans 'Fold' %}"
                     draggable="false"
                     onclick="toggleKanbanFold(event, this)"
                 >

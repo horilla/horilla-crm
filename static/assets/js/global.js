@@ -2047,7 +2047,7 @@ $(document).ready(function () {
 
     $('.js-example-basic-multiple:not(.select2-hidden-accessible)').each(function() {
         $(this).select2({
-            placeholder: $(this).data('placeholder') || 'Select Options...',
+            placeholder: $(this).data('placeholder') || gettext('Select Options...'),
             allowClear: true,
             closeOnSelect: false
         });
@@ -2466,7 +2466,7 @@ document.body.addEventListener("htmx:afterSettle", function (event) {
             return; // Already initialized
         }
         $(this).select2({
-            placeholder: $(this).data('placeholder') || 'Select Options...',
+            placeholder: $(this).data('placeholder') || gettext('Select Options...'),
             allowClear: true,
             closeOnSelect: false
         });
@@ -4032,6 +4032,25 @@ document.addEventListener('DOMContentLoaded', function () {
 // See horilla/utils/select_widgets.py for how the blank option is rendered.
 if (window.jQuery && jQuery.fn.select2 && jQuery.fn.select2.defaults) {
     jQuery.fn.select2.defaults.set("templateResult", formatResultOption);
+
+    // select2's built-in messages are English; use the translated ones.
+    jQuery.fn.select2.defaults.set("language", {
+        noResults: function () { return gettext("No results found"); },
+        searching: function () { return gettext("Searching…"); },
+        loadingMore: function () { return gettext("Loading more results…"); },
+        errorLoading: function () { return gettext("The results could not be loaded."); },
+        inputTooShort: function (args) {
+            return interpolate(gettext("Please enter %s or more characters"), [args.minimum - args.input.length]);
+        },
+        inputTooLong: function (args) {
+            return interpolate(gettext("Please delete %s characters"), [args.input.length - args.maximum]);
+        },
+        maximumSelected: function (args) {
+            return interpolate(gettext("You can only select %s items"), [args.maximum]);
+        },
+        removeAllItems: function () { return gettext("Remove all items"); },
+        removeItem: function () { return gettext("Remove item"); }
+    });
 }
 
 /* Whole-row click for list views.
@@ -4133,7 +4152,7 @@ function applyKanbanFold() {
         const isFolded = folded.includes(block.dataset.columnKey);
         block.classList.toggle("kanban-folded", isFolded);
         const btn = block.querySelector(".kanban-fold-btn");
-        if (btn) btn.setAttribute("data-tooltip", isFolded ? "Unfold" : "Fold");
+        if (btn) btn.setAttribute("data-tooltip", isFolded ? gettext("Unfold") : gettext("Fold"));
     });
 }
 const KANBAN_FOLD_DURATION_MS = 500;
@@ -4175,7 +4194,7 @@ function toggleKanbanFold(ev, btn) {
             });
         });
     }
-    btn.setAttribute("data-tooltip", isFolded ? "Unfold" : "Fold");
+    btn.setAttribute("data-tooltip", isFolded ? gettext("Unfold") : gettext("Fold"));
     btn.removeAttribute("title");
     let folded = getKanbanFolded().filter((k) => k !== key);
     if (isFolded) folded.push(key);

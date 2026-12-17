@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -28,20 +28,98 @@ msgstr ""
 "reunion pour les activites."
 
 msgid ""
-"Add connect/read timeouts on outbound Zoom and Microsoft Graph (Teams) OAuth "
-"and API calls so a blocked network path cannot hang a worker indefinitely."
+"The Microsoft tenant ID in the user settings no longer defaults to common, "
+"and the browser no longer restores the integration switches to an old state."
 msgstr ""
+"L'ID de locataire Microsoft dans les paramètres utilisateur n'est plus "
+"défini par défaut sur common, et le navigateur ne rétablit plus les "
+"interrupteurs d'intégration à un ancien état."
 
-msgid "Restricted allowed-users and allowed-roles list views to HTMX requests."
+msgid "Enabled and disabled states use the shared status badge."
+msgstr "Les états activé et désactivé utilisent le badge de statut partagé."
+
+msgid ""
+"Meeting integration settings ask for an active company and send the access "
+"modals back."
 msgstr ""
+"Les paramètres d'intégration des réunions demandent une entreprise active et"
+" renvoient les fenêtres modales d'accès."
+
+msgid ""
+"Offer Google Meet only when the user is allowed by the Google Calendar "
+"access setting."
+msgstr ""
+"Proposer Google Meet uniquement lorsque l'utilisateur y est autorisé par le "
+"paramètre d'accès à Google Agenda."
+
+msgid ""
+"Use the shared feature-disabled empty state when meeting integration is off "
+"in user settings."
+msgstr ""
+"Utiliser l'état vide partagé « fonctionnalité désactivée » lorsque "
+"l'intégration des réunions est désactivée dans les paramètres utilisateur."
+
+msgid ""
+"Check that meeting integration is enabled before every admin and user "
+"action."
+msgstr ""
+"Vérifier que l'intégration des réunions est activée avant chaque action "
+"d'administrateur et d'utilisateur."
+
+msgid ""
+"Show the allowed users and roles modals as pills with the standard search "
+"bar."
+msgstr ""
+"Afficher les fenêtres modales des utilisateurs et rôles autorisés sous forme"
+" de pastilles avec la barre de recherche standard."
+
+msgid "Prevent crash on invalid Zoom/Teams OAuth callback state."
+msgstr ""
+"Empêcher le plantage lors d'un état de rappel OAuth Zoom/Teams invalide."
+
+msgid "Fix Teams guest email display and surface real Microsoft Graph errors."
+msgstr ""
+"Corriger l'affichage de l'e-mail des invités Teams et remonter les vraies "
+"erreurs de Microsoft Graph."
+
+msgid "Cache meeting integration settings per company."
+msgstr ""
+"Mettre en cache les paramètres d'intégration des réunions par entreprise."
+
+msgid ""
+"Derive list column labels from model verbose_name instead of hardcoded "
+"translations."
+msgstr ""
+"Déduire les libellés des colonnes de liste du verbose_name du modèle au lieu"
+" de traductions codées en dur."
+
+msgid ""
+"Add connect/read timeouts on outbound Zoom and Microsoft Graph (Teams) OAuth"
+" and API calls so a blocked network path cannot hang a worker indefinitely."
+msgstr ""
+"Ajouter des délais d'expiration de connexion/lecture sur les appels OAuth et"
+" API sortants vers Zoom et Microsoft Graph (Teams) afin qu'un chemin réseau "
+"bloqué ne puisse pas figer indéfiniment un processus de travail."
+
+msgid ""
+"Restricted allowed-users and allowed-roles list views to HTMX requests."
+msgstr ""
+"Restreindre les vues de liste des utilisateurs et rôles autorisés aux "
+"requêtes HTMX."
 
 msgid ""
 "Google Meet option now hides when Google Calendar integration is disabled. "
-"Resolve meeting integration settings from the user's company via all_objects "
-"and use unfiltered GoogleCalendarConfig lookups in provider settings and "
+"Resolve meeting integration settings from the user's company via all_objects"
+" and use unfiltered GoogleCalendarConfig lookups in provider settings and "
 "link generation. Handle missing active company gracefully in integration "
 "settings views."
 msgstr ""
+"L'option Google Meet est désormais masquée lorsque l'intégration Google "
+"Agenda est désactivée. Résoudre les paramètres d'intégration des réunions à "
+"partir de l'entreprise de l'utilisateur via all_objects et utiliser des "
+"recherches GoogleCalendarConfig non filtrées dans les paramètres des "
+"fournisseurs et la génération de liens. Gérer correctement l'absence "
+"d'entreprise active dans les vues des paramètres d'intégration."
 
 msgid ""
 "Fixed MultipleObjectsReturned on the Zoom and Teams OAuth callbacks. "
@@ -50,9 +128,9 @@ msgid ""
 "HorillaListView modal, and fixed the card-wide click handler. Added "
 "integration-settings view docstrings for pylint."
 msgstr ""
-"Correction de MultipleObjectsReturned sur les callbacks OAuth Zoom et Teams. "
-"Amelioration de l'interface de controle d'acces et ajout d'indicateurs pour "
-"les utilisateurs et roles autorises. Ajout de docstrings pour pylint."
+"Correction de MultipleObjectsReturned sur les callbacks OAuth Zoom et Teams."
+" Amelioration de l'interface de controle d'acces et ajout d'indicateurs pour"
+" les utilisateurs et roles autorises. Ajout de docstrings pour pylint."
 
 msgid ""
 "Initial release: company-level meeting integration settings, Zoom and Teams "
@@ -68,35 +146,17 @@ msgstr ""
 msgid "Roles"
 msgstr "Roles"
 
-msgid "Select roles"
+msgid "Select Roles"
 msgstr "Selectionner les roles"
 
 msgid "Users"
 msgstr "Utilisateurs"
 
-msgid "Select users"
+msgid "Select Users"
 msgstr "Selectionner les utilisateurs"
 
 msgid "Meeting"
 msgstr "Reunion"
-
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "Google Meet"
-msgstr "Google Meet"
-
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
-
-msgid "All Users"
-msgstr "Tous les utilisateurs"
-
-msgid "Specific Roles"
-msgstr "Roles specifiques"
-
-msgid "Specific Users"
-msgstr "Utilisateurs specifiques"
 
 msgid "Enabled"
 msgstr "Active"
@@ -175,45 +235,14 @@ msgstr "Configuration Microsoft Teams OAuth"
 msgid "Microsoft Teams OAuth Configs"
 msgstr "Configurations Microsoft Teams OAuth"
 
-msgid "Roles with access"
-msgstr "Roles avec acces"
-
-msgid "Close"
-msgstr "Fermer"
-
-msgid "Users with access"
-msgstr "Utilisateurs avec acces"
-
-msgid "Select Roles"
-msgstr "Selectionner les roles"
-
-msgid "Select Users"
-msgstr "Selectionner les utilisateurs"
-
-msgid "Search..."
-msgstr "Rechercher..."
-
-msgid "Select all"
-msgstr "Tout selectionner"
-
-msgid "Clear all"
-msgstr "Tout effacer"
-
-msgid "No roles found."
-msgstr "Aucun role trouve."
-
-msgid "No users found."
-msgstr "Aucun utilisateur trouve."
-
-msgid "Cancel"
-msgstr "Annuler"
-
-msgid "Save"
-msgstr "Enregistrer"
+msgid "Search"
+msgstr "Rechercher"
 
 msgid ""
 "Connect and manage the meeting providers available to your organization."
 msgstr ""
+"Connectez et gérez les fournisseurs de réunions disponibles pour votre "
+"organisation."
 
 msgid "Meeting Links"
 msgstr "Liens de reunion"
@@ -238,9 +267,9 @@ msgstr "Les utilisateurs ne pourront plus creer de liens de reunion."
 msgid "Enable Meeting Integration?"
 msgstr "Activer l'integration des reunions ?"
 
-msgid "Enabled — users can now create meeting links"
+msgid "Enabled  — users can now create meeting links"
 msgstr ""
-"Active — les utilisateurs peuvent maintenant creer des liens de reunion"
+"Activé — les utilisateurs peuvent désormais créer des liens de réunion"
 
 msgid "Disabled — users cannot create meeting links"
 msgstr "Desactive — les utilisateurs ne peuvent pas creer de liens de reunion"
@@ -257,13 +286,17 @@ msgstr "Definir l'acces pour tous les utilisateurs ?"
 msgid "Every user in the company will be able to create meeting links."
 msgstr "Chaque utilisateur de l'entreprise pourra creer des liens de reunion."
 
+msgid "All Users"
+msgstr "Tous les utilisateurs"
+
 msgid "Every user in the company can use meeting links."
-msgstr "Chaque utilisateur de l'entreprise peut utiliser des liens de reunion."
+msgstr ""
+"Chaque utilisateur de l'entreprise peut utiliser des liens de reunion."
 
 msgid "Active"
 msgstr "Actif"
 
-msgid "Click to activate"
+msgid "Click To Activate"
 msgstr "Cliquer pour activer"
 
 msgid "Select Specific Roles?"
@@ -274,19 +307,22 @@ msgstr ""
 "Seuls les utilisateurs avec les roles selectionnes pourront creer des liens "
 "de reunion."
 
+msgid "Specific Roles"
+msgstr "Roles specifiques"
+
 msgid "Only users with selected roles can use meeting links."
 msgstr ""
 "Seuls les utilisateurs avec les roles selectionnes peuvent utiliser des "
 "liens de reunion."
 
-msgid "· Click to add or remove roles."
-msgstr "· Cliquer pour ajouter ou supprimer des roles."
+msgid "· Click To Add Or Remove Roles"
+msgstr "· Cliquer pour ajouter ou retirer des rôles"
 
-msgid "role(s)"
-msgstr "role(s)"
+msgid "Role(s)"
+msgstr "Rôle(s)"
 
-msgid "Click to select"
-msgstr "Cliquer pour selectionner"
+msgid "Click To Select"
+msgstr "Cliquer pour sélectionner"
 
 msgid "Select Specific Users?"
 msgstr "Selectionner des utilisateurs specifiques ?"
@@ -295,35 +331,32 @@ msgid "Only selected users will be able to create meeting links."
 msgstr ""
 "Seuls les utilisateurs selectionnes pourront creer des liens de reunion."
 
+msgid "Specific Users"
+msgstr "Utilisateurs specifiques"
+
 msgid "Only selected individual users can use meeting links."
 msgstr ""
 "Seuls les utilisateurs individuels selectionnes peuvent utiliser des liens "
 "de reunion."
 
-msgid "· Click to add or remove users."
-msgstr "· Cliquer pour ajouter ou supprimer des utilisateurs."
+msgid "· Click To Add Or Remove Users"
+msgstr "· Cliquer pour ajouter ou retirer des utilisateurs"
 
-msgid "user(s)"
-msgstr "utilisateur(s)"
-
-msgid "Name"
-msgstr "Nom"
-
-msgid "No entries found."
-msgstr "Aucune entree trouvee."
+msgid "User(s)"
+msgstr "Utilisateur(s)"
 
 msgid "Meeting Accounts"
 msgstr "Comptes de reunion"
 
 msgid "Manage the meeting accounts connected to your profile."
-msgstr ""
+msgstr "Gérez les comptes de réunion connectés à votre profil."
 
 msgid ""
 "Meeting integration is not currently enabled for your account. Please "
 "contact your administrator."
 msgstr ""
-"L'integration des reunions n'est pas actuellement activee pour votre compte. "
-"Veuillez contacter votre administrateur."
+"L'integration des reunions n'est pas actuellement activee pour votre compte."
+" Veuillez contacter votre administrateur."
 
 msgid "Connected"
 msgstr "Connecte"
@@ -365,9 +398,8 @@ msgstr "et se connecter."
 msgid "Create an OAuth app"
 msgstr "Creer une application OAuth"
 
-msgid "Click \"Build App\" → choose \"OAuth\" → select \"User-managed\"."
-msgstr ""
-"Cliquez sur «Build App» → choisissez «OAuth» → selectionnez «User-managed»."
+msgid "Click \\"
+msgstr "Cliquez sur \\"
 
 msgid "Add redirect URI"
 msgstr "Ajouter l'URI de redirection"
@@ -381,8 +413,8 @@ msgstr "Copier les identifiants"
 msgid ""
 "Copy the Client ID and Client Secret from the app's Basic Information page."
 msgstr ""
-"Copiez l'ID client et le secret client depuis la page d'informations de base "
-"de l'application."
+"Copiez l'ID client et le secret client depuis la page d'informations de base"
+" de l'application."
 
 msgid "Enter below and save"
 msgstr "Saisir ci-dessous et enregistrer"
@@ -429,8 +461,8 @@ msgid "How to set up Microsoft Teams OAuth"
 msgstr "Comment configurer Microsoft Teams OAuth"
 
 msgid ""
-"Important: Microsoft Teams meeting creation requires a Microsoft 365 work or "
-"school account with a Teams license. Personal Microsoft accounts "
+"Important: Microsoft Teams meeting creation requires a Microsoft 365 work or"
+" school account with a Teams license. Personal Microsoft accounts "
 "(@outlook.com, @hotmail.com, @live.com) are not supported by the Microsoft "
 "Graph API."
 msgstr ""
@@ -448,13 +480,8 @@ msgstr "et se connecter avec votre compte professionnel ou scolaire."
 msgid "Register an application"
 msgstr "Enregistrer une application"
 
-msgid ""
-"Search \"App registrations\" → New registration. Set a name and choose "
-"\"Accounts in any organizational directory only (Single tenant)\"."
-msgstr ""
-"Recherchez «Inscriptions d'applications» → Nouvelle inscription. Definissez "
-"un nom et choisissez «Comptes dans un annuaire organisationnel uniquement "
-"(Locataire unique)»."
+msgid "Search \\"
+msgstr "Rechercher \\"
 
 msgid "Under Authentication → Add a platform → Web. Enter this exact URI:"
 msgstr ""
@@ -478,11 +505,10 @@ msgstr "Ajouter des autorisations API"
 
 msgid ""
 "API permissions → Add → Microsoft Graph → Delegated → add "
-"OnlineMeetings.ReadWrite and User.Read. Then click \"Grant admin consent\"."
+"OnlineMeetings.ReadWrite and User.Read. Then click \\"
 msgstr ""
-"Autorisations API → Ajouter → Microsoft Graph → Delegue → ajouter "
-"OnlineMeetings.ReadWrite et User.Read. Puis cliquez sur «Accorder le "
-"consentement administrateur»."
+"Autorisations d'API → Ajouter → Microsoft Graph → Déléguées → ajoutez "
+"OnlineMeetings.ReadWrite et User.Read. Puis cliquez sur \\"
 
 msgid "From Overview, copy Application (client) ID and Directory (tenant) ID."
 msgstr ""
@@ -498,9 +524,18 @@ msgstr "Valeur du secret"
 msgid "Directory (tenant) ID"
 msgstr "ID de repertoire (locataire)"
 
+msgid "Meeting integration is disabled. Enable it to continue."
+msgstr "L'intégration des réunions est désactivée. Activez-la pour continuer."
+
 msgid "No active company found.Cannot save settings."
 msgstr ""
 "Aucune entreprise active trouvee. Impossible d'enregistrer les parametres."
+
+msgid "Meeting integration is already enabled."
+msgstr "L'intégration des réunions est déjà activée."
+
+msgid "Meeting integration is already disabled."
+msgstr "L'intégration des réunions est déjà désactivée."
 
 msgid "Meeting integration enabled."
 msgstr "Integration des reunions activee."
@@ -508,26 +543,42 @@ msgstr "Integration des reunions activee."
 msgid "Meeting integration disabled and all credentials cleared."
 msgstr "Integration des reunions desactivee et tous les identifiants effaces."
 
+msgid "Meeting integration is disabled. Enable it to change access."
+msgstr ""
+"L'intégration des réunions est désactivée. Activez-la pour modifier l'accès."
+
 msgid "Access set to All Users."
 msgstr "Acces defini pour tous les utilisateurs."
 
-msgid "Full Name"
-msgstr "Nom complet"
+msgid "No Matching Results"
+msgstr "Aucun résultat correspondant"
 
-msgid "Role"
-msgstr "Role"
+msgid "Nothing Selected Yet"
+msgstr "Rien n'est encore sélectionné"
 
-msgid "Email"
-msgstr "E-mail"
+msgid "Users With Access"
+msgstr "Utilisateurs ayant accès"
 
-msgid "Role Name"
-msgstr "Nom du role"
+msgid "Roles With Access"
+msgstr "Rôles ayant accès"
 
 msgid "Allowed roles updated."
 msgstr "Roles autorises mis a jour."
 
 msgid "Allowed users updated."
 msgstr "Utilisateurs autorises mis a jour."
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Google Meet"
+msgstr "Google Meet"
+
+msgid "Microsoft Teams"
+msgstr "Microsoft Teams"
+
+msgid "Meeting integration is disabled or you do not have access to it."
+msgstr "L'intégration des réunions est désactivée ou vous n'y avez pas accès."
 
 msgid "Zoom credentials saved. Click Connect to authorize."
 msgstr "Identifiants Zoom enregistres. Cliquez sur Connecter pour autoriser."
@@ -541,14 +592,23 @@ msgstr "Connectez Google Calendar d'abord pour activer Google Meet."
 msgid "Google Meet enabled for meeting link generation."
 msgstr "Google Meet active pour la generation de liens de reunion."
 
+msgid "Google Meet is already enabled."
+msgstr "Google Meet est déjà activé."
+
 msgid "Google Meet disabled."
 msgstr "Google Meet desactive."
+
+msgid "Google Meet is already disabled."
+msgstr "Google Meet est déjà désactivé."
 
 msgid "Teams credentials saved. Click Connect to authorize."
 msgstr "Identifiants Teams enregistres. Cliquez sur Connecter pour autoriser."
 
 msgid "Teams account disconnected."
 msgstr "Compte Teams deconnecte."
+
+msgid "Meeting integration is disabled or not accessible."
+msgstr "L'intégration des réunions est désactivée ou inaccessible."
 
 msgid "Please save your Zoom Client ID and Secret first."
 msgstr "Veuillez d'abord enregistrer votre ID client Zoom et votre secret."

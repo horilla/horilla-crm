@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-12 09:44+0000\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -18,6 +18,15 @@ msgstr ""
 
 msgid "Review Process"
 msgstr "Processus de revue"
+
+msgid "Pending Reviews"
+msgstr "Revues en attente"
+
+msgid "Waiting for your review"
+msgstr "En attente de votre revue"
+
+msgid "Record"
+msgstr "Enregistrement"
 
 msgid "Select Field(s)"
 msgstr "Selectionner le(s) champ(s)"
@@ -49,6 +58,18 @@ msgstr "Titre de la methode"
 msgid "Module"
 msgstr "Module"
 
+msgid "When Record Is Created"
+msgstr "Lors de la création de l'enregistrement"
+
+msgid "Start a review when a new record is created."
+msgstr "Démarrer une revue lorsqu'un nouvel enregistrement est créé."
+
+msgid "When Record Is Edited"
+msgstr "Lors de la modification de l'enregistrement"
+
+msgid "Run the review again when one of the fields to review is edited."
+msgstr "Relancer la revue lorsqu'un des champs à réviser est modifié."
+
 msgid "Notify on Resubmission"
 msgstr "Notifier lors de la resoumission"
 
@@ -62,11 +83,29 @@ msgid "Title is required."
 msgstr "Le titre est requis."
 
 msgid ""
-"An active review process already exists for this model and company. Only one "
-"active process is allowed per model per company."
+"Enable at least one of 'When Record Is Created' or 'When Record Is Edited'."
+msgstr ""
+"Activez au moins l'une des options « Lorsque l'enregistrement est créé » ou "
+"« Lorsque l'enregistrement est modifié »."
+
+msgid ""
+"An active review process already exists for this model and company. Only one"
+" active process is allowed per model per company."
 msgstr ""
 "Un processus de revue actif existe deja pour ce modele et cette entreprise. "
 "Un seul processus actif est autorise par modele par entreprise."
+
+msgid "Create and Edit"
+msgstr "Création et modification"
+
+msgid "Create only"
+msgstr "Création uniquement"
+
+msgid "Edit only"
+msgstr "Modification uniquement"
+
+msgid "Not set"
+msgstr "Non défini"
 
 msgid "Field Name"
 msgstr "Nom du champ"
@@ -158,20 +197,63 @@ msgstr "Note de revue"
 msgid "Review Job"
 msgstr "Tache de revue"
 
+msgid "Value Edited"
+msgstr "Valeur modifiée"
+
+msgid "Resubmitted"
+msgstr "Soumis à nouveau"
+
+msgid "Reviewer"
+msgstr "Réviseur"
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Decision"
+msgstr "Décision"
+
+msgid "Comment"
+msgstr "Commentaire"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Review Decision"
+msgstr "Décision de revue"
+
+msgid "Review Decisions"
+msgstr "Décisions de revue"
+
+#, python-format
+msgid "%(done)s / %(total)s approved."
+msgstr "%(done)s / %(total)s approuvé(s)."
+
 msgid "Add More"
 msgstr "Ajouter plus"
+
+msgid "Review History"
+msgstr "Historique des revues"
+
+msgid "Edit & Resubmit"
+msgstr "Modifier et soumettre à nouveau"
+
+msgid "was rejected"
+msgstr "a été rejeté"
+
+msgid "New value"
+msgstr "Nouvelle valeur"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Resubmit"
+msgstr "Soumettre à nouveau"
 
 msgid "Field Review"
 msgstr "Revue de champ"
 
-msgid "Close"
-msgstr "Fermer"
-
 msgid "Your Decision"
 msgstr "Votre decision"
-
-msgid "Comment"
-msgstr "Commentaire"
 
 msgid "Add reason for this field decision"
 msgstr "Ajouter une raison pour cette decision de champ"
@@ -184,19 +266,6 @@ msgstr "Approuver"
 
 msgid "Process"
 msgstr "Processus"
-
-msgid "Record"
-msgstr "Enregistrement"
-
-#, python-format
-msgid ""
-"\n"
-"                            %(done)s / %(total)s approved.\n"
-"                        "
-msgstr ""
-"\n"
-"                            %(done)s / %(total)s approuve(s).\n"
-"                        "
 
 msgid "Record Details"
 msgstr "Details de l'enregistrement"
@@ -213,26 +282,14 @@ msgstr "Reviser le champ"
 msgid "Edit rejected field"
 msgstr "Modifier le champ rejete"
 
-msgid "Edit"
-msgstr "Modifier"
-
 msgid "Save and resubmit"
 msgstr "Enregistrer et resoumettre"
 
 msgid "Save"
 msgstr "Enregistrer"
 
-msgid "Cancel"
-msgstr "Annuler"
-
 msgid "No review fields captured for this job."
 msgstr "Aucun champ de revue capture pour cette tache."
-
-msgid "Multi-Step Form"
-msgstr "Formulaire multi-etapes"
-
-msgid "Single-Step Form"
-msgstr "Formulaire a une etape"
 
 msgid "Choose File"
 msgstr "Choisir un fichier"
@@ -261,16 +318,30 @@ msgstr "Supprimer"
 msgid "Save & New"
 msgstr "Enregistrer et nouveau"
 
+msgid "The record for this review is no longer available."
+msgstr "L'enregistrement de cette revue n'est plus disponible."
+
+msgid "Edited"
+msgstr "Modifié"
+
+msgid "Previous value"
+msgstr "Valeur précédente"
+
 msgid "Entry Criteria"
 msgstr "Criteres d'entree"
 
 msgid ""
 "No entry criteria set. This review process applies to all records in the "
 "module."
-msgstr "Aucun critere d'entree defini. Ce processus de revue s'applique a tous les enregistrements du module."
+msgstr ""
+"Aucun critere d'entree defini. Ce processus de revue s'applique a tous les "
+"enregistrements du module."
 
 msgid "Actions"
 msgstr "Actions"
+
+msgid "Execute on"
+msgstr "Exécuter le"
 
 msgid "Resubmission"
 msgstr "Resoumission"
@@ -281,16 +352,15 @@ msgstr "Approbation"
 msgid "Rejection"
 msgstr "Rejet"
 
-msgid "Fields"
-msgstr "Champs"
-
 msgid "No review rules added"
 msgstr "Aucune regle de revue ajoutee"
 
 msgid ""
 "Add a rule to assign an approver. Criteria is optional — if left empty, the "
 "rule applies to all records."
-msgstr "Ajoutez une regle pour assigner un approbateur. Les criteres sont optionnels — si laisses vides, la regle s'applique a tous les enregistrements."
+msgstr ""
+"Ajoutez une regle pour assigner un approbateur. Les criteres sont optionnels"
+" — si laisses vides, la regle s'applique a tous les enregistrements."
 
 msgid "Rule"
 msgstr "Regle"
@@ -306,13 +376,29 @@ msgstr "Approbateur"
 
 #, python-format
 msgid "You have a pending review request for %(record)s in %(process)s."
-msgstr "Vous avez une demande de revue en attente pour %(record)s dans %(process)s."
+msgstr ""
+"Vous avez une demande de revue en attente pour %(record)s dans %(process)s."
+
+msgid ""
+"This record has been moved to a pending review request and is hidden from "
+"the list until it is approved."
+msgstr ""
+"Cet enregistrement a été déplacé vers une demande de revue en attente et est"
+" masqué de la liste jusqu'à son approbation."
+
+msgid "Define the review cycles and stages your records go through."
+msgstr ""
+"Définissez les cycles de revue et les étapes par lesquels passent vos "
+"enregistrements."
 
 msgid "Add Rule"
 msgstr "Ajouter une regle"
 
 msgid "Edit Process"
 msgstr "Modifier le processus"
+
+msgid "Edit"
+msgstr "Modifier"
 
 msgid "Delete"
 msgstr "Supprimer"
@@ -329,8 +415,23 @@ msgstr "active"
 msgid "deactivated"
 msgstr "desactive"
 
-msgid "An active review process already exists for this model and company."
-msgstr "Un processus de revue actif existe deja pour ce modele et cette entreprise."
+msgid "Unable to update the review process status."
+msgstr "Impossible de mettre à jour le statut du processus de revue."
+
+#, python-format
+msgid "%(owner)s resubmitted %(field)s in %(process)s for %(record)s."
+msgstr "%(owner)s a ressoumis %(field)s dans %(process)s pour %(record)s."
+
+msgid "Earlier decisions were reset."
+msgstr "Les décisions précédentes ont été réinitialisées."
+
+#, python-format
+msgid "Decision on the previous value (%(value)s)."
+msgstr "Décision sur la valeur précédente (%(value)s)."
+
+#, python-format
+msgid "Previous value: %(value)s."
+msgstr "Valeur précédente : %(value)s."
 
 msgid "My Review Jobs"
 msgstr "Mes taches de revue"
@@ -338,12 +439,11 @@ msgstr "Mes taches de revue"
 msgid "Review"
 msgstr "Revue"
 
+msgid "Approvers"
+msgstr "Approbateurs"
+
 msgid "The module for this review record is no longer available."
 msgstr "Le module pour cet enregistrement de revue n'est plus disponible."
-
-#, python-format
-msgid "%(owner)s resubmitted %(field)s in %(process)s for %(record)s."
-msgstr "%(owner)s a ressoumis %(field)s dans %(process)s pour %(record)s."
 
 msgid "Invalid decision."
 msgstr "Decision invalide."
@@ -351,18 +451,58 @@ msgstr "Decision invalide."
 #, python-format
 msgid ""
 "%(field)s was approved in %(process)s by %(approver)s. Comment: %(comment)s"
-msgstr "%(field)s a ete approuve dans %(process)s par %(approver)s. Commentaire : %(comment)s"
+msgstr ""
+"%(field)s a ete approuve dans %(process)s par %(approver)s. Commentaire : "
+"%(comment)s"
 
 #, python-format
 msgid ""
 "%(field)s was rejected in %(process)s by %(approver)s. Reason: %(comment)s"
-msgstr "%(field)s a ete rejete dans %(process)s par %(approver)s. Raison : %(comment)s"
+msgstr ""
+"%(field)s a ete rejete dans %(process)s par %(approver)s. Raison : "
+"%(comment)s"
 
 msgid ""
-"All approvers have approved all review fields. Review completed successfully."
-msgstr "Tous les approbateurs ont approuve tous les champs de revue. Revue terminee avec succes."
+"All approvers have approved all review fields. Review completed "
+"successfully."
+msgstr ""
+"Tous les approbateurs ont approuve tous les champs de revue. Revue terminee "
+"avec succes."
 
 msgid ""
 "You have approved all fields. Waiting for other approvers to complete their "
 "review."
-msgstr "Vous avez approuve tous les champs. En attente que les autres approbateurs completent leur revue."
+msgstr ""
+"Vous avez approuve tous les champs. En attente que les autres approbateurs "
+"completent leur revue."
+
+msgid "Progress"
+msgstr "Progression"
+
+msgid "Fields Reviewed"
+msgstr "Champs révisés"
+
+msgid "You do not have access to this review job."
+msgstr "Vous n'avez pas accès à cette tâche de revue."
+
+msgid "This review job no longer exists."
+msgstr "Cette tâche de revue n'existe plus."
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Decision Timeline"
+msgstr "Chronologie des décisions"
+
+msgid "This field is not part of the review."
+msgstr "Ce champ ne fait pas partie de la revue."
+
+#, python-format
+msgid "%(field)s was resubmitted for review."
+msgstr "%(field)s a été soumis à nouveau pour revue."
+
+msgid "Only rejected fields can be resubmitted."
+msgstr "Seuls les champs rejetés peuvent être soumis à nouveau."
+
+msgid "This field could not be found."
+msgstr "Ce champ est introuvable."

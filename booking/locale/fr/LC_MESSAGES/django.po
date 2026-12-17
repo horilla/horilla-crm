@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,16 +29,113 @@ msgstr ""
 "réunion en ligne (Zoom, Google Meet, Microsoft Teams), intégration des "
 "prospects CRM, et e-mails de confirmation, rappel, report et annulation."
 
-msgid "Registered Booking for export_data."
+msgid ""
+"A booking's status changes inline from the list and the detail page, a "
+"cancellation asks for a reason, and the success message shows the old and "
+"new status. The booking page form puts Title first, and its meeting provider"
+" and status dropdowns use the shared select style."
 msgstr ""
+"Le statut d'une réservation change directement depuis la liste et la page de"
+" détail, une annulation demande un motif, et le message de succès affiche "
+"l'ancien et le nouveau statut. Le formulaire de la page de réservation place"
+" le Titre en premier, et ses listes déroulantes de fournisseur de réunion et"
+" de statut utilisent le style de sélection partagé."
 
-#, fuzzy
-#| msgid ""
-#| "Added HorillaModalDetailView with clickable rows, prev/next navigation, "
-#| "and status change actions; replaced hardcoded modal colors with Horilla "
-#| "theme variables. Split booking/views.py into booking_page, booking_list, "
-#| "and public modules. Use load_branding() TITLE as the fallback company "
-#| "name in reminder and confirmation emails."
+msgid "Demo data includes booking pages and bookings."
+msgstr ""
+"Les données de démonstration incluent des pages de réservation et des "
+"réservations."
+
+msgid ""
+"Booking pages use the field-aware list search. Booking is included in global"
+" search, and list search covers booking fields."
+msgstr ""
+"Les pages de réservation utilisent la recherche de liste sensible aux "
+"champs. Les réservations sont incluses dans la recherche globale, et la "
+"recherche de liste couvre les champs de réservation."
+
+msgid ""
+"Booking page modals use Create and Update titles. Select and Enter "
+"placeholders are built from the field label."
+msgstr ""
+"Les fenêtres modales des pages de réservation utilisent les titres Créer et "
+"Mettre à jour. Les textes d'invite Sélectionner et Saisir sont construits à "
+"partir du libellé du champ."
+
+msgid ""
+"Public booking pages can be embedded on any site. Blocked dates and slots "
+"say why. Reschedule uses the booking page in the booker's timezone. A "
+"honeypot, a per-IP limit and a cap on active bookings per email cut off "
+"scripted bookings."
+msgstr ""
+"Les pages de réservation publiques peuvent être intégrées à n'importe quel "
+"site. Les dates et créneaux bloqués en indiquent la raison. La "
+"replanification utilise la page de réservation dans le fuseau horaire du "
+"réservant. Un champ piège (honeypot), une limite par IP et un plafond de "
+"réservations actives par e-mail bloquent les réservations automatisées."
+
+msgid ""
+"Show My Bookings and the linked meeting activities to users who only have "
+"view-own booking access."
+msgstr ""
+"Afficher Mes réservations et les activités de réunion liées aux utilisateurs"
+" qui n'ont qu'un accès en lecture à leurs propres réservations."
+
+msgid ""
+"Honor ShiftHour break windows in slot generation; fix public date-strip "
+"navigation; show Join actions for meeting links."
+msgstr ""
+"Respecter les plages de pause ShiftHour lors de la génération des créneaux ;"
+" corriger la navigation de la bande de dates publique ; afficher les actions"
+" Rejoindre pour les liens de réunion."
+
+msgid ""
+"Build public booking links from SITE_URL, matching web-to-lead and password-"
+"reset link generation."
+msgstr ""
+"Construire les liens de réservation publics à partir de SITE_URL, comme pour"
+" la génération des liens web-to-lead et de réinitialisation de mot de passe."
+
+msgid ""
+"Restrict meeting provider choices to connected integrations. Validate "
+"outgoing mail configuration before enabling email-dependent booking "
+"features."
+msgstr ""
+"Limiter les choix de fournisseur de réunion aux intégrations connectées. "
+"Valider la configuration du courrier sortant avant d'activer les "
+"fonctionnalités de réservation dépendantes de l'e-mail."
+
+msgid ""
+"Adopt shared empty_state gate when Business Hours are missing. Derive list "
+"column labels from model verbose_name; add cursor-pointer on clickable "
+"controls."
+msgstr ""
+"Adopter le contrôle partagé empty_state lorsque les heures d'ouverture sont "
+"absentes. Déduire les libellés des colonnes de liste du verbose_name du "
+"modèle ; ajouter cursor-pointer sur les contrôles cliquables."
+
+msgid ""
+"Use shared WEEK_ORDER / weekday choices and the Horilla generic View base. "
+"Apply runtime viewport fit on booking settings list and detail pages."
+msgstr ""
+"Utiliser les choix partagés WEEK_ORDER / jours de la semaine et la vue "
+"générique de base Horilla View. Appliquer l'ajustement dynamique à la "
+"fenêtre d'affichage sur les pages de liste et de détail des paramètres de "
+"réservation."
+
+msgid ""
+"Resolve public booking slots in the booker's timezone instead of the "
+"server's. New booking pages pick up the shared theme accent color instead of"
+" a hardcoded default."
+msgstr ""
+"Résoudre les créneaux de réservation publics dans le fuseau horaire du "
+"réservant plutôt que celui du serveur. Les nouvelles pages de réservation "
+"reprennent la couleur d'accentuation partagée du thème au lieu d'une valeur "
+"par défaut codée en dur."
+
+msgid "Registered Booking for export_data."
+msgstr "Réservation enregistrée pour export_data."
+
 msgid ""
 "Added ModalDetailView with clickable rows, prev/next navigation, and status "
 "change actions; replaced hardcoded modal colors with theme variables. Split "
@@ -46,20 +143,13 @@ msgid ""
 "load_branding() TITLE as the fallback company name in reminder and "
 "confirmation emails."
 msgstr ""
-"Ajout de HorillaModalDetailView avec lignes cliquables, navigation précédent/"
-"suivant et actions de changement de statut ; remplacement des couleurs de "
-"modal codées en dur par les variables de thème Horilla. Découpage de booking/"
-"views.py en modules booking_page, booking_list et public. Utilisation du "
-"TITRE load_branding() comme nom d'entreprise de secours dans les e-mails de "
-"rappel et de confirmation."
+"Ajout de ModalDetailView avec lignes cliquables, navigation "
+"précédent/suivant et actions de changement de statut ; remplacement des "
+"couleurs de modal codées en dur par des variables de thème. Découpage de "
+"booking/views.py en modules booking_page, booking_list et public. "
+"Utilisation du TITLE de load_branding() comme nom d'entreprise de secours "
+"dans les e-mails de rappel et de confirmation."
 
-#, fuzzy
-#| msgid ""
-#| "Improved booking calendar UX with timezone-aware slot display and "
-#| "confirmation rendering. Fixed the public date-strip to read date-object "
-#| "properties instead of stale outer-scope month/day variables. Adopted the "
-#| "horilla.utils.timezone shim and standardized first-party import groups "
-#| "across booking models, tasks, utils, and views."
 msgid ""
 "Improved booking calendar UX with timezone-aware slot display and "
 "confirmation rendering. Fixed the public date-strip to read date-object "
@@ -67,33 +157,32 @@ msgid ""
 "utils.timezone shim and standardized first-party import groups across "
 "booking models, tasks, utils, and views."
 msgstr ""
-"Amélioration de l'expérience calendrier de réservation avec affichage des "
-"créneaux tenant compte du fuseau horaire et rendu de confirmation. "
-"Correction de la bande de dates publique pour lire les propriétés de l'objet "
-"date plutôt que les variables mois/jour obsolètes de la portée externe. "
-"Adoption du shim horilla.utils.timezone et standardisation des groupes "
-"d'imports internes dans les modèles, tâches, utilitaires et vues de "
-"réservation."
+"Amélioration de l'expérience du calendrier de réservation avec affichage des"
+" créneaux tenant compte du fuseau horaire et rendu de la confirmation. "
+"Correction de la bande de dates publique pour lire les propriétés de l'objet"
+" date plutôt que les variables mois/jour obsolètes de la portée externe. "
+"Adoption du shim utils.timezone et standardisation des groupes d'imports "
+"internes dans les modèles, tâches, utilitaires et vues de réservation."
 
 msgid ""
 "Select2 timezone picker and clearer public scheduling layout. HTMX toggles "
-"for allow_cancel, allow_reschedule, and is_online with better online/offline "
-"location controls and brand-color widget rendering. Per-booking-page mail "
+"for allow_cancel, allow_reschedule, and is_online with better online/offline"
+" location controls and brand-color widget rendering. Per-booking-page mail "
 "templates for confirmation, cancellation, and reschedule — plus Celery "
 "reminder emails aligned with CRM lead/contact/activity hooks."
 msgstr ""
 "Sélecteur de fuseau horaire Select2 et mise en page de planification "
 "publique plus claire. Bascules HTMX pour allow_cancel, allow_reschedule et "
-"is_online avec de meilleurs contrôles de localisation en ligne/hors ligne et "
-"rendu des widgets en couleur de marque. Modèles d'e-mails par page de "
+"is_online avec de meilleurs contrôles de localisation en ligne/hors ligne et"
+" rendu des widgets en couleur de marque. Modèles d'e-mails par page de "
 "réservation pour la confirmation, l'annulation et le report — ainsi que des "
 "e-mails de rappel Celery alignés sur les hooks lead/contact/activité du CRM."
 
 msgid ""
 "Initial release: booking pages with business-hour or shift-hour "
 "availability, public booking forms, embed URLs, custom questions and brand "
-"colors, My Bookings under My Jobs, settings under General Settings, optional "
-"mail templates for confirmation/cancellation/reschedule, Celery reminder "
+"colors, My Bookings under My Jobs, settings under General Settings, optional"
+" mail templates for confirmation/cancellation/reschedule, Celery reminder "
 "tasks, and automatic lead and activity creation on booking submission."
 msgstr ""
 "Version initiale : pages de réservation avec disponibilité selon les heures "
@@ -104,11 +193,45 @@ msgstr ""
 "Celery, et création automatique de prospect et d'activité à la soumission "
 "d'une réservation."
 
+msgid "Upcoming Bookings"
+msgstr "Réservations à venir"
+
+msgid "Meetings booked with you"
+msgstr "Réunions réservées avec vous"
+
+msgid "Booker"
+msgstr "Réservant"
+
+msgid "Starts"
+msgstr "Début"
+
+msgid "Meeting"
+msgstr "Réunion"
+
+msgid "Bookings"
+msgstr "Réservations"
+
 msgid "e.g. 30-Minute Intro Call"
 msgstr "ex. Appel d'introduction de 30 minutes"
 
+msgid ""
+"No outgoing mail server is set up. Add one under Mail settings before "
+"creating a booking page."
+msgstr ""
+"Aucun serveur de courrier sortant n'est configuré. Ajoutez-en un dans les "
+"paramètres de messagerie avant de créer une page de réservation."
+
 msgid "Booking Form Information"
 msgstr "Informations du formulaire de réservation"
+
+msgid "Team Booking"
+msgstr "Réservation d'équipe"
+
+msgid ""
+"Let several customers book the same time, each with a different team member."
+msgstr ""
+"Permettre à plusieurs clients de réserver le même créneau, chacun avec un "
+"membre différent de l'équipe."
 
 msgid "Meeting Scheduling Settings"
 msgstr "Paramètres de planification de réunion"
@@ -117,8 +240,14 @@ msgid ""
 "Meeting details that are not collected from the user but required for "
 "scheduling."
 msgstr ""
-"Détails de la réunion non collectés auprès de l'utilisateur mais requis pour "
-"la planification."
+"Détails de la réunion non collectés auprès de l'utilisateur mais requis pour"
+" la planification."
+
+msgid "Booking Confirmation"
+msgstr "Confirmation de la réservation"
+
+msgid "Optionally hold each booking until it is confirmed."
+msgstr "Retenir éventuellement chaque réservation jusqu'à sa confirmation."
 
 msgid "Minimum minutes before a slot can be booked"
 msgstr "Nombre minimum de minutes avant qu'un créneau puisse être réservé"
@@ -132,18 +261,49 @@ msgstr "Minutes avant chaque réunion"
 msgid "Minutes after each meeting"
 msgstr "Minutes après chaque réunion"
 
-msgid "Send reminder email X hours before the meeting. Leave blank to disable."
+msgid ""
+"Send reminder email X hours before the meeting. Leave blank to disable."
 msgstr ""
 "Envoyer un e-mail de rappel X heures avant la réunion. Laisser vide pour "
 "désactiver."
 
+#, python-format
+msgid ""
+"These people still have pending or confirmed bookings and cannot be removed:"
+" %(names)s. Complete, cancel or reschedule those bookings first."
+msgstr ""
+"Ces personnes ont encore des réservations en attente ou confirmées et ne "
+"peuvent pas être retirées : %(names)s. Terminez, annulez ou replanifiez "
+"d'abord ces réservations."
+
+msgid ""
+"A One-to-One page needs at least one participant. Choose the people who take"
+" its bookings."
+msgstr ""
+"Une page Individuelle nécessite au moins un participant. Choisissez les "
+"personnes qui prennent ses réservations."
+
+msgid ""
+"A Group page needs at least one participant. Choose the people who join the "
+"meeting with the host."
+msgstr ""
+"Une page de Groupe nécessite au moins un participant. Choisissez les "
+"personnes qui rejoignent la réunion avec l'hôte."
+
 msgid "Meeting provider is required for online meetings."
 msgstr "Le fournisseur de réunion est requis pour les réunions en ligne."
+
+msgid ""
+"Connect a meeting account under My Settings, Meeting, then choose it here. "
+"An online meeting needs a meeting provider."
+msgstr ""
+"Connectez un compte de réunion dans Mes paramètres, Réunion, puis "
+"choisissez-le ici. Une réunion en ligne nécessite un fournisseur de réunion."
 
 msgid "Your Name"
 msgstr "Votre nom"
 
-msgid "Full name"
+msgid "Full Name"
 msgstr "Nom complet"
 
 msgid "Your Email"
@@ -161,17 +321,8 @@ msgstr "Toute information supplémentaire..."
 msgid "My Bookings"
 msgstr "Mes réservations"
 
-msgid "Calendar Booking"
-msgstr "Réservation de calendrier"
-
-msgid "Zoom"
-msgstr "Zoom"
-
-msgid "Google Meet"
-msgstr "Google Meet"
-
-msgid "Microsoft Teams"
-msgstr "Microsoft Teams"
+msgid "Booking Pages"
+msgstr "Pages de réservation"
 
 msgid "Pending"
 msgstr "En attente"
@@ -187,6 +338,30 @@ msgstr "Terminé"
 
 msgid "No Show"
 msgstr "Absence"
+
+msgid "Group"
+msgstr "Groupe"
+
+msgid "One-to-One"
+msgstr "Individuel"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "Least Booked"
+msgstr "Le moins réservé"
+
+msgid "Rotate"
+msgstr "Rotation"
+
+msgid "Assigned Member"
+msgstr "Membre assigné"
+
+msgid "Page Host"
+msgstr "Hôte de la page"
 
 msgid "Business Hour"
 msgstr "Heures de bureau"
@@ -244,14 +419,22 @@ msgstr "Tampon après (minutes)"
 msgid "Max Bookings Per Day"
 msgstr "Nombre maximum de réservations par jour"
 
-msgid "Leave blank for unlimited."
-msgstr "Laisser vide pour illimité."
+msgid ""
+"Leave blank for unlimited. Group: the most bookings the page takes in a day."
+" One-to-One: the most bookings each person takes in a day, and a day closes "
+"when everyone has reached it."
+msgstr ""
+"Laissez vide pour illimité. Groupe : le nombre maximal de réservations que "
+"la page accepte par jour. Individuel : le nombre maximal de réservations que"
+" chaque personne accepte par jour ; une journée est fermée lorsque tout le "
+"monde a atteint ce nombre."
 
 msgid "Advance Notice (minutes)"
 msgstr "Délai de préavis (minutes)"
 
 msgid "Minimum notice required before a booking can be made."
-msgstr "Préavis minimum requis avant qu'une réservation puisse être effectuée."
+msgstr ""
+"Préavis minimum requis avant qu'une réservation puisse être effectuée."
 
 msgid "Booking Window (days)"
 msgstr "Fenêtre de réservation (jours)"
@@ -301,11 +484,15 @@ msgid "Participants"
 msgstr "Participants"
 
 msgid ""
-"Users who will be added as participants to every meeting booked via this "
-"page."
+"People who join the meeting. Group: all of them join every meeting. One-to-"
+"One: one of them is picked for each booking. At least one participant is "
+"required. On a One-to-One page, a person with pending or confirmed bookings "
+"cannot be removed."
 msgstr ""
-"Utilisateurs qui seront ajoutés comme participants à chaque réunion réservée "
-"via cette page."
+"Les personnes qui rejoignent la réunion. Groupe : toutes rejoignent chaque "
+"réunion. Individuel : l'une d'elles est choisie pour chaque réservation. Au "
+"moins un participant est requis. Sur une page Individuelle, une personne "
+"ayant des réservations en attente ou confirmées ne peut pas être retirée."
 
 msgid "Confirmation Email Template"
 msgstr "Modèle d'e-mail de confirmation"
@@ -318,7 +505,8 @@ msgid "Cancellation Email Template"
 msgstr "Modèle d'e-mail d'annulation"
 
 msgid "Optional. Overrides the default cancellation email design."
-msgstr "Optionnel. Remplace la conception par défaut de l'e-mail d'annulation."
+msgstr ""
+"Optionnel. Remplace la conception par défaut de l'e-mail d'annulation."
 
 msgid "Reschedule Email Template"
 msgstr "Modèle d'e-mail de report"
@@ -326,11 +514,106 @@ msgstr "Modèle d'e-mail de report"
 msgid "Optional. Overrides the default reschedule email design."
 msgstr "Optionnel. Remplace la conception par défaut de l'e-mail de report."
 
+msgid "Outgoing Mail Server"
+msgstr "Serveur de courrier sortant"
+
+msgid ""
+"Booking emails for this page are sent from this server. Pages created before"
+" this option existed keep using the company's primary outgoing mail server "
+"until one is chosen here."
+msgstr ""
+"Les e-mails de réservation de cette page sont envoyés depuis ce serveur. Les"
+" pages créées avant l'existence de cette option continuent d'utiliser le "
+"serveur de courrier sortant principal de l'entreprise tant qu'aucun n'est "
+"choisi ici."
+
+msgid "Meeting Type"
+msgstr "Type de réunion"
+
+msgid ""
+"Group: the host and all participants join every meeting, and a time is shown"
+" only when all of them are free. One-to-One: one free participant is picked "
+"for each booking, and a time stays open while at least one participant is "
+"free."
+msgstr ""
+"Groupe : l'hôte et tous les participants rejoignent chaque réunion, et un "
+"horaire n'est affiché que lorsque tous sont disponibles. Individuel : un "
+"participant disponible est choisi pour chaque réservation, et un horaire "
+"reste ouvert tant qu'au moins un participant est disponible."
+
+msgid "Assignment Mode"
+msgstr "Mode d'assignation"
+
+msgid ""
+"One-to-One only. Customers do not choose the person. Automatic: the system "
+"picks one. Manual: a user with permission picks one after the booking is "
+"made."
+msgstr ""
+"Individuel uniquement. Les clients ne choisissent pas la personne. "
+"Automatique : le système en choisit une. Manuel : un utilisateur autorisé en"
+" choisit une après la prise de réservation."
+
+msgid "Assignment Rule"
+msgstr "Règle d'assignation"
+
+msgid ""
+"Used when the assignment mode is automatic. Least Booked: the person with "
+"the fewest bookings in the last 30 days gets the next one, so bookings are "
+"shared evenly. Rotate: bookings go to each person in turn, starting with "
+"whoever was assigned longest ago."
+msgstr ""
+"Utilisée lorsque le mode d'assignation est automatique. Le moins réservé : "
+"la personne ayant le moins de réservations au cours des 30 derniers jours "
+"reçoit la suivante, de sorte que les réservations soient réparties "
+"équitablement. Rotation : les réservations vont à chaque personne à tour de "
+"rôle, en commençant par celle qui a été assignée il y a le plus longtemps."
+
+msgid "Require Confirmation"
+msgstr "Exiger une confirmation"
+
+msgid ""
+"Bookings stay pending until they are confirmed. The meeting link and "
+"confirmation email are sent only after confirmation."
+msgstr ""
+"Les réservations restent en attente jusqu'à leur confirmation. Le lien de "
+"réunion et l'e-mail de confirmation ne sont envoyés qu'après confirmation."
+
+msgid "Confirmed By"
+msgstr "Confirmé par"
+
+msgid ""
+"Who confirms or rejects a pending booking. Assigned Member: the person the "
+"booking is assigned to. Page Host: the person who owns this booking page. "
+"Superusers can always confirm."
+msgstr ""
+"Qui confirme ou rejette une réservation en attente. Membre assigné : la "
+"personne à qui la réservation est assignée. Hôte de la page : la personne "
+"propriétaire de cette page de réservation. Les superutilisateurs peuvent "
+"toujours confirmer."
+
+msgid "Auto Cancel After Hours"
+msgstr "Annulation automatique après (heures)"
+
+msgid ""
+"Number of hours a pending booking waits for confirmation. After that it is "
+"cancelled and the slot is released. 0 means never auto cancel."
+msgstr ""
+"Nombre d'heures pendant lesquelles une réservation en attente attend sa "
+"confirmation. Passé ce délai, elle est annulée et le créneau est libéré. 0 "
+"signifie aucune annulation automatique."
+
+msgid "Pending Bookings Block the Slot"
+msgstr "Les réservations en attente bloquent le créneau"
+
+msgid ""
+"When on, a pending booking uses up its slot until it is confirmed or "
+"cancelled."
+msgstr ""
+"Lorsque cette option est activée, une réservation en attente occupe son "
+"créneau jusqu'à ce qu'elle soit confirmée ou annulée."
+
 msgid "Booking Page"
 msgstr "Page de réservation"
-
-msgid "Booking Pages"
-msgstr "Pages de réservation"
 
 msgid "Booker Name"
 msgstr "Nom du réservant"
@@ -362,26 +645,44 @@ msgstr "Motif d'annulation"
 msgid "Booker Timezone"
 msgstr "Fuseau horaire du réservant"
 
+msgid "Confirmation Requested At"
+msgstr "Confirmation demandée le"
+
+msgid ""
+"When the booking started waiting for confirmation. Used by the auto-cancel "
+"timer."
+msgstr ""
+"Moment où la réservation a commencé à attendre sa confirmation. Utilisé par "
+"le minuteur d'annulation automatique."
+
+msgid "Assigned To"
+msgstr "Assigné à"
+
+msgid "Team member taking this booking. Empty on older bookings."
+msgstr ""
+"Membre de l'équipe qui prend cette réservation. Vide pour les anciennes "
+"réservations."
+
 msgid "Meeting Activity"
 msgstr "Activité de réunion"
 
-msgid "Bookings"
-msgstr "Réservations"
+msgid "Select Person"
+msgstr "Sélectionner une personne"
+
+msgid "Cancel Booking"
+msgstr "Annuler la réservation"
+
+msgid "Why is this booking being cancelled?"
+msgstr "Pourquoi cette réservation est-elle annulée ?"
+
+msgid "Include this reason in the email to the customer"
+msgstr "Inclure ce motif dans l'e-mail envoyé au client"
 
 msgid "Enter Meeting Location"
 msgstr "Saisir le lieu de la réunion"
 
-msgid "Select a date to see available times."
-msgstr "Sélectionnez une date pour voir les horaires disponibles."
-
-msgid "Available times"
-msgstr "Horaires disponibles"
-
-msgid "No available slots for this date."
-msgstr "Aucun créneau disponible pour cette date."
-
-msgid "Cancel Booking"
-msgstr "Annuler la réservation"
+msgid "Select Meeting Provider"
+msgstr "Sélectionner un fournisseur de réunion"
 
 msgid "Booking Cancelled"
 msgstr "Réservation annulée"
@@ -404,22 +705,18 @@ msgstr "Annulation impossible"
 msgid "Cancellation is no longer available as the meeting is too soon."
 msgstr "L'annulation n'est plus disponible car la réunion est trop proche."
 
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "            Cancellation is not allowed within %(days)s day(s) of the "
-#| "meeting.\n"
-#| "            "
+#, python-format
 msgid ""
 "\n"
-"                        Cancellation is not allowed within %(days)s day(s) "
-"of the meeting.\n"
+"                        Cancellation is not allowed within %(days)s day(s) of the meeting.\n"
 "                    "
 msgstr ""
 "\n"
-"            L'annulation n'est pas autorisée dans les %(days)s jour(s) "
-"précédant la réunion.\n"
-"            "
+"                        L'annulation n'est pas autorisée dans les %(days)s jour(s) précédant la réunion.\n"
+"                    "
+
+msgid "Back to booking"
+msgstr "Retour à la réservation"
 
 msgid "Cancel Booking?"
 msgstr "Annuler la réservation ?"
@@ -451,6 +748,19 @@ msgstr "Oui, annuler la réservation"
 msgid "Booking Confirmed"
 msgstr "Réservation confirmée"
 
+msgid "Hosted by"
+msgstr "Organisé par"
+
+msgid "Request received"
+msgstr "Demande reçue"
+
+msgid ""
+"Your booking is waiting for confirmation. We will email you the meeting "
+"details as soon as it is confirmed."
+msgstr ""
+"Votre réservation est en attente de confirmation. Nous vous enverrons par "
+"e-mail les détails de la réunion dès qu'elle sera confirmée."
+
 msgid "You're booked!"
 msgstr "Votre réservation est confirmée !"
 
@@ -459,12 +769,6 @@ msgstr "Une confirmation a été envoyée à votre adresse e-mail."
 
 msgid "Your booking has been rescheduled successfully."
 msgstr "Votre réservation a été reportée avec succès."
-
-msgid "Meeting"
-msgstr "Réunion"
-
-msgid "Date & Time"
-msgstr "Date et heure"
 
 msgid "Duration"
 msgstr "Durée"
@@ -478,20 +782,32 @@ msgstr "Lien de la réunion"
 msgid "Join Meeting"
 msgstr "Rejoindre la réunion"
 
+msgid "Date & Time"
+msgstr "Date et heure"
+
 msgid "Reschedule"
 msgstr "Reporter"
 
-msgid "Hosted by"
-msgstr "Organisé par"
-
 msgid "Online"
 msgstr "En ligne"
+
+msgid "Timezone"
+msgstr "Fuseau horaire"
+
+msgid "Rescheduling"
+msgstr "Replanification"
+
+msgid "Current time"
+msgstr "Heure actuelle"
 
 msgid "Select Date"
 msgstr "Sélectionner une date"
 
 msgid "Select Time"
 msgstr "Sélectionner une heure"
+
+msgid "Confirm"
+msgstr "Confirmer"
 
 msgid "Your Details"
 msgstr "Vos coordonnées"
@@ -508,14 +824,14 @@ msgstr "24h"
 msgid "Pick a date first"
 msgstr "Choisissez d'abord une date"
 
+msgid "New Time"
+msgstr "Nouvel horaire"
+
 msgid "Booking Summary"
 msgstr "Récapitulatif de la réservation"
 
 msgid "Personal Details"
 msgstr "Informations personnelles"
-
-msgid "Full Name"
-msgstr "Nom complet"
 
 msgid "Enter your full name"
 msgstr "Saisissez votre nom complet"
@@ -523,14 +839,14 @@ msgstr "Saisissez votre nom complet"
 msgid "Email Address"
 msgstr "Adresse e-mail"
 
-msgid "Select"
-msgstr "Sélectionner"
-
 msgid "Additional Notes"
 msgstr "Notes supplémentaires"
 
 msgid "Previous"
 msgstr "Précédent"
+
+msgid "Confirm Reschedule"
+msgstr "Confirmer le report"
 
 msgid "Confirm Booking"
 msgstr "Confirmer la réservation"
@@ -538,8 +854,23 @@ msgstr "Confirmer la réservation"
 msgid "No slots available for this day"
 msgstr "Aucun créneau disponible pour ce jour"
 
+msgid "Host is unavailable on this day"
+msgstr "L'hôte n'est pas disponible ce jour-là"
+
+msgid "All slots are booked for this day"
+msgstr "Tous les créneaux sont réservés pour ce jour"
+
+msgid "Host is unavailable at this time"
+msgstr "L'hôte n'est pas disponible à cette heure"
+
+msgid "This slot is already booked"
+msgstr "Ce créneau est déjà réservé"
+
 msgid "Failed to load slots."
 msgstr "Échec du chargement des créneaux."
+
+msgid "No available slots for this date."
+msgstr "Aucun créneau disponible pour cette date."
 
 msgid "Reschedule Booking"
 msgstr "Reporter la réservation"
@@ -556,20 +887,8 @@ msgstr "Cette réservation ne peut pas être reportée."
 msgid "Status:"
 msgstr "Statut :"
 
-msgid "Loading..."
-msgstr "Chargement..."
-
-msgid "Confirm Reschedule"
-msgstr "Confirmer le report"
-
-msgid "No slots available."
-msgstr "Aucun créneau disponible."
-
 msgid "Availability"
 msgstr "Disponibilité"
-
-msgid "Close"
-msgstr "Fermer"
 
 msgid "Business Hours"
 msgstr "Heures de bureau"
@@ -619,9 +938,6 @@ msgstr "Code d'intégration"
 msgid "Embed code copied!"
 msgstr "Code d'intégration copié !"
 
-msgid "New Booking Page"
-msgstr "Nouvelle page de réservation"
-
 msgid "Business Hours Required"
 msgstr "Heures de bureau requises"
 
@@ -635,65 +951,54 @@ msgstr ""
 msgid "Set up Business Hours"
 msgstr "Configurer les heures de bureau"
 
-msgid "Change Booking Status"
-msgstr "Modifier le statut de la réservation"
+msgid "Invalid status."
+msgstr "Statut invalide."
 
-msgid "New Status"
-msgstr "Nouveau statut"
+msgid "You are not allowed to change this booking's status."
+msgstr "Vous n'êtes pas autorisé à modifier le statut de cette réservation."
 
-msgid "Update"
-msgstr "Mettre à jour"
+msgid "A confirmed booking cannot be set back to Pending. Cancel it instead."
+msgstr ""
+"Une réservation confirmée ne peut pas repasser en attente. Annulez-la "
+"plutôt."
 
-msgid "Booker"
-msgstr "Réservant"
+msgid "You are not allowed to confirm or reject this booking."
+msgstr "Vous n'êtes pas autorisé à confirmer ou rejeter cette réservation."
 
-msgid "Email"
-msgstr "E-mail"
+#, python-format
+msgid "%(problem)s Connect it before confirming this booking."
+msgstr "%(problem)s Connectez-le avant de confirmer cette réservation."
 
-msgid "Change Status"
-msgstr "Modifier le statut"
+msgid "This time is no longer free, so the booking cannot be confirmed."
+msgstr ""
+"Cet horaire n'est plus libre, la réservation ne peut donc pas être "
+"confirmée."
+
+#, python-format
+msgid "Status changed from %(old)s to %(new)s."
+msgstr "Statut modifié de %(old)s à %(new)s."
 
 msgid "Booking Detail"
 msgstr "Détail de la réservation"
 
-msgid "Start"
-msgstr "Début"
+msgid "This booking cannot be assigned."
+msgstr "Cette réservation ne peut pas être assignée."
 
-msgid "End"
-msgstr "Fin"
+msgid "A booking cannot be left unassigned. Choose another person."
+msgstr ""
+"Une réservation ne peut pas rester non assignée. Choisissez une autre "
+"personne."
 
-msgid "Timezone"
-msgstr "Fuseau horaire"
+msgid "That team member is not free at this time."
+msgstr "Ce membre de l'équipe n'est pas disponible à cette heure."
 
-msgid "Monday"
-msgstr "Lundi"
-
-msgid "Tuesday"
-msgstr "Mardi"
-
-msgid "Wednesday"
-msgstr "Mercredi"
-
-msgid "Thursday"
-msgstr "Jeudi"
-
-msgid "Friday"
-msgstr "Vendredi"
-
-msgid "Saturday"
-msgstr "Samedi"
-
-msgid "Sunday"
-msgstr "Dimanche"
+msgid "Booking assigned."
+msgstr "Réservation assignée."
 
 msgid "Create booking pages so others can schedule time with you."
 msgstr ""
-
-msgid "Duration (min)"
-msgstr "Durée (min)"
-
-msgid "Active"
-msgstr "Actif"
+"Créez des pages de réservation pour que d'autres puissent planifier du temps"
+" avec vous."
 
 msgid "Edit"
 msgstr "Modifier"
@@ -703,6 +1008,15 @@ msgstr "Intégrer"
 
 msgid "Delete"
 msgstr "Supprimer"
+
+msgid ""
+"No outgoing mail configuration is set up. Booking confirmation, reminder, "
+"and cancellation emails will not be delivered until a mail server is "
+"configured."
+msgstr ""
+"Aucune configuration de courrier sortant n'est définie. Les e-mails de "
+"confirmation, de rappel et d'annulation de réservation ne seront pas "
+"distribués tant qu'un serveur de messagerie n'est pas configuré."
 
 msgid "Your name is required."
 msgstr "Votre nom est requis."
@@ -721,6 +1035,13 @@ msgstr "Date ou heure invalide."
 
 msgid "That slot is no longer available. Please choose another."
 msgstr "Ce créneau n'est plus disponible. Veuillez en choisir un autre."
+
+msgid ""
+"This email already has the maximum number of upcoming bookings for this "
+"page. Cancel one to book another."
+msgstr ""
+"Cet e-mail a déjà atteint le nombre maximal de réservations à venir pour "
+"cette page. Annulez-en une pour en réserver une autre."
 
 msgid "Please select a date and time."
 msgstr "Veuillez sélectionner une date et une heure."

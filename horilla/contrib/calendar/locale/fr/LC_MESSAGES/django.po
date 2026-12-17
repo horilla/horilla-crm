@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -20,14 +20,122 @@ msgid "Module for managing calendar events and schedules."
 msgstr "Module de gestion des evenements de calendrier et des plannings."
 
 msgid ""
+"The calendar shows dates and times in the user's own format. Anyone can mark"
+" themselves unavailable, and the Team members picker opens for anyone who "
+"can view activities. The browser no longer restores the integration switches"
+" to an old state."
+msgstr ""
+"Le calendrier affiche les dates et les heures dans le format propre à "
+"l'utilisateur. Chacun peut se déclarer indisponible, et le sélecteur de "
+"membres de l'équipe s'ouvre pour toute personne pouvant consulter les "
+"activités. Le navigateur ne rétablit plus les interrupteurs d'intégration à "
+"un ancien état."
+
+msgid ""
+"A product tour walks through the calendar. The side panel keeps a fixed "
+"width and the grid uses the remaining space."
+msgstr ""
+"Une visite guidée du produit présente le calendrier. Le panneau latéral "
+"garde une largeur fixe et la grille utilise l'espace restant."
+
+msgid ""
+"Allow an unavailability that ends earlier today. An earlier day is still "
+"refused."
+msgstr ""
+"Autoriser une indisponibilité qui se termine plus tôt aujourd'hui. Un jour "
+"antérieur est toujours refusé."
+
+msgid ""
+"Google integration settings ask for an active company and send the access "
+"modals back. The calendar side panel uses the width of its column."
+msgstr ""
+"Les paramètres d'intégration Google demandent une entreprise active et "
+"renvoient les fenêtres modales d'accès. Le panneau latéral du calendrier "
+"utilise la largeur de sa colonne."
+
+msgid ""
+"Choose who can use Google Calendar: all users, specific roles or specific "
+"users."
+msgstr ""
+"Choisissez qui peut utiliser Google Calendar : tous les utilisateurs, des "
+"rôles précis ou des utilisateurs précis."
+
+msgid ""
+"Rebuild the calendar grid after a reload swap. Warn when Google Calendar "
+"sync is toggled to the state it is already in. Keep long event-popup text "
+"inside the card and hide the reload buttons."
+msgstr ""
+"Reconstruire la grille du calendrier après un échange de rechargement. "
+"Avertir lorsque la synchronisation Google Calendar est basculée vers l'état "
+"dans lequel elle se trouve déjà. Garder le long texte des fenêtres "
+"d'événement à l'intérieur de la carte et masquer les boutons de "
+"rechargement."
+
+msgid ""
+"Show multi-day events in the all-day row and block past unavailability. "
+"Activity assignees modal with user pills and search (hidden on short lists)."
+" Keep the detail URL and menu section on refresh; require change permission "
+"to mark complete and view permission to open assignees."
+msgstr ""
+"Afficher les événements sur plusieurs jours dans la ligne « toute la journée"
+" » et bloquer les indisponibilités passées. Fenêtre modale des responsables "
+"d'activité avec pastilles d'utilisateurs et recherche (masquée sur les "
+"listes courtes). Conserver l'URL de détail et la section du menu à "
+"l'actualisation ; exiger la permission de modification pour marquer comme "
+"terminé et la permission de consultation pour ouvrir les responsables."
+
+msgid ""
+"Team calendar: members filter (user picker), status filter, unavailability "
+"for filtered members, applied members first; rebuild custom calendars around"
+" module activities with event text colors; fix duplicate custom/standard "
+"events and all-day date spanning/creation; action-button layout."
+msgstr ""
+"Calendrier d'équipe : filtre des membres (sélecteur d'utilisateurs), filtre "
+"de statut, indisponibilités des membres filtrés, membres appliqués en "
+"premier ; reconstruire les calendriers personnalisés autour des activités du"
+" module avec des couleurs de texte d'événement ; corriger les doublons "
+"d'événements personnalisés/standard et l'étalement et la création des dates "
+"des événements sur toute la journée ; disposition des boutons d'action."
+
+msgid ""
+"Color by Type/Status sidebar toggle; Open Related Record on activity events;"
+" show Google credentials validation errors; harden OAuth callback state; "
+"skip Google push enqueue under manage.py test."
+msgstr ""
+"Bascule de la barre latérale Couleur par type/statut ; Ouvrir "
+"l'enregistrement associé sur les événements d'activité ; afficher les "
+"erreurs de validation des identifiants Google ; renforcer l'état du rappel "
+"OAuth ; ignorer la mise en file d'attente des envois Google sous manage.py "
+"test."
+
+msgid ""
+"Reduce preference and assignee queries. Cache Google Calendar integration "
+"settings per company. Refresh the sub-sidebar when switching main sections."
+msgstr ""
+"Réduire les requêtes de préférences et de responsables. Mettre en cache les "
+"paramètres d'intégration Google Calendar par entreprise. Actualiser la sous-"
+"barre latérale lors du changement de section principale."
+
+msgid "Close cross-tenant and privilege-escalation gaps in the Calendar API."
+msgstr ""
+"Combler les failles inter-locataires et d'élévation de privilèges dans l'API"
+" du calendrier."
+
+msgid ""
 "Harden Google Calendar sync (service, sync, and views) and surface meeting "
 "links more reliably when events are created or updated."
 msgstr ""
+"Renforcer la synchronisation Google Calendar (service, synchronisation et "
+"vues) et afficher plus fiablement les liens de réunion lors de la création "
+"ou de la mise à jour des événements."
 
 msgid ""
 "Google Calendar sync uses max() to ensure end datetime is never before "
 "start. Standardized exception chaining in calendar forms."
 msgstr ""
+"La synchronisation Google Calendar utilise max() pour garantir que la date "
+"et l'heure de fin ne précèdent jamais le début. Chaînage d'exceptions "
+"standardisé dans les formulaires du calendrier."
 
 msgid ""
 "Resolve Google Calendar integration settings from the user's company with "
@@ -35,11 +143,17 @@ msgid ""
 "missing config and UNIQUE constraint errors when admins switch company "
 "context. Scope disconnect to active company when admin disables integration."
 msgstr ""
+"Résoudre les paramètres d'intégration Google Calendar à partir de "
+"l'entreprise de l'utilisateur avec all_objects. Utiliser all_objects pour "
+"les recherches GoogleCalendarConfig afin d'éviter les configurations "
+"manquantes et les erreurs de contrainte UNIQUE lorsque les administrateurs "
+"changent de contexte d'entreprise. Limiter la déconnexion à l'entreprise "
+"active lorsque l'administrateur désactive l'intégration."
 
 msgid ""
 "Restored CSRF protection on SaveCalendarPreferencesView (removed "
-"@csrf_exempt). Migrated signal and timezone imports to the horilla shims and "
-"standardized first-party import groups; behavior unchanged."
+"@csrf_exempt). Migrated signal and timezone imports to the horilla shims and"
+" standardized first-party import groups; behavior unchanged."
 msgstr ""
 "Protection CSRF restauree sur SaveCalendarPreferencesView. Migration des "
 "imports de signaux et de fuseaux horaires vers les shims horilla ; "
@@ -50,9 +164,9 @@ msgid ""
 "Meta.fields = \"__all__\", and Meta.exclude; save logic and HTMX behavior "
 "unchanged."
 msgstr ""
-"Formulaire de calendrier personnalise aligne sur le layout "
-"HorillaModelForm : field_order, Meta.fields et Meta.exclude ; logique de "
-"sauvegarde et HTMX inchanges."
+"Formulaire de calendrier personnalise aligne sur le layout HorillaModelForm "
+": field_order, Meta.fields et Meta.exclude ; logique de sauvegarde et HTMX "
+"inchanges."
 
 msgid ""
 "Google Calendar integration settings now pass the full request on POST so "
@@ -82,18 +196,13 @@ msgstr ""
 "pour une connectivite externe fluide."
 
 msgid ""
-"Compatibility updates and minor internal improvements to align with platform "
-"architecture and generics framework updates."
+"Compatibility updates and minor internal improvements to align with platform"
+" architecture and generics framework updates."
 msgstr ""
 "Mises a jour de compatibilite et ameliorations internes mineures pour "
 "s'aligner sur l'architecture de la plateforme et les mises a jour du "
 "framework generics."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
-#| "utilities with horilla.utils.decorators, horilla.utils.translation, and "
-#| "horilla.shortcuts where applicable."
 msgid ""
 "Migrated from Django AppConfig to Horilla AppLauncher and replaced Django "
 "utilitieswith horilla.utils.decorators, horilla.utils.translation, and "
@@ -106,11 +215,23 @@ msgstr ""
 msgid "Calendar"
 msgstr "Calendrier"
 
+msgid "Select Activity Types"
+msgstr "Sélectionner les types d'activité"
+
 msgid "Please select a module."
 msgstr "Veuillez selectionner un module."
 
-msgid "End date field must differ from start date field."
-msgstr "Le champ date de fin doit etre different du champ date de debut."
+msgid "Select a valid activity type."
+msgstr "Sélectionnez un type d'activité valide."
+
+msgid "From cannot be in the past."
+msgstr "La date de début ne peut pas être dans le passé."
+
+msgid "To cannot be in the past."
+msgstr "La date de fin ne peut pas être dans le passé."
+
+msgid "To cannot be earlier than From."
+msgstr "La date de fin ne peut pas être antérieure à la date de début."
 
 msgid "Google OAuth JSON file"
 msgstr "Fichier JSON OAuth Google"
@@ -118,14 +239,19 @@ msgstr "Fichier JSON OAuth Google"
 msgid ""
 "Upload the client_secret_*.json file downloaded from Google Cloud Console."
 msgstr ""
+"Téléversez le fichier client_secret_*.json téléchargé depuis la Google Cloud"
+" Console."
 
 msgid "Redirect URI"
 msgstr "URI de redirection"
 
 msgid ""
-"Must match exactly what you registered in Google Cloud Console. E.g. https://"
-"yourdomain.com/calendar/google-calendar/callback/"
+"Must match exactly what you registered in Google Cloud Console. E.g. "
+"https://yourdomain.com/calendar/google-calendar/callback/"
 msgstr ""
+"Doit correspondre exactement à ce que vous avez enregistré dans la Google "
+"Cloud Console. Ex. : https://yourdomain.com/calendar/google-"
+"calendar/callback/"
 
 msgid "Invalid JSON file."
 msgstr "Fichier JSON invalide."
@@ -134,11 +260,29 @@ msgid ""
 "Not a valid Google OAuth2 credentials file. Expected a JSON with a 'web' or "
 "'installed' key."
 msgstr ""
+"Fichier d'identifiants Google OAuth2 non valide. Un JSON avec une clé « web "
+"» ou « installed » était attendu."
+
+msgid "Roles"
+msgstr "Rôles"
+
+msgid "Select Roles"
+msgstr "Sélectionner des rôles"
+
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgid "Select Users"
+msgstr "Sélectionner des utilisateurs"
+
+msgid "You do not have access to Google Calendar integration."
+msgstr "Vous n'avez pas accès à l'intégration Google Calendar."
 
 msgid "Google Calendar integration is not enabled."
 msgstr "L'integration Google Calendar n'est pas activee."
 
-msgid "Google Calendar integration has not been enabled by your administrator."
+msgid ""
+"Google Calendar integration has not been enabled by your administrator."
 msgstr ""
 "L'integration Google Calendar n'a pas ete activee par votre administrateur."
 
@@ -157,8 +301,9 @@ msgstr "L'autorisation Google a ete refusee : %(error)s"
 msgid "Invalid OAuth2 callback parameters."
 msgstr "Parametres de rappel OAuth2 invalides."
 
-msgid "OAuth state mismatch. Please try again."
-msgstr "Inadapte d'etat OAuth. Veuillez reessayer."
+msgid "OAuth state mismatch or invalid OAuth state. Please try again."
+msgstr ""
+"L'état OAuth ne correspond pas ou n'est pas valide. Veuillez réessayer."
 
 msgid "Failed to connect Google Calendar. Please try again."
 msgstr "Echec de la connexion a Google Calendar. Veuillez reessayer."
@@ -182,30 +327,67 @@ msgstr "Google Calendar n'est pas connecte."
 msgid ""
 "Webhook registered. Google Calendar will now push changes automatically."
 msgstr ""
+"Webhook enregistré. Google Calendar enverra désormais automatiquement les "
+"modifications."
 
 #, python-format
 msgid ""
 "Webhook registration failed: the URL %(url)s is not HTTPS. Access the app "
 "via an HTTPS URL (e.g. your dev tunnel) and try again."
 msgstr ""
+"Échec de l'enregistrement du webhook : l'URL %(url)s n'est pas en HTTPS. "
+"Accédez à l'application via une URL HTTPS (par ex. votre tunnel de "
+"développement) et réessayez."
 
 #, python-format
 msgid "Failed to register webhook: %(error)s"
 msgstr "Echec de l'enregistrement du webhook : %(error)s"
 
+msgid "Google Calendar integration is disabled. Enable it to change access."
+msgstr ""
+"L'intégration Google Calendar est désactivée. Activez-la pour modifier "
+"l'accès."
+
 msgid "No active company found. Cannot save settings."
 msgstr ""
 "Aucune entreprise active trouvee. Impossible d'enregistrer les parametres."
 
+msgid "Access set to All Users."
+msgstr "Accès défini sur Tous les utilisateurs."
+
+msgid "Google Calendar integration is already enabled."
+msgstr "L'intégration Google Calendar est déjà activée."
+
+msgid "Google Calendar integration is already disabled."
+msgstr "L'intégration Google Calendar est déjà désactivée."
+
 msgid "Google Calendar integration has been enabled for users."
 msgstr "L'integration Google Calendar a ete activee pour les utilisateurs."
 
-#, fuzzy
-#| msgid "Google Calendar integration has been enabled for users."
 msgid ""
 "Google Calendar integration has been disabled. All user connections have "
 "been removed."
-msgstr "L'integration Google Calendar a ete activee pour les utilisateurs."
+msgstr ""
+"L'intégration Google Calendar a été désactivée. Toutes les connexions des "
+"utilisateurs ont été supprimées."
+
+msgid "No Matching Results"
+msgstr "Aucun résultat correspondant"
+
+msgid "Nothing Selected Yet"
+msgstr "Rien n'est encore sélectionné"
+
+msgid "Users With Access"
+msgstr "Utilisateurs ayant accès"
+
+msgid "Roles With Access"
+msgstr "Rôles ayant accès"
+
+msgid "Allowed roles updated."
+msgstr "Rôles autorisés mis à jour."
+
+msgid "Allowed users updated."
+msgstr "Utilisateurs autorisés mis à jour."
 
 msgid "Google Calendar Sync"
 msgstr "Synchronisation Google Calendar"
@@ -227,6 +409,12 @@ msgstr "Reunion"
 
 msgid "Un Availability"
 msgstr "Indisponibilite"
+
+msgid "Completed"
+msgstr "Terminé"
+
+msgid "Not completed"
+msgstr "Non terminé"
 
 msgid "User"
 msgstr "Utilisateur"
@@ -270,14 +458,8 @@ msgstr "Nom du calendrier"
 msgid "Module"
 msgstr "Module"
 
-msgid "Start Date Field"
-msgstr "Champ date de debut"
-
-msgid "End Date Field"
-msgstr "Champ date de fin"
-
-msgid "Display Name Field"
-msgstr "Champ nom d'affichage"
+msgid "Activity Types"
+msgstr "Types d'activité"
 
 msgid "Custom Calendar"
 msgstr "Calendrier personnalise"
@@ -310,6 +492,18 @@ msgid "When enabled, users in this company can connect their Google Calendar."
 msgstr ""
 "Lorsqu'elle est activee, les utilisateurs de cette entreprise peuvent "
 "connecter leur Google Calendar."
+
+msgid "Access Type"
+msgstr "Type d'accès"
+
+msgid "Who can connect Google Calendar."
+msgstr "Qui peut connecter Google Calendar."
+
+msgid "Allowed Roles"
+msgstr "Rôles autorisés"
+
+msgid "Allowed Users"
+msgstr "Utilisateurs autorisés"
 
 msgid "Google Integration Setting"
 msgstr "Parametre d'integration Google"
@@ -368,11 +562,8 @@ msgstr "Configuration Google Calendar"
 msgid "Google Calendar Configurations"
 msgstr "Configurations Google Calendar"
 
-msgid "Mark Unavailable"
-msgstr "Marquer comme indisponible"
-
-msgid "New Activity"
-msgstr "Nouvelle activite"
+msgid "Search"
+msgstr "Rechercher"
 
 msgid "Today"
 msgstr "Aujourd'hui"
@@ -389,41 +580,41 @@ msgstr "Mois"
 msgid "Year"
 msgstr "Annee"
 
-msgid "Failed to load edit form"
-msgstr "Echec du chargement du formulaire d'edition"
+msgid "Mark Unavailable"
+msgstr "Marquer comme indisponible"
 
-msgid "Start Date"
-msgstr "Date de debut"
+msgid "New Activity"
+msgstr "Nouvelle activite"
 
-msgid "End Date"
-msgstr "Date de fin"
+msgid "Show"
+msgstr "Afficher"
 
-msgid "Edit"
-msgstr "Modifier"
+msgid "Mine"
+msgstr "Les miens"
 
-msgid "Delete"
-msgstr "Supprimer"
+msgid "Team"
+msgstr "Équipe"
 
-msgid "Info"
-msgstr "Info"
+msgid "Team members"
+msgstr "Membres de l'équipe"
 
-msgid "Due Date"
-msgstr "Date d'echeance"
+msgid "Clear filter"
+msgstr "Effacer le filtre"
 
-msgid "Subject"
-msgstr "Objet"
+msgid "All members"
+msgstr "Tous les membres"
 
-msgid "Assigned to"
-msgstr "Assigne a"
+msgid "selected"
+msgstr "sélectionné(s)"
+
+msgid "Color by"
+msgstr "Colorer par"
+
+msgid "Type"
+msgstr "Type"
 
 msgid "Status"
 msgstr "Statut"
-
-msgid "Mark as Complete"
-msgstr "Marquer comme termine"
-
-msgid "Mark as Unavailable"
-msgstr "Marquer comme indisponible"
 
 msgid "My Calendars"
 msgstr "Mes calendriers"
@@ -437,11 +628,58 @@ msgstr "Liste deroulante"
 msgid "Display This Only"
 msgstr "Afficher uniquement ceci"
 
-msgid "Update"
-msgstr "Mettre a jour"
+msgid "Text Color"
+msgstr "Couleur du texte"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Failed to load edit form"
+msgstr "Echec du chargement du formulaire d'edition"
+
+msgid "All Day"
+msgstr "Toute la journée"
+
+msgid "Start Date"
+msgstr "Date de debut"
+
+msgid "End Date"
+msgstr "Date de fin"
+
+msgid "Due Date"
+msgstr "Date d'echeance"
+
+msgid "Subject"
+msgstr "Objet"
+
+msgid "Assigned to"
+msgstr "Assigne a"
+
+msgid "View all assignees"
+msgstr "Voir tous les responsables"
+
+msgid "users"
+msgstr "utilisateurs"
+
+msgid "Mark as Complete"
+msgstr "Marquer comme termine"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Open Related Record"
+msgstr "Ouvrir l'enregistrement associé"
+
+msgid "Mark as Unavailable"
+msgstr "Marquer comme indisponible"
 
 msgid "Connect your Google account to sync your calendar and meetings."
 msgstr ""
+"Connectez votre compte Google pour synchroniser votre calendrier et vos "
+"réunions."
 
 msgid "OAuth Credentials"
 msgstr "Identifiants OAuth"
@@ -467,17 +705,14 @@ msgstr "et se connecter."
 msgid "Create or select a project"
 msgstr "Creer ou selectionner un projet"
 
-msgid ""
-"Click the project dropdown at the top → \"New Project\" (or choose an "
-"existing one)."
-msgstr ""
+msgid "Click the project dropdown at the top → \\"
+msgstr "Cliquez sur la liste déroulante des projets en haut → \\"
 
 msgid "Enable the required APIs"
 msgstr "Activer les API requises"
 
-msgid ""
-"Navigate to \"APIs &amp; Services\" → \"Library\". Search for and enable:"
-msgstr ""
+msgid "Navigate to \\"
+msgstr "Accédez à \\"
 
 msgid "Google Calendar API"
 msgstr "API Google Calendar"
@@ -488,20 +723,11 @@ msgstr "API Tasks"
 msgid "Configure the OAuth consent screen"
 msgstr "Configurer l'ecran de consentement OAuth"
 
-msgid ""
-"Go to \"APIs &amp; Services\" → \"OAuth consent screen\". Choose "
-"\"External\" (or \"Internal\" for Google Workspace), fill in App name, "
-"support email, and developer contact. Save."
-msgstr ""
+msgid "Go to \\"
+msgstr "Allez à \\"
 
 msgid "Create OAuth 2.0 credentials"
 msgstr "Creer des identifiants OAuth 2.0"
-
-msgid ""
-"Go to \"APIs &amp; Services\" → \"Credentials\" → \"+ Create Credentials\" → "
-"\"OAuth client ID\". Select Application type: Web application. Under "
-"\"Authorized redirect URIs\", click \"+ Add URI\" and paste the URI below."
-msgstr ""
 
 msgid "Copy this exact redirect URI:"
 msgstr "Copiez cet URI de redirection exact :"
@@ -509,17 +735,14 @@ msgstr "Copiez cet URI de redirection exact :"
 msgid "Download and upload credentials"
 msgstr "Telecharger et importer les identifiants"
 
-#, fuzzy
-#| msgid ""
-#| "After creating the OAuth client, click the download icon (↓) to get the\n"
-#| "file. Upload that file using the field above."
-msgid "After creating the OAuth client, click the download icon (↓) to get the"
+msgid ""
+"After creating the OAuth client, click the download icon (↓) to get the"
 msgstr ""
-"Apres avoir cree le client OAuth, cliquez sur l'icone de telechargement (↓) "
-"pour obtenir le fichier. Importez ce fichier via le champ ci-dessus."
+"Après avoir créé le client OAuth, cliquez sur l'icône de téléchargement (↓) "
+"pour obtenir le"
 
 msgid "file. Upload that file using the field above."
-msgstr ""
+msgstr "fichier. Téléversez ce fichier à l'aide du champ ci-dessus."
 
 msgid "Save Credentials"
 msgstr "Enregistrer les identifiants"
@@ -586,54 +809,65 @@ msgstr "Modifier les identifiants"
 #, python-format
 msgid ""
 "Switch to one-way sync?\n"
-"                                        Changes in Google Calendar will no "
-"longer sync to\n"
+"                                        Changes in Google Calendar will no longer sync to\n"
 "                                        %(title)s."
 msgstr ""
+"Passer à la synchronisation unidirectionnelle ?\n"
+"                                        Les modifications dans Google Calendar ne seront plus synchronisées vers\n"
+"                                        %(title)s."
 
 #, python-format
 msgid ""
 "Switch to two-way sync?\n"
-"                                        Changes in Google Calendar will sync "
-"to %(title)s."
+"                                        Changes in Google Calendar will sync to %(title)s."
 msgstr ""
+"Passer à la synchronisation bidirectionnelle ?\n"
+"                                        Les modifications dans Google Calendar seront synchronisées vers %(title)s."
 
 #, python-format
 msgid ""
 "One-way: %(title)s →\n"
 "                                                    Google"
 msgstr ""
+"Unidirectionnelle : %(title)s →\n"
+"                                                    Google"
 
 #, python-format
 msgid ""
 "Two-way: %(title)s ↔\n"
 "                                                    Google"
 msgstr ""
+"Bidirectionnelle : %(title)s ↔\n"
+"                                                    Google"
 
 #, python-format
 msgid ""
 "%(title)s activities are pushed\n"
-"                                                    to Google Calendar. "
-"Changes made in Google are\n"
+"                                                    to Google Calendar. Changes made in Google are\n"
 "                                                    ignored."
 msgstr ""
+"Les activités %(title)s sont envoyées\n"
+"                                                    vers Google Calendar. Les modifications faites dans Google sont\n"
+"                                                    ignorées."
 
 #, python-format
 msgid ""
 "Changes sync in both directions\n"
-"                                                    between %(title)s and "
-"Google Calendar."
+"                                                    between %(title)s and Google Calendar."
 msgstr ""
+"Les modifications sont synchronisées dans les deux sens\n"
+"                                                    entre %(title)s et Google Calendar."
 
 msgid "Google Integration"
 msgstr "Integration Google"
 
 msgid "Sync your calendar and meetings with your Google account."
 msgstr ""
+"Synchronisez votre calendrier et vos réunions avec votre compte Google."
 
 msgid ""
-"Enable Google Calendar integration to allow users in your company to connect "
-"their Google account and sync calendar events."
+"Enable Google Calendar integration to allow users in your company to connect"
+" their Google account and sync calendar events."
 msgstr ""
 "Activez l'integration Google Calendar pour permettre aux utilisateurs de "
 "votre entreprise de connecter leur compte Google et de synchroniser les "
@@ -649,6 +883,8 @@ msgid ""
 "All user connections and credentials under this company will be permanently "
 "removed."
 msgstr ""
+"Toutes les connexions et tous les identifiants des utilisateurs de cette "
+"entreprise seront définitivement supprimés."
 
 msgid "Enable Google Calendar integration?"
 msgstr "Activer l'integration Google Calendar ?"
@@ -662,6 +898,201 @@ msgid "Integration disabled — users cannot connect Google Calendar"
 msgstr ""
 "Integration desactivee — les utilisateurs ne peuvent pas connecter Google "
 "Calendar"
+
+msgid "Access Control"
+msgstr "Contrôle d'accès"
+
+msgid "Choose who can connect Google Calendar."
+msgstr "Choisissez qui peut connecter Google Calendar."
+
+msgid "Set access to All Users?"
+msgstr "Donner l'accès à tous les utilisateurs ?"
+
+msgid "Every user in the company will be able to connect Google Calendar."
+msgstr ""
+"Tous les utilisateurs de l'entreprise pourront connecter Google Calendar."
+
+msgid "All Users"
+msgstr "Tous les utilisateurs"
+
+msgid "Every user in the company can connect Google Calendar."
+msgstr ""
+"Tous les utilisateurs de l'entreprise peuvent connecter Google Calendar."
+
+msgid "Click To Activate"
+msgstr "Cliquer pour activer"
+
+msgid "Select Specific Roles?"
+msgstr "Sélectionner des rôles précis ?"
+
+msgid ""
+"Only users with selected roles will be able to connect Google Calendar."
+msgstr ""
+"Seuls les utilisateurs ayant les rôles sélectionnés pourront connecter "
+"Google Calendar."
+
+msgid "Specific Roles"
+msgstr "Rôles spécifiques"
+
+msgid "Only users with selected roles can connect Google Calendar."
+msgstr ""
+"Seuls les utilisateurs ayant les rôles sélectionnés peuvent connecter Google"
+" Calendar."
+
+msgid "· Click To Add Or Remove Roles"
+msgstr "· Cliquer pour ajouter ou retirer des rôles"
+
+msgid "Role(s)"
+msgstr "Rôle(s)"
+
+msgid "Click To Select"
+msgstr "Cliquer pour sélectionner"
+
+msgid "Select Specific Users?"
+msgstr "Sélectionner des utilisateurs précis ?"
+
+msgid "Only selected users will be able to connect Google Calendar."
+msgstr ""
+"Seuls les utilisateurs sélectionnés pourront connecter Google Calendar."
+
+msgid "Specific Users"
+msgstr "Utilisateurs spécifiques"
+
+msgid "Only selected individual users can connect Google Calendar."
+msgstr ""
+"Seuls les utilisateurs sélectionnés individuellement peuvent connecter "
+"Google Calendar."
+
+msgid "· Click To Add Or Remove Users"
+msgstr "· Cliquer pour ajouter ou retirer des utilisateurs"
+
+msgid "User(s)"
+msgstr "Utilisateur(s)"
+
+msgid "Using the Calendar"
+msgstr "Utiliser le calendrier"
+
+msgid ""
+"See your tasks, meetings and time off, add to them and choose what shows."
+msgstr ""
+"Consultez vos tâches, réunions et congés, ajoutez-en et choisissez ce qui "
+"s'affiche."
+
+msgid "Your tasks, meetings, events and time off in one place."
+msgstr "Vos tâches, réunions, événements et congés au même endroit."
+
+msgid "This Period"
+msgstr "Cette période"
+
+msgid "The month, week or day you are looking at."
+msgstr "Le mois, la semaine ou le jour que vous consultez."
+
+msgid "Move Around"
+msgstr "Se déplacer"
+
+msgid "Go to the previous or next period. Today brings you back to now."
+msgstr ""
+"Passez à la période précédente ou suivante. Aujourd'hui vous ramène au "
+"présent."
+
+msgid "Day, Week, Month, Year"
+msgstr "Jour, semaine, mois, année"
+
+msgid "Choose how much time you see at once."
+msgstr "Choisissez la durée affichée en une fois."
+
+msgid "Click Any Day"
+msgstr "Cliquez sur n'importe quel jour"
+
+msgid ""
+"Click any day, or any time slot in the day and week views, to open this "
+"small menu."
+msgstr ""
+"Cliquez sur n'importe quel jour, ou sur n'importe quel créneau horaire dans "
+"les vues jour et semaine, pour ouvrir ce petit menu."
+
+msgid "Add a task, call, meeting or event on that day."
+msgstr "Ajoutez une tâche, un appel, une réunion ou un événement ce jour-là."
+
+msgid "Block out the time when you are not available."
+msgstr "Bloquez les moments où vous n'êtes pas disponible."
+
+msgid "An Event"
+msgstr "Un événement"
+
+msgid "Click an event to see its details."
+msgstr "Cliquez sur un événement pour voir ses détails."
+
+msgid "Event Details"
+msgstr "Détails de l'événement"
+
+msgid ""
+"See the details and act on them: mark a task as complete, edit it, delete it"
+" or open its record."
+msgstr ""
+"Consultez les détails et agissez : marquer une tâche comme terminée, la "
+"modifier, la supprimer ou ouvrir son enregistrement."
+
+msgid "Mine shows your own events. Team adds the events of your team."
+msgstr ""
+"« Les miens » affiche vos propres événements. « Équipe » ajoute les "
+"événements de votre équipe."
+
+msgid "Team Members"
+msgstr "Membres de l'équipe"
+
+msgid ""
+"In Team view, choose whose events to show. All members shows everyone in "
+"your team."
+msgstr ""
+"Dans la vue Équipe, choisissez de qui afficher les événements. « Tous les "
+"membres » affiche toute votre équipe."
+
+msgid "Choose Members"
+msgstr "Choisir des membres"
+
+msgid ""
+"Search for a name, tick the members you want and click Select. The calendar "
+"then shows only their events."
+msgstr ""
+"Recherchez un nom, cochez les membres souhaités et cliquez sur Sélectionner."
+" Le calendrier n'affiche alors que leurs événements."
+
+msgid "Colour the events by their type or by their status."
+msgstr "Colorez les événements selon leur type ou leur statut."
+
+msgid "Status Colours"
+msgstr "Couleurs des statuts"
+
+msgid ""
+"Completed and Not completed each get a colour. Tick one to show those "
+"events, untick it to hide them."
+msgstr ""
+"« Terminé » et « Non terminé » ont chacun une couleur. Cochez-en un pour "
+"afficher ces événements, décochez-le pour les masquer."
+
+msgid "Tick a calendar to show its events. Untick it to hide them."
+msgstr ""
+"Cochez un calendrier pour afficher ses événements. Décochez-le pour les "
+"masquer."
+
+msgid "Add a Calendar"
+msgstr "Ajouter un calendrier"
+
+msgid "Add a calendar of your own."
+msgstr "Ajoutez un calendrier qui vous est propre."
+
+msgid "Calendar Options"
+msgstr "Options du calendrier"
+
+msgid "Show only this calendar, or change its colours."
+msgstr "Afficher uniquement ce calendrier, ou modifier ses couleurs."
+
+msgid "User Unavailable"
+msgstr "Utilisateur indisponible"
+
+msgid "Marked as completed successfully."
+msgstr "Marque comme termine avec succes."
 
 msgid "Tasks"
 msgstr "Taches"
@@ -678,11 +1109,17 @@ msgstr "Indisponibilite"
 msgid "Preferences saved successfully"
 msgstr "Preferences enregistrees avec succes"
 
-msgid "User Unavailable"
-msgstr "Utilisateur indisponible"
+msgid "The requested record does not exist."
+msgstr "L'enregistrement demandé n'existe pas."
 
-msgid "Marked as completed successfully."
-msgstr "Marque comme termine avec succes."
+msgid "No matching users."
+msgstr "Aucun utilisateur correspondant."
+
+msgid "No users assigned yet."
+msgstr "Aucun utilisateur affecté pour le moment."
 
 msgid "Mark Unavailability"
 msgstr "Marquer l'indisponibilite"
+
+msgid "You can only delete your own unavailability."
+msgstr "Vous ne pouvez supprimer que vos propres indisponibilités."

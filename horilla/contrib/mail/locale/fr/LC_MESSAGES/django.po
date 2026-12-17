@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -20,25 +20,173 @@ msgid ""
 "Module for managing incoming and outgoing emails through mail servers and "
 "Outlook."
 msgstr ""
-"Module permettant de gerer les e-mails entrants et sortants via des serveurs "
-"de messagerie et Outlook."
+"Module permettant de gerer les e-mails entrants et sortants via des serveurs"
+" de messagerie et Outlook."
+
+msgid ""
+"Mails to wrong addresses are marked Bounced, incoming subjects are decoded, "
+"and bounce notices stay out of the Inbox. The Outbox, test mail and mail "
+"template forms are fixed, and a duplicate template title shows on the form. "
+"Users with only the change permission can edit mail and notification "
+"templates. A user who can change a record can send, schedule and use "
+"templates from it without mail permissions. Mail server row buttons are list"
+" actions that hide the Actions column when unusable, and adding a mail "
+"server checks the add permission. Mail forms use the shared error box."
+msgstr ""
+"Les e-mails envoyés à de mauvaises adresses sont marqués comme Rebondis, les"
+" objets entrants sont décodés et les avis de rebond restent hors de la Boîte"
+" de réception. Les formulaires de la Boîte d'envoi, d'e-mail de test et de "
+"modèle d'e-mail sont corrigés, et un titre de modèle en double s'affiche sur"
+" le formulaire. Les utilisateurs disposant uniquement de la permission de "
+"modification peuvent modifier les modèles d'e-mail et de notification. Un "
+"utilisateur qui peut modifier un enregistrement peut envoyer, planifier et "
+"utiliser des modèles depuis celui-ci sans permissions de messagerie. Les "
+"boutons de ligne des serveurs de messagerie sont des actions de liste qui "
+"masquent la colonne Actions lorsqu'ils sont inutilisables, et l'ajout d'un "
+"serveur de messagerie vérifie la permission d'ajout. Les formulaires de "
+"messagerie utilisent la boîte d'erreur partagée."
+
+msgid ""
+"Add the Mail Server step to Get started. A mail's outcome shows on the "
+"parent record's History. List pages use the field-aware search, and list "
+"search covers mail fields."
+msgstr ""
+"Ajouter l'étape Serveur de messagerie à Premiers pas. Le résultat d'un "
+"e-mail s'affiche dans l'Historique de l'enregistrement parent. Les pages de "
+"liste utilisent la recherche sensible aux champs, et la recherche de liste "
+"couvre les champs des e-mails."
+
+msgid ""
+"Automation mail is sent through the shared mail delivery channel, so other "
+"apps can add channels without importing Mail. Mail history uses the product "
+"name from branding."
+msgstr ""
+"Les e-mails d'automatisation sont envoyés via le canal de distribution "
+"d'e-mails partagé, afin que d'autres applications puissent ajouter des "
+"canaux sans importer Mail. L'historique des e-mails utilise le nom du "
+"produit issu de l'image de marque."
+
+msgid ""
+"Use the triggering user's name as the sender only when Dynamic Display Name "
+"is off. Hide Display Name when that setting is off, reject TLS and SSL both "
+"set to Yes, and add help text on the mail configuration fields. Mail "
+"templates use the shared rich-text editor and Insert Fields."
+msgstr ""
+"Utiliser le nom de l'utilisateur déclencheur comme expéditeur uniquement "
+"lorsque Nom d'affichage dynamique est désactivé. Masquer Nom d'affichage "
+"lorsque ce paramètre est désactivé, rejeter TLS et SSL tous deux définis sur"
+" Oui, et ajouter un texte d'aide sur les champs de configuration de la "
+"messagerie. Les modèles d'e-mail utilisent l'éditeur de texte enrichi "
+"partagé et Insérer des champs."
+
+msgid ""
+"Show the missing-record message when Test Mail is used on a deleted mail "
+"server."
+msgstr ""
+"Afficher le message d'enregistrement manquant lorsque l'e-mail de test est "
+"utilisé sur un serveur de messagerie supprimé."
+
+msgid ""
+"Ask for the owner when adding an inbox email as a Lead or Contact, with rule"
+" assignment for leads. Stop counting self-opens and direct visits as email "
+"opens. Require add permission on the outgoing server form and an HTMX "
+"request on inbox delete. Format the inbox received time with the user's "
+"datetime format."
+msgstr ""
+"Demander le propriétaire lors de l'ajout d'un e-mail de la boîte de "
+"réception comme Prospect ou Contact, avec attribution par règle pour les "
+"prospects. Cesser de compter les ouvertures par soi-même et les visites "
+"directes comme des ouvertures d'e-mail. Exiger la permission d'ajout sur le "
+"formulaire du serveur sortant et une requête HTMX pour la suppression dans "
+"la boîte de réception. Formater l'heure de réception de la boîte de "
+"réception avec le format de date et heure de l'utilisateur."
+
+msgid ""
+"Add a generic Inbox for fetched incoming mail with preview and row actions; "
+"keep both Inbox row actions visible (disabled when unavailable)."
+msgstr ""
+"Ajouter une Boîte de réception générique pour le courrier entrant récupéré, "
+"avec aperçu et actions de ligne ; garder les deux actions de ligne de la "
+"Boîte de réception visibles (désactivées lorsqu'elles sont indisponibles)."
+
+msgid "Fix outgoing mail picking an unrelated HorillaMailConfiguration."
+msgstr ""
+"Corriger l'envoi d'e-mails sortants qui choisissait un "
+"HorillaMailConfiguration sans rapport."
+
+msgid "Fix mail backend issue #39."
+msgstr "Corriger le problème n° 39 du backend de messagerie."
+
+msgid ""
+"Validate outgoing mail configuration before enabling email-dependent "
+"features. Prevent HorillaMail validation crash for system-triggered emails. "
+"Fix suggestion-click race dropping email pill selection. Harden mail config,"
+" display-name, and Outlook paths; close cross-tenant gaps in the Mail API."
+msgstr ""
+"Valider la configuration du courrier sortant avant d'activer les "
+"fonctionnalités dépendantes des e-mails. Empêcher le plantage de la "
+"validation HorillaMail pour les e-mails déclenchés par le système. Corriger "
+"la condition de concurrence du clic sur une suggestion qui supprimait la "
+"sélection de la pastille d'e-mail. Renforcer la configuration de la "
+"messagerie, le nom d'affichage et les chemins Outlook ; fermer les failles "
+"inter-locataires dans l'API Mail."
+
+msgid ""
+"Redirect anonymous users to login on draft actions instead of 403. Add "
+"missing verbose_name on model fields used as list/detail columns; derive "
+"column labels from verbose_name; quieter history/audit display; indexes on "
+"frequently filtered fields; cursor-pointer on clickable controls; wrap "
+"remaining strings with gettext."
+msgstr ""
+"Rediriger les utilisateurs anonymes vers la connexion lors des actions sur "
+"les brouillons au lieu d'une erreur 403. Ajouter le verbose_name manquant "
+"sur les champs de modèle utilisés comme colonnes de liste/détail ; dériver "
+"les libellés de colonnes du verbose_name ; affichage de l'historique/audit "
+"plus discret ; index sur les champs fréquemment filtrés ; cursor-pointer sur"
+" les contrôles cliquables ; encapsuler les chaînes restantes avec gettext."
+
+msgid ""
+"Use requests.HTTPError and RuntimeError in Outlook token refresh and send "
+"paths. Fix mail template audit fields, dropdown, and list rendering."
+msgstr ""
+"Utiliser requests.HTTPError et RuntimeError dans les chemins d'actualisation"
+" du jeton et d'envoi Outlook. Corriger les champs d'audit, la liste "
+"déroulante et le rendu de liste des modèles d'e-mail."
+
+msgid ""
+"Apply runtime viewport fit on mail server and mail history settings lists."
+msgstr ""
+"Appliquer l'ajustement à la fenêtre d'affichage à l'exécution sur les listes"
+" des paramètres du serveur de messagerie et de l'historique des e-mails."
 
 msgid ""
 "Email pills and suggestions templates accept override URLs so non-Mail "
-"callers are not forced through Mail permission checks. Clear the suggestions "
-"dropdown on blur regardless of whether the typed value is a valid email."
+"callers are not forced through Mail permission checks. Clear the suggestions"
+" dropdown on blur regardless of whether the typed value is a valid email."
 msgstr ""
+"Les modèles de pastilles d'e-mail et de suggestions acceptent des URL de "
+"remplacement afin que les appelants hors Mail ne soient pas forcés de passer"
+" par les vérifications de permissions Mail. Vider la liste déroulante des "
+"suggestions à la perte du focus, que la valeur saisie soit ou non une "
+"adresse e-mail valide."
 
 msgid "Registered Mail for export_data."
-msgstr ""
+msgstr "Mail enregistré pour export_data."
 
 msgid ""
-"Added send_by ForeignKey on Mail to record the sending user. Introduced Mail "
-"History settings view with filter, navbar, and list actions for sent, "
+"Added send_by ForeignKey on Mail to record the sending user. Introduced Mail"
+" History settings view with filter, navbar, and list actions for sent, "
 "scheduled, and draft mails. Parent-record access gates mail compose, draft "
 "save/discard, and delete flows. Standardized exception chaining across "
 "serializers, backends, and template views."
 msgstr ""
+"Ajout de la clé étrangère send_by sur Mail pour enregistrer l'utilisateur "
+"expéditeur. Introduction de la vue des paramètres de l'historique des "
+"e-mails avec filtre, barre de navigation et actions de liste pour les "
+"e-mails envoyés, planifiés et brouillons. L'accès à l'enregistrement parent "
+"conditionne la rédaction d'e-mails, l'enregistrement/l'abandon de brouillons"
+" et les flux de suppression. Chaînage des exceptions standardisé dans les "
+"sérialiseurs, backends et vues de modèles."
 
 msgid ""
 "Fixed mail preview context leak, false-positive XSS block, and IDOR access "
@@ -46,56 +194,63 @@ msgid ""
 "Persist rendered subject and body snapshot at send time. Fixed mail preview "
 "modal styling inconsistencies."
 msgstr ""
+"Correction de la fuite de contexte de l'aperçu d'e-mail, du faux positif du "
+"blocage XSS et de la vérification d'accès IDOR. Correction des permissions "
+"de MailTemplateListView et de la forme de row-attr. Conservation d'un "
+"instantané de l'objet et du corps rendus au moment de l'envoi. Correction "
+"des incohérences de style de la fenêtre d'aperçu d'e-mail."
 
 msgid ""
 "Fixed mail and notification template creation by assigning created_by and "
-"updated_by before save when _thread_local.request is unavailable. Added mail "
-"configuration detail modal with list row click-through and channel-specific "
-"edit and delete URLs. Sanitize mail subject and body XSS with shared helpers "
-"and centralized sanitize_html in preview and detail views. Clear mail "
-"template body on validation errors to prevent re-displaying rejected content."
+"updated_by before save when _thread_local.request is unavailable. Added mail"
+" configuration detail modal with list row click-through and channel-specific"
+" edit and delete URLs. Sanitize mail subject and body XSS with shared "
+"helpers and centralized sanitize_html in preview and detail views. Clear "
+"mail template body on validation errors to prevent re-displaying rejected "
+"content."
 msgstr ""
+"Correction de la création des modèles d'e-mail et de notification en "
+"attribuant created_by et updated_by avant l'enregistrement lorsque "
+"_thread_local.request n'est pas disponible. Ajout de la fenêtre de détail de"
+" la configuration de messagerie avec clic sur une ligne de la liste et URL "
+"de modification et de suppression propres à chaque canal. Assainissement du "
+"XSS dans l'objet et le corps des e-mails avec des utilitaires partagés et "
+"sanitize_html centralisé dans les vues d'aperçu et de détail. Vidage du "
+"corps du modèle d'e-mail en cas d'erreur de validation pour éviter de "
+"réafficher le contenu rejeté."
 
-#, fuzzy
-#| msgid ""
-#| "Security: fixed SSTI information disclosure and IDOR in the preview "
-#| "endpoint by blocking dangerous template paths and adding a per-object "
-#| "permission check. HorillaMail permissions replaced admin-config perms "
-#| "with correct add/view/change/delete own-record permissions across all "
-#| "mail views and the activity email tab. Standardized first-party imports "
-#| "and added docstrings for pylint compliance."
 msgid ""
-"Security: fixed SSTI information disclosure and IDOR in the preview endpoint "
-"by blocking dangerous template paths and adding a per-object permission "
-"check. Mail permissions replaced admin-config perms with correct add/view/"
-"change/delete own-record permissions across all mail views and the activity "
-"email tab. Standardized first-party imports and added docstrings for pylint "
-"compliance."
+"Security: fixed SSTI information disclosure and IDOR in the preview endpoint"
+" by blocking dangerous template paths and adding a per-object permission "
+"check. Mail permissions replaced admin-config perms with correct "
+"add/view/change/delete own-record permissions across all mail views and the "
+"activity email tab. Standardized first-party imports and added docstrings "
+"for pylint compliance."
 msgstr ""
-"Securite : correction de la divulgation d'informations SSTI et IDOR dans le "
-"point de terminaison de previsualisation. Permissions HorillaMail mises a "
-"jour, imports standardises et docstrings ajoutes pour conformite pylint."
+"Sécurité : correction de la divulgation d'informations SSTI et de l'IDOR "
+"dans le point de terminaison d'aperçu en bloquant les chemins de modèle "
+"dangereux et en ajoutant une vérification de permission par objet. Les "
+"permissions de messagerie remplacent les permissions de configuration "
+"administrateur par les bonnes permissions "
+"d'ajout/consultation/modification/suppression de ses propres enregistrements"
+" dans toutes les vues de messagerie et l'onglet e-mail d'activité. Imports "
+"internes standardisés et docstrings ajoutées pour la conformité pylint."
 
-#, fuzzy
-#| msgid ""
-#| "Mail forms aligned with HorillaModelForm / ModelForm layout: field_order, "
-#| "Meta.fields = \"__all__\", Meta.exclude, and keep_on_form on "
-#| "configuration forms."
 msgid ""
 "Mail forms aligned with ModelForm layout: field_order, Meta.fields = "
 "\"__all__\", Meta.exclude, and keep_on_form on configuration forms."
 msgstr ""
-"Formulaires de mail alignes sur le layout HorillaModelForm / ModelForm : "
-"field_order, Meta.fields, Meta.exclude et keep_on_form sur les formulaires "
-"de configuration."
+"Formulaires de messagerie alignés sur la disposition de ModelForm : "
+"field_order, Meta.fields = \"__all__\", Meta.exclude et keep_on_form sur les"
+" formulaires de configuration."
 
 msgid ""
 "Release 1.10: mail ships under the contrib package tree with Django app "
 "label mail. Imports, API routes, URLs, permissions, templates, and static "
 "asset paths updated to drop the legacy prefixed mail app name."
 msgstr ""
-"Version 1.10 : le mail est integre sous l'arborescence contrib avec le label "
-"d'application mail. Imports, routes API, URLs, permissions, modeles et "
+"Version 1.10 : le mail est integre sous l'arborescence contrib avec le label"
+" d'application mail. Imports, routes API, URLs, permissions, modeles et "
 "chemins statiques mis a jour."
 
 msgid ""
@@ -111,25 +266,38 @@ msgid ""
 "Minor compatibility improvements and internal stability updates to align "
 "with the enhanced generics framework and visualization system."
 msgstr ""
-"Ameliorations mineures de compatibilite et mises a jour de stabilite interne "
-"pour s'aligner sur le framework generics ameliore et le systeme de "
+"Ameliorations mineures de compatibilite et mises a jour de stabilite interne"
+" pour s'aligner sur le framework generics ameliore et le systeme de "
 "visualisation."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and and "
-#| "replacedDjango utilities with horilla.utils.decorators, "
-#| "horilla.utils.translation, and horilla.shortcuts where applicable."
 msgid ""
 "Migrated from AppConfig to AppLauncher and and replacedutilities with "
 "utils.decorators, utils.translation, and shortcuts where applicable."
 msgstr ""
-"Migration de Django AppConfig vers Horilla AppLauncher et remplacement des "
-"utilitaires Django par horilla.utils.decorators, horilla.utils.translation "
-"et horilla.shortcuts selon le cas."
+"Migration de AppConfig vers AppLauncher et remplacement des utilitaires par "
+"utils.decorators, utils.translation et shortcuts selon le cas."
 
 msgid "Mail System"
 msgstr "Systeme de messagerie"
+
+msgid "Send as Mail"
+msgstr "Envoyer par e-mail"
+
+msgid "Scheduled export failed: {}"
+msgstr "Échec de l'exportation planifiée : {}"
+
+msgid ""
+"No outgoing mail server is available. Open the schedule and select a mail "
+"server."
+msgstr ""
+"Aucun serveur de messagerie sortant n'est disponible. Ouvrez la "
+"planification et sélectionnez un serveur de messagerie."
+
+msgid "Scheduled Export - {}"
+msgstr "Exportation planifiée - {}"
+
+msgid "The mail server did not accept the email ({})."
+msgstr "Le serveur de messagerie n'a pas accepté l'e-mail ({})."
 
 msgid "To Email"
 msgstr "A l'e-mail"
@@ -167,10 +335,20 @@ msgstr ""
 "Entrez le mot de passe specifique a l'application pour votre compte de "
 "messagerie."
 
+msgid ""
+"Use TLS and Use SSL can't both be Yes. Choose one (TLS for port 587, SSL for"
+" port 465)."
+msgstr ""
+"Utiliser TLS et Utiliser SSL ne peuvent pas être tous deux sur Oui. "
+"Choisissez-en un (TLS pour le port 587, SSL pour le port 465)."
+
 msgid "Enter the app-specific password  for your mail account."
 msgstr ""
 "Entrez le mot de passe specifique a l'application pour votre compte de "
 "messagerie."
+
+msgid "Client Secret"
+msgstr "Secret client"
 
 msgid "Enter Client Secret"
 msgstr "Entrez le secret client"
@@ -180,8 +358,8 @@ msgid ""
 "registration. This secret is used to authenticate your Outlook integration "
 "securely."
 msgstr ""
-"Entrez le secret client genere lors de l'enregistrement de votre application "
-"Microsoft Azure. Ce secret est utilise pour authentifier en toute securite "
+"Entrez le secret client genere lors de l'enregistrement de votre application"
+" Microsoft Azure. Ce secret est utilise pour authentifier en toute securite "
 "l'integration Outlook."
 
 msgid "Mail"
@@ -196,10 +374,11 @@ msgstr "Serveur de mail entrant"
 msgid "Mail Template"
 msgstr "Modele de mail"
 
-#, fuzzy
-#| msgid "Mail System"
-msgid "Mail History"
-msgstr "Systeme de messagerie"
+msgid "Outbox"
+msgstr "Boîte d'envoi"
+
+msgid "Inbox"
+msgstr "Boîte de réception"
 
 msgid "Outlook"
 msgstr "Outlook"
@@ -226,17 +405,42 @@ msgstr ""
 msgid "Host"
 msgstr "Hote"
 
+msgid "Your mail provider's SMTP server, e.g. smtp.gmail.com."
+msgstr ""
+"Le serveur SMTP de votre fournisseur de messagerie, p. ex. smtp.gmail.com."
+
 msgid "Port"
 msgstr "Port"
+
+msgid "Usually 587 (with TLS) or 465 (with SSL)."
+msgstr "Généralement 587 (avec TLS) ou 465 (avec SSL)."
 
 msgid "Default From Mail"
 msgstr "Adresse d'expedition par defaut"
 
+msgid ""
+"The email address people see as the sender. For Gmail or Outlook, use the "
+"address you log in with, or an alias you have added and verified."
+msgstr ""
+"L'adresse e-mail que les gens voient comme expéditeur. Pour Gmail ou "
+"Outlook, utilisez l'adresse avec laquelle vous vous connectez, ou un alias "
+"que vous avez ajouté et vérifié."
+
 msgid "Email Host Username"
 msgstr "Nom d'utilisateur du serveur de mail"
 
+msgid ""
+"The account used to log in to the mail server, usually your full email "
+"address."
+msgstr ""
+"Le compte utilisé pour se connecter au serveur de messagerie, généralement "
+"votre adresse e-mail complète."
+
 msgid "Display Name"
 msgstr "Nom affiche"
+
+msgid "The sender name people see, e.g. Acme HR."
+msgstr "Le nom d'expéditeur que les gens voient, p. ex. Acme RH."
 
 msgid "Email Authentication Password"
 msgstr "Mot de passe d'authentification"
@@ -244,43 +448,100 @@ msgstr "Mot de passe d'authentification"
 msgid "Use TLS"
 msgstr "Utiliser TLS"
 
+msgid "Encrypts the connection. Choose Yes for port 587."
+msgstr "Chiffre la connexion. Choisissez Oui pour le port 587."
+
 msgid "Use SSL"
 msgstr "Utiliser SSL"
+
+msgid ""
+"Encrypts the connection from the start. Choose Yes for port 465, and keep "
+"Use TLS on No."
+msgstr ""
+"Chiffre la connexion dès le départ. Choisissez Oui pour le port 465 et "
+"laissez Utiliser TLS sur Non."
 
 msgid "Fail Silently"
 msgstr "Echec silencieux"
 
+msgid ""
+"No (recommended): you see an error when an email can't be sent. Yes: errors "
+"are hidden so users aren't interrupted, but failed emails go unnoticed."
+msgstr ""
+"Non (recommandé) : une erreur s'affiche lorsqu'un e-mail ne peut pas être "
+"envoyé. Oui : les erreurs sont masquées pour ne pas interrompre les "
+"utilisateurs, mais les e-mails en échec passent inaperçus."
+
 msgid "Primary Mail Server"
 msgstr "Serveur de mail principal"
 
-msgid "By enabling this the display name will take from who triggered the mail"
+msgid "Use this server by default when sending emails."
+msgstr "Utiliser ce serveur par défaut lors de l'envoi d'e-mails."
+
+msgid "Dynamic Display Name"
+msgstr "Nom affiche dynamique"
+
+msgid ""
+"On: emails show the Display Name below as the sender name. Off: emails show "
+"the name of the person who triggered them."
 msgstr ""
-"En activant cette option, le nom affiche sera celui de l'utilisateur ayant "
-"declenche le mail"
+"Activé : les e-mails affichent le Nom d'affichage ci-dessous comme nom de "
+"l'expéditeur. Désactivé : les e-mails affichent le nom de la personne qui "
+"les a déclenchés."
 
 msgid "Email Send Timeout (seconds)"
 msgstr "Delai d'envoi de mail (secondes)"
 
+msgid "How long to wait for the mail server before giving up."
+msgstr "Durée d'attente du serveur de messagerie avant d'abandonner."
+
 msgid "Client ID"
 msgstr "ID client"
 
-msgid "Client Secret"
-msgstr "Secret client"
+msgid "The Application (client) ID from your Azure app registration."
+msgstr ""
+"L'ID d'application (client) de l'enregistrement de votre application Azure."
+
+msgid "The secret value created for your Azure app."
+msgstr "La valeur secrète créée pour votre application Azure."
 
 msgid "Tenant ID"
 msgstr "ID locataire"
 
-msgid "Redirect URi"
+msgid "The Directory (tenant) ID of your Microsoft organisation."
+msgstr "L'ID de l'annuaire (locataire) de votre organisation Microsoft."
+
+msgid "Redirect URI"
 msgstr "URI de redirection"
 
-msgid "OAuth authorization endpoint"
-msgstr "Point d'autorisation OAuth"
+msgid "Must match the redirect URI set in your Azure app."
+msgstr ""
+"Doit correspondre à l'URI de redirection définie dans votre application "
+"Azure."
 
-msgid "OAuth token endpoint"
-msgstr "Point de jeton OAuth"
+msgid "OAuth Authorization Endpoint"
+msgstr "Point de terminaison d'autorisation OAuth"
 
-msgid "Microsoft Graph API endpoint"
-msgstr "Point d'API Microsoft Graph"
+msgid "Microsoft's sign-in page address. Leave the default."
+msgstr ""
+"L'adresse de la page de connexion de Microsoft. Laissez la valeur par "
+"défaut."
+
+msgid "OAuth Token Endpoint"
+msgstr "Point de terminaison de jeton OAuth"
+
+msgid "Microsoft's token address. Leave the default."
+msgstr "L'adresse du jeton de Microsoft. Laissez la valeur par défaut."
+
+msgid "Microsoft Graph API Endpoint"
+msgstr "Point de terminaison de l'API Microsoft Graph"
+
+msgid "Microsoft's mail API address. Leave the default."
+msgstr ""
+"L'adresse de l'API de messagerie de Microsoft. Laissez la valeur par défaut."
+
+msgid "Token Last Refreshed"
+msgstr "Derniere actualisation du jeton"
 
 msgid "This field is required"
 msgstr "Ce champ est obligatoire"
@@ -291,14 +552,14 @@ msgstr "Configuration du mail"
 msgid "Mail Configurations"
 msgstr "Configurations de mail"
 
+msgid "Sent"
+msgstr "Envoye"
+
 msgid "Draft"
 msgstr "Brouillon"
 
 msgid "Scheduled"
 msgstr "Planifie"
-
-msgid "Sent"
-msgstr "Envoye"
 
 msgid "Delivered"
 msgstr "Livre"
@@ -318,8 +579,8 @@ msgstr "De"
 msgid "Comma separated recipient email addresses"
 msgstr "Adresses e-mail des destinataires separees par des virgules"
 
-msgid "To"
-msgstr "A"
+msgid "Send To"
+msgstr "Envoyer à"
 
 msgid "Cc"
 msgstr "Cc"
@@ -334,21 +595,66 @@ msgid "Body"
 msgstr "Corps du message"
 
 msgid "Rendered subject saved at send time."
-msgstr ""
+msgstr "Objet rendu enregistré au moment de l'envoi."
 
 msgid "Rendered body saved at send time."
-msgstr ""
+msgstr "Corps rendu enregistré au moment de l'envoi."
+
+msgid "Mail Status"
+msgstr "Statut de l'e-mail"
+
+msgid "Sent At"
+msgstr "Envoyé le"
 
 msgid "When the mail should be sent (for scheduled mails)."
 msgstr "Quand le mail doit etre envoye (pour les mails planifies)."
 
-#, fuzzy
-#| msgid "Sent"
 msgid "Sent By"
-msgstr "Envoye"
+msgstr "Envoyé par"
 
 msgid "Mails"
 msgstr "Mails"
+
+msgid "Mailbox"
+msgstr "Boîte aux lettres"
+
+msgid "Sender Email"
+msgstr "E-mail de l'expéditeur"
+
+msgid "Sender Name"
+msgstr "Nom de l'expéditeur"
+
+msgid "Is HTML Body"
+msgstr "Corps HTML"
+
+msgid ""
+"True if body holds sanitized HTML (rendered as-is in the preview); False if "
+"it is plain text (rendered with line breaks preserved)."
+msgstr ""
+"Vrai si le corps contient du HTML assaini (rendu tel quel dans l'aperçu) ; "
+"Faux s'il s'agit de texte brut (rendu avec conservation des sauts de ligne)."
+
+msgid "Received At"
+msgstr "Reçu le"
+
+msgid "Incoming Mail"
+msgstr "E-mail entrant"
+
+msgid "Incoming Mails"
+msgstr "E-mails entrants"
+
+msgid "Deleted Incoming Message ID"
+msgstr "ID du message entrant supprimé"
+
+msgid "Deleted Incoming Message IDs"
+msgstr "ID des messages entrants supprimés"
+
+msgid ""
+"An attachment must belong to exactly one of an outgoing mail or an incoming "
+"mail, not both or neither."
+msgstr ""
+"Une pièce jointe doit appartenir à exactement un e-mail sortant ou un e-mail"
+" entrant, pas aux deux ni à aucun."
 
 msgid "Mail Attachment"
 msgstr "Piece jointe"
@@ -356,14 +662,143 @@ msgstr "Piece jointe"
 msgid "Mail Attachments"
 msgstr "Pieces jointes"
 
-msgid "Template title"
-msgstr "Titre du modele"
+msgid "Template Title"
+msgstr "Titre du modèle"
 
 msgid "Related Model"
 msgstr "Modele associe"
 
 msgid "Mail Templates"
 msgstr "Modeles de mail"
+
+msgid "General"
+msgstr "Général"
+
+msgid "A mail template with this title already exists in this company."
+msgstr ""
+"Un modèle d'e-mail portant ce titre existe déjà dans cette entreprise."
+
+msgid "Daily"
+msgstr "Quotidien"
+
+msgid "Weekly"
+msgstr "Hebdomadaire"
+
+msgid "Monthly"
+msgstr "Mensuel"
+
+msgid "Yearly"
+msgstr "Annuel"
+
+msgid "List of model names, e.g. ['Employee', 'Department']"
+msgstr "Liste de noms de modèles, par ex. ['Employee', 'Department']"
+
+msgid "Modules"
+msgstr "Modules"
+
+msgid ""
+"Dict of {model_name: [field_name, ...]}. Empty/missing entries export all "
+"exportable fields for that model."
+msgstr ""
+"Dictionnaire {model_name: [field_name, ...]}. Les entrées vides ou absentes "
+"exportent tous les champs exportables de ce modèle."
+
+msgid "Fields"
+msgstr "Champs"
+
+msgid "CSV"
+msgstr "CSV"
+
+msgid "Excel"
+msgstr "Excel"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Export Format"
+msgstr "Format d'export"
+
+msgid "Frequency"
+msgstr "Fréquence"
+
+msgid "1-31 for monthly"
+msgstr "1-31 pour mensuel"
+
+msgid "Day of Month"
+msgstr "Jour du mois"
+
+msgid "Day of Week"
+msgstr "Jour de la semaine"
+
+msgid "Start Date"
+msgstr "Date de début"
+
+msgid "End Date"
+msgstr "Date de fin"
+
+msgid "Month"
+msgstr "Mois"
+
+msgid "Last Executed On"
+msgstr "Dernière exécution le"
+
+msgid "Mail Server"
+msgstr "Serveur de messagerie"
+
+msgid "Outgoing mail server used to email the exported file."
+msgstr ""
+"Serveur de messagerie sortant utilisé pour envoyer le fichier exporté par "
+"e-mail."
+
+msgid "Success"
+msgstr "Succès"
+
+msgid "Last Status"
+msgstr "Dernier statut"
+
+msgid "Last Error"
+msgstr "Dernière erreur"
+
+msgid "Last Attempted On"
+msgstr "Dernière tentative le"
+
+msgid "Export Schedule"
+msgstr "Planification d'export"
+
+msgid "Export Schedules"
+msgstr "Planifications d'export"
+
+msgid "Select a mail server."
+msgstr "Sélectionnez un serveur de messagerie."
+
+msgid "Invalid mail server selected."
+msgstr "Serveur de messagerie sélectionné invalide."
+
+msgid "Not set"
+msgstr "Non défini"
+
+msgid "Not run yet"
+msgstr "Pas encore exécuté"
+
+msgid "Every day"
+msgstr "Tous les jours"
+
+msgid "Every"
+msgstr "Chaque"
+
+msgid "Day"
+msgstr "Jour"
+
+msgid "of every month"
+msgstr "de chaque mois"
+
+msgid "Connect your mail server"
+msgstr "Connectez votre serveur de messagerie"
+
+#, python-brace-format
+msgid "Send emails on behalf of {company} straight from the app."
+msgstr ""
+"Envoyez des e-mails au nom de {company} directement depuis l'application."
 
 msgid "Save Changes?"
 msgstr "Enregistrer les modifications ?"
@@ -384,59 +819,123 @@ msgstr "Aucun mail trouve pour"
 msgid "Start typing to search emails..."
 msgstr "Commencez a taper pour rechercher des mails..."
 
-msgid "Insert Fields"
-msgstr "Inserer des champs"
+msgid "Mail Configuration Required"
+msgstr "Configuration du mail requise"
 
-msgid "Close"
-msgstr "Fermer"
+msgid "Cannot schedule export"
+msgstr "Impossible de planifier l'export"
 
-msgid "Select fields to insert into your email template."
-msgstr "Selectionnez les champs a inserer dans votre modele de mail."
+msgid "Configure outgoing mail to receive scheduled exports by email."
+msgstr ""
+"Configurez le courrier sortant pour recevoir les exports planifiés par "
+"e-mail."
 
-msgid "Instance"
-msgstr "Instance"
+msgid "Configure"
+msgstr "Configurer"
 
-msgid "User"
-msgstr "Utilisateur"
+msgid "Please contact your administrator to configure outgoing mail settings."
+msgstr ""
+"Veuillez contacter votre administrateur pour configurer les parametres de "
+"messagerie sortante."
 
-msgid "Company"
-msgstr "Entreprise"
+msgid "Schedule Export"
+msgstr "Planifier l'export"
 
-msgid "Request"
-msgstr "Demande"
+msgid "Columns (Optional)"
+msgstr "Colonnes (facultatif)"
 
-msgid "Direct Fields"
-msgstr "Champs directs"
+msgid "Unselect All"
+msgstr "Tout désélectionner"
 
-msgid "User Fields"
-msgstr "Champs utilisateur"
+msgid "Day of week"
+msgstr "Jour de la semaine"
 
-msgid "Company Fields"
-msgstr "Champs entreprise"
+msgid "The export runs every week on this day."
+msgstr "L'export s'exécute chaque semaine ce jour-là."
 
-msgid "Request Fields"
-msgstr "Champs demande"
+msgid "Day of month"
+msgstr "Jour du mois"
 
-msgid "Related Fields"
-msgstr "Champs lies"
+msgid ""
+"The export runs on this day every month. In months without this day (for "
+"example the 31st in April), it is skipped."
+msgstr ""
+"L'export s'exécute ce jour-là chaque mois. Les mois sans ce jour (par "
+"exemple le 31 en avril) sont ignorés."
 
-msgid "Reverse Related Fields"
-msgstr "Champs lies inverses"
+msgid ""
+"The export runs on this day of the selected month every year. In years "
+"without this date (for example 29 February), it is skipped."
+msgstr ""
+"L'export s'exécute ce jour du mois sélectionné chaque année. Les années sans"
+" cette date (par exemple le 29 février) sont ignorées."
 
-msgid "No fields available for this model"
-msgstr "Aucun champ disponible pour ce modele"
+msgid "End Date (optional)"
+msgstr "Date de fin (facultatif)"
 
-msgid "Insert Selected Fields"
-msgstr "Inserer les champs selectionnes"
+msgid "Send via mail server"
+msgstr "Envoyer via le serveur de messagerie"
+
+msgid "Primary"
+msgstr "Principal"
+
+msgid "No mail server is set for this schedule. Choose one to resume sending."
+msgstr ""
+"Aucun serveur de messagerie n'est défini pour cette planification. "
+"Choisissez-en un pour reprendre l'envoi."
+
+msgid "Schedule "
+msgstr "Planifier "
+
+msgid "Select All"
+msgstr "Tout sélectionner"
 
 msgid "Test Email Configuration"
 msgstr "Configuration de l'e-mail de test"
 
-msgid "Loading..."
-msgstr "Chargement..."
-
 msgid "Send Test Email"
 msgstr "Envoyer un e-mail de test"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Mailbox:"
+msgstr "Boîte aux lettres :"
+
+msgid "From:"
+msgstr "De :"
+
+msgid "Cc:"
+msgstr "Cc :"
+
+msgid "Subject:"
+msgstr "Objet :"
+
+msgid "No subject"
+msgstr "Sans objet"
+
+msgid "Received:"
+msgstr "Reçu :"
+
+msgid "No message content"
+msgstr "Aucun contenu de message"
+
+msgid "Already processed"
+msgstr "Déjà traité"
+
+#, python-format
+msgid "\"%(label)s\" will be run for <strong>%(sender)s</strong> (%(email)s)."
+msgstr ""
+"« %(label)s » sera exécuté pour <strong>%(sender)s</strong> (%(email)s)."
+
+msgid "Are you sure you want to proceed ?"
+msgstr "Voulez-vous vraiment continuer ?"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Confirm"
+msgstr "Confirmer"
 
 msgid "Select Mail Server Type"
 msgstr "Selectionner le type de serveur de messagerie"
@@ -463,43 +962,61 @@ msgstr "Configurer SMTP, Gmail, Yahoo ou tout autre serveur de messagerie"
 msgid "Select Other"
 msgstr "Selectionner autre"
 
-msgid "Refresh Token"
-msgstr "Actualiser le jeton"
+msgid "Schedule"
+msgstr "Planifier"
 
-msgid "Login"
-msgstr "Connexion"
+msgid "Scheduled Exports"
+msgstr "Exports planifiés"
 
-msgid "Send Test Mail"
-msgstr "Envoyer un mail de test"
+msgid "Export"
+msgstr "Exporter"
 
-msgid "Edit"
-msgstr "Modifier"
+msgid "Quick Tips"
+msgstr "Astuces rapides"
 
-msgid "Delete"
-msgstr "Supprimer"
+msgid "Select multiple modules to export data from different sections at once"
+msgstr ""
+"Sélectionnez plusieurs modules pour exporter en une fois les données de "
+"différentes sections"
 
-msgid "Mail Configuration Required"
-msgstr "Configuration du mail requise"
+msgid "Choose from Excel, CSV, or PDF formats based on your needs"
+msgstr "Choisissez parmi les formats Excel, CSV ou PDF selon vos besoins"
+
+msgid ""
+"You can set an end date for scheduled exports or leave it blank for "
+"indefinite scheduling"
+msgstr ""
+"Vous pouvez définir une date de fin pour les exports planifiés ou la laisser"
+" vide pour une planification indéfinie"
+
+msgid ""
+"Export immediately by clicking the Export button, or schedule for automated "
+"recurring exports"
+msgstr ""
+"Exportez immédiatement en cliquant sur le bouton Exporter, ou planifiez des "
+"exports récurrents automatisés"
 
 msgid "Cannot send email"
 msgstr "Impossible d'envoyer l'e-mail"
 
 msgid "Mail can only be sent after outgoing mail is configured."
-msgstr "Le mail ne peut etre envoye qu'apres la configuration du mail sortant."
+msgstr ""
+"Le mail ne peut etre envoye qu'apres la configuration du mail sortant."
 
 msgid "Configure Outgoing Mail"
 msgstr "Configurer le mail sortant"
 
-msgid "Please contact your administrator to configure outgoing mail settings."
-msgstr ""
-"Veuillez contacter votre administrateur pour configurer les parametres de "
-"messagerie sortante."
-
 msgid "Send Mail"
 msgstr "Envoyer le mail"
 
+msgid "Close"
+msgstr "Fermer"
+
 msgid "No mail server configured"
 msgstr "Aucun serveur de messagerie configure"
+
+msgid "To"
+msgstr "A"
 
 msgid "Enter Subject"
 msgstr "Entrer l'objet"
@@ -510,17 +1027,14 @@ msgstr "Relatif a"
 msgid "Message"
 msgstr "Message"
 
-msgid "Insert Field"
-msgstr "Inserer un champ"
-
 msgid "Add mail template"
 msgstr "Ajouter un modele de mail"
 
 msgid "Save as template"
 msgstr "Enregistrer comme modele"
 
-msgid "Preview"
-msgstr "Apercu"
+msgid "Loading..."
+msgstr "Chargement..."
 
 msgid "Preview Error"
 msgstr "Erreur d'apercu"
@@ -534,9 +1048,6 @@ msgstr "Apercu du mail"
 msgid "Email Snapshot"
 msgstr "Capture d'e-mail"
 
-msgid "From:"
-msgstr "De :"
-
 msgid "No sender configured"
 msgstr "Aucun expediteur configure"
 
@@ -544,16 +1055,36 @@ msgid "To:"
 msgstr "A :"
 
 msgid "No recipient specified"
-msgstr ""
-
-msgid "No subject"
-msgstr "Sans objet"
-
-msgid "No message content"
-msgstr "Aucun contenu de message"
+msgstr "Aucun destinataire spécifié"
 
 msgid "This is how your email will look when sent"
 msgstr "Voici a quoi ressemblera votre e-mail lorsqu'il sera envoye"
+
+#, python-format
+msgid "Hi %(user)s,"
+msgstr "Bonjour %(user)s,"
+
+#, python-format
+msgid ""
+"You have successfully configured your mail server in "
+"<strong>%(company)s</strong>. This test email confirms that your email "
+"settings are working correctly. You can now send and receive system "
+"notifications, approvals, and updates across all %(company)s applications."
+msgstr ""
+"Vous avez configuré avec succès votre serveur de messagerie dans "
+"<strong>%(company)s</strong>. Cet e-mail de test confirme que vos paramètres"
+" de messagerie fonctionnent correctement. Vous pouvez désormais envoyer et "
+"recevoir des notifications système, des approbations et des mises à jour "
+"dans toutes les applications %(company)s."
+
+#, python-format
+msgid "This is a test mail message from <strong>%(company)s</strong>."
+msgstr "Ceci est un message de test envoyé par <strong>%(company)s</strong>."
+
+msgid "If you did not request this, please ignore this email."
+msgstr ""
+"Si vous n'êtes pas à l'origine de cette demande, veuillez ignorer cet "
+"e-mail."
 
 msgid "Enter Template Title"
 msgstr "Entrez le titre du modele"
@@ -564,8 +1095,8 @@ msgstr "Entrez l'objet de l'e-mail (optionnel)"
 msgid "Select content type (optional)"
 msgstr "Selectionnez le type de contenu (optionnel)"
 
-msgid "Save as mail template"
-msgstr "Enregistrer comme modele de mail"
+msgid "Save as Mail Template"
+msgstr "Enregistrer comme modèle d'e-mail"
 
 msgid "Title"
 msgstr "Titre"
@@ -591,9 +1122,6 @@ msgstr "Planifier l'e-mail"
 msgid "Schedule Date"
 msgstr "Date de planification"
 
-msgid "Schedule"
-msgstr "Planifier"
-
 msgid "Cannot send email. Outgoing mail must be configured first."
 msgstr ""
 "Impossible d'envoyer l'e-mail. Le mail sortant doit etre configure en "
@@ -606,10 +1134,11 @@ msgid "From mail configuration is required"
 msgstr "La configuration du mail expediteur est requise"
 
 msgid ""
-"Both model_name and object_id are required to send mail related to an object."
+"Both model_name and object_id are required to send mail related to an "
+"object."
 msgstr ""
-"Les champs model_name et object_id sont tous deux requis pour envoyer un e-"
-"mail lie a un objet."
+"Les champs model_name et object_id sont tous deux requis pour envoyer un "
+"e-mail lie a un objet."
 
 msgid ""
 "Cannot send mail: model information is missing. Please try again from the "
@@ -651,10 +1180,8 @@ msgstr "Brouillon supprime"
 msgid "Error discarding draft: "
 msgstr "Erreur lors de la suppression du brouillon : "
 
-#, fuzzy
-#| msgid "Mail sent successfully"
 msgid "Mail deleted successfully."
-msgstr "Mail envoye avec succes"
+msgstr "E-mail supprimé avec succès."
 
 msgid "Schedule time is required"
 msgstr "L'heure de planification est requise"
@@ -687,61 +1214,110 @@ msgstr "Mail planifie avec succes pour "
 msgid "Error scheduling mail: "
 msgstr "Erreur lors de la planification du mail : "
 
+msgid "January"
+msgstr "Janvier"
+
+msgid "February"
+msgstr "Février"
+
+msgid "March"
+msgstr "Mars"
+
+msgid "April"
+msgstr "Avril"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "June"
+msgstr "Juin"
+
+msgid "July"
+msgstr "Juillet"
+
+msgid "August"
+msgstr "Août"
+
+msgid "September"
+msgstr "Septembre"
+
+msgid "October"
+msgstr "Octobre"
+
+msgid "November"
+msgstr "Novembre"
+
+msgid "December"
+msgstr "Décembre"
+
+msgid "Schedule not found."
+msgstr "Planification introuvable."
+
+msgid "Please select at least one module before scheduling."
+msgstr "Veuillez sélectionner au moins un module avant de planifier."
+
+msgid "Start date is required."
+msgstr "La date de début est requise."
+
+msgid "Start date cannot be in the past."
+msgstr "La date de début ne peut pas être dans le passé."
+
+msgid "Invalid date format."
+msgstr "Format de date invalide."
+
+msgid "End date must be after start date."
+msgstr "La date de fin doit être postérieure à la date de début."
+
+msgid "Day of month and month are required for yearly schedule."
+msgstr ""
+"Le jour du mois et le mois sont requis pour une planification annuelle."
+
+msgid "Day of week is required for weekly schedule."
+msgstr "Le jour de la semaine est requis pour une planification hebdomadaire."
+
+msgid "Day of month is required for monthly schedule."
+msgstr "Le jour du mois est requis pour une planification mensuelle."
+
+msgid "Scheduled export updated successfully."
+msgstr "Export planifié mis à jour avec succès."
+
+msgid "Scheduled export created successfully."
+msgstr "Export planifié créé avec succès."
+
+msgid "Schedule Details"
+msgstr "Détails de la planification"
+
+msgid "Scheduled Export Details"
+msgstr "Détails de l'export planifié"
+
+#, python-format
+msgid "Already added as %(noun)s"
+msgstr "Déjà ajouté comme %(noun)s"
+
+msgid "Review emails fetched from your incoming mailboxes."
+msgstr "Consultez les e-mails récupérés depuis vos boîtes de réception."
+
+msgid "Delete"
+msgstr "Supprimer"
+
 msgid "Incoming Mail Configurations"
 msgstr "Configurations du courrier entrant"
 
 msgid "Configure the IMAP server used to receive incoming emails."
 msgstr ""
+"Configurez le serveur IMAP utilisé pour recevoir les e-mails entrants."
 
-msgid "Channel"
-msgstr "Canal"
-
-msgid "Primary"
-msgstr "Principal"
-
-msgid "From Email"
-msgstr "De l'e-mail"
-
-msgid "Dynamic Display Name"
-msgstr "Nom affiche dynamique"
-
-msgid "Timeout (seconds)"
-msgstr "Delai (secondes)"
-
-msgid "Redirect URI"
-msgstr "URI de redirection"
-
-msgid "Authorization URL"
-msgstr "URL d'autorisation"
-
-msgid "Token URL"
-msgstr "URL du jeton"
-
-msgid "API Endpoint"
-msgstr "Point d'API"
-
-msgid "Token Last Refreshed"
-msgstr "Derniere actualisation du jeton"
-
-msgid "Review emails sent and received through Horilla."
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-#, fuzzy
-#| msgid "Sent"
-msgid "Sent At"
-msgstr "Envoye"
+msgid "Review the emails sent from the system."
+msgstr "Consultez les e-mails envoyés depuis le système."
 
 msgid "Create reusable email templates for common messages."
-msgstr ""
+msgstr "Créez des modèles d'e-mail réutilisables pour les messages courants."
 
-msgid "Update Mail Template"
-msgstr "Mettre a jour le modele de mail"
+msgid "Edit Mail Template"
+msgstr "Modifier le modèle d'e-mail"
 
-msgid "Update Template"
-msgstr "Mettre a jour le modele"
+msgid "Edit Template"
+msgstr "Modifier le modèle"
 
 msgid "Create Mail Template"
 msgstr "Creer un modele de mail"
@@ -756,13 +1332,16 @@ msgid "Outgoing Mail Configurations"
 msgstr "Configurations du courrier sortant"
 
 msgid "Configure the SMTP server used to send outgoing emails."
-msgstr ""
+msgstr "Configurez le serveur SMTP utilisé pour envoyer les e-mails sortants."
 
 msgid "Outgoing Mail Server Configuration"
 msgstr "Configuration du serveur de mail sortant"
 
-msgid "Something went wrong:"
-msgstr ""
+msgid "Mail server did not send the message."
+msgstr "Le serveur de messagerie n'a pas envoyé le message."
+
+msgid "Unknown error occurred"
+msgstr "Une erreur inconnue s'est produite"
 
 msgid "Not configured outlook"
 msgstr "Outlook non configure"
@@ -778,6 +1357,10 @@ msgstr "L'URL d'autorisation Outlook n'est pas configuree"
 
 msgid "Invalid Outlook configuration"
 msgstr "Configuration Outlook invalide"
+
+#, python-brace-format
+msgid "Outlook authorization failed: {error}"
+msgstr "Échec de l'autorisation Outlook : {error}"
 
 msgid "Outlook Token URL is not configured"
 msgstr "L'URL du jeton Outlook n'est pas configuree"
@@ -803,3 +1386,15 @@ msgstr ""
 #, python-brace-format
 msgid "Token refresh failed: {error}"
 msgstr "Echec du renouvellement du jeton : {error}"
+
+msgid "Refresh Token"
+msgstr "Actualiser le jeton"
+
+msgid "Login"
+msgstr "Connexion"
+
+msgid "Send Test Mail"
+msgstr "Envoyer un mail de test"
+
+msgid "Edit"
+msgstr "Modifier"

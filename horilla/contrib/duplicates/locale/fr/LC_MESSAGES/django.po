@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -24,19 +24,123 @@ msgstr ""
 "charge des flux de fusion."
 
 msgid ""
+"A merge needs change access to every record and is blocked on locked "
+"records. The Potential Duplicates tab opens for anyone who can view the "
+"record. Editing a matching rule shows the same field list as adding one, "
+"with the alert message and matching criteria marked as required. The "
+"duplicate rule screens check the right permissions."
+msgstr ""
+"Une fusion nécessite un accès en modification à chaque enregistrement et est"
+" bloquée sur les enregistrements verrouillés. L'onglet Doublons potentiels "
+"est accessible à toute personne pouvant voir l'enregistrement. La "
+"modification d'une règle de correspondance affiche la même liste de champs "
+"que son ajout, le message d'alerte et les critères de correspondance étant "
+"marqués comme obligatoires. Les écrans des règles de doublons vérifient les "
+"bonnes permissions."
+
+msgid ""
+"Hide additional info and company from the merge compare and summary, and "
+"keep the master record's own values for those fields."
+msgstr ""
+"Masquer les informations supplémentaires et l'entreprise dans la comparaison"
+" et le résumé de fusion, et conserver les valeurs propres à l'enregistrement"
+" principal pour ces champs."
+
+msgid "Duplicate-rule conditions apply a user's department, role and company."
+msgstr ""
+"Les conditions des règles de doublons s'appliquent au service, au rôle et à "
+"l'entreprise d'un utilisateur."
+
+msgid ""
+"Match custom fields in duplicate rules instead of reading them as model "
+"columns."
+msgstr ""
+"Faire correspondre les champs personnalisés dans les règles de doublons au "
+"lieu de les lire comme des colonnes du modèle."
+
+msgid ""
+"Matching Rules condition Operator narrowing passes condition_model on module"
+" change; move CRM-dependent duplicate demo fixtures into CRM apps."
+msgstr ""
+"Le filtrage de l'opérateur de condition des règles de correspondance "
+"transmet condition_model lors du changement de module ; déplacement des "
+"données de démonstration de doublons dépendant du CRM vers les applications "
+"CRM."
+
+msgid "Only border Matching Rules list containers when rows exist."
+msgstr ""
+"N'encadrer les conteneurs de la liste des règles de correspondance que "
+"lorsqu'il y a des lignes."
+
+msgid "Re-point duplicate checks onto the bulk Edit Details save flow."
+msgstr ""
+"Rediriger les vérifications de doublons vers le flux d'enregistrement de la "
+"modification groupée des détails."
+
+msgid ""
+"Replace runtime injection with ViewExtensions for detail-tab composition."
+msgstr ""
+"Remplacer l'injection à l'exécution par ViewExtensions pour la composition "
+"des onglets de détail."
+
+msgid ""
+"Add per-action alert messages and enforce a single active matching rule. Fix"
+" invalid-request errors and remove redundant Cancel buttons on the duplicate"
+" warning modal."
+msgstr ""
+"Ajout de messages d'alerte par action et application d'une seule règle de "
+"correspondance active. Correction des erreurs de requête non valide et "
+"suppression des boutons Annuler redondants dans la fenêtre d'avertissement "
+"de doublon."
+
+msgid ""
+"Adopt shared empty_state partials on matching rules and potential "
+"duplicates. Add cursor-pointer on clickable controls; stop forcing form "
+"labels to title case; wrap remaining model strings with gettext."
+msgstr ""
+"Adoption des partiels empty_state partagés pour les règles de correspondance"
+" et les doublons potentiels. Ajout de cursor-pointer sur les contrôles "
+"cliquables ; fin de la mise en casse de titre forcée des libellés de "
+"formulaire ; encapsulation des chaînes de modèle restantes avec gettext."
+
+msgid "Move matching rules onto the shared settings_list_shell layout."
+msgstr ""
+"Déplacement des règles de correspondance vers la disposition partagée "
+"settings_list_shell."
+
+msgid ""
+"Apply runtime viewport fit on duplicate-rule and potential-duplicates list "
+"views."
+msgstr ""
+"Application de l'ajustement dynamique à la fenêtre d'affichage sur les vues "
+"de liste des règles de doublons et des doublons potentiels."
+
+msgid ""
+"Resolve inline-edit re-renders through get_edit_field_view so _inherit_view "
+"extensions apply. Support numeric and date comparison operators and "
+"FilterSet operator aliases in duplicate-rule conditions."
+msgstr ""
+"Résolution des nouveaux rendus de modification en ligne via "
+"get_edit_field_view afin que les extensions _inherit_view s'appliquent. "
+"Prise en charge des opérateurs de comparaison numériques et de date et des "
+"alias d'opérateurs FilterSet dans les conditions des règles de doublons."
+
+msgid ""
 "Avoid RelatedObjectDoesNotExist in DuplicateRule.clean when related objects "
 "are missing."
 msgstr ""
+"Éviter RelatedObjectDoesNotExist dans DuplicateRule.clean lorsque des objets"
+" liés sont manquants."
 
 msgid "Removed deprecated merge_views compatibility shim."
-msgstr ""
+msgstr "Suppression de la couche de compatibilité obsolète merge_views."
 
 msgid ""
 "Standardized first-party import groups and aligned with the platform 1.11.1 "
 "release; rules, criteria, and merge behavior unchanged."
 msgstr ""
-"Standardisation des groupes d'imports internes et alignement avec la version "
-"1.11.1 de la plateforme ; regles, criteres et comportement de fusion "
+"Standardisation des groupes d'imports internes et alignement avec la version"
+" 1.11.1 de la plateforme ; regles, criteres et comportement de fusion "
 "inchanges."
 
 msgid ""
@@ -53,7 +157,8 @@ msgid ""
 msgstr ""
 "Version 1.10 : le controle des doublons est integre sous contrib avec le "
 "label d'application duplicates. L'enregistrement des fonctionnalites, les "
-"flux de fusion et les references inter-modeles utilisent les chemins contrib."
+"flux de fusion et les references inter-modeles utilisent les chemins "
+"contrib."
 
 msgid ""
 "Renamed Clone Management to Duplicate Control. Added duplicate validation "
@@ -98,6 +203,31 @@ msgstr ""
 msgid "At least one matching criterion is required."
 msgstr "Au moins un critere de correspondance est requis."
 
+msgid "Customize Message Per Action"
+msgstr "Personnaliser le message par action"
+
+msgid ""
+"Show distinct alert message for create and edit instead of one shared "
+"message"
+msgstr ""
+"Afficher un message d'alerte distinct pour la création et la modification au"
+" lieu d'un seul message partagé"
+
+msgid "Alert Message (Create)"
+msgstr "Message d'alerte (création)"
+
+msgid "Enter Alert Message (Create) Here..."
+msgstr "Saisissez ici le message d'alerte (création)..."
+
+msgid "Alert Message (Edit)"
+msgstr "Message d'alerte (modification)"
+
+msgid "Enter Alert Message (Edit) Here..."
+msgstr "Saisissez ici le message d'alerte (modification)..."
+
+msgid "Alert Message"
+msgstr "Message d'alerte"
+
 msgid ""
 "Matching rule must apply to the same content type as duplicate rule. Please "
 "select a matching rule for the selected module."
@@ -106,14 +236,11 @@ msgstr ""
 "regle de doublon. Veuillez selectionner une regle de correspondance pour le "
 "module selectionne."
 
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
 msgid "Duplicate Control"
 msgstr "Controle des doublons"
-
-msgid "Matching Rules"
-msgstr "Regles de correspondance"
-
-msgid "Duplicate Rules"
-msgstr "Regles de doublons"
 
 msgid "Exact Match"
 msgstr "Correspondance exacte"
@@ -141,6 +268,9 @@ msgstr "Module"
 
 msgid "Matching Rule"
 msgstr "Regle de correspondance"
+
+msgid "Matching Rules"
+msgstr "Regles de correspondance"
 
 msgid "Exact"
 msgstr "Exact"
@@ -199,9 +329,6 @@ msgstr "Titre de l'alerte"
 msgid "Message to show in alert when duplicates are detected"
 msgstr "Message a afficher dans l'alerte lors de la detection de doublons"
 
-msgid "Alert Message"
-msgstr "Message d'alerte"
-
 msgid "Show list of potential duplicates in the alert"
 msgstr "Afficher la liste des doublons potentiels dans l'alerte"
 
@@ -210,6 +337,20 @@ msgstr "Afficher les enregistrements en double"
 
 msgid "Duplicate Rule"
 msgstr "Regle de doublon"
+
+msgid "Duplicate Rules"
+msgstr "Regles de doublons"
+
+msgid "Are you sure you want to deactivate this duplicate rule?"
+msgstr "Voulez-vous vraiment désactiver cette règle de doublons ?"
+
+#, python-format
+msgid ""
+"Activating this will deactivate any other active duplicate rule for the "
+"%(module)s module. Do you want to continue?"
+msgstr ""
+"L'activation de cette règle désactivera toute autre règle de doublons active"
+" pour le module %(module)s. Voulez-vous continuer ?"
 
 msgid "Field Name"
 msgstr "Nom du champ"
@@ -226,6 +367,12 @@ msgstr "Valeur"
 msgid "Value to compare against"
 msgstr "Valeur a comparer"
 
+msgid "AND"
+msgstr "ET"
+
+msgid "OR"
+msgstr "OU"
+
 msgid "Logical Operator"
 msgstr "Operateur logique"
 
@@ -238,11 +385,11 @@ msgstr "Condition de regle de doublon"
 msgid "Duplicate Rule Conditions"
 msgstr "Conditions de regle de doublon"
 
-msgid "Close"
-msgstr "Fermer"
-
 msgid "Potential Duplicate Records:"
 msgstr "Enregistrements en double potentiels :"
+
+msgid "OK"
+msgstr "OK"
 
 msgid "Cancel"
 msgstr "Annuler"
@@ -261,6 +408,9 @@ msgstr ""
 "Rien a afficher pour l'instant. Veuillez ajouter vos regles de "
 "correspondance."
 
+msgid "Add New"
+msgstr "Ajouter"
+
 msgid "Potential Duplicate Records"
 msgstr "Enregistrements en double potentiels"
 
@@ -268,8 +418,8 @@ msgid "Compare"
 msgstr "Comparer"
 
 msgid ""
-"When you merge, the master record is updated with the values you choose, and "
-"relationships to other items are shifted to the master record."
+"When you merge, the master record is updated with the values you choose, and"
+" relationships to other items are shifted to the master record."
 msgstr ""
 "Lors de la fusion, l'enregistrement principal est mis a jour avec les "
 "valeurs que vous choisissez, et les relations avec les autres elements sont "
@@ -327,21 +477,37 @@ msgstr "elements a la fois"
 
 msgid "Set how duplicate records are handled once matched."
 msgstr ""
+"Définissez comment les enregistrements en double sont traités une fois "
+"détectés."
 
 msgid "Conditions"
 msgstr "Conditions"
+
+msgid "activated"
+msgstr "activée"
+
+msgid "deactivated"
+msgstr "désactivée"
 
 msgid "Details"
 msgstr "Details"
 
 msgid "Define which fields are compared to detect matching records."
 msgstr ""
+"Définissez quels champs sont comparés pour détecter les enregistrements "
+"correspondants."
 
 msgid "You do not have permission to view this."
 msgstr "Vous n'avez pas la permission de voir ceci."
 
 msgid "Invalid request for potential duplicates."
 msgstr "Requete invalide pour les doublons potentiels."
+
+msgid "A locked record, cannot be merged."
+msgstr "Un enregistrement verrouillé ne peut pas être fusionné."
+
+msgid "You don't have permission to merge these records."
+msgstr "Vous n'avez pas la permission de fusionner ces enregistrements."
 
 msgid "Missing required parameters."
 msgstr "Parametres requis manquants."
@@ -368,11 +534,6 @@ msgstr "Erreur lors du chargement du resume de fusion : {error}"
 msgid "Successfully merged {count} duplicate(s) into master record."
 msgstr ""
 "{count} doublon(s) fusionne(s) avec succes dans l'enregistrement principal."
-
-msgid ""
-"The master record is different from the current record. You will be "
-"redirected to the master record."
-msgstr ""
 
 #, python-brace-format
 msgid "Error merging duplicates: {error}"

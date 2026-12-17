@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -30,14 +30,101 @@ msgstr ""
 "planifies par rapport aux dates des enregistrements ou des regles."
 
 msgid ""
+"Actions and time triggers follow the add, change and delete permissions of "
+"the workflow rule. A workflow action requires what it needs to run, its "
+"errors show under each field, and the labels have help icons. The field is "
+"labelled Action Type, the rule navbar uses the lowercase app label, forms "
+"use the shared error box, and the action modal closes when the rule is "
+"missing."
+msgstr ""
+"Les actions et les déclencheurs temporels suivent les permissions d'ajout, "
+"de modification et de suppression de la règle de workflow. Une action de "
+"workflow exige ce dont elle a besoin pour s'exécuter, ses erreurs "
+"s'affichent sous chaque champ, et les libellés ont des icônes d'aide. Le "
+"champ est nommé Type d'action, la barre de navigation des règles utilise le "
+"libellé d'application en minuscules, les formulaires utilisent la boîte "
+"d'erreur partagée, et la fenêtre modale d'action se ferme lorsque la règle "
+"est absente."
+
+msgid ""
+"A time trigger can repeat while the record still meets the rule, and it "
+"stops when the record leaves. An edit rule runs when the record enters the "
+"criteria, and a due time trigger is skipped once the record no longer "
+"matches. Only models that opt in are offered. List search covers workflow "
+"fields."
+msgstr ""
+"Un déclencheur temporel peut se répéter tant que l'enregistrement respecte "
+"la règle, et il s'arrête lorsque l'enregistrement la quitte. Une règle de "
+"modification s'exécute lorsque l'enregistrement entre dans les critères, et "
+"un déclencheur temporel échu est ignoré dès que l'enregistrement ne "
+"correspond plus. Seuls les modèles qui y souscrivent sont proposés. La "
+"recherche dans les listes couvre les champs de workflow."
+
+msgid ""
+"Workflow actions send through registered delivery channels, including "
+"channels added by other apps. Mail and notification stay the built-in email "
+"and notification actions. The email action explains when outgoing mail is "
+"not configured."
+msgstr ""
+"Les actions de workflow sont envoyées via les canaux de livraison "
+"enregistrés, y compris ceux ajoutés par d'autres applications. Le courriel "
+"et la notification restent les actions intégrées d'e-mail et de "
+"notification. L'action d'e-mail explique quand le courrier sortant n'est pas"
+" configuré."
+
+msgid "Show readable condition values on workflow rule details."
+msgstr ""
+"Affichage de valeurs de condition lisibles dans le détail des règles de "
+"workflow."
+
+msgid ""
+"Evaluate custom fields in workflow conditions and show their labels on rule "
+"details."
+msgstr ""
+"Évaluation des champs personnalisés dans les conditions de workflow et "
+"affichage de leurs libellés dans le détail des règles."
+
+msgid "Add settings nav description for Workflow Rules."
+msgstr ""
+"Ajout d'une description de navigation des paramètres pour les règles de "
+"workflow."
+
+msgid ""
+"Prevent NoReverseMatch when saving an action or time-trigger with an invalid"
+" rule. Remove orphaned WorkflowCondition CRUD view, form, and template. Gate"
+" email actions on outgoing mail configuration."
+msgstr ""
+"Évitement de NoReverseMatch lors de l'enregistrement d'une action ou d'un "
+"déclencheur temporel avec une règle invalide. Suppression de la vue CRUD, du"
+" formulaire et du gabarit orphelins de WorkflowCondition. Contrôle des "
+"actions d'e-mail selon la configuration du courrier sortant."
+
+msgid ""
+"Use the shared is_active toggle column partial. Derive list column labels "
+"from model verbose_name; stop forcing labels to title case."
+msgstr ""
+"Utilisation de la colonne partielle partagée de bascule is_active. Déduction"
+" des libellés de colonnes de liste à partir du verbose_name du modèle ; fin "
+"de la mise en majuscules forcée des libellés."
+
+msgid "Apply runtime viewport fit on the workflow rules settings list."
+msgstr ""
+"Application de l'ajustement à la fenêtre d'affichage à l'exécution sur la "
+"liste des règles de workflow des paramètres."
+
+msgid ""
 "Re-raise HttpNotFound with exception chaining in workflow detail views to "
 "preserve context."
 msgstr ""
+"Relance de HttpNotFound avec chaînage d'exceptions dans les vues de détail "
+"des workflows afin de préserver le contexte."
 
 msgid ""
 "Migrated workflow execution engine transaction imports from django.db to "
 "horilla.db."
 msgstr ""
+"Migration des imports de transaction du moteur d'exécution des workflows de "
+"django.db vers horilla.db."
 
 msgid ""
 "Migrated signal imports to the horilla.db.models.signals shim and "
@@ -46,32 +133,26 @@ msgstr ""
 "Migration des imports de signaux vers le shim horilla.db.models.signals et "
 "standardisation des groupes d'imports internes ; comportement inchange."
 
-#, fuzzy
-#| msgid ""
-#| "Workflow automation engine: WorkflowRule / WorkflowCondition / "
-#| "WorkflowAction models, dynamic condition evaluation, immediate dispatch "
-#| "on record saves, Celery WorkflowTimeTriggerAction and "
-#| "ScheduledWorkflowExecution, execution history modal, FilterSet support, "
-#| "auto-registration for workflow-enabled CRM models (leads, accounts, "
-#| "campaigns, contacts, opportunities), modular views, hidden-field action "
-#| "configuration fixes, restored workflow detail pages, and improved routing "
-#| "namespaces."
 msgid ""
 "Workflow automation engine: WorkflowRule / WorkflowCondition / "
 "WorkflowAction models, dynamic condition evaluation, immediate dispatch on "
 "record saves, Celery WorkflowTimeTriggerAction and "
-"ScheduledWorkflowExecution, execution history modal, FilterSet support, auto-"
-"registration for workflow-enabled models via feature registration (e.g. "
-"users, departments, holidays), modular views, hidden-field action "
+"ScheduledWorkflowExecution, execution history modal, FilterSet support, "
+"auto-registration for workflow-enabled models via feature registration (e.g."
+" users, departments, holidays), modular views, hidden-field action "
 "configuration fixes, restored workflow detail pages, and improved routing "
 "namespaces."
 msgstr ""
-"Moteur d'automatisation des flux de travail : modeles WorkflowRule / "
-"WorkflowCondition / WorkflowAction, evaluation dynamique des conditions, "
-"distribution immediate lors de la sauvegarde des enregistrements, Celery "
-"WorkflowTimeTriggerAction et ScheduledWorkflowExecution, modal d'historique "
-"d'execution, support FilterSet, enregistrement automatique pour les modeles "
-"CRM."
+"Moteur d'automatisation des workflows : modèles WorkflowRule / "
+"WorkflowCondition / WorkflowAction, évaluation dynamique des conditions, "
+"exécution immédiate lors de l'enregistrement des données, "
+"WorkflowTimeTriggerAction et ScheduledWorkflowExecution Celery, fenêtre "
+"modale d'historique d'exécution, prise en charge de FilterSet, "
+"enregistrement automatique des modèles compatibles avec les workflows via "
+"l'enregistrement de fonctionnalités (p. ex. utilisateurs, départements, "
+"jours fériés), vues modulaires, corrections de la configuration des actions "
+"sur les champs masqués, pages de détail des workflows rétablies et espaces "
+"de noms de routage améliorés."
 
 msgid ""
 "WorkflowRuleForm aligned with HorillaModelForm layout: field_order, "
@@ -81,23 +162,66 @@ msgstr ""
 "WorkflowRuleForm aligne sur le layout HorillaModelForm : field_order, "
 "Meta.fields et keep_on_form pour is_active ; formulaires d'action inchanges."
 
-#, fuzzy
-#| msgid ""
-#| "Initial release: workflow rules per ContentType with create/edit "
-#| "triggers, AND/OR conditions, ordered immediate actions, time-trigger "
-#| "actions with Celery scheduling and execution history, Settings → "
-#| "Automations → Workflow Rules, and integration with registered CRM models "
-#| "via feature registration."
 msgid ""
 "Initial release: workflow rules per ContentType with create/edit triggers, "
 "AND/OR conditions, ordered immediate actions, time-trigger actions with "
 "Celery scheduling and execution history, Settings → Automations → Workflow "
 "Rules, and integration with registered models via feature registration."
 msgstr ""
-"Version initiale : regles de flux de travail par ContentType avec "
-"declencheurs de creation/edition, conditions AND/OR, actions immediates "
-"ordonnees, actions de declencheur temporel avec planification Celery et "
-"historique d'execution, Parametres → Automatisations → Regles de flux."
+"Version initiale : règles de workflow par ContentType avec déclencheurs de "
+"création/modification, conditions ET/OU, actions immédiates ordonnées, "
+"actions à déclencheur temporel avec planification Celery et historique "
+"d'exécution, Paramètres → Automatisations → Règles de workflow, et "
+"intégration avec les modèles enregistrés via l'enregistrement de "
+"fonctionnalités."
+
+msgid "Edit Field"
+msgstr "Modifier le champ"
+
+msgid "Assign Task"
+msgstr "Assigner une tache"
+
+msgid "Mail"
+msgstr "Mail"
+
+msgid "Notification"
+msgstr "Notification"
+
+msgid "Select an action type."
+msgstr "Sélectionnez un type d'action."
+
+#, python-format
+msgid "%(action_type)s is not an available action."
+msgstr "%(action_type)s n'est pas une action disponible."
+
+msgid "Select a template."
+msgstr "Sélectionnez un modèle."
+
+msgid "Select at least one recipient in To or Also send to."
+msgstr "Sélectionnez au moins un destinataire dans À ou Envoyer aussi à."
+
+msgid "Select a field."
+msgstr "Sélectionnez un champ."
+
+msgid "Enter the value to set."
+msgstr "Saisissez la valeur à définir."
+
+msgid "Enter a task title."
+msgstr "Saisissez un titre de tâche."
+
+msgid "Select a mail template."
+msgstr "Sélectionnez un modèle d'e-mail."
+
+msgid "Select a notification template or enter a custom message."
+msgstr ""
+"Sélectionnez un modèle de notification ou saisissez un message personnalisé."
+
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before adding an email action."
+msgstr ""
+"Aucune configuration de courrier sortant n'est définie. Veuillez configurer "
+"un serveur de messagerie avant d'ajouter une action d'e-mail."
 
 msgid "Rule Trigger Date"
 msgstr "Date de declenchement de la regle"
@@ -117,14 +241,14 @@ msgstr "Le module (type d'enregistrement) auquel cette regle s'applique."
 msgid "Description"
 msgstr "Description"
 
-msgid "When record is created"
-msgstr "Lors de la creation de l'enregistrement"
+msgid "When Record Is Created"
+msgstr "Lors de la création de l'enregistrement"
 
 msgid "Run this workflow when a new record is created."
 msgstr ""
 "Executer ce flux de travail lors de la creation d'un nouvel enregistrement."
 
-msgid "When record is edited"
+msgid "When Record Is Edited"
 msgstr "Lors de la modification de l'enregistrement"
 
 msgid "Run this workflow when an existing record is edited."
@@ -134,6 +258,12 @@ msgstr ""
 
 msgid "Workflow Rule"
 msgstr "Regle de flux de travail"
+
+msgid "Are you sure you want to deactivate this workflow rule?"
+msgstr "Etes-vous sur de vouloir desactiver cette regle de flux de travail ?"
+
+msgid "Are you sure you want to activate this workflow rule?"
+msgstr "Etes-vous sur de vouloir activer cette regle de flux de travail ?"
 
 msgid "Create and Edit"
 msgstr "Creer et modifier"
@@ -174,29 +304,21 @@ msgstr "Condition de flux de travail"
 msgid "Workflow Conditions"
 msgstr "Conditions de flux de travail"
 
-msgid "Update Field"
-msgstr "Mettre a jour le champ"
-
-msgid "Assign Task"
-msgstr "Assigner une tache"
-
-msgid "Email"
-msgstr "E-mail"
-
-msgid "Notification"
-msgstr "Notification"
-
 msgid "Action"
 msgstr "Action"
 
 msgid ""
 "Type-specific configuration. update_field: {field, value}. assign_task: "
-"{subject, due_days, priority, owner_id}. email: {template_id, to}. "
-"notification: {message, user_ids}."
+"{title, due_basis, due_in_days, status, priority, description}. email: "
+"{template_id, to, also_send_to}. notification: {template_id, to, "
+"also_notify_to, custom_message}. A delivery channel: {template_id, to, "
+"also_send_to}."
 msgstr ""
-"Configuration specifique au type. update_field : {field, value}. "
-"assign_task : {subject, due_days, priority, owner_id}. email : {template_id, "
-"to}. notification : {message, user_ids}."
+"Configuration propre au type. update_field : {field, value}. assign_task : "
+"{title, due_basis, due_in_days, status, priority, description}. email : "
+"{template_id, to, also_send_to}. notification : {template_id, to, "
+"also_notify_to, custom_message}. Un canal de livraison : {template_id, to, "
+"also_send_to}."
 
 msgid "Workflow Action"
 msgstr "Action de flux de travail"
@@ -238,6 +360,20 @@ msgstr ""
 "Utilisez 'rule_trigger_date' pour declencher par rapport au moment ou la "
 "regle a ete activee, ou entrez le nom d'un champ de date du modele cible."
 
+msgid "Repeat Every"
+msgstr "Répéter toutes les"
+
+msgid ""
+"Leave empty to run once. Otherwise the action runs again at this interval "
+"while the record still meets the rule's criteria."
+msgstr ""
+"Laissez vide pour n'exécuter qu'une fois. Sinon, l'action s'exécute à "
+"nouveau à cet intervalle tant que l'enregistrement respecte les critères de "
+"la règle."
+
+msgid "Repeat Unit"
+msgstr "Unité de répétition"
+
 msgid "Action Type"
 msgstr "Type d'action"
 
@@ -250,6 +386,10 @@ msgstr "Action de declencheur temporel de flux de travail"
 msgid "Workflow Time Trigger Actions"
 msgstr "Actions de declencheurs temporels de flux de travail"
 
+#, python-format
+msgid "Repeats every %(value)s %(unit)s"
+msgstr "Se répète toutes les %(value)s %(unit)s"
+
 msgid "Pending"
 msgstr "En attente"
 
@@ -258,6 +398,9 @@ msgstr "Termine"
 
 msgid "Failed"
 msgstr "Echoue"
+
+msgid "Skipped"
+msgstr "Ignoré"
 
 msgid "Time Trigger"
 msgstr "Declencheur temporel"
@@ -283,17 +426,47 @@ msgstr "Execution planifiee du flux de travail"
 msgid "Scheduled Workflow Executions"
 msgstr "Executions planifiees du flux de travail"
 
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit Action"
+msgstr "Modifier l'action"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Delete Action"
+msgstr "Supprimer l'action"
+
 msgid "Field"
 msgstr "Champ"
+
+msgid "The field on the record that this action will change."
+msgstr "Le champ de l'enregistrement que cette action modifiera."
 
 msgid "Select field"
 msgstr "Selectionner un champ"
 
+msgid "The new value set on that field each time the rule runs this action."
+msgstr ""
+"La nouvelle valeur définie sur ce champ à chaque exécution de cette action "
+"par la règle."
+
 msgid "Task title"
 msgstr "Titre de la tache"
 
+msgid "Title of the task that is created for the record."
+msgstr "Titre de la tâche créée pour l'enregistrement."
+
 msgid "Due basis"
 msgstr "Base d'echeance"
+
+msgid ""
+"The date the due date is counted from: when the record was created or when "
+"it was last updated."
+msgstr ""
+"La date à partir de laquelle l'échéance est calculée : la création de "
+"l'enregistrement ou sa dernière mise à jour."
 
 msgid "Record submission date"
 msgstr "Date de soumission de l'enregistrement"
@@ -304,6 +477,14 @@ msgstr "Date de mise a jour de l'enregistrement"
 msgid "Due in days"
 msgstr "Echeance en jours"
 
+msgid "Days after the basis date that the task is due. 0 means the same day."
+msgstr ""
+"Nombre de jours après la date de référence pour l'échéance de la tâche. 0 "
+"signifie le même jour."
+
+msgid "Status the task starts with."
+msgstr "Statut initial de la tâche."
+
 msgid "Not Started"
 msgstr "Non commence"
 
@@ -312,6 +493,9 @@ msgstr "En cours"
 
 msgid "Priority"
 msgstr "Priorite"
+
+msgid "Priority given to the task."
+msgstr "Priorité attribuée à la tâche."
 
 msgid "Low"
 msgstr "Faible"
@@ -325,8 +509,18 @@ msgstr "Elevee"
 msgid "Task description"
 msgstr "Description de la tache"
 
+msgid "Optional details added to the task."
+msgstr "Détails facultatifs ajoutés à la tâche."
+
 msgid "Mail template"
 msgstr "Modele de mail"
+
+msgid ""
+"The mail template that is sent. Merge fields in it are filled in from the "
+"record."
+msgstr ""
+"Le modèle d'e-mail envoyé. Les champs de fusion qu'il contient sont "
+"renseignés à partir de l'enregistrement."
 
 msgid "Select template"
 msgstr "Selectionner un modele"
@@ -334,65 +528,88 @@ msgstr "Selectionner un modele"
 msgid "To (email field / email / self)"
 msgstr "A (champ e-mail / e-mail / soi-meme)"
 
+msgid ""
+"Who receives the mail: an email field of the record, or the user who "
+"triggered the rule."
+msgstr ""
+"Qui reçoit l'e-mail : un champ e-mail de l'enregistrement ou l'utilisateur "
+"qui a déclenché la règle."
+
 msgid "Also send to"
 msgstr "Envoyer egalement a"
+
+msgid "Extra users who also receive it, in addition to the recipients above."
+msgstr ""
+"Utilisateurs supplémentaires qui le reçoivent également, en plus des "
+"destinataires ci-dessus."
 
 msgid "Notification template"
 msgstr "Modele de notification"
 
+msgid ""
+"The notification template that is sent. Merge fields in it are filled in "
+"from the record."
+msgstr ""
+"Le modèle de notification envoyé. Les champs de fusion qu'il contient sont "
+"renseignés à partir de l'enregistrement."
+
 msgid "To (record field / self)"
 msgstr "A (champ de l'enregistrement / soi-meme)"
+
+msgid ""
+"Who is notified: a user field of the record, or the user who triggered the "
+"rule."
+msgstr ""
+"Qui est notifié : un champ utilisateur de l'enregistrement ou l'utilisateur "
+"qui a déclenché la règle."
 
 msgid "Also notify to"
 msgstr "Notifier egalement"
 
+msgid ""
+"Extra users who are also notified, in addition to the recipients above."
+msgstr ""
+"Utilisateurs supplémentaires qui sont également notifiés, en plus des "
+"destinataires ci-dessus."
+
 msgid "Custom message (optional, overrides template)"
 msgstr "Message personnalise (optionnel, remplace le modele)"
 
-msgid "Edit Action"
-msgstr "Modifier l'action"
+msgid ""
+"If filled in, this text is sent instead of the template's message. Leave "
+"empty to use the template."
+msgstr ""
+"Si ce champ est renseigné, ce texte est envoyé à la place du message du "
+"modèle. Laissez vide pour utiliser le modèle."
 
-msgid "Add Action"
-msgstr "Ajouter une action"
+msgid "To"
+msgstr "À"
 
-msgid "Close"
-msgstr "Fermer"
+msgid ""
+"Who receives the message: a field of the record, or type a phone number or "
+"address."
+msgstr ""
+"Qui reçoit le message : un champ de l'enregistrement, ou saisissez un numéro"
+" de téléphone ou une adresse."
 
-msgid "Action type"
-msgstr "Type d'action"
+msgid "Update Action"
+msgstr "Mettre à jour l'action"
+
+msgid "Create Action"
+msgstr "Créer une action"
+
+msgid ""
+"What the workflow does when the rule fires: change a field, create a task, "
+"or send a mail, notification or other message."
+msgstr ""
+"Ce que fait le workflow lorsque la règle se déclenche : modifier un champ, "
+"créer une tâche, ou envoyer un e-mail, une notification ou un autre message."
 
 msgid "Select action type"
 msgstr "Selectionner le type d'action"
 
-msgid "Mail"
-msgstr "Mail"
-
-msgid "Cancel"
-msgstr "Annuler"
-
-msgid "Save"
-msgstr "Enregistrer"
-
 msgid "Select value"
 msgstr "Selectionner une valeur"
-
-msgid "Edit Condition"
-msgstr "Modifier la condition"
-
-msgid "Add Condition"
-msgstr "Ajouter une condition"
-
-msgid "---------"
-msgstr "---------"
-
-msgid "Logical Operator (join with next condition)"
-msgstr "Operateur logique (joindre avec la condition suivante)"
-
-msgid "Are you sure you want to deactivate this workflow rule?"
-msgstr "Etes-vous sur de vouloir desactiver cette regle de flux de travail ?"
-
-msgid "Are you sure you want to activate this workflow rule?"
-msgstr "Etes-vous sur de vouloir activer cette regle de flux de travail ?"
 
 msgid "Entry Criteria"
 msgstr "Criteres d'entree"
@@ -405,9 +622,6 @@ msgstr "Actions immediates"
 
 msgid "Add"
 msgstr "Ajouter"
-
-msgid "Delete Action"
-msgstr "Supprimer l'action"
 
 msgid "No actions added yet"
 msgstr "Aucune action ajoutee pour l'instant"
@@ -423,26 +637,42 @@ msgstr "Actions de declencheurs temporels"
 msgid "Execution History"
 msgstr "Historique d'execution"
 
-msgid "Edit"
-msgstr "Modifier"
-
-msgid "Delete"
-msgstr "Supprimer"
-
 msgid "No time triggers added yet"
 msgstr "Aucun declencheur temporel ajoute pour l'instant"
 
 msgid "Use the Add button to schedule actions after a delay."
 msgstr "Utilisez le bouton Ajouter pour planifier des actions apres un delai."
 
-msgid "Edit Time Trigger"
-msgstr "Modifier le declencheur temporel"
+msgid "Update Time Trigger"
+msgstr "Mettre à jour le déclencheur temporel"
 
-msgid "Add Time Trigger"
-msgstr "Ajouter un declencheur temporel"
+msgid "Create Time Trigger"
+msgstr "Créer un déclencheur temporel"
 
 msgid "Trigger Timing"
 msgstr "Timing du declencheur"
+
+msgid "Repeat"
+msgstr "Répéter"
+
+msgid ""
+"Leave empty to run once. A repeat runs while the record still meets the "
+"rule's criteria and stops when it leaves them."
+msgstr ""
+"Laissez vide pour une exécution unique. Une répétition s'exécute tant que "
+"l'enregistrement remplit les critères de la règle et s'arrête dès qu'il ne "
+"les remplit plus."
+
+msgid "Every"
+msgstr "Chaque"
+
+msgid ""
+"What the workflow does when this time trigger fires: change a field, create "
+"a task, or send a mail, notification or other message."
+msgstr ""
+"Ce que fait le workflow lorsque ce déclencheur temporel se déclenche : "
+"modifier un champ, créer une tâche, ou envoyer un e-mail, une notification "
+"ou un autre message."
 
 msgid "Time Trigger Execution History"
 msgstr "Historique d'execution du declencheur temporel"
@@ -453,41 +683,78 @@ msgstr "active"
 msgid "deactivated"
 msgstr "desactive"
 
+#, python-brace-format
+msgid "Workflow rule \"{rule.name}\" has been {status}."
+msgstr "La regle de flux de travail \"{rule.name}\" a ete {status}."
+
+msgid "An error occurred while toggling the workflow rule: {str(e)}"
+msgstr ""
+"Une erreur s'est produite lors du basculement de la regle de flux de travail"
+" : {str(e)}"
+
 msgid "When should this rule apply?"
 msgstr "Quand cette regle doit-elle s'appliquer ?"
 
 msgid "At least one condition is required."
 msgstr "Au moins une condition est requise."
 
-msgid "Model"
-msgstr "Modele"
+msgid "Automate actions when records meet the conditions you set."
+msgstr ""
+"Automatisez des actions lorsque les enregistrements remplissent les "
+"conditions que vous définissez."
 
 msgid "Execute on"
 msgstr "Executer lors de"
 
-msgid "Active"
-msgstr "Actif"
+msgid "Self (User who triggered)"
+msgstr "Soi-même (utilisateur ayant déclenché)"
+
+msgid "Record Submission Date"
+msgstr "Date de soumission de l'enregistrement"
+
+msgid "Record Update Date"
+msgstr "Date de mise à jour de l'enregistrement"
+
+#, python-format
+msgid "%(days)s day(s) after %(basis)s"
+msgstr "%(days)s jour(s) après %(basis)s"
+
+msgid "Task Title"
+msgstr "Titre de la tâche"
+
+msgid "Due"
+msgstr "Échéance"
+
+msgid "Template"
+msgstr "Modèle"
+
+msgid "Also Notify"
+msgstr "Notifier également"
+
+msgid "Also Send To"
+msgstr "Envoyer également à"
+
+msgid "Custom Message"
+msgstr "Message personnalisé"
+
+#, python-format
+msgid "%(delay)s %(unit)s %(direction)s %(field)s"
+msgstr "%(delay)s %(unit)s %(direction)s %(field)s"
+
+msgid "Runs"
+msgstr "Exécutions"
 
 msgid "Record"
 msgstr "Enregistrement"
 
+msgid "Details"
+msgstr "Détails"
+
 msgid "Workflow rule not found."
 msgstr "Regle de flux de travail introuvable."
-
-msgid "Condition saved."
-msgstr "Condition enregistree."
 
 msgid "Action saved."
 msgstr "Action enregistree."
 
 msgid "Time trigger action saved."
 msgstr "Action de declencheur temporel enregistree."
-
-#, python-brace-format
-#~ msgid "Workflow rule \"{rule.name}\" has been {status}."
-#~ msgstr "La regle de flux de travail \"{rule.name}\" a ete {status}."
-
-#~ msgid "An error occurred while toggling the workflow rule: {str(e)}"
-#~ msgstr ""
-#~ "Une erreur s'est produite lors du basculement de la regle de flux de "
-#~ "travail : {str(e)}"

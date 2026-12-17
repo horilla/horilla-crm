@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,14 +21,22 @@ msgstr ""
 msgid "Accounts"
 msgstr "Comptes"
 
-#, fuzzy
-#| msgid "Account Type"
 msgid "Accounts by Account Type"
-msgstr "Type de compte"
+msgstr "Comptes par type de compte"
+
+msgid "Top Accounts by Revenue"
+msgstr "Meilleurs comptes par chiffre d'affaires"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Accounts with the highest annual revenue"
+msgstr "Comptes avec le chiffre d'affaires annuel le plus élevé"
 
 msgid ""
 "Invalid parent account. This relationship would create a circular hierarchy."
 msgstr ""
+"Compte parent non valide. Cette relation créerait une hiérarchie circulaire."
 
 msgid "Select Account"
 msgstr "Sélectionner un compte"
@@ -51,33 +59,6 @@ msgstr "Veuillez sélectionner un compte valide."
 msgid "People"
 msgstr "Personnes"
 
-msgid "Website"
-msgstr "Site web"
-
-msgid "Referral"
-msgstr "Référence"
-
-msgid "Event"
-msgstr "Événement"
-
-msgid "Campaign"
-msgstr "Campagne"
-
-msgid "Phone"
-msgstr "Téléphone"
-
-msgid "Email"
-msgstr "Email"
-
-msgid "Social Media"
-msgstr "Réseaux sociaux"
-
-msgid "Partner"
-msgstr "Partenaire"
-
-msgid "Other"
-msgstr "Autre"
-
 msgid "Prospect"
 msgstr "Prospect"
 
@@ -96,29 +77,8 @@ msgstr "Partenaire d'installation"
 msgid "Technology Partner"
 msgstr "Partenaire technologique"
 
-msgid "Finance"
-msgstr "Finance"
-
-msgid "Healthcare"
-msgstr "Santé"
-
-msgid "Manufacturing"
-msgstr "Industrie"
-
-msgid "Agriculture"
-msgstr "Agriculture"
-
-msgid "Construction"
-msgstr "Construction"
-
-msgid "Banking"
-msgstr "Banque"
-
-msgid "Education"
-msgstr "Éducation"
-
-msgid "Insurance"
-msgstr "Assurance"
+msgid "Other"
+msgstr "Autre"
 
 msgid "Public"
 msgstr "Public"
@@ -195,13 +155,14 @@ msgstr "Industrie"
 msgid "Number of Employees"
 msgstr "Nombre d'employés"
 
-#, fuzzy
-#| msgid "Account Number"
 msgid "Contact Number"
-msgstr "Numéro de compte"
+msgstr "Numéro de contact"
 
 msgid "Fax"
 msgstr "Fax"
+
+msgid "Website"
+msgstr "Site web"
 
 msgid "Operating Hours"
 msgstr "Heures d'ouverture"
@@ -214,9 +175,6 @@ msgstr "Évaluation"
 
 msgid "Account Score"
 msgstr "Score du compte"
-
-msgid "Account"
-msgstr "Compte"
 
 msgid "Partner Role"
 msgstr "Rôle du partenaire"
@@ -233,8 +191,61 @@ msgstr "Rôles du compte partenaire"
 msgid "Account Hierarchy"
 msgstr "Site du compte"
 
-msgid "Close"
-msgstr "Fermer"
+msgid "Working with the Accounts List"
+msgstr "Utiliser la liste des comptes"
+
+msgid ""
+"Find the companies you work with, switch layouts, select rows and add a new "
+"account."
+msgstr ""
+"Trouvez les entreprises avec lesquelles vous travaillez, changez de "
+"disposition, sélectionnez des lignes et ajoutez un nouveau compte."
+
+msgid "accounts"
+msgstr "comptes"
+
+msgid "An account is a company you do business with."
+msgstr "Un compte est une entreprise avec laquelle vous faites affaire."
+
+msgid "Add a new account here. A short form opens."
+msgstr "Ajoutez un nouveau compte ici. Un court formulaire s'ouvre."
+
+msgid "Inside an Account"
+msgstr "Dans un compte"
+
+msgid ""
+"The summary and tabs of an account: activity, contacts, deals, notes and "
+"history."
+msgstr ""
+"Le résumé et les onglets d'un compte : activité, contacts, affaires, notes "
+"et historique."
+
+msgid "One account in full: the company, its contacts and deals."
+msgstr "Un compte en détail : l'entreprise, ses contacts et ses affaires."
+
+msgid "Child Accounts"
+msgstr "Comptes enfants"
+
+msgid "Branches or subsidiaries of this company."
+msgstr "Succursales ou filiales de cette entreprise."
+
+msgid "Opportunities"
+msgstr "Opportunités"
+
+msgid "Deals with this company."
+msgstr "Affaires avec cette entreprise."
+
+msgid "Related Contacts"
+msgstr "Contacts associés"
+
+msgid "People who work at this company."
+msgstr "Personnes qui travaillent dans cette entreprise."
+
+msgid "Partner"
+msgstr "Partenaire"
+
+msgid "Other companies that work with this one, and their role."
+msgstr "Autres entreprises qui travaillent avec celle-ci, et leur rôle."
 
 msgid "Account Information"
 msgstr "Informations sur le compte"
@@ -244,6 +255,12 @@ msgstr "Informations d'adresse"
 
 msgid "Additional Information"
 msgstr "Informations supplémentaires"
+
+msgid "Single-Step Form"
+msgstr "Formulaire en une étape"
+
+msgid "Multi-Step Form"
+msgstr "Formulaire en plusieurs étapes"
 
 msgid "Change Owner"
 msgstr "Changer de propriétaire"
@@ -256,9 +273,6 @@ msgstr "Le compte est introuvable ou n'existe plus."
 
 msgid "Add Child Account"
 msgstr "Ajouter un compte enfant"
-
-msgid "You must be logged in to perform this action."
-msgstr "Vous devez être connecté pour effectuer cette action."
 
 msgid "No parent account specified in the request."
 msgstr "Aucun compte parent spécifié dans la requête."
@@ -281,6 +295,13 @@ msgstr "Vous n'avez pas la permission d'effectuer cette action."
 msgid "This contact doesn't have a parent account."
 msgstr "Ce contact n'a pas de compte parent."
 
+#, python-brace-format
+msgid ""
+"Successfully removed {child_account} from {parent_account}'s child accounts."
+msgstr ""
+"{child_account} a été retiré avec succès des comptes enfants de "
+"{parent_account}."
+
 msgid "An error occurred while removing the child account."
 msgstr "Une erreur s'est produite lors de la suppression du compte enfant."
 
@@ -290,33 +311,11 @@ msgstr "Modifier"
 msgid "Duplicate"
 msgstr "Dupliquer"
 
-msgid "New Contact"
-msgstr "Nouveau contact"
-
 msgid "Add Relationship"
 msgstr "Ajouter une relation"
 
-msgid "Related Contacts"
-msgstr "Contacts associés"
-
-msgid "Child Accounts"
-msgstr "Comptes enfants"
+msgid "New Contact"
+msgstr "Nouveau contact"
 
 msgid "View Hierarchy"
 msgstr "Voir la hiérarchie"
-
-msgid "Opportunities"
-msgstr "Opportunités"
-
-#~ msgid "An unexpected error occurred while assigning the child account."
-#~ msgstr ""
-#~ "Une erreur inattendue s'est produite lors de l'attribution du compte "
-#~ "enfant."
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_account} from {parent_account}'s child "
-#~ "accounts."
-#~ msgstr ""
-#~ "{child_account} a été retiré avec succès des comptes enfants de "
-#~ "{parent_account}."

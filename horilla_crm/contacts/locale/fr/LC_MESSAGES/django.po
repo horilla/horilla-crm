@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,6 +24,7 @@ msgstr "Contacts"
 msgid ""
 "Invalid parent contact. This relationship would create a circular hierarchy."
 msgstr ""
+"Contact parent invalide. Cette relation créerait une hiérarchie circulaire."
 
 msgid "Select Contact"
 msgstr "Sélectionner un contact"
@@ -55,6 +56,9 @@ msgstr "Référence partenaire"
 msgid "Purchased List"
 msgstr "Liste achetée"
 
+msgid "Email"
+msgstr "Email"
+
 msgid "Other"
 msgstr "Autre"
 
@@ -70,27 +74,20 @@ msgstr "Prénom"
 msgid "Last Name"
 msgstr "Nom"
 
-msgid "Email"
-msgstr "Email"
-
-#, fuzzy
-#| msgid "Contact Owner"
 msgid "Contact Number"
-msgstr "Propriétaire du contact"
+msgstr "Numéro de contact"
 
-#, fuzzy
-#| msgid "Secondary Phone"
 msgid "Secondary Contact Number"
-msgstr "Téléphone secondaire"
+msgstr "Numéro de contact secondaire"
 
-msgid "City"
-msgstr "Ville"
+msgid "Country"
+msgstr "Pays"
 
 msgid "State"
 msgstr "État"
 
-msgid "Country"
-msgstr "Pays"
+msgid "City"
+msgstr "Ville"
 
 msgid "Zip"
 msgstr "Code postal"
@@ -110,10 +107,8 @@ msgstr "Date de naissance"
 msgid "Assistant"
 msgstr "Assistant"
 
-#, fuzzy
-#| msgid "Assistant Phone"
 msgid "Assistant Contact Number"
-msgstr "Téléphone de l’assistant"
+msgstr "Numéro de contact de l'assistant"
 
 msgid "Languages"
 msgstr "Langues"
@@ -127,11 +122,14 @@ msgstr "Score du contact"
 msgid "Contact"
 msgstr "Contact"
 
+msgid "Birth date cannot be in the future."
+msgstr "La date de naissance ne peut pas être dans le futur."
+
 msgid "Account"
 msgstr "Compte"
 
-msgid "Role"
-msgstr "Rôle"
+msgid "Customer Role"
+msgstr "Rôle du client"
 
 msgid "Contact Account Relationship"
 msgstr "Relation contact-compte"
@@ -139,11 +137,69 @@ msgstr "Relation contact-compte"
 msgid "Contact Account Relationships"
 msgstr "Relations contact-compte"
 
-msgid "contact Hierarchy"
-msgstr "Propriétaire du contact"
+msgid "Add as Contact"
+msgstr "Ajouter comme contact"
 
-msgid "Close"
-msgstr "Fermer"
+msgid "Contact Hierarchy"
+msgstr "Hiérarchie des contacts"
+
+msgid "Working with the Contacts List"
+msgstr "Travailler avec la liste des contacts"
+
+msgid ""
+"Find the people you deal with, switch layouts, select rows and add a new "
+"contact."
+msgstr ""
+"Retrouvez les personnes avec lesquelles vous travaillez, changez de "
+"disposition, sélectionnez des lignes et ajoutez un nouveau contact."
+
+msgid "contacts"
+msgstr "contacts"
+
+msgid "A contact is a person you deal with, usually at an account."
+msgstr ""
+"Un contact est une personne avec laquelle vous travaillez, généralement dans"
+" un compte."
+
+msgid "Add a new contact here. A short form opens."
+msgstr "Ajoutez ici un nouveau contact. Un court formulaire s'ouvre."
+
+msgid "Inside a Contact"
+msgstr "Dans un contact"
+
+msgid ""
+"The summary and tabs of a contact: activity, related records, notes and "
+"history."
+msgstr ""
+"Le résumé et les onglets d'un contact : activités, enregistrements liés, "
+"notes et historique."
+
+msgid "One contact in full: the person and everything linked to them."
+msgstr "Un contact en détail : la personne et tout ce qui lui est lié."
+
+msgid "Child Contacts"
+msgstr "Contacts enfants"
+
+msgid "Contacts grouped under this one."
+msgstr "Contacts regroupés sous celui-ci."
+
+msgid "Related Campaigns"
+msgstr "Campagnes liées"
+
+msgid "Campaigns this person is part of."
+msgstr "Campagnes auxquelles cette personne participe."
+
+msgid "Related Opportunities"
+msgstr "Opportunités liées"
+
+msgid "Deals this person takes part in."
+msgstr "Affaires auxquelles cette personne participe."
+
+msgid "Related Accounts"
+msgstr "Comptes liés"
+
+msgid "The companies this person belongs to."
+msgstr "Les entreprises auxquelles cette personne appartient."
 
 msgid "Contact Information"
 msgstr "Informations du contact"
@@ -154,6 +210,12 @@ msgstr "Informations d’adresse"
 msgid "Additional Information"
 msgstr "Informations supplémentaires"
 
+msgid "Single-Step Form"
+msgstr "Formulaire en une étape"
+
+msgid "Multi-Step Form"
+msgstr "Formulaire en plusieurs étapes"
+
 msgid "Change Owner"
 msgstr "Changer de propriétaire"
 
@@ -162,9 +224,6 @@ msgstr "Ajouter des relations contact-compte"
 
 msgid "Add Child Contact"
 msgstr "Ajouter un contact enfant"
-
-msgid "You must be logged in to perform this action."
-msgstr "Vous devez être connecté pour effectuer cette action."
 
 msgid "No parent contact specified in the request."
 msgstr "Aucun contact parent spécifié dans la requête."
@@ -187,42 +246,24 @@ msgstr "Vous n’avez pas la permission d’effectuer cette action."
 msgid "This contact doesn't have a parent contact."
 msgstr "Ce contact n’a pas de contact parent."
 
+#, python-brace-format
+msgid ""
+"Successfully removed {child_contact} from {parent_contact}'s child contacts."
+msgstr ""
+"{child_contact} a été retiré avec succès des contacts enfants de "
+"{parent_contact}."
+
 msgid "An error occurred while removing the child contact."
 msgstr "Une erreur s’est produite lors de la suppression du contact enfant."
 
 msgid "Edit"
 msgstr "Modifier"
 
+msgid "Link Leads"
+msgstr "Lier des prospects"
+
 msgid "Duplicate"
 msgstr "Dupliquer"
 
-msgid "Related Campaigns"
-msgstr "Campagnes liées"
-
-msgid "Related Opportunities"
-msgstr "Opportunités liées"
-
-msgid "Related Accounts"
-msgstr "Comptes liés"
-
-msgid "Child Contacts"
-msgstr "Contacts enfants"
-
 msgid "View Hierarchy"
 msgstr "Voir la hiérarchie"
-
-#~ msgid "Phone"
-#~ msgstr "Téléphone"
-
-#~ msgid "An unexpected error occurred while assigning the child contact."
-#~ msgstr ""
-#~ "Une erreur inattendue est survenue lors de l’attribution du contact "
-#~ "enfant."
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_contact} from {parent_contact}'s child "
-#~ "contacts."
-#~ msgstr ""
-#~ "{child_contact} a été retiré avec succès des contacts enfants de "
-#~ "{parent_contact}."

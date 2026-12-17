@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,36 +21,182 @@ msgstr ""
 msgid "Leads"
 msgstr "Prospects"
 
-#, fuzzy
-#| msgid "Lead Source"
+#, python-format
+msgid "%(field)s is not %(value)s"
+msgstr "%(field)s n'est pas %(value)s"
+
+#, python-format
+msgid "%(field)s is %(value)s"
+msgstr "%(field)s est %(value)s"
+
+#, python-format
+msgid "%(field)s does not contain %(value)s"
+msgstr "%(field)s ne contient pas %(value)s"
+
+#, python-format
+msgid "%(field)s contains %(value)s"
+msgstr "%(field)s contient %(value)s"
+
+#, python-format
+msgid "%(field)s does not start with %(value)s"
+msgstr "%(field)s ne commence pas par %(value)s"
+
+#, python-format
+msgid "%(field)s does not end with %(value)s"
+msgstr "%(field)s ne se termine pas par %(value)s"
+
+#, python-format
+msgid "%(field)s is not greater than %(value)s"
+msgstr "%(field)s n'est pas supérieur à %(value)s"
+
+#, python-format
+msgid "%(field)s is not greater than or equal to %(value)s"
+msgstr "%(field)s n'est pas supérieur ou égal à %(value)s"
+
+#, python-format
+msgid "%(field)s is not less than %(value)s"
+msgstr "%(field)s n'est pas inférieur à %(value)s"
+
+#, python-format
+msgid "%(field)s is not less than or equal to %(value)s"
+msgstr "%(field)s n'est pas inférieur ou égal à %(value)s"
+
+#, python-format
+msgid "%(field)s is not empty"
+msgstr "%(field)s n'est pas vide"
+
+#, python-format
+msgid "%(field)s is empty"
+msgstr "%(field)s est vide"
+
+#, python-format
+msgid "%(field)s is not between %(value)s"
+msgstr "%(field)s n'est pas compris entre %(value)s"
+
+#, python-format
+msgid ""
+"All users selected in the “%(rule)s” assignment rule are currently "
+"unavailable."
+msgstr ""
+"Tous les utilisateurs sélectionnés dans la règle d'affectation « %(rule)s » "
+"sont actuellement indisponibles."
+
+msgid "Untick “Assign using rules” and select another user as the owner."
+msgstr ""
+"Décochez « Affecter selon les règles » et sélectionnez un autre utilisateur "
+"comme propriétaire."
+
+#, python-format
+msgid "%(rules)s has no active people to assign to."
+msgstr "%(rules)s n'a aucune personne active à qui affecter."
+
+msgid "Unknown"
+msgstr "Inconnu"
+
 msgid "Leads by Source"
+msgstr "Prospects par source"
+
+msgid "Lead Source"
 msgstr "Source du prospect"
 
-#, fuzzy
-#| msgid "Lead Conversion"
+msgid "Converted"
+msgstr "Converti"
+
+msgid "Not Converted"
+msgstr "Non converti"
+
 msgid "Lead Conversion Status"
-msgstr "Conversion du prospect"
+msgstr "Statut de conversion des prospects"
 
-#, fuzzy
-#| msgid "Lead Stages"
+msgid "Status"
+msgstr "Statut"
+
+msgid "No Status"
+msgstr "Aucun statut"
+
 msgid "Leads by Status"
-msgstr "Étapes du prospect"
+msgstr "Prospects par statut"
 
-#, fuzzy
-#| msgid "Lead Stage"
 msgid "Leads by Stage"
+msgstr "Prospects par étape"
+
+msgid "Lead Stage"
 msgstr "Étape du prospect"
 
-#, fuzzy
-#| msgid "Go to Leads"
-msgid "Total Leads"
-msgstr "Aller aux prospects"
+msgid "New Leads (7 Days)"
+msgstr "Nouveaux prospects (7 jours)"
 
-msgid "Won Leads"
-msgstr "Prospects gagnés"
+msgid "Hot Leads"
+msgstr "Prospects chauds"
 
-msgid "Open Leads (pipeline)"
-msgstr "Prospects ouverts (pipeline)"
+msgid "Highest-revenue open leads that are still in play"
+msgstr ""
+"Prospects ouverts au chiffre d'affaires le plus élevé et toujours en jeu"
+
+msgid "No open leads found."
+msgstr "Aucun prospect ouvert trouvé."
+
+msgid "Company"
+msgstr "Entreprise"
+
+msgid "Annual Revenue"
+msgstr "Chiffre d'affaires annuel"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Owner"
+msgstr "Propriétaire"
+
+msgid "Where your leads are coming from"
+msgstr "D'où viennent vos prospects"
+
+msgid "How leads are spread across the pipeline"
+msgstr "Répartition des prospects dans le pipeline"
+
+msgid "Assign using rules"
+msgstr "Affecter selon les règles"
+
+#, python-format
+msgid ""
+"%(user)s is unavailable until %(date)s. Choose another person rule "
+"“%(rule)s” assigns to."
+msgstr ""
+"%(user)s est indisponible jusqu'au %(date)s. Choisissez une autre personne à"
+" qui la règle « %(rule)s » affecte."
+
+#, python-format
+msgid "Choose one of the people rule “%(rule)s” assigns to."
+msgstr "Choisissez l'une des personnes à qui la règle « %(rule)s » affecte."
+
+#, python-format
+msgid ""
+"The lead does not satisfy any active assignment rule%(reason)s. Change the "
+"values or untick “Assign using rules”."
+msgstr ""
+"Le prospect ne satisfait aucune règle d'affectation active%(reason)s. "
+"Modifiez les valeurs ou décochez « Affecter selon les règles »."
+
+#, python-format
+msgid ""
+"Rule “%(rule)s” applies. The owner is picked from its people by round robin,"
+" the next person in turn; you can choose another one."
+msgstr ""
+"La règle « %(rule)s » s'applique. Le propriétaire est choisi parmi ses "
+"personnes en tourniquet, la personne suivante à son tour ; vous pouvez en "
+"choisir une autre."
+
+#, python-format
+msgid ""
+"Rule “%(rule)s” applies. The owner is picked from its people by the fewest "
+"leads; you can choose another one."
+msgstr ""
+"La règle « %(rule)s » s'applique. Le propriétaire est choisi parmi ses "
+"personnes selon le plus petit nombre de prospects ; vous pouvez en choisir "
+"une autre."
+
+msgid "The rule is confirmed when the remaining fields are filled in."
+msgstr "La règle est confirmée lorsque les champs restants sont renseignés."
 
 msgid "Enter Account Name"
 msgstr "Saisir le nom du compte"
@@ -76,11 +222,71 @@ msgstr "Sélectionner opportunité"
 msgid "Select Owner"
 msgstr "Sélectionner un propriétaire"
 
+msgid "Account name is required when creating new account."
+msgstr ""
+"Le nom du compte est obligatoire lors de la création d'un nouveau compte."
+
+msgid "Please select an existing account."
+msgstr "Veuillez sélectionner un compte existant."
+
+msgid "First name is required when creating new contact."
+msgstr "Le prénom est obligatoire lors de la création d'un nouveau contact."
+
+msgid "Last name is required when creating new contact."
+msgstr ""
+"Le nom de famille est obligatoire lors de la création d'un nouveau contact."
+
+msgid "Please select an existing contact."
+msgstr "Veuillez sélectionner un contact existant."
+
+msgid "Opportunity name is required when creating new opportunity."
+msgstr ""
+"Le nom de l'opportunité est obligatoire lors de la création d'une nouvelle "
+"opportunité."
+
+msgid "Please select an existing opportunity."
+msgstr "Veuillez sélectionner une opportunité existante."
+
+msgid "This lost reason already exists."
+msgstr "Ce motif de perte existe déjà."
+
+msgid "Select an incoming mail configuration."
+msgstr "Sélectionnez une configuration de messagerie entrante."
+
+msgid "Select an owner for the created records."
+msgstr "Sélectionnez un propriétaire pour les enregistrements créés."
+
+msgid "Enter at least one keyword."
+msgstr "Saisissez au moins un mot-clé."
+
+msgid "Each keyword must be 100 characters or fewer."
+msgstr "Chaque mot-clé doit comporter 100 caractères au maximum."
+
+#, python-format
+msgid "Invalid email address: %(emails)s"
+msgstr "Adresse e-mail invalide : %(emails)s"
+
+msgid "Select an active incoming mail configuration."
+msgstr "Sélectionnez une configuration de messagerie entrante active."
+
+msgid ""
+"The matching rule assigns the lead to one of its people by its assignment "
+"method (least lead count or round robin); the selected Owner is used when no"
+" rule matches."
+msgstr ""
+"La règle correspondante affecte le prospect à l'une de ses personnes selon "
+"sa méthode d'affectation (moins de prospects ou tourniquet) ; le "
+"propriétaire sélectionné est utilisé lorsqu'aucune règle ne correspond."
+
+msgid "The selected Owner is always used."
+msgstr "Le propriétaire sélectionné est toujours utilisé."
+
 msgid "CRM"
 msgstr "CRM"
 
 msgid "CRM module for managing leads, contacts, and opportunities."
-msgstr "Module CRM pour gérer les prospects, les contacts et les opportunités."
+msgstr ""
+"Module CRM pour gérer les prospects, les contacts et les opportunités."
 
 msgid "Horilla CRM"
 msgstr "Horilla CRM"
@@ -91,14 +297,28 @@ msgstr "Bienvenue dans Horilla CRM"
 msgid "Please sign up to access Horilla CRM"
 msgstr "Veuillez vous inscrire pour accéder à Horilla CRM"
 
+msgid "Converted Leads"
+msgstr "Prospects convertis"
+
+msgid ""
+"Show the activities, notes and emails of these converted leads on this "
+"record. The leads themselves are not changed. Remove a lead to unlink it."
+msgstr ""
+"Affichez les activités, notes et e-mails de ces prospects convertis sur cet "
+"enregistrement. Les prospects eux-mêmes ne sont pas modifiés. Retirez un "
+"prospect pour le dissocier."
+
+msgid "Search Converted Leads"
+msgstr "Rechercher des prospects convertis"
+
 msgid "Lead"
 msgstr "Prospect"
 
 msgid "Assignment Rules"
 msgstr "Règles d'affectation"
 
-msgid "Mail to Lead"
-msgstr "Envoyer un mail au prospect"
+msgid "Email to Record"
+msgstr "E-mail vers enregistrement"
 
 msgid "Web to Lead"
 msgstr "Web vers Prospect"
@@ -121,11 +341,28 @@ msgstr "Utilisateur"
 msgid "Role"
 msgstr "Rôle"
 
+msgid "Least Lead Count"
+msgstr "Moins de prospects"
+
+msgid "Round Robin"
+msgstr "Tourniquet"
+
 msgid "Rule Name"
 msgstr "Nom de la règle"
 
 msgid "Description"
 msgstr "Description"
+
+msgid "Allow Owner Reassignment"
+msgstr "Autoriser la réaffectation du propriétaire"
+
+msgid ""
+"Allow users to change the owner of a lead that was assigned by this rule. "
+"When off, only users who can change all leads can change it."
+msgstr ""
+"Autorisez les utilisateurs à changer le propriétaire d'un prospect affecté "
+"par cette règle. Lorsque l'option est désactivée, seuls les utilisateurs "
+"pouvant modifier tous les prospects peuvent le changer."
 
 msgid "Lead Assignment Rule"
 msgstr "Règle d'affectation des prospects"
@@ -145,6 +382,19 @@ msgstr "Affecter aux utilisateurs"
 msgid "Assign To Roles"
 msgstr "Affecter aux rôles"
 
+msgid "Assignment Method"
+msgstr "Méthode d'affectation"
+
+msgid ""
+"How one person is chosen when several can be assigned: the one with the "
+"fewest leads, or each person in turn."
+msgstr ""
+"Comment une personne est choisie lorsque plusieurs peuvent être affectées : "
+"celle qui a le moins de prospects, ou chaque personne à tour de rôle."
+
+msgid "Last Assigned User"
+msgstr "Dernier utilisateur affecté"
+
 msgid "Notify Method"
 msgstr "Méthode de notification"
 
@@ -163,9 +413,18 @@ msgstr "Conditions d'affectation des prospects"
 msgid "Mail template is required for email notification."
 msgstr "Le modèle d'e-mail est requis pour la notification par e-mail."
 
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before enabling email notification."
+msgstr ""
+"Aucune configuration de messagerie sortante n'est définie. Veuillez "
+"configurer un serveur de messagerie avant d'activer la notification par "
+"e-mail."
+
 msgid "Notification template is required for in-app notification."
 msgstr ""
-"Le modèle de notification est requis pour la notification dans l'application."
+"Le modèle de notification est requis pour la notification dans "
+"l'application."
 
 msgid "Assignment Condition"
 msgstr "Condition d'affectation"
@@ -191,6 +450,27 @@ msgstr "Opérateur logique"
 msgid "Lead Assignment Match Criteria"
 msgstr "Critères de correspondance pour l'affectation des prospects"
 
+msgid "New"
+msgstr "Nouveau"
+
+msgid "Contacted"
+msgstr "Contacté"
+
+msgid "Qualified"
+msgstr "Qualifié"
+
+msgid "Proposal"
+msgstr "Proposition"
+
+msgid "Convert"
+msgstr "Convertir"
+
+msgid "Lost"
+msgstr "Perdu"
+
+msgid "Open"
+msgstr "Ouvert"
+
 msgid "Status Name"
 msgstr "Nom du statut"
 
@@ -203,17 +483,19 @@ msgstr "Couleur du statut"
 msgid "Leave blank for default (primary theme colour)."
 msgstr "Laisser vide pour la valeur par défaut (couleur principale du thème)."
 
-msgid "Is Final Stage"
-msgstr "Est la phase finale"
-
 msgid "Probability"
 msgstr "Probabilité"
 
 msgid "Default probability percentage for this stage"
 msgstr "Pourcentage de probabilité par défaut pour cette étape"
 
-msgid "Lead Stage"
-msgstr "Étape du prospect"
+msgid "Stage Type"
+msgstr "Type d'étape"
+
+msgid "Open stages form the funnel; Converted and Lost are where a lead ends."
+msgstr ""
+"Les étapes ouvertes forment l'entonnoir ; Converti et Perdu sont les issues "
+"d'un prospect."
 
 msgid "Lead Stages"
 msgstr "Étapes du prospect"
@@ -221,56 +503,35 @@ msgstr "Étapes du prospect"
 msgid "Order must be a non-negative integer."
 msgstr "L'ordre doit être un entier positif ou nul."
 
-msgid "Website"
-msgstr "Site Web"
+msgid "No response"
+msgstr "Aucune réponse"
 
-msgid "Referral"
-msgstr "Parrainage"
+msgid "Not interested"
+msgstr "Pas intéressé"
 
-msgid "Event"
-msgstr "Événement"
+msgid "Budget"
+msgstr "Budget"
 
-msgid "Campaign"
-msgstr "Campagne"
+msgid "Chose a competitor"
+msgstr "A choisi un concurrent"
 
-msgid "Phone"
-msgstr "Téléphone"
+msgid "Bad timing"
+msgstr "Mauvais moment"
 
-msgid "Email"
-msgstr "Email"
+msgid "Wrong contact / not a fit"
+msgstr "Mauvais contact / ne correspond pas"
 
-msgid "Social Media"
-msgstr "Réseaux sociaux"
-
-msgid "Partner"
-msgstr "Partenaire"
+msgid "Duplicate or junk"
+msgstr "Doublon ou indésirable"
 
 msgid "Other"
 msgstr "Autre"
 
-msgid "Finance"
-msgstr "Finance"
+msgid "Lost Reason"
+msgstr "Motif de perte"
 
-msgid "Healthcare"
-msgstr "Santé"
-
-msgid "Manufacturing"
-msgstr "Industrie"
-
-msgid "Agriculture"
-msgstr "Agriculture"
-
-msgid "Construction"
-msgstr "Construction"
-
-msgid "Banking"
-msgstr "Banque"
-
-msgid "Education"
-msgstr "Éducation"
-
-msgid "Insurance"
-msgstr "Assurance"
+msgid "Lost Reasons"
+msgstr "Motifs de perte"
 
 msgid "Title"
 msgstr "Titre"
@@ -284,35 +545,32 @@ msgstr "Nom"
 msgid "Lead Owner"
 msgstr "Propriétaire du prospect"
 
+msgid "Email"
+msgstr "Email"
+
 msgid "Contact Number"
 msgstr "Numéro de contact"
 
 msgid "Fax"
 msgstr "Fax"
 
-msgid "Lead Source"
-msgstr "Source du prospect"
+msgid "Lead Company"
+msgstr "Société du prospect"
 
-msgid "Company"
-msgstr "Entreprise"
-
-msgid "Total Employees"
-msgstr "Nombre total d'employés"
+msgid "Number of Employees"
+msgstr "Nombre d'employés"
 
 msgid "Industry"
 msgstr "Secteur"
 
-msgid "Annual Revenue"
-msgstr "Chiffre d'affaires annuel"
-
-msgid "City"
-msgstr "Ville"
+msgid "Country"
+msgstr "Pays"
 
 msgid "State"
 msgstr "État / Région"
 
-msgid "Country"
-msgstr "Pays"
+msgid "City"
+msgstr "Ville"
 
 msgid "Zip"
 msgstr "Code postal"
@@ -320,11 +578,55 @@ msgstr "Code postal"
 msgid "Requirements"
 msgstr "Exigences"
 
+msgid "Is Converted"
+msgstr "Est converti"
+
+msgid "Converted Contact"
+msgstr "Contact converti"
+
+msgid "Converted Opportunity"
+msgstr "Opportunité convertie"
+
+msgid "Converted At"
+msgstr "Converti le"
+
 msgid "Lead Score"
 msgstr "Score du prospect"
 
+msgid "Can Convert Lead"
+msgstr "Peut convertir un prospect"
+
+msgid "Can Convert Own Lead"
+msgstr "Peut convertir son propre prospect"
+
+msgid "Contact"
+msgstr "Contact"
+
 msgid "Incoming Mail"
 msgstr "Courrier entrant"
+
+msgid "Create As"
+msgstr "Créer en tant que"
+
+msgid ""
+"Choose whether incoming emails matching this configuration create a Lead or "
+"a Contact."
+msgstr ""
+"Choisissez si les e-mails entrants correspondant à cette configuration "
+"créent un prospect ou un contact."
+
+msgid "Apply Assignment Rule"
+msgstr "Appliquer la règle d'affectation"
+
+msgid ""
+"Applies when created as a Lead. If checked, assignment rules decide the "
+"owner and the selected Owner is used when no rule matches. If unchecked, the"
+" selected Owner is always used."
+msgstr ""
+"S'applique lorsque l'enregistrement est créé en tant que prospect. Si "
+"cochée, les règles d'affectation déterminent le propriétaire et le "
+"propriétaire sélectionné est utilisé lorsqu'aucune règle ne correspond. Si "
+"décochée, le propriétaire sélectionné est toujours utilisé."
 
 msgid ""
 "Comma-separated list of allowed sender email addresses. Leave blank to "
@@ -349,20 +651,8 @@ msgstr "Mots-clés"
 msgid "Last Fetched On"
 msgstr "Dernière récupération le"
 
-msgid "Mail to Lead Config"
-msgstr "Configuration Mail-to-Lead"
-
-msgid "English"
-msgstr "Anglais"
-
-msgid "Arabic"
-msgstr "Arabe"
-
-msgid "German"
-msgstr "Allemand"
-
-msgid "French"
-msgstr "Français"
+msgid "Email to Record Config"
+msgstr "Configuration E-mail vers enregistrement"
 
 msgid "Form Name"
 msgstr "Nom du formulaire"
@@ -394,11 +684,51 @@ msgstr "Couleur de l'en-tête"
 msgid "Generated HTML"
 msgstr "HTML généré"
 
+msgid ""
+"If checked, assignment rules decide the owner and the selected Lead Owner is"
+" used when no rule matches. If unchecked, the selected Lead Owner is always "
+"used."
+msgstr ""
+"Si cochée, les règles d'affectation déterminent le propriétaire et le "
+"propriétaire du prospect sélectionné est utilisé lorsqu'aucune règle ne "
+"correspond. Si décochée, le propriétaire du prospect sélectionné est "
+"toujours utilisé."
+
 msgid "Lead Capture Form"
 msgstr "Formulaire de capture de prospects"
 
 msgid "Lead Capture Forms"
 msgstr "Formulaires de capture de prospects"
+
+msgid "Set up your lead stages"
+msgstr "Configurez vos étapes de prospect"
+
+msgid "Define the stages your leads move through."
+msgstr "Définissez les étapes par lesquelles passent vos prospects."
+
+msgid "Import Leads"
+msgstr "Importer des prospects"
+
+msgid "Add your first leads"
+msgstr "Ajoutez vos premiers prospects"
+
+msgid "Add leads one by one, or import them from a CSV or Excel file."
+msgstr ""
+"Ajoutez des prospects un par un, ou importez-les depuis un fichier CSV ou "
+"Excel."
+
+msgid "Add as Lead"
+msgstr "Ajouter en tant que prospect"
+
+msgid "The owner of a lead assigned by an assignment rule cannot be changed."
+msgstr ""
+"Le propriétaire d'un prospect affecté par une règle d'affectation ne peut "
+"pas être modifié."
+
+msgid "Users on leave are skipped automatically when a lead is assigned."
+msgstr ""
+"Les utilisateurs en congé sont ignorés automatiquement lors de l'affectation"
+" d'un prospect."
 
 msgid "Filter"
 msgstr "Filtrer"
@@ -435,17 +765,67 @@ msgstr "Utilisateurs"
 msgid "Roles"
 msgstr "Rôles"
 
+msgid "Mail Configuration Required"
+msgstr "Configuration de la messagerie requise"
+
+msgid "Cannot use Email notification"
+msgstr "Impossible d'utiliser la notification par e-mail"
+
+msgid ""
+"Configure outgoing mail to send an email when a lead is assigned by this "
+"rule."
+msgstr ""
+"Configurez la messagerie sortante pour envoyer un e-mail lorsqu'un prospect "
+"est affecté par cette règle."
+
+msgid "Configure"
+msgstr "Configurer"
+
 msgid "Select Mail Template"
 msgstr "Sélectionner un modèle d'e-mail"
 
 msgid "Select Notification Template"
 msgstr "Sélectionner un modèle de notification"
 
+msgid "Select Closed Stage"
+msgstr "Sélectionner l'étape de clôture"
+
+msgid "Please select whether this lead is Converted or Lost:"
+msgstr "Veuillez indiquer si ce prospect est Converti ou Perdu :"
+
+msgid "Current stage:"
+msgstr "Étape actuelle :"
+
+msgid "Please select Converted or Lost."
+msgstr "Veuillez sélectionner Converti ou Perdu."
+
+msgid "You don't have permission to convert this lead."
+msgstr "Vous n'avez pas la permission de convertir ce prospect."
+
+msgid "Won"
+msgstr "Gagné"
+
+msgid "Lost reason"
+msgstr "Motif de perte"
+
+msgid "Select a reason"
+msgstr "Sélectionner un motif"
+
+msgid "Please select a lost reason."
+msgstr "Veuillez sélectionner un motif de perte."
+
+msgid ""
+"No Lost stage is configured for this company. Add a lead stage with the type"
+" Lost first."
+msgstr ""
+"Aucune étape Perdu n'est configurée pour cette société. Ajoutez d'abord une "
+"étape de prospect de type Perdu."
+
+msgid "Close Lead"
+msgstr "Clôturer le prospect"
+
 msgid "Lead Conversion"
 msgstr "Conversion du prospect"
-
-msgid "Close"
-msgstr "Fermer"
 
 msgid "Account"
 msgstr "Compte"
@@ -456,32 +836,29 @@ msgstr "Créer nouveau"
 msgid "Select Existing"
 msgstr "Sélectionner existant"
 
-msgid "Contact"
-msgstr "Contact"
-
 msgid "Opportunity"
 msgstr "Opportunité"
-
-msgid "Owner"
-msgstr "Propriétaire"
-
-msgid "Select owner"
-msgstr "Sélectionner un propriétaire"
-
-msgid "Convert"
-msgstr "Convertir"
 
 msgid "Account Name"
 msgstr "Nom du compte"
 
-msgid "Select account"
-msgstr "Sélectionner un compte"
+msgid ""
+"You don't have permission to convert this lead because you can't create the "
+"following records:"
+msgstr ""
+"Vous n'avez pas la permission de convertir ce prospect car vous ne pouvez "
+"pas créer les enregistrements suivants :"
+
+msgid ""
+"Converting a lead creates or links an Account, a Contact and an Opportunity."
+" Please ask your administrator to grant you the missing permissions."
+msgstr ""
+"La conversion d'un prospect crée ou associe un compte, un contact et une "
+"opportunité. Veuillez demander à votre administrateur de vous accorder les "
+"permissions manquantes."
 
 msgid "Opportunity Name"
 msgstr "Nom de l'opportunité"
-
-msgid "Select opportunity"
-msgstr "Sélectionner une opportunité"
 
 msgid "Please select an account first"
 msgstr "Veuillez d'abord sélectionner un compte"
@@ -489,14 +866,11 @@ msgstr "Veuillez d'abord sélectionner un compte"
 msgid "Select an account to see available opportunities"
 msgstr "Sélectionnez un compte pour voir les opportunités disponibles"
 
-msgid "Success"
-msgstr "Succès"
-
 msgid "Your lead has been converted"
 msgstr "Votre prospect a été converti"
 
-msgid "Comapny"
-msgstr "Entreprise"
+msgid "Close"
+msgstr "Fermer"
 
 msgid "crown"
 msgstr "Couronne"
@@ -516,11 +890,11 @@ msgstr "Final"
 msgid "Add Stage"
 msgstr "Ajouter une étape"
 
-msgid "Save"
-msgstr "Enregistrer"
-
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Are you sure you want to change the final stage?"
+msgstr "Voulez-vous vraiment modifier l'étape finale ?"
 
 msgid "Initialize Database"
 msgstr "Initialiser la base de données"
@@ -536,17 +910,12 @@ msgstr "Étapes par défaut"
 msgid "Stages"
 msgstr "Étapes"
 
-msgid "Select Lead Stages for"
-msgstr "Sélectionner les étapes du prospect pour"
+#, python-format
+msgid "Select Lead Stages for %(company_name)s"
+msgstr "Sélectionner les étapes de prospect pour %(company_name)s"
 
 msgid "Custom Stages"
 msgstr "Étapes personnalisées"
-
-msgid "Order"
-msgstr "Ordre"
-
-msgid "Enter Order"
-msgstr "Saisir l'ordre"
 
 msgid "Enter Return URL"
 msgstr "Entrer l'URL de retour"
@@ -567,14 +936,6 @@ msgstr "Contactez-nous"
 #, python-format
 msgid "Enter %(vname)s"
 msgstr "Entrez %(vname)s"
-
-#, python-format
-msgid ""
-"Select\n"
-"                        %(vname)s"
-msgstr ""
-"Sélectionner\n"
-"                        %(vname)s"
 
 msgid "Submit"
 msgstr "Envoyer"
@@ -607,11 +968,8 @@ msgstr "Copier le code"
 msgid "Preview"
 msgstr "Aperçu"
 
-msgid "Build a web form to capture leads directly from your website."
-msgstr ""
-
-msgid "Form Builder"
-msgstr "Créateur de formulaire"
+msgid "No lead capture form has been created yet."
+msgstr "Aucun formulaire de capture de prospects n'a encore été créé."
 
 msgid "Enter Form Name"
 msgstr "Saisir le nom du formulaire"
@@ -628,16 +986,29 @@ msgstr "https://example.com/thank-you"
 msgid "Select Lead Owner"
 msgstr "Sélectionner le propriétaire du prospect"
 
+msgid "Apply assignment rule"
+msgstr "Appliquer la règle d'affectation"
+
+msgid "Note:"
+msgstr "Remarque :"
+
+msgid ""
+"If checked, the matching assignment rule picks the owner (by the rule's "
+"assignment method: least lead count or round robin), and the selected Lead "
+"Owner is used when no rule matches. If unchecked, rules are skipped and the "
+"selected Lead Owner is always used."
+msgstr ""
+"Si cochée, la règle d'affectation correspondante choisit le propriétaire "
+"(selon la méthode d'affectation de la règle : moins de prospects ou "
+"tourniquet), et le propriétaire du prospect sélectionné est utilisé "
+"lorsqu'aucune règle ne correspond. Si décochée, les règles sont ignorées et "
+"le propriétaire du prospect sélectionné est toujours utilisé."
+
 msgid "Color"
 msgstr "Couleur"
 
-#, fuzzy
-#| msgid "Leave blank for default (primary theme colour)."
 msgid "Default (primary color)"
-msgstr "Laisser vide pour la valeur par défaut (couleur principale du thème)."
-
-msgid "Generate"
-msgstr "Générer"
+msgstr "Par défaut (couleur principale)"
 
 msgid "Select"
 msgstr "Sélectionner"
@@ -648,14 +1019,57 @@ msgstr "Entrer"
 msgid "Submitting..."
 msgstr "Envoi en cours..."
 
+msgid "Save"
+msgstr "Enregistrer"
+
 msgid "Loading..."
 msgstr "Chargement..."
 
 msgid "Page Not Found"
 msgstr "Page non trouvée"
 
+msgid "Working with the Leads List"
+msgstr "Utiliser la liste des prospects"
+
+msgid ""
+"Search, filter, switch layouts, select rows and take actions on your leads."
+msgstr ""
+"Recherchez, filtrez, changez de disposition, sélectionnez des lignes et "
+"agissez sur vos prospects."
+
+msgid "leads"
+msgstr "prospects"
+
+msgid "A lead is a person or company that might become a customer."
+msgstr ""
+"Un prospect est une personne ou une société qui pourrait devenir cliente."
+
+msgid "Inside a Lead"
+msgstr "Dans un prospect"
+
+msgid ""
+"The summary, stages and tabs of a lead: activity, related records, notes and"
+" history."
+msgstr ""
+"Le résumé, les étapes et les onglets d'un prospect : activité, "
+"enregistrements associés, notes et historique."
+
+msgid "One lead in full: who they are and everything done with them."
+msgstr ""
+"Un prospect en détail : qui il est et tout ce qui a été fait avec lui."
+
+msgid "Campaigns"
+msgstr "Campagnes"
+
+msgid "Campaigns this lead is part of."
+msgstr "Campagnes auxquelles ce prospect participe."
+
+msgid "already has a contact:"
+msgstr "a déjà un contact :"
+
 msgid "Automatically assign new leads to the right owners."
 msgstr ""
+"Affectez automatiquement les nouveaux prospects aux bons propriétaires."
 
 msgid "The requested data does not exist."
 msgstr "Les données demandées n'existent pas."
@@ -666,11 +1080,39 @@ msgstr "Ajouter une condition"
 msgid "Edit Rule"
 msgstr "Modifier la règle"
 
+msgid "A converted lead cannot be marked as lost."
+msgstr "Un prospect converti ne peut pas être marqué comme perdu."
+
+msgid "No Lost stage is configured for this company."
+msgstr "Aucune étape Perdu n'est configurée pour cette société."
+
+msgid "Accounts"
+msgstr "Comptes"
+
+msgid "Contacts"
+msgstr "Contacts"
+
+msgid "Opportunities"
+msgstr "Opportunités"
+
+msgid "Link Records"
+msgstr "Associer des enregistrements"
+
 msgid "Converted Lead"
 msgstr "Prospect converti"
 
 msgid "Duplicate"
 msgstr "Dupliquer"
+
+msgid "Not found coverted leads"
+msgstr "Aucun prospect converti trouvé"
+
+msgid "Converted leads are read-only and are listed separately."
+msgstr ""
+"Les prospects convertis sont en lecture seule et sont listés séparément."
+
+msgid "View Converted Leads"
+msgstr "Voir les prospects convertis"
 
 msgid "Selected Y-axis field must be numeric."
 msgstr "Le champ de l'axe Y sélectionné doit être numérique."
@@ -678,8 +1120,21 @@ msgstr "Le champ de l'axe Y sélectionné doit être numérique."
 msgid "No data after excluding final stages."
 msgstr "Aucune donnée après exclusion des étapes finales."
 
-msgid "You don't have permission to convert this lead"
+msgid "Closed"
+msgstr "Clôturé"
+
+msgid "Why this lead is being marked as lost."
+msgstr "Pourquoi ce prospect est marqué comme perdu."
+
+msgid "A converted lead is read-only and cannot be changed."
 msgstr ""
+"Un prospect converti est en lecture seule et ne peut pas être modifié."
+
+msgid "Single-Step Form"
+msgstr "Formulaire en une étape"
+
+msgid "Multi-Step Form"
+msgstr "Formulaire en plusieurs étapes"
 
 msgid "Basic Information"
 msgstr "Informations de base"
@@ -693,123 +1148,118 @@ msgstr "Emplacement"
 msgid "Change Owner"
 msgstr "Changer le propriétaire"
 
+msgid "Lost Reason Is Required"
+msgstr "Le motif de perte est obligatoire"
+
+msgid "This lead is already converted."
+msgstr "Ce prospect est déjà converti."
+
 msgid "Lead not found or no longer exists."
 msgstr "Le prospect est introuvable ou n'existe plus."
 
-#, fuzzy
-#| msgid "Converted Lead"
 msgid "convert this lead"
-msgstr "Prospect converti"
+msgstr "convertir ce prospect"
 
-#, fuzzy
-#| msgid "Select account"
 msgid "create an account"
-msgstr "Sélectionner un compte"
+msgstr "créer un compte"
 
-#, fuzzy
-#| msgid "Select account"
 msgid "link the selected account"
-msgstr "Sélectionner un compte"
+msgstr "associer le compte sélectionné"
 
-#, fuzzy
-#| msgid "Select Contact"
 msgid "create a contact"
-msgstr "Sélectionner contact"
+msgstr "créer un contact"
 
-#, fuzzy
-#| msgid "Select Contact"
 msgid "link the selected contact"
-msgstr "Sélectionner contact"
+msgstr "associer le contact sélectionné"
 
-#, fuzzy
-#| msgid "Select opportunity"
 msgid "create an opportunity"
-msgstr "Sélectionner une opportunité"
+msgstr "créer une opportunité"
 
-#, fuzzy
-#| msgid "Select opportunity"
 msgid "link the selected opportunity"
-msgstr "Sélectionner une opportunité"
+msgstr "associer l'opportunité sélectionnée"
+
+#, python-format
+msgid "create %(model)s"
+msgstr "créer %(model)s"
 
 #, python-format
 msgid "You don't have permission to %(actions)s."
+msgstr "Vous n'avez pas la permission de %(actions)s."
+
+msgid "Link Leads"
+msgstr "Lier des prospects"
+
+#, python-format
+msgid "You cannot change the link for: %(names)s"
+msgstr "Vous ne pouvez pas modifier l'association pour : %(names)s"
+
+msgid "Leads linked."
+msgstr "Prospects associés."
+
+msgid ""
+"The lead's activities, notes and emails will also show on this contact."
 msgstr ""
+"Les activités, notes et e-mails du prospect s'afficheront également sur ce "
+"contact."
+
+msgid ""
+"The lead's activities, notes and emails will also show on this opportunity."
+msgstr ""
+"Les activités, notes et e-mails du prospect s'afficheront également sur "
+"cette opportunité."
+
+msgid "You do not have access to this record."
+msgstr "Vous n'avez pas accès à cet enregistrement."
+
+msgid "Convert the lead first, or pick existing records when converting."
+msgstr ""
+"Convertissez d'abord le prospect, ou choisissez des enregistrements "
+"existants lors de la conversion."
+
+msgid "Lead linked."
+msgstr "Prospect associé."
 
 msgid "Define the stages a lead moves through in your pipeline."
 msgstr ""
+"Définissez les étapes par lesquelles passe un prospect dans votre pipeline."
+
+msgid "Is Final Stage"
+msgstr "Est la phase finale"
 
 msgid "Final Stage  changed successfully."
 msgstr "L'étape finale a été modifiée avec succès."
 
-msgid "Automatically create leads from incoming emails."
+msgid "Define the reasons offered when a lead is marked as lost."
 msgstr ""
+"Définissez les motifs proposés lorsqu'un prospect est marqué comme perdu."
 
-#~ msgid "#ffffff"
-#~ msgstr "#ffffff"
+msgid "Automatically create leads or contacts from incoming emails."
+msgstr ""
+"Créez automatiquement des prospects ou des contacts à partir des e-mails "
+"entrants."
 
-#~ msgid "Module"
-#~ msgstr "Module"
+msgid "Build a web form to capture leads directly from your website."
+msgstr ""
+"Créez un formulaire web pour capturer des prospects directement depuis votre"
+" site."
 
-#~ msgid "Scoring Rule"
-#~ msgstr "Règle de notation"
+msgid "Edit Form"
+msgstr "Modifier le formulaire"
 
-#~ msgid "Scoring Rules"
-#~ msgstr "Règles de notation"
+msgid "Generate"
+msgstr "Générer"
 
-#~ msgid "Criterion Name"
-#~ msgstr "Nom du critère"
+msgid "Lead Owner is required."
+msgstr "Le propriétaire du prospect est obligatoire."
 
-#~ msgid "Points to Award"
-#~ msgstr "Points à attribuer"
+msgid "Select at least one field."
+msgstr "Sélectionnez au moins un champ."
 
-#~ msgid "Add"
-#~ msgstr "Ajouter"
+msgid "Return URL is required when enabled."
+msgstr "L'URL de retour est obligatoire lorsqu'elle est activée."
 
-#~ msgid "Sub"
-#~ msgstr "Soustraire"
+msgid "Success message is required."
+msgstr "Le message de succès est obligatoire."
 
-#~ msgid "Operation Type"
-#~ msgstr "Type d'opération"
-
-#~ msgid "Scoring Criterion"
-#~ msgstr "Critère de notation"
-
-#~ msgid "Scoring Criteria"
-#~ msgstr "Critères de notation"
-
-#~ msgid "Field Name"
-#~ msgstr "Nom du champ"
-
-#~ msgid "Opened"
-#~ msgstr "Ouvert"
-
-#~ msgid "Clicked"
-#~ msgstr "Cliqué"
-
-#~ msgid "Bounced"
-#~ msgstr "Rebonds"
-
-#~ msgid "Add Column to List"
-#~ msgstr "Ajouter une colonne à la liste"
-
-#~ msgid "Is Active"
-#~ msgstr "Est actif"
-
-#~ msgid "Create New Rule Criteria"
-#~ msgstr "Créer un nouveau critère de règle"
-
-#~ msgid " Changes"
-#~ msgstr " Modifications"
-
-#~ msgid "Criteria"
-#~ msgstr "Critères"
-
-#~ msgid "Points"
-#~ msgstr "Points"
-
-#~ msgid "Nothing to show yet. Please add your Criteria"
-#~ msgstr "Rien à afficher pour le moment. Veuillez ajouter vos critères"
-
-#, python-format
-#~ msgid "Select %(vname)s"
-#~ msgstr "Sélectionnez %(vname)s"
+msgid "Success description is required."
+msgstr "La description de succès est obligatoire."

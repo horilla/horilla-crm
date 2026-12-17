@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,36 +21,131 @@ msgstr ""
 msgid "Opportunities"
 msgstr "Opportunités"
 
-#, fuzzy
-#| msgid "Opportunity Score"
+msgid "Unknown"
+msgstr "Inconnu"
+
 msgid "Opportunities by Lead Source"
-msgstr "Score d’opportunité"
+msgstr "Opportunités par source de prospect"
 
-#, fuzzy
-#| msgid "Opportunity Stage"
+msgid "Lead Source"
+msgstr "Source du prospect"
+
 msgid "Opportunities by Stage"
-msgstr "Étape d’opportunité"
+msgstr "Opportunités par étape"
 
-#, fuzzy
-#| msgid "Opportunity Name"
+msgid "Stage"
+msgstr "Étape"
+
+msgid "Won"
+msgstr "Gagné"
+
+msgid "In Progress/Lost"
+msgstr "En cours/Perdu"
+
 msgid "Opportunity Win Rate"
-msgstr "Nom de l’opportunité"
+msgstr "Taux de réussite des opportunités"
 
-#, fuzzy
-#| msgid "Opportunity Stage"
+msgid "Status"
+msgstr "Statut"
+
+msgid "<10K"
+msgstr "<10 K"
+
+msgid "10K-50K"
+msgstr "10 K-50 K"
+
+msgid "50K-100K"
+msgstr "50 K-100 K"
+
+msgid "100K+"
+msgstr "100 K+"
+
 msgid "Opportunities by Value Range"
-msgstr "Étape d’opportunité"
+msgstr "Opportunités par tranche de valeur"
 
-msgid "Closed Won Opportunities"
-msgstr "Opportunités gagnées et clôturées"
+msgid "Value Range"
+msgstr "Plage de valeurs"
+
+msgid "Deals by Stage"
+msgstr "Affaires par étape"
+
+msgid "Won Revenue by Month"
+msgstr "Revenu gagné par mois"
+
+msgid "Won Revenue"
+msgstr "Revenu gagné"
+
+msgid "My Win / Loss"
+msgstr "Mes gains / pertes"
 
 #, python-format
-msgid "%(fields)s is required for each team member (row %(row_id)s)."
-msgstr ""
-"%(fields)s est requis pour chaque membre de l'équipe (ligne %(row_id)s)."
+msgid "Closed deals: %(rate)d%% won"
+msgstr "Affaires clôturées : %(rate)d%% gagnées"
 
-msgid "At least one valid condition row must be provided."
-msgstr "Au moins une ligne de condition valide doit être fournie."
+msgid "Lost"
+msgstr "Perdu"
+
+msgid "Closed deals"
+msgstr "Affaires clôturées"
+
+msgid "Open Deals"
+msgstr "Affaires ouvertes"
+
+msgid "Won Deals"
+msgstr "Affaires gagnées"
+
+msgid "Deals Closing in the Next 30 Days"
+msgstr "Affaires se clôturant dans les 30 prochains jours"
+
+msgid "Open deals expected to close soon, earliest first"
+msgstr ""
+"Affaires ouvertes dont la clôture est prévue prochainement, les plus proches"
+" en premier"
+
+msgid "No deals closing in the next 30 days."
+msgstr "Aucune affaire ne se clôture dans les 30 prochains jours."
+
+msgid "Opportunity"
+msgstr "Opportunité"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Amount"
+msgstr "Montant"
+
+msgid "Close Date"
+msgstr "Date de clôture"
+
+msgid "Owner"
+msgstr "Propriétaire"
+
+msgid "Value of deals at each stage, including closed won and lost"
+msgstr ""
+"Valeur des affaires à chaque étape, y compris clôturées gagnées et perdues"
+
+msgid "Closed-won revenue over the last 6 months"
+msgstr "Revenu des affaires clôturées gagnées sur les 6 derniers mois"
+
+msgid "Closed deals: won against lost"
+msgstr "Affaires clôturées : gagnées contre perdues"
+
+msgid "Auto-Calculated from Stage"
+msgstr "Calculé automatiquement à partir de l'étape"
+
+msgid "e.g. Acme Corp - Annual License Renewal"
+msgstr "p. ex. Acme Corp - Renouvellement annuel de licence"
+
+#, python-format
+msgid "%(fields)s is required for member row %(row_id)s."
+msgstr "%(fields)s est requis pour la ligne de membre %(row_id)s."
+
+msgid "Add at least one member."
+msgstr "Ajoutez au moins un membre."
+
+#, python-format
+msgid "%(fields)s is required for member row %(row)s."
+msgstr "%(fields)s est requis pour la ligne de membre %(row)s."
 
 msgid "Select Team"
 msgstr "Sélectionner une équipe"
@@ -63,9 +158,6 @@ msgstr ""
 msgid "Opportunity Team"
 msgstr "Équipe d’opportunité"
 
-msgid "Opportunity"
-msgstr "Opportunité"
-
 msgid "Opportunity Team Settings"
 msgstr "Paramètres de l’équipe d’opportunité"
 
@@ -75,14 +167,38 @@ msgstr "Paramètres de la répartition d’opportunité"
 msgid "Big Deal Alerts"
 msgstr "Alertes grosses affaires"
 
-msgid "Open"
-msgstr "Ouvert"
+msgid "Prospecting"
+msgstr "Prospection"
+
+msgid "Qualification"
+msgstr "Qualification"
+
+msgid "Needs Analysis"
+msgstr "Analyse des besoins"
+
+msgid "Value Proposition"
+msgstr "Proposition de valeur"
+
+msgid "Id. Decision Makers"
+msgstr "Identification des décideurs"
+
+msgid "Perception Analysis"
+msgstr "Analyse de la perception"
+
+msgid "Proposal/Price Quote"
+msgstr "Proposition / devis"
+
+msgid "Negotiation/Review"
+msgstr "Négociation / révision"
 
 msgid "Closed Won"
 msgstr "Clôturé gagné"
 
 msgid "Closed Lost"
 msgstr "Clôturé perdu"
+
+msgid "Open"
+msgstr "Ouvert"
 
 msgid "Stage Name"
 msgstr "Nom de l’étape"
@@ -95,9 +211,6 @@ msgstr "Probabilité"
 
 msgid "Default probability percentage for this stage"
 msgstr "Pourcentage de probabilité par défaut pour cette étape"
-
-msgid "Is Final Stage"
-msgstr "Est l’étape finale"
 
 msgid "Stage Type"
 msgstr "Type d’étape"
@@ -113,6 +226,18 @@ msgstr "Étape d’opportunité"
 
 msgid "Opportunity Stages"
 msgstr "Étapes d’opportunité"
+
+msgid "Existing Customer - Upgrade"
+msgstr "Client existant - Montée en gamme"
+
+msgid "Existing Customer - Replacement"
+msgstr "Client existant - Remplacement"
+
+msgid "Existing Customer - Downgrade"
+msgstr "Client existant - Rétrogradation"
+
+msgid "New Customer"
+msgstr "Nouveau client"
 
 msgid "Website"
 msgstr "Site web"
@@ -141,11 +266,32 @@ msgstr "Partenaire"
 msgid "Other"
 msgstr "Autre"
 
+msgid "Omitted"
+msgstr "Omis"
+
+msgid "Pipeline"
+msgstr "Pipeline"
+
+msgid "Best Case"
+msgstr "Meilleur scénario"
+
+msgid "Commit"
+msgstr "Engagé"
+
+msgid "Closed"
+msgstr "Clôturé"
+
+msgid "Yet to Fulfill"
+msgstr "Reste à livrer"
+
+msgid "Partially Delivered"
+msgstr "Partiellement livré"
+
+msgid "Completely Delivered"
+msgstr "Entièrement livré"
+
 msgid "Opportunity Name"
 msgstr "Nom de l’opportunité"
-
-msgid "Amount"
-msgstr "Montant"
 
 msgid "Expected Revenue"
 msgstr "Revenu attendu"
@@ -155,12 +301,6 @@ msgstr "Quantité"
 
 msgid "Total Opportunity Quantity"
 msgstr "Quantité totale des opportunités"
-
-msgid "Close Date"
-msgstr "Date de clôture"
-
-msgid "Stage"
-msgstr "Étape"
 
 msgid "Probability percentage (0-100)"
 msgstr "Pourcentage de probabilité (0-100)"
@@ -177,17 +317,11 @@ msgstr "Score d’opportunité"
 msgid "Primary Campaign Source"
 msgstr "Source principale de la campagne"
 
-msgid "Owner"
-msgstr "Propriétaire"
-
 msgid "Opportunity Owner"
 msgstr "Propriétaire de l'opportunité"
 
 msgid "Type"
 msgstr "Type"
-
-msgid "Lead Source"
-msgstr "Source du prospect"
 
 msgid "Forecast Category"
 msgstr "Catégorie de prévision"
@@ -204,11 +338,11 @@ msgstr "Numéro de commande"
 msgid "Tracking Number"
 msgstr "Numéro de suivi"
 
-msgid "Account"
-msgstr "Compte"
+msgid "Primary Contact"
+msgstr "Contact principal"
 
-msgid "Role"
-msgstr "Rôle"
+msgid "Customer Role"
+msgstr "Rôle du client"
 
 msgid "Opportunity Contact Role"
 msgstr "Rôle du contact dans l’opportunité"
@@ -237,11 +371,11 @@ msgstr "Rôle du membre"
 msgid "Team Members"
 msgstr "Membres de l’équipe"
 
-msgid "Opportunity team member"
-msgstr "Membre de l’équipe d’opportunité"
+msgid "Opportunity Team Member"
+msgstr "Membre de l'équipe d'opportunité"
 
-msgid "Opportunity team members"
-msgstr "Membres de l’équipe d’opportunité"
+msgid "Opportunity Team Members"
+msgstr "Membres de l'équipe d'opportunité"
 
 msgid "Team Member"
 msgstr "Membre de l’équipe"
@@ -263,35 +397,57 @@ msgid ""
 "opportunities. When enabled, you can define roles for team members, set "
 "record-level access, and view teams in list views and reports."
 msgstr ""
-"Activez les équipes d’opportunité pour permettre à plusieurs utilisateurs de "
-"collaborer sur les opportunités. Une fois activé, vous pouvez définir les "
+"Activez les équipes d’opportunité pour permettre à plusieurs utilisateurs de"
+" collaborer sur les opportunités. Une fois activé, vous pouvez définir les "
 "rôles des membres, configurer l’accès aux enregistrements, et afficher les "
 "équipes dans les listes et rapports."
+
+msgid "All Users"
+msgstr "Tous les utilisateurs"
+
+msgid "Specific Roles"
+msgstr "Rôles spécifiques"
+
+msgid "Specific Users"
+msgstr "Utilisateurs spécifiques"
+
+msgid "Team Selling Access Type"
+msgstr "Type d'accès à la vente en équipe"
+
+msgid "Who can use opportunity teams."
+msgstr "Qui peut utiliser les équipes d'opportunité."
+
+msgid "Team Selling Allowed Roles"
+msgstr "Rôles autorisés pour la vente en équipe"
+
+msgid "Team Selling Allowed Users"
+msgstr "Utilisateurs autorisés pour la vente en équipe"
 
 msgid "Enable Opportunity Splits"
 msgstr "Activer les répartitions d’opportunités"
 
 msgid ""
-"Allow multiple users to share credit for an opportunity. Splits can be based "
-"on revenue, overlay, or custom metrics."
+"Allow multiple users to share credit for an opportunity. Splits can be based"
+" on revenue, overlay, or custom metrics."
 msgstr ""
-"Permet à plusieurs utilisateurs de partager le crédit d’une opportunité. Les "
-"répartitions peuvent être basées sur les revenus, l’overlay ou des métriques "
-"personnalisées."
+"Permet à plusieurs utilisateurs de partager le crédit d’une opportunité. Les"
+" répartitions peuvent être basées sur les revenus, l’overlay ou des "
+"métriques personnalisées."
 
-msgid "Let users add members to opportunity teams while editing splits"
+msgid "Let Users Add Members to Opportunity Teams While Editing Splits"
 msgstr ""
-"Permet aux utilisateurs d’ajouter des membres aux équipes d’opportunité lors "
-"de l’édition des répartitions"
+"Permettre aux utilisateurs d'ajouter des membres aux équipes d'opportunité "
+"lors de la modification des répartitions"
 
 msgid ""
-"When enabled, users can assign splits to any active user in the company, not "
-"just opportunity team members. This allows adding new members while editing "
-"splits."
+"When enabled, users can assign splits to any active user in the company, not"
+" just opportunity team members. This allows adding new members while editing"
+" splits."
 msgstr ""
 "Une fois activé, les utilisateurs peuvent attribuer des répartitions à tout "
 "utilisateur actif de l’entreprise, pas seulement aux membres de l’équipe. "
-"Cela permet d’ajouter de nouveaux membres lors de l’édition des répartitions."
+"Cela permet d’ajouter de nouveaux membres lors de l’édition des "
+"répartitions."
 
 msgid "Opportunity Setting"
 msgstr "Paramètre d’opportunité"
@@ -367,18 +523,26 @@ msgstr "Répartitions d’opportunité"
 msgid "Opportunity Splits"
 msgstr "Répartitions d’opportunité"
 
-#, fuzzy
-#| msgid "Open"
-msgid "Days Open"
-msgstr "Ouvert"
+msgid "Opportunity (Historical)"
+msgstr "Opportunité (historique)"
 
-#, fuzzy
-#| msgid "Closed Won"
+msgid "Opportunities (Historical)"
+msgstr "Opportunités (historique)"
+
+msgid "Set up your opportunity stages"
+msgstr "Configurez vos étapes d'opportunité"
+
+msgid "Define the stages your deals move through."
+msgstr "Définissez les étapes que traversent vos affaires."
+
+msgid "Days Open"
+msgstr "Jours ouverts"
+
 msgid "Close Month"
-msgstr "Clôturé gagné"
+msgstr "Mois de clôture"
 
 msgid "Days to Close"
-msgstr ""
+msgstr "Jours avant clôture"
 
 msgid "Edit"
 msgstr "Modifier"
@@ -421,11 +585,11 @@ msgstr ""
 "Rien à afficher pour l'instant. Veuillez ajouter vos alertes grandes "
 "affaires."
 
+msgid "Add New"
+msgstr "Ajouter"
+
 msgid "Select Closed Stage"
 msgstr "Sélectionner l'étape clôturée"
-
-msgid "Close"
-msgstr "Fermer"
 
 msgid "Please select whether this opportunity is Closed Won or Closed Lost:"
 msgstr ""
@@ -435,11 +599,8 @@ msgstr ""
 msgid "Current stage:"
 msgstr "Étape actuelle :"
 
-msgid "Won"
-msgstr "Gagné"
-
-msgid "Lost"
-msgstr "Perdu"
+msgid "Please select Closed Won or Closed Lost."
+msgstr "Veuillez sélectionner Clôturée gagnée ou Clôturée perdue."
 
 msgid ""
 "No closed stages are configured for this company. Please configure Closed "
@@ -448,8 +609,8 @@ msgstr ""
 "Aucune étape clôturée n'est configurée pour cette entreprise. Veuillez "
 "d'abord configurer les étapes Clôturée Gagnée et Clôturée Perdue."
 
-msgid "Update Stage"
-msgstr "Mettre à jour l'étape"
+msgid "Close Opportunity"
+msgstr "Clôturer l'opportunité"
 
 msgid "Are you sure you want to delete this split?"
 msgstr "Êtes-vous sûr de vouloir supprimer cette répartition ?"
@@ -463,8 +624,57 @@ msgstr "Supprimer la répartition"
 msgid "Edit All Opportunity Splits"
 msgstr "Modifier toutes les répartitions d’opportunité"
 
-msgid "Enable Opportunity split"
-msgstr "Activer la répartition d’opportunité"
+msgid ""
+"Opportunity Splits let multiple team members share revenue and credit for an"
+" opportunity, tracked as Revenue, Overlay or Expected Revenue."
+msgstr ""
+"Les répartitions d'opportunité permettent à plusieurs membres de l'équipe de"
+" se partager le revenu et le crédit d'une opportunité, suivis en Revenu, "
+"Overlay ou Revenu attendu."
+
+msgid ""
+"Set a percentage for each member, and choose whether all users or only "
+"opportunity team members can be added."
+msgstr ""
+"Définissez un pourcentage pour chaque membre et choisissez si tous les "
+"utilisateurs ou seulement les membres de l'équipe d'opportunité peuvent être"
+" ajoutés."
+
+msgid "Enable Opportunity Split"
+msgstr "Activer la répartition d'opportunité"
+
+msgid "Are you sure you want to disable Opportunity Split?"
+msgstr "Voulez-vous vraiment désactiver la répartition d'opportunité ?"
+
+msgid "Are you sure you want to enable Opportunity Split?"
+msgstr "Voulez-vous vraiment activer la répartition d'opportunité ?"
+
+msgid "Opportunity Splits enabled — users can now split opportunities"
+msgstr ""
+"Répartitions d'opportunité activées — les utilisateurs peuvent désormais "
+"répartir les opportunités"
+
+msgid "Opportunity Splits disabled — users cannot split opportunities"
+msgstr ""
+"Répartitions d'opportunité désactivées — les utilisateurs ne peuvent pas "
+"répartir les opportunités"
+
+msgid ""
+"Are you sure you want to restrict split members to only opportunity team "
+"members?"
+msgstr ""
+"Voulez-vous vraiment limiter les membres des répartitions aux seuls membres "
+"de l'équipe d'opportunité ?"
+
+msgid "Are you sure you want to allow all users to be added in splits?"
+msgstr ""
+"Voulez-vous vraiment autoriser l'ajout de tous les utilisateurs dans les "
+"répartitions ?"
+
+msgid "Let users add members to opportunity teams while editing splits"
+msgstr ""
+"Permet aux utilisateurs d’ajouter des membres aux équipes d’opportunité lors"
+" de l’édition des répartitions"
 
 msgid ""
 "When enabled, users can assign splits to any active user in the company,not "
@@ -473,42 +683,8 @@ msgid ""
 msgstr ""
 "Lorsqu’activé, les utilisateurs peuvent attribuer des répartitions à "
 "n’importe quel utilisateur actif dans l’entreprise, pas seulement aux "
-"membres de l’équipe d’opportunité. Cela permet d’ajouter de nouveaux membres "
-"lors de l’édition des répartitions."
-
-msgid "split"
-msgstr "diviser"
-
-msgid "Quick Tips for Opportunity Splits"
-msgstr "Conseils rapides pour les répartitions d’opportunité"
-
-msgid ""
-"Enable opportunity splits to distribute revenue and credit among multiple "
-"team members"
-msgstr ""
-"Activez les répartitions d’opportunité pour distribuer les revenus et le "
-"crédit entre plusieurs membres de l’équipe"
-
-msgid ""
-"Configure split fields to track different revenue types (Revenue, Overlay, "
-"Expected Revenue)"
-msgstr ""
-"Configurez les champs de répartition pour suivre différents types de revenus "
-"(Revenu, Superposition, Revenu attendu)"
-
-msgid ""
-"Set percentage allocations for each team member to ensure proper credit "
-"distribution"
-msgstr ""
-"Définissez les pourcentages pour chaque membre de l’équipe afin d’assurer "
-"une répartition correcte du crédit"
-
-msgid ""
-"Choose whether to allow all users or restrict splits to opportunity team "
-"members only"
-msgstr ""
-"Choisissez d’autoriser tous les utilisateurs ou de restreindre les "
-"répartitions uniquement aux membres de l’équipe d’opportunité"
+"membres de l’équipe d’opportunité. Cela permet d’ajouter de nouveaux membres"
+" lors de l’édition des répartitions."
 
 msgid "Please Activate opporunity team settings"
 msgstr "Veuillez activer les paramètres de l’équipe d’opportunité"
@@ -524,6 +700,9 @@ msgstr "Pourcentage"
 
 msgid "Actions"
 msgstr "Actions"
+
+msgid "Remove"
+msgstr "Supprimer"
 
 msgid "Add Row"
 msgstr "Ajouter une ligne"
@@ -548,9 +727,6 @@ msgid "Total percentage must equal 100%% for this split type."
 msgstr ""
 "Le pourcentage total doit être égal à 100%% pour ce type de répartition."
 
-msgid "Save"
-msgstr "Enregistrer"
-
 msgid "Saving..."
 msgstr "Enregistrement..."
 
@@ -569,11 +745,17 @@ msgstr "Glisser"
 msgid "Final"
 msgstr "Final"
 
+msgid "Close"
+msgstr "Fermer"
+
 msgid "Add Stage"
 msgstr "Ajouter une étape"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Are you sure you want to change the final stage?"
+msgstr "Voulez-vous vraiment modifier l'étape finale ?"
 
 msgid "Initialize Database"
 msgstr "Initialiser la base de données"
@@ -588,56 +770,42 @@ msgstr "Étapes par défaut"
 msgid "Stages"
 msgstr "Étapes"
 
-msgid "Select Opportunity Stages for"
-msgstr "Sélectionner les étapes d’opportunité pour"
+#, python-format
+msgid "Select Opportunity Stages for %(company_name)s"
+msgstr "Sélectionner les étapes d'opportunité pour %(company_name)s"
 
 msgid "Custom Stages"
 msgstr "Étapes personnalisées"
-
-msgid "Enter Order"
-msgstr "Saisir l'ordre"
 
 msgid "Team Selling Setup"
 msgstr "Configuration de la vente en équipe"
 
 msgid ""
-"Configure opportunity team settings to enable collaboration among sales team "
-"members"
+"Configure opportunity team settings to enable collaboration among sales team"
+" members"
 msgstr ""
 "Configurez les paramètres de l’équipe d’opportunité pour permettre la "
 "collaboration entre les membres de l’équipe de vente"
 
-msgid "Team Selling is Enabled"
-msgstr "La vente en équipe est activée"
-
-msgid "Opportunity teams are available across your system"
-msgstr "Les équipes d’opportunité sont disponibles dans tout votre système"
-
-msgid "Team Selling is Disabled"
-msgstr "La vente en équipe est désactivée"
-
-msgid "Enable to start using opportunity teams"
-msgstr "Activez pour commencer à utiliser les équipes d’opportunité"
-
-msgid "About Team Selling"
-msgstr "À propos de la vente en équipe"
+msgid "Team Selling"
+msgstr "Vente en équipe"
 
 msgid ""
-"Opportunity Teams help multiple users to better collaborate on opportunities "
-"by defining a role for each team member, setting record-level access "
+"Opportunity Teams help multiple users to better collaborate on opportunities"
+" by defining a role for each team member, setting record-level access "
 "individually, and viewing teams in list views and reports."
 msgstr ""
 "Les équipes d’opportunité aident plusieurs utilisateurs à mieux collaborer "
 "sur les opportunités en définissant un rôle pour chaque membre de l’équipe, "
-"en configurant l’accès au niveau des enregistrements individuellement, et en "
-"affichant les équipes dans les listes et rapports."
+"en configurant l’accès au niveau des enregistrements individuellement, et en"
+" affichant les équipes dans les listes et rapports."
 
 msgid ""
-"When disabled, all existing opportunity teams and their members have been "
+"When disabled, all existing opportunity teams and their members will be "
 "deleted."
 msgstr ""
-"Lorsqu’elle est désactivée, toutes les équipes d’opportunité existantes et "
-"leurs membres ont été supprimés."
+"Une fois désactivée, toutes les équipes d'opportunité existantes et leurs "
+"membres seront supprimés."
 
 msgid ""
 "When enabled, opportunity teams are available throughout the application. "
@@ -648,14 +816,176 @@ msgstr ""
 "toute l’application. Les utilisateurs peuvent préparer des équipes par "
 "défaut pour une configuration rapide des nouvelles opportunités."
 
-msgid "Get notified automatically when a high-value opportunity is created."
-msgstr ""
+msgid "Are you sure you want to disable Team Selling?"
+msgstr "Voulez-vous vraiment désactiver la vente en équipe ?"
 
-msgid "Update Big Deal Alert"
+msgid "Are you sure you want to enable Team Selling?"
+msgstr "Voulez-vous vraiment activer la vente en équipe ?"
+
+msgid ""
+"Team Selling enabled — opportunity teams are available across your system"
+msgstr ""
+"Vente en équipe activée — les équipes d'opportunité sont disponibles dans "
+"tout votre système"
+
+msgid "Team Selling disabled — users cannot use opportunity teams"
+msgstr ""
+"Vente en équipe désactivée — les utilisateurs ne peuvent pas utiliser les "
+"équipes d'opportunité"
+
+msgid "Access Control"
+msgstr "Contrôle d'accès"
+
+msgid "Choose who can use team selling."
+msgstr "Choisissez qui peut utiliser la vente en équipe."
+
+msgid "Set access to All Users?"
+msgstr "Donner l'accès à tous les utilisateurs ?"
+
+msgid "Every user in the company will be able to use team selling."
+msgstr ""
+"Tous les utilisateurs de l'entreprise pourront utiliser la vente en équipe."
+
+msgid "Every user in the company can use team selling."
+msgstr ""
+"Tous les utilisateurs de l'entreprise peuvent utiliser la vente en équipe."
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Click To Activate"
+msgstr "Cliquer pour activer"
+
+msgid "Select Specific Roles?"
+msgstr "Sélectionner des rôles précis ?"
+
+msgid "Only users with selected roles will be able to use team selling."
+msgstr ""
+"Seuls les utilisateurs ayant les rôles sélectionnés pourront utiliser la "
+"vente en équipe."
+
+msgid "Only users with selected roles can use team selling."
+msgstr ""
+"Seuls les utilisateurs ayant les rôles sélectionnés peuvent utiliser la "
+"vente en équipe."
+
+msgid "· Click To Add Or Remove Roles"
+msgstr "· Cliquer pour ajouter ou retirer des rôles"
+
+msgid "Role(s)"
+msgstr "Rôle(s)"
+
+msgid "Click To Select"
+msgstr "Cliquer pour sélectionner"
+
+msgid "Select Specific Users?"
+msgstr "Sélectionner des utilisateurs précis ?"
+
+msgid "Only selected users will be able to use team selling."
+msgstr ""
+"Seuls les utilisateurs sélectionnés pourront utiliser la vente en équipe."
+
+msgid "Only selected individual users can use team selling."
+msgstr ""
+"Seuls les utilisateurs individuels sélectionnés peuvent utiliser la vente en"
+" équipe."
+
+msgid "· Click To Add Or Remove Users"
+msgstr "· Cliquer pour ajouter ou retirer des utilisateurs"
+
+msgid "User(s)"
+msgstr "Utilisateur(s)"
+
+msgid "Working with the Opportunities List"
+msgstr "Travailler avec la liste des opportunités"
+
+msgid ""
+"Find your deals, switch layouts, select rows and add a new opportunity."
+msgstr ""
+"Retrouvez vos affaires, changez de disposition, sélectionnez des lignes et "
+"ajoutez une nouvelle opportunité."
+
+msgid "opportunities"
+msgstr "opportunités"
+
+msgid "An opportunity is a deal you are working to win."
+msgstr "Une opportunité est une affaire que vous cherchez à remporter."
+
+msgid "Add a new opportunity here. A short form opens."
+msgstr "Ajoutez une nouvelle opportunité ici. Un court formulaire s'ouvre."
+
+msgid "Inside an Opportunity"
+msgstr "Au cœur d'une opportunité"
+
+msgid ""
+"The summary, stages and tabs of a deal: activity, related records, notes and"
+" history."
+msgstr ""
+"Le résumé, les étapes et les onglets d'une affaire : activité, "
+"enregistrements associés, notes et historique."
+
+msgid "One deal in full: its value, stage and linked records."
+msgstr ""
+"Une affaire en détail : sa valeur, son étape et ses enregistrements liés."
+
+msgid ""
+"Each stage is a step in your sales process. Click one to move the deal "
+"forward."
+msgstr ""
+"Chaque étape est un jalon de votre processus de vente. Cliquez sur l'une "
+"d'elles pour faire avancer l'affaire."
+
+msgid "Contact Roles"
+msgstr "Rôles de contact"
+
+msgid "The people involved in the deal and the role each plays."
+msgstr "Les personnes impliquées dans l'affaire et le rôle de chacune."
+
+msgid "Colleagues who work on this deal with you."
+msgstr "Les collègues qui travaillent avec vous sur cette affaire."
+
+msgid "Big Deal Alert"
 msgstr "Alerte grosse affaire"
+
+msgid "Big Deal Alert: {{ instance.name }}"
+msgstr "Alerte grosse affaire : {{ instance.name }}"
+
+msgid ""
+"<p>A big deal has landed in the pipeline!</p><p><strong>{{ instance.name "
+"}}</strong>, owned by {{ instance.owner }}, is worth <strong>{{ "
+"instance.amount }}</strong> and is currently in the <strong>{{ "
+"instance.stage }}</strong> stage.</p>"
+msgstr ""
+"<p>Une grosse affaire vient d'arriver dans le pipeline !</p><p><strong>{{ "
+"instance.name }}</strong>, détenue par {{ instance.owner }}, vaut <strong>{{"
+" instance.amount }}</strong> et se trouve actuellement à l'étape <strong>{{ "
+"instance.stage }}</strong>.</p>"
+
+msgid ""
+"Get notified automatically when a high-value opportunity is created. Big "
+"deal alerts are automations, so who can view, add, edit or delete them is "
+"set with the Automation permissions."
+msgstr ""
+"Soyez averti automatiquement lorsqu'une opportunité de grande valeur est "
+"créée. Les alertes grosses affaires sont des automatisations ; les droits de"
+" les consulter, ajouter, modifier ou supprimer sont donc définis avec les "
+"permissions d'automatisation."
+
+msgid "Edit Big Deal Alert"
+msgstr "Modifier l'alerte grosse affaire"
 
 msgid "Create Big Deal Alert"
 msgstr "Créer une alerte grande affaire"
+
+msgid "Threshold Value"
+msgstr "Valeur seuil"
+
+msgid "Alert when the opportunity amount is greater than this value."
+msgstr ""
+"Alerter lorsque le montant de l'opportunité est supérieur à cette valeur."
+
+msgid "Enter Threshold Value"
+msgstr "Saisir la valeur seuil"
 
 msgid "duplicated"
 msgstr "dupliquer"
@@ -673,14 +1003,11 @@ msgstr "%(model)s %(action)s avec succès !"
 msgid "Change Owner"
 msgstr "Changer le propriétaire"
 
+msgid "Link Leads"
+msgstr "Lier des prospects"
+
 msgid "Duplicate"
 msgstr "Dupliquer"
-
-msgid "Closed"
-msgstr "Clôturé"
-
-msgid "Contact Roles"
-msgstr "Rôles de contact"
 
 msgid "Add Team"
 msgstr "Ajouter une équipe"
@@ -695,23 +1022,28 @@ msgid "Add Contact Role"
 msgstr "Ajouter un rôle de contact"
 
 msgid "Please select a stage"
-msgstr ""
+msgstr "Veuillez sélectionner une étape"
 
-#, fuzzy
-#| msgid "Invalid percentage value."
 msgid "Invalid stage selected"
-msgstr "Valeur de pourcentage invalide."
+msgstr "Étape sélectionnée invalide"
 
-#, fuzzy
-#| msgid "Stage not found."
 msgid "Stage not found"
-msgstr "Étape non trouvée."
+msgstr "Étape introuvable"
+
+msgid "Single-Step Form"
+msgstr "Formulaire en une étape"
+
+msgid "Multi-Step Form"
+msgstr "Formulaire en plusieurs étapes"
 
 msgid "Opportunity Information"
 msgstr "Informations sur l’opportunité"
 
 msgid "Additional Information"
 msgstr "Informations supplémentaires"
+
+msgid "You don't have permission to manage splits."
+msgstr "Vous n'avez pas la permission de gérer les répartitions."
 
 msgid "Opportunity splits are not enabled."
 msgstr "Les répartitions d’opportunités ne sont pas activées."
@@ -727,6 +1059,12 @@ msgstr "Au moins une répartition doit être ajoutée."
 
 msgid "Invalid percentage value."
 msgstr "Valeur de pourcentage invalide."
+
+#, python-brace-format
+msgid "Total percentage must equal 100%. Current total: {total_percentage}%"
+msgstr ""
+"Le pourcentage total doit être égal à 100%. Total actuel : "
+"{total_percentage}%"
 
 msgid "Percentage must be between 0 and 100."
 msgstr "Le pourcentage doit être compris entre 0 et 100."
@@ -755,9 +1093,8 @@ msgstr ""
 
 msgid "Configure how revenue is split between team members on an opportunity."
 msgstr ""
-
-msgid "Is Active"
-msgstr "Est actif"
+"Configurez la manière dont le revenu est réparti entre les membres de "
+"l'équipe sur une opportunité."
 
 msgid ""
 "Opportunity Splits has been enabled successfully.Users can now split "
@@ -775,16 +1112,16 @@ msgstr ""
 "existantes ne seront plus visibles ni accessibles."
 
 msgid ""
-"All users can now be added to opportunity splits. Users can assign splits to "
-"any active user in the company."
+"All users can now be added to opportunity splits. Users can assign splits to"
+" any active user in the company."
 msgstr ""
 "Tous les utilisateurs peuvent maintenant être ajoutés aux répartitions "
 "d’opportunité. Les utilisateurs peuvent attribuer des répartitions à tout "
 "utilisateur actif de l’entreprise."
 
 msgid ""
-"Only opportunity team members can now be added to splits. Adding other users "
-"has been restricted."
+"Only opportunity team members can now be added to splits. Adding other users"
+" has been restricted."
 msgstr ""
 "Seuls les membres de l’équipe d’opportunité peuvent maintenant être ajoutés "
 "aux répartitions. L’ajout d’autres utilisateurs a été restreint."
@@ -796,7 +1133,10 @@ msgid "Split Type not found."
 msgstr "Type de répartition introuvable."
 
 msgid "Define the stages an opportunity moves through before it closes."
-msgstr ""
+msgstr "Définissez les étapes que traverse une opportunité avant sa clôture."
+
+msgid "Is Final Stage"
+msgstr "Est l’étape finale"
 
 msgid "Final stage changed successfully."
 msgstr "Étape finale modifiée avec succès."
@@ -804,35 +1144,26 @@ msgstr "Étape finale modifiée avec succès."
 msgid "Stage not found."
 msgstr "Étape non trouvée."
 
-msgid "Prospecting"
-msgstr "Prospection"
+msgid "Team is required."
+msgstr "L'équipe est obligatoire."
 
-msgid "Qualification"
-msgstr "Qualification"
+msgid "User has already been added to this team."
+msgstr "L'utilisateur a déjà été ajouté à cette équipe."
 
-msgid "Needs Analysis"
-msgstr "Analyse des besoins"
+#, python-format
+msgid "%(name)s is already a member of this team."
+msgstr "%(name)s est déjà membre de cette équipe."
 
-msgid "Value Proposition"
-msgstr "Proposition de valeur"
+#, python-format
+msgid "You don't have permission to delete this %(model)s."
+msgstr "Vous n'avez pas la permission de supprimer ce/cette %(model)s."
 
-msgid "Id. Decision Makers"
-msgstr "Identification des décideurs"
-
-msgid "Perception Analysis"
-msgstr "Analyse de la perception"
-
-msgid "Proposal/Price Quote"
-msgstr "Proposition / devis"
-
-msgid "Negotiation/Review"
-msgstr "Négociation / révision"
-
-msgid "Create Opportunity Team"
-msgstr "Créer une équipe d’opportunité"
-
-msgid "Update Team Member"
-msgstr "Mettre à jour un membre de l’équipe"
+msgid ""
+"Cannot delete {user.get_full_name() or user.username} from the opportunity "
+"team. "
+msgstr ""
+"Impossible de supprimer {user.get_full_name() or user.username} de l’équipe "
+"d’opportunité."
 
 msgid "An error occurred while deleting the team member."
 msgstr "Une erreur est survenue lors de la suppression du membre de l’équipe."
@@ -846,19 +1177,91 @@ msgstr "L’ID de l’opportunité est obligatoire"
 msgid "The selected team has no default members configured."
 msgstr "L’équipe sélectionnée n’a aucun membre par défaut configuré."
 
+#, python-brace-format
+msgid ""
+"Successfully added {added_count} team member(s) from "
+"{selected_team.team_name}."
+msgstr ""
+"{added_count} membre(s) ajouté(s) avec succès de {selected_team.team_name}."
+
+#, python-brace-format
+msgid "{skipped_count} member(s) were already part of the opportunity team."
+msgstr ""
+"{skipped_count} membre(s) faisaient déjà partie de l’équipe d’opportunité."
+
+msgid "Error adding default team members: {str(e)}"
+msgstr "Erreur lors de l’ajout des membres par défaut : {str(e)}"
+
 msgid "Add Opportunity Members"
 msgstr "Ajouter des membres à l’opportunité"
+
+msgid "Opportunity is required."
+msgstr "L'opportunité est obligatoire."
+
+msgid "Duplicate user in submission"
+msgstr "Utilisateur en double dans la soumission"
+
+#, python-format
+msgid "%(name)s is already a member of this opportunity"
+msgstr "%(name)s est déjà membre de cette opportunité"
+
+#, python-format
+msgid "User ID %(user_id)s is already a member of this opportunity"
+msgstr "L'utilisateur d'ID %(user_id)s est déjà membre de cette opportunité"
+
+msgid "Team Selling is disabled. Enable it to continue."
+msgstr "La vente en équipe est désactivée. Activez-la pour continuer."
+
+msgid "Team Selling is disabled. Enable it to change access."
+msgstr "La vente en équipe est désactivée. Activez-la pour modifier l'accès."
+
+msgid "Access set to All Users."
+msgstr "Accès défini sur Tous les utilisateurs."
+
+msgid "No Matching Results"
+msgstr "Aucun résultat correspondant"
+
+msgid "Nothing Selected Yet"
+msgstr "Rien n'est encore sélectionné"
+
+msgid "Users With Access"
+msgstr "Utilisateurs ayant accès"
+
+msgid "Roles With Access"
+msgstr "Rôles ayant accès"
+
+msgid "Select Roles"
+msgstr "Sélectionner des rôles"
+
+msgid "Allowed roles updated."
+msgstr "Rôles autorisés mis à jour."
+
+msgid "Select Users"
+msgstr "Sélectionner des utilisateurs"
+
+msgid "Allowed users updated."
+msgstr "Utilisateurs autorisés mis à jour."
 
 msgid "No active company found. Cannot save settings."
 msgstr ""
 "Aucune société active trouvée. Impossible d'enregistrer les paramètres."
 
 msgid ""
-"Team Selling has been enabled successfully. Users can now create opportunity "
-"teams and add team members."
+"Team Selling has been enabled successfully. Users can now create opportunity"
+" teams and add team members."
 msgstr ""
 "La vente en équipe a été activée avec succès. Les utilisateurs peuvent "
 "désormais créer des équipes d'opportunités et ajouter des membres."
+
+msgid ""
+"Team Selling has been disabled and all existing opportunity teams and their "
+"members have been deleted. Opportunity Splits, which require Team Selling, "
+"have also been disabled."
+msgstr ""
+"La vente en équipe a été désactivée et toutes les équipes d'opportunité "
+"existantes ainsi que leurs membres ont été supprimés. Les répartitions "
+"d'opportunité, qui nécessitent la vente en équipe, ont également été "
+"désactivées."
 
 msgid ""
 "Team Selling has been disabled and all existing opportunity teams and their "
@@ -866,35 +1269,3 @@ msgid ""
 msgstr ""
 "La vente en équipe a été désactivée et toutes les équipes d’opportunité "
 "existantes ainsi que leurs membres ont été supprimés."
-
-#, python-brace-format
-#~ msgid "Total percentage must equal 100%. Current total: {total_percentage}%"
-#~ msgstr ""
-#~ "Le pourcentage total doit être égal à 100%. Total actuel : "
-#~ "{total_percentage}%"
-
-#~ msgid ""
-#~ "Cannot delete {user.get_full_name() or user.username} from the "
-#~ "opportunity team. "
-#~ msgstr ""
-#~ "Impossible de supprimer {user.get_full_name() or user.username} de "
-#~ "l’équipe d’opportunité."
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully added {added_count} team member(s) from "
-#~ "{selected_team.team_name}."
-#~ msgstr ""
-#~ "{added_count} membre(s) ajouté(s) avec succès de "
-#~ "{selected_team.team_name}."
-
-#, python-brace-format
-#~ msgid "{skipped_count} member(s) were already part of the opportunity team."
-#~ msgstr ""
-#~ "{skipped_count} membre(s) faisaient déjà partie de l’équipe d’opportunité."
-
-#~ msgid "Error adding default team members: {str(e)}"
-#~ msgstr "Erreur lors de l’ajout des membres par défaut : {str(e)}"
-
-#~ msgid " Changes"
-#~ msgstr " Modifications"

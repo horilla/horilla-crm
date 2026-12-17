@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 19:52+0000\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,341 +18,488 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Custom Fields"
+msgid ""
+"Configure fields on opted-in models: add custom fields, choose which fields "
+"are required or optional, and set which fields appear on a form and in what "
+"order, per company."
 msgstr ""
-
-msgid "You do not have permission to edit this."
-msgstr ""
-
-msgid "You do not have permission to view this."
-msgstr ""
-
-msgid "This field is required."
-msgstr ""
-
-msgid "Enter a valid number."
-msgstr ""
-
-msgid "Select a valid choice."
-msgstr ""
-
-msgid "Model"
-msgstr ""
-
-msgid "Option 1, Option 2, Option 3"
-msgstr ""
-
-msgid "Choices are required for Multiple Choice fields."
-msgstr ""
-
-msgid "Custom fields are only supported for Leads and Opportunities."
-msgstr ""
-
-msgid "Custom Field"
-msgstr ""
-
-msgid "Small Text"
-msgstr ""
-
-msgid "Large Text"
-msgstr ""
-
-msgid "Number"
-msgstr ""
-
-msgid "Multiple Choice"
-msgstr ""
-
-msgid "Field Name"
-msgstr ""
-
-msgid "Field Type"
-msgstr ""
-
-msgid "Required"
-msgstr ""
-
-msgid "Comma-separated list of choices (only for Multiple Choice type)"
-msgstr ""
-
-msgid "Choices"
-msgstr ""
-
-msgid "Display Order"
-msgstr ""
-
-msgid "Field Definition"
-msgstr ""
-
-msgid "Object ID"
-msgstr ""
-
-msgid "Value"
-msgstr ""
-
-msgid "Numeric Value"
-msgstr ""
-
-msgid "Custom Field Value"
-msgstr ""
-
-msgid "Custom Field Values"
-msgstr ""
-
-#, python-format
-msgid "Enter %(name)s"
-msgstr ""
+"Configurez les champs des modèles activés : ajoutez des champs "
+"personnalisés, choisissez quels champs sont obligatoires ou facultatifs, et "
+"définissez quels champs apparaissent dans un formulaire et dans quel ordre, "
+"par entreprise."
 
 msgid ""
-"Define custom fields to capture additional information on Leads and "
-"Opportunities."
+"A Boolean custom field type is available, and custom field requirements are "
+"managed from Field Requirements. The list reloads and shows the success "
+"message after a custom field is deleted."
 msgstr ""
-
-msgid "Name"
-msgstr ""
-
-msgid "Type"
-msgstr ""
-
-msgid "Order"
-msgstr ""
-
-msgid "Edit"
-msgstr ""
-
-msgid "Delete"
-msgstr ""
+"Un type de champ personnalisé booléen est disponible, et les exigences des "
+"champs personnalisés sont gérées depuis Exigences des champs. La liste se "
+"recharge et affiche le message de succès après la suppression d'un champ "
+"personnalisé."
 
 msgid ""
-"Define extra fields on Leads and Opportunities. Configure them in Settings "
-"and use them on create/edit forms, detail views, list columns, filters, and "
-"exports."
+"A new form layout opens in edit mode. An applied-filter chip shows the "
+"custom field's name. Navbars with no model skip applied-filter relabelling."
 msgstr ""
+"Une nouvelle disposition de formulaire s'ouvre en mode modification. Une "
+"puce de filtre appliqué affiche le nom du champ personnalisé. Les barres de "
+"navigation sans modèle ignorent le renommage des filtres appliqués."
+
+msgid "List search covers field-management fields."
+msgstr ""
+"La recherche dans les listes couvre les champs de la gestion des champs."
 
 msgid ""
-"Add a Custom Fields settings app for Leads and Opportunities. Support small "
-"text, large text, number, and multiple choice fields. Inject values into "
-"create/edit forms, detail views, list columns, record filters, and exports "
-"without changing Horilla core."
+"The form layout Cancel button sits in the navbar. Custom-field conditions "
+"can use audit fields."
 msgstr ""
+"Le bouton Annuler de la disposition de formulaire se trouve dans la barre de"
+" navigation. Les conditions des champs personnalisés peuvent utiliser les "
+"champs d'audit."
 
 msgid ""
-"Configure which fields are required or optional on opted-in models, per "
-"company."
+"Offer this fiscal period, quarter and year on custom date and datetime "
+"filters, using the same bounds as model date fields."
 msgstr ""
-
-msgid "Add a dedicated Settings menu icon for Field Requirements."
-msgstr ""
-
-msgid ""
-"Stop forcing verbose names into title case on forms and models. Drop the "
-"bundled initial migration so the app ships migration-free with the current "
-"registry."
-msgstr ""
+"Proposer cette période fiscale, ce trimestre et cette année sur les filtres "
+"personnalisés de date et de date-heure, avec les mêmes bornes que les champs"
+" de date des modèles."
 
 msgid ""
-"Register field requirements as a self-contained contrib feature. Lead and "
-"Opportunity opt in through the feature registry; models that cannot store an "
-"empty value cannot be relaxed. Per-company FieldRequirement rows resolve "
-"through get_field_requirements_for_model. Admins configure overrides on a "
-"dedicated settings page. Opted-in create and edit forms pick up those "
-"overrides through FormExtension discovery."
+"Merge the Custom Fields, Field Requirements and Form Layouts apps into one "
+"Field Management app with a single Settings menu entry. Feature registry "
+"names are unchanged; existing installs are upgraded by migrate alone, "
+"keeping data and permissions. Full Width on form layouts and custom fields. "
+"Use custom fields in conditions, reports, dashboards, grouping, filters and "
+"import, including date comparisons. Skip custom layouts on partial forms "
+"that declare their own fields. Stop Kanban group settings from crashing when"
+" the app label is missing."
 msgstr ""
+"Fusion des applications Champs personnalisés, Exigences des champs et "
+"Dispositions de formulaire en une seule application Gestion des champs avec "
+"une seule entrée dans le menu Paramètres. Les noms du registre des "
+"fonctionnalités sont inchangés ; les installations existantes sont mises à "
+"niveau par migrate seul, en conservant les données et les permissions. "
+"Pleine largeur sur les dispositions de formulaire et les champs "
+"personnalisés. Utilisation des champs personnalisés dans les conditions, "
+"rapports, tableaux de bord, regroupements, filtres et imports, y compris les"
+" comparaisons de dates. Les dispositions personnalisées sont ignorées sur "
+"les formulaires partiels qui déclarent leurs propres champs. Correction du "
+"plantage des paramètres de groupe Kanban lorsque le label de l'application "
+"est absent."
 
-msgid "Field Requirements"
-msgstr ""
+msgid "Field Management"
+msgstr "Gestion des champs"
+
+msgid "True"
+msgstr "Vrai"
+
+msgid "False"
+msgstr "Faux"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "Custom Layout"
+msgstr "Disposition personnalisée"
 
 #, python-format
 msgid "%(label)s (always required)"
-msgstr ""
+msgstr "%(label)s (toujours obligatoire)"
+
+#, python-format
+msgid "%(label)s (Required)"
+msgstr "%(label)s (obligatoire)"
 
 msgid "Select Model"
-msgstr ""
+msgstr "Sélectionner un modèle"
 
 msgid "Field"
-msgstr ""
+msgstr "Champ"
 
-msgid "Select Field"
-msgstr ""
+msgid "Model"
+msgstr "Modèle"
 
-msgid "Company"
-msgstr ""
+msgid "Option 1, Option 2, Option 3"
+msgstr "Option 1, Option 2, Option 3"
 
-msgid "Created By"
-msgstr ""
+msgid "HTML is not allowed in Field Name."
+msgstr "Le HTML n'est pas autorisé dans le nom du champ."
 
-msgid "Updated By"
-msgstr ""
+msgid "Choices are required for this field type."
+msgstr "Des choix sont requis pour ce type de champ."
+
+msgid "Custom fields are not supported for this model."
+msgstr "Les champs personnalisés ne sont pas pris en charge pour ce modèle."
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "No"
+msgstr "Non"
+
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+msgid "Select a valid choice."
+msgstr "Sélectionnez un choix valide."
+
+msgid "Enter a valid number."
+msgstr "Saisissez un nombre valide."
+
+msgid "Enter a valid date."
+msgstr "Saisissez une date valide."
+
+msgid "Enter a valid date/time."
+msgstr "Saisissez une date/heure valide."
+
+msgid "You don't have permission to change this field."
+msgstr "Vous n'avez pas la permission de modifier ce champ."
+
+msgid "Custom Fields"
+msgstr "Champs personnalisés"
+
+msgid "Form Layout"
+msgstr "Disposition du formulaire"
+
+msgid "Field Requirements"
+msgstr "Exigences des champs"
+
+msgid "Required"
+msgstr "Obligatoire"
 
 msgid ""
 "When enabled the field must be filled in. When disabled the field becomes "
 "optional on create and edit forms."
 msgstr ""
+"Lorsque cette option est activée, le champ doit être renseigné. Lorsqu'elle "
+"est désactivée, le champ devient facultatif dans les formulaires de création"
+" et de modification."
 
 msgid "Field Requirement"
-msgstr ""
+msgstr "Exigence du champ"
 
 msgid "Optional"
-msgstr ""
+msgstr "Facultatif"
 
 msgid "Select a valid model."
-msgstr ""
+msgstr "Sélectionnez un modèle valide."
 
 #, python-format
 msgid "%(model)s does not support configurable field requirements."
 msgstr ""
+"%(model)s ne prend pas en charge les exigences de champ configurables."
 
 #, python-format
 msgid "%(field)s is not a field on %(model)s."
-msgstr ""
+msgstr "%(field)s n'est pas un champ de %(model)s."
 
 msgid "This field cannot be configured."
-msgstr ""
+msgstr "Ce champ ne peut pas être configuré."
 
 #, python-format
 msgid ""
 "%(field)s cannot be made optional because the database has no way to store "
 "an empty value for it. Allow null values on the field first."
 msgstr ""
-
-msgid ""
-"Choose which fields your team must fill in when creating or editing records."
-msgstr ""
-
-msgid "Requirement"
-msgstr ""
-
-msgid ""
-"Choose which fields appear on the form of opted-in models, and in what "
-"order, per company."
-msgstr ""
-
-msgid ""
-"Offer the saved layout as an opt-in \"Custom Layout\" form mode next to the "
-"default form, instead of redirecting create requests to it. Applies to edit "
-"requests as well as create; the default form and the wizard are never "
-"intercepted, and a hidden optional field never loses its stored value on an "
-"existing record."
-msgstr ""
-
-msgid ""
-"Register form layouts as a self-contained contrib feature. Lead and "
-"Opportunity opt in through the feature registry. Per-company FormLayoutField "
-"rows hide optional fields and reorder the single-page create form; a model "
-"with a saved layout opens that form instead of the multi-step wizard. Edit "
-"forms are never changed."
-msgstr ""
-
-msgid "Form Layouts"
-msgstr ""
-
-msgid "Form Layout"
-msgstr ""
+"%(field)s ne peut pas être rendu facultatif car la base de données ne peut "
+"pas stocker de valeur vide pour ce champ. Autorisez d'abord les valeurs "
+"nulles sur le champ."
 
 msgid "Show on Form"
-msgstr ""
+msgstr "Afficher dans le formulaire"
 
 msgid "Sequence"
-msgstr ""
+msgstr "Séquence"
+
+msgid "Full Width"
+msgstr "Pleine largeur"
 
 msgid "Form Layout Field"
-msgstr ""
+msgstr "Champ de disposition du formulaire"
 
 msgid "Form Layout Fields"
-msgstr ""
+msgstr "Champs de disposition du formulaire"
 
-msgid ""
-"Choose which fields appear and in what order. Offered as a Custom Layout "
-"form mode alongside the default form, on both create and edit."
-msgstr ""
+msgid "Small Text"
+msgstr "Texte court"
 
-msgid "No model supports a configurable form yet."
-msgstr ""
+msgid "Large Text"
+msgstr "Texte long"
 
-#, python-format
-msgid "Editing the %(model)s form layout"
-msgstr ""
+msgid "Number"
+msgstr "Nombre"
 
-msgid "Custom layout: available as a Custom Layout form mode"
-msgstr ""
+msgid "Multiple Choice"
+msgstr "Choix multiple"
 
-msgid "Default form in use"
-msgstr ""
+msgid "Single Choice"
+msgstr "Choix unique"
 
-msgid "Reset this form to the default layout?"
-msgstr ""
+msgid "Date"
+msgstr "Date"
 
-msgid "Reset to Default"
-msgstr ""
+msgid "Date and Time"
+msgstr "Date et heure"
 
-msgid "Edit Layout"
-msgstr ""
+msgid "Boolean"
+msgstr "Booléen"
 
-msgid "Discard your unsaved changes?"
-msgstr ""
+msgid "Field Name"
+msgstr "Nom du champ"
 
-msgid ""
-"Drag a field by its handle, or use the arrows, to change its position. "
-"Switch a field off to hide it from the Custom Layout mode. Required fields "
-"always stay on the form."
-msgstr ""
+msgid "Field Type"
+msgstr "Type de champ"
 
-msgid "fields shown"
+msgid "Comma-separated list of choices (only for Multiple Choice type)"
 msgstr ""
+"Liste de choix séparés par des virgules (uniquement pour le type Choix "
+"multiple)"
+
+msgid "Choices"
+msgstr "Choix"
+
+msgid "Display Order"
+msgstr "Ordre d'affichage"
+
+msgid "Span both columns of the form."
+msgstr "Occupe les deux colonnes du formulaire."
+
+msgid "Custom Field"
+msgstr "Champ personnalisé"
+
+msgid "Field Definition"
+msgstr "Définition du champ"
+
+msgid "Object ID"
+msgstr "ID de l'objet"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "Numeric Value"
+msgstr "Valeur numérique"
+
+msgid "Date Value"
+msgstr "Valeur de date"
+
+msgid "Date and Time Value"
+msgstr "Valeur de date et heure"
+
+msgid "Custom Field Value"
+msgstr "Valeur de champ personnalisé"
+
+msgid "Custom Field Values"
+msgstr "Valeurs de champs personnalisés"
+
+msgid "Can add Custom Field"
+msgstr "Peut ajouter un champ personnalisé"
+
+msgid "Can change Custom Field"
+msgstr "Peut modifier un champ personnalisé"
+
+msgid "Can delete Custom Field"
+msgstr "Peut supprimer un champ personnalisé"
+
+msgid "Can view Custom Field"
+msgstr "Peut consulter un champ personnalisé"
+
+msgid "Can create own Custom Field"
+msgstr "Peut créer son propre champ personnalisé"
+
+msgid "Can change own Custom Field"
+msgstr "Peut modifier son propre champ personnalisé"
+
+msgid "Can delete own Custom Field"
+msgstr "Peut supprimer son propre champ personnalisé"
+
+msgid "Can view own Custom Field"
+msgstr "Peut consulter son propre champ personnalisé"
+
+msgid "Can add Custom Field Value"
+msgstr "Peut ajouter une valeur de champ personnalisé"
+
+msgid "Can change Custom Field Value"
+msgstr "Peut modifier une valeur de champ personnalisé"
+
+msgid "Can delete Custom Field Value"
+msgstr "Peut supprimer une valeur de champ personnalisé"
+
+msgid "Can view Custom Field Value"
+msgstr "Peut consulter une valeur de champ personnalisé"
+
+msgid "Can create own Custom Field Value"
+msgstr "Peut créer sa propre valeur de champ personnalisé"
+
+msgid "Can change own Custom Field Value"
+msgstr "Peut modifier sa propre valeur de champ personnalisé"
+
+msgid "Can delete own Custom Field Value"
+msgstr "Peut supprimer sa propre valeur de champ personnalisé"
+
+msgid "Can view own Custom Field Value"
+msgstr "Peut consulter sa propre valeur de champ personnalisé"
+
+msgid "Search Fields…"
+msgstr "Rechercher des champs…"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "Shown"
+msgstr "Affichés"
+
+msgid "Hidden"
+msgstr "Masqué"
 
 msgid "Show all"
-msgstr ""
+msgstr "Tout afficher"
 
-msgid "Hide optional fields"
+msgid "Hide optional"
+msgstr "Masquer les facultatifs"
+
+msgid "Show all listed fields on the form"
+msgstr "Afficher tous les champs listés dans le formulaire"
+
+msgid "Hide all listed optional fields. Required fields stay on."
 msgstr ""
+"Masquer tous les champs facultatifs listés. Les champs obligatoires restent "
+"affichés."
 
 msgid "Drag to reorder"
-msgstr ""
+msgstr "Glisser pour réorganiser"
+
+msgid "Span both columns on the form"
+msgstr "Occuper les deux colonnes du formulaire"
 
 msgid "Move up"
-msgstr ""
+msgstr "Monter"
 
 msgid "Move down"
-msgstr ""
+msgstr "Descendre"
 
 msgid ""
 "Required fields are always shown. Make the field optional in Field "
 "Requirements to hide it."
 msgstr ""
+"Les champs obligatoires sont toujours affichés. Rendez le champ facultatif "
+"dans Exigences des champs pour le masquer."
+
+msgid "No fields match your search."
+msgstr "Aucun champ ne correspond à votre recherche."
+
+msgid "No fields are shown."
+msgstr "Aucun champ n'est affiché."
+
+msgid "No fields are hidden."
+msgstr "Aucun champ n'est masqué."
+
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+msgid "Show all fields"
+msgstr "Afficher tous les champs"
 
 msgid "You have unsaved changes."
-msgstr ""
-
-msgid "Cancel"
-msgstr ""
-
-msgid "Save Layout"
-msgstr ""
+msgstr "Vous avez des modifications non enregistrées."
 
 msgid "No layout saved yet. The standard form with every field is used."
 msgstr ""
+"Aucune disposition enregistrée pour le moment. Le formulaire standard avec "
+"tous les champs est utilisé."
 
 msgid "Click Edit Layout to choose fields and their order."
 msgstr ""
+"Cliquez sur Modifier la disposition pour choisir les champs et leur ordre."
 
 msgid "You can view this layout but not change it."
-msgstr ""
+msgstr "Vous pouvez consulter cette disposition mais pas la modifier."
+
+msgid "fields shown"
+msgstr "champs affichés"
 
 #, python-format
-msgid "%(shown)s of %(total)s fields are shown in the Custom Layout mode"
-msgstr ""
+msgid "Enter %(name)s"
+msgstr "Saisir %(name)s"
 
-msgid "Shown"
+msgid ""
+"Define custom fields to capture additional information on Leads and "
+"Opportunities."
 msgstr ""
+"Définissez des champs personnalisés pour recueillir des informations "
+"supplémentaires sur les prospects et les opportunités."
 
-msgid "Hidden"
-msgstr ""
+msgid "Name"
+msgstr "Nom"
 
-msgid "Custom Layout"
+msgid "Type"
+msgstr "Type"
+
+msgid "Order"
+msgstr "Ordre"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid ""
+"Choose which fields your team must fill in when creating or editing records."
 msgstr ""
+"Choisissez les champs que votre équipe doit renseigner lors de la création "
+"ou de la modification d'enregistrements."
+
+msgid "Requirement"
+msgstr "Exigence"
+
+msgid ""
+"Choose which fields appear and in what order. Available as a Custom Layout "
+"mode on create and edit forms."
+msgstr ""
+"Choisissez les champs à afficher et leur ordre. Disponible comme mode "
+"Disposition personnalisée dans les formulaires de création et de "
+"modification."
+
+msgid "Fields Shown"
+msgstr "Champs affichés"
+
+msgid "Last Updated"
+msgstr "Dernière mise à jour"
+
+msgid "Create Form Layout"
+msgstr "Créer une disposition de formulaire"
+
+msgid "Form layout created."
+msgstr "Disposition du formulaire créée."
+
+msgid "All form layouts"
+msgstr "Toutes les dispositions de formulaire"
+
+#, python-format
+msgid "%(model)s Form Layout"
+msgstr "Disposition du formulaire %(model)s"
+
+msgid "Save Layout"
+msgstr "Enregistrer la disposition"
+
+msgid "Edit Layout"
+msgstr "Modifier la disposition"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Discard your unsaved changes?"
+msgstr "Abandonner vos modifications non enregistrées ?"
+
+msgid "Delete this form layout? The create form goes back to the default."
+msgstr ""
+"Supprimer cette disposition de formulaire ? Le formulaire de création "
+"reviendra à la disposition par défaut."
 
 msgid "Create form layout saved."
-msgstr ""
+msgstr "Disposition du formulaire de création enregistrée."
 
 msgid "Create form reset to the default layout."
-msgstr ""
+msgstr "Formulaire de création réinitialisé à la disposition par défaut."

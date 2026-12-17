@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,35 +21,124 @@ msgstr ""
 msgid "Forecast"
 msgstr "Prévision"
 
+msgid "Expected revenue"
+msgstr "Revenu prévu"
+
+msgid "Deals"
+msgstr "Affaires"
+
+msgid "Revenue"
+msgstr "Revenu"
+
+msgid "Commit Deals"
+msgstr "Affaires engagées"
+
+msgid "Best Case Deals"
+msgstr "Affaires du meilleur scénario"
+
+#, python-format
+msgid "Top %(shown)d of %(total)d"
+msgstr "Top %(shown)d sur %(total)d"
+
+msgid "Target vs Achieved"
+msgstr "Objectif vs réalisé"
+
+msgid "Target"
+msgstr "Objectif"
+
+msgid "Achieved"
+msgstr "Atteint"
+
+msgid "Cumulative Achievement vs Target"
+msgstr "Réalisation cumulée vs objectif"
+
+msgid "Target (pro-rated)"
+msgstr "Objectif (au prorata)"
+
+msgid "Closed Won"
+msgstr "Gagné"
+
+#, python-format
+msgid "Covers %(percent)d%% of target"
+msgstr "Couvre %(percent)d%% de l'objectif"
+
+msgid "Forecast Coverage"
+msgstr "Couverture des prévisions"
+
+msgid "Target Progress"
+msgstr "Progression de l'objectif"
+
+#, python-format
+msgid "%(measure)s won vs target · %(period)s · "
+msgstr "%(measure)s gagné vs objectif · %(period)s · "
+
+#, python-format
+msgid "%(days)d day left"
+msgid_plural "%(days)d days left"
+msgstr[0] "%(days)d jour restant"
+msgstr[1] "%(days)d jours restants"
+
+#, python-format
+msgid "%(won)s of %(target)s target · %(left)s to go"
+msgstr "%(won)s sur un objectif de %(target)s · %(left)s restants"
+
+#, python-format
+msgid "%(won)s of %(target)s target · target reached"
+msgstr "%(won)s sur un objectif de %(target)s · objectif atteint"
+
+msgid "Closed vs target"
+msgstr "Clôturé vs objectif"
+
+msgid "How far closed revenue is toward the target"
+msgstr "Où en est le revenu clôturé par rapport à l'objectif"
+
+msgid "The target next to what each owner has closed"
+msgstr "L'objectif à côté de ce que chaque responsable a clôturé"
+
+msgid ""
+"Closed value added up against the target line: ahead of it means on track"
+msgstr ""
+"Valeur clôturée cumulée par rapport à la ligne d'objectif : au-dessus "
+"signifie dans les temps"
+
+msgid "Whether the deals in hand can reach the target"
+msgstr "Si les affaires en cours peuvent atteindre l'objectif"
+
 msgid "Role-Based Assignment"
 msgstr "Attribution basée sur le rôle"
 
 msgid "Filter users by selected role"
 msgstr "Filtrer les utilisateurs par rôle sélectionné"
 
-msgid "Same Period for All"
-msgstr "Même période pour tous"
+msgid "Target Is for the Whole Role"
+msgstr "L'objectif concerne tout le rôle"
 
-msgid "Apply the same period for all users"
-msgstr "Appliquer la même période pour tous les utilisateurs"
+msgid "Enter one total and divide it among the users in the role"
+msgstr "Saisissez un total et répartissez-le entre les utilisateurs du rôle"
 
-msgid "Same Target for All"
-msgstr "Même cible pour tous"
+msgid "Include Roles Below"
+msgstr "Inclure les rôles inférieurs"
 
-msgid "Apply the same target amount for all users"
-msgstr "Appliquer le même montant cible pour tous les utilisateurs"
-
-msgid "Same Forecast Type for All"
-msgstr "Même type de prévision pour tous"
-
-msgid "Apply the same forecast type for all users"
-msgstr "Appliquer le même type de prévision pour tous les utilisateurs"
+msgid "Divide the total across this role and every role below it, by role"
+msgstr ""
+"Répartir le total entre ce rôle et tous les rôles inférieurs, par rôle"
 
 msgid "Enter Target"
 msgstr "Saisir la cible"
 
 msgid "Target amount cannot be negative."
 msgstr "Le montant cible ne peut pas être négatif."
+
+msgid "Also Change the Role Total"
+msgstr "Modifier aussi le total du rôle"
+
+msgid ""
+"Make the role target equal to what its targets add up to after this change. "
+"Leave off to keep the role target as it was."
+msgstr ""
+"Faire en sorte que l'objectif du rôle soit égal à la somme de ses objectifs "
+"après cette modification. Laissez désactivé pour conserver l'objectif du "
+"rôle tel quel."
 
 msgid "Deal Revenue Amount"
 msgstr "Montant des revenus de l'affaire"
@@ -195,9 +284,6 @@ msgstr "Rôle"
 msgid "Forecast Period"
 msgstr "Période de prévision"
 
-msgid "Target"
-msgstr "Objectif"
-
 msgid "Target amount (revenue or quantity)"
 msgstr "Montant cible (revenu ou quantité)"
 
@@ -218,6 +304,14 @@ msgstr "Objectif de prévision"
 
 msgid "Forecast Targets"
 msgstr "Objectifs de prévision"
+
+#, python-format
+msgid ""
+"This target is part of the %(role)s role target of %(total)s. After deleting"
+" it, the role's targets will add up to %(after)s."
+msgstr ""
+"Cet objectif fait partie de l'objectif du rôle %(role)s de %(total)s. Après "
+"sa suppression, les objectifs du rôle totaliseront %(after)s."
 
 msgid "User"
 msgstr "Utilisateur"
@@ -246,20 +340,20 @@ msgstr "Quantité actuelle atteinte"
 msgid "Current achieved quantity for this user"
 msgstr "Quantité actuelle atteinte pour cet utilisateur"
 
-msgid "Is Active"
-msgstr "Est actif"
-
 msgid "Forecast Target User"
 msgstr "Utilisateur de l'objectif de prévision"
 
 msgid "Forecast Target Users"
 msgstr "Utilisateurs de l'objectif de prévision"
 
+msgid "Forecast (Historical)"
+msgstr "Prévision (historique)"
+
+msgid "Forecasts (Historical)"
+msgstr "Prévisions (historique)"
+
 msgid "Chart Analysis"
 msgstr "Analyse graphique"
-
-msgid "Close"
-msgstr "Fermer"
 
 msgid "Values in number of deals."
 msgstr "Valeurs en nombre de transactions."
@@ -276,6 +370,9 @@ msgstr "Tendance"
 msgid "Forecast Category"
 msgstr "Catégorie de prévision"
 
+msgid "Target Coverage"
+msgstr "Couverture de l'objectif"
+
 msgid "Forecast (Target)"
 msgstr "Prévision (Cible)"
 
@@ -288,11 +385,23 @@ msgstr "Montant"
 msgid "No chart data available for this forecast."
 msgstr "Aucune donnée de graphique disponible pour cette prévision."
 
+msgid "Up trend"
+msgstr "Tendance à la hausse"
+
+msgid "Down trend"
+msgstr "Tendance à la baisse"
+
+msgid "My Team Forecast"
+msgstr "Prévision de mon équipe"
+
 msgid "My Forecast"
 msgstr "Ma prévision"
 
 msgid "All Users"
 msgstr "Tous les utilisateurs"
+
+msgid "My Team"
+msgstr "Mon équipe"
 
 msgid "Showing all periods"
 msgstr "Affichage de toutes les périodes"
@@ -309,6 +418,9 @@ msgstr "Période de fin"
 msgid "Apply"
 msgstr "Appliquer"
 
+msgid "Close"
+msgstr "Fermer"
+
 msgid "deals"
 msgstr "affaires"
 
@@ -324,38 +436,80 @@ msgstr "Quantité totale :"
 msgid "Total Amount:"
 msgstr "Montant total :"
 
+msgid "Loading more users for"
+msgstr "Chargement de plus d'utilisateurs pour"
+
+msgid "No Role"
+msgstr "Aucun rôle"
+
+msgid ""
+"The targets of this role no longer add up to the role target that was set."
+msgstr ""
+"Les objectifs de ce rôle ne totalisent plus l'objectif du rôle défini."
+
+#, python-format
+msgid "Role target %(total)s &middot; now %(now)s"
+msgstr "Objectif du rôle %(total)s &middot; maintenant %(now)s"
+
+msgid "Show or hide the users in this role"
+msgstr "Afficher ou masquer les utilisateurs de ce rôle"
+
+#, python-format
+msgid "%(counter)s user"
+msgid_plural "%(counter)s users"
+msgstr[0] "%(counter)s utilisateur"
+msgstr[1] "%(counter)s utilisateurs"
+
+#, python-format
+msgid "%(count)s in team"
+msgstr "%(count)s dans l'équipe"
+
+#, python-format
+msgid "Own target: %(own)s + Team below: %(below)s"
+msgstr "Objectif propre : %(own)s + Équipe en dessous : %(below)s"
+
+msgid "No users to show for this role."
+msgstr "Aucun utilisateur à afficher pour ce rôle."
+
+msgid "Loading More Users"
+msgstr "Chargement d'autres utilisateurs"
+
+msgid "Load More Users"
+msgstr "Charger plus d'utilisateurs"
+
+msgid "Over target"
+msgstr "Au-dessus de l'objectif"
+
 msgid "Select User"
 msgstr "Sélectionner un utilisateur"
 
 msgid "This field is required."
 msgstr "Ce champ est obligatoire."
 
-msgid "Select Period"
-msgstr "Sélectionner une période"
-
-msgid "Select Forecast Type"
-msgstr "Sélectionner le type de prévision"
-
 msgid "Remove"
 msgstr "Supprimer"
 
-msgid "Enter the target amount"
-msgstr "Saisir le montant cible"
+msgid ""
+"User: set a target for one or more users. Role: enter one total and divide "
+"it among the users in that role. Role Hierarchy: divide the total across the"
+" role and every role under it."
+msgstr ""
+"Utilisateur : définissez un objectif pour un ou plusieurs utilisateurs. Rôle"
+" : saisissez un total et répartissez-le entre les utilisateurs de ce rôle. "
+"Hiérarchie des rôles : répartissez le total entre le rôle et tous les rôles "
+"qui lui sont inférieurs."
+
+msgid "Set Target For"
+msgstr "Définir l'objectif pour"
+
+msgid "Role Hierarchy"
+msgstr "Hiérarchie des rôles"
 
 msgid "Conditions"
 msgstr "Conditions"
 
-msgid "Save"
-msgstr "Enregistrer"
-
-msgid "Activate company"
-msgstr "Activer la société"
-
-msgid "Please create or activate your company."
-msgstr "Veuillez créer ou activer votre entreprise."
-
-msgid "Not found"
-msgstr "Introuvable"
+msgid "Add More"
+msgstr "Ajouter plus"
 
 msgid "No Forecast Type set. Set it from settings."
 msgstr "Aucun type de prévision défini. Configurez-le dans les paramètres."
@@ -363,11 +517,231 @@ msgstr "Aucun type de prévision défini. Configurez-le dans les paramètres."
 msgid "Go To Forecast Type"
 msgstr "Aller au type de prévision"
 
+#, python-format
+msgid "Split among %(count)s users"
+msgstr "Réparti entre %(count)s utilisateurs"
+
+msgid ""
+"The targets of this role total no longer add up to the role target that was "
+"set."
+msgstr ""
+"Les objectifs de ce total de rôle ne totalisent plus l'objectif du rôle "
+"défini."
+
+#, python-format
+msgid "Now adds up to %(now)s"
+msgstr "Totalise maintenant %(now)s"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "users"
+msgstr "utilisateurs"
+
+msgid "Edit Role Target"
+msgstr "Modifier l'objectif du rôle"
+
+msgid "No users to show for this role total."
+msgstr "Aucun utilisateur à afficher pour ce total de rôle."
+
+msgid "Loading more users..."
+msgstr "Chargement d'autres utilisateurs..."
+
+msgid "Role Targets"
+msgstr "Objectifs des rôles"
+
+msgid "One row per role total. Open a row to see its users."
+msgstr ""
+"Une ligne par total de rôle. Ouvrez une ligne pour voir ses utilisateurs."
+
+msgid "Role Target"
+msgstr "Objectif du rôle"
+
+msgid "Adds Up To"
+msgstr "Totalise"
+
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgid "Set On"
+msgstr "Défini le"
+
+msgid "Show or hide the users of this role target"
+msgstr "Afficher ou masquer les utilisateurs de cet objectif de rôle"
+
+msgid "Includes roles below"
+msgstr "Inclut les rôles inférieurs"
+
+msgid "Does not match"
+msgstr "Ne correspond pas"
+
+msgid "Matches"
+msgstr "Correspond"
+
+msgid "your users only"
+msgstr "uniquement vos utilisateurs"
+
+msgid "visible"
+msgstr "visible"
+
+msgid "Individual Targets"
+msgstr "Objectifs individuels"
+
+#, python-format
+msgid "%(role)s Role Target"
+msgstr "Objectif du rôle %(role)s"
+
+#, python-format
+msgid ""
+"Only the %(count)s users in this role are changed, each by the same "
+"proportion, so they add up to the new figure. They now add up to "
+"%(current)s. The role target above it follows if it matched before."
+msgstr ""
+"Seuls les %(count)s utilisateurs de ce rôle sont modifiés, chacun dans la "
+"même proportion, afin qu'ils totalisent le nouveau chiffre. Ils totalisent "
+"actuellement %(current)s. L'objectif du rôle supérieur suit s'il "
+"correspondait auparavant."
+
+#, python-format
+msgid ""
+"Every one of the %(count)s users' targets is changed by the same proportion,"
+" so they add up to the new role target. They now add up to %(current)s."
+msgstr ""
+"Les objectifs des %(count)s utilisateurs sont tous modifiés dans la même "
+"proportion, afin qu'ils totalisent le nouvel objectif du rôle. Ils "
+"totalisent actuellement %(current)s."
+
+msgid "Save"
+msgstr "Enregistrer"
+
+#, python-format
+msgid ""
+"Part of the %(role)s role target of <b>%(total)s</b>. The other targets add "
+"up to <b>%(others)s</b>."
+msgstr ""
+"Fait partie de l'objectif du rôle %(role)s de <b>%(total)s</b>. Les autres "
+"objectifs totalisent <b>%(others)s</b>."
+
+msgid "The role's targets will still add up to the role target."
+msgstr "Les objectifs du rôle totaliseront toujours l'objectif du rôle."
+
+msgid "The role target will change to"
+msgstr "L'objectif du rôle deviendra"
+
+msgid "The role's targets will add up to"
+msgstr "Les objectifs du rôle totaliseront"
+
+msgid "from the role target"
+msgstr "par rapport à l'objectif du rôle"
+
+msgid "Select Period"
+msgstr "Sélectionner une période"
+
+msgid "Select Forecast Type"
+msgstr "Sélectionner le type de prévision"
+
+msgid ""
+"The target is divided equally among the users of the lowest roles to start. "
+"A role above them shows the roles below it plus its own share, which starts "
+"at 0. Change a role's figure, or open it and change a user, to give it a "
+"share of its own."
+msgstr ""
+"L'objectif est réparti équitablement entre les utilisateurs des rôles les "
+"plus bas au départ. Un rôle situé au-dessus affiche les rôles inférieurs "
+"plus sa propre part, qui démarre à 0. Modifiez le chiffre d'un rôle, ou "
+"ouvrez-le et modifiez un utilisateur, pour lui donner sa propre part."
+
+msgid ""
+"Each share is saved as a normal target for that user. The shares must add up"
+" to the role target."
+msgstr ""
+"Chaque part est enregistrée comme un objectif normal pour cet utilisateur. "
+"Les parts doivent totaliser l'objectif du rôle."
+
+msgid "Split By Role"
+msgstr "Répartir par rôle"
+
+msgid "Split By User"
+msgstr "Répartir par utilisateur"
+
+msgid "Fully Split"
+msgstr "Entièrement réparti"
+
+msgid "Reset Split"
+msgstr "Réinitialiser la répartition"
+
+msgid "Split Equally"
+msgstr "Répartir équitablement"
+
+msgid "Share"
+msgstr "Part"
+
+msgid "Per User"
+msgstr "Par utilisateur"
+
+msgid ""
+"The roles below plus the own share of this role. Change it to give this role"
+" a share of its own."
+msgstr ""
+"Les rôles inférieurs plus la part propre de ce rôle. Modifiez-la pour donner"
+" à ce rôle sa propre part."
+
+msgid "Share for role"
+msgstr "Part du rôle"
+
+msgid "Share for"
+msgstr "Part de"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "No users in this role or the roles below it are available to you."
+msgstr ""
+"Aucun utilisateur de ce rôle ou des rôles inférieurs n'est disponible pour "
+"vous."
+
+msgid "No users in this role are available to you."
+msgstr "Aucun utilisateur de ce rôle n'est disponible pour vous."
+
+msgid "Select a role to split the target among its users."
+msgstr "Sélectionnez un rôle pour répartir l'objectif entre ses utilisateurs."
+
+msgid "Own target"
+msgstr "Objectif propre"
+
+msgid "Team below"
+msgstr "Équipe en dessous"
+
+msgid "Remaining"
+msgstr "Restant"
+
+msgid "Over By"
+msgstr "Dépassement de"
+
+msgid ""
+"Divided equally among the users in this role. You can change each share "
+"below."
+msgstr ""
+"Réparti équitablement entre les utilisateurs de ce rôle. Vous pouvez "
+"modifier chaque part ci-dessous."
+
+msgid "Enter total for the role"
+msgstr "Saisir le total du rôle"
+
 msgid "Forecast Type:"
 msgstr "Type de prévision :"
 
+msgid "Expand All"
+msgstr "Tout développer"
+
+msgid "Collapse All"
+msgstr "Tout réduire"
+
 msgid "Loading..."
 msgstr "Chargement..."
+
+msgid "Role / User"
+msgstr "Rôle / Utilisateur"
 
 msgid "Achievement"
 msgstr "Réalisations"
@@ -387,20 +761,8 @@ msgstr "Meilleur cas"
 msgid "Open Pipeline"
 msgstr "Pipeline ouvert"
 
-msgid "Total"
-msgstr "Total"
-
 msgid "Periods"
 msgstr "Périodes"
-
-msgid "Up trend"
-msgstr "Tendance à la hausse"
-
-msgid "Down trend"
-msgstr "Tendance à la baisse"
-
-msgid "Loading more users for"
-msgstr "Chargement de plus d'utilisateurs pour"
 
 msgid "No forecast data available for this period"
 msgstr "Aucune donnée de prévision disponible pour cette période"
@@ -410,6 +772,104 @@ msgstr "Permission refusée"
 
 msgid "You do not have permission to view this page."
 msgstr "Vous n'avez pas la permission de voir cette page."
+
+msgid "Understanding the Forecast"
+msgstr "Comprendre les prévisions"
+
+msgid ""
+"Compare your target with what you have won and what you expect to win, "
+"period by period."
+msgstr ""
+"Comparez votre objectif avec ce que vous avez gagné et ce que vous comptez "
+"gagner, période par période."
+
+msgid "See how much you expect to sell, compared with your target."
+msgstr "Voyez combien vous comptez vendre, par rapport à votre objectif."
+
+msgid ""
+"Each tab counts your deals in a different way: by amount, by expected "
+"revenue or by number of deals."
+msgstr ""
+"Chaque onglet compte vos affaires différemment : par montant, par revenu "
+"prévu ou par nombre d'affaires."
+
+msgid "Whose Forecast"
+msgstr "Prévision de qui"
+
+msgid "Pick All Users, your own forecast or a team member's."
+msgstr ""
+"Choisissez Tous les utilisateurs, votre propre prévision ou celle d'un "
+"membre de l'équipe."
+
+msgid "Choose the first and last period, then click Apply."
+msgstr ""
+"Choisissez la première et la dernière période, puis cliquez sur Appliquer."
+
+msgid ""
+"The Chart Analysis button opens these charts: your target against what you "
+"achieved, how both move over time, and how your deals split into Closed, "
+"Commit, Best Case and Pipeline."
+msgstr ""
+"Le bouton Analyse graphique ouvre ces graphiques : votre objectif face à ce "
+"que vous avez réalisé, l'évolution des deux dans le temps, et la répartition"
+" de vos affaires entre Clôturées, Engagées, Meilleur scénario et Pipeline."
+
+msgid "The goal for each period."
+msgstr "L'objectif de chaque période."
+
+msgid "How much of the target you have reached."
+msgstr "La part de l'objectif que vous avez atteinte."
+
+msgid "How much is still missing to reach the target."
+msgstr "Ce qu'il manque encore pour atteindre l'objectif."
+
+msgid "Deals you have already won."
+msgstr "Les affaires que vous avez déjà gagnées."
+
+msgid "Deals that are very likely to close."
+msgstr "Les affaires très susceptibles d'être conclues."
+
+msgid "Deals with a fair chance of closing."
+msgstr "Les affaires qui ont de bonnes chances d'être conclues."
+
+msgid "Early deals that are still far from closing."
+msgstr "Les affaires précoces encore loin d'être conclues."
+
+msgid "Open a Period"
+msgstr "Ouvrir une période"
+
+msgid "Click a period to see each team member's numbers."
+msgstr ""
+"Cliquez sur une période pour voir les chiffres de chaque membre de l'équipe."
+
+msgid "Trend Arrow"
+msgstr "Flèche de tendance"
+
+msgid ""
+"An arrow shows if the number went up or down since the last period. Hover "
+"over it to see by how much."
+msgstr ""
+"Une flèche indique si le chiffre a augmenté ou diminué depuis la dernière "
+"période. Survolez-la pour voir de combien."
+
+msgid "See the Deals"
+msgstr "Voir les affaires"
+
+msgid "Click an amount to list the deals behind it."
+msgstr "Cliquez sur un montant pour lister les affaires correspondantes."
+
+msgid "Deals by Category"
+msgstr "Affaires par catégorie"
+
+msgid "Switch between Closed, Committed, Best Case and Open Pipeline."
+msgstr ""
+"Basculez entre Clôturées, Engagées, Meilleur scénario et Pipeline ouvert."
+
+msgid "The Deals"
+msgstr "Les affaires"
+
+msgid "Each deal with its amount, close date and stage."
+msgstr "Chaque affaire avec son montant, sa date de clôture et son étape."
 
 #, python-format
 msgid "Period %(num)s"
@@ -430,6 +890,52 @@ msgstr "Valeur invalide pour : %(params)s."
 
 msgid "Set sales targets for your team's forecasts."
 msgstr ""
+"Définissez des objectifs de vente pour les prévisions de votre équipe."
+
+msgid "Select a role you can set targets for."
+msgstr "Sélectionnez un rôle pour lequel vous pouvez définir des objectifs."
+
+msgid "Period is required."
+msgstr "La période est obligatoire."
+
+msgid "Forecast type is required."
+msgstr "Le type de prévision est obligatoire."
+
+msgid "Enter the role target."
+msgstr "Saisissez l'objectif du rôle."
+
+msgid "Shares must add up to the role target."
+msgstr "Les parts doivent totaliser l'objectif du rôle."
+
+#, python-format
+msgid "Forecast target already exists for user '%(user)s'."
+msgstr "Un objectif de prévision existe déjà pour l'utilisateur '%(user)s'."
+
+#, python-format
+msgid "Role target divided among %(count)s users."
+msgstr "Objectif du rôle réparti entre %(count)s utilisateurs."
+
+msgid "You can only set targets for users below you in the hierarchy."
+msgstr ""
+"Vous ne pouvez définir des objectifs que pour les utilisateurs situés sous "
+"vous dans la hiérarchie."
+
+#, python-format
+msgid "Target amount is required for row %(row)s."
+msgstr "Le montant de l'objectif est obligatoire pour la ligne %(row)s."
+
+#, python-format
+msgid "Duplicate entry found for user '%(user)s'."
+msgstr "Doublon trouvé pour l'utilisateur '%(user)s'."
+
+msgid "Duplicate entry found."
+msgstr "Doublon trouvé."
+
+msgid "Forecast target already exists."
+msgstr "Un objectif de prévision existe déjà."
+
+msgid "Enter the target amount"
+msgstr "Saisir le montant cible"
 
 msgid "Enter the quantity"
 msgstr "Saisir la quantité"
@@ -437,14 +943,37 @@ msgstr "Saisir la quantité"
 msgid "Enter the revenue amount"
 msgstr "Saisir le montant des revenus"
 
-msgid "Update Target"
-msgstr "Mettre à jour l'objectif"
+#, python-format
+msgid "The %(role)s role target is now %(total)s."
+msgstr "L'objectif du rôle %(role)s est maintenant de %(total)s."
+
+#, python-format
+msgid ""
+"This target is part of the %(role)s role target of %(total)s. The targets of"
+" that role now add up to %(current)s."
+msgstr ""
+"Cet objectif fait partie de l'objectif du rôle %(role)s de %(total)s. Les "
+"objectifs de ce rôle totalisent maintenant %(current)s."
+
+#, python-format
+msgid ""
+"The %(role)s role target is %(total)s, but its targets now add up to "
+"%(current)s."
+msgstr ""
+"L'objectif du rôle %(role)s est de %(total)s, mais ses objectifs totalisent "
+"maintenant %(current)s."
+
+msgid "Enter a role target greater than zero."
+msgstr "Saisissez un objectif de rôle supérieur à zéro."
+
+#, python-format
+msgid "%(role)s role target changed to %(total)s for %(count)s users."
+msgstr ""
+"Objectif du rôle %(role)s modifié à %(total)s pour %(count)s utilisateurs."
 
 msgid "Define the categories used to group your sales forecasts."
 msgstr ""
+"Définissez les catégories utilisées pour regrouper vos prévisions de ventes."
 
 msgid "Filter Opportunities"
 msgstr "Filtrer les opportunités"
-
-#~ msgid "Select Fiscal Year"
-#~ msgstr "Sélectionner l'exercice fiscal"

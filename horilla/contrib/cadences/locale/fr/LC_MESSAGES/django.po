@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -22,9 +22,121 @@ msgstr ""
 "d'activites."
 
 msgid ""
+"Cadence enrolment and the Cadences tab follow the record's access like its "
+"other tabs, without cadence permissions, and enrolment is blocked on locked "
+"records. Follow-ups follow the cadence permissions. The cadence report "
+"counts only the activities and mails a user may see and no longer needs the "
+"activity permission. The follow-up fields a type needs are required, with "
+"one standard error per field."
+msgstr ""
+"L'inscription aux cadences et l'onglet Cadences suivent l'accès à "
+"l'enregistrement comme ses autres onglets, sans autorisations de cadence, et"
+" l'inscription est bloquée sur les enregistrements verrouillés. Les suivis "
+"suivent les autorisations de cadence. Le rapport de cadence ne compte que "
+"les activités et e-mails qu'un utilisateur peut voir et n'exige plus "
+"l'autorisation d'activité. Les champs de suivi requis par un type sont "
+"obligatoires, avec une seule erreur standard par champ."
+
+msgid ""
+"Add spacing between the Edit and View Reports buttons on the cadence detail "
+"board."
+msgstr ""
+"Ajouter un espacement entre les boutons Modifier et Voir les rapports sur le"
+" tableau de détail de la cadence."
+
+msgid ""
+"Assign task and call follow-ups to the record owner. Stop an automatic run "
+"when the record no longer meets the cadence conditions, and cancel what is "
+"still pending. List search covers cadence fields."
+msgstr ""
+"Assigner les suivis de tâche et d'appel au propriétaire de l'enregistrement."
+" Arrêter une exécution automatique lorsque l'enregistrement ne remplit plus "
+"les conditions de la cadence, et annuler ce qui est encore en attente. La "
+"recherche dans la liste couvre les champs de cadence."
+
+msgid ""
+"Honor the Do This delay (minutes, hours, days, months) of a follow-up. "
+"Delayed follow-ups are scheduled and created by a Celery beat task, and the "
+"enrollment stays ongoing while one is pending. A follow-up can also send "
+"through a registered delivery channel, such as a notification, besides a "
+"task, a call or an email. The add button reads Add Follow Up."
+msgstr ""
+"Respecter le délai Faire ceci (minutes, heures, jours, mois) d'un suivi. Les"
+" suivis différés sont planifiés et créés par une tâche Celery beat, et "
+"l'inscription reste en cours tant qu'un suivi est en attente. Un suivi peut "
+"aussi être envoyé via un canal de livraison enregistré, comme une "
+"notification, en plus d'une tâche, d'un appel ou d'un e-mail. Le bouton "
+"d'ajout indique Ajouter un suivi."
+
+msgid ""
+"Add cadence enrollments, so a record can be enrolled and un-enrolled by hand"
+" from its Cadence tab, and each run keeps its own activities. Allow several "
+"first follow-ups, rework the add buttons and highlight the path on hover. "
+"The detail page uses the shared navbar, and the feature registers without "
+"auto-registering every model."
+msgstr ""
+"Ajouter les inscriptions aux cadences, afin qu'un enregistrement puisse être"
+" inscrit et désinscrit manuellement depuis son onglet Cadence, chaque "
+"exécution conservant ses propres activités. Autoriser plusieurs premiers "
+"suivis, retravailler les boutons d'ajout et mettre en évidence le chemin au "
+"survol. La page de détail utilise la barre de navigation partagée, et la "
+"fonctionnalité s'enregistre sans enregistrer automatiquement chaque modèle."
+
+msgid ""
+"Require cadences.view_cadence on the cadence report and navbar. Show the 404"
+" page when the cadence in a report is missing."
+msgstr ""
+"Exiger cadences.view_cadence sur le rapport de cadence et la barre de "
+"navigation. Afficher la page 404 lorsque la cadence d'un rapport est "
+"introuvable."
+
+msgid "Add settings nav description for Cadence."
+msgstr "Ajouter la description de navigation des paramètres pour Cadence."
+
+msgid ""
+"Replace runtime injection with a ViewExtension. Reuse prefetched cadence "
+"conditions on lead record tabs."
+msgstr ""
+"Remplacer l'injection à l'exécution par une ViewExtension. Réutiliser les "
+"conditions de cadence préchargées sur les onglets d'enregistrement de "
+"prospect."
+
+msgid ""
+"Validate outgoing mail configuration before enabling cadence email features."
+msgstr ""
+"Valider la configuration du courrier sortant avant d'activer les fonctions "
+"e-mail des cadences."
+
+msgid ""
+"Use the shared is_active toggle column partial. Derive list column labels "
+"from model verbose_name; wrap remaining form strings with gettext."
+msgstr ""
+"Utiliser la colonne partielle de bascule is_active partagée. Dériver les "
+"libellés des colonnes de liste du verbose_name du modèle ; encapsuler les "
+"chaînes de formulaire restantes avec gettext."
+
+msgid ""
+"Decouple the Cadence tab from generics/CRM into a cadences extension. Apply "
+"runtime viewport fit on the cadence settings view."
+msgstr ""
+"Découpler l'onglet Cadence de generics/CRM vers une extension cadences. "
+"Appliquer l'ajustement dynamique à la fenêtre d'affichage sur la vue des "
+"paramètres de cadence."
+
+msgid ""
+"Stop rendering blank cards for branch parents without a continuation. Extend"
+" the New Lead Outreach demo cadence with a multi-stage follow-up flow."
+msgstr ""
+"Ne plus afficher de cartes vides pour les parents de branche sans suite. "
+"Étendre la cadence de démonstration Nouvelle prise de contact avec un "
+"prospect avec un flux de suivi en plusieurs étapes."
+
+msgid ""
 "Standardized exception chaining in cadence forms to preserve root-cause "
 "tracebacks."
 msgstr ""
+"Chaînage des exceptions standardisé dans les formulaires de cadence pour "
+"préserver les traces d'erreur de la cause racine."
 
 msgid ""
 "Migrated signal and timezone imports to the horilla shims, standardized "
@@ -36,8 +148,9 @@ msgstr ""
 "la conformite pylint."
 
 msgid ""
-"Cadence forms aligned with HorillaModelForm layout: field_order, Meta.fields "
-"= \"__all__\", Meta.exclude, and keep_on_form; save logic and HTMX unchanged."
+"Cadence forms aligned with HorillaModelForm layout: field_order, Meta.fields"
+" = \"__all__\", Meta.exclude, and keep_on_form; save logic and HTMX "
+"unchanged."
 msgstr ""
 "Les formulaires de cadence ont ete alignes sur le layout HorillaModelForm : "
 "field_order, Meta.fields, Meta.exclude et keep_on_form ; logique de "
@@ -63,12 +176,46 @@ msgstr ""
 msgid "Cadences"
 msgstr "Cadences"
 
+msgid "Task"
+msgstr "Tache"
+
+msgid "Call"
+msgstr "Appel"
+
+msgid "Email"
+msgstr "E-mail"
+
 msgid "At least one condition is required."
 msgstr "Au moins une condition est requise."
 
 msgid "Each condition row must include Field, Operator, and Value."
 msgstr ""
 "Chaque ligne de condition doit inclure un champ, un operateur et une valeur."
+
+msgid "Enter number of days"
+msgstr "Saisissez le nombre de jours"
+
+msgid "Enter a number"
+msgstr "Saisissez un nombre"
+
+msgid "Mail Template"
+msgstr "Modele d'e-mail"
+
+msgid "Template"
+msgstr "Modèle"
+
+msgid "The text of the message, rendered for the record."
+msgstr "Le texte du message, rendu pour l'enregistrement."
+
+msgid "Send to"
+msgstr "Envoyer à"
+
+msgid "Who on the record receives this message."
+msgstr "Qui, sur l'enregistrement, reçoit ce message."
+
+#, python-format
+msgid "%(followup_type)s is not an available follow-up type."
+msgstr "%(followup_type)s n'est pas un type de suivi disponible."
 
 msgid "Mail to"
 msgstr "Envoyer le mail a"
@@ -85,6 +232,9 @@ msgstr ""
 "Le suivi par e-mail n'est pas disponible tant qu'un serveur de messagerie "
 "sortant n'est pas configure."
 
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
 msgid "Parent follow-up is required for this stage."
 msgstr "Le suivi parent est requis pour cette etape."
 
@@ -93,6 +243,61 @@ msgstr "Cadence invalide pour la branche."
 
 msgid "Parent must belong to the previous follow-up stage."
 msgstr "Le parent doit appartenir a l'etape de suivi precedente."
+
+msgid "When the previous Task is"
+msgstr "Lorsque la tâche précédente est"
+
+msgid "When the previous Call is"
+msgstr "Lorsque l'appel précédent est"
+
+msgid "When the previous Email is"
+msgstr "Lorsque l'e-mail précédent est"
+
+msgid "When the previous message is"
+msgstr "Lorsque le message précédent est"
+
+msgid "When the previous follow-up is"
+msgstr "Lorsque le suivi précédent est"
+
+msgid "Scheduled"
+msgstr "Planifie"
+
+msgid "Completed"
+msgstr "Termine"
+
+msgid "Overdue"
+msgstr "En retard"
+
+msgid "Cancelled"
+msgstr "Annule"
+
+msgid "Sent"
+msgstr "Envoyé"
+
+msgid "In Progress"
+msgstr "En cours"
+
+msgid "Not Started"
+msgstr "Non commencé"
+
+msgid ""
+"Select one or more cadences. Each starts from its first follow-up, even if "
+"the cadence conditions are not met."
+msgstr ""
+"Sélectionnez une ou plusieurs cadences. Chacune démarre à son premier suivi,"
+" même si les conditions de la cadence ne sont pas remplies."
+
+msgid "Select cadences"
+msgstr "Sélectionner des cadences"
+
+#, python-format
+msgid ""
+"Could not start %(cadence)s: no follow-up could be created. Check that an "
+"outgoing mail server is set up for email follow-ups."
+msgstr ""
+"Impossible de démarrer %(cadence)s : aucun suivi n'a pu être créé. Vérifiez "
+"qu'un serveur de messagerie sortant est configuré pour les suivis par "
+"e-mail."
 
 msgid "Name"
 msgstr "Nom"
@@ -136,18 +341,6 @@ msgstr "Condition de cadence"
 msgid "Cadence Conditions"
 msgstr "Conditions de cadence"
 
-msgid "Task"
-msgstr "Tache"
-
-msgid "Call"
-msgstr "Appel"
-
-msgid "Email"
-msgstr "E-mail"
-
-msgid "Overdue"
-msgstr "En retard"
-
 msgid "Immediately"
 msgstr "Immediatement"
 
@@ -163,48 +356,66 @@ msgstr "Jour"
 msgid "Month"
 msgstr "Mois"
 
-msgid "Follow up"
+msgid "Follow Up"
 msgstr "Suivi"
 
 msgid "Stage number (1 = first follow-up)."
 msgstr "Numero d'etape (1 = premier suivi)."
 
-msgid "Follow up Type"
+msgid "Follow Up Type"
 msgstr "Type de suivi"
 
-msgid "Branched from"
-msgstr "Derive de"
+msgid "Branched From"
+msgstr "Dérivé de"
 
-#, fuzzy
-#| msgid ""
-#| "Set when this step was created from a specific parent card's + (next "
-#| "stage)."
 msgid ""
 "Set when this step was created from a specific parent card’s + (next stage)."
 msgstr ""
-"Defini lorsque cette etape a ete creee depuis le bouton + d'une carte parent "
-"(etape suivante)."
+"Défini lorsque cette étape a été créée depuis le + (étape suivante) d'une "
+"carte parent spécifique."
 
 msgid "Do This"
 msgstr "Faire ceci"
 
-msgid "Do This Value"
-msgstr "Valeur de faire ceci"
+msgid ""
+"When to create this follow-up once it is triggered: immediately, or after a "
+"delay of minutes, hours, days or months."
+msgstr ""
+"Quand créer ce suivi une fois déclenché : immédiatement, ou après un délai "
+"de minutes, d'heures, de jours ou de mois."
 
-msgid "Required for minute/hour/day/month."
-msgstr "Requis pour minute/heure/jour/mois."
+msgid "Wait for"
+msgstr "Attendre"
+
+msgid ""
+"Number of minutes, hours, days or months (the unit chosen in Do This) to "
+"wait before this follow-up is created."
+msgstr ""
+"Nombre de minutes, d'heures, de jours ou de mois (l'unité choisie dans "
+"Action) à attendre avant la création de ce suivi."
 
 msgid "After Previous Status Is"
 msgstr "Apres que le statut precedent soit"
 
-msgid "Required from follow up 2 onwards."
-msgstr "Requis a partir du suivi 2."
+msgid ""
+"Create this follow-up when the previous follow-up reaches this status. "
+"Several follow-ups can use the same status; they are all created together."
+msgstr ""
+"Créer ce suivi lorsque le suivi précédent atteint ce statut. Plusieurs "
+"suivis peuvent utiliser le même statut ; ils sont tous créés ensemble."
 
 msgid "Subject"
 msgstr "Objet"
 
-msgid "Trigger Date + Days"
-msgstr "Date de declenchement + jours"
+msgid "Due Date (days after trigger)"
+msgstr "Date d'échéance (jours après le déclenchement)"
+
+msgid ""
+"Due date of the task, counted in days from the moment this follow-up is "
+"triggered. 0 = due the same day, 1 = due the next day."
+msgstr ""
+"Date d'échéance de la tâche, comptée en jours à partir du moment où ce suivi"
+" est déclenché. 0 = échéance le jour même, 1 = échéance le lendemain."
 
 msgid "Status"
 msgstr "Statut"
@@ -215,37 +426,74 @@ msgstr "Priorite"
 msgid "Task Owner"
 msgstr "Responsable de la tache"
 
+msgid "Assign Task to Record Owner"
+msgstr "Affecter la tâche au propriétaire de l'enregistrement"
+
+msgid ""
+"Give the task to the owner of the enrolled record. Task Owner is used when "
+"the record has no owner, then the creator of the cadence."
+msgstr ""
+"Confier la tâche au propriétaire de l'enregistrement inscrit. Le "
+"propriétaire de la tâche est utilisé lorsque l'enregistrement n'a pas de "
+"propriétaire, puis le créateur de la cadence."
+
 msgid "Call Type"
 msgstr "Type d'appel"
 
 msgid "Call Status"
 msgstr "Statut de l'appel"
 
-msgid "Call Start + Days"
-msgstr "Debut d'appel + jours"
+msgid "Call Date (days after trigger)"
+msgstr "Date de l'appel (jours après le déclenchement)"
+
+msgid ""
+"Start date of the call, counted in days from the moment this follow-up is "
+"triggered. 0 = same day, 1 = next day."
+msgstr ""
+"Date de début de l'appel, comptée en jours à partir du moment où ce suivi "
+"est déclenché. 0 = le jour même, 1 = le lendemain."
 
 msgid "Call Owner"
 msgstr "Responsable de l'appel"
 
+msgid "Assign Call to Record Owner"
+msgstr "Affecter l'appel au propriétaire de l'enregistrement"
+
+msgid ""
+"Give the call to the owner of the enrolled record. Call Owner is used when "
+"the record has no owner, then the creator of the cadence."
+msgstr ""
+"Confier l'appel au propriétaire de l'enregistrement inscrit. Le propriétaire"
+" de l'appel est utilisé lorsque l'enregistrement n'a pas de propriétaire, "
+"puis le créateur de la cadence."
+
 msgid "Purpose"
 msgstr "Objet"
+
+msgid "Mail To"
+msgstr "Envoyer le mail à"
 
 msgid "Recipients for this step. Choose user/email fields from the record"
 msgstr ""
 "Destinataires pour cette etape. Choisissez les champs utilisateur/e-mail du "
 "enregistrement."
 
-msgid "Mail Template"
-msgstr "Modele d'e-mail"
+msgid "Channel Settings"
+msgstr "Paramètres du canal"
 
-msgid "Cadence Follow up"
+msgid ""
+"A delivery channel follow-up: {template_id, to}. template_id is a "
+"notification template, or a mail template for a channel that sends mail."
+msgstr ""
+"Un suivi par canal de diffusion : {template_id, to}. template_id est un "
+"modèle de notification, ou un modèle de mail pour un canal qui envoie des "
+"mails."
+
+msgid "Cadence Follow Up"
 msgstr "Suivi de cadence"
 
-msgid "Cadence Follow ups"
+msgid "Cadence Follow Ups"
 msgstr "Suivis de cadence"
-
-msgid "Follow up 1 can only contain one item."
-msgstr "Le suivi 1 ne peut contenir qu'un seul element."
 
 msgid "Select status condition from previous follow-up."
 msgstr "Selectionnez la condition de statut du suivi precedent."
@@ -254,29 +502,150 @@ msgid "Cannot add this follow-up before creating previous follow-up bucket."
 msgstr ""
 "Impossible d'ajouter ce suivi avant de creer le groupe de suivi precedent."
 
-msgid "Enter value for selected Do This unit."
-msgstr "Entrez la valeur pour l'unite Faire ceci selectionnee."
-
-msgid "This field is required for selected follow-up type."
-msgstr "Ce champ est requis pour le type de suivi selectionne."
+msgid ""
+"No outgoing mail configuration is set up. Please configure a mail server "
+"before adding an email follow-up."
+msgstr ""
+"Aucune configuration de messagerie sortante n'est définie. Veuillez "
+"configurer un serveur de messagerie avant d'ajouter un suivi par e-mail."
 
 msgid "Invalid follow-up type."
 msgstr "Type de suivi invalide."
 
-msgid "Back"
-msgstr "Retour"
+msgid "Ongoing"
+msgstr "En cours"
 
-msgid "Edit"
-msgstr "Modifier"
+msgid "Un-enrolled"
+msgstr "Désinscrit"
 
-msgid "View Reports"
-msgstr "Voir les rapports"
+msgid "Failed"
+msgstr "Echoue"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "Related Content Type"
+msgstr "Type de contenu associé"
+
+msgid "Related To"
+msgstr "Associé à"
+
+msgid "Cadence Status"
+msgstr "Statut de la cadence"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Run"
+msgstr "Exécution"
+
+msgid "1 for the first enrollment, increases each time it is enrolled again."
+msgstr ""
+"1 pour la première inscription, augmente à chaque nouvelle inscription."
+
+msgid "Start Date"
+msgstr "Date de debut"
+
+msgid "End Date"
+msgstr "Date de fin"
+
+msgid "When the enrollment completed, failed or was un-enrolled."
+msgstr ""
+"Date à laquelle l'inscription a été terminée, a échoué ou a été désinscrite."
+
+msgid "Un-enrolled By"
+msgstr "Désinscrit par"
+
+msgid "Cadence Enrollment"
+msgstr "Inscription à une cadence"
+
+msgid "Cadence Enrollments"
+msgstr "Inscriptions aux cadences"
+
+msgid "Stopped"
+msgstr "Arrêté"
+
+msgid "Enrolled"
+msgstr "Inscrit"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Enrollment"
+msgstr "Inscription"
+
+msgid "Scheduled At"
+msgstr "Planifié à"
+
+msgid "Executed At"
+msgstr "Exécuté à"
+
+msgid "Error"
+msgstr "Erreur"
+
+msgid "Cadence Scheduled Follow Up"
+msgstr "Suivi planifié de cadence"
+
+msgid "Cadence Scheduled Follow Ups"
+msgstr "Suivis planifiés de cadence"
+
+msgid "The cadence is inactive."
+msgstr "La cadence est inactive."
+
+msgid "The record no longer meets the cadence conditions."
+msgstr "L'enregistrement ne répond plus aux conditions de la cadence."
+
+msgid "The follow-up's template was not found."
+msgstr "Le modèle du suivi est introuvable."
+
+msgid "No recipient could be resolved."
+msgstr "Aucun destinataire n'a pu être déterminé."
+
+#, python-format
+msgid ""
+"The follow-up type %(followup_type)s is not a built-in or a registered "
+"delivery channel."
+msgstr ""
+"Le type de suivi %(followup_type)s n'est ni un type intégré ni un canal de "
+"diffusion enregistré."
+
+msgid "Nothing could be created."
+msgstr "Rien n'a pu être créé."
+
+msgid "This cadence is not active."
+msgstr "Cette cadence n'est pas active."
+
+msgid "This cadence belongs to a different module."
+msgstr "Cette cadence appartient à un autre module."
+
+msgid "No follow-ups are configured in this cadence."
+msgstr "Aucun suivi n'est configuré dans cette cadence."
+
+msgid "This record is already enrolled in this cadence."
+msgstr "Cet enregistrement est déjà inscrit à cette cadence."
+
+msgid "Records enrolled automatically cannot be un-enrolled."
+msgstr ""
+"Les enregistrements inscrits automatiquement ne peuvent pas être "
+"désinscrits."
+
+msgid "Only a running enrollment can be un-enrolled."
+msgstr "Seule une inscription en cours peut être désinscrite."
+
+msgid "Follow up"
+msgstr "Suivi"
 
 msgid "Actions"
 msgstr "Actions"
 
 msgid "Menu"
 msgstr "Menu"
+
+msgid "Edit"
+msgstr "Modifier"
 
 msgid "Delete"
 msgstr "Supprimer"
@@ -302,37 +671,22 @@ msgstr "Modele d'e-mail"
 msgid "Add follow-up in next stage"
 msgstr "Ajouter un suivi a l'etape suivante"
 
-msgid "Add follow-up in this stage"
-msgstr "Ajouter un suivi a cette etape"
+msgid "Add another follow-up here"
+msgstr "Ajouter un autre suivi ici"
 
 msgid "Add another follow-up in this stage"
 msgstr "Ajouter un autre suivi a cette etape"
 
 msgid ""
 "Get started by adding an Email, Task, or Call follow-up to your Cadence."
-msgstr "Commencez par ajouter un suivi E-mail, Tache ou Appel a votre cadence."
+msgstr ""
+"Commencez par ajouter un suivi E-mail, Tache ou Appel a votre cadence."
 
 msgid "Add Follow Ups"
 msgstr "Ajouter des suivis"
 
-msgid "Add Follow-up"
+msgid "Add Follow Up"
 msgstr "Ajouter un suivi"
-
-msgid "Cadence Name"
-msgstr "Nom de la cadence"
-
-msgid "Start Date"
-msgstr "Date de debut"
-
-msgid "Last Follow-up Response"
-msgstr "Derniere reponse de suivi"
-
-msgid "Next Follow-up"
-msgstr "Prochain suivi"
-
-msgid "No active cadences match this record right now."
-msgstr ""
-"Aucune cadence active ne correspond a cet enregistrement pour le moment."
 
 msgid "Total Triggered Calls"
 msgstr "Total des appels declenches"
@@ -361,6 +715,9 @@ msgstr "E-mails ouverts"
 msgid "Failed Mails"
 msgstr "E-mails echoues"
 
+msgid "Back"
+msgstr "Retour"
+
 msgid "Report"
 msgstr "Rapport"
 
@@ -379,11 +736,14 @@ msgstr "Taches en attente"
 msgid "Unresolved"
 msgstr "Non resolu"
 
+msgid "Un-enroll this record? Its open follow-ups will be cancelled."
+msgstr "Désinscrire cet enregistrement ? Ses suivis ouverts seront annulés."
+
+msgid "Un-enroll"
+msgstr "Désinscrire"
+
 msgid "Mail Configuration Required"
 msgstr "Configuration de messagerie requise"
-
-msgid "Close"
-msgstr "Fermer"
 
 msgid "Cannot add Email Follow-up"
 msgstr "Impossible d'ajouter un suivi par e-mail"
@@ -396,20 +756,11 @@ msgstr ""
 msgid "Configure"
 msgstr "Configurer"
 
+msgid "No follow-ups have been triggered yet."
+msgstr "Aucun suivi n'a encore été déclenché."
+
 msgid "Follow-Up"
 msgstr "Suivi"
-
-msgid "Completed"
-msgstr "Termine"
-
-msgid "Pending"
-msgstr "En attente"
-
-msgid "Scheduled"
-msgstr "Planifie"
-
-msgid "Cancelled"
-msgstr "Annule"
 
 msgid "Email Template"
 msgstr "Modele d'e-mail"
@@ -423,16 +774,34 @@ msgstr "Rejete"
 msgid "Opened"
 msgstr "Ouvert"
 
-msgid "Failed"
-msgstr "Echoue"
+msgid "Automate sequences of follow-ups for your records."
+msgstr "Automatisez des séquences de suivis pour vos enregistrements."
 
 msgid "New"
 msgstr "Nouveau"
 
-#, fuzzy
-#| msgid "Cadence Conditions"
-msgid "Conditions"
-msgstr "Conditions de cadence"
+msgid "View Reports"
+msgstr "Voir les rapports"
+
+msgid "Invalid model for cadence."
+msgstr "Modèle invalide pour la cadence."
+
+msgid "Cadences are not enabled for this model."
+msgstr "Les cadences ne sont pas activées pour ce modèle."
+
+msgid "You don't have permission to change this record."
+msgstr "Vous n'avez pas la permission de modifier cet enregistrement."
+
+msgid "Enroll Cadence"
+msgstr "Inscrire à une cadence"
+
+#, python-format
+msgid "Enrolled in %(cadences)s."
+msgstr "Inscrit à %(cadences)s."
+
+#, python-format
+msgid "Un-enrolled from %(cadence)s."
+msgstr "Désinscrit de %(cadence)s."
 
 msgid "Follow-up removed."
 msgstr "Suivi supprime."
@@ -443,9 +812,6 @@ msgstr ""
 "Supprimez ou reaffectez les suivis dans les etapes ulterieures avant de "
 "supprimer cette etape."
 
-msgid "Next Follow-up Response"
-msgstr "Prochaine reponse de suivi"
-
 msgid "Invalid model for cadence tab."
 msgstr "Modele invalide pour l'onglet cadence."
 
@@ -454,3 +820,35 @@ msgstr "Objet introuvable."
 
 msgid "You don't have permission to view this item."
 msgstr "Vous n'avez pas la permission de voir cet element."
+
+#, python-format
+msgid "View and manage the cadences this %(name)s is enrolled in."
+msgstr ""
+"Consultez et gérez les cadences auxquelles ce(tte) %(name)s est inscrit(e)."
+
+msgid "Enroll"
+msgstr "Inscrire"
+
+msgid "List Fields"
+msgstr "Champs de la liste"
+
+msgid "Cadence Name"
+msgstr "Nom de la cadence"
+
+msgid "Completed Date"
+msgstr "Date d'achèvement"
+
+msgid "Enrolled By"
+msgstr "Inscrit par"
+
+msgid "Un-enrolled Date"
+msgstr "Date de désinscription"
+
+msgid "Member Status"
+msgstr "Statut du membre"
+
+msgid "Last Follow-up"
+msgstr "Dernier suivi"
+
+msgid "This record is not enrolled in any cadence yet."
+msgstr "Cet enregistrement n'est encore inscrit à aucune cadence."

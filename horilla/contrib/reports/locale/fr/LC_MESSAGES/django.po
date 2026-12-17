@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -22,56 +22,170 @@ msgstr ""
 "des modules du systeme."
 
 msgid ""
+"Report and folder actions follow the own-record permissions, and chart and "
+"dashboard actions a user cannot use are hidden. The favourite star toggles "
+"in the browser, the discard button of a report has its own icon, and the "
+"reload button is called Refresh."
+msgstr ""
+"Les actions sur les rapports et les dossiers suivent les permissions sur les"
+" enregistrements personnels, et les actions de graphique et de tableau de "
+"bord qu'un utilisateur ne peut pas utiliser sont masquées. L'étoile des "
+"favoris bascule dans le navigateur, le bouton d'abandon d'un rapport a sa "
+"propre icône, et le bouton de rechargement s'appelle Actualiser."
+
+msgid "A product tour walks through reports."
+msgstr "Une visite guidée présente les rapports."
+
+msgid ""
+"The reports sidebar is shared, and the chart menu uses hx_anchor. Folder "
+"pages share one breadcrumb trail."
+msgstr ""
+"La barre latérale des rapports est partagée, et le menu du graphique utilise"
+" hx_anchor. Les pages de dossiers partagent un même fil d'Ariane."
+
+msgid ""
+"Search reports and report folders. A missing filtered report returns 404. "
+"Delete follows the shared delete and delete-own rules. Reports are included "
+"in global search, and list search covers report fields."
+msgstr ""
+"Recherche de rapports et de dossiers de rapports. Un rapport filtré "
+"introuvable renvoie une erreur 404. La suppression suit les règles partagées"
+" de suppression et de suppression des enregistrements personnels. Les "
+"rapports sont inclus dans la recherche globale, et la recherche dans les "
+"listes couvre les champs des rapports."
+
+msgid ""
+"Redesign the report page, filter panel and related-field filters, and limit "
+"related fields in pickers to user relations. Apply view-own and export-own "
+"to report rows, exports and lists. The Detail Table uses the generic list "
+"scroll, can be added to a dashboard, and Save and Discard return to the "
+"detail URL."
+msgstr ""
+"Refonte de la page de rapport, du panneau de filtres et des filtres de "
+"champs liés, et limitation des champs liés dans les sélecteurs aux relations"
+" utilisateur. Application des permissions de consultation et d'export des "
+"enregistrements personnels aux lignes de rapport, aux exports et aux listes."
+" Le tableau détaillé utilise le défilement générique des listes, peut être "
+"ajouté à un tableau de bord, et Enregistrer et Abandonner ramènent à l'URL "
+"de détail."
+
+msgid "Show the close button as soon as the report edit panel opens."
+msgstr ""
+"Afficher le bouton de fermeture dès l'ouverture du panneau de modification "
+"du rapport."
+
+msgid "Convert lazy field labels to strings when exporting a report to Excel."
+msgstr ""
+"Conversion des libellés de champs différés en chaînes lors de l'export d'un "
+"rapport vers Excel."
+
+msgid ""
+"Accept custom fields as report columns, including detail virtual fields."
+msgstr ""
+"Acceptation des champs personnalisés comme colonnes de rapport, y compris "
+"les champs virtuels de détail."
+
+msgid ""
+"Reduce default-report database queries. Refresh the sub-sidebar when "
+"switching main sections."
+msgstr ""
+"Réduction des requêtes de base de données des rapports par défaut. "
+"Actualisation de la sous-barre latérale lors du changement de section "
+"principale."
+
+msgid ""
+"Show a single empty-state message when a report has no data. Close cross-"
+"tenant and privilege-escalation gaps in the Reports API."
+msgstr ""
+"Affichage d'un message d'état vide unique lorsqu'un rapport ne contient "
+"aucune donnée. Correction des failles inter-locataires et d'élévation de "
+"privilèges dans l'API des rapports."
+
+msgid ""
+"Derive list column labels from model verbose_name; mark empty-state "
+"no_record_msg strings for translation; stop forcing labels to title case; "
+"wrap remaining user-facing strings with gettext."
+msgstr ""
+"Déduction des libellés de colonnes de liste à partir du verbose_name du "
+"modèle ; marquage des chaînes no_record_msg d'état vide pour la traduction ;"
+" fin de la mise en majuscules forcée des libellés ; encapsulation des autres"
+" chaînes visibles par l'utilisateur avec gettext."
+
+msgid ""
+"Fit reports folder and list views to the viewport instead of overflowing."
+msgstr ""
+"Ajustement des vues de dossiers et de listes de rapports à la fenêtre "
+"d'affichage au lieu de déborder."
+
+msgid ""
+"Pass the viewing user into currency display helpers so report pivot amounts "
+"respect the user's number_format preference."
+msgstr ""
+"Transmission de l'utilisateur connecté aux fonctions d'affichage des devises"
+" afin que les montants des tableaux croisés dynamiques respectent sa "
+"préférence number_format."
+
+msgid ""
 "Seed default CRM reports and extend the engine to load them. Add an empty "
 "state for report filters and refresh report-detail navbar button styles. "
 "Store relative referer URLs with a full-nav fallback from report detail."
 msgstr ""
+"Ajout des rapports CRM par défaut et extension du moteur pour les charger. "
+"Ajout d'un état vide pour les filtres de rapport et actualisation des styles"
+" des boutons de la barre de navigation du détail d'un rapport. Stockage des "
+"URL de référence relatives avec une navigation complète de secours depuis le"
+" détail d'un rapport."
 
 msgid ""
 "Gate report export through export permissions and get_export_queryset / "
 "is_exportable_field helpers."
 msgstr ""
+"Contrôle de l'export des rapports via les permissions d'export et les "
+"fonctions get_export_queryset / is_exportable_field."
 
 msgid ""
 "Avoid RelatedObjectDoesNotExist in create-report form_invalid when related "
 "objects are missing."
 msgstr ""
+"Évitement de RelatedObjectDoesNotExist dans form_invalid de création de "
+"rapport lorsque des objets liés sont manquants."
 
 msgid ""
 "Re-raise HttpNotFound with exception chaining in report detail, export, and "
 "CRUD views to preserve context."
 msgstr ""
+"Relance de HttpNotFound avec chaînage d'exceptions dans les vues de détail, "
+"d'export et CRUD des rapports afin de préserver le contexte."
 
 msgid ""
 "Added pivot cell active state and filter badge with clear action. Fixed "
 "detail table filtering for empty and null pivot group values."
 msgstr ""
+"Ajout de l'état actif des cellules du tableau croisé dynamique et d'un badge"
+" de filtre avec action d'effacement. Correction du filtrage du tableau "
+"détaillé pour les valeurs de groupe vides et nulles."
 
 msgid ""
 "Removed redundant fields attributes superseded by form_class on report CRUD "
 "views, standardized first-party import groups, and added docstrings for "
 "pylint compliance."
 msgstr ""
-"Suppression des attributs de champs redondants remplaces par form_class dans "
-"les vues CRUD des rapports, standardisation des imports et ajout de "
+"Suppression des attributs de champs redondants remplaces par form_class dans"
+" les vues CRUD des rapports, standardisation des imports et ajout de "
 "docstrings pour la conformite pylint."
 
-#, fuzzy
-#| msgid ""
-#| "Report forms aligned with HorillaModelForm layout: field_order and "
-#| "Meta.fields = \"__all__\" with Meta.exclude; folder and column HTMX "
-#| "unchanged."
 msgid ""
 "Report forms aligned with ModelForm layout: field_order and Meta.fields = "
 "\"__all__\" with Meta.exclude; folder and column HTMX unchanged."
 msgstr ""
-"Formulaires de rapports alignes sur le layout HorillaModelForm : field_order "
-"et Meta.fields avec Meta.exclude ; HTMX du dossier et de la colonne inchange."
+"Formulaires de rapports alignés sur la disposition de ModelForm : "
+"field_order et Meta.fields = \"__all__\" avec Meta.exclude ; HTMX du dossier"
+" et de la colonne inchangé."
 
 msgid ""
 "Release 1.10: reports ship under contrib with app label reports. Cross-app "
-"report wiring, ContentType references, namespaces, and registrations updated "
-"for the contrib naming scheme."
+"report wiring, ContentType references, namespaces, and registrations updated"
+" for the contrib naming scheme."
 msgstr ""
 "Version 1.10 : les rapports sont integres sous contrib avec le label "
 "d'application reports. Cablage des rapports inter-applications, references "
@@ -88,25 +202,19 @@ msgstr ""
 
 msgid ""
 "Added support for advanced chart types including Treemap, Area charts, "
-"Heatmaps, Sankey diagrams, and Radar charts. Improved compatibility with the "
-"new visualization and analytics framework."
+"Heatmaps, Sankey diagrams, and Radar charts. Improved compatibility with the"
+" new visualization and analytics framework."
 msgstr ""
 "Ajout du support pour les types de graphiques avances incluant Treemap, "
 "graphiques en aire, cartes thermiques, diagrammes de Sankey et graphiques "
 "radar. Compatibilite amelioree avec le nouveau framework de visualisation."
 
-#, fuzzy
-#| msgid ""
-#| "Migrated from Django AppConfig to Horilla AppLauncher and and "
-#| "replacedDjango utilities with horilla.utils.decorators, "
-#| "horilla.utils.translation,and horilla.shortcuts where applicable."
 msgid ""
 "Migrated from AppConfig to AppLauncher and and replacedutilities with "
 "utils.decorators, utils.translation,and shortcuts where applicable."
 msgstr ""
-"Migration de Django AppConfig vers Horilla AppLauncher et remplacement des "
-"utilitaires Django par horilla.utils.decorators, horilla.utils.translation "
-"et horilla.shortcuts selon le cas."
+"Migration d'AppConfig vers AppLauncher et remplacement des utilitaires par "
+"utils.decorators, utils.translation et shortcuts le cas échéant."
 
 msgid "Reports"
 msgstr "Rapports"
@@ -119,6 +227,9 @@ msgstr "Nom du dossier"
 
 msgid "Folder"
 msgstr "Dossier"
+
+msgid "Favourited By"
+msgstr "Mis en favori par"
 
 msgid "Folder Owner"
 msgstr "Proprietaire du dossier"
@@ -189,26 +300,45 @@ msgstr "Champ secondaire"
 msgid "Value Field (Y-axis)"
 msgstr "Champ de valeur (axe Y)"
 
+msgid "Show Largest Groups"
+msgstr "Afficher les plus grands groupes"
+
+msgid ""
+"Keep only the largest groups of the first row group, ranked by the first "
+"aggregate column (record count when there is none). The chart, pivot and "
+"details all show only these groups; empty shows all."
+msgstr ""
+"Ne conserver que les plus grands groupes du premier groupe de lignes, "
+"classés selon la première colonne d'agrégation (nombre d'enregistrements "
+"s'il n'y en a pas). Le graphique, le tableau croisé dynamique et les détails"
+" n'affichent que ces groupes ; laissez vide pour tout afficher."
+
 msgid "Report"
 msgstr "Rapport"
 
-msgid "breadcrumb"
-msgstr ""
+msgid "Model"
+msgstr "Modèle"
 
-msgid "Folders"
-msgstr "Dossiers"
+msgid "Record ID"
+msgstr "ID de l'enregistrement"
 
-msgid "All Folders"
-msgstr "Tous les dossiers"
+msgid "Snapshot Date"
+msgstr "Date de l'instantané"
 
-msgid "Favourites"
-msgstr "Favoris"
+msgid "Values"
+msgstr "Valeurs"
 
-msgid "All Reports"
-msgstr "Tous les rapports"
+msgid "Company"
+msgstr "Entreprise"
 
-msgid "You are already selected this field"
-msgstr "Ce champ est deja selectionne"
+msgid "Historical Snapshot"
+msgstr "Instantané historique"
+
+msgid "Historical Snapshots"
+msgstr "Instantanés historiques"
+
+msgid "Record"
+msgstr "Enregistrement"
 
 msgid "No matching columns found"
 msgstr "Aucune colonne correspondante trouvee"
@@ -252,6 +382,42 @@ msgstr "Erreur"
 msgid "Configuration not supported"
 msgstr "Configuration non prise en charge"
 
+msgid "AND"
+msgstr "ET"
+
+msgid "OR"
+msgstr "OU"
+
+msgid "Select Field"
+msgstr "Sélectionner un champ"
+
+msgid "Remove Filter"
+msgstr "Supprimer le filtre"
+
+msgid "In"
+msgstr "Dans"
+
+msgid "Select Value(s)"
+msgstr "Sélectionner une ou plusieurs valeurs"
+
+msgid "Value"
+msgstr "Valeur"
+
+msgid "Start"
+msgstr "Début"
+
+msgid "End"
+msgstr "Fin"
+
+msgid "No Value Needed"
+msgstr "Aucune valeur requise"
+
+msgid "Operator"
+msgstr "Opérateur"
+
+msgid "Enter Value"
+msgstr "Saisir une valeur"
+
 msgid "Columns"
 msgstr "Colonnes"
 
@@ -269,6 +435,14 @@ msgstr "Rechercher"
 
 msgid "Selected Columns"
 msgstr "Colonnes selectionnees"
+
+msgid "No Columns Selected"
+msgstr "Aucune colonne sélectionnée"
+
+msgid "Click + next to a column above to show it in the report."
+msgstr ""
+"Cliquez sur + à côté d'une colonne ci-dessus pour l'afficher dans le "
+"rapport."
 
 msgid "Grouped Columns"
 msgstr "Colonnes groupees"
@@ -294,20 +468,91 @@ msgstr "Maximum"
 msgid "Min"
 msgstr "Minimum"
 
-msgid "Seacrch"
-msgstr "Rechercher"
-
-msgid "Apply Filters"
-msgstr "Appliquer les filtres"
-
-msgid "value1,value2"
+msgid ""
+"Keeps only the largest groups of the first row group, ranked by the first "
+"aggregate column (record count when there is none). The chart, pivot and "
+"details all show only these groups."
 msgstr ""
+"Ne conserve que les plus grands groupes du premier groupe de lignes, classés"
+" selon la première colonne d'agrégation (nombre d'enregistrements s'il n'y "
+"en a pas). Le graphique, le tableau croisé dynamique et les détails "
+"n'affichent que ces groupes."
 
-msgid "Select..."
-msgstr "Selectionner..."
+msgid "All groups"
+msgstr "Tous les groupes"
 
-msgid "No filters applied. Add a filter to refine your results."
+msgid "Top"
+msgstr "Premiers"
+
+msgid "No Grouped Columns Added"
+msgstr "Aucune colonne groupée ajoutée"
+
+msgid ""
+"Click R, C or A next to a column to group rows, split columns or aggregate."
 msgstr ""
+"Cliquez sur R, C ou A à côté d'une colonne pour regrouper les lignes, "
+"scinder les colonnes ou agréger."
+
+msgid "Applied Filters"
+msgstr "Filtres appliqués"
+
+msgid "Clear All"
+msgstr "Tout effacer"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "No Filters Added"
+msgstr "Aucun filtre ajouté"
+
+msgid "Use Add Filter to narrow down the records in this report."
+msgstr ""
+"Utilisez Ajouter un filtre pour affiner les enregistrements de ce rapport."
+
+msgid "Add Filter"
+msgstr "Ajouter un filtre"
+
+msgid "Drag to move"
+msgstr "Glisser pour déplacer"
+
+msgid "Filters"
+msgstr "Filtres"
+
+msgid "Shrink panel"
+msgstr "Réduire le panneau"
+
+msgid "Expand panel"
+msgstr "Agrandir le panneau"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Add More Filter"
+msgstr "Ajouter un autre filtre"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Drag to resize width (left)"
+msgstr "Glisser pour redimensionner la largeur (gauche)"
+
+msgid "Drag to resize width (right)"
+msgstr "Glisser pour redimensionner la largeur (droite)"
+
+msgid "Drag to resize height"
+msgstr "Glisser pour redimensionner la hauteur"
+
+msgid "All Reports"
+msgstr "Tous les rapports"
+
+msgid "Folders"
+msgstr "Dossiers"
+
+msgid "All Folders"
+msgstr "Tous les dossiers"
+
+msgid "Favourites"
+msgstr "Favoris"
 
 msgid "Report:"
 msgstr "Rapport :"
@@ -321,9 +566,6 @@ msgstr "Enregistrer"
 msgid "Discard Changes"
 msgstr "Annuler les modifications"
 
-msgid "Close"
-msgstr "Fermer"
-
 msgid "Close Panel"
 msgstr "Fermer le panneau"
 
@@ -332,9 +574,6 @@ msgstr "Modifier le rapport"
 
 msgid "Edit"
 msgstr "Modifier"
-
-msgid "Actions"
-msgstr "Actions"
 
 msgid "You have unsaved changes. Click"
 msgstr "Vous avez des modifications non enregistrees. Cliquez sur"
@@ -348,17 +587,51 @@ msgstr "Annuler"
 msgid "to revert."
 msgstr "pour revenir en arriere."
 
-msgid "Detail table"
-msgstr "Tableau detaille"
+msgid "Edit Grouping"
+msgstr "Modifier le regroupement"
 
-msgid "Filtered by pivot:"
-msgstr "Filtre par pivot :"
+msgid "Rows"
+msgstr "Lignes"
 
-msgid "Clear pivot filter"
-msgstr "Effacer le filtre pivot"
+msgid "None"
+msgstr "Aucun"
 
-msgid "Pivot table"
-msgstr "Tableau croise dynamique"
+msgid "Edit Filters"
+msgstr "Modifier les filtres"
+
+msgid "Pivot"
+msgstr "Tableau croisé dynamique"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Chart"
+msgstr "Graphique"
+
+msgid "No data available"
+msgstr "Aucune donnée disponible"
+
+msgid "Detail Table"
+msgstr "Tableau détaillé"
+
+#, python-format
+msgid "Top %(shown)s of %(total)s %(field)s"
+msgstr "Top %(shown)s sur %(total)s %(field)s"
+
+msgid "Filtered By Pivot:"
+msgstr "Filtré par le tableau croisé :"
+
+msgid "Clear Pivot Filter"
+msgstr "Effacer le filtre du tableau croisé"
+
+msgid "Add to Dashboard"
+msgstr "Ajouter au tableau de bord"
+
+msgid "Pivot Table"
+msgstr "Tableau croisé dynamique"
+
+msgid "All"
+msgstr "Tous"
 
 msgid "Report Chart"
 msgstr "Graphique du rapport"
@@ -372,11 +645,26 @@ msgstr "Exporter en PDF"
 msgid "Export as PNG"
 msgstr "Exporter en PNG"
 
-msgid "Add to Dashboard"
-msgstr "Ajouter au tableau de bord"
-
 msgid "Record Count:"
 msgstr "Nombre d'enregistrements :"
+
+msgid "Select Default Reports"
+msgstr "Selectionner les rapports par defaut"
+
+msgid "Select All"
+msgstr "Tout selectionner"
+
+msgid "selected"
+msgstr "sélectionné(s)"
+
+msgid "No reports found."
+msgstr "Aucun rapport trouve."
+
+msgid "Create"
+msgstr "Creer"
+
+msgid "All default reports are already added."
+msgstr "Tous les rapports par défaut sont déjà ajoutés."
 
 msgid "Favourite"
 msgstr "Favori"
@@ -387,32 +675,233 @@ msgstr "Deplacer"
 msgid "Delete"
 msgstr "Supprimer"
 
-msgid "Select Default Reports"
-msgstr "Selectionner les rapports par defaut"
+#, python-format
+msgid "Sum of %(field)s"
+msgstr "Somme de %(field)s"
 
-msgid "Select All"
-msgstr "Tout selectionner"
+#, python-format
+msgid "Avg of %(field)s"
+msgstr "Moyenne de %(field)s"
 
-msgid "Create"
-msgstr "Creer"
+#, python-format
+msgid "Count of %(field)s"
+msgstr "Nombre de %(field)s"
 
-msgid "No reports found."
-msgstr "Aucun rapport trouve."
+#, python-format
+msgid "Max of %(field)s"
+msgstr "Max de %(field)s"
 
-msgid "New Report"
-msgstr "Nouveau rapport"
+#, python-format
+msgid "Min of %(field)s"
+msgstr "Min de %(field)s"
+
+msgid "Getting Started with Reports"
+msgstr "Premiers pas avec les rapports"
+
+msgid ""
+"Open the gear to load ready-made reports, so you do not have to start from "
+"scratch."
+msgstr ""
+"Ouvrez l'engrenage pour charger des rapports prêts à l'emploi, afin de ne "
+"pas partir de zéro."
+
+msgid "Reports turn your CRM data into tables and charts."
+msgstr ""
+"Les rapports transforment vos données CRM en tableaux et en graphiques."
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Click the gear for more options."
+msgstr "Cliquez sur l'engrenage pour plus d'options."
 
 msgid "Load Default Reports"
 msgstr "Charger les rapports par defaut"
 
+msgid "Adds ready-made reports so you do not have to start from scratch."
+msgstr "Ajoute des rapports prêts à l'emploi pour ne pas partir de zéro."
+
+msgid "Choose the ready-made reports you want to add."
+msgstr "Choisissez les rapports prêts à l'emploi que vous souhaitez ajouter."
+
+msgid "Tick this to choose every report at once."
+msgstr "Cochez cette case pour sélectionner tous les rapports en une fois."
+
+msgid "The Reports"
+msgstr "Les rapports"
+
+msgid "Or tick only the ones you need."
+msgstr "Ou cochez uniquement ceux dont vous avez besoin."
+
+msgid "Click Create to add them to your reports."
+msgstr "Cliquez sur Créer pour les ajouter à vos rapports."
+
+msgid "Inside a Report"
+msgstr "Dans un rapport"
+
+msgid ""
+"The summary, the pivot table, the list of records and the chart of a report."
+msgstr ""
+"Le résumé, le tableau croisé dynamique, la liste des enregistrements et le "
+"graphique d'un rapport."
+
+msgid "Your Report"
+msgstr "Votre rapport"
+
+msgid "The report's name, and the kind of record it covers."
+msgstr "Le nom du rapport et le type d'enregistrement qu'il couvre."
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Go back to the list of reports."
+msgstr "Retourner à la liste des rapports."
+
+msgid "Refresh the report with the latest data."
+msgstr "Actualiser le rapport avec les dernières données."
+
+msgid "Change the report: its columns, grouping and filters."
+msgstr "Modifier le rapport : ses colonnes, son regroupement et ses filtres."
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Save the report as an Excel or CSV file."
+msgstr "Enregistrer le rapport sous forme de fichier Excel ou CSV."
+
+msgid "How many records are in this report."
+msgstr "Nombre d'enregistrements dans ce rapport."
+
+msgid ""
+"How the records are grouped, for example by industry. Click it to change it."
+msgstr ""
+"La façon dont les enregistrements sont regroupés, par exemple par secteur "
+"d'activité. Cliquez dessus pour la modifier."
+
+msgid ""
+"The conditions that narrow the records. None means every record is included."
+msgstr ""
+"Les conditions qui restreignent les enregistrements. Aucune signifie que "
+"tous les enregistrements sont inclus."
+
+msgid "No Data Yet"
+msgstr "Pas encore de données"
+
+msgid ""
+"This report has no records yet. It fills in when there is data to show; use "
+"Refresh to update it."
+msgstr ""
+"Ce rapport ne contient pas encore d'enregistrements. Il se remplira dès "
+"qu'il y aura des données à afficher ; utilisez Actualiser pour le mettre à "
+"jour."
+
+msgid "Pivot, Details, Chart"
+msgstr "Tableau croisé, détails, graphique"
+
+msgid "Show the same data as a table of totals, a list or a chart."
+msgstr ""
+"Affichez les mêmes données sous forme de tableau de totaux, de liste ou de "
+"graphique."
+
+msgid "The records counted and added up for each group."
+msgstr "Les enregistrements comptés et additionnés pour chaque groupe."
+
+msgid "Every record behind the numbers. Click a heading to sort."
+msgstr ""
+"Chaque enregistrement derrière les chiffres. Cliquez sur un en-tête pour "
+"trier."
+
+msgid "Show this table on a dashboard."
+msgstr "Afficher ce tableau sur un tableau de bord."
+
+msgid "The same numbers as a chart."
+msgstr "Les mêmes chiffres sous forme de graphique."
+
+msgid "Chart Options"
+msgstr "Options du graphique"
+
+msgid ""
+"Change the chart type, save it as a PDF or PNG, or add it to a dashboard."
+msgstr ""
+"Changez le type de graphique, enregistrez-le en PDF ou PNG, ou ajoutez-le à "
+"un tableau de bord."
+
+msgid "Last 7 Days"
+msgstr "7 derniers jours"
+
+msgid "Last 30 Days"
+msgstr "30 derniers jours"
+
+msgid "Last 90 Days"
+msgstr "90 derniers jours"
+
+msgid "Next 7 Days"
+msgstr "7 prochains jours"
+
+msgid "Next 30 Days"
+msgstr "30 prochains jours"
+
+msgid "Next 90 Days"
+msgstr "90 prochains jours"
+
+msgid "Last Week"
+msgstr "Semaine dernière"
+
+msgid "Next Week"
+msgstr "Semaine prochaine"
+
+msgid "Last Month"
+msgstr "Mois dernier"
+
+msgid "Next Month"
+msgstr "Mois prochain"
+
+msgid "This Quarter"
+msgstr "Ce trimestre"
+
+msgid "Last Quarter"
+msgstr "Trimestre dernier"
+
+msgid "Next Quarter"
+msgstr "Trimestre prochain"
+
+msgid "Last Year"
+msgstr "Année dernière"
+
+msgid "Next Year"
+msgstr "Année prochaine"
+
+msgid "Is Me"
+msgstr "Est moi"
+
+msgid "New Report"
+msgstr "Nouveau rapport"
+
 msgid "New Folder"
 msgstr "Nouveau dossier"
 
-msgid "Name"
-msgstr "Nom"
-
 msgid "Type"
 msgstr "Type"
+
+msgid "You don't have permission to delete this folder."
+msgstr "Vous n'avez pas la permission de supprimer ce dossier."
+
+#, python-format
+msgid ""
+"%(created)s report(s) loaded successfully. %(skipped)s report(s) already "
+"exist and were skipped."
+msgstr ""
+"%(created)s rapport(s) chargé(s) avec succès. %(skipped)s rapport(s) "
+"existent déjà et ont été ignorés."
+
+msgid "Reports loaded successfully"
+msgstr "Rapports chargés avec succès"
+
+msgid "All selected reports already exist"
+msgstr "Tous les rapports sélectionnés existent déjà"
+
+msgid "No reports were processed"
+msgstr "Aucun rapport n'a été traité"
 
 msgid "Average"
 msgstr "Moyenne"
@@ -442,8 +931,32 @@ msgstr "Empiler par (deuxieme groupe)"
 msgid "Y-axis (Value)"
 msgstr "Axe Y (Valeur)"
 
+msgid "Second Y-axis (compare with)"
+msgstr "Second axe Y (comparer avec)"
+
+msgid ""
+"Module not found: the model linked to this report no longer exists. The "
+"report has been deleted."
+msgstr ""
+"Module introuvable : le modèle lié à ce rapport n'existe plus. Le rapport a "
+"été supprimé."
+
+msgid ""
+"Module not found: the model linked to this report no longer exists, and the "
+"report is used by a dashboard component, so it could not be deleted."
+msgstr ""
+"Module introuvable : le modèle lié à ce rapport n'existe plus, et le rapport"
+" est utilisé par un composant de tableau de bord ; il n'a donc pas pu être "
+"supprimé."
+
+msgid "No records found"
+msgstr "Aucun enregistrement trouvé"
+
 msgid "Invalid field '{}'. This field does not exist on the model."
 msgstr "Champ '{}' invalide. Ce champ n'existe pas dans le modele."
 
 msgid "Invalid filter value: {}"
 msgstr "Valeur de filtre invalide : {}"
+
+msgid "Unspecified (-)"
+msgstr "Non spécifié (-)"

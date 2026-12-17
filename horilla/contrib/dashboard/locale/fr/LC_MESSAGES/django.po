@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -22,26 +22,161 @@ msgstr ""
 "interactifs."
 
 msgid ""
-"Store relative referer URLs and fall back to full navigation from dashboard "
-"views. Use the theme primary color for the home dashboard record-count label."
+"Components follow the dashboard's permissions and the own-record "
+"permissions, and folders show only what the user may view. Home tiles are "
+"limited to the records the user may view, by the rule of the list views, and"
+" home shows deal counts. Each component has a description under its title, "
+"and Is Default is explained. A component requires what it needs, with the "
+"required fields marked. A dashboard's toggles and favourite star update in "
+"place, and the drag handle and component menus sit below page overlays."
 msgstr ""
+"Les composants suivent les permissions du tableau de bord et les permissions"
+" sur ses propres enregistrements, et les dossiers n'affichent que ce que "
+"l'utilisateur peut consulter. Les vignettes de l'accueil sont limitées aux "
+"enregistrements que l'utilisateur peut consulter, selon la règle des vues en"
+" liste, et l'accueil affiche le nombre d'affaires. Chaque composant a une "
+"description sous son titre, et « Par défaut » est expliqué. Un composant "
+"exige ce dont il a besoin, les champs obligatoires étant signalés. Les "
+"bascules et l'étoile de favori d'un tableau de bord se mettent à jour sur "
+"place, et la poignée de déplacement et les menus des composants passent sous"
+" les superpositions de page."
+
+msgid ""
+"The home page is a short set of KPIs, charts and tables. Created and updated"
+" fields are offered when a component picks its fields."
+msgstr ""
+"La page d'accueil est un court ensemble d'indicateurs clés, de graphiques et"
+" de tableaux. Les champs de création et de mise à jour sont proposés "
+"lorsqu'un composant choisit ses champs."
+
+msgid ""
+"Named date-range presets on the home and dashboard date filter. Table "
+"components load their columns when the type changes to table. Empty Leads "
+"charts on the home page keep their titles. A product tour walks through the "
+"Home page. Folder pages share one breadcrumb trail, and the sidebar uses "
+"hx_anchor."
+msgstr ""
+"Préréglages de plages de dates nommés sur le filtre de dates de l'accueil et"
+" du tableau de bord. Les composants de type tableau chargent leurs colonnes "
+"lorsque le type passe à tableau. Les graphiques de prospects vides de la "
+"page d'accueil conservent leurs titres. Une visite guidée du produit "
+"présente la page d'accueil. Les pages de dossier partagent un même fil "
+"d'Ariane, et la barre latérale utilise hx_anchor."
+
+msgid ""
+"Add a Get started guide on the home page, with steps contributed by each "
+"app. Skip For Now moves to the next step, the guide names the company, and "
+"its buttons use the default size. Search dashboard and folder pages. Enforce"
+" own-dashboard and own-component permissions. Delete follows the shared "
+"delete and delete-own rules. Dashboards are included in global search."
+msgstr ""
+"Ajouter un guide « Pour commencer » sur la page d'accueil, avec des étapes "
+"fournies par chaque application. « Passer pour l'instant » passe à l'étape "
+"suivante, le guide nomme l'entreprise et ses boutons utilisent la taille par"
+" défaut. Rechercher dans les pages de tableau de bord et de dossier. "
+"Appliquer les permissions sur ses propres tableaux de bord et composants. La"
+" suppression suit les règles partagées de suppression et de suppression de "
+"ses propres enregistrements. Les tableaux de bord sont inclus dans la "
+"recherche globale."
+
+msgid ""
+"Build table pages, sorting and exports from one queryset that respects "
+"record visibility. Report components use the report's filters, a report "
+"Detail Table can be placed on a dashboard, and activities can be added as "
+"components."
+msgstr ""
+"Construire les pages de tableau, le tri et les exports à partir d'un seul "
+"queryset qui respecte la visibilité des enregistrements. Les composants de "
+"rapport utilisent les filtres du rapport, un tableau détaillé de rapport "
+"peut être placé sur un tableau de bord, et les activités peuvent être "
+"ajoutées comme composants."
+
+msgid ""
+"Use the generic navbar on the dashboard detail page and the shared date-"
+"range filter on the home page."
+msgstr ""
+"Utiliser la barre de navigation générique sur la page de détail du tableau "
+"de bord et le filtre de plage de dates partagé sur la page d'accueil."
+
+msgid "Hide Set to Default when the home layout already matches the default."
+msgstr ""
+"Masquer « Rétablir par défaut » lorsque la disposition de l'accueil "
+"correspond déjà à celle par défaut."
+
+msgid ""
+"Return the 403 page instead of crashing when a user cannot toggle the "
+"default dashboard. Offer custom fields in dashboard pickers, grouping and "
+"charts."
+msgstr ""
+"Renvoyer la page 403 au lieu de planter lorsqu'un utilisateur ne peut pas "
+"basculer le tableau de bord par défaut. Proposer les champs personnalisés "
+"dans les sélecteurs, regroupements et graphiques des tableaux de bord."
+
+msgid ""
+"Fix chart container collapse and resize after HTMX swap. Refresh the sub-"
+"sidebar via hx-select-oob when switching main sections."
+msgstr ""
+"Corriger l'effondrement et le redimensionnement du conteneur de graphique "
+"après un échange HTMX. Actualiser la sous-barre latérale via hx-select-oob "
+"lors du changement de section principale."
+
+msgid ""
+"Require HTMX on fragment-only dashboard component endpoints. Close cross-"
+"tenant and privilege-escalation gaps in the Dashboard API."
+msgstr ""
+"Exiger HTMX sur les points d'accès des composants de tableau de bord qui ne "
+"servent que des fragments. Combler les failles inter-locataires et "
+"d'élévation de privilèges dans l'API du tableau de bord."
+
+msgid ""
+"Derive list column labels from model verbose_name; mark empty-state "
+"no_record_msg strings for translation; stop forcing form labels to title "
+"case; wrap remaining strings with gettext; add indexes on frequently "
+"filtered fields."
+msgstr ""
+"Dériver les libellés des colonnes de liste du verbose_name du modèle ; "
+"marquer les chaînes no_record_msg des états vides pour la traduction ; "
+"cesser de forcer les libellés de formulaire en casse titre ; encapsuler les "
+"chaînes restantes avec gettext ; ajouter des index sur les champs "
+"fréquemment filtrés."
+
+msgid ""
+"RTL-aware widget reordering on home and dashboard detail. Translate default "
+"KPI and chart titles."
+msgstr ""
+"Réorganisation des widgets compatible RTL sur l'accueil et le détail du "
+"tableau de bord. Traduire les titres par défaut des indicateurs clés et des "
+"graphiques."
+
+msgid ""
+"Store relative referer URLs and fall back to full navigation from dashboard "
+"views. Use the theme primary color for the home dashboard record-count "
+"label."
+msgstr ""
+"Stocker les URL de référent relatives et revenir à la navigation complète "
+"depuis les vues du tableau de bord. Utiliser la couleur principale du thème "
+"pour le libellé du nombre d'enregistrements du tableau de bord d'accueil."
 
 msgid ""
 "Handle missing component safely when moving a widget to another dashboard."
 msgstr ""
+"Gérer sans risque un composant manquant lors du déplacement d'un widget vers"
+" un autre tableau de bord."
 
 msgid ""
 "Re-raise HttpNotFound with exception chaining in dashboard detail views to "
 "preserve context."
 msgstr ""
+"Relever HttpNotFound avec chaînage d'exceptions dans les vues de détail du "
+"tableau de bord afin de préserver le contexte."
 
 msgid ""
 "Removed redundant fields attributes superseded by form_class on dashboard "
 "action views, and added admin and component view docstrings for pylint "
 "compliance."
 msgstr ""
-"Suppression des attributs de champs redondants remplaces par form_class dans "
-"les vues d'action du tableau de bord, et ajout de docstrings pour la "
+"Suppression des attributs de champs redondants remplaces par form_class dans"
+" les vues d'action du tableau de bord, et ajout de docstrings pour la "
 "conformite pylint."
 
 msgid ""
@@ -54,12 +189,12 @@ msgstr ""
 "composant inchange."
 
 msgid ""
-"Release 1.10: dashboards ship under contrib with app label dashboard. Widget "
-"and KPI wiring aligned to short app labels across contrib modules so filters "
-"and lookups resolve consistently."
+"Release 1.10: dashboards ship under contrib with app label dashboard. Widget"
+" and KPI wiring aligned to short app labels across contrib modules so "
+"filters and lookups resolve consistently."
 msgstr ""
-"Version 1.10 : les tableaux de bord sont integres sous contrib avec le label "
-"d'application dashboard. Le cablage des widgets et KPI est aligne sur les "
+"Version 1.10 : les tableaux de bord sont integres sous contrib avec le label"
+" d'application dashboard. Le cablage des widgets et KPI est aligne sur les "
 "labels courts des modules contrib."
 
 msgid ""
@@ -76,8 +211,8 @@ msgid ""
 "Added configurable Y-axis metrics for charts reusing KPI options, plus new "
 "chart types: Area, Tree Map, Heat Map, Radar, Sankey, and Scatter."
 msgstr ""
-"Ajout de metriques d'axe Y configurables pour les graphiques reutilisant les "
-"options KPI, ainsi que de nouveaux types de graphiques : Aire, Carte "
+"Ajout de metriques d'axe Y configurables pour les graphiques reutilisant les"
+" options KPI, ainsi que de nouveaux types de graphiques : Aire, Carte "
 "arborescente, Carte thermique, Radar, Sankey et Nuage de points."
 
 msgid ""
@@ -86,8 +221,8 @@ msgid ""
 "editor, and enhanced analytics widgets for deeper insights."
 msgstr ""
 "Ajout de capacites de visualisation avancees incluant des graphiques multi-"
-"series, un rendu ameliore des graphiques empiles, des aperçus interactifs et "
-"des widgets d'analytique ameliores."
+"series, un rendu ameliore des graphiques empiles, des aperçus interactifs et"
+" des widgets d'analytique ameliores."
 
 msgid ""
 "Migrated from Django AppConfig to Horilla AppLauncher and and replaced "
@@ -107,6 +242,89 @@ msgstr ""
 
 msgid "Dashboard"
 msgstr "Tableau de bord"
+
+msgid "Descending"
+msgstr "Décroissant"
+
+msgid "Ascending"
+msgstr "Croissant"
+
+msgid ""
+"The order the rows are listed in. Clicking a column header sorts by that "
+"column instead"
+msgstr ""
+"L'ordre dans lequel les lignes sont listées. Cliquer sur l'en-tête d'une "
+"colonne trie plutôt selon cette colonne"
+
+msgid "Add Columns"
+msgstr "Ajouter des colonnes"
+
+msgid ""
+"Turn this on to show the dashboard on your Home page. Only one dashboard can"
+" be the default, so your current default is turned off."
+msgstr ""
+"Activez cette option pour afficher le tableau de bord sur votre page "
+"d'accueil. Un seul tableau de bord peut être celui par défaut ; votre "
+"tableau de bord par défaut actuel est donc désactivé."
+
+msgid ""
+"One bar or slice per value of this field. Pick a date with (Month), "
+"(Quarter) or (Year), a number with (Range), or a related field such as Stage"
+" - Stage Type"
+msgstr ""
+"Une barre ou une part par valeur de ce champ. Choisissez une date avec "
+"(Mois), (Trimestre) ou (Année), un nombre avec (Plage), ou un champ associé "
+"comme Étape - Type d'étape"
+
+msgid ""
+"Splits each bar or slice by a second field (stacked, radar, heatmap and "
+"sankey charts)"
+msgstr ""
+"Divise chaque barre ou part selon un second champ (graphiques empilés, "
+"radar, carte thermique et Sankey)"
+
+msgid ""
+"What the number shows: a count of records, or the sum, average, minimum or "
+"maximum of a number field"
+msgstr ""
+"Ce que le nombre représente : un décompte d'enregistrements, ou la somme, la"
+" moyenne, le minimum ou le maximum d'un champ numérique"
+
+msgid ""
+"What each bar or slice measures: a count of records, or the sum, average, "
+"minimum or maximum of a number field"
+msgstr ""
+"Ce que mesure chaque barre ou part : un décompte d'enregistrements, ou la "
+"somme, la moyenne, le minimum ou le maximum d'un champ numérique"
+
+msgid "The fields shown as the columns of the table"
+msgstr "Les champs affichés comme colonnes du tableau"
+
+msgid "Enter a short description"
+msgstr "Saisissez une courte description"
+
+msgid "Sort By"
+msgstr "Trier par"
+
+msgid "Top N"
+msgstr "Top N"
+
+msgid "Show only the groups with the highest values, biggest first"
+msgstr ""
+"Afficher uniquement les groupes ayant les valeurs les plus élevées, les plus"
+" grandes en premier"
+
+msgid "Value is required when a field and operator are selected."
+msgstr ""
+"La valeur est obligatoire lorsqu'un champ et un opérateur sont sélectionnés."
+
+msgid "Pick a target field: this module has no targets of its own"
+msgstr "Choisissez un champ cible : ce module n'a pas de cibles propres"
+
+msgid "Select a valid field. That choice is not one of the available fields."
+msgstr ""
+"Sélectionnez un champ valide. Ce choix ne fait pas partie des champs "
+"disponibles."
 
 msgid "Home"
 msgstr "Accueil"
@@ -195,6 +413,18 @@ msgstr "Graphique de Sankey"
 msgid "Radar Chart"
 msgstr "Graphique radar"
 
+msgid "Gauge Chart"
+msgstr "Graphique de jauge"
+
+msgid "Clustered Column Chart"
+msgstr "Graphique en colonnes groupées"
+
+msgid "Multi Line Chart"
+msgstr "Graphique multilignes"
+
+msgid "Stacked Target Chart"
+msgstr "Graphique à cibles empilées"
+
 msgid "Component Name"
 msgstr "Nom du composant"
 
@@ -231,6 +461,33 @@ msgstr "Ordre"
 msgid "KPI Icon"
 msgstr "Icone KPI"
 
+msgid "Row Limit"
+msgstr "Limite de lignes"
+
+msgid "Show only this many rows. Leave empty to show all"
+msgstr ""
+"Afficher uniquement ce nombre de lignes. Laisser vide pour tout afficher"
+
+msgid "Divide By"
+msgstr "Diviser par"
+
+msgid ""
+"Divide each value by the same group's value in this other chart, for example"
+" won revenue by spend"
+msgstr ""
+"Divisez chaque valeur par la valeur du même groupe dans cet autre graphique,"
+" par exemple le chiffre d'affaires gagné par les dépenses"
+
+msgid "Target Field"
+msgstr "Champ cible"
+
+msgid ""
+"Use a field of the same records as the target, for example Budget Cost for "
+"Actual Cost. Each group gets its own target"
+msgstr ""
+"Utilisez un champ des mêmes enregistrements que la cible, par exemple Coût "
+"budgété pour Coût réel. Chaque groupe obtient sa propre cible"
+
 msgid "Component Owner"
 msgstr "Proprietaire du composant"
 
@@ -239,6 +496,51 @@ msgstr "Composant du tableau de bord"
 
 msgid "Dashboard Components"
 msgstr "Composants du tableau de bord"
+
+msgid "Today"
+msgstr "Aujourd'hui"
+
+msgid "Yesterday"
+msgstr "Hier"
+
+msgid "This Week"
+msgstr "Cette semaine"
+
+msgid "This Month"
+msgstr "Ce mois-ci"
+
+msgid "This Year"
+msgstr "Cette année"
+
+msgid "This Fiscal Period"
+msgstr "Cette période fiscale"
+
+msgid "This Fiscal Quarter"
+msgstr "Ce trimestre fiscal"
+
+msgid "This Fiscal Year"
+msgstr "Cette année fiscale"
+
+msgid "Next 7 Days"
+msgstr "7 prochains jours"
+
+msgid "Next 30 Days"
+msgstr "30 prochains jours"
+
+msgid "Last 7 Days"
+msgstr "7 derniers jours"
+
+msgid "Last 30 Days"
+msgstr "30 derniers jours"
+
+msgid "Last 6 Months"
+msgstr "6 derniers mois"
+
+msgid "In the Past"
+msgstr "Dans le passé"
+
+msgid "Up to Next 7 Days"
+msgstr "Jusqu'aux 7 prochains jours"
 
 msgid "Component"
 msgstr "Composant"
@@ -252,18 +554,37 @@ msgstr "Operateur"
 msgid "Value"
 msgstr "Valeur"
 
+msgid "AND"
+msgstr "ET"
+
+msgid "OR"
+msgstr "OU"
+
+msgid "Logical Operator"
+msgstr "Opérateur logique"
+
 msgid "Component Criteria"
 msgstr "Criteres du composant"
 
 msgid "User"
 msgstr "Utilisateur"
 
+msgid "Home dashboard"
+msgstr "Tableau de bord d'accueil"
+
 msgid ""
-"For default home: {\"kpi\": [\"default-kpi-0\", ...], \"chartsAndTables\": "
-"[...]}. For dashboard: {\"kpi\": [id, ...], \"components\": [id, ...]}."
+"Which default home dashboard the order is for: admin, manager or my. Empty "
+"for a custom dashboard."
 msgstr ""
-"Pour la page d'accueil par defaut : {\"kpi\": [\"default-kpi-0\", ...], "
-"\"chartsAndTables\": [...]}. Pour le tableau de bord : {\"kpi\": [id, ...], "
+"Le tableau de bord d'accueil par défaut concerné par l'ordre : admin, "
+"manager ou my. Vide pour un tableau de bord personnalisé."
+
+msgid ""
+"For default home: {\"kpis\": [\"<component key>\", ...], \"cards\": [...]}. "
+"For dashboard: {\"kpi\": [id, ...], \"components\": [id, ...]}."
+msgstr ""
+"Pour l'accueil par défaut : {\"kpis\": [\"<component key>\", ...], "
+"\"cards\": [...]}. Pour un tableau de bord : {\"kpi\": [id, ...], "
 "\"components\": [id, ...]}."
 
 msgid "Default Home Layout Order"
@@ -279,6 +600,75 @@ msgstr "Ordre de disposition pour %(user)s - %(dashboard)s"
 #, python-format
 msgid "Default home layout order for %(user)s"
 msgstr "Ordre de disposition de la page d'accueil par defaut pour %(user)s"
+
+msgid "Default Home Scope Preference"
+msgstr "Préférence de périmètre de l'accueil par défaut"
+
+msgid "Default Home Scope Preferences"
+msgstr "Préférences de périmètre de l'accueil par défaut"
+
+msgid "Company"
+msgstr "Entreprise"
+
+msgid "Hidden"
+msgstr "Masqué"
+
+msgid "Updated At"
+msgstr "Mis à jour le"
+
+msgid "Onboarding State"
+msgstr "État d'intégration"
+
+msgid "Onboarding States"
+msgstr "États d'intégration"
+
+msgid "Admin Dashboard"
+msgstr "Tableau de bord administrateur"
+
+msgid "Manager Dashboard"
+msgstr "Tableau de bord manager"
+
+msgid "My Dashboard"
+msgstr "Mon tableau de bord"
+
+msgid "All records across the company"
+msgstr "Tous les enregistrements de l'entreprise"
+
+#, python-format
+msgid "You and the %(count)d people who report to you"
+msgstr "Vous et les %(count)d personnes qui relèvent de vous"
+
+msgid "Only the records you own"
+msgstr "Uniquement les enregistrements dont vous êtes propriétaire"
+
+msgid "Total"
+msgstr "Total"
+
+#, python-format
+msgid "%(done)s of %(target)s target · %(left)s to go"
+msgstr "%(done)s sur %(target)s d'objectif · %(left)s restants"
+
+#, python-format
+msgid "%(done)s of %(target)s target · target reached"
+msgstr "%(done)s sur %(target)s d'objectif · objectif atteint"
+
+msgid "Progress to target"
+msgstr "Progression vers l'objectif"
+
+msgid "Target vs value"
+msgstr "Objectif et valeur"
+
+msgid "Target"
+msgstr "Objectif"
+
+msgid "Achieved"
+msgstr "Atteint"
+
+msgid "Cumulative vs target"
+msgstr "Cumul et objectif"
+
+msgid "Target (pro-rated)"
+msgstr "Objectif (au prorata)"
 
 msgid "Company Name"
 msgstr "Nom de l'entreprise"
@@ -337,14 +727,20 @@ msgstr "+1 (718) 555-0176"
 msgid "Edit"
 msgstr "Modifier"
 
-msgid "Change Owner"
-msgstr "Changer de proprietaire"
+msgid "Move"
+msgstr "Déplacer"
 
 msgid "Delete"
 msgstr "Supprimer"
 
-msgid "Close"
-msgstr "Fermer"
+msgid "Please check this field:"
+msgstr "Veuillez vérifier ce champ :"
+
+msgid "Please check these fields:"
+msgstr "Veuillez vérifier ces champs :"
+
+msgid "Conditions"
+msgstr "Conditions"
 
 msgid "Preview"
 msgstr "Apercu"
@@ -358,23 +754,20 @@ msgstr "Choisir un fichier"
 msgid "No file chosen"
 msgstr "Aucun fichier choisi"
 
-msgid "Conditions"
-msgstr "Conditions"
-
 msgid "Remove"
 msgstr "Supprimer"
 
-msgid "Save"
-msgstr "Enregistrer"
-
-msgid "Add components"
-msgstr "Ajouter des composants"
+msgid "Favourite"
+msgstr "Favori"
 
 msgid "Reorder"
 msgstr "Reorganiser"
 
 msgid "Cancel"
 msgstr "Annuler"
+
+msgid "Save"
+msgstr "Enregistrer"
 
 msgid "Drag to reorder"
 msgstr "Glisser pour reorganiser"
@@ -391,9 +784,6 @@ msgstr "Exporter en PNG"
 msgid "Export as PDF"
 msgstr "Exporter en PDF"
 
-msgid "Update"
-msgstr "Mettre a jour"
-
 msgid "Add to Another Dashboard"
 msgstr "Ajouter a un autre tableau de bord"
 
@@ -407,15 +797,130 @@ msgid "No Components Added"
 msgstr "Aucun composant ajoute"
 
 msgid ""
-"This dashboard doesn't have any components yet. Add charts, tables, KPIs, or "
-"targets to visualize your data."
+"This dashboard doesn't have any components yet. Add charts, tables, KPIs, or"
+" targets to visualize your data."
 msgstr ""
 "Ce tableau de bord ne contient encore aucun composant. Ajoutez des "
 "graphiques, des tableaux, des KPI ou des objectifs pour visualiser vos "
 "donnees."
 
-msgid "breadcrumb"
+msgid "Welcome"
+msgstr "Bienvenue"
+
+msgid "Set to default"
+msgstr "Definir par defaut"
+
+msgid "View All Dashboards"
+msgstr "Voir tous les tableaux de bord"
+
+msgid ""
+"You currently don't have access to dashboard. Please contact your "
+"administrator to request permissions or explore available features."
 msgstr ""
+"Vous n'avez actuellement pas acces au tableau de bord. Veuillez contacter "
+"votre administrateur pour demander des autorisations ou explorer les "
+"fonctionnalites disponibles."
+
+msgid ""
+"Here's your business at a glance. Track your leads, manage relationships, "
+"and stay on top of your sales performance."
+msgstr ""
+"Voici un aperçu de votre activité. Suivez vos prospects, gérez vos relations"
+" et gardez le contrôle de vos performances commerciales."
+
+msgid "Nothing to show yet"
+msgstr "Rien à afficher pour l'instant"
+
+msgid ""
+"Records you are allowed to see will appear here as soon as there are some."
+msgstr ""
+"Les enregistrements que vous êtes autorisé à voir apparaîtront ici dès qu'il"
+" y en aura."
+
+msgid "Failed to reset layout to default."
+msgstr "Echec de la reinitialisation de la disposition par defaut."
+
+msgid "Nothing to show yet. Please add your data."
+msgstr "Rien a afficher pour l'instant. Veuillez ajouter vos donnees."
+
+msgid "No target set for this period"
+msgstr "Aucun objectif défini pour cette période"
+
+msgid "Ask your manager to set a revenue target to track your progress."
+msgstr ""
+"Demandez à votre manager de définir un objectif de chiffre d'affaires pour "
+"suivre votre progression."
+
+msgid "Set a revenue target for this period in Forecast to track progress."
+msgstr ""
+"Définissez un objectif de chiffre d'affaires pour cette période dans "
+"Prévisions afin de suivre la progression."
+
+msgid "Records"
+msgstr "Enregistrements"
+
+msgid "Get started"
+msgstr "Pour commencer"
+
+#, python-format
+msgid "Get started with %(company)s"
+msgstr "Commencer avec %(company)s"
+
+msgid ""
+"The setup steps are company wise, progress is tracked separately for each "
+"company."
+msgstr ""
+"Les étapes de configuration sont propres à chaque entreprise ; la "
+"progression est suivie séparément pour chaque entreprise."
+
+msgid "Dismiss Setup Guide"
+msgstr "Fermer le guide de configuration"
+
+msgid "done"
+msgstr "terminé"
+
+msgid "next step"
+msgstr "étape suivante"
+
+#, python-format
+msgid "Next step · %(number)s of %(total)s"
+msgstr "Étape suivante · %(number)s sur %(total)s"
+
+msgid "Skip For Now"
+msgstr "Passer pour l'instant"
+
+msgid "Set Up Now"
+msgstr "Configurer maintenant"
+
+msgid ""
+"You skipped the remaining steps. Click a step above whenever you are ready "
+"to set it up."
+msgstr ""
+"Vous avez ignoré les étapes restantes. Cliquez sur une étape ci-dessus quand"
+" vous serez prêt à la configurer."
+
+msgid "Show Setup Guide"
+msgstr "Afficher le guide de configuration"
+
+msgid ""
+"This dashboard is your Home page. Turn off to go back to the standard home "
+"page."
+msgstr ""
+"Ce tableau de bord est votre page d'accueil. Désactivez cette option pour "
+"revenir à la page d'accueil standard."
+
+msgid ""
+"Turn on to show this dashboard on your Home page. Only one dashboard can be "
+"the default."
+msgstr ""
+"Activez cette option pour afficher ce tableau de bord sur votre page "
+"d'accueil. Un seul tableau de bord peut être celui par défaut."
+
+msgid "You don't have permission to change this dashboard"
+msgstr "Vous n'avez pas la permission de modifier ce tableau de bord"
+
+msgid "KPI icon"
+msgstr "Icone KPI"
 
 msgid "All Dashboards"
 msgstr "Tous les tableaux de bord"
@@ -429,76 +934,11 @@ msgstr "Tous les dossiers"
 msgid "Favourites"
 msgstr "Favoris"
 
-msgid "From"
-msgstr "De"
+msgid "Select"
+msgstr "Sélectionner"
 
-msgid "to"
-msgstr "a"
-
-msgid "Until"
-msgstr "Jusqu'a"
-
-msgid "Custom"
-msgstr "Personnalise"
-
-msgid "Last"
-msgstr "Derniers"
-
-msgid "Days"
-msgstr "Jours"
-
-msgid "All Time"
-msgstr "Toute la periode"
-
-msgid "Reset Range"
-msgstr "Reinitialiser la plage"
-
-msgid "Custom Range"
-msgstr "Plage personnalisee"
-
-msgid "Start date"
-msgstr "Date de debut"
-
-msgid "End date"
-msgstr "Date de fin"
-
-msgid "Apply"
-msgstr "Appliquer"
-
-msgid "Welcome"
-msgstr "Bienvenue"
-
-msgid "Set to default"
-msgstr "Definir par defaut"
-
-msgid "View All Dashboards"
-msgstr "Voir tous les tableaux de bord"
-
-msgid ""
-"Get started by creating your first dashboard or explore the overview below."
-msgstr ""
-"Commencez par creer votre premier tableau de bord ou explorez l'apercu ci-"
-"dessous."
-
-msgid ""
-"You currently don't have access to dashboard. Please contact your "
-"administrator to request permissions or explore available features."
-msgstr ""
-"Vous n'avez actuellement pas acces au tableau de bord. Veuillez contacter "
-"votre administrateur pour demander des autorisations ou explorer les "
-"fonctionnalites disponibles."
-
-msgid "Nothing to show yet. Please add your data."
-msgstr "Rien a afficher pour l'instant. Veuillez ajouter vos donnees."
-
-msgid "Records"
-msgstr "Enregistrements"
-
-msgid "Failed to reset layout to default."
-msgstr "Echec de la reinitialisation de la disposition par defaut."
-
-msgid "KPI icon"
-msgstr "Icone KPI"
+msgid "Select an Option"
+msgstr "Sélectionner une option"
 
 msgid "Metric type"
 msgstr "Type de metrique"
@@ -509,17 +949,219 @@ msgstr "Champ de regroupement secondaire"
 msgid "Y-axis metric"
 msgstr "Metrique axe Y"
 
-#, python-format
-msgid "Total %(name)s"
+msgid "Your Home Page"
+msgstr "Votre page d'accueil"
+
+msgid ""
+"The overview you land on after signing in: date range, key numbers and "
+"charts."
 msgstr ""
+"La vue d'ensemble que vous retrouvez après la connexion : plage de dates, "
+"chiffres clés et graphiques."
+
+msgid "A quick look at how your business is doing today."
+msgstr "Un aperçu rapide de la situation de votre activité aujourd'hui."
+
+msgid "Date Range"
+msgstr "Plage de dates"
+
+msgid "Change the period every number and chart is based on."
+msgstr ""
+"Modifiez la période sur laquelle reposent tous les chiffres et graphiques."
+
+msgid ""
+"Switch between your dashboards here: the company or your team, and your own."
+msgstr ""
+"Passez d'un tableau de bord à l'autre ici : celui de l'entreprise ou de "
+"votre équipe, et le vôtre."
+
+msgid "Key Numbers"
+msgstr "Chiffres clés"
+
+msgid "Your most important figures, as cards."
+msgstr "Vos chiffres les plus importants, sous forme de cartes."
+
+msgid ""
+"Charts show your data at a glance. Each card sums up one part of the numbers"
+" above."
+msgstr ""
+"Les graphiques présentent vos données en un coup d'œil. Chaque carte résume "
+"une partie des chiffres ci-dessus."
+
+msgid "Tables"
+msgstr "Tableaux"
+
+msgid ""
+"Lists of records you can scroll through and open without leaving the page."
+msgstr ""
+"Des listes d'enregistrements que vous pouvez parcourir et ouvrir sans "
+"quitter la page."
+
+msgid "Arrange Your Page"
+msgstr "Organisez votre page"
+
+msgid "Reorder the cards and charts to suit the way you work."
+msgstr ""
+"Réorganisez les cartes et les graphiques selon votre façon de travailler."
+
+msgid ""
+"This button leads to the list of all your dashboards, where you can create "
+"new ones, organise them in folders and mark your favourites."
+msgstr ""
+"Ce bouton mène à la liste de tous vos tableaux de bord, où vous pouvez en "
+"créer de nouveaux, les organiser en dossiers et marquer vos favoris."
+
+msgid "Get Started"
+msgstr "Pour commencer"
+
+msgid "A short checklist to finish setting up your CRM."
+msgstr ""
+"Une courte liste de contrôle pour terminer la configuration de votre CRM."
+
+msgid "Working with Dashboards"
+msgstr "Travailler avec les tableaux de bord"
+
+msgid ""
+"Create a dashboard, keep dashboards in folders and choose the one you see on"
+" Home."
+msgstr ""
+"Créez un tableau de bord, classez-les dans des dossiers et choisissez celui "
+"que vous voyez sur l'accueil."
+
+msgid "A dashboard puts your key numbers and charts on one page."
+msgstr ""
+"Un tableau de bord réunit vos chiffres clés et vos graphiques sur une seule "
+"page."
+
+msgid "New Dashboard"
+msgstr "Nouveau tableau de bord"
+
+msgid "Create a dashboard, then add numbers and charts to it."
+msgstr ""
+"Créez un tableau de bord, puis ajoutez-y des chiffres et des graphiques."
+
+msgid "New Folder"
+msgstr "Nouveau dossier"
+
+msgid "Keep related dashboards together in a folder."
+msgstr "Regroupez les tableaux de bord associés dans un dossier."
+
+msgid "Open a Dashboard"
+msgstr "Ouvrir un tableau de bord"
+
+msgid "Click a name to open the dashboard."
+msgstr "Cliquez sur un nom pour ouvrir le tableau de bord."
+
+msgid ""
+"Turn this on to show the dashboard on your Home page. Only one dashboard can"
+" be the default."
+msgstr ""
+"Activez cette option pour afficher le tableau de bord sur votre page "
+"d'accueil. Un seul tableau de bord peut être celui par défaut."
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Mark it as a favourite, edit it, move it to a folder or delete it."
+msgstr ""
+"Marquez-le comme favori, modifiez-le, déplacez-le dans un dossier ou "
+"supprimez-le."
+
+msgid "Browse"
+msgstr "Parcourir"
+
+msgid "See all dashboards, your folders or your favourites."
+msgstr "Consultez tous les tableaux de bord, vos dossiers ou vos favoris."
+
+msgid "Inside a Dashboard"
+msgstr "Dans un tableau de bord"
+
+msgid ""
+"The numbers and charts of a dashboard, and how to add, arrange and change "
+"them."
+msgstr ""
+"Les chiffres et les graphiques d'un tableau de bord, et comment les ajouter,"
+" les organiser et les modifier."
+
+msgid "Your Dashboard"
+msgstr "Votre tableau de bord"
+
+msgid "The name of the dashboard. The arrow goes back to the list."
+msgstr "Le nom du tableau de bord. La flèche permet de revenir à la liste."
+
+msgid "Add Components"
+msgstr "Ajouter des composants"
+
+msgid "Add a number, a chart or a table to this dashboard."
+msgstr "Ajoutez un chiffre, un graphique ou un tableau à ce tableau de bord."
+
+msgid "Click it to move the cards around."
+msgstr "Cliquez dessus pour déplacer les cartes."
+
+msgid "Save or Cancel"
+msgstr "Enregistrer ou annuler"
+
+msgid "Click Save to keep the new order, or Cancel to leave it as it was."
+msgstr ""
+"Cliquez sur Enregistrer pour conserver le nouvel ordre, ou sur Annuler pour "
+"le laisser tel quel."
+
+msgid "Drag"
+msgstr "Glisser"
+
+msgid "Hold these dots and drag the card where you want it."
+msgstr "Maintenez ces points et faites glisser la carte à l'endroit voulu."
+
+msgid "A Number"
+msgstr "Un chiffre"
+
+msgid "A key figure. Click it to see the records behind it."
+msgstr ""
+"Un chiffre clé. Cliquez dessus pour voir les enregistrements correspondants."
+
+msgid "Number Options"
+msgstr "Options du chiffre"
+
+msgid "Edit it, add it to another dashboard or delete it."
+msgstr "Modifiez-le, ajoutez-le à un autre tableau de bord ou supprimez-le."
+
+msgid "A Chart"
+msgstr "Un graphique"
+
+msgid "Your data at a glance."
+msgstr "Vos données en un coup d'œil."
+
+msgid "Chart Options"
+msgstr "Options du graphique"
+
+msgid ""
+"Edit it, save it as a PNG or PDF, add it to another dashboard or delete it."
+msgstr ""
+"Modifiez-le, enregistrez-le en PNG ou PDF, ajoutez-le à un autre tableau de "
+"bord ou supprimez-le."
+
+msgid "A Table"
+msgstr "Un tableau"
+
+msgid "A list of records from your CRM."
+msgstr "Une liste d'enregistrements de votre CRM."
+
+msgid "Table Options"
+msgstr "Options du tableau"
+
+msgid "Unknown"
+msgstr "Inconnu"
 
 #, python-format
 msgid "%(name)s (%(index)d)"
-msgstr ""
+msgstr "%(name)s (%(index)d)"
 
 #, python-format
 msgid "No %(name)s found."
-msgstr ""
+msgstr "Aucun %(name)s trouvé."
+
+msgid "You don't have permission to delete this component."
+msgstr "Vous n'avez pas la permission de supprimer ce composant."
 
 msgid "Move to Dashboard"
 msgstr "Deplacer vers le tableau de bord"
@@ -569,7 +1211,8 @@ msgid "No component order provided."
 msgstr "Aucun ordre de composant fourni."
 
 msgid "Invalid component order. Please refresh and try again."
-msgstr "Ordre de composant invalide. Veuillez actualiser la page et reessayer."
+msgstr ""
+"Ordre de composant invalide. Veuillez actualiser la page et reessayer."
 
 msgid "Invalid component order."
 msgstr "Ordre de composant invalide."
@@ -577,23 +1220,46 @@ msgstr "Ordre de composant invalide."
 msgid "Components reordered successfully."
 msgstr "Composants reorganises avec succes."
 
-msgid "New Dashboard"
-msgstr "Nouveau tableau de bord"
+msgid "Current User"
+msgstr "Utilisateur actuel"
 
-msgid "New Folder"
-msgstr "Nouveau dossier"
+msgid "This dashboard no longer exists."
+msgstr "Ce tableau de bord n'existe plus."
+
+#, python-format
+msgid "%(name)s set as default."
+msgstr "%(name)s défini par défaut."
+
+#, python-format
+msgid "%(name)s removed from default."
+msgstr "%(name)s retiré des valeurs par défaut."
+
+msgid "You don't have permission to change this dashboard."
+msgstr "Vous n'avez pas la permission de modifier ce tableau de bord."
+
+#, python-format
+msgid "%(model)s matching query does not exist."
+msgstr "Aucun %(model)s ne correspond à la requête."
 
 msgid "Dashboard layout reset to default order."
 msgstr "Disposition du tableau de bord reinitialisee a l'ordre par defaut."
 
-msgid "Dashboard layout reset to default."
-msgstr "Disposition du tableau de bord reinitialisee par defaut."
+msgid "Could not reset the dashboard layout."
+msgstr "Impossible de réinitialiser la disposition du tableau de bord."
+
+#, python-brace-format
+msgid ""
+"No {model._meta.verbose_name_plural} found matching the specified criteria."
+msgstr ""
+"Aucun {model._meta.verbose_name_plural} trouvé correspondant aux critères "
+"spécifiés."
 
 msgid "Favourite Dashboards"
 msgstr "Tableaux de bord favoris"
 
-msgid "Select Grouping Field"
-msgstr "Selectionner le champ de regroupement"
+#, python-format
+msgid "Select %(label)s"
+msgstr "Sélectionner %(label)s"
 
 msgid "Select Secondary Grouping Field"
 msgstr "Selectionner le champ de regroupement secondaire"
@@ -604,49 +1270,19 @@ msgstr "Nom"
 msgid "Type"
 msgstr "Type"
 
-msgid ""
-"Your saved layout order was invalid and has been reset. Please reorder the "
-"dashboard again if needed."
+msgid "You don't have access to that dashboard."
+msgstr "Vous n'avez pas accès à ce tableau de bord."
+
+msgid "The layout is missing in the request"
+msgstr "La disposition est absente de la requête"
+
+msgid "The layout is invalid."
+msgstr "La disposition n'est pas valide."
+
+msgid "Invalid layout: the components must match the ones on the dashboard."
 msgstr ""
-"L'ordre de disposition enregistre etait invalide et a ete reinitialise. "
-"Veuillez reorganiser le tableau de bord a nouveau si necessaire."
-
-msgid "KPI data is missing in the request"
-msgstr "Les donnees KPI sont manquantes dans la requete"
-
-msgid "Charts and tables data is missing in the request"
-msgstr "Les donnees des graphiques et tableaux sont manquantes dans la requete"
-
-msgid "KPI data is invalid. Expected a list"
-msgstr "Les donnees KPI sont invalides. Une liste est attendue"
-
-msgid "Charts and tables data is invalid. Expected a list"
-msgstr ""
-"Les donnees des graphiques et tableaux sont invalides. Une liste est attendue"
-
-msgid "KPI order is empty."
-msgstr "L'ordre des KPI est vide."
-
-msgid "Charts and tables order cannot be empty."
-msgstr "L'ordre des graphiques et tableaux ne peut pas etre vide."
-
-msgid "Invalid KPI id in order."
-msgstr "Identifiant KPI invalide dans l'ordre."
-
-msgid "Invalid chart or table id in order."
-msgstr "Identifiant de graphique ou de tableau invalide dans l'ordre."
-
-msgid "Invalid KPI order: IDs must match the current default home KPIs."
-msgstr ""
-"Ordre KPI invalide : les identifiants doivent correspondre aux KPI par "
-"defaut de la page d'accueil."
-
-msgid ""
-"Invalid charts/tables order: IDs must match the current default home charts "
-"and tables."
-msgstr ""
-"Ordre des graphiques/tableaux invalide : les identifiants doivent "
-"correspondre aux graphiques et tableaux par defaut de la page d'accueil."
+"Disposition non valide : les composants doivent correspondre à ceux du "
+"tableau de bord."
 
 msgid "Layout order saved successfully"
 msgstr "Ordre de disposition enregistre avec succes"

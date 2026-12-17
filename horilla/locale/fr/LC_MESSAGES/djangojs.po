@@ -40,7 +40,8 @@ msgid "No rows are selected from the records."
 msgstr "Aucune ligne n'est sélectionnée dans les enregistrements."
 
 msgid "Do you really want to delete all the selected records?"
-msgstr "Voulez-vous vraiment supprimer tous les enregistrements sélectionnés ?"
+msgstr ""
+"Voulez-vous vraiment supprimer tous les enregistrements sélectionnés ?"
 
 msgid "Do you really want to archive all the selected records?"
 msgstr "Voulez-vous vraiment archiver tous les enregistrements sélectionnés ?"
@@ -58,7 +59,9 @@ msgstr "Connexion perdue"
 msgid ""
 "We can't reach the server right now. Check your internet connection and try "
 "again."
-msgstr "Nous ne parvenons pas à joindre le serveur pour le moment. Vérifiez votre connexion Internet et réessayez."
+msgstr ""
+"Nous ne parvenons pas à joindre le serveur pour le moment. Vérifiez votre "
+"connexion Internet et réessayez."
 
 msgid "Offline"
 msgstr "Hors ligne"
@@ -74,3 +77,39 @@ msgstr "Aucune notification non lue"
 
 msgid "No notifications"
 msgstr "Aucune notification"
+
+msgid "No results found"
+msgstr "Aucun résultat trouvé"
+
+msgid "Searching…"
+msgstr "Recherche en cours…"
+
+msgid "Loading more results…"
+msgstr "Chargement de résultats supplémentaires…"
+
+msgid "The results could not be loaded."
+msgstr "Les résultats n’ont pas pu être chargés."
+
+#, python-format
+msgid "Please enter %s or more characters"
+msgstr "Veuillez saisir au moins %s caractères"
+
+#, python-format
+msgid "Please delete %s characters"
+msgstr "Veuillez supprimer %s caractères"
+
+#, python-format
+msgid "You can only select %s items"
+msgstr "Vous ne pouvez sélectionner que %s éléments"
+
+msgid "Remove all items"
+msgstr "Supprimer tous les éléments"
+
+msgid "Remove item"
+msgstr "Supprimer l’élément"
+
+msgid "Select Options..."
+msgstr "Sélectionnez des options..."
+
+msgid "Select an Option"
+msgstr "Sélectionnez une option"

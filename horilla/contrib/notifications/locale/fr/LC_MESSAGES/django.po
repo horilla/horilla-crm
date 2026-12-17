@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -19,6 +19,9 @@ msgstr ""
 msgid "Notifications"
 msgstr "Notifications"
 
+msgid "Send as Notification"
+msgstr "Envoyer comme notification"
+
 msgid "Template title is required."
 msgstr "Le titre du modele est requis."
 
@@ -29,8 +32,8 @@ msgid ""
 "URL contains potentially dangerous content. Please remove any scripts or "
 "malicious code."
 msgstr ""
-"L'URL contient du contenu potentiellement dangereux. Veuillez supprimer tout "
-"script ou code malveillant."
+"L'URL contient du contenu potentiellement dangereux. Veuillez supprimer tout"
+" script ou code malveillant."
 
 msgid "Notification"
 msgstr "Notification"
@@ -56,11 +59,20 @@ msgstr "Message"
 msgid "Related Model"
 msgstr "Modele associe"
 
+msgid ""
+"A notification template with this title already exists in this company."
+msgstr ""
+"Un modèle de notification portant ce titre existe déjà dans cette "
+"entreprise."
+
 msgid "Notification Template"
 msgstr "Modele de notification"
 
 msgid "Notification Templates"
 msgstr "Modeles de notification"
+
+msgid "General"
+msgstr "Général"
 
 msgid "Unmute notifications"
 msgstr "Activer le son des notifications"
@@ -70,6 +82,17 @@ msgstr "Couper le son des notifications"
 
 msgid "Mark all as read"
 msgstr "Tout marquer comme lu"
+
+#, python-format
+msgid "%(time)s ago by %(sender)s"
+msgstr "Il y a %(time)s par %(sender)s"
+
+#, python-format
+msgid "%(time)s ago by "
+msgstr "Il y a %(time)s par "
+
+msgid "System"
+msgstr "Système"
 
 msgid "No unread notifications"
 msgstr "Aucune notification non lue"
@@ -86,20 +109,17 @@ msgstr "Tout effacer"
 msgid "No notifications"
 msgstr "Aucune notification"
 
-msgid "Close"
-msgstr "Fermer"
-
 msgid "Enter Template Title"
 msgstr "Entrez le titre du modele"
 
 msgid "Select content type (optional)"
 msgstr "Selectionnez le type de contenu (optionnel)"
 
-msgid "Insert Field"
-msgstr "Inserer un champ"
-
 msgid "Loading..."
 msgstr "Chargement..."
+
+msgid "The requested record does not exist."
+msgstr "L'enregistrement demandé n'existe pas."
 
 msgid "All notifications marked as read."
 msgstr "Toutes les notifications marquees comme lues."
@@ -109,12 +129,13 @@ msgstr "Notification supprimee."
 
 msgid "Customize the content of notifications sent to your users."
 msgstr ""
+"Personnalisez le contenu des notifications envoyées à vos utilisateurs."
 
-msgid "Update Notification Template"
-msgstr "Mettre a jour le modele de notification"
+msgid "Edit Notification Template"
+msgstr "Modifier le modèle de notification"
 
-msgid "Update Template"
-msgstr "Mettre a jour le modele"
+msgid "Edit Template"
+msgstr "Modifier le modèle"
 
 msgid "Create Notification Template"
 msgstr "Creer un modele de notification"

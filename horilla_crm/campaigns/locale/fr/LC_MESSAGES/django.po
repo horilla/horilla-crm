@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,27 +21,66 @@ msgstr ""
 msgid "Campaigns"
 msgstr "Campagnes"
 
-#, fuzzy
-#| msgid "Campaigns"
 msgid "Campaigns by Type"
-msgstr "Campagnes"
+msgstr "Campagnes par type"
 
-#, fuzzy
-#| msgid "Campaigns"
 msgid "Campaigns by Status"
-msgstr "Campagnes"
+msgstr "Campagnes par statut"
 
 msgid "Campaign Activity Status"
+msgstr "Statut des activités de campagne"
+
+msgid "Actual Return by Campaign Type"
+msgstr "Retour réel par type de campagne"
+
+msgid "Return (won revenue ÷ spend)"
+msgstr "Retour (revenu gagné ÷ dépenses)"
+
+msgid "Running Campaigns"
+msgstr "Campagnes en cours"
+
+msgid "Campaign Spend"
+msgstr "Dépenses de la campagne"
+
+msgid "Expected Campaign Revenue"
+msgstr "Revenu prévu de la campagne"
+
+msgid "No campaigns are running."
+msgstr "Aucune campagne n'est en cours."
+
+msgid "Campaign"
+msgstr "Campagne"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Ends On"
+msgstr "Se termine le"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Spent"
+msgstr "Dépensé"
+
+msgid "Revenue actually won divided by money spent, for each channel"
 msgstr ""
+"Revenu effectivement gagné divisé par l'argent dépensé, pour chaque canal"
 
 msgid ""
-"Invalid parent campaign. This relationship would create a circular hierarchy."
+"Invalid parent campaign. This relationship would create a circular "
+"hierarchy."
 msgstr ""
+"Campagne parente invalide. Cette relation créerait une hiérarchie "
+"circulaire."
+
+msgid "Select a lead."
+msgstr "Sélectionnez un prospect."
+
+msgid "Select a contact."
+msgstr "Sélectionnez un contact."
 
 msgid "Select Campaign"
-msgstr "Sélectionner une campagne"
-
-msgid "Select campaign"
 msgstr "Sélectionner une campagne"
 
 msgid "Please select campaign."
@@ -74,14 +113,8 @@ msgstr "Prospect"
 msgid "Contact"
 msgstr "Contact"
 
-msgid "Campaign"
-msgstr "Campagne"
-
 msgid "Member Status"
 msgstr "Statut du membre"
-
-msgid "Type"
-msgstr "Type"
 
 msgid "Campaign Member"
 msgstr "Membre de la campagne"
@@ -189,13 +222,67 @@ msgid "Responses in Campaign"
 msgstr "Réponses dans la campagne"
 
 msgid "ROI %"
-msgstr ""
+msgstr "ROI %"
 
 msgid "Campaign Hierarchy"
 msgstr "Hiérarchie de la campagne"
 
-msgid "Close"
-msgstr "Fermer"
+msgid "Working with the Campaigns List"
+msgstr "Travailler avec la liste des campagnes"
+
+msgid ""
+"Find your marketing campaigns, switch layouts, select rows and add a new "
+"campaign."
+msgstr ""
+"Retrouvez vos campagnes marketing, changez de disposition, sélectionnez des "
+"lignes et ajoutez une nouvelle campagne."
+
+msgid "campaigns"
+msgstr "campagnes"
+
+msgid "A campaign is a marketing effort, like an email, webinar or ad."
+msgstr ""
+"Une campagne est une action marketing, comme un e-mail, un webinaire ou une "
+"publicité."
+
+msgid "Add a new campaign here. A short form opens."
+msgstr "Ajoutez ici une nouvelle campagne. Un court formulaire s'ouvre."
+
+msgid "Inside a Campaign"
+msgstr "Dans une campagne"
+
+msgid ""
+"The summary, status and tabs of a campaign: activity, members, related "
+"opportunities, notes and history."
+msgstr ""
+"Le résumé, le statut et les onglets d'une campagne : activités, membres, "
+"opportunités liées, notes et historique."
+
+msgid "One campaign in full: its dates, status and linked records."
+msgstr ""
+"Une campagne en détail : ses dates, son statut et ses enregistrements liés."
+
+msgid ""
+"The campaign's status: New, Planned, In Progress, Completed or Aborted. "
+"Click one to update it."
+msgstr ""
+"Le statut de la campagne : Nouvelle, Planifiée, En cours, Terminée ou "
+"Abandonnée. Cliquez sur un statut pour le mettre à jour."
+
+msgid "The leads and contacts you are reaching."
+msgstr "Les prospects et contacts que vous touchez."
+
+msgid "Child Campaigns"
+msgstr "Campagnes enfants"
+
+msgid "Smaller campaigns that belong to this one."
+msgstr "Des campagnes plus petites qui dépendent de celle-ci."
+
+msgid "Related Opportunities"
+msgstr "Opportunités liées"
+
+msgid "Deals this campaign helped create."
+msgstr "Les affaires que cette campagne a aidé à créer."
 
 msgid "Campaign Information"
 msgstr "Informations sur la campagne"
@@ -206,14 +293,17 @@ msgstr "Informations financières"
 msgid "Additional Information"
 msgstr "Informations supplémentaires"
 
+msgid "Single-Step Form"
+msgstr "Formulaire en une étape"
+
+msgid "Multi-Step Form"
+msgstr "Formulaire en plusieurs étapes"
+
 msgid "Change Owner"
 msgstr "Changer le propriétaire"
 
 msgid "Add Child Campaign"
 msgstr "Ajouter une campagne enfant"
-
-msgid "You must be logged in to perform this action."
-msgstr "Vous devez être connecté pour effectuer cette action."
 
 msgid "No parent campaign specified in the request."
 msgstr "Aucune campagne parente n’a été spécifiée dans la requête."
@@ -236,6 +326,14 @@ msgstr "Vous n’avez pas l’autorisation d’effectuer cette action."
 msgid "This campaign doesn't have a parent campaign."
 msgstr "Cette campagne n’a pas de campagne parente."
 
+#, python-brace-format
+msgid ""
+"Successfully removed {child_campaign.campaign_name} from "
+"{parent_campaign.campaign_name}'s child campaigns."
+msgstr ""
+"{child_campaign.campaign_name} a été supprimée avec succès des campagnes "
+"enfants de {parent_campaign.campaign_name}."
+
 msgid "An error occurred while removing the child campaign."
 msgstr ""
 "Une erreur s’est produite lors de la suppression de la campagne enfant."
@@ -251,11 +349,3 @@ msgstr "Dupliquer"
 
 msgid "View Hierarchy"
 msgstr "Afficher la hiérarchie"
-
-#, python-brace-format
-#~ msgid ""
-#~ "Successfully removed {child_campaign.campaign_name} from "
-#~ "{parent_campaign.campaign_name}'s child campaigns."
-#~ msgstr ""
-#~ "{child_campaign.campaign_name} a été supprimée avec succès des campagnes "
-#~ "enfants de {parent_campaign.campaign_name}."

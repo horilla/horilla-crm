@@ -1,0 +1,623 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+msgid "Optional installable phone mode under /m/ for quick on-the-go work."
+msgstr ""
+"Mode téléphone installable sous /m/ en option pour travailler rapidement en "
+"déplacement."
+
+msgid ""
+"The phone note form drops the pin switch, which only the desktop stream "
+"draws. The phone edit form reads the Details tab's "
+"get_non_editable_fields(), so a locked field stays read-only on the phone."
+msgstr ""
+"Le formulaire de note sur téléphone supprime l'interrupteur d'épinglage, que"
+" seul le flux de bureau affiche. Le formulaire de modification sur téléphone"
+" lit get_non_editable_fields() de l'onglet Détails, de sorte qu'un champ "
+"verrouillé reste en lecture seule sur téléphone."
+
+msgid "The phone sign-in page uses the product name from branding."
+msgstr ""
+"La page de connexion sur téléphone utilise le nom du produit défini dans la "
+"personnalisation de la marque."
+
+msgid ""
+"Mine / Team switch on the Agenda, as on the desktop calendar: the team's "
+"activities by the All Activities list rule, a team members filter, and the "
+"choice kept between visits."
+msgstr ""
+"Interrupteur Mes éléments / Équipe dans l'Agenda, comme dans le calendrier "
+"de bureau : les activités de l'équipe selon la règle de la liste Toutes les "
+"activités, un filtre par membres de l'équipe, et le choix conservé entre les"
+" visites."
+
+msgid ""
+"Edit details on the record page: the fields of the desktop Details tab that "
+"the user may change, saved by the desktop Edit Details save, for owners with"
+" change_own and users with change."
+msgstr ""
+"Modification des détails sur la page de l'enregistrement : les champs de "
+"l'onglet Détails du bureau que l'utilisateur peut modifier, enregistrés par "
+"l'enregistrement des détails du bureau, pour les propriétaires disposant de "
+"change_own et les utilisateurs disposant de change."
+
+msgid ""
+"New order option in mobile.py: the place of a model among the record types "
+"on the Records tab."
+msgstr ""
+"Nouvelle option d'ordre dans mobile.py : la place d'un modèle parmi les "
+"types d'enregistrements de l'onglet Enregistrements."
+
+msgid ""
+"Agenda tab: the user's own activities day by day with a week strip, "
+"unavailability and the desktop calendar's type filter; meetings and events "
+"are added and edited on the phone with the desktop forms, from the Agenda or"
+" a record page."
+msgstr ""
+"Onglet Agenda : les activités de l'utilisateur jour par jour avec une bande "
+"hebdomadaire, les indisponibilités et le filtre par type du calendrier de "
+"bureau ; les réunions et événements sont ajoutés et modifiés sur téléphone "
+"avec les formulaires de bureau, depuis l'Agenda ou une page "
+"d'enregistrement."
+
+msgid ""
+"Today tab, now the start page: the user's own tasks, meetings and events in "
+"Overdue, Today and Upcoming, with a Next card, Call buttons and mark as done"
+" with undo."
+msgstr ""
+"Onglet Aujourd'hui, désormais page d'accueil : les tâches, réunions et "
+"événements de l'utilisateur en Retard, Aujourd'hui et À venir, avec une "
+"carte Suivant, des boutons d'appel et le marquage comme terminé avec "
+"annulation."
+
+msgid ""
+"Log activity from the record page: log a call and add a task with the "
+"desktop activity forms, and add a short text note. Tapping an activity or "
+"note opens everything saved on it, with an edit button when the user may "
+"change it; rows show the status and the text. New subtitle_fields option for"
+" a line under the record's title."
+msgstr ""
+"Consigner une activité depuis la page de l'enregistrement : consigner un "
+"appel et ajouter une tâche avec les formulaires d'activité du bureau, et "
+"ajouter une courte note texte. Toucher une activité ou une note ouvre tout "
+"ce qui y est enregistré, avec un bouton de modification lorsque "
+"l'utilisateur peut la modifier ; les lignes affichent le statut et le texte."
+" Nouvelle option subtitle_fields pour une ligne sous le titre de "
+"l'enregistrement."
+
+msgid ""
+"Records tab and record page: models opt in with features=[\"mobile\"] and a "
+"mobile.py of display settings; browse, filter and search every opted-in "
+"model; Call and Email, key fields from the desktop detail page, stage "
+"changes through the desktop stage update, open activities and interactions."
+msgstr ""
+"Onglet Enregistrements et page d'enregistrement : les modèles s'activent "
+"avec features=[\"mobile\"] et un mobile.py de paramètres d'affichage ; "
+"parcourir, filtrer et rechercher chaque modèle activé ; Appeler et E-mail, "
+"champs clés de la page de détail du bureau, changements d'étape via la mise "
+"à jour d'étape du bureau, activités ouvertes et interactions."
+
+msgid ""
+"Installable phone shell under /m/: mobile layout, login and logout, a web "
+"app manifest and a service worker that only caches versioned static files."
+msgstr ""
+"Interface téléphone installable sous /m/ : mise en page mobile, connexion et"
+" déconnexion, un manifeste d'application web et un service worker qui ne met"
+" en cache que les fichiers statiques versionnés."
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Meetings"
+msgstr "Réunions"
+
+msgid "Events"
+msgstr "Événements"
+
+msgid "Tasks"
+msgstr "Tâches"
+
+msgctxt "mobile agenda filter"
+msgid "Unavailability"
+msgstr "Indisponibilité"
+
+msgid "New meeting"
+msgstr "Nouvelle réunion"
+
+msgid "With colleagues or guests, in person or online"
+msgstr "Avec des collègues ou des invités, en personne ou en ligne"
+
+msgid "New event"
+msgstr "Nouvel événement"
+
+msgid "A date to keep in mind"
+msgstr "Une date à garder en tête"
+
+msgid "New task"
+msgstr "Nouvelle tâche"
+
+msgid "Something to do next, with a due date"
+msgstr "Quelque chose à faire ensuite, avec une date d'échéance"
+
+#, python-format
+msgid "Until %(time)s"
+msgstr "Jusqu'à %(time)s"
+
+msgid "All day"
+msgstr "Toute la journée"
+
+msgid "Today"
+msgstr "Aujourd'hui"
+
+msgid "You"
+msgstr "Vous"
+
+msgid "Mobile"
+msgstr "Mobile"
+
+msgid "Tomorrow"
+msgstr "Demain"
+
+msgid "This item doesn't exist or you can't view it."
+msgstr "Cet élément n'existe pas ou vous ne pouvez pas le consulter."
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "No"
+msgstr "Non"
+
+msgid "This record doesn't exist or was deleted."
+msgstr "Cet enregistrement n'existe pas ou a été supprimé."
+
+msgid "You don't have permission to view this record."
+msgstr "Vous n'avez pas la permission de consulter cet enregistrement."
+
+msgid "This record is read-only."
+msgstr "Cet enregistrement est en lecture seule."
+
+msgid "You don't have permission to edit this record."
+msgstr "Vous n'avez pas la permission de modifier cet enregistrement."
+
+msgid "Changes saved."
+msgstr "Modifications enregistrées."
+
+msgid "Log a call"
+msgstr "Consigner un appel"
+
+msgid "Edit call"
+msgstr "Modifier l'appel"
+
+msgid "Edit task"
+msgstr "Modifier la tâche"
+
+msgid "Edit meeting"
+msgstr "Modifier la réunion"
+
+msgid "Edit event"
+msgstr "Modifier l'événement"
+
+msgctxt "list separator"
+msgid ", "
+msgstr ", "
+
+msgid "You don't have permission to add activities to this record."
+msgstr ""
+"Vous n'avez pas la permission d'ajouter des activités à cet enregistrement."
+
+msgid "This page doesn't exist."
+msgstr "Cette page n'existe pas."
+
+msgid "You don't have permission to add activities."
+msgstr "Vous n'avez pas la permission d'ajouter des activités."
+
+msgid "You don't have permission to edit this item."
+msgstr "Vous n'avez pas la permission de modifier cet élément."
+
+msgid "New note"
+msgstr "Nouvelle note"
+
+#, python-format
+msgid "%(title)s created successfully."
+msgstr "%(title)s créé avec succès."
+
+msgid "Edit note"
+msgstr "Modifier la note"
+
+#, python-format
+msgid "%(title)s updated successfully."
+msgstr "%(title)s mis à jour avec succès."
+
+msgid "My work"
+msgstr "Mon travail"
+
+msgid "Agenda"
+msgstr "Agenda"
+
+msgid "Records"
+msgstr "Enregistrements"
+
+#, python-format
+msgid "“%(title)s” marked as done."
+msgstr "« %(title)s » marqué comme terminé."
+
+msgid "Undo"
+msgstr "Annuler"
+
+#, python-format
+msgid "“%(title)s” is open again."
+msgstr "« %(title)s » est de nouveau ouvert."
+
+msgid "Back to the record"
+msgstr "Retour à l'enregistrement"
+
+msgid "Edit details"
+msgstr "Modifier les détails"
+
+msgid "Your changes weren't saved."
+msgstr "Vos modifications n'ont pas été enregistrées."
+
+msgid "Open the record in the full version to finish this change."
+msgstr ""
+"Ouvrez l'enregistrement dans la version complète pour terminer cette "
+"modification."
+
+msgid "Open in full version"
+msgstr "Ouvrir dans la version complète"
+
+msgid "There are no fields you can edit here."
+msgstr "Il n'y a aucun champ modifiable ici."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Nothing found."
+msgstr "Aucun résultat."
+
+msgid "The list couldn't be loaded. Try again."
+msgstr "Impossible de charger la liste. Réessayez."
+
+msgid "Show more"
+msgstr "Afficher plus"
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Nobody yet"
+msgstr "Personne pour l'instant"
+
+msgid "Guests' emails"
+msgstr "E-mails des invités"
+
+msgid "Separate several with commas. They get the invitation by email."
+msgstr "Séparez-les par des virgules. Ils reçoivent l'invitation par e-mail."
+
+msgid "Login"
+msgstr "Connexion"
+
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
+
+msgid "Sign in"
+msgstr "Se connecter"
+
+#, python-format
+msgid "Set up %(product)s on the full version"
+msgstr "Configurer %(product)s sur la version complète"
+
+msgid "Forgot password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+msgctxt "mobile user account"
+msgid "Account"
+msgstr "Compte"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Open full version"
+msgstr "Ouvrir la version complète"
+
+msgid "Log out"
+msgstr "Se déconnecter"
+
+msgctxt "mobile activity state"
+msgid "Done"
+msgstr "Terminé"
+
+msgctxt "mobile activity state"
+msgid "Not done"
+msgstr "Non terminé"
+
+msgid "Mark as not done"
+msgstr "Marquer comme non terminé"
+
+msgid "Mark as done"
+msgstr "Marquer comme terminé"
+
+#, python-format
+msgid "Call %(name)s"
+msgstr "Appeler %(name)s"
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "Mine"
+msgstr "Les miens"
+
+msgid "Team"
+msgstr "Équipe"
+
+msgid "Go to date"
+msgstr "Aller à la date"
+
+msgid "Go"
+msgstr "OK"
+
+msgid "Week"
+msgstr "Semaine"
+
+msgid "Previous week"
+msgstr "Semaine précédente"
+
+msgid "Next week"
+msgstr "Semaine suivante"
+
+msgid "Nothing on this day."
+msgstr "Rien ce jour-là."
+
+msgid "Add"
+msgstr "Ajouter"
+
+#, python-format
+msgid "Add on %(day)s"
+msgstr "Ajouter le %(day)s"
+
+msgid "The calendar in the full version shows the same."
+msgstr "Le calendrier de la version complète affiche les mêmes éléments."
+
+msgid "Team members"
+msgstr "Membres de l'équipe"
+
+msgid "Nobody ticked shows the whole team."
+msgstr "Si personne n'est coché, toute l'équipe est affichée."
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Unavailable"
+msgstr "Indisponible"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Open the record"
+msgstr "Ouvrir l'enregistrement"
+
+msgid "Open the attachment"
+msgstr "Ouvrir la pièce jointe"
+
+msgid "Added by"
+msgstr "Ajouté par"
+
+msgid "Added on"
+msgstr "Ajouté le"
+
+msgctxt "mobile edit field"
+msgid "Not set"
+msgstr "Non défini"
+
+msgid "Country code"
+msgstr "Indicatif du pays"
+
+#, python-format
+msgid "Filter %(name)s"
+msgstr "Filtrer %(name)s"
+
+msgid "Clear"
+msgstr "Effacer"
+
+msgid "Show results"
+msgstr "Afficher les résultats"
+
+msgid "Loading…"
+msgstr "Chargement…"
+
+msgid "Search results by type"
+msgstr "Résultats de recherche par type"
+
+#, python-format
+msgid "All (%(count)s)"
+msgstr "Tous (%(count)s)"
+
+msgid "Show all"
+msgstr "Tout afficher"
+
+#, python-format
+msgid "Nothing matches “%(query)s”"
+msgstr "Aucun résultat pour « %(query)s »"
+
+msgid "Every record type was searched."
+msgstr "Tous les types d'enregistrement ont été recherchés."
+
+msgid "Record types"
+msgstr "Types d'enregistrement"
+
+msgid "Filter"
+msgstr "Filtrer"
+
+msgid "Active filters"
+msgstr "Filtres actifs"
+
+#, python-format
+msgid "Remove filter %(field)s: %(value)s"
+msgstr "Supprimer le filtre %(field)s : %(value)s"
+
+msgid "Recently viewed"
+msgstr "Consultés récemment"
+
+#, python-format
+msgid "%(name)s (%(count)s)"
+msgstr "%(name)s (%(count)s)"
+
+msgid "No records match these filters."
+msgstr "Aucun enregistrement ne correspond à ces filtres."
+
+msgid "No records yet."
+msgstr "Aucun enregistrement pour l'instant."
+
+msgid "See all in the full version"
+msgstr "Tout voir dans la version complète"
+
+#, python-format
+msgid "Nothing planned for the next %(days)s days."
+msgstr "Rien de prévu pour les %(days)s prochains jours."
+
+msgid "Later dates in the Agenda"
+msgstr "Dates ultérieures dans l'Agenda"
+
+msgid "Nothing overdue."
+msgstr "Rien en retard."
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "Call"
+msgstr "Appeler"
+
+msgid "Nothing left for today."
+msgstr "Plus rien pour aujourd'hui."
+
+msgid "Done today"
+msgstr "Terminé aujourd'hui"
+
+msgid "Back to records"
+msgstr "Retour aux enregistrements"
+
+#, python-format
+msgid "%(field)s: %(value)s. Change"
+msgstr "%(field)s : %(value)s. Modifier"
+
+#, python-format
+msgid "Owner: %(owner)s"
+msgstr "Propriétaire : %(owner)s"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Log activity"
+msgstr "Consigner une activité"
+
+msgid "The outcome of a call you made or took"
+msgstr "Le résultat d'un appel que vous avez passé ou reçu"
+
+msgid "A short text kept with the record"
+msgstr "Un court texte conservé avec l'enregistrement"
+
+msgid "Information"
+msgstr "Informations"
+
+msgid "Fewer fields"
+msgstr "Moins de champs"
+
+msgid "All fields"
+msgstr "Tous les champs"
+
+msgid "Open activities"
+msgstr "Activités ouvertes"
+
+msgid "No open activities."
+msgstr "Aucune activité ouverte."
+
+msgid "Interactions"
+msgstr "Interactions"
+
+msgid "No calls, completed activities or notes yet."
+msgstr "Aucun appel, activité terminée ou note pour l'instant."
+
+msgid "Call which number?"
+msgstr "Appeler quel numéro ?"
+
+#, python-format
+msgid "Change %(field)s"
+msgstr "Modifier %(field)s"
+
+msgid "Full version only"
+msgstr "Version complète uniquement"
+
+#, python-format
+msgid "Change %(field)s to “%(stage)s”?"
+msgstr "Passer %(field)s à « %(stage)s » ?"
+
+#, python-format
+msgid "%(field)s changed to “%(stage)s”."
+msgstr "%(field)s est passé à « %(stage)s »."
+
+msgid "Are you sure?"
+msgstr "Êtes-vous sûr ?"
+
+msgid "Yes, change"
+msgstr "Oui, modifier"
+
+msgid "Search records"
+msgstr "Rechercher des enregistrements"
+
+msgid "Name, phone or email"
+msgstr "Nom, téléphone ou e-mail"
+
+msgid "No records are available on the phone yet."
+msgstr "Aucun enregistrement n'est encore disponible sur le téléphone."
+
+msgctxt "mobile today tab"
+msgid "Overdue"
+msgstr "En retard"
+
+msgid "Upcoming"
+msgstr "À venir"

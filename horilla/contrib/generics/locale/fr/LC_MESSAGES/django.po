@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Horilla\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 21:48+0530\n"
+"POT-Creation-Date: 2026-12-17 03:32+0000\n"
 "PO-Revision-Date: 2026-06-12 00:00+0000\n"
 "Last-Translator: Horilla Team\n"
 "Language-Team: French\n"
@@ -16,71 +16,80 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+msgid "True"
+msgstr "Vrai"
+
+msgid "False"
+msgstr "Faux"
+
+msgid "Search"
+msgstr "Rechercher"
+
 msgid "Contains"
-msgstr ""
+msgstr "Contient"
 
 msgid "Equals"
-msgstr ""
+msgstr "Égal à"
 
 msgid "Not Equals"
-msgstr ""
+msgstr "Différent de"
 
-#, fuzzy
-#| msgid "Start"
 msgid "Starts with"
-msgstr "Debut"
+msgstr "Commence par"
 
 msgid "Ends with"
-msgstr ""
+msgstr "Se termine par"
 
-#, fuzzy
-#| msgid "(empty)"
-msgid "Is empty"
-msgstr "(vide)"
+msgid "Is Empty"
+msgstr "Est vide"
 
-msgid "Is not empty"
-msgstr ""
+msgid "Is Not Empty"
+msgstr "N'est pas vide"
 
-#, fuzzy
-#| msgid "Created At"
 msgid "Greater than"
-msgstr "Cree le"
+msgstr "Supérieur à"
 
 msgid "Less than"
-msgstr ""
+msgstr "Inférieur à"
 
 msgid "Greater than or equal"
-msgstr ""
+msgstr "Supérieur ou égal à"
 
 msgid "Less than or equal"
-msgstr ""
+msgstr "Inférieur ou égal à"
 
 msgid "Between"
-msgstr ""
+msgstr "Entre"
 
 msgid "After"
-msgstr ""
+msgstr "Après"
 
 msgid "Before"
-msgstr ""
+msgstr "Avant"
 
 msgid "Today"
-msgstr ""
+msgstr "Aujourd'hui"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Hier"
 
 msgid "This Week"
-msgstr ""
+msgstr "Cette semaine"
 
-#, fuzzy
-#| msgid "Months"
 msgid "This Month"
-msgstr "Mois"
+msgstr "Ce mois-ci"
 
-#, python-format
-msgid "Select %(field)s"
-msgstr "Selectionner %(field)s"
+msgid "This Year"
+msgstr "Cette année"
+
+msgid "This FP"
+msgstr "Cette période fiscale"
+
+msgid "This FQ"
+msgstr "Ce trimestre fiscal"
+
+msgid "This FY"
+msgstr "Cet exercice fiscal"
 
 #, python-format
 msgid "Enter %(field)s"
@@ -88,6 +97,9 @@ msgstr "Saisir %(field)s"
 
 msgid "Operator is required when a field is selected."
 msgstr "L'operateur est requis lorsqu'un champ est selectionne."
+
+msgid "Field is required when an operator or value is given."
+msgstr "Le champ est requis lorsqu'un opérateur ou une valeur est fourni."
 
 msgid "Select a valid field. That choice is not one of the available fields."
 msgstr ""
@@ -101,63 +113,95 @@ msgstr ""
 msgid "This field is read-only and cannot be modified."
 msgstr "Ce champ est en lecture seule et ne peut pas etre modifie."
 
+msgid "Field Name"
+msgstr "Nom du champ"
+
+msgid "Group By"
+msgstr "Regrouper par"
+
 msgid "List View Name"
 msgstr "Nom de la vue liste"
 
-#, fuzzy
-#| msgid "Select an item from the list to view details"
 msgid "Specify the list view name"
-msgstr "Selectionner un element de la liste pour voir les details"
+msgstr "Indiquez le nom de la vue de liste"
 
 msgid "Make as public"
 msgstr "Rendre public"
 
-#, fuzzy
-#| msgid "Select Fields to Display"
-msgid "Select date to filter"
-msgstr "Selectionner les champs a afficher"
+msgid "List name cannot be empty."
+msgstr "Le nom de la liste ne peut pas être vide."
 
-#, fuzzy
-#| msgid "Enter Number"
-msgid "Enter Phone Number"
-msgstr "Saisir un nombre"
+msgid "Invalid date range"
+msgstr "Plage de dates invalide"
 
 msgid "Enter a valid phone number."
-msgstr ""
+msgstr "Saisissez un numéro de téléphone valide."
 
-#, fuzzy
-#| msgid "Enter value"
-msgid "Enter title"
-msgstr "Saisir une valeur"
+msgid "e.g. Signed Contract"
+msgstr "p. ex. Contrat signé"
+
+msgid "Title (optional)"
+msgstr "Titre (facultatif)"
+
+msgid "Log a note…"
+msgstr "Rédiger une note…"
+
+#, python-format
+msgid "File is too large. Maximum size is %(mb)s MB."
+msgstr "Le fichier est trop volumineux. La taille maximale est de %(mb)s Mo."
+
+msgid "This file type is not allowed."
+msgstr "Ce type de fichier n'est pas autorisé."
+
+msgid "The file content does not match its extension."
+msgstr "Le contenu du fichier ne correspond pas à son extension."
+
+msgid "Write a note or attach a file to log it."
+msgstr "Rédigez une note ou joignez un fichier pour l'enregistrer."
 
 #, python-format
 msgid "Upload %(field)s"
 msgstr "Telecharger %(field)s"
 
+msgid "This field is required."
+msgstr "Ce champ est obligatoire."
+
+msgid "Invalid selection. You don't have permission to select this option."
+msgstr ""
+"Sélection invalide. Vous n'avez pas la permission de sélectionner cette "
+"option."
+
+msgid "Invalid selection. You don't have permission to select some options."
+msgstr ""
+"Sélection invalide. Vous n'avez pas la permission de sélectionner certaines "
+"options."
+
 #, python-format
 msgid "Enter %(field)s here..."
 msgstr "Saisir %(field)s ici..."
 
-msgid "Select Fields to Display"
-msgstr "Selectionner les champs a afficher"
+msgid ""
+"A value is already saved and hidden for security. Leave blank to keep it, or"
+" enter a new one to replace it."
+msgstr ""
+"Une valeur est déjà enregistrée et masquée pour des raisons de sécurité. "
+"Laissez vide pour la conserver, ou saisissez-en une nouvelle pour la "
+"remplacer."
 
-msgid "Close"
-msgstr "Fermer"
+msgid "Select an Option"
+msgstr "Sélectionner une option"
 
-msgid "Available Fields"
-msgstr "Champs disponibles"
+msgid "Leave blank to keep current"
+msgstr "Laisser vide pour conserver la valeur actuelle"
 
-msgid "Search Fields..."
-msgstr "Rechercher des champs..."
+msgid "Enter Phone Number"
+msgstr "Saisir le numéro de téléphone"
 
-msgid "Visible Fields"
-msgstr "Champs visibles"
+msgid "Read-only"
+msgstr "Lecture seule"
 
-msgid "Reset to Default"
-msgstr "Reinitialiser par defaut"
-
-msgid "Save"
-msgstr "Enregistrer"
+msgid "Self"
+msgstr "Moi-même"
 
 msgid "Change Detail View Fields"
 msgstr "Modifier les champs de la vue detaillee"
@@ -165,11 +209,17 @@ msgstr "Modifier les champs de la vue detaillee"
 msgid "Header Portion Fields"
 msgstr "Champs de la partie en-tete"
 
+msgid "Available Fields"
+msgstr "Champs disponibles"
+
 msgid "Search..."
 msgstr "Rechercher..."
 
 msgid "All fields added"
 msgstr "Tous les champs ajoutes"
+
+msgid "Visible Fields"
+msgstr "Champs visibles"
 
 msgid "No fields"
 msgstr "Aucun champ"
@@ -177,20 +227,26 @@ msgstr "Aucun champ"
 msgid "Details Tab Fields"
 msgstr "Champs de l'onglet Details"
 
+msgid "Reset to Default"
+msgstr "Reinitialiser par defaut"
+
+msgid "No matching records found. Try adjusting your search or filters."
+msgstr ""
+"Aucun enregistrement correspondant. Essayez d'ajuster votre recherche ou vos"
+" filtres."
+
 #, python-format
 msgid ""
 "\n"
-"                            Nothing to show yet. The %(view)s list doesn't "
-"have any data.\n"
+"                            Nothing to show yet. The %(view)s list doesn't have any data.\n"
 "                        "
 msgstr ""
 "\n"
-"                            Rien a afficher pour l'instant. La liste "
-"%(view)s ne contient aucune donnee.\n"
+"                            Rien a afficher pour l'instant. La liste %(view)s ne contient aucune donnee.\n"
 "                        "
 
-msgid "Nothing to show yet. Please add your"
-msgstr "Rien a afficher pour l'instant. Veuillez ajouter votre"
+msgid "Are you sure you want to delete this saved list?"
+msgstr "Voulez-vous vraiment supprimer cette liste enregistrée ?"
 
 msgid "Delete List"
 msgstr "Supprimer la liste"
@@ -228,8 +284,66 @@ msgstr "Exporter en PNG"
 msgid "Add to Dashboard"
 msgstr "Ajouter au tableau de bord"
 
+#, python-format
+msgid ""
+"\n"
+"                                    Nothing to show yet. The %(view)s list does not have any data.\n"
+"                                "
+msgstr ""
+"\n"
+"                                    Rien à afficher pour l'instant. La liste %(view)s ne contient aucune donnée.\n"
+"                                "
+
+msgid "Edit List"
+msgstr "Modifier la liste"
+
+msgid "breadcrumb"
+msgstr "fil d'Ariane"
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "From"
+msgstr "De"
+
+msgid "to"
+msgstr "à"
+
+msgid "Until"
+msgstr "Jusqu'au"
+
+msgid "Custom"
+msgstr "Personnalisé"
+
+msgid "All Time"
+msgstr "Toute la période"
+
+msgid "Custom Range"
+msgstr "Plage personnalisée"
+
+msgid "Start Date"
+msgstr "Date de début"
+
+msgid "End Date"
+msgstr "Date de fin"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Insert Field"
+msgstr "Insérer un champ"
+
+msgid "Preview"
+msgstr "Aperçu"
+
 msgid "Fields"
 msgstr "Champs"
+
+msgid "New"
+msgstr "Nouveau"
 
 msgid "Previous"
 msgstr "Precedent"
@@ -240,11 +354,79 @@ msgstr "Suivant"
 msgid "Menu"
 msgstr "Menu"
 
-msgid "Edit"
-msgstr "Modifier"
+#, python-format
+msgid "Last edited %(time)s ago by %(user)s"
+msgstr "Dernière modification il y a %(time)s par %(user)s"
+
+#, python-format
+msgid "Last edited %(time)s ago"
+msgstr "Dernière modification il y a %(time)s"
+
+#, python-format
+msgid ""
+"%(edit_base)s?pipeline_field=%(pipeline_field)s&return_url=%(return_url)s&detail_url_name=%(detail_url_name)s"
+msgstr ""
+"%(edit_base)s?pipeline_field=%(pipeline_field)s&return_url=%(return_url)s&detail_url_name=%(detail_url_name)s"
+
+msgid "Show more"
+msgstr "Afficher plus"
+
+msgid "Show less"
+msgstr "Afficher moins"
 
 msgid "Read Only"
 msgstr "Lecture seule"
+
+msgid "Enter recipient"
+msgstr "Saisir le destinataire"
+
+msgid "Insert Fields"
+msgstr "Insérer des champs"
+
+msgid "Select fields to insert into your email template."
+msgstr "Sélectionnez les champs à insérer dans votre modèle d'e-mail."
+
+msgid "Instance"
+msgstr "Instance"
+
+msgid "User"
+msgstr "Utilisateur"
+
+msgid "Company"
+msgstr "Entreprise"
+
+msgid "Request"
+msgstr "Requête"
+
+msgid "Direct Fields"
+msgstr "Champs directs"
+
+msgid "User Fields"
+msgstr "Champs utilisateur"
+
+msgid "Company Fields"
+msgstr "Champs de l'entreprise"
+
+msgid "Request Fields"
+msgstr "Champs de la requête"
+
+msgid "Related Fields"
+msgstr "Champs liés"
+
+msgid "Reverse Related Fields"
+msgstr "Champs liés inverses"
+
+msgid "No fields available for this model"
+msgstr "Aucun champ disponible pour ce modèle"
+
+msgid "Insert Selected Fields"
+msgstr "Insérer les champs sélectionnés"
+
+msgid "Search Fields..."
+msgstr "Rechercher des champs..."
+
+msgid "Body"
+msgstr "Corps"
 
 msgid "Drag to move"
 msgstr "Glisser pour deplacer"
@@ -258,29 +440,14 @@ msgstr "Reduire le panneau"
 msgid "Expand panel"
 msgstr "Agrandir le panneau"
 
-msgid "Filter"
-msgstr "Filtre"
-
 msgid "Add more filter"
 msgstr "Ajouter un filtre"
-
-msgid "Applied Filters"
-msgstr "Filtres appliques"
 
 msgid "Clear All"
 msgstr "Tout effacer"
 
 msgid "Save to List"
 msgstr "Enregistrer dans la liste"
-
-msgid "Cancel"
-msgstr "Annuler"
-
-msgid "OR"
-msgstr ""
-
-msgid "AND"
-msgstr ""
 
 msgid "Drag to resize width (left)"
 msgstr "Glisser pour redimensionner la largeur (gauche)"
@@ -300,19 +467,11 @@ msgstr "Glisser pour redimensionner la hauteur"
 msgid "Resize height"
 msgstr "Redimensionner la hauteur"
 
-msgid "Multi-Step Form"
-msgstr "Formulaire multi-etapes"
-
-msgid "Single-Step Form"
-msgstr "Formulaire a une etape"
-
 msgid "JPG or PNG"
-msgstr ""
+msgstr "JPG ou PNG"
 
-#, fuzzy
-#| msgid "Remove"
 msgid "Remove photo"
-msgstr "Supprimer"
+msgstr "Supprimer la photo"
 
 msgid "Choose File"
 msgstr "Choisir un fichier"
@@ -326,17 +485,50 @@ msgstr "Effacer"
 msgid "Add"
 msgstr "Ajouter"
 
+msgid "Filter"
+msgstr "Filtre"
+
 msgid "Save & New"
 msgstr "Enregistrer et nouveau"
 
-msgid "Add Notes and Attachment"
-msgstr "Ajouter des notes et une piece jointe"
+msgid "New note"
+msgstr "Nouvelle note"
 
-msgid "Upload File"
-msgstr "Telecharger un fichier"
+msgid "Aa Format"
+msgstr "Aa Format"
 
-msgid "File already uploaded"
-msgstr "Fichier deja telecharge"
+msgid "Hide format"
+msgstr "Masquer le format"
+
+msgid "Attach File"
+msgstr "Joindre un fichier"
+
+msgid "Pin this note to the top"
+msgstr "Épingler cette note en haut"
+
+msgid "Pin"
+msgstr "Épingler"
+
+msgid "Remove file"
+msgstr "Supprimer le fichier"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Edit note"
+msgstr "Modifier la note"
+
+msgid "Remove File"
+msgstr "Supprimer le fichier"
+
+msgid "Undo Remove"
+msgstr "Annuler la suppression"
+
+msgid "File selected"
+msgstr "Fichier selectionne"
 
 msgid "Click to upload or drag & drop"
 msgstr "Cliquer pour telecharger ou glisser-deposer"
@@ -344,71 +536,106 @@ msgstr "Cliquer pour telecharger ou glisser-deposer"
 msgid "Any file (Max 10MB)"
 msgstr "Tout fichier (Max 10 Mo)"
 
+msgid "Upload File"
+msgstr "Telecharger un fichier"
+
+msgid "File already uploaded"
+msgstr "Fichier deja telecharge"
+
 msgid "Clear file"
 msgstr "Effacer le fichier"
 
-msgid "File selected"
-msgstr "Fichier selectionne"
+msgid ""
+"Set a time range once and apply it to several days. You can still edit each "
+"day afterwards."
+msgstr ""
+"Définissez une plage horaire une fois et appliquez-la à plusieurs jours. "
+"Vous pourrez toujours modifier chaque jour ensuite."
+
+msgid "Start"
+msgstr "Debut"
+
+msgid "End"
+msgstr "Fin"
+
+msgid "Select at least one day."
+msgstr "Sélectionnez au moins un jour."
+
+msgid "Enter both a start and an end time."
+msgstr "Saisissez une heure de début et une heure de fin."
+
+msgid "End time must be after start time."
+msgstr "L'heure de fin doit être postérieure à l'heure de début."
 
 msgid "We searched for"
 msgstr "Nous avons recherche"
 
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+msgid "No records match this filter"
+msgstr "Aucun enregistrement ne correspond à ce filtre"
+
 msgid "No search results found"
 msgstr "Aucun resultat de recherche trouve"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "for"
+msgstr "pour"
+
+msgid "Expand"
+msgstr "Développer"
+
+msgid "Press Enter to see all results"
+msgstr "Appuyez sur Entrée pour voir tous les résultats"
+
+msgid "No results for"
+msgstr "Aucun résultat pour"
+
+msgid "Group by"
+msgstr "Regrouper par"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Expand All"
+msgstr "Tout développer"
+
+msgid "Collapse All"
+msgstr "Tout réduire"
+
+msgid "Select field"
+msgstr "Sélectionner un champ"
 
 msgid "Select Visible Items"
 msgstr "Selectionner les elements visibles"
 
-msgid "No items in this group."
-msgstr "Aucun element dans ce groupe."
+msgid "Show Full Text"
+msgstr "Afficher le texte complet"
 
-msgid "Clear Filters"
-msgstr "Effacer les filtres"
-
-msgid "Call"
-msgstr "Appel"
-
-msgid "Email"
-msgstr "E-mail"
+#, python-format
+msgid "%(counter)s event"
+msgid_plural "%(counter)s events"
+msgstr[0] "%(counter)s événement"
+msgstr[1] "%(counter)s événements"
 
 msgid "Status"
 msgstr "Statut"
 
-msgid "Initiated"
-msgstr "Initie"
+#, python-format
+msgid "New %(model)s created"
+msgstr "Nouveau %(model)s créé"
 
-msgid "New"
-msgstr "Nouveau"
-
-msgid "created"
-msgstr "cree"
-
-msgid "status"
-msgstr "statut"
-
-msgid "Added call task to this"
-msgstr "Tache d'appel ajoutee a ceci"
-
-msgid "Send email to this"
-msgstr "Envoyer un e-mail a ceci"
-
-msgid "Activity logged for this"
-msgstr "Activite enregistree pour ceci"
-
-msgid "Event scheduled for this"
-msgstr "Evenement planifie pour ceci"
-
-msgid "Meeting scheduled with this"
-msgstr "Reunion planifiee avec ceci"
-
-msgid "Action performed by"
-msgstr "Action effectuee par"
+msgid "updated"
+msgstr "mis a jour"
 
 msgid "No history available for this object."
 msgstr "Aucun historique disponible pour cet objet."
 
-msgid "Kanban Settings"
-msgstr "Parametres Kanban"
+msgid "Kanban Group By"
+msgstr "Regrouper le Kanban par"
 
 msgid "Select Columns to Export (Optional)"
 msgstr "Selectionner les colonnes a exporter (Optionnel)"
@@ -430,6 +657,9 @@ msgstr "Colonnes disponibles"
 
 msgid "Select which columns to export"
 msgstr "Selectionner les colonnes a exporter"
+
+msgid "Select all"
+msgstr "Tout sélectionner"
 
 msgid "Add Additional Columns"
 msgstr "Ajouter des colonnes supplementaires"
@@ -455,23 +685,15 @@ msgstr "Mise a jour en masse"
 msgid "Bulk Delete"
 msgstr "Suppression en masse"
 
-msgid "Edit List"
-msgstr "Modifier la liste"
-
 #, python-format
 msgid ""
 "\n"
-"                        Nothing to show yet. The %(view)s list does not have "
-"any data.\n"
-"                    "
+"                            Nothing to show yet. The %(view)s list does not have any data.\n"
+"                        "
 msgstr ""
 "\n"
-"                        Rien a afficher pour l'instant. La liste %(view)s ne "
-"contient aucune donnee.\n"
-"                    "
-
-msgid " Nothing to show yet. Please add your"
-msgstr " Rien a afficher pour l'instant. Veuillez ajouter votre"
+"                            Rien à afficher pour l'instant. La liste %(view)s ne contient aucune donnée.\n"
+"                        "
 
 msgid "All Items"
 msgstr "Tous les elements"
@@ -484,6 +706,9 @@ msgstr "Recemment cree"
 
 msgid "Recently Modified"
 msgstr "Recemment modifie"
+
+msgid "Oldest First"
+msgstr "Les plus anciens d'abord"
 
 msgid "List View"
 msgstr "Vue liste"
@@ -500,11 +725,11 @@ msgstr "Definir comme vue par defaut"
 msgid "Pin as default"
 msgstr "Epingler par defaut"
 
-msgid "Search"
-msgstr "Rechercher"
+msgid "Recent Searches"
+msgstr "Recherches récentes"
 
-msgid "Reload"
-msgstr "Recharger"
+msgid "Refresh"
+msgstr "Actualiser"
 
 msgid "Applied filters"
 msgstr "Filtres appliques"
@@ -515,38 +740,50 @@ msgstr "Vues"
 msgid "Layout"
 msgstr "Mise en page"
 
-msgid "Split View"
-msgstr "Vue divisee"
-
-msgid "Chart"
-msgstr "Graphique"
-
-msgid "List"
-msgstr "Liste"
-
-msgid "Card"
-msgstr "Carte"
-
-msgid "Kanban"
-msgstr "Kanban"
-
-msgid "Timeline"
-msgstr "Chronologie"
-
-msgid "Group By"
-msgstr "Regrouper par"
-
-msgid "Chart View"
-msgstr "Vue graphique"
-
 msgid "Notes and Attachments"
 msgstr "Notes et pieces jointes"
 
-msgid "Open file in new tab"
-msgstr "Ouvrir le fichier dans un nouvel onglet"
+msgid "Search notes and files"
+msgstr "Rechercher dans les notes et les fichiers"
 
 msgid "Notes"
 msgstr "Notes"
+
+msgid "Files"
+msgstr "Fichiers"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "File"
+msgstr "Fichier"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Nothing to show yet. Please add your Attachments."
+msgstr "Rien à afficher pour l'instant. Veuillez ajouter vos pièces jointes."
+
+msgid "No entries match your search."
+msgstr "Aucune entrée ne correspond à votre recherche."
+
+msgid "No notes yet."
+msgstr "Aucune note pour l'instant."
+
+msgid "No files attached yet."
+msgstr "Aucun fichier joint pour l'instant."
+
+msgid "Nothing to show yet."
+msgstr "Rien à afficher pour l'instant."
+
+msgid "Open file in new tab"
+msgstr "Ouvrir le fichier dans un nouvel onglet"
 
 msgid "Created By"
 msgstr "Cree par"
@@ -560,12 +797,6 @@ msgstr "Taille du fichier"
 msgid "Related To"
 msgstr "Lie a"
 
-msgid "Delete Attachment"
-msgstr "Supprimer la piece jointe"
-
-msgid "Delete"
-msgstr "Supprimer"
-
 msgid "Add Quick Filter"
 msgstr "Ajouter un filtre rapide"
 
@@ -575,14 +806,43 @@ msgstr "Selectionner les champs"
 msgid "No available fields to add as quick filter."
 msgstr "Aucun champ disponible a ajouter comme filtre rapide."
 
-msgid "Loading..."
-msgstr "Chargement..."
+msgid "Applied Filters"
+msgstr "Filtres appliques"
+
+msgid "and"
+msgstr "et"
+
+#, python-format
+msgid "%(counter)s filter"
+msgid_plural "%(counter)s filters"
+msgstr[0] "%(counter)s filtre"
+msgstr[1] "%(counter)s filtres"
+
+msgid "where"
+msgstr "où"
+
+msgid "OR"
+msgstr "OU"
+
+msgid "AND"
+msgstr "ET"
+
+msgid "Remove filter"
+msgstr "Supprimer le filtre"
+
+msgid "No"
+msgstr "Non"
+
+msgid "Yes"
+msgstr "Oui"
 
 msgid "Hard Delete Confirmation"
 msgstr "Confirmation de suppression definitive"
 
-msgid "Are you sure you want to hard delete the selected"
-msgstr "Etes-vous sur de vouloir supprimer definitivement la selection"
+#, python-format
+msgid "Are you sure you want to hard delete the selected %(model)s?"
+msgstr ""
+"Voulez-vous vraiment supprimer définitivement les %(model)s sélectionnés ?"
 
 msgid "Deletable Records"
 msgstr "Enregistrements supprimables"
@@ -590,8 +850,16 @@ msgstr "Enregistrements supprimables"
 msgid "Protected Records"
 msgstr "Enregistrements proteges"
 
+msgid "Are you sure you want to hard delete all dependencies of this record ?"
+msgstr ""
+"Voulez-vous vraiment supprimer définitivement toutes les dépendances de cet "
+"enregistrement ?"
+
 msgid "Delete All"
 msgstr "Tout supprimer"
+
+msgid "Are you sure you want to hard delete this dependency ?"
+msgstr "Etes-vous sur de vouloir supprimer definitivement cette dependance ?"
 
 msgid " Confirm"
 msgstr " Confirmer"
@@ -599,27 +867,16 @@ msgstr " Confirmer"
 msgid "Bulk Update Selected"
 msgstr "Mettre a jour la selection en masse"
 
-msgid "Yes"
-msgstr "Oui"
-
-msgid "No"
-msgstr "Non"
+msgid "Select state/province"
+msgstr "Sélectionner un état/une province"
 
 #, python-format
-msgid ""
-"Select\n"
-"                                            %(field)s"
-msgstr ""
-"Selectionner\n"
-"                                            %(field)s"
+msgid "Select %(field)s"
+msgstr "Selectionner %(field)s"
 
 #, python-format
-msgid ""
-"Select\n"
-"                                                %(field)s"
-msgstr ""
-"Selectionner\n"
-"                                                %(field)s"
+msgid "Select %(name)s"
+msgstr "Sélectionner %(name)s"
 
 msgid "No fields available for bulk update."
 msgstr "Aucun champ disponible pour la mise a jour en masse."
@@ -627,8 +884,9 @@ msgstr "Aucun champ disponible pour la mise a jour en masse."
 msgid "Update"
 msgstr "Mettre a jour"
 
-msgid "Remove"
-msgstr "Supprimer"
+#, python-format
+msgid "Enter %(name)s"
+msgstr "Saisir %(name)s"
 
 msgid "Select Delete Mode"
 msgstr "Selectionner le mode de suppression"
@@ -655,29 +913,41 @@ msgstr "Selectionner un champ"
 msgid "No value needed"
 msgstr "Aucune valeur requise"
 
-msgid "Start"
-msgstr "Debut"
-
-msgid "End"
-msgstr "Fin"
-
-msgid "and"
-msgstr "et"
-
-msgid "True"
-msgstr "Vrai"
-
-msgid "False"
-msgstr "Faux"
-
-msgid "Enter value"
+msgid "Enter Value"
 msgstr "Saisir une valeur"
 
-msgid "Remove filter"
-msgstr "Supprimer le filtre"
+msgid "Please check this field:"
+msgstr "Veuillez vérifier ce champ :"
 
-msgid "Apply"
-msgstr "Appliquer"
+msgid "Please check these fields:"
+msgstr "Veuillez vérifier ces champs :"
+
+msgid "Select all in this group"
+msgstr "Tout sélectionner dans ce groupe"
+
+msgid "No items in this group."
+msgstr "Aucun element dans ce groupe."
+
+msgid "by"
+msgstr "par"
+
+msgid "Editing — unsaved changes"
+msgstr "Modification — modifications non enregistrées"
+
+msgid "Edit Details"
+msgstr "Modifier les détails"
+
+msgid "Fold"
+msgstr "Replier"
+
+msgid "No matches in this list."
+msgstr "Aucune correspondance dans cette liste."
+
+msgid "Search all modules"
+msgstr "Rechercher dans tous les modules"
+
+msgid "Quick Filters"
+msgstr "Filtres rapides"
 
 msgid "Drag"
 msgstr "Glisser"
@@ -685,11 +955,36 @@ msgstr "Glisser"
 msgid "More actions"
 msgstr "Plus d'actions"
 
+msgid "Join"
+msgstr "Rejoindre"
+
+msgid "Copy meeting URL"
+msgstr "Copier l'URL de la réunion"
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Click to download"
+msgstr "Cliquez pour télécharger"
+
 msgid "Select Operator"
 msgstr "Selectionner l'operateur"
 
-msgid "All"
-msgstr "Tout"
+msgid "Order"
+msgstr "Ordre"
+
+msgid "Enter Order"
+msgstr "Saisir l'ordre"
+
+#, python-format
+msgid ""
+"Are you sure you want to change the <span class=&quot;text-"
+"primary-600&quot;>%(field)s</span> to <span class=&quot;text-"
+"primary-600&quot;>%(stage)s</span>?"
+msgstr ""
+"Voulez-vous vraiment changer <span class=&quot;text-"
+"primary-600&quot;>%(field)s</span> en <span class=&quot;text-"
+"primary-600&quot;>%(stage)s</span> ?"
 
 msgid "Are you sure you want to delete this quick filter"
 msgstr "Etes-vous sur de vouloir supprimer ce filtre rapide"
@@ -697,11 +992,13 @@ msgstr "Etes-vous sur de vouloir supprimer ce filtre rapide"
 msgid "Bulk Reassign Dependencies"
 msgstr "Reassigner les dependances en masse"
 
-msgid "Reassign all dependent"
-msgstr "Reassigner tous les dependants"
-
-msgid "to a new target before deleting"
-msgstr "vers une nouvelle cible avant la suppression"
+#, python-format
+msgid ""
+"Reassign all dependent %(model)s to a new target before deleting "
+"\"%(obj)s\"."
+msgstr ""
+"Réaffectez tous les %(model)s dépendants à une nouvelle cible avant de "
+"supprimer \"%(obj)s\"."
 
 msgid "New Target"
 msgstr "Nouvelle cible"
@@ -715,17 +1012,23 @@ msgstr "Confirmer"
 msgid "Confirm Deletion"
 msgstr "Confirmer la suppression"
 
-msgid "Soft deleting this"
-msgstr "Suppression douce de ceci"
+#, python-format
+msgid ""
+"Soft deleting this <strong>%(model)s</strong> will also soft delete all its "
+"related <strong>%(related)s</strong>."
+msgstr ""
+"La suppression logique de ce/cette <strong>%(model)s</strong> entraînera "
+"aussi la suppression logique de tous les <strong>%(related)s</strong> "
+"associés."
 
-msgid "will also soft delete all its related"
-msgstr "supprimera egalement de facon douce tous ses elements lies"
-
-msgid "Permanently deleting this"
-msgstr "Suppression definitive de ceci"
-
-msgid "will also permanently delete all its related"
-msgstr "supprimera egalement de facon definitive tous ses elements lies"
+#, python-format
+msgid ""
+"Permanently deleting this <strong>%(model)s</strong> will also permanently "
+"delete all its related <strong>%(related)s</strong>."
+msgstr ""
+"La suppression définitive de ce/cette <strong>%(model)s</strong> entraînera "
+"aussi la suppression définitive de tous les <strong>%(related)s</strong> "
+"associés."
 
 msgid "Are you sure you want to proceed ?"
 msgstr "Etes-vous sur de vouloir continuer ?"
@@ -736,11 +1039,11 @@ msgstr "avec les dependances"
 msgid "Confirm Delete"
 msgstr "Confirmer la suppression"
 
-msgid "The"
-msgstr "Le/La"
-
-msgid "has dependencies and cannot be deleted directly."
-msgstr "a des dependances et ne peut pas etre supprime directement."
+#, python-format
+msgid "The %(model)s \"%(obj)s\" has dependencies and cannot be deleted directly."
+msgstr ""
+"Le/la %(model)s \"%(obj)s\" a des dépendances et ne peut pas être "
+"supprimé(e) directement."
 
 msgid "Reassign All"
 msgstr "Reassigner tout"
@@ -748,20 +1051,22 @@ msgstr "Reassigner tout"
 msgid "Reassign Individually"
 msgstr "Reassigner individuellement"
 
-msgid "Are you sure you want to delete the"
-msgstr "Etes-vous sur de vouloir supprimer le/la"
+#, python-format
+msgid "Are you sure you want to delete the %(model)s \"%(obj)s\"?"
+msgstr "Voulez-vous vraiment supprimer le/la %(model)s \"%(obj)s\" ?"
 
-msgid "Choose the deletion mode for"
-msgstr "Choisir le mode de suppression pour"
+#, python-format
+msgid "Choose the deletion mode for %(model)s \"%(obj)s\"."
+msgstr "Choisissez le mode de suppression pour %(model)s \"%(obj)s\"."
 
 msgid "Individual Reassign or Delete Dependencies"
 msgstr "Reassigner ou supprimer les dependances individuellement"
 
-msgid "Choose actions for each dependent"
-msgstr "Choisir les actions pour chaque dependant"
-
-msgid "before deleting"
-msgstr "avant la suppression"
+#, python-format
+msgid "Choose actions for each dependent %(model)s before deleting \"%(obj)s\"."
+msgstr ""
+"Choisissez les actions pour chaque %(model)s dépendant avant de supprimer "
+"\"%(obj)s\"."
 
 msgid "Dependent Data"
 msgstr "Donnees dependantes"
@@ -784,17 +1089,16 @@ msgstr "Definir Null"
 msgid "Are you sure you want to soft delete this dependency ?"
 msgstr "Etes-vous sur de vouloir supprimer doucement cette dependance ?"
 
-msgid "Are you sure you want to hard delete this dependency ?"
-msgstr "Etes-vous sur de vouloir supprimer definitivement cette dependance ?"
-
 msgid "No dependent records found."
 msgstr "Aucun enregistrement dependant trouve."
 
 msgid "Soft Delete Confirmation"
 msgstr "Confirmation de suppression douce"
 
-msgid "Are you sure you want to soft delete the selected"
-msgstr "Etes-vous sur de vouloir supprimer doucement la selection"
+#, python-format
+msgid "Are you sure you want to soft delete the selected %(model)s?"
+msgstr ""
+"Voulez-vous vraiment supprimer logiquement les %(model)s sélectionnés ?"
 
 msgid "Are you sure you want to soft delete all dependencies of this record ?"
 msgstr ""
@@ -813,26 +1117,28 @@ msgstr "Aucun resultat trouve"
 msgid "Select All"
 msgstr "Tout selectionner"
 
-msgid "Select an option"
-msgstr "Selectionner une option"
-
-msgid "From"
-msgstr "De"
-
 msgid "To"
 msgstr "A"
 
 msgid "No related lists found for this"
 msgstr "Aucune liste liee trouvee pour ceci"
 
-msgid "Add Column to List"
-msgstr "Ajouter une colonne a la liste"
+#, python-format
+msgid "View and manage %(title)s related to this %(name)s."
+msgstr "Consultez et gérez les %(title)s liés à ce/cette %(name)s."
 
-msgid "Edit List View"
+msgid "List Fields"
+msgstr "Champs de la liste"
+
+#, python-format
+msgid "No %(title)s found."
+msgstr "Aucun %(title)s trouvé."
+
+msgid "Update List View"
 msgstr "Modifier la vue liste"
 
-msgid "New List View"
-msgstr "Nouvelle vue liste"
+msgid "Create List View"
+msgstr "Créer une vue liste"
 
 msgid "Add filter"
 msgstr "Ajouter un filtre"
@@ -849,68 +1155,103 @@ msgstr "Ajouter plus"
 msgid "Select an item from the list to view details"
 msgstr "Selectionner un element de la liste pour voir les details"
 
-msgid "Timeline settings"
-msgstr "Parametres de chronologie"
+#, python-format
+msgid ""
+"\n"
+"                                Nothing to show yet. The %(view)s list does not have any data.\n"
+"                            "
+msgstr ""
+"\n"
+"                                Rien à afficher pour l'instant. La liste %(view)s ne contient aucune donnée.\n"
+"                            "
 
-msgid "Group by"
-msgstr "Regrouper par"
+msgid "Collapse"
+msgstr "Réduire"
+
+msgid "Timeline Settings"
+msgstr "Paramètres de la chronologie"
 
 msgid "View"
 msgstr "Vue"
+
+msgid "Timeline"
+msgstr "Chronologie"
 
 msgid "Timeline bar start and end are taken from these record fields."
 msgstr ""
 "Le debut et la fin de la barre de chronologie sont issus de ces champs "
 "d'enregistrement."
 
-msgid "Enter Value"
-msgstr "Saisir une valeur"
+#, python-format
+msgid "Deleted '%(model)s' (%(pk)s)"
+msgstr "'%(model)s' (%(pk)s) supprimé"
 
-msgid "Task added"
-msgstr "Tache ajoutee"
+msgid "Added"
+msgstr "Ajouté"
 
-msgid "Event added"
-msgstr "Evenement ajoute"
+msgid "Removed"
+msgstr "Retiré"
 
-msgid "Meeting added"
-msgstr "Reunion ajoutee"
+#, python-format
+msgid "%(model)s %(label)s edited"
+msgstr "%(model)s %(label)s modifié"
 
-msgid "Call added"
-msgstr "Appel ajoute"
+#, python-format
+msgid "%(model)s edited"
+msgstr "%(model)s modifié"
 
-msgid "Email sent"
-msgstr "E-mail envoye"
+#, python-format
+msgid "New %(type)s created"
+msgstr "Nouveau %(type)s créé"
 
-msgid "Draft saved"
-msgstr "Brouillon enregistre"
+msgid "Edits"
+msgstr "Modifications"
 
-msgid "Scheduled mail"
-msgstr "E-mail planifie"
+msgid "Created"
+msgstr "Créé"
 
-msgid "Mail failed"
-msgstr "Echec de l'envoi de l'e-mail"
+msgid "Event"
+msgstr "Événement"
+
+msgid "Events"
+msgstr "Événements"
+
+#, python-format
+msgid "Nothing to show yet. Please add your %(model)s."
+msgstr "Rien à afficher pour l'instant. Veuillez ajouter votre %(model)s."
+
+msgid "Error loading fields"
+msgstr "Erreur lors du chargement des champs"
+
+#, python-format
+msgid "From %(start)s → %(end)s"
+msgstr "De %(start)s → %(end)s"
+
+msgid "Pinned"
+msgstr "Épinglé"
 
 msgid "Notes and Attachment"
 msgstr "Notes et piece jointe"
 
+msgid "The requested attachment does not exist."
+msgstr "La piece jointe demandee n'existe pas."
+
 msgid "You don't have permission to edit this attachment."
 msgstr "Vous n'avez pas la permission de modifier cette piece jointe."
 
-msgid "The requested attachment does not exist."
-msgstr "La piece jointe demandee n'existe pas."
+msgid "Invalid related object."
+msgstr "Objet lie invalide."
 
 msgid "You don't have permission to add attachments to this record."
 msgstr ""
 "Vous n'avez pas la permission d'ajouter des pieces jointes a cet "
 "enregistrement."
 
-msgid "Invalid related object."
-msgstr "Objet lie invalide."
+msgid "You don't have permission to pin this attachment."
+msgstr "Vous n'avez pas la permission d'épingler cette pièce jointe."
 
-#, fuzzy
-#| msgid "You don't have permission to edit this attachment."
 msgid "You don't have permission to delete this attachment."
-msgstr "Vous n'avez pas la permission de modifier cette piece jointe."
+msgstr "Vous n'avez pas la permission de supprimer cette pièce jointe."
 
 msgid "Column Chart"
 msgstr "Graphique en colonnes"
@@ -990,11 +1331,36 @@ msgid "Not enough data for stacked chart."
 msgstr "Pas assez de donnees pour le graphique empile."
 
 msgid ""
-"No suitable field for chart grouping (need a choice, foreign key, or boolean "
-"field)."
+"No suitable field for chart grouping (need a choice, foreign key, or boolean"
+" field)."
 msgstr ""
 "Aucun champ adapte pour le regroupement de graphiques (besoin d'un champ de "
 "choix, de cle etrangere ou booleenne)."
+
+msgid "Invalid model or fields"
+msgstr "Modèle ou champs invalides"
+
+#, python-format
+msgid "Create %(name)s"
+msgstr "Créer %(name)s"
+
+msgid "Please correct the errors below."
+msgstr "Veuillez corriger les erreurs ci-dessous."
+
+msgid "The record was deleted successfully."
+msgstr "L'enregistrement a été supprimé avec succès."
+
+#, python-format
+msgid "You don't have permission to delete this %(model)s."
+msgstr "Vous n'avez pas la permission de supprimer ce/cette %(model)s."
+
+#, python-format
+msgid "You don't have permission to delete %(model)s."
+msgstr "Vous n'avez pas la permission de supprimer des %(model)s."
+
+#, python-format
+msgid "Error in delete method: %(error)s"
+msgstr "Erreur dans la méthode de suppression : %(error)s"
 
 msgid ""
 "Selected record is not associated with any company. Activate a company to "
@@ -1003,19 +1369,52 @@ msgstr ""
 "L'enregistrement selectionne n'est associe a aucune entreprise. Activez une "
 "entreprise pour proceder a la suppression."
 
-#, fuzzy
-#| msgid "Invalid saved list ID."
+#, python-format
+msgid "Successfully reassigned %(count)d records and deleted the %(model)s."
+msgstr ""
+"%(count)d enregistrements réaffectés et %(model)s supprimé avec succès."
+
 msgid "Invalid target ID"
-msgstr "ID de liste enregistree invalide."
+msgstr "ID de cible invalide"
+
+#, python-format
+msgid "Reassigned %(count)d records and deleted %(record)s"
+msgstr "%(count)d enregistrements réaffectés et %(record)s supprimé"
+
+#, python-format
+msgid "Processed dependency records and deleted %(record)s"
+msgstr "Enregistrements dépendants traités et %(record)s supprimé"
+
+#, python-format
+msgid "Reassigned %(count)d records"
+msgstr "%(count)d enregistrements réaffectés"
+
+msgid "Processed dependency records"
+msgstr "Enregistrements dépendants traités"
+
+#, python-format
+msgid "Successfully soft deleted %(record)s."
+msgstr "%(record)s supprimé logiquement avec succès."
+
+#, python-format
+msgid "Successfully deleted %(record)s."
+msgstr "%(record)s supprimé avec succès."
+
+#, python-format
+msgid "Successfully deleted the %(model)s and all its related records."
+msgstr "%(model)s et tous ses enregistrements associés supprimés avec succès."
+
+msgid "Successfully set record to null."
+msgstr "Enregistrement mis à null avec succès."
+
+msgid "Error in delete method"
+msgstr "Erreur dans la méthode de suppression"
 
 msgid "Details"
 msgstr "Details"
 
 msgid "Activity"
 msgstr "Activite"
-
-msgid "Cadence"
-msgstr "Cadence"
 
 msgid "Related Lists"
 msgstr "Listes liees"
@@ -1026,8 +1425,14 @@ msgstr "Notes et pieces jointes"
 msgid "History"
 msgstr "Historique"
 
+msgid "Back"
+msgstr "Retour"
+
 msgid "View full detail"
 msgstr "Voir le detail complet"
+
+msgid "This record is read-only."
+msgstr "Cet enregistrement est en lecture seule."
 
 msgid "You don't have permission to update this record."
 msgstr "Vous n'avez pas la permission de mettre a jour cet enregistrement."
@@ -1035,11 +1440,22 @@ msgstr "Vous n'avez pas la permission de mettre a jour cet enregistrement."
 msgid "Invalid choice"
 msgstr "Choix invalide"
 
+#, python-brace-format
+msgid "{self.model._meta.verbose_name} Stage Updated Successfully"
+msgstr "Etape {self.model._meta.verbose_name} mise a jour avec succes"
+
 msgid "Detailed View"
 msgstr "Vue detaillee"
 
 msgid "The requested record does not exist."
 msgstr "L'enregistrement demande n'existe pas."
+
+#, python-format
+msgid "Field '%(field)s' is not a Choice field or ForeignKey field."
+msgstr "Le champ '%(field)s' n'est pas un champ de choix ou de cle etrangere."
+
+msgid "None"
+msgstr "Aucun"
 
 msgid ""
 "No grouping field specified or you don't have permission to view any "
@@ -1049,19 +1465,15 @@ msgstr ""
 "d'afficher les champs de regroupement."
 
 #, python-format
-msgid "Field '%(field)s' is not a Choice field or ForeignKey field."
-msgstr "Le champ '%(field)s' n'est pas un champ de choix ou de cle etrangere."
-
-msgid "None"
-msgstr "Aucun"
+msgid "Invalid grouping field: %(err)s"
+msgstr "Champ de regroupement invalide : %(err)s"
 
 #, python-format
-msgid "Invalid grouping field '%(field)s': %(err)s"
-msgstr "Champ de regroupement invalide '%(field)s' : %(err)s"
+msgid "Error grouping data: %(err)s"
+msgstr "Erreur lors du regroupement des données : %(err)s"
 
-#, python-format
-msgid "Error grouping by field '%(field)s': %(err)s"
-msgstr "Erreur de regroupement par champ '%(field)s' : %(err)s"
+msgid "Select Value"
+msgstr "Sélectionner une valeur"
 
 msgid "Select value(s)"
 msgstr "Selectionner la/les valeur(s)"
@@ -1075,28 +1487,56 @@ msgstr "Saisir un e-mail"
 msgid "Enter URL"
 msgstr "Saisir une URL"
 
-msgid "You do not have permission to edit this."
-msgstr "Vous n'avez pas la permission de modifier ceci."
+msgid "Select at least one field to display."
+msgstr "Sélectionnez au moins un champ à afficher."
 
-#, fuzzy, python-format
-#| msgid "Error grouping by field '%(field)s': %(err)s"
+#, python-format
+msgid "Select at least %(count)d fields to display."
+msgstr "Sélectionnez au moins %(count)d champs à afficher."
+
+msgid "Detail Fields"
+msgstr "Champs de détail"
+
+msgid "Header"
+msgstr "En-tête"
+
+#, python-format
+msgid "%(section)s needs at least %(count)d fields."
+msgstr "%(section)s nécessite au moins %(count)d champs."
+
+msgid "Split View Fields"
+msgstr "Champs de la vue divisée"
+
+msgid "Kanban Card Fields"
+msgstr "Champs de la carte Kanban"
+
+msgid "Select at least two fields: a header and one more field."
+msgstr "Sélectionnez au moins deux champs : un en-tête et un autre champ."
+
+msgid "Sub Title"
+msgstr "Sous-titre"
+
+#, python-format
 msgid "Error updating field: %(message)s"
-msgstr "Erreur de regroupement par champ '%(field)s' : %(err)s"
+msgstr "Erreur lors de la mise à jour du champ : %(message)s"
 
 #, python-format
 msgid "Invalid decimal value: %(value)s"
-msgstr ""
+msgstr "Valeur décimale invalide : %(value)s"
 
 #, python-format
 msgid "Invalid datetime format: %(value)s"
-msgstr ""
+msgstr "Format de date et heure invalide : %(value)s"
 
 #, python-format
 msgid "Invalid date format: %(value)s"
-msgstr ""
+msgstr "Format de date invalide : %(value)s"
 
-msgid "You do not have permission to view this."
-msgstr "Vous n'avez pas la permission de voir ceci."
+msgid "You do not have permission to edit this."
+msgstr "Vous n'avez pas la permission de modifier ceci."
+
+msgid "At least one filter is required."
+msgstr "Au moins un filtre est requis."
 
 msgid "Invalid saved list ID."
 msgstr "ID de liste enregistree invalide."
@@ -1104,31 +1544,64 @@ msgstr "ID de liste enregistree invalide."
 msgid "Group By Settings"
 msgstr "Parametres de regroupement"
 
-#, fuzzy
-#| msgid "You do not have permission to view this."
-msgid "You don't have permission to configure columns for this list."
+msgid "You do not have permission to view this."
 msgstr "Vous n'avez pas la permission de voir ceci."
 
-msgid "Equals (case insensitive)"
+msgid "You don't have permission to configure columns for this list."
 msgstr ""
+"Vous n'avez pas la permission de configurer les colonnes de cette liste."
 
-msgid "Greater than or equal to"
-msgstr ""
+msgid "Details updated successfully."
+msgstr "Détails mis à jour avec succès."
 
-msgid "Less than or equal to"
-msgstr ""
+#, python-format
+msgid "%(field)s changed from %(old)s to %(new)s."
+msgstr "%(field)s modifié de %(old)s à %(new)s."
+
+msgid "You don't have permission to change the order."
+msgstr "Vous n'avez pas la permission de modifier l'ordre."
+
+msgid "Invalid stage order."
+msgstr "Ordre des étapes invalide."
+
+msgid "Stage order updated successfully."
+msgstr "Ordre des étapes mis à jour avec succès."
 
 msgid "Create"
 msgstr "Creer"
 
+msgid "List"
+msgstr "Liste"
+
+msgid "Card"
+msgstr "Carte"
+
+msgid "Kanban"
+msgstr "Kanban"
+
+msgid "Chart View"
+msgstr "Vue graphique"
+
+msgid "Split View"
+msgstr "Vue divisee"
+
 msgid "Import"
 msgstr "Importer"
+
+msgid "Timeline settings"
+msgstr "Parametres de chronologie"
+
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgid "At least one instance must be added."
+msgstr "Au moins une instance doit être ajoutée."
 
 msgid "duplicated"
 msgstr "duplique"
 
-msgid "updated"
-msgstr "mis a jour"
+msgid "created"
+msgstr "cree"
 
 #, python-format
 msgid "%(model)s %(action)s successfully."
@@ -1178,24 +1651,98 @@ msgstr "Trimestres"
 msgid "Bars use: %(field)s"
 msgstr "Les barres utilisent : %(field)s"
 
-#, python-format
-msgid "From %(start)s → %(end)s"
-msgstr "De %(start)s → %(end)s"
-
 msgid "No rows selected for deletion."
 msgstr "Aucune ligne selectionnee pour la suppression."
 
-#, fuzzy
-#| msgid "You do not have permission to edit this."
 msgid "You do not have permission to delete this data."
-msgstr "Vous n'avez pas la permission de modifier ceci."
+msgstr "Vous n'avez pas la permission de supprimer ces données."
+
+#, python-format
+msgid ""
+"Successfully soft deleted %(deleted)d record(s). %(skipped)d record(s) were "
+"skipped because you do not have permission to delete them."
+msgstr ""
+"%(deleted)d enregistrement(s) supprimé(s) logiquement avec succès. "
+"%(skipped)d enregistrement(s) ont été ignorés car vous n'avez pas la "
+"permission de les supprimer."
+
+#, python-format
+msgid "Successfully soft deleted %(count)d records."
+msgstr "%(count)d enregistrements supprimés logiquement avec succès."
+
+#, python-format
+msgid ""
+"Successfully hard deleted %(deleted)d record(s). %(skipped)d record(s) were "
+"skipped because you do not have permission to delete them."
+msgstr ""
+"%(deleted)d enregistrement(s) supprimé(s) définitivement avec succès. "
+"%(skipped)d enregistrement(s) ont été ignorés car vous n'avez pas la "
+"permission de les supprimer."
+
+#, python-format
+msgid "Successfully hard deleted %(count)d records."
+msgstr "%(count)d enregistrements supprimés définitivement avec succès."
+
+#, python-format
+msgid "Successfully hard deleted %(count)d dependencies: %(summary)s"
+msgstr ""
+"%(count)d dépendances supprimées définitivement avec succès : %(summary)s"
+
+#, python-format
+msgid "No dependencies found for '%(record)s'"
+msgstr "Aucune dépendance trouvée pour '%(record)s'"
+
+#, python-format
+msgid ""
+"Successfully hard deleted %(count)d '%(model)s' dependencies of "
+"'%(record)s'."
+msgstr ""
+"%(count)d dépendances '%(model)s' de '%(record)s' supprimées définitivement "
+"avec succès."
+
+#, python-format
+msgid "Successfully soft deleted %(count)d dependencies: %(summary)s"
+msgstr ""
+"%(count)d dépendances supprimées logiquement avec succès : %(summary)s"
+
+#, python-format
+msgid ""
+"Successfully soft deleted %(count)d '%(model)s' dependencies of "
+"'%(record)s'."
+msgstr ""
+"%(count)d dépendances '%(model)s' de '%(record)s' supprimées logiquement "
+"avec succès."
+
+msgid "Invalid data for the selected records."
+msgstr "Données invalides pour les enregistrements sélectionnés."
+
+msgid "Invalid export format specified."
+msgstr "Format d'exportation spécifié invalide."
+
+msgid "An error occurred during export."
+msgstr "Une erreur s'est produite lors de l'exportation."
+
+msgid "No matching records found to export."
+msgstr "Aucun enregistrement correspondant à exporter."
+
+#, python-format
+msgid ""
+"Updated %(updated)d record(s) successfully. %(skipped)d record(s) were "
+"skipped because you do not have permission to update them."
+msgstr ""
+"%(updated)d enregistrement(s) mis à jour avec succès. %(skipped)d "
+"enregistrement(s) ont été ignorés car vous n'avez pas la permission de les "
+"modifier."
+
+#, python-format
+msgid "Updated %(count)d records successfully."
+msgstr "%(count)d enregistrements mis à jour avec succès."
+
+msgid "Default Form"
+msgstr "Formulaire par défaut"
 
 msgid "Please select a valid choice for the operator field."
 msgstr "Veuillez selectionner un choix valide pour le champ operateur."
 
 msgid "Please select a valid choice for the field."
 msgstr "Veuillez selectionner un choix valide pour le champ."
-
-#, python-brace-format
-#~ msgid "{self.model._meta.verbose_name} Stage Updated Successfully"
-#~ msgstr "Etape {self.model._meta.verbose_name} mise a jour avec succes"

@@ -31,8 +31,6 @@
                 {% csrf_token %}
                 <input type="hidden" name="action" value="check_dependencies_with_mode">
                 <input type="hidden" name="delete_mode" value="main_hard">
-                <input type="hidden" name="record_id" value="{{ record_id }}">
-                <input type="hidden" name="view_id" value="{{ view_id|safe }}">
                 <button type="submit" class="text-sm px-6 py-2 bg-[#f11633] text-white rounded-md">
                     <span class="flex items-center gap-2">
                         <span id="hard-delete-spinner" class="htmx-indicator htmx-indicator-inline">
@@ -60,8 +58,6 @@
                 {% csrf_token %}
                 <input type="hidden" name="action" value="check_dependencies_with_mode">
                 <input type="hidden" name="delete_mode" value="main_soft">
-                <input type="hidden" name="record_id" value="{{ record_id }}">
-                <input type="hidden" name="view_id" value="{{ view_id|safe }}">
                 <button type="submit" class="text-sm px-6 py-2 bg-[#21b442] text-white rounded-md relative">
                     <span class="flex items-center gap-2">
                         <span id="soft-delete-spinner" class="htmx-indicator htmx-indicator-inline">

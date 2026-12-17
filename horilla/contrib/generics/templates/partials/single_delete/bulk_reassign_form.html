@@ -26,8 +26,6 @@
             </select>
         </div>
         <input type="hidden" name="action" value="bulk_reassign">
-        <input type="hidden" name="record_id" value="{{ record_id }}">
-        <input type="hidden" name="view_id" value="{{ view_id|safe }}">
         <input type="hidden" name="delete_mode" value="{{ delete_mode }}">
         <div class="flex justify-end gap-2">
             {% btn _("Cancel") variant="outline" sizing="text-sm px-6 py-2" type="button" onclick="closeDeleteModal()" %}

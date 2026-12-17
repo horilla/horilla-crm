@@ -22,6 +22,12 @@ from horilla.web import HttpResponse, ScriptResponse
 
 logger = logging.getLogger(__name__)
 
+# The delete forms open their modal in hx-on::after-request, which runs right
+# after the response script. Close on the next tick so the modal is not reopened.
+CLOSE_DELETE_MODALS_SCRIPT = (
+    "setTimeout(function(){closeDeleteModal();closeDeleteModeModal();}, 0);"
+)
+
 
 class HorillaBulkDeleteMixin:
     """
@@ -29,12 +35,81 @@ class HorillaBulkDeleteMixin:
     separate from the main list view responsibilities.
     """
 
+    BULK_DELETE_ACTIONS = (
+        "bulk_delete",
+        "delete_item_with_dependencies",
+        "delete_all_dependencies",
+        "load_dep_records",
+    )
+    BULK_DELETE_FORM_FLAGS = (
+        "delete_mode_form",
+        "bulk_delete_form",
+        "soft_delete_form",
+    )
+
+    def _can_delete(self, request):
+        """
+        Whether the user holds the delete or the delete own permission on the
+        model, the same rule the confirm step applies.
+        """
+        app_label = self.model._meta.app_label
+        model_name = self.model._meta.model_name
+        return request.user.has_perm(
+            f"{app_label}.delete_{model_name}"
+        ) or request.user.has_perm(f"{app_label}.delete_own_{model_name}")
+
     def handle_bulk_delete_post(self, request, action, record_ids, delete_type):
         """
         Handle all bulk delete–related POST branches.
 
         Returns an HttpResponse when the request was handled here, otherwise None.
+        A malformed id payload (wrong shape, not a number, too large for the
+        database) shows an error message and reloads instead of returning a 500.
         """
+        try:
+            return HorillaBulkDeleteMixin._dispatch_bulk_delete_post(
+                self, request, action, record_ids, delete_type
+            )
+        except (ValueError, TypeError, OverflowError) as e:
+            logger.warning("Invalid bulk delete request: %s", e)
+            return HorillaBulkDeleteMixin._data_not_found_response(request)
+
+    @staticmethod
+    def _data_not_found_response(request):
+        """
+        Show the standard "does not exist" message, close the delete modals
+        and reload the list.
+        """
+        messages.error(request, _("The requested data does not exist."))
+        return ScriptResponse(reload=True, extra=CLOSE_DELETE_MODALS_SCRIPT)
+
+    @staticmethod
+    def _render_form(request, template, context):
+        """
+        Render a delete form. The ``success_message`` / ``error_message`` set by
+        the dependency actions are shown as toasts through the messages
+        framework, as the form templates include ``messages.html``.
+        """
+        if context.get("success_message"):
+            messages.success(request, str(context["success_message"]))
+        if context.get("error_message"):
+            messages.error(request, str(context["error_message"]))
+        return render(request, template, context)
+
+    def _dispatch_bulk_delete_post(self, request, action, record_ids, delete_type):
+        """
+        Route the bulk delete POST to its branch.
+        """
+        is_delete_request = action in HorillaBulkDeleteMixin.BULK_DELETE_ACTIONS or any(
+            request.POST.get(flag) == "true"
+            for flag in HorillaBulkDeleteMixin.BULK_DELETE_FORM_FLAGS
+        )
+        if is_delete_request and not HorillaBulkDeleteMixin._can_delete(self, request):
+            messages.error(
+                request, _("You do not have permission to delete this data.")
+            )
+            return ScriptResponse(reload=True, extra=CLOSE_DELETE_MODALS_SCRIPT)
+
         if request.POST.get("delete_mode_form") == "true":
             result = HorillaBulkDeleteMixin._handle_delete_mode_form(self, request)
         elif request.POST.get("bulk_delete_form") == "true":
@@ -58,7 +133,7 @@ class HorillaBulkDeleteMixin:
 
         if action == "delete_item_with_dependencies" and request.POST.get("record_id"):
             return HorillaBulkDeleteMixin._handle_delete_item_with_dependencies(
-                self, request, record_ids
+                self, request
             )
 
         if action == "delete_all_dependencies" and request.POST.get("record_id"):
@@ -93,17 +168,12 @@ class HorillaBulkDeleteMixin:
             context["selected_ids_json"] = json.dumps(valid_ids)
 
             if not valid_ids:
-                messages.error(request, _("No rows selected for deletion."))
-                return ScriptResponse(reload=True)
+                return HorillaBulkDeleteMixin._data_not_found_response(request)
 
             return render(request, "partials/delete_mode_form.html", context)
         except (json.JSONDecodeError, ValueError) as e:
             logger.error("Error processing selected_ids: %s", str(e))
-            self.object_list = self.get_queryset()
-            context = self.get_context_data()
-            context["selected_ids"] = []
-            context["selected_ids_json"] = json.dumps([])
-            return render(request, "partials/delete_mode_form.html", context)
+            return HorillaBulkDeleteMixin._data_not_found_response(request)
 
     def _handle_bulk_delete_form_render(self, request):
         """
@@ -120,8 +190,11 @@ class HorillaBulkDeleteMixin:
             )
             valid_ids = list(valid_ids)
 
-            cannot_delete, can_delete, _dependency_details = (
-                HorillaBulkDeleteMixin._check_dependencies(self, valid_ids)
+            if not valid_ids:
+                return HorillaBulkDeleteMixin._data_not_found_response(request)
+
+            cannot_delete, can_delete = HorillaBulkDeleteMixin._check_dependencies(
+                self, valid_ids
             )
             self.object_list = self.get_queryset()
             context = self.get_context_data()
@@ -136,24 +209,12 @@ class HorillaBulkDeleteMixin:
                     "model_verbose_name": self.model._meta.verbose_name_plural,
                 }
             )
-            return render(request, "partials/bulk_delete_form.html", context)
+            return HorillaBulkDeleteMixin._render_form(
+                request, "partials/bulk_delete_form.html", context
+            )
         except (json.JSONDecodeError, ValueError) as e:
             logger.error("Error processing selected_ids: %s", str(e))
-            self.object_list = self.get_queryset()
-            context = self.get_context_data()
-            context.update(
-                {
-                    "selected_ids": [],
-                    "selected_ids_json": json.dumps([]),
-                    "cannot_delete": [],
-                    "can_delete": [],
-                    "cannot_delete_count": 0,
-                    "can_delete_count": 0,
-                    "error_message": "Invalid selected IDs provided.",
-                    "model_verbose_name": self.model._meta.verbose_name_plural,
-                }
-            )
-            return render(request, "partials/bulk_delete_form.html", context)
+            return HorillaBulkDeleteMixin._data_not_found_response(request)
 
     def _handle_soft_delete_form_render(self, request):
         """
@@ -170,8 +231,11 @@ class HorillaBulkDeleteMixin:
             )
             valid_ids = list(valid_ids)
 
-            cannot_delete, can_delete, _dependency_details = (
-                HorillaBulkDeleteMixin._check_dependencies(self, valid_ids)
+            if not valid_ids:
+                return HorillaBulkDeleteMixin._data_not_found_response(request)
+
+            cannot_delete, can_delete = HorillaBulkDeleteMixin._check_dependencies(
+                self, valid_ids
             )
             self.object_list = self.get_queryset()
             context = self.get_context_data()
@@ -186,24 +250,12 @@ class HorillaBulkDeleteMixin:
                     "model_verbose_name": self.model._meta.verbose_name_plural,
                 }
             )
-            return render(request, "partials/soft_delete_form.html", context)
+            return HorillaBulkDeleteMixin._render_form(
+                request, "partials/soft_delete_form.html", context
+            )
         except (json.JSONDecodeError, ValueError) as e:
             logger.error("Error processing selected_ids: %s", str(e))
-            self.object_list = self.get_queryset()
-            context = self.get_context_data()
-            context.update(
-                {
-                    "selected_ids": [],
-                    "selected_ids_json": json.dumps([]),
-                    "cannot_delete": [],
-                    "can_delete": [],
-                    "cannot_delete_count": 0,
-                    "can_delete_count": 0,
-                    "error_message": "Invalid selected IDs provided.",
-                    "model_verbose_name": self.model._meta.verbose_name_plural,
-                }
-            )
-            return render(request, "partials/soft_delete_form.html", context)
+            return HorillaBulkDeleteMixin._data_not_found_response(request)
 
     def _handle_bulk_delete_action(self, request, record_ids, delete_type):
         """
@@ -266,9 +318,12 @@ class HorillaBulkDeleteMixin:
             else:
                 skipped_count = 0
 
-            cannot_delete, can_delete, _dependency_details = (
-                HorillaBulkDeleteMixin._check_dependencies(self, record_ids_list)
+            cannot_delete, can_delete = HorillaBulkDeleteMixin._check_dependencies(
+                self, record_ids_list
             )
+
+            if not can_delete and not cannot_delete and not skipped_count:
+                return HorillaBulkDeleteMixin._data_not_found_response(request)
 
             if request.POST.get("confirm_delete") == "true":
                 confirm_response = HorillaBulkDeleteMixin._handle_bulk_delete_confirm(
@@ -291,10 +346,12 @@ class HorillaBulkDeleteMixin:
                     "model_verbose_name": self.model._meta.verbose_name_plural,
                 }
             )
-            return render(request, "partials/bulk_delete_form.html", context)
+            return HorillaBulkDeleteMixin._render_form(
+                request, "partials/bulk_delete_form.html", context
+            )
         except json.JSONDecodeError as e:
             logger.error("JSON decode error: %s", e)
-            return HttpResponse("Invalid JSON data for record_ids", status=400)
+            return HorillaBulkDeleteMixin._data_not_found_response(request)
 
     def _handle_bulk_delete_confirm(
         self, request, can_delete, delete_type, skipped_count
@@ -371,7 +428,7 @@ class HorillaBulkDeleteMixin:
             messages.error(request, f"Delete failed: {str(e)}")
             return ScriptResponse(reload=True)
 
-    def _handle_delete_item_with_dependencies(self, request, record_ids):
+    def _handle_delete_item_with_dependencies(self, request):
         """
         Delete a single dependency for one record (hard or soft).
         """
@@ -382,13 +439,17 @@ class HorillaBulkDeleteMixin:
             is_soft = request.POST.get("delete_type") == "soft"
             if is_soft:
                 context = HorillaBulkDeleteMixin._soft_delete_item_with_dependencies(
-                    self, item_id, record_ids, selected_data
+                    self, item_id, selected_data
                 )
-                return render(request, "partials/soft_delete_form.html", context)
+                return HorillaBulkDeleteMixin._render_form(
+                    request, "partials/soft_delete_form.html", context
+                )
             context = HorillaBulkDeleteMixin._delete_item_with_dependencies(
-                self, item_id, record_ids, selected_data
+                self, item_id, selected_data
             )
-            return render(request, "partials/bulk_delete_form.html", context)
+            return HorillaBulkDeleteMixin._render_form(
+                request, "partials/bulk_delete_form.html", context
+            )
         except json.JSONDecodeError as e:
             logger.error("JSON decode error: %s", e)
             self.object_list = self.get_queryset()
@@ -399,7 +460,7 @@ class HorillaBulkDeleteMixin:
                 if request.POST.get("delete_type") == "soft"
                 else "partials/bulk_delete_form.html"
             )
-            return render(request, template, context)
+            return HorillaBulkDeleteMixin._render_form(request, template, context)
 
     def _handle_delete_all_dependencies_action(self, request):
         """
@@ -414,11 +475,15 @@ class HorillaBulkDeleteMixin:
                 context = HorillaBulkDeleteMixin._soft_delete_all_dependencies(
                     self, item_id, selected_data
                 )
-                return render(request, "partials/soft_delete_form.html", context)
+                return HorillaBulkDeleteMixin._render_form(
+                    request, "partials/soft_delete_form.html", context
+                )
             context = HorillaBulkDeleteMixin._delete_all_dependencies(
                 self, item_id, selected_data
             )
-            return render(request, "partials/bulk_delete_form.html", context)
+            return HorillaBulkDeleteMixin._render_form(
+                request, "partials/bulk_delete_form.html", context
+            )
         except json.JSONDecodeError as e:
             logger.error("JSON decode error: %s", e)
             self.object_list = self.get_queryset()
@@ -429,7 +494,7 @@ class HorillaBulkDeleteMixin:
                 if request.POST.get("delete_type") == "soft"
                 else "partials/bulk_delete_form.html"
             )
-            return render(request, template, context)
+            return HorillaBulkDeleteMixin._render_form(request, template, context)
         except ValueError as e:
             logger.error("Value error: %s", str(e))
             self.object_list = self.get_queryset()
@@ -440,7 +505,7 @@ class HorillaBulkDeleteMixin:
                 if request.POST.get("delete_type") == "soft"
                 else "partials/bulk_delete_form.html"
             )
-            return render(request, template, context)
+            return HorillaBulkDeleteMixin._render_form(request, template, context)
 
     def _handle_load_dep_records(self, request):
         """
@@ -503,7 +568,7 @@ class HorillaBulkDeleteMixin:
         if not related_objects:
             for obj in queryset:
                 can_delete.append({"id": obj.id, "name": str(obj)})
-            return (cannot_delete, can_delete, {})
+            return (cannot_delete, can_delete)
 
         prefetch_queries = []
 
@@ -569,11 +634,7 @@ class HorillaBulkDeleteMixin:
             else:
                 can_delete.append({"id": obj.id, "name": str(obj)})
 
-        dependency_details = {
-            item["id"]: item["dependencies"] for item in cannot_delete
-        }
-
-        return cannot_delete, can_delete, dependency_details
+        return cannot_delete, can_delete
 
     def _delete_all_dependencies(self, item_id, selected_data):
         """
@@ -619,8 +680,8 @@ class HorillaBulkDeleteMixin:
                         f"{related_model._meta.verbose_name_plural} ({count})"
                     )
 
-            cannot_delete, can_delete, _dependency_details = (
-                HorillaBulkDeleteMixin._check_dependencies(self, selected_data)
+            cannot_delete, can_delete = HorillaBulkDeleteMixin._check_dependencies(
+                self, selected_data
             )
 
             can_delete_count = len(can_delete)
@@ -677,7 +738,7 @@ class HorillaBulkDeleteMixin:
             )
             return context
 
-    def _delete_item_with_dependencies(self, item_id, record_ids, selected_data):
+    def _delete_item_with_dependencies(self, item_id, selected_data):
         """
         Hard delete only the specified dependency of a single record, not the record itself.
         Returns the updated context for rendering the modal with remaining dependencies.
@@ -716,8 +777,8 @@ class HorillaBulkDeleteMixin:
                         dep_record.delete()
                         deleted_count += 1
 
-            cannot_delete, can_delete, _dependency_details = (
-                HorillaBulkDeleteMixin._check_dependencies(self, selected_data)
+            cannot_delete, can_delete = HorillaBulkDeleteMixin._check_dependencies(
+                self, selected_data
             )
 
             can_delete_count = len(can_delete)
@@ -818,8 +879,8 @@ class HorillaBulkDeleteMixin:
                         f"{related_model._meta.verbose_name_plural} ({len(dependent_records)})"
                     )
 
-            cannot_delete, can_delete, _dependency_details = (
-                HorillaBulkDeleteMixin._check_dependencies(self, selected_data)
+            cannot_delete, can_delete = HorillaBulkDeleteMixin._check_dependencies(
+                self, selected_data
             )
 
             can_delete_count = len(can_delete)
@@ -874,7 +935,7 @@ class HorillaBulkDeleteMixin:
             )
             return context
 
-    def _soft_delete_item_with_dependencies(self, item_id, record_ids, selected_data):
+    def _soft_delete_item_with_dependencies(self, item_id, selected_data):
         """
         Soft delete only the specified dependency of a single record; re-check
         and return context for soft_delete_form.
@@ -916,8 +977,8 @@ class HorillaBulkDeleteMixin:
                         dep_record.delete()
                         deleted_count += 1
 
-            cannot_delete, can_delete, _dependency_details = (
-                HorillaBulkDeleteMixin._check_dependencies(self, selected_data)
+            cannot_delete, can_delete = HorillaBulkDeleteMixin._check_dependencies(
+                self, selected_data
             )
 
             can_delete_count = len(can_delete)

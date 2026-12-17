@@ -8,6 +8,7 @@ import json
 import logging
 
 from django.contrib import messages
+from django.db.models import ProtectedError, RestrictedError
 from django.utils.encoding import force_str
 
 # Third-party imports (Django)
@@ -23,6 +24,7 @@ from horilla.core.exceptions import (
     ImproperlyConfigured,
     ObjectDoesNotExist,
     PermissionDenied,
+    ValidationError,
 )
 from horilla.db import transaction
 from horilla.shortcuts import redirect, render
@@ -40,6 +42,33 @@ from .toolkit.delete_mixins import (
 
 logger = logging.getLogger(__name__)
 
+# The only delete modes the delete forms send
+VALID_DELETE_MODES = ("main_hard", "main_soft")
+
+
+def delete_error_text(exc):
+    """
+    Text that is safe to show the user for an exception raised while deleting.
+
+    Permission, validation and protected record errors carry a message meant for
+    the user and are shown as they are. A missing record or a malformed value
+    (not a number, too large for the database, unknown delete mode) gives the
+    standard "does not exist" message. Anything else is logged and gives a
+    generic message, so database or Python error text never reaches the page.
+    """
+    if isinstance(exc, PermissionDenied):
+        return str(exc)
+    if isinstance(exc, ValidationError):
+        return " ".join(exc.messages)
+    if isinstance(exc, (ProtectedError, RestrictedError)):
+        return str(exc.args[0]) if exc.args else str(exc)
+    if isinstance(
+        exc, (ObjectDoesNotExist, Http404, ValueError, TypeError, OverflowError)
+    ):
+        return _("The requested data does not exist.")
+    logger.error("Delete failed: %s", exc, exc_info=exc)
+    return _("Something went wrong while deleting. Please try again.")
+
 
 class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, DeleteView):
     """Generic delete view for single object deletion with dependency handling."""
@@ -52,6 +81,18 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
     reassign_individual_visibility = True
     hx_target = None
     excluded_dependency_model_labels = DEFAULT_EXCLUDED_DEPENDENCY_MODEL_LABELS
+
+    @staticmethod
+    def _not_found_response(request):
+        """Standard "does not exist" message, delivered as a script htmx will run."""
+        messages.error(request, _("The requested data does not exist."))
+        return ScriptResponse(msgs=True)
+
+    @staticmethod
+    def _check_delete_mode(delete_mode):
+        """Raise ``ValueError`` for a delete mode the delete forms never send."""
+        if delete_mode and delete_mode not in VALID_DELETE_MODES:
+            raise ValueError(f"Invalid delete mode: {delete_mode}")
 
     def get_queryset(self):
         """Dynamically get queryset based on app_label and model_name from URL."""
@@ -80,6 +121,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
             record_id = self.object.id
             action = request.GET.get("action")
             view_id = request.GET.get("view_id", f"delete_{record_id}")
+            self._check_delete_mode(request.GET.get("delete_mode"))
             delete_mode = request.GET.get("delete_mode", "hard")
 
             if action == "load_more_dependencies":
@@ -211,7 +253,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
 
         except Exception as e:
             logger.error("Error in get method: %s", str(e))
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 reload=True, extra="closeDeleteModeModal();", close=True
             )
@@ -288,7 +330,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
             self.object = self.get_object()
             return self.delete(request, *args, **kwargs)
         except Exception as e:
-            messages.error(self.request, _(str(e)))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 reload=True, extra="closeDeleteModeModal();", close=True
             )
@@ -298,6 +340,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
         try:
             record_id = self.object.id
             delete_mode = request.POST.get("delete_mode")
+            self._check_delete_mode(delete_mode)
             action = request.POST.get("action")
             check_dependencies = request.POST.get("check_dependencies", "true")
 
@@ -332,10 +375,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
 
         except Exception as e:
             logger.error("Error in delete method: %s", str(e))
-            messages.error(
-                self.request,
-                _("Error in delete method: %(error)s") % {"error": str(e)},
-            )
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(reload=True, extra="closeDeleteModeModal();")
 
     def _handle_missing_delete_mode(self, request, record_id, check_dependencies):
@@ -427,12 +467,11 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
             return self.get_post_delete_response()
         except Exception as e:
             logger.error("Bulk reassign error: %s", str(e))
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 msgs=True,
                 reload=True,
                 extra="closeDeleteModeModal();",
-                status=500,
             )
 
     def _build_individual_actions(self, request):
@@ -443,6 +482,8 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
         try:
             selected_ids_list = json.loads(selected_ids_raw)
         except (TypeError, ValueError):
+            selected_ids_list = []
+        if not isinstance(selected_ids_list, list):
             selected_ids_list = []
 
         bulk_action = request.POST.get("bulk_action")
@@ -487,7 +528,6 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
                                     msgs=True,
                                     reload=True,
                                     extra="closeDeleteModeModal();",
-                                    status=500,
                                 ),
                             )
         if not actions and selected_ids_list:
@@ -511,7 +551,6 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
                                 msgs=True,
                                 reload=True,
                                 extra="closeDeleteModeModal();",
-                                status=500,
                             ),
                         )
         return actions, reassigned_count, None
@@ -574,12 +613,11 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
                 extra="closeModal();closeDeleteModal();closeDeleteModeModal();",
             )
         except Exception as e:
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 msgs=True,
                 reload=True,
                 extra="closeDeleteModeModal();",
-                status=500,
             )
 
     def _handle_soft_delete_record(self, request):
@@ -587,7 +625,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
         record_id_to_delete = request.POST.get("record_id")
         main_record_id = request.POST.get("main_record_id")
         if not record_id_to_delete or not main_record_id:
-            return HttpResponse("No record ID or main record ID provided", status=400)
+            return self._not_found_response(request)
         try:
             with transaction.atomic():
                 record_to_delete = self._find_related_record_by_id(record_id_to_delete)
@@ -603,15 +641,14 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
                         % {"record": str(record_to_delete)},
                     )
                     return ScriptResponse(msgs=True)
-            return HttpResponse("Record not found", status=404)
+            return self._not_found_response(request)
         except Exception as e:
             logger.error("Soft delete error: %s", str(e))
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 msgs=True,
                 reload=True,
                 extra="closeDeleteModeModal();",
-                status=500,
             )
 
     def _handle_delete_single_record(self, request):
@@ -619,7 +656,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
         record_id_to_delete = request.POST.get("record_id")
         main_record_id = request.POST.get("main_record_id")
         if not record_id_to_delete or not main_record_id:
-            return HttpResponse("No record ID or main record ID provided", status=400)
+            return self._not_found_response(request)
         try:
             with transaction.atomic():
                 record_to_delete = self._find_related_record_by_id(record_id_to_delete)
@@ -631,14 +668,13 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
                         % {"record": str(record_to_delete)},
                     )
                     return ScriptResponse(msgs=True)
-            return HttpResponse("Record not found", status=404)
+            return self._not_found_response(request)
         except Exception as e:
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 msgs=True,
                 reload=True,
                 extra="closeDeleteModeModal();",
-                status=500,
             )
 
     def _handle_bulk_delete(self, request, delete_mode):
@@ -658,12 +694,11 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
             return self.get_post_delete_response()
         except Exception as e:
             logger.error("Bulk delete error: %s", str(e))
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 msgs=True,
                 reload=True,
                 extra="closeDeleteModeModal();",
-                status=500,
             )
 
     def _handle_simple_delete(self, request, record_id, delete_mode):
@@ -777,7 +812,7 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
         record_id_to_update = request.POST.get("record_id")
         main_record_id = request.POST.get("main_record_id")
         if not record_id_to_update or not main_record_id:
-            return HttpResponse("No record ID provided", status=400)
+            return self._not_found_response(request)
         try:
             with transaction.atomic():
                 self.model.all_objects.get(id=main_record_id)
@@ -794,12 +829,11 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
                 )
         except Exception as e:
             logger.error("Set null action error: %s", str(e))
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
                 msgs=True,
                 reload=True,
                 extra="closeDeleteModeModal();",
-                status=500,
             )
 
     def _handle_delete_fallback(self, request, record_id, delete_mode):
@@ -841,9 +875,9 @@ class HorillaSingleDeleteView(DeleteDependencyMixin, DeleteReassignMixin, Delete
                 return redirect(resolved_url)
         except Exception as e:
             logger.error("Error getting success URL: %s", str(e))
-            messages.error(self.request, str(e))
+            messages.error(self.request, delete_error_text(e))
             return ScriptResponse(
-                msgs=True, reload=True, extra="closeDeleteModeModal();", status=500
+                msgs=True, reload=True, extra="closeDeleteModeModal();"
             )
         return HxTriggerResponse(extra="closeDeleteModeModal();")
 

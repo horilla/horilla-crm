@@ -158,8 +158,6 @@
             >
                 {% csrf_token %}
                 <input type="hidden" name="action" value="simple_delete">
-                <input type="hidden" name="record_id" value="{{ record_id }}">
-                <input type="hidden" name="view_id" value="{{ view_id|safe }}">
                 <input type="hidden" name="delete_mode" value="{{ delete_mode }}">
                 {% btn body sizing="text-sm px-6 py-2" type="submit" hx_indicator="#confirm-delete-spinner" %}
                     <span class="flex items-center gap-2">
@@ -177,18 +175,3 @@
         </div>
     {% endif %}
 </div>
-
-<script>
-    function toggleAccordion(button) {
-        const content = button.nextElementSibling;
-        const svg = button.querySelector('svg');
-
-        if (content.style.maxHeight && content.style.maxHeight !== '0px') {
-            content.style.maxHeight = '0px';
-            svg.style.transform = 'rotate(0deg)';
-        } else {
-            content.style.maxHeight = content.scrollHeight + 'px';
-            svg.style.transform = 'rotate(180deg)';
-        }
-    }
-</script>

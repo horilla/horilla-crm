@@ -75,6 +75,21 @@ class HorillaBulkUpdateMixin:
 
         Returns an HttpResponse if a bulk update should be processed here,
         otherwise None (so the caller can continue its own logic).
+        A malformed id payload (wrong shape, not a number, too large for the
+        database) shows an error message and reloads instead of returning a 500.
+        """
+        try:
+            return HorillaBulkUpdateMixin._dispatch_bulk_update_post(
+                self, request, record_ids, columns
+            )
+        except (ValueError, TypeError, OverflowError) as e:
+            logger.warning("Invalid bulk update request: %s", e)
+            messages.error(request, _("The requested data does not exist."))
+            return ScriptResponse(reload=True, close=True)
+
+    def _dispatch_bulk_update_post(self, request, record_ids, columns):
+        """
+        Route the bulk update POST to its branch.
         """
         if request.POST.get("bulk_update_form") == "true":
             return HorillaBulkUpdateMixin._handle_bulk_update_form_render(self, request)
@@ -196,7 +211,15 @@ class HorillaBulkUpdateMixin:
         Coerces values according to field types and applies the updates; returns
         an HTTP response with error info on failure. Only fields with read+write
         permission are applied.
+
+        Raises ``ValueError`` when ``record_ids`` is not a list of ids that fit
+        the database integer range; the caller turns that into an error message.
         """
+        if not isinstance(record_ids, (list, tuple)) or any(
+            not str(i).isdigit() or int(i) > 2**63 - 1 for i in record_ids
+        ):
+            raise ValueError("Invalid record ids")
+
         try:
             queryset, skipped_count, denied_response = (
                 HorillaBulkUpdateMixin._resolve_bulk_update_queryset(self, record_ids)

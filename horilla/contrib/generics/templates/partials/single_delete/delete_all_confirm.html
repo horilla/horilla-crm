@@ -22,8 +22,6 @@
         >
             {% csrf_token %}
             <input type="hidden" name="action" value="bulk_delete">
-            <input type="hidden" name="record_id" value="{{ record_id }}">
-            <input type="hidden" name="view_id" value="{{ view_id|safe }}">
             <input type="hidden" name="delete_mode" value="{{ delete_mode }}">
             {% btn _("Confirm") sizing="text-sm px-6 py-2" loading_id="confirm-delete-spinner" type="submit" hx_indicator="#confirm-delete-spinner" %}
         </form>

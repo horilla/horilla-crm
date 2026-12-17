@@ -22,8 +22,6 @@
         {% csrf_token %}
         <input type="hidden" name="delete_mode" value="{{ delete_mode }}">
         <input type="hidden" name="action" value="individual_action">
-        <input type="hidden" name="record_id" value="{{ record_id }}">
-        <input type="hidden" name="view_id" value="{{ view_id|safe }}">
         <input type="hidden" name="selected_ids" value="{{ selected_ids_json|safe }}">
 
         <div class="border border-primary-200 rounded-md overflow-hidden mb-4">
@@ -59,8 +57,6 @@
                                     >
                                         {% csrf_token %}
                                         <input type="hidden" name="action" value="individual_action">
-                                        <input type="hidden" name="record_id" value="{{ record_id }}">
-                                        <input type="hidden" name="view_id" value="{{ view_id|safe }}">
                                         <input type="hidden" name="delete_mode" value="{{ delete_mode }}">
                                         <input type="hidden" name="bulk_action" value="set_null">
                                         <input type="hidden" name="selected_ids" value="{{ selected_ids_json|safe }}">
@@ -90,8 +86,6 @@
                                 >
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="individual_action">
-                                    <input type="hidden" name="record_id" value="{{ record_id }}">
-                                    <input type="hidden" name="view_id" value="{{ view_id|safe }}">
                                     <input type="hidden" name="delete_mode" value="{{ delete_mode }}">
                                     <input type="hidden" name="bulk_action" value="delete">
                                     <input type="hidden" name="selected_ids" value="{{ selected_ids_json|safe }}">

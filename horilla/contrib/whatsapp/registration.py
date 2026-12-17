@@ -85,10 +85,66 @@ def _phone_field_names():
     return HorillaFormMixin._DEFAULT_PHONE_FIELD_NAMES
 
 
+_PREFERRED_PHONE_FIELDS = (
+    "contact_number",
+    "phone",
+    "mobile",
+    "mobile_number",
+    "phone_number",
+    "secondary_phone",
+)
+
+
+def _ordered_phone_field_names():
+    """Phone field names, the usual primary ones first, then the rest by name."""
+    names = _phone_field_names()
+    rest = sorted(names - set(_PREFERRED_PHONE_FIELDS))
+    return [*_PREFERRED_PHONE_FIELDS, *rest]
+
+
+def _own_phone_number(obj):
+    """The first non-empty phone-like field value on ``obj``, or ``None``."""
+    for name in _ordered_phone_field_names():
+        value = getattr(obj, name, None)
+        if value:
+            return value
+    return None
+
+
+def resolve_record_phone(record):
+    """
+    The phone number WhatsApp should use for a record: its own phone field,
+    otherwise the phone of a related record the model offers through
+    ``RECIPIENT_RELATIONS`` (an opportunity's primary contact). ``None`` when
+    neither has one. The WhatsApp app names no model: the model declares it.
+    """
+    from horilla.registry.delivery import get_recipient_relations
+
+    number = _own_phone_number(record)
+    if number:
+        return number
+    for attribute, _related, _label in get_recipient_relations(type(record)):
+        number = _own_phone_number(getattr(record, attribute, None))
+        if number:
+            return number
+    return None
+
+
 def _model_has_phone_field(model):
-    """Return True if the model declares a field named like a phone number."""
+    """
+    Return True if the model declares a field named like a phone number, or
+    offers a related record (``RECIPIENT_RELATIONS``) that does.
+    """
     phone_names = _phone_field_names()
-    return any(field.name in phone_names for field in model._meta.get_fields())
+    if any(field.name in phone_names for field in model._meta.get_fields()):
+        return True
+    from horilla.registry.delivery import get_recipient_relations
+
+    return any(
+        any(field.name in phone_names for field in related._meta.get_fields())
+        for _attribute, related, _label in get_recipient_relations(model)
+        if isinstance(related, type)
+    )
 
 
 _tabs_registered = False

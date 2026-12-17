@@ -4,8 +4,9 @@ Email and Events) through ViewExtension (_inherit_view), targeting the Activity
 section view, the same way the Cadence app adds its detail tab. Nothing in the
 Activity app is WhatsApp-specific.
 
-The tab only appears for models that have a registered WhatsApp tab (see
-registration.py) and for records that have a phone number.
+The tab appears for every record of a model that has a registered WhatsApp tab
+(see registration.py). The panel itself says when there is no active account or
+the record has no phone number.
 """
 
 # First-party (Horilla)
@@ -32,20 +33,13 @@ def _model_has_registered_whatsapp_tab(model):
     return result
 
 
-def _record_has_phone_number(record):
-    """Return True if the record has a non-empty value in any phone-like field."""
-    from .registration import _phone_field_names
-
-    return any(getattr(record, name, None) for name in _phone_field_names())
-
-
 class ActivityWhatsAppTabExtension(ViewExtension):
     """Append the WhatsApp tab to the Activity tab's side menu when applicable."""
 
     _inherit_view = "horilla.contrib.activity.views.core.HorillaActivitySectionView"
 
     def get_context_data(self, **kwargs):
-        """Activity context, with the WhatsApp tab when the record has a phone."""
+        """Activity context, with the WhatsApp tab for models that have one."""
         context = super().get_context_data(**kwargs)
         model = getattr(self, "model", None)
         record = getattr(self, "object", None)
@@ -53,7 +47,6 @@ class ActivityWhatsAppTabExtension(ViewExtension):
             model is not None
             and record is not None
             and _model_has_registered_whatsapp_tab(model)
-            and _record_has_phone_number(record)
         ):
             from .registration import whatsapp_tab_url_name
 

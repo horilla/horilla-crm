@@ -8,7 +8,12 @@
         data-sync-url="{% url 'whatsapp:whatsapp_message_list_view' pk=conversation_id %}"
     {% endif %}
 >
-    {% if not phone_number %}
+    {% if not accounts %}
+        {% trans "No active WhatsApp account for this company." as wa_empty_message %}
+        <div class="h-full flex items-center justify-center">
+            {% include "components/empty_state.html" with image="whatsapp/assets/img/no-account.svg" message=wa_empty_message %}
+        </div>
+    {% elif not phone_number %}
         {% trans "This record has no phone number, so WhatsApp is unavailable." as wa_no_phone %}
         <div class="h-full flex items-center justify-center">
             {% include "components/empty_state.html" with image="whatsapp/assets/img/no-account.svg" message=wa_no_phone %}

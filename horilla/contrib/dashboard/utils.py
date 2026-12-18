@@ -17,6 +17,7 @@ from django.utils.encoding import force_str
 from django.utils.http import urlencode
 from django.utils.text import slugify
 
+from horilla.contrib.generics.formatting import DateTimeFormatter
 from horilla.contrib.generics.views.helpers.queryset_utils import (
     apply_conditions,
     get_owned_queryset,
@@ -28,12 +29,16 @@ from horilla.contrib.process.approvals.mixin_extensions import (
 from horilla.contrib.process.reviews.list_visibility import (
     exclude_pending_review_records,
 )
-from horilla.contrib.utils.methods import get_section_info_for_model
+from horilla.contrib.utils.methods import (
+    format_date_pattern,
+    get_section_info_for_model,
+)
 from horilla.contrib.utils.middlewares import _thread_local
 from horilla.db.models import (
     Avg,
     Case,
     Count,
+    DateField,
     IntegerField,
     Max,
     Min,
@@ -612,12 +617,83 @@ def component_aggregate(component):
     return metric_aggregate(component.y_axis_metric_type)
 
 
+def bucket_bounds(day, period):
+    """
+    Inclusive ``(first_day, last_day)`` of the week, month, quarter or year that
+    ``day`` falls in, in the calendar the user reads dates in.
+
+    Asked of the datetime formatter, so a calendar extension such as Jalali gives
+    its own weeks (Saturday to Friday), months, quarters and years. Plain
+    Gregorian bounds when the formatter has none for the period.
+    """
+    from horilla.extension.formatting import get_datetime_formatter
+
+    start, end = get_datetime_formatter().period_bounds(period, day)
+    if start is not None:
+        return start, end
+    return DateTimeFormatter().period_bounds(period, day)
+
+
 def _bucket_start(day, period):
     """The first day of the week, month, quarter or year that ``day`` falls in."""
+    return bucket_bounds(day, period)[0]
+
+
+def _uses_calendar_buckets(period, day):
+    """
+    Whether the user's calendar cuts ``period`` differently from the database's
+    Gregorian ``Trunc`` functions, so the periods have to be built here.
+    """
+    return bucket_bounds(day, period) != DateTimeFormatter().period_bounds(period, day)
+
+
+def _bucket_label(start, period):
+    """The chart label of the period beginning on ``start``."""
     if period == "week":
-        return day - timedelta(days=day.weekday())
-    month = {"month": day.month, "quarter": (day.month - 1) // 3 * 3 + 1}.get(period, 1)
-    return date(day.year, month, 1)
+        return format_chart_date(start, "%d %b")
+    if period == "month":
+        return format_chart_date(start, "%b %Y")
+    if period == "quarter":
+        return format_chart_quarter(start)
+    return format_chart_date(start, "%Y")
+
+
+def _calendar_bucket_totals(queryset, field_name, period, aggregate):
+    """
+    ``{first_day: aggregate}`` for each period of the user's calendar, built with
+    one query: every record is put in the period its date falls in, then the
+    aggregate is taken per period. Used instead of ``Trunc`` when the calendar's
+    periods are not the Gregorian ones. Also returns the first and last day found.
+    """
+    field = queryset.model._meta.get_field(field_name)
+    is_datetime = field.get_internal_type() == "DateTimeField"
+    dated = queryset.filter(**{f"{field_name}__isnull": False})
+    edges = dated.aggregate(first=Min(field_name), last=Max(field_name))
+    if edges["first"] is None:
+        return {}, None, None
+    first, last = edges["first"], edges["last"]
+    if is_datetime:
+        first, last = timezone.localtime(first).date(), timezone.localtime(last).date()
+
+    lookup = f"{field_name}__date__range" if is_datetime else f"{field_name}__range"
+    periods = []
+    cursor = _bucket_start(first, period)
+    while cursor <= last:
+        start, end = bucket_bounds(cursor, period)
+        periods.append((start, end))
+        cursor = end + timedelta(days=1)
+
+    which = Case(
+        *[When(**{lookup: (start, end)}, then=Value(start)) for start, end in periods],
+        output_field=DateField(),
+    )
+    rows = (
+        dated.annotate(bucket_start=which)
+        .filter(bucket_start__isnull=False)
+        .values("bucket_start")
+        .annotate(value=aggregate)
+    )
+    return {row["bucket_start"]: row["value"] or 0 for row in rows}, first, last
 
 
 def date_bucket_series(queryset, field_name, period, aggregate, since=None, until=None):
@@ -627,55 +703,54 @@ def date_bucket_series(queryset, field_name, period, aggregate, since=None, unti
     with no record between the first and the last are included with 0, so a line
     does not skip them; ``since`` and ``until`` widen that range. Records without a
     date are left out.
-    """
-    truncate = {
-        "week": TruncWeek,
-        "month": TruncMonth,
-        "quarter": TruncQuarter,
-        "year": TruncYear,
-    }[period]
-    rows = (
-        queryset.filter(**{f"{field_name}__isnull": False})
-        .annotate(bucket_start=truncate(field_name))
-        .values("bucket_start")
-        .annotate(value=aggregate)
-        .order_by("bucket_start")
-    )
-    totals = {}
-    for row in rows:
-        start = row["bucket_start"]
-        totals[start.date() if isinstance(start, datetime) else start] = (
-            row["value"] or 0
-        )
-    days = list(totals) + [day for day in (since, until) if day]
-    if not totals and not (since and until):
-        return []
 
-    months = {"month": 1, "quarter": 3, "year": 12}.get(period)
+    The periods follow the user's calendar: with the Jalali calendar a month is a
+    Shamsi month and not the Gregorian one.
+    """
+    if _uses_calendar_buckets(period, timezone.localdate()):
+        totals, first, last = _calendar_bucket_totals(
+            queryset, field_name, period, aggregate
+        )
+        days = [day for day in (first, last, since, until) if day]
+        if not totals and not (since and until):
+            return []
+    else:
+        truncate = {
+            "week": TruncWeek,
+            "month": TruncMonth,
+            "quarter": TruncQuarter,
+            "year": TruncYear,
+        }[period]
+        rows = (
+            queryset.filter(**{f"{field_name}__isnull": False})
+            .annotate(bucket_start=truncate(field_name))
+            .values("bucket_start")
+            .annotate(value=aggregate)
+            .order_by("bucket_start")
+        )
+        totals = {}
+        for row in rows:
+            start = row["bucket_start"]
+            totals[start.date() if isinstance(start, datetime) else start] = (
+                row["value"] or 0
+            )
+        days = list(totals) + [day for day in (since, until) if day]
+        if not totals and not (since and until):
+            return []
+
     series = []
     cursor, last = _bucket_start(min(days), period), _bucket_start(max(days), period)
     while cursor <= last:
-        if period == "week":
-            next_start = cursor + timedelta(days=7)
-            label = cursor.strftime("%d %b")
-        else:
-            following = divmod(cursor.year * 12 + cursor.month - 1 + months, 12)
-            next_start = date(following[0], following[1] + 1, 1)
-            if period == "month":
-                label = cursor.strftime("%b %Y")
-            elif period == "quarter":
-                label = f"Q{(cursor.month - 1) // 3 + 1} {cursor.year}"
-            else:
-                label = str(cursor.year)
+        end = bucket_bounds(cursor, period)[1]
         series.append(
             {
-                "label": label,
+                "label": _bucket_label(cursor, period),
                 "value": float(totals.get(cursor, 0)),
                 "start": cursor,
-                "end": next_start - timedelta(days=1),
+                "end": end,
             }
         )
-        cursor = next_start
+        cursor = end + timedelta(days=1)
     return series
 
 
@@ -793,6 +868,32 @@ def hide_pending_records(queryset):
     home cards do, so a component counts what the list it links to shows.
     """
     return exclude_pending_review_records(exclude_pending_approval_records(queryset))
+
+
+def format_chart_date(value, fmt):
+    """
+    Format a date for a chart label or description with the active calendar.
+
+    Goes through the datetime formatter (see ``format_date_pattern``), so
+    extensions such as Jalali apply; otherwise this is plain ``strftime``.
+
+    Why not ``format_datetime_value``: that helper always formats with the
+    user's (or company's) saved date format, e.g. ``18-12-2026``. Chart axes and
+    descriptions need a short layout chosen by the caller, e.g. ``Dec 2026`` or
+    ``18 Dec``, so the pattern is passed in and ``format_date`` is called directly.
+    """
+    return format_date_pattern(value, fmt)
+
+
+def format_chart_quarter(value):
+    """
+    The quarter label of a date, e.g. ``Q1 2026``, in the active calendar.
+
+    The month and the year are read back from the formatter, so a Jalali user
+    gets the Jalali quarter and year. Persian digits are read by ``int``.
+    """
+    month = int(format_date_pattern(value, "%m"))
+    return f"Q{(month - 1) // 3 + 1} {format_date_pattern(value, '%Y')}"
 
 
 def format_compact_number(value):

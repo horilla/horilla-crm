@@ -4,6 +4,7 @@
 import json
 from functools import cached_property
 
+from django.template.loader import render_to_string
 from django.utils.safestring import mark_safe
 
 # First party imports (Horilla)
@@ -12,6 +13,7 @@ from horilla.auth.mixins import LoginRequiredMixin
 # First party imports (Horilla)
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.forms.condition_fields import get_model_field_choices
+from horilla.contrib.generics.templatetags.horilla_tags.components import error_box
 from horilla.contrib.generics.views import (
     HorillaNavView,
     HorillaSingleDeleteView,
@@ -280,7 +282,15 @@ class MatchingRuleCriteriaFieldChoicesView(LoginRequiredMixin, View):
             """
 
             return HttpResponse(select_html + oob_container + reinit_script)
-        except HorillaContentType.DoesNotExist:
+        except (HorillaContentType.DoesNotExist, ValueError, TypeError):
+            error_html = render_to_string(
+                "components/_error_box.html",
+                error_box(
+                    _('The selected module "%(module)s" is invalid.')
+                    % {"module": str(content_type_id)[:50]}
+                ),
+            )
             return HttpResponse(
                 '<select name="matching_rule" id="id_matching_rule" class="js-example-basic-single headselect w-full" data-placeholder="Select Matching Rule" required><option value="" data-hide-in-list="">---------</option></select>'
+                + error_html
             )

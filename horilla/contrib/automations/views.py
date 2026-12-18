@@ -362,21 +362,18 @@ class AutomationFieldChoicesView(LoginRequiredMixin, View):
         field_name = f"field_{row_id}"
         field_id = f"id_field_{row_id}"
 
+        model_name = None
         if model_id and model_id.isdigit():
-            try:
-                content_type = HorillaContentType.objects.get(pk=model_id)
-                model_name = content_type.model
-            except HorillaContentType.DoesNotExist:
-                model_name = None
-        else:
-            model_name = None
+            content_type = HorillaContentType.objects.filter(pk=model_id).first()
+            model_name = content_type.model if content_type else None
 
         if not model_name:
-            return render(
-                request,
-                "partials/field_select_empty.html",
-                {"field_name": field_name, "field_id": field_id},
-            )
+            context = {"field_name": field_name, "field_id": field_id}
+            if model_id:
+                context["error"] = _('The selected module "%(module)s" is invalid.') % {
+                    "module": model_id[:50]
+                }
+            return render(request, "partials/field_select_empty.html", context)
 
         try:
             model = None
@@ -430,60 +427,6 @@ class AutomationFieldChoicesView(LoginRequiredMixin, View):
         )
         return append_condition_row_reset(
             response, row_id, model_name, condition_model_str
-        )
-
-
-@method_decorator(htmx_required, name="dispatch")
-@method_decorator(
-    permission_required_or_denied(
-        [
-            "automations.view_horillaautomation",
-            "automations.add_horillaautomation",
-        ],
-    ),
-    name="dispatch",
-)
-class MailToChoicesView(LoginRequiredMixin, View):
-    """
-    Class-based view to return the delivery channel's recipient choices for the mail_to field via HTMX.
-    """
-
-    def get(self, request, *args, **kwargs):
-        """
-        Handle GET request to return a <select multiple> element with the recipient
-        choices of the delivery channels given (mail by default). A multi-select
-        sends delivery_channel once per selected key, hence getlist().
-        """
-        model_id = request.GET.get("model")
-        model = None
-        if model_id and model_id.isdigit():
-            content_type = HorillaContentType.objects.filter(pk=model_id).first()
-            model = get_model_class(content_type.model) if content_type else None
-        user_fields = get_recipient_choices(
-            request.GET.getlist("delivery_channel"), model
-        )
-
-        # Get current selected values if editing
-        selected_values = []
-        automation_id = request.GET.get("automation_id")
-        if automation_id:
-            try:
-                automation = HorillaAutomation.objects.get(pk=automation_id)
-                if automation.mail_to:
-                    selected_values = [
-                        v.strip() for v in automation.mail_to.split(",") if v.strip()
-                    ]
-            except HorillaAutomation.DoesNotExist:
-                pass
-
-        return render(
-            request,
-            "partials/mail_to_select_response.html",
-            {
-                "user_fields": user_fields,
-                "selected_values": selected_values,
-                "include_select2_script": model is None,
-            },
         )
 
 
@@ -590,6 +533,7 @@ class TemplateFieldsView(LoginRequiredMixin, View):
         notification_template_id = None
         mail_server_id = None
         saved_mail_to = ""
+        invalid_automation_error = None
         if automation_id:
             try:
                 automation = HorillaAutomation.objects.get(pk=automation_id)
@@ -605,6 +549,10 @@ class TemplateFieldsView(LoginRequiredMixin, View):
                     content_type = automation.model
             except HorillaAutomation.DoesNotExist:
                 pass
+            except (ValueError, TypeError):
+                invalid_automation_error = _(
+                    'The selected automation "%(automation)s" is invalid.'
+                ) % {"automation": automation_id[:50]}
 
         # Keep what the user already picked in the form (the trigger refires on
         # every channel/model change); fall back to the saved automation.
@@ -710,6 +658,7 @@ class TemplateFieldsView(LoginRequiredMixin, View):
                 "mail_server_errors": mail_server_errors,
                 "mail_to_choices": mail_to_choices,
                 "mail_to_selected": mail_to_selected,
+                "automation_error": invalid_automation_error,
             },
         )
 

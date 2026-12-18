@@ -711,11 +711,17 @@ class GetModelFieldChoicesView(LoginRequiredMixin, View):
         try:
             content_type = HorillaContentType.objects.get(pk=content_type_id)
             model_name = content_type.model
-        except HorillaContentType.DoesNotExist:
+        except (HorillaContentType.DoesNotExist, ValueError, TypeError):
             return render(
                 request,
                 "partials/field_select_empty.html",
-                {"field_name": field_name, "field_id": field_id, **htmx_context},
+                {
+                    "field_name": field_name,
+                    "field_id": field_id,
+                    "error": _('The selected module "%(module)s" is invalid.')
+                    % {"module": str(content_type_id)[:50]},
+                    **htmx_context,
+                },
             )
 
         # Get the model class

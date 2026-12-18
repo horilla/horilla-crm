@@ -411,11 +411,15 @@ class HorillaMultiStepFormView(FormViewCommonMixin, FormView):
                         pass
                     form_data[key] = post_data[key]
 
+            try:
+                posted_step = int(post_data.get("step", 1))
+            except (ValueError, TypeError):
+                posted_step = 1
             for field_name in boolean_fields:
                 if (
                     field_name in step_fields
                     and field_name not in post_data
-                    and step == int(post_data.get("step", 1))
+                    and step == posted_step
                 ):
                     form_data[field_name] = False
             for field_name in file_fields:
@@ -893,7 +897,10 @@ class HorillaMultiStepFormView(FormViewCommonMixin, FormView):
         if "reset" in request.GET or ("new" in request.GET and not self.object):
             self.cleanup_session_data()
         elif self.object:
-            step = int(request.GET.get("step", 1))
+            try:
+                step = int(request.GET.get("step", 1))
+            except (ValueError, TypeError):
+                step = 1
             if step == 1 and "previous" not in request.POST:
                 self.cleanup_session_data()
         self.current_step = 1

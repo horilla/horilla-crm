@@ -41,7 +41,12 @@ def create_form_valid_with_duplicate_check(original_form_valid, is_multi_step=Fa
         # Skip duplicate checking if this is not the final step (for multi-step)
         if is_multi_step:
             # Get current step from POST data or view attribute
-            step = int(self.request.POST.get("step", getattr(self, "current_step", 1)))
+            try:
+                step = int(
+                    self.request.POST.get("step", getattr(self, "current_step", 1))
+                )
+            except (ValueError, TypeError):
+                step = 1
             total_steps = getattr(self, "total_steps", 1)
             if step < total_steps:
                 # Not final step, proceed normally

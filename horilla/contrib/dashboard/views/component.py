@@ -6,6 +6,7 @@ import logging
 # Third-party imports (Django)
 from django import forms
 from django.contrib import messages
+from django.db import DataError
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
@@ -155,6 +156,28 @@ class DashboardComponentFormView(LoginRequiredMixin, HorillaSingleFormView):
     ]
     full_width_fields = ["name", "description"]
     save_and_new = False
+
+    def dispatch(self, request, *args, **kwargs):
+        """Reject a dashboard id (URL or body) that is invalid or does not exist."""
+        if request.user.is_authenticated and not self._requested_dashboards_exist():
+            messages.error(request, _("Dashboard not found."))
+            return ScriptResponse(msgs=True, close=True)
+        return super().dispatch(request, *args, **kwargs)
+
+    def _requested_dashboards_exist(self):
+        """True when every dashboard id sent is a valid id of an existing dashboard."""
+        for value in (
+            self.request.GET.get("dashboard"),
+            self.request.POST.get("dashboard"),
+        ):
+            if not value:
+                continue
+            try:
+                if not Dashboard.objects.filter(pk=value).exists():
+                    return False
+            except (ValueError, TypeError, OverflowError, DataError):
+                return False
+        return True
 
     def get_initial(self):
         """Set initial dashboard, company, and component_owner from request."""

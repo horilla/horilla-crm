@@ -48,11 +48,6 @@ urlpatterns = [
         name="get_automation_field_choices",
     ),
     path(
-        "get-mail-to-choices/",
-        views.MailToChoicesView.as_view(),
-        name="get_mail_to_choices",
-    ),
-    path(
         "get-template-fields/",
         views.TemplateFieldsView.as_view(),
         name="get_template_fields",

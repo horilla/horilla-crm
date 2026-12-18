@@ -54,6 +54,10 @@ class MobileTestBase(TestCase):
         # transaction, and drop it again in tearDownClass.
         with connection.schema_editor() as editor:
             editor.create_model(MobileTestRecord)
+        # post_migrate skips an app without a models module as well, so the
+        # model's content type is created here too: one created inside a test
+        # is rolled back while its id stays in the content type cache.
+        ContentType.objects.get_for_model(MobileTestRecord)
         super().setUpClass()
         # django-login-history reads request.META['HTTP_USER_AGENT'] on
         # login/logout, which the test client's bare request doesn't set.

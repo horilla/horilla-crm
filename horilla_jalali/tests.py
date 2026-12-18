@@ -277,6 +277,24 @@ class ShamsiDateRangePresetTests(SimpleTestCase):
             (date(2026, 11, 22), date(2026, 12, 21)),
         )
 
+    def test_quarter_is_three_shamsi_months(self):
+        """Mehr to Azar 1405 is the third quarter: 23 September to 21 December."""
+        self.assertEqual(
+            shamsi_period_bounds("quarter", self.DAY),
+            (date(2026, 9, 23), date(2026, 12, 21)),
+        )
+        # The quarter before starts on 1 Farvardin, the day of Nowruz.
+        self.assertEqual(
+            shamsi_period_bounds("quarter", date(2026, 3, 21)),
+            (date(2026, 3, 21), date(2026, 6, 21)),
+        )
+
+    def test_year_runs_from_nowruz_to_the_end_of_esfand(self):
+        self.assertEqual(
+            shamsi_period_bounds("year", self.DAY),
+            (date(2026, 3, 21), date(2027, 3, 20)),
+        )
+
     def test_esfand_ends_the_day_before_nowruz(self):
         start, end = shamsi_period_bounds("month", date(2026, 3, 10))
         first = jdatetime.date.fromgregorian(date=start)

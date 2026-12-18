@@ -68,10 +68,13 @@ def uses_jalali_calendar(user: Any = None, language: str | None = None) -> bool:
 
 def shamsi_period_bounds(period: str, day: date) -> tuple[date, date] | None:
     """
-    Gregorian ``(start, end)`` of the Shamsi ``"week"`` or ``"month"`` holding ``day``.
+    Gregorian ``(start, end)`` of the Shamsi ``"week"``, ``"month"``, ``"quarter"``
+    or ``"year"`` holding ``day``.
 
-    The week runs Saturday to Friday, as in Iran. Returns ``None`` for any
-    other ``period``.
+    The week runs Saturday to Friday, as in Iran. A quarter is three Shamsi
+    months starting at Farvardin, Tir, Mehr or Dey, and a year runs from 1
+    Farvardin to the last day of Esfand. Returns ``None`` for any other
+    ``period``.
     """
     if period == "week":
         # weekday(): Monday is 0, so Saturday is 5.
@@ -85,6 +88,19 @@ def shamsi_period_bounds(period: str, day: date) -> tuple[date, date] | None:
             next_month = jdatetime.date(shamsi.year, shamsi.month + 1, 1)
         start = jdatetime.date(shamsi.year, shamsi.month, 1).togregorian()
         return start, next_month.togregorian() - timedelta(days=1)
+    if period in ("quarter", "year"):
+        shamsi = jdatetime.date.fromgregorian(date=day)
+        if period == "year":
+            first_month, months = 1, 12
+        else:
+            first_month, months = (shamsi.month - 1) // 3 * 3 + 1, 3
+        end_month = first_month + months
+        if end_month > 12:
+            next_start = jdatetime.date(shamsi.year + 1, 1, 1)
+        else:
+            next_start = jdatetime.date(shamsi.year, end_month, 1)
+        start = jdatetime.date(shamsi.year, first_month, 1).togregorian()
+        return start, next_start.togregorian() - timedelta(days=1)
     return None
 
 

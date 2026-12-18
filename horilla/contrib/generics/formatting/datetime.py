@@ -73,13 +73,14 @@ class DateTimeFormatter:
 
     def period_bounds(self, period, day, *, user=None):
         """
-        Return the inclusive ``(start, end)`` dates of the ``"week"`` or
-        ``"month"`` that contains ``day``, or ``(None, None)`` for another
-        ``period``.
+        Return the inclusive ``(start, end)`` dates of the ``"week"``,
+        ``"month"``, ``"quarter"`` or ``"year"`` that contains ``day``, or
+        ``(None, None)`` for another ``period``.
 
         Gregorian, with weeks starting on Monday. Calendar extensions (e.g.
-        Jalali) override this, so "This Week" and "This Month" follow the
-        calendar the user reads dates in.
+        Jalali) override this, so "This Week" and "This Month", and the weeks,
+        months, quarters and years a chart groups by, follow the calendar the
+        user reads dates in.
         """
         if period == "week":
             start = day - timedelta(days=day.weekday())
@@ -88,6 +89,13 @@ class DateTimeFormatter:
             start = day.replace(day=1)
             next_month = (start + timedelta(days=31)).replace(day=1)
             return start, next_month - timedelta(days=1)
+        if period == "quarter":
+            first_month = (day.month - 1) // 3 * 3 + 1
+            start = day.replace(month=first_month, day=1)
+            next_quarter = (start + timedelta(days=93)).replace(day=1)
+            return start, next_quarter - timedelta(days=1)
+        if period == "year":
+            return day.replace(month=1, day=1), day.replace(month=12, day=31)
         return None, None
 
     def parse_datetime(self, value, *, user=None):

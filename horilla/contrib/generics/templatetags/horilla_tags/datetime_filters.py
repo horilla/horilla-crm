@@ -62,3 +62,49 @@ def user_datetime_format_display(value):
         except (ValueError, TypeError, OverflowError):
             pass
     return value
+
+
+@register.filter
+def month_year(value):
+    """
+    Format a date as month and year, e.g. ``Dec 2026``, in the user's calendar
+    (Jalali when that extension is active). Use in templates:
+    ``{{ value|month_year }}``
+
+    Returns ``""`` for an empty value and passes other non-date values through.
+    """
+    if not value:
+        return ""
+    # Lazy import: avoid cycles with extension bootstrap / generics imports.
+    from horilla.extension.formatting import get_datetime_formatter
+
+    _, user, _ = _get_request_user_company()
+    if isinstance(value, datetime):
+        value = value.date()
+    if not hasattr(value, "strftime"):
+        return value
+    return get_datetime_formatter().format_date(value, "%b %Y", user=user)
+
+
+@register.filter
+def short_date(value):
+    """
+    Format a date or datetime as day, month and year, e.g. ``18 Dec 2026``, in
+    the user's calendar (Jalali when that extension is active). Use in templates:
+    ``{{ value|short_date }}``
+
+    Returns ``""`` for an empty value and passes other non-date values through.
+    """
+    if not value:
+        return ""
+    # Lazy import: avoid cycles with extension bootstrap / generics imports.
+    from horilla.extension.formatting import get_datetime_formatter
+
+    _, user, _ = _get_request_user_company()
+    if isinstance(value, datetime):
+        if timezone.is_aware(value):
+            value = timezone.localtime(value)
+        value = value.date()
+    if not hasattr(value, "strftime"):
+        return value
+    return get_datetime_formatter().format_date(value, "%d %b %Y", user=user)

@@ -456,3 +456,23 @@ def has_ssti(value: str) -> bool:
 
     combined = re.compile("|".join(dangerous_patterns), re.IGNORECASE | re.DOTALL)
     return bool(combined.search(value))
+
+
+def format_date_pattern(value, fmt):
+    """
+    Format a date with a ``strftime`` pattern chosen by the caller, in the active
+    calendar.
+
+    The text goes through the datetime formatter, so extensions such as Jalali
+    apply; otherwise this is plain ``strftime``. Use it for short labels such as
+    ``Dec 2026`` or ``18 Dec``; ``format_datetime_value`` always uses the saved
+    date format of the user or company instead.
+    """
+    # Lazy imports: avoid cycles with the extension bootstrap and middlewares.
+    from horilla.contrib.utils.middlewares import get_current_request
+    from horilla.extension.formatting import get_datetime_formatter
+
+    user = getattr(get_current_request(), "user", None)
+    if not getattr(user, "is_authenticated", False):
+        user = None
+    return get_datetime_formatter().format_date(value, fmt, user=user)

@@ -21,7 +21,9 @@
                             name="user_id"
                         >
                             {% if show_all_users_option %}
-                                <option value="">{% if has_view_all %}{% trans "All Users" %}{% else %}{% trans "My Team" %}{% endif %}</option>
+                                <option value="">
+                                    {% if has_view_all %}{% trans "All Users" %}{% else %}{% trans "My Team" %}{% endif %}
+                                </option>
                             {% endif %}
 
                             <!-- Always show logged-in user first -->
@@ -74,19 +76,19 @@
                                 {% if period_range_begin.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}
                                     {% trans "Period" %}
                                     {{ period_range_begin.get_display_period_number }}{% if period_range_begin.start_date %}
-                                        ({{ period_range_begin.start_date|date:"M Y" }}){% endif %}
+                                        ({{ period_range_begin.start_date|month_year }}){% endif %}
                                 {% else %}
                                     {{ period_range_begin.name }}{% if period_range_begin.start_date %}
-                                        ({{ period_range_begin.start_date|date:"M Y" }}){% endif %}
+                                        ({{ period_range_begin.start_date|month_year }}){% endif %}
                                 {% endif %}
                                 –
                                 {% if period_range_end.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}
                                     {% trans "Period" %}
                                     {{ period_range_end.get_display_period_number }}{% if period_range_end.start_date %}
-                                        ({{ period_range_end.start_date|date:"M Y" }}){% endif %}
+                                        ({{ period_range_end.start_date|month_year }}){% endif %}
                                 {% else %}
                                     {{ period_range_end.name }}{% if period_range_end.start_date %}
-                                        ({{ period_range_end.start_date|date:"M Y" }}){% endif %}
+                                        ({{ period_range_end.start_date|month_year }}){% endif %}
                                 {% endif %}
                             {% else %}
                                 {% trans "Showing all periods" %}
@@ -126,12 +128,12 @@
                                                 {% if p.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}
                                                     {% trans "Period" %} {{ p.get_display_period_number }}
                                                     {% if p.start_date %}
-                                                        ({{ p.start_date|date:"M Y" }} {% if p.is_current %}
+                                                        ({{ p.start_date|month_year }} {% if p.is_current %}
                                                             - {% trans "Current" %}
                                                         {% endif %} ){% endif %}
                                                 {% else %}
                                                     {{ p.name }} {% if p.start_date %}
-                                                        ({{ p.start_date|date:"M Y" }} {% if p.is_current %}
+                                                        ({{ p.start_date|month_year }} {% if p.is_current %}
                                                             - {% trans "Current" %}
                                                         {% endif %} ){% endif %}
                                                 {% endif %}
@@ -159,12 +161,12 @@
                                                 {% if p.quarter.fiscal_year.fiscal_year_config.fiscal_year_type == "standard" %}
                                                     {% trans "Period" %} {{ p.get_display_period_number }}
                                                     {% if p.start_date %}
-                                                        ({{ p.start_date|date:"M Y" }} {% if p.is_current %}
+                                                        ({{ p.start_date|month_year }} {% if p.is_current %}
                                                             - {% trans "Current" %}
                                                         {% endif %}){% endif %}
                                                 {% else %}
                                                     {{ p.name }}{% if p.start_date %}
-                                                        ({{ p.start_date|date:"M Y" }} {% if p.is_current %}
+                                                        ({{ p.start_date|month_year }} {% if p.is_current %}
                                                             - {% trans "Current" %}
                                                         {% endif %}){% endif %}
                                                 {% endif %}

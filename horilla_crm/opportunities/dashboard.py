@@ -4,13 +4,15 @@
 import logging
 from datetime import timedelta
 
-# First party imports (Horilla)
+# Third-party imports (Django)
 from django.db.models.functions import TruncMonth
 
+# First party imports (Horilla)
 from horilla.contrib.dashboard.funnel import stage_reach_counts
 from horilla.contrib.dashboard.utils import (
     SHARED_SCOPES,
     DefaultDashboardGenerator,
+    format_chart_date,
     format_compact_number,
     stage_ids,
 )
@@ -22,9 +24,6 @@ from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
 from .models import Opportunity
-
-# Third-party imports (Django)
-
 
 logger = logging.getLogger(__name__)
 
@@ -234,7 +233,7 @@ def create_won_revenue_trend_chart(self, queryset, model_info):
         "title": _("Won Revenue by Month"),
         "type": "line",
         "data": {
-            "labels": [m.strftime("%b %Y") for m in months],
+            "labels": [format_chart_date(m, "%b %Y") for m in months],
             "data": [float(rows.get(m) or 0) for m in months],
             "urls": [section["url"]] * len(months),
             "labelField": _("Won Revenue"),

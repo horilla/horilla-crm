@@ -29,7 +29,10 @@ from horilla.contrib.dashboard.target_charts import Target, register_target_prov
 from horilla.contrib.dashboard.utils import (
     SHARED_SCOPES,
     DefaultDashboardGenerator,
+    bucket_bounds,
     filtered_list_url,
+    format_chart_date,
+    format_chart_quarter,
     format_compact_number,
     stage_ids,
 )
@@ -83,6 +86,17 @@ MAX_OWNERS = 10
 MAX_POINTS = 12
 
 
+def _period_label(period):
+    """
+    The period's name; a month-name period ("December 2026") is rebuilt from its
+    start date so it follows the active language and calendar.
+    """
+    name = str(period.name)
+    if period.start_date and name == period.start_date.strftime("%B %Y"):
+        return format_chart_date(period.start_date, "%B %Y")
+    return name
+
+
 def _forecast_window(today=None):
     """
     The span the forecast cards cover, as ``(start, end, label, period)``.
@@ -97,17 +111,20 @@ def _forecast_window(today=None):
         .first()
     )
     if period:
-        return period.start_date, period.end_date, str(period.name), period
+        return period.start_date, period.end_date, _period_label(period), period
 
     first_month = 3 * ((today.month - 1) // 3) + 1
     start = date(today.year, first_month, 1)
     last_month = first_month + 2
     end = date(today.year, last_month, calendar.monthrange(today.year, last_month)[1])
-    return start, end, f"Q{(first_month - 1) // 3 + 1} {today.year}", None
+    return start, end, format_chart_quarter(start), None
 
 
 def _window_label(start, end):
-    return f"{start.strftime('%d %b %Y')} – {end.strftime('%d %b %Y')}"
+    return (
+        f"{format_chart_date(start, '%d %b %Y')} – "
+        f"{format_chart_date(end, '%d %b %Y')}"
+    )
 
 
 def _total(queryset, expression="amount"):
@@ -266,13 +283,16 @@ def _buckets(start, end):
     is shorter than three months. At most ``MAX_POINTS`` steps.
     """
     months = []
-    cursor = start.replace(day=1)
+    cursor = start
     while cursor <= end:
-        last_day = date(
-            cursor.year, cursor.month, calendar.monthrange(cursor.year, cursor.month)[1]
-        )
+        # The month of the user's calendar (a Shamsi month for Jalali users)
+        first_day, last_day = bucket_bounds(cursor, "month")
         months.append(
-            (max(cursor, start), min(last_day, end), cursor.strftime("%b %Y"))
+            (
+                max(first_day, start),
+                min(last_day, end),
+                format_chart_date(first_day, "%b %Y"),
+            )
         )
         cursor = last_day + timedelta(days=1)
     if len(months) >= 3:
@@ -285,7 +305,7 @@ def _buckets(start, end):
     while cursor <= end:
         stop = min(cursor + timedelta(days=6), end)
         # Named by its last day: the running total is as of that day
-        weeks.append((cursor, stop, stop.strftime("%d %b")))
+        weeks.append((cursor, stop, format_chart_date(stop, "%d %b")))
         cursor = stop + timedelta(days=1)
     return weeks
 

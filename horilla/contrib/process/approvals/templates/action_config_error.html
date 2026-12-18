@@ -1,0 +1,9 @@
+<div class="bg-white rounded-lg p-5">
+    {% if side == "approval" %}
+        {% trans "Configure Approval Action" as popup_title %}
+    {% else %}
+        {% trans "Configure Rejection Action" as popup_title %}
+    {% endif %}
+    {% modal_header popup_title on_close="closeDynamicModal()" %}
+    {% error_box error size="sm" %}
+</div>

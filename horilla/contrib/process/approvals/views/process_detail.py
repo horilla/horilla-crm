@@ -95,6 +95,12 @@ class ApprovalProcessRuleRecordFieldsFragmentView(LoginRequiredMixin, View):
         else:
             scope = request.GET.get(f"record_{side}_scope", "")
             selected = request.GET.getlist(f"record_{side}_fields")
+        error = None
+        if process_pk and not str(process_pk).isdigit():
+            error = _('The selected approval process "%(process)s" is invalid.') % {
+                "process": str(process_pk)[:50]
+            }
+            process_pk = None
         field_choices = self._record_field_choices(process_pk)
         return render(
             request,
@@ -105,6 +111,7 @@ class ApprovalProcessRuleRecordFieldsFragmentView(LoginRequiredMixin, View):
                 "scope": scope,
                 "selected_values": set(selected),
                 "record_field_choices": field_choices,
+                "error": error,
             },
         )
 
@@ -156,6 +163,12 @@ class ApprovalProcessRuleActionValueWidgetView(LoginRequiredMixin, View):
         process_pk = request.GET.get("process_pk")
         model_name = request.GET.get("model_name")
         field_name = request.GET.get("field_name", "")
+        error = None
+        if process_pk and not str(process_pk).isdigit():
+            error = _('The selected approval process "%(process)s" is invalid.') % {
+                "process": str(process_pk)[:50]
+            }
+            process_pk = None
         model_cls = self._resolve_model(process_pk=process_pk, model_name=model_name)
         widget = {"kind": "text", "input_type": "text", "choices": []}
         if model_cls and field_name:
@@ -210,7 +223,7 @@ class ApprovalProcessRuleActionValueWidgetView(LoginRequiredMixin, View):
         return render(
             request,
             "action_value_widget_fragment.html",
-            {"widget": widget},
+            {"widget": widget, "error": error},
         )
 
 
@@ -261,6 +274,19 @@ class ApprovalProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
         "hx-select": "#approval-process-view",
     }
 
+    def get(self, request, *args, **kwargs):
+        """Show an error and reload when the process in obj is invalid."""
+        obj_id = request.GET.get("obj")
+        if obj_id:
+            obj_id_clean = str(obj_id).split("?")[0].strip()
+            if (
+                not obj_id_clean.isdigit()
+                or not ApprovalRule.objects.filter(pk=obj_id_clean).exists()
+            ):
+                messages.error(request, _("Invalid approval process selected."))
+                return ScriptResponse(reload=True, msgs=True)
+        return super().get(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         obj_id = self.request.GET.get("obj")
@@ -288,6 +314,9 @@ class ApprovalProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
             obj_id = int(str(obj).split("?")[0].strip())
         except (TypeError, ValueError):
             return None
+        # The URL patterns only accept digits, so a negative id cannot be reversed
+        if obj_id < 0:
+            return None
         return {
             "url": reverse(
                 "approvals:approval_process_rule_create_view",
@@ -308,6 +337,9 @@ class ApprovalProcessDetailNavbar(LoginRequiredMixin, HorillaNavView):
         try:
             obj_id = int(str(obj).split("?")[0].strip())
         except (TypeError, ValueError):
+            return None
+        # The URL patterns only accept digits, so a negative id cannot be reversed
+        if obj_id < 0:
             return None
         return {
             "url": reverse(
@@ -349,6 +381,13 @@ class ApprovalProcessDetailView(DetailView):
     model = ApprovalRule
     template_name = "approval_process_detail.html"
     context_object_name = "approval_rule"
+
+    def get(self, request, *args, **kwargs):
+        """Go back to the list with an error when the process does not exist."""
+        if not self.get_queryset().filter(pk=kwargs.get("pk")).exists():
+            messages.error(request, _("Invalid approval process selected."))
+            return ScriptResponse(reload=True, msgs=True)
+        return super().get(request, *args, **kwargs)
 
     @staticmethod
     def _normalize_rule_config(config):

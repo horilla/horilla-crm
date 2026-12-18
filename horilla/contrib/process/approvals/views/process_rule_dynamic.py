@@ -22,6 +22,7 @@ from horilla.utils.decorators import (
     method_decorator,
     permission_required_or_denied,
 )
+from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 
 # Local imports
@@ -61,6 +62,18 @@ class ApprovalProcessRuleActionFormView(LoginRequiredMixin, View):
             side = "approval"
         if action not in ("update_field", "assign_task", "mail", "notification"):
             action = ""
+        if process_pk and not str(process_pk).isdigit():
+            return render(
+                request,
+                "action_config_error.html",
+                {
+                    "side": side,
+                    "error": _(
+                        'The selected approval process "%(process)s" is invalid.'
+                    )
+                    % {"process": str(process_pk)[:50]},
+                },
+            )
         model_name = ""
         field_meta = []
         email_to_choices = [("self", "Self (User who triggered)")]

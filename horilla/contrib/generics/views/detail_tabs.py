@@ -47,6 +47,13 @@ class HorillaDetailTabView(HorillaTabView):
     def setup(self, request, *args, **kwargs):
         """Initialize detail tabs from configured URLs and object_id."""
         super().setup(request, *args, **kwargs)
+        # Subclasses read ``object_id`` straight from the query string and turn it
+        # into tab URLs, which only accept digits. Treat any other value as absent.
+        object_id = request.GET.get("object_id")
+        if object_id is not None and not (object_id.isascii() and object_id.isdigit()):
+            query = request.GET.copy()
+            query.pop("object_id")
+            request.GET = query
         self._prepare_detail_tabs()
 
     def _can_access_record_tabs(self) -> bool:

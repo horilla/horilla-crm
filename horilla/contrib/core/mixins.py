@@ -20,6 +20,36 @@ from django import forms
 # First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.utils.middlewares import get_active_company
+from horilla.utils.translation import gettext_lazy as _
+
+
+def get_start_date_day_error(start_date_month, start_date_day):
+    """
+    Return a validation message if start_date_day is not a valid day of
+    start_date_month, otherwise None. The year is fixed to a non-leap year
+    because a fiscal year recurs every year (so Feb 29 is not accepted).
+    """
+    try:
+        day = int(start_date_day)
+    except (TypeError, ValueError):
+        return _("Start date day must be a whole number.")
+
+    month_names = [m.lower() for m in cal_module.month_name if m]
+    month_key = str(start_date_month or "").lower().strip()
+    month_index = next(
+        (i for i, name in enumerate(month_names) if month_key in (name, name[:3])),
+        None,
+    )
+    if month_index is None:
+        return _("Select a valid start date month.")
+
+    max_day = cal_module.monthrange(2001, month_index + 1)[1]
+    if not 1 <= day <= max_day:
+        return _("Start date day must be between 1 and %(max_day)s for %(month)s.") % {
+            "max_day": max_day,
+            "month": _(cal_module.month_name[month_index + 1]),
+        }
+    return None
 
 
 class FiscalYearCalendarMixin:

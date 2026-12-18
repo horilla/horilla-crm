@@ -71,8 +71,8 @@
                 hx-get="{% url 'core:fiscal_year_calendar_preview' %}"
                 hx-target="#calendarPreviewModal"
                 hx-swap="innerHTML"
-                hx-trigger="click[document.getElementById('{{view_id|safe}}').checkValidity()]"
-                hx-on:click="var f=document.getElementById('{{view_id|safe}}'); if(f.checkValidity()){openCalendarPreviewModal();}else{f.reportValidity();}"
+                hx-trigger="click[document.getElementById('{{view_id|safe}}').checkValidity() && validateFiscalStartDay('{{view_id|safe}}')]"
+                hx-on:click="var f=document.getElementById('{{view_id|safe}}'); if(f.checkValidity()){if(validateFiscalStartDay('{{view_id|safe}}')){openCalendarPreviewModal();}}else{f.reportValidity();}"
                 hx-include="#{{view_id|safe}}"
                 id="preview-calendar-btn"
             >
@@ -89,3 +89,38 @@
         </div>
     </form>
 </div>
+{% trans "Start date day must be between 1 and %(max_day)s for %(month)s." as fiscal_start_day_msg %}
+<script>
+    // Show the start-day error on the form itself so the preview modal is not opened for it.
+    window.validateFiscalStartDay = function (formId) {
+        var form = document.getElementById(formId);
+        if (!form) return true;
+        var monthEl = form.querySelector('[name="start_date_month"]');
+        var dayEl = form.querySelector('[name="start_date_day"]');
+        var old = form.querySelector('#fiscal-start-day-error');
+        if (old) old.remove();
+        if (!monthEl || !dayEl || !monthEl.value || dayEl.value === '') return true;
+
+        var names = ['january', 'february', 'march', 'april', 'may', 'june', 'july',
+                     'august', 'september', 'october', 'november', 'december'];
+        var maxDays = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+        var key = monthEl.value.toLowerCase().trim();
+        var idx = names.findIndex(function (n) { return n === key || n.slice(0, 3) === key; });
+        if (idx === -1) return true;
+
+        var day = Number(dayEl.value);
+        if (Number.isInteger(day) && day >= 1 && day <= maxDays[idx]) return true;
+
+        var label = monthEl.options ? monthEl.options[monthEl.selectedIndex].text : monthEl.value;
+        var msg = "{{ fiscal_start_day_msg|escapejs }}"
+            .replace('%(max_day)s', maxDays[idx]).replace('%(month)s', label);
+        var err = document.createElement('p');
+        err.id = 'fiscal-start-day-error';
+        err.className = 'text-xs text-red-600 mt-1';
+        err.textContent = msg;
+        (dayEl.closest('#start_date_day_container') || dayEl.parentNode).appendChild(err);
+        dayEl.focus();
+        dayEl.addEventListener('input', function () { err.remove(); }, { once: true });
+        return false;
+    };
+</script>

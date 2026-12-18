@@ -32,6 +32,7 @@ from horilla.utils.choices import (
 from horilla.utils.html import format_html
 from horilla.utils.translation import gettext_lazy as _
 
+from ..mixins import get_start_date_day_error
 from ..models import BusinessHour, FiscalYear, Holiday
 
 # Local / relative imports
@@ -101,6 +102,18 @@ class FiscalYearForm(HorillaModelForm):
             elif format_type == "quarter_based":
                 self.fields["quarter_based_format"].required = True
                 self.fields["year_based_format"].required = False
+
+    def clean(self):
+        """Reject a start date day that does not exist in the start date month."""
+        cleaned_data = super().clean()
+        if cleaned_data.get("fiscal_year_type") == "custom":
+            month = cleaned_data.get("start_date_month")
+            day = cleaned_data.get("start_date_day")
+            if month and day is not None and "start_date_day" not in self.errors:
+                error = get_start_date_day_error(month, day)
+                if error:
+                    self.add_error("start_date_day", error)
+        return cleaned_data
 
 
 class HolidayForm(HorillaModelForm):

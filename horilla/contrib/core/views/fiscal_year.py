@@ -9,6 +9,8 @@ from functools import cached_property
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.utils.html import escape
+from django.utils.translation import gettext_lazy as _
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
@@ -23,7 +25,7 @@ from horilla.web import HttpNotFound, HttpResponse, ScriptResponse
 
 # Local imports
 from ..forms import FiscalYearForm
-from ..mixins import FiscalYearCalendarMixin
+from ..mixins import FiscalYearCalendarMixin, get_start_date_day_error
 from ..models import FiscalYear, FiscalYearInstance
 
 
@@ -560,14 +562,25 @@ class FiscalYearCalendarPreviewView(LoginRequiredMixin, View, FiscalYearCalendar
             ),
         }
         start_date_month = request.GET.get("start_date_month", "january")
-        try:
-            start_date_day = int(request.GET.get("start_date_day") or 1)
-        except (TypeError, ValueError):
-            start_date_day = 1
+        start_date_day = request.GET.get("start_date_day") or 1
         week_start_day = request.GET.get("week_start_day", "monday")
 
+        error = get_start_date_day_error(start_date_month, start_date_day)
+        if error:
+            # Show the error under the Start Date Day field instead of in the preview modal
+            response = HttpResponse(
+                f'<p id="fiscal-start-day-error" class="text-xs text-red-600 mt-1">'
+                f"{escape(error)}</p>"
+                "<script>closeCalendarPreviewModal();"
+                "var e=document.querySelectorAll('#fiscal-start-day-error');"
+                "for(var i=0;i<e.length-1;i++){e[i].remove();}</script>"
+            )
+            response["HX-Retarget"] = "#start_date_day_container"
+            response["HX-Reswap"] = "beforeend"
+            return response
+
         context = self.get_calendar_data(
-            fiscal_year_data, start_date_month, start_date_day, week_start_day
+            fiscal_year_data, start_date_month, int(start_date_day), week_start_day
         )
         context.update(
             {
@@ -600,6 +613,18 @@ class FiscalYearCalendarView(LoginRequiredMixin, DetailView, FiscalYearCalendarM
             get_object_or_404(FiscalYear, pk=pk)
         except Exception as e:
             messages.error(self.request, str(e))
+            return HttpResponse(
+                "<script>$('#tab-fiscal-year-view').click();closeCalendarPreviewModal()</script>"
+            )
+
+        selected_instance_id = request.GET.get("fy_instance")
+        if selected_instance_id and not (
+            selected_instance_id.isdigit()
+            and FiscalYearInstance.objects.filter(
+                id=selected_instance_id, fiscal_year_config_id=pk
+            ).exists()
+        ):
+            messages.error(request, _("Invalid fiscal year instance selected."))
             return HttpResponse(
                 "<script>$('#tab-fiscal-year-view').click();closeCalendarPreviewModal()</script>"
             )
@@ -648,7 +673,7 @@ class FiscalYearCalendarView(LoginRequiredMixin, DetailView, FiscalYearCalendarM
         if selected_instance_id:
             try:
                 selected_instance = fiscal_year_instances.get(id=selected_instance_id)
-            except FiscalYearInstance.DoesNotExist:
+            except (FiscalYearInstance.DoesNotExist, ValueError, TypeError):
                 selected_instance = current_instance
         else:
             selected_instance = current_instance

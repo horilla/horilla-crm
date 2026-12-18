@@ -2,10 +2,12 @@
     {% modal_header _("Schedule Email") %}
     {% error_box non_field_errors size="sm" %}
 
+    {% if not invalid_pk %}
     <form id="schedule-form">
-        <div class="mb-4">
-            <label for="schedule_date" class="block text-sm font-medium text-gray-700 mb-2">
+        <div class="mb-4 flex flex-col">
+            <label for="schedule_datetime" class="text-xs text-gray-600 mb-1 font-medium">
                 {% trans "Schedule Date" %}
+                <span class="text-red-500">*</span>
             </label>
             <input
                 value="{{ scheduled_at }}"
@@ -41,4 +43,5 @@
             </button>
         </div>
     </form>
+    {% endif %}
 </div>

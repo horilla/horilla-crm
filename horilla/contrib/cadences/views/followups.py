@@ -216,6 +216,14 @@ class CadenceFollowupDoThisValueFieldView(LoginRequiredMixin, TemplateView):
 
     template_name = "partials/cadence_followup_do_this_value_field.html"
 
+    def dispatch(self, request, *args, **kwargs):
+        """Show the form's error (e.g. an invalid follow-up number) and close."""
+        try:
+            return super().dispatch(request, *args, **kwargs)
+        except ValueError as e:
+            messages.error(request, str(e))
+            return ScriptResponse(reload=True, close=True)
+
     def get_context_data(self, **kwargs):
         """Build form context for the do_this_value field partial."""
         context = super().get_context_data(**kwargs)

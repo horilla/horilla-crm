@@ -756,3 +756,155 @@ msgstr "انتخاب ارائه‌دهنده جلسه"
 #, python-format
 msgid "Status changed from %(old)s to %(new)s."
 msgstr "وضعیت از %(old)s به %(new)s تغییر کرد."
+
+msgid "Upcoming Bookings"
+msgstr "رزروهای پیش‌رو"
+
+msgid "Meetings booked with you"
+msgstr "جلسه‌هایی که با شما رزرو شده‌اند"
+
+msgid "Starts"
+msgstr "شروع"
+
+msgid "No outgoing mail server is set up. Add one under Mail settings before creating a booking page."
+msgstr "هیچ سرور ایمیل خروجی تنظیم نشده است. پیش از ساختن صفحه رزرو، یکی در تنظیمات ایمیل اضافه کنید."
+
+msgid "Team Booking"
+msgstr "رزرو تیمی"
+
+msgid "Let several customers book the same time, each with a different team member."
+msgstr "چند مشتری بتوانند یک زمان را رزرو کنند، هرکدام با یک عضو متفاوت از تیم."
+
+msgid "Booking Confirmation"
+msgstr "تأیید رزرو"
+
+msgid "Optionally hold each booking until it is confirmed."
+msgstr "در صورت نیاز، هر رزرو را تا زمان تأیید نگه دارید."
+
+#, python-format
+msgid "These people still have pending or confirmed bookings and cannot be removed: %(names)s. Complete, cancel or reschedule those bookings first."
+msgstr "این افراد هنوز رزرو در انتظار یا تأییدشده دارند و نمی‌توان آن‌ها را حذف کرد: %(names)s. ابتدا آن رزروها را تکمیل یا لغو کنید یا زمانشان را تغییر دهید."
+
+msgid "A One-to-One page needs at least one participant. Choose the people who take its bookings."
+msgstr "صفحه تک‌به‌تک دست‌کم یک شرکت‌کننده لازم دارد. افرادی را که رزروهای این صفحه را انجام می‌دهند انتخاب کنید."
+
+msgid "A Group page needs at least one participant. Choose the people who join the meeting with the host."
+msgstr "صفحه گروهی دست‌کم یک شرکت‌کننده لازم دارد. افرادی را که همراه میزبان در جلسه حاضر می‌شوند انتخاب کنید."
+
+msgid "Connect a meeting account under My Settings, Meeting, then choose it here. An online meeting needs a meeting provider."
+msgstr "در «تنظیمات من»، بخش «جلسه»، یک حساب جلسه متصل کنید و سپس آن را اینجا انتخاب کنید. جلسه آنلاین به ارائه‌دهنده جلسه نیاز دارد."
+
+msgid "Leave blank for unlimited. Group: the most bookings the page takes in a day. One-to-One: the most bookings each person takes in a day, and a day closes when everyone has reached it."
+msgstr "برای نامحدود بودن خالی بگذارید. گروهی: بیشترین تعداد رزروی که صفحه در یک روز می‌پذیرد. تک‌به‌تک: بیشترین تعداد رزروی که هر نفر در یک روز می‌پذیرد؛ وقتی همه به این سقف برسند آن روز بسته می‌شود."
+
+msgid "People who join the meeting. Group: all of them join every meeting. One-to-One: one of them is picked for each booking. At least one participant is required. On a One-to-One page, a person with pending or confirmed bookings cannot be removed."
+msgstr "افرادی که در جلسه حاضر می‌شوند. گروهی: همه‌ی آن‌ها در هر جلسه حاضرند. تک‌به‌تک: برای هر رزرو یکی از آن‌ها انتخاب می‌شود. دست‌کم یک شرکت‌کننده لازم است. در صفحه تک‌به‌تک، کسی که رزرو در انتظار یا تأییدشده دارد قابل حذف نیست."
+
+msgid "Booking emails for this page are sent from this server. Pages created before this option existed keep using the company's primary outgoing mail server until one is chosen here."
+msgstr "ایمیل‌های رزرو این صفحه از این سرور ارسال می‌شوند. صفحه‌هایی که پیش از افزوده شدن این گزینه ساخته شده‌اند، تا وقتی سروری اینجا انتخاب نشود از سرور ایمیل خروجی اصلی شرکت استفاده می‌کنند."
+
+msgid "Meeting Type"
+msgstr "نوع جلسه"
+
+msgid "Group: the host and all participants join every meeting, and a time is shown only when all of them are free. One-to-One: one free participant is picked for each booking, and a time stays open while at least one participant is free."
+msgstr "گروهی: میزبان و همه شرکت‌کنندگان در هر جلسه حاضرند و یک زمان فقط وقتی نمایش داده می‌شود که همه آزاد باشند. تک‌به‌تک: برای هر رزرو یک شرکت‌کننده‌ی آزاد انتخاب می‌شود و تا وقتی دست‌کم یک نفر آزاد باشد، آن زمان باز می‌ماند."
+
+msgid "Assignment Mode"
+msgstr "روش تخصیص"
+
+msgid "One-to-One only. Customers do not choose the person. Automatic: the system picks one. Manual: a user with permission picks one after the booking is made."
+msgstr "فقط برای تک‌به‌تک. مشتری فرد را انتخاب نمی‌کند. خودکار: سیستم یک نفر را انتخاب می‌کند. دستی: کاربری که دسترسی دارد، پس از ثبت رزرو یک نفر را انتخاب می‌کند."
+
+msgid "Used when the assignment mode is automatic. Least Booked: the person with the fewest bookings in the last 30 days gets the next one, so bookings are shared evenly. Rotate: bookings go to each person in turn, starting with whoever was assigned longest ago."
+msgstr "وقتی روش تخصیص خودکار است استفاده می‌شود. کمترین رزرو: رزرو بعدی به کسی می‌رسد که در ۳۰ روز گذشته کمترین رزرو را داشته، تا رزروها یکسان تقسیم شوند. نوبتی: رزروها به نوبت به هر نفر می‌رسند و از کسی شروع می‌شود که بیشترین زمان از آخرین تخصیص او گذشته است."
+
+msgid "Require Confirmation"
+msgstr "نیاز به تأیید"
+
+msgid "Bookings stay pending until they are confirmed. The meeting link and confirmation email are sent only after confirmation."
+msgstr "رزروها تا زمان تأیید در انتظار می‌مانند. لینک جلسه و ایمیل تأیید فقط پس از تأیید ارسال می‌شوند."
+
+msgid "Confirmed By"
+msgstr "تأییدکننده"
+
+msgid "Who confirms or rejects a pending booking. Assigned Member: the person the booking is assigned to. Page Host: the person who owns this booking page. Superusers can always confirm."
+msgstr "چه کسی رزرو در انتظار را تأیید یا رد می‌کند. عضو تخصیص‌یافته: کسی که رزرو به او تخصیص داده شده است. میزبان صفحه: کسی که مالک این صفحه رزرو است. ابرکاربران همیشه می‌توانند تأیید کنند."
+
+msgid "Auto Cancel After Hours"
+msgstr "لغو خودکار پس از چند ساعت"
+
+msgid "Number of hours a pending booking waits for confirmation. After that it is cancelled and the slot is released. 0 means never auto cancel."
+msgstr "تعداد ساعتی که رزرو در انتظار، منتظر تأیید می‌ماند. پس از آن لغو و زمانش آزاد می‌شود. ۰ یعنی هرگز خودکار لغو نشود."
+
+msgid "Pending Bookings Block the Slot"
+msgstr "رزروهای در انتظار، زمان را پر می‌کنند"
+
+msgid "When on, a pending booking uses up its slot until it is confirmed or cancelled."
+msgstr "اگر روشن باشد، رزرو در انتظار تا وقتی تأیید یا لغو شود زمان خود را پر نگه می‌دارد."
+
+msgid "Group"
+msgstr "گروهی"
+
+msgid "One-to-One"
+msgstr "تک‌به‌تک"
+
+msgid "Confirmation Requested At"
+msgstr "زمان درخواست تأیید"
+
+msgid "When the booking started waiting for confirmation. Used by the auto-cancel timer."
+msgstr "زمانی که رزرو منتظر تأیید شد. زمان‌سنج لغو خودکار از آن استفاده می‌کند."
+
+msgid "Team member taking this booking. Empty on older bookings."
+msgstr "عضو تیمی که این رزرو را انجام می‌دهد. برای رزروهای قدیمی‌تر خالی است."
+
+msgid "Least Booked"
+msgstr "کمترین رزرو"
+
+msgid "Rotate"
+msgstr "نوبتی"
+
+msgid "Assigned Member"
+msgstr "عضو تخصیص‌یافته"
+
+msgid "Page Host"
+msgstr "میزبان صفحه"
+
+msgid "Select Person"
+msgstr "انتخاب فرد"
+
+msgid "Include this reason in the email to the customer"
+msgstr "این دلیل در ایمیل به مشتری نوشته شود"
+
+msgid "Request received"
+msgstr "درخواست دریافت شد"
+
+msgid "Your booking is waiting for confirmation. We will email you the meeting details as soon as it is confirmed."
+msgstr "رزرو شما در انتظار تأیید است. به محض تأیید، جزئیات جلسه را برایتان ایمیل می‌کنیم."
+
+msgid "You are not allowed to change this booking's status."
+msgstr "شما اجازه تغییر وضعیت این رزرو را ندارید."
+
+msgid "A confirmed booking cannot be set back to Pending. Cancel it instead."
+msgstr "رزرو تأییدشده را نمی‌توان به «در انتظار» برگرداند. به‌جای آن، لغوش کنید."
+
+msgid "You are not allowed to confirm or reject this booking."
+msgstr "شما اجازه تأیید یا رد این رزرو را ندارید."
+
+#, python-format
+msgid "%(problem)s Connect it before confirming this booking."
+msgstr "%(problem)s پیش از تأیید این رزرو، آن را متصل کنید."
+
+msgid "This time is no longer free, so the booking cannot be confirmed."
+msgstr "این زمان دیگر آزاد نیست؛ بنابراین رزرو قابل تأیید نیست."
+
+msgid "This booking cannot be assigned."
+msgstr "این رزرو قابل تخصیص نیست."
+
+msgid "A booking cannot be left unassigned. Choose another person."
+msgstr "رزرو نمی‌تواند بدون فرد تخصیص‌یافته بماند. فرد دیگری را انتخاب کنید."
+
+msgid "That team member is not free at this time."
+msgstr "آن عضو تیم در این زمان آزاد نیست."
+
+msgid "Booking assigned."
+msgstr "رزرو تخصیص داده شد."

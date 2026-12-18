@@ -4733,3 +4733,98 @@ msgid ""
 "Select\n"
 "                                %(label)s"
 msgstr "انتخاب %(label)s"
+
+msgid "Field used for grouping (ChoiceField or ForeignKey); sub-group fields follow it, comma-separated, in order."
+msgstr "فیلدی که برای گروه‌بندی استفاده می‌شود (ChoiceField یا ForeignKey)؛ فیلدهای زیرگروه به ترتیب و با کاما پس از آن می‌آیند."
+
+msgid "Export records to a file."
+msgstr "رکوردها را در یک فایل خروجی بگیرید."
+
+msgid "These are the fields in the system where your file's data will be saved. Fields marked * are mandatory, so each one needs a column from your file."
+msgstr "این‌ها فیلدهای سیستم هستند که داده‌های فایل شما در آن‌ها ذخیره می‌شود. فیلدهای دارای * اجباری‌اند؛ بنابراین هرکدام به یک ستون از فایل شما نیاز دارد."
+
+msgid "The column from your uploaded file (CSV/XLS/XLSX) whose values will be imported into this field. Click a row to choose or change the column."
+msgstr "ستونی از فایل بارگذاری‌شده‌ی شما (CSV/XLS/XLSX) که مقدارهایش در این فیلد وارد می‌شود. برای انتخاب یا تغییر ستون، روی ردیف کلیک کنید."
+
+msgid "Excel Column"
+msgstr "ستون اکسل"
+
+msgid "My time zone"
+msgstr "منطقه زمانی من"
+
+msgid "Time zone of the dates and times in your file"
+msgstr "منطقه زمانی تاریخ‌ها و ساعت‌های فایل شما"
+
+msgid "Files exported from other systems are usually in UTC. Choose My time zone if you typed the times yourself. Dates without a time are not affected."
+msgstr "فایل‌هایی که از سیستم‌های دیگر خروجی گرفته شده‌اند معمولاً به وقت UTC هستند. اگر ساعت‌ها را خودتان نوشته‌اید «منطقه زمانی من» را انتخاب کنید. تاریخ‌های بدون ساعت تغییری نمی‌کنند."
+
+msgid "Match by"
+msgstr "تطبیق بر اساس"
+
+msgid "Selected user(s) not found."
+msgstr "کاربر(های) انتخاب‌شده پیدا نشد."
+
+msgid "Selected permission(s) not found."
+msgstr "دسترسی(های) انتخاب‌شده پیدا نشد."
+
+msgid "ID"
+msgstr "شناسه"
+
+msgid "Please upload a CSV or Excel (.xlsx) file"
+msgstr "لطفاً یک فایل CSV یا اکسل (.xlsx) بارگذاری کنید"
+
+#, python-format
+msgid "The file is larger than %(size)s MB. Split it and import it in parts."
+msgstr "حجم فایل بیشتر از %(size)s مگابایت است. آن را تقسیم کنید و بخش‌به‌بخش وارد کنید."
+
+msgid "You do not have permission to change existing records, so you cannot import with the update options. Choose \"create only\" or ask for the change permission."
+msgstr "شما اجازه تغییر رکوردهای موجود را ندارید؛ بنابراین نمی‌توانید با گزینه‌های به‌روزرسانی واردات انجام دهید. «فقط ایجاد» را انتخاب کنید یا اجازه تغییر را درخواست کنید."
+
+msgid "Please select a WhatsApp account."
+msgstr "لطفاً یک حساب واتساپ انتخاب کنید."
+
+#, python-format
+msgid "%(created)s bot rule(s) loaded. %(skipped)s already exist and were skipped."
+msgstr "%(created)s قانون بات بارگذاری شد. %(skipped)s قانون از قبل وجود داشت و رد شد."
+
+msgid "Bot rules loaded successfully."
+msgstr "قانون‌های بات با موفقیت بارگذاری شدند."
+
+msgid "All selected bot rules already exist."
+msgstr "همه قانون‌های بات انتخاب‌شده از قبل وجود دارند."
+
+msgid "No bot rules were processed."
+msgstr "هیچ قانون باتی پردازش نشد."
+
+msgid "Turn on the bot for this account, or the loaded rules will not run."
+msgstr "بات را برای این حساب روشن کنید؛ وگرنه قانون‌های بارگذاری‌شده اجرا نمی‌شوند."
+
+msgid "Load Bot Rule"
+msgstr "بارگذاری قانون بات"
+
+msgid "Add a WhatsApp account to load bot rules."
+msgstr "برای بارگذاری قانون‌های بات، یک حساب واتساپ اضافه کنید."
+
+msgid "No default bot rules found."
+msgstr "هیچ قانون بات پیش‌فرضی پیدا نشد."
+
+msgid "Discard recording"
+msgstr "حذف صدای ضبط‌شده"
+
+msgid "Record voice note"
+msgstr "ضبط پیام صوتی"
+
+msgid "Stop and send"
+msgstr "توقف و ارسال"
+
+msgid "Microphone access was blocked. Allow it in the browser to record."
+msgstr "دسترسی به میکروفون مسدود است. برای ضبط صدا، آن را در مرورگر مجاز کنید."
+
+msgid "Voice notes need a secure (https) page and a browser that can record audio."
+msgstr "پیام صوتی به صفحه امن (https) و مرورگری نیاز دارد که بتواند صدا ضبط کند."
+
+msgid "This audio could not be prepared for WhatsApp. Try again."
+msgstr "این صدا برای واتساپ آماده نشد. دوباره تلاش کنید."
+
+msgid "Search Anything..."
+msgstr "جستجو در همه‌چیز..."

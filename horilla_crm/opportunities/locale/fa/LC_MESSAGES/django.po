@@ -1010,3 +1010,22 @@ msgstr "بستن فرصت"
 
 msgid "Get notified automatically when a high-value opportunity is created. Big deal alerts are automations, so who can view, add, edit or delete them is set with the Automation permissions."
 msgstr "هنگام ایجاد یک فرصت پرارزش به‌طور خودکار مطلع شوید. هشدارهای معاملات بزرگ از نوع اتوماسیون هستند، بنابراین اینکه چه کسی می‌تواند آن‌ها را مشاهده، اضافه، ویرایش یا حذف کند با مجوزهای اتوماسیون تعیین می‌شود."
+
+msgid "My Win / Loss"
+msgstr "برد و باخت من"
+
+#, python-format
+msgid "Closed deals: %(rate)d%% won"
+msgstr "معامله‌های بسته‌شده: %(rate)d%% برنده"
+
+msgid "Closed deals"
+msgstr "معامله‌های بسته‌شده"
+
+msgid "Closed deals: won against lost"
+msgstr "معامله‌های بسته‌شده: برنده در برابر بازنده"
+
+msgid "Opportunity (Historical)"
+msgstr "فرصت (تاریخی)"
+
+msgid "Opportunities (Historical)"
+msgstr "فرصت‌ها (تاریخی)"

@@ -957,3 +957,41 @@ msgstr "از داخل برنامه، به نام {company} ایمیل بفرست
 
 msgid "A mail template with this title already exists in this company."
 msgstr "قالب ایمیلی با این عنوان از قبل در این شرکت وجود دارد."
+
+#, python-brace-format
+msgid "Scheduled export failed: {}"
+msgstr "خروجی زمان‌بندی‌شده ناموفق بود: {}"
+
+msgid "No outgoing mail server is available. Open the schedule and select a mail server."
+msgstr "هیچ سرور ایمیل خروجی در دسترس نیست. زمان‌بندی را باز کنید و یک سرور ایمیل انتخاب کنید."
+
+#, python-brace-format
+msgid "The mail server did not accept the email ({})."
+msgstr "سرور ایمیل این ایمیل را نپذیرفت ({})."
+
+msgid "Outgoing mail server used to email the exported file."
+msgstr "سرور ایمیل خروجی که فایل خروجی با آن ایمیل می‌شود."
+
+msgid "Last Status"
+msgstr "آخرین وضعیت"
+
+msgid "Last Error"
+msgstr "آخرین خطا"
+
+msgid "Last Attempted On"
+msgstr "تاریخ آخرین تلاش"
+
+msgid "Select a mail server."
+msgstr "یک سرور ایمیل انتخاب کنید."
+
+msgid "Cannot schedule export"
+msgstr "زمان‌بندی خروجی ممکن نیست"
+
+msgid "Configure outgoing mail to receive scheduled exports by email."
+msgstr "برای دریافت خروجی‌های زمان‌بندی‌شده با ایمیل، ایمیل خروجی را پیکربندی کنید."
+
+msgid "Send via mail server"
+msgstr "ارسال از طریق سرور ایمیل"
+
+msgid "No mail server is set for this schedule. Choose one to resume sending."
+msgstr "برای این زمان‌بندی سرور ایمیلی تعیین نشده است. برای ادامه ارسال، یکی را انتخاب کنید."

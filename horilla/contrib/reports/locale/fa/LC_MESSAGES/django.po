@@ -546,3 +546,79 @@ msgstr "گزارش را با آخرین داده‌ها بازخوانی کنی�
 
 msgid "This report has no records yet. It fills in when there is data to show; use Refresh to update it."
 msgstr "این گزارش هنوز رکوردی ندارد. وقتی داده‌ای برای نمایش باشد پر می‌شود؛ برای به‌روزرسانی از «بازخوانی» استفاده کنید."
+
+msgid "Show Largest Groups"
+msgstr "نمایش بزرگ‌ترین گروه‌ها"
+
+msgid "Keep only the largest groups of the first row group, ranked by the first aggregate column (record count when there is none). The chart, pivot and details all show only these groups; empty shows all."
+msgstr "فقط بزرگ‌ترین گروه‌های اولین گروه‌بندی ردیف نگه داشته می‌شوند و بر اساس اولین ستون تجمیعی رتبه می‌گیرند (اگر نباشد، تعداد رکوردها). نمودار، جدول محوری و جزئیات همگی فقط همین گروه‌ها را نشان می‌دهند؛ خالی یعنی همه."
+
+msgid "Snapshot Date"
+msgstr "تاریخ ثبت لحظه‌ای"
+
+msgid "Values"
+msgstr "مقادیر"
+
+msgid "Historical Snapshot"
+msgstr "ثبت لحظه‌ای تاریخی"
+
+msgid "Historical Snapshots"
+msgstr "ثبت‌های لحظه‌ای تاریخی"
+
+msgid "Keeps only the largest groups of the first row group, ranked by the first aggregate column (record count when there is none). The chart, pivot and details all show only these groups."
+msgstr "فقط بزرگ‌ترین گروه‌های اولین گروه‌بندی ردیف نگه داشته می‌شوند و بر اساس اولین ستون تجمیعی رتبه می‌گیرند (اگر نباشد، تعداد رکوردها). نمودار، جدول محوری و جزئیات همگی فقط همین گروه‌ها را نشان می‌دهند."
+
+msgid "All groups"
+msgstr "همه گروه‌ها"
+
+msgid "Top"
+msgstr "برترین"
+
+#, python-format
+msgid "Top %(shown)s of %(total)s %(field)s"
+msgstr "%(shown)s مورد برتر از %(total)s %(field)s"
+
+msgid "All default reports are already added."
+msgstr "همه گزارش‌های پیش‌فرض قبلاً اضافه شده‌اند."
+
+msgid "Adds ready-made reports so you do not have to start from scratch."
+msgstr "گزارش‌های آماده اضافه می‌کند تا لازم نباشد از صفر شروع کنید."
+
+msgid "Last 90 Days"
+msgstr "۹۰ روز گذشته"
+
+msgid "Next 90 Days"
+msgstr "۹۰ روز آینده"
+
+msgid "Last Week"
+msgstr "هفته گذشته"
+
+msgid "Next Week"
+msgstr "هفته آینده"
+
+msgid "Last Month"
+msgstr "ماه گذشته"
+
+msgid "Next Month"
+msgstr "ماه آینده"
+
+msgid "This Quarter"
+msgstr "این سه‌ماهه"
+
+msgid "Last Quarter"
+msgstr "سه‌ماهه گذشته"
+
+msgid "Next Quarter"
+msgstr "سه‌ماهه آینده"
+
+msgid "Last Year"
+msgstr "سال گذشته"
+
+msgid "Next Year"
+msgstr "سال آینده"
+
+msgid "Is Me"
+msgstr "خودم هستم"
+
+msgid "Second Y-axis (compare with)"
+msgstr "محور Y دوم (مقایسه با)"

@@ -870,3 +870,206 @@ msgstr "برای نمایش این داشبورد در صفحه اصلی آن ر
 
 msgid "You don't have permission to delete this component."
 msgstr "شما اجازه حذف این مؤلفه را ندارید."
+
+msgid "Descending"
+msgstr "نزولی"
+
+msgid "Ascending"
+msgstr "صعودی"
+
+msgid "One bar or slice per value of this field. Pick a date with (Month), (Quarter) or (Year), a number with (Range), or a related field such as Stage - Stage Type"
+msgstr "برای هر مقدار این فیلد یک میله یا برش. تاریخ را با (ماه)، (سه‌ماهه) یا (سال)، عدد را با (بازه)، یا یک فیلد مرتبط مثل «مرحله - نوع مرحله» انتخاب کنید"
+
+msgid "Splits each bar or slice by a second field (stacked, radar, heatmap and sankey charts)"
+msgstr "هر میله یا برش را با فیلد دوم تقسیم می‌کند (نمودارهای انباشته، راداری، نقشه حرارتی و سنکی)"
+
+msgid "What the number shows: a count of records, or the sum, average, minimum or maximum of a number field"
+msgstr "عدد چه چیزی را نشان می‌دهد: تعداد رکوردها، یا مجموع، میانگین، کمینه یا بیشینه‌ی یک فیلد عددی"
+
+msgid "What each bar or slice measures: a count of records, or the sum, average, minimum or maximum of a number field"
+msgstr "هر میله یا برش چه چیزی را می‌سنجد: تعداد رکوردها، یا مجموع، میانگین، کمینه یا بیشینه‌ی یک فیلد عددی"
+
+msgid "The fields shown as the columns of the table"
+msgstr "فیلدهایی که به‌عنوان ستون‌های جدول نمایش داده می‌شوند"
+
+msgid "Sort By"
+msgstr "مرتب‌سازی بر اساس"
+
+msgid "Top N"
+msgstr "چند مورد اول"
+
+msgid "Show only the groups with the highest values, biggest first"
+msgstr "فقط گروه‌های دارای بیشترین مقدار نمایش داده شوند، از بزرگ به کوچک"
+
+msgid "The order the rows are listed in. Clicking a column header sorts by that column instead"
+msgstr "ترتیب نمایش ردیف‌ها. کلیک روی عنوان هر ستون، ردیف‌ها را بر اساس همان ستون مرتب می‌کند"
+
+msgid "Pick a target field: this module has no targets of its own"
+msgstr "یک فیلد هدف انتخاب کنید: این ماژول هدف جداگانه‌ای ندارد"
+
+msgid "Gauge Chart"
+msgstr "نمودار عقربه‌ای"
+
+msgid "Clustered Column Chart"
+msgstr "نمودار ستونی خوشه‌ای"
+
+msgid "Multi Line Chart"
+msgstr "نمودار چندخطی"
+
+msgid "Stacked Target Chart"
+msgstr "نمودار انباشته هدف"
+
+msgid "Row Limit"
+msgstr "حداکثر ردیف"
+
+msgid "Show only this many rows. Leave empty to show all"
+msgstr "فقط همین تعداد ردیف نمایش داده شود. برای نمایش همه خالی بگذارید"
+
+msgid "Divide By"
+msgstr "تقسیم بر"
+
+msgid "Divide each value by the same group's value in this other chart, for example won revenue by spend"
+msgstr "هر مقدار بر مقدار همان گروه در این نمودار دیگر تقسیم می‌شود؛ مثلاً درآمد برنده‌شده بر هزینه"
+
+msgid "Target Field"
+msgstr "فیلد هدف"
+
+msgid "Use a field of the same records as the target, for example Budget Cost for Actual Cost. Each group gets its own target"
+msgstr "از یک فیلد همین رکوردها به‌عنوان هدف استفاده کنید؛ مثلاً هزینه بودجه‌شده برای هزینه واقعی. هر گروه هدف خودش را می‌گیرد"
+
+msgid "This Fiscal Period"
+msgstr "این دوره مالی"
+
+msgid "This Fiscal Quarter"
+msgstr "این سه‌ماهه مالی"
+
+msgid "This Fiscal Year"
+msgstr "این سال مالی"
+
+msgid "Next 7 Days"
+msgstr "۷ روز آینده"
+
+msgid "Next 30 Days"
+msgstr "۳۰ روز آینده"
+
+msgid "Last 7 Days"
+msgstr "۷ روز گذشته"
+
+msgid "Last 30 Days"
+msgstr "۳۰ روز گذشته"
+
+msgid "Last 6 Months"
+msgstr "۶ ماه گذشته"
+
+msgid "In the Past"
+msgstr "در گذشته"
+
+msgid "Up to Next 7 Days"
+msgstr "تا ۷ روز آینده"
+
+msgid "Home dashboard"
+msgstr "داشبورد خانه"
+
+msgid "Which default home dashboard the order is for: admin, manager or my. Empty for a custom dashboard."
+msgstr "این ترتیب برای کدام داشبورد پیش‌فرض خانه است: admin، manager یا my. برای داشبورد سفارشی خالی است."
+
+msgid "For default home: {\"kpis\": [\"<component key>\", ...], \"cards\": [...]}. For dashboard: {\"kpi\": [id, ...], \"components\": [id, ...]}."
+msgstr "برای خانه‌ی پیش‌فرض: {\"kpis\": [\"<component key>\", ...], \"cards\": [...]}. برای داشبورد: {\"kpi\": [id, ...], \"components\": [id, ...]}."
+
+msgid "Default Home Scope Preference"
+msgstr "تنظیم محدوده خانه پیش‌فرض"
+
+msgid "Default Home Scope Preferences"
+msgstr "تنظیمات محدوده خانه پیش‌فرض"
+
+msgid "All records across the company"
+msgstr "همه رکوردهای شرکت"
+
+#, python-format
+msgid "You and the %(count)d people who report to you"
+msgstr "شما و %(count)d نفری که به شما گزارش می‌دهند"
+
+msgid "Only the records you own"
+msgstr "فقط رکوردهایی که مالکشان هستید"
+
+msgid "Admin Dashboard"
+msgstr "داشبورد مدیر سیستم"
+
+msgid "Manager Dashboard"
+msgstr "داشبورد مدیر تیم"
+
+msgid "My Dashboard"
+msgstr "داشبورد من"
+
+msgid "Progress to target"
+msgstr "پیشرفت تا هدف"
+
+msgid "Target vs value"
+msgstr "هدف در مقابل مقدار"
+
+msgid "Achieved"
+msgstr "به‌دست‌آمده"
+
+msgid "Cumulative vs target"
+msgstr "تجمعی در مقابل هدف"
+
+msgid "Target (pro-rated)"
+msgstr "هدف (به نسبت زمان)"
+
+#, python-format
+msgid "%(done)s of %(target)s target · %(left)s to go"
+msgstr "%(done)s از هدف %(target)s · %(left)s مانده"
+
+#, python-format
+msgid "%(done)s of %(target)s target · target reached"
+msgstr "%(done)s از هدف %(target)s · هدف محقق شد"
+
+msgid "Nothing to show yet"
+msgstr "هنوز چیزی برای نمایش نیست"
+
+msgid "Records you are allowed to see will appear here as soon as there are some."
+msgstr "رکوردهایی که اجازه دیدنشان را دارید، به محض ثبت اینجا نمایش داده می‌شوند."
+
+msgid "No target set for this period"
+msgstr "برای این دوره هدفی تعیین نشده است"
+
+msgid "Ask your manager to set a revenue target to track your progress."
+msgstr "از مدیرتان بخواهید هدف درآمد تعیین کند تا پیشرفتتان را دنبال کنید."
+
+msgid "Set a revenue target for this period in Forecast to track progress."
+msgstr "برای دنبال کردن پیشرفت، در «پیش‌بینی» هدف درآمد این دوره را تعیین کنید."
+
+msgid "The setup steps are company wise, progress is tracked separately for each company."
+msgstr "مرحله‌های راه‌اندازی برای هر شرکت جداست و پیشرفت هر شرکت جداگانه ثبت می‌شود."
+
+msgid "Switch between your dashboards here: the company or your team, and your own."
+msgstr "اینجا بین داشبوردهایتان جابه‌جا شوید: داشبورد شرکت یا تیم، و داشبورد خودتان."
+
+msgid "Current User"
+msgstr "کاربر فعلی"
+
+msgid "Could not reset the dashboard layout."
+msgstr "بازنشانی چیدمان داشبورد انجام نشد."
+
+msgid "This dashboard no longer exists."
+msgstr "این داشبورد دیگر وجود ندارد."
+
+#, python-format
+msgid "%(name)s set as default."
+msgstr "%(name)s به‌عنوان پیش‌فرض تنظیم شد."
+
+#, python-format
+msgid "%(name)s removed from default."
+msgstr "%(name)s از حالت پیش‌فرض خارج شد."
+
+msgid "You don't have access to that dashboard."
+msgstr "شما به آن داشبورد دسترسی ندارید."
+
+msgid "The layout is missing in the request"
+msgstr "چیدمان در درخواست وجود ندارد"
+
+msgid "The layout is invalid."
+msgstr "چیدمان نامعتبر است."
+
+msgid "Invalid layout: the components must match the ones on the dashboard."
+msgstr "چیدمان نامعتبر است: مؤلفه‌ها باید با مؤلفه‌های داشبورد یکی باشند."

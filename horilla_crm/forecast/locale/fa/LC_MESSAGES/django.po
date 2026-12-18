@@ -788,3 +788,93 @@ msgstr "بازنشانی تقسیم"
 #, python-format
 msgid "Target amount is required for row %(row)s."
 msgstr "مبلغ هدف برای ردیف %(row)s الزامی است."
+
+msgid "Expected revenue"
+msgstr "درآمد مورد انتظار"
+
+msgid "Deals"
+msgstr "معامله‌ها"
+
+msgid "Commit Deals"
+msgstr "معامله‌های تعهد"
+
+msgid "Best Case Deals"
+msgstr "معامله‌های بهترین حالت"
+
+#, python-format
+msgid "Top %(shown)d of %(total)d"
+msgstr "%(shown)d مورد برتر از %(total)d"
+
+msgid "Target vs Achieved"
+msgstr "هدف در مقابل به‌دست‌آمده"
+
+msgid "Cumulative Achievement vs Target"
+msgstr "دستاورد تجمعی در مقابل هدف"
+
+#, python-format
+msgid "Covers %(percent)d%% of target"
+msgstr "%(percent)d%% از هدف را پوشش می‌دهد"
+
+msgid "Forecast Coverage"
+msgstr "پوشش پیش‌بینی"
+
+msgid "Target Progress"
+msgstr "پیشرفت هدف"
+
+#, python-format
+msgid "%(measure)s won vs target · %(period)s · "
+msgstr "%(measure)s برنده‌شده در مقابل هدف · %(period)s · "
+
+#, python-format
+msgid "%(days)d day left"
+msgid_plural "%(days)d days left"
+msgstr[0] "%(days)d روز مانده"
+msgstr[1] "%(days)d روز مانده"
+
+#, python-format
+msgid "%(won)s of %(target)s target · %(left)s to go"
+msgstr "%(won)s از هدف %(target)s · %(left)s مانده"
+
+#, python-format
+msgid "%(won)s of %(target)s target · target reached"
+msgstr "%(won)s از هدف %(target)s · هدف محقق شد"
+
+msgid "Closed vs target"
+msgstr "بسته شده در مقابل هدف"
+
+msgid "How far closed revenue is toward the target"
+msgstr "درآمد بسته‌شده چقدر به هدف نزدیک شده است"
+
+msgid "The target next to what each owner has closed"
+msgstr "هدف در کنار آنچه هر مالک بسته است"
+
+msgid "Closed value added up against the target line: ahead of it means on track"
+msgstr "جمع مقدار بسته‌شده در برابر خط هدف: بالاتر از خط یعنی از برنامه عقب نیستید"
+
+msgid "Whether the deals in hand can reach the target"
+msgstr "آیا معامله‌های در دست می‌توانند به هدف برسند"
+
+msgid "Forecast (Historical)"
+msgstr "پیش‌بینی (تاریخی)"
+
+msgid "Forecasts (Historical)"
+msgstr "پیش‌بینی‌ها (تاریخی)"
+
+msgid "Target Coverage"
+msgstr "پوشش هدف"
+
+#, python-format
+msgid "Own target: %(own)s + Team below: %(below)s"
+msgstr "هدف خود نقش: %(own)s + تیم زیرمجموعه: %(below)s"
+
+msgid "Over target"
+msgstr "بالاتر از هدف"
+
+msgid "Own target"
+msgstr "هدف خود نقش"
+
+msgid "Team below"
+msgstr "تیم زیرمجموعه"
+
+msgid "Role / User"
+msgstr "نقش / کاربر"

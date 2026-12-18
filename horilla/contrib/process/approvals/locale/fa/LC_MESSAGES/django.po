@@ -915,3 +915,9 @@ msgstr "یک تأییدکننده بیش از یک بار اضافه شده اس
 
 msgid "Add at least one approver in 'Who should approve'."
 msgstr "دست‌کم یک تأییدکننده در «چه کسی باید تأیید کند» اضافه کنید."
+
+msgid "Pending Approvals"
+msgstr "تأییدهای در انتظار"
+
+msgid "Waiting for your decision"
+msgstr "در انتظار تصمیم شما"

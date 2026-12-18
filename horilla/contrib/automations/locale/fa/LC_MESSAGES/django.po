@@ -419,3 +419,6 @@ msgstr "وقتی کانال تحویل «%(channel)s» است، قالب اعل�
 
 msgid "Select an Option"
 msgstr "یک گزینه انتخاب کنید"
+
+msgid "List Fields"
+msgstr "فیلدهای فهرست"

@@ -374,6 +374,12 @@ class ShiftHourForm(HorillaModelForm):
         elif initial.get("company"):
             co = initial.get("company")
             company_id = getattr(co, "id", None) or co
+            try:
+                company_id = int(company_id)
+            except (TypeError, ValueError):
+                # Invalid value (e.g. "abc"): skip narrowing; the company field's
+                # own validation will report it as an invalid choice.
+                company_id = None
         if company_id and "assigned_users" in self.fields:
             self.fields["assigned_users"].queryset = User.objects.filter(
                 company_id=company_id, is_active=True
@@ -442,6 +448,11 @@ class ShiftHourForm(HorillaModelForm):
 
     def clean(self):
         cleaned = super().clean()
+
+        # Company is hidden on this form, so a field-level error would never be
+        # shown; report an invalid company as a form-level error instead.
+        if "company" in self.errors:
+            self.add_error(None, _("Invalid company. Please reload and try again."))
 
         for fname in ("week_days", "break1_week_days", "break2_week_days"):
             _normalize_multiselect(cleaned, fname, self)

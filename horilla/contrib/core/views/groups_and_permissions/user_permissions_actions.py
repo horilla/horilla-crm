@@ -5,6 +5,7 @@ Views for managing user permissions in the permissions module.
 # Third-party imports (Django)
 from django.contrib import messages
 from django.contrib.auth.models import Permission
+from django.db import DataError
 
 from horilla.apps import apps
 
@@ -55,7 +56,14 @@ class UpdateUserPermissionsView(LoginRequiredMixin, View):
 
         try:
             permission = Permission.objects.get(id=perm_id)
-        except Permission.DoesNotExist:
+        except (
+            Permission.DoesNotExist,
+            ValueError,
+            TypeError,
+            OverflowError,
+            DataError,
+        ):
+            # Missing, non-numeric (e.g. "abc") or too-large permission id.
             return JsonResponse({"success": False, "message": "Permission not found"})
 
         if checked:

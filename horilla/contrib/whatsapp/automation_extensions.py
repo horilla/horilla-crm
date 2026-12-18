@@ -231,7 +231,7 @@ class AutomationWhatsAppFieldsExtension(ViewExtension):
             content_type = HorillaContentType.objects.filter(pk=model_id).first()
         automation_id = request.GET.get("automation_id")
         automation = None
-        if automation_id:
+        if automation_id and str(automation_id).isdigit():
             automation = HorillaAutomation.objects.filter(pk=automation_id).first()
             if automation:
                 content_type = content_type or automation.model

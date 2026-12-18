@@ -128,3 +128,15 @@
 {% if mail_to_choices %}
     {% include "partials/mail_to_select_response.html" with user_fields=mail_to_choices selected_values=mail_to_selected oob=True include_select2_script=False %}
 {% endif %}
+{% if automation_error %}
+    {# Shown under the delivery channel field, the field that fired this request #}
+    <div class="automation-id-error" hx-swap-oob="beforeend:#delivery_channel_container">
+        {% error_box automation_error %}
+        <script>
+            (function () {
+                var errors = document.querySelectorAll('.automation-id-error');
+                for (var i = 0; i < errors.length - 1; i++) { errors[i].remove(); }
+            })();
+        </script>
+    </div>
+{% endif %}

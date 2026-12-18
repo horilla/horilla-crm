@@ -86,8 +86,11 @@ class LeadsDetailViewTabView(LoginRequiredMixin, HorillaDetailTabView):
     def _prepare_detail_tabs(self):
         self.object_id = self.request.GET.get("object_id")
         self.model = Lead
-        if self.object_id:
-            obj = Lead.objects.get(pk=self.object_id)
+        obj = Lead.objects.filter(pk=self.object_id).first() if self.object_id else None
+        if obj is None:
+            # Unknown lead id: build no tabs instead of raising DoesNotExist.
+            self.object_id = None
+        else:
             if obj.is_convert:
                 self.tab_class = "h-[calc(_100vh_-_370px_)] overflow-hidden"
             # Converted leads keep the Related Lists tab, read-only (see

@@ -77,6 +77,14 @@
     }
   }
 
+  // Called from inline onclick handlers in home/home.html. Exported before the first chart
+  // render so a chart that throws cannot leave the Reorder button dead.
+  window.initializeDefaultChart = initializeDefaultChart;
+  window.initializeCharts = initializeCharts;
+  window.toggleDefaultHomeEditMode = toggleDefaultHomeEditMode;
+  window.saveDefaultHomeOrder = saveDefaultHomeOrder;
+  window.resetDefaultHomeToDefault = resetDefaultHomeToDefault;
+
   initializeCharts();
 
   var groupSortables = [], defaultHomeEditMode = false;
@@ -207,11 +215,4 @@
       },
     });
   }
-
-  // Called from inline onclick handlers in home/home.html
-  window.initializeDefaultChart = initializeDefaultChart;
-  window.initializeCharts = initializeCharts;
-  window.toggleDefaultHomeEditMode = toggleDefaultHomeEditMode;
-  window.saveDefaultHomeOrder = saveDefaultHomeOrder;
-  window.resetDefaultHomeToDefault = resetDefaultHomeToDefault;
 })();

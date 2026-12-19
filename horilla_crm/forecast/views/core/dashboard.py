@@ -5,6 +5,7 @@ Features: Period-based forecasts, trend analysis, user/aggregated views, optimiz
 """
 
 # Third-party imports (Django)
+from django.contrib import messages
 from django.core.cache import cache
 
 # First party imports (Horilla)
@@ -14,13 +15,16 @@ from horilla.contrib.core.models import FiscalYearInstance, Period
 from horilla.contrib.core.services.fiscal_year_service import FiscalYearService
 from horilla.contrib.generics.views import HorillaTabView
 from horilla.contrib.utils.middlewares import get_active_company
+from horilla.shortcuts import redirect
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import (
     htmx_required,
     method_decorator,
     permission_required_or_denied,
 )
+from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import TemplateView
+from horilla.web import ScriptResponse
 
 # Local imports
 from horilla_crm.forecast.models import ForecastType
@@ -31,6 +35,23 @@ class ForecastView(LoginRequiredMixin, TemplateView):
     """Main forecast dashboard view with fiscal year and user filtering capabilities."""
 
     template_name = "forecast_view.html"
+
+    def get(self, request, *args, **kwargs):
+        """Drop an invalid fiscal year from the URL and tell the user why."""
+        fiscal_year_id = request.GET.get("fiscal_year_id")
+        if fiscal_year_id and not str(fiscal_year_id).isdigit():
+            messages.error(
+                request,
+                _('The selected fiscal year "%(year)s" is invalid.')
+                % {"year": str(fiscal_year_id)[:50]},
+            )
+            query_params = request.GET.copy()
+            query_params.pop("fiscal_year_id", None)
+            url = reverse_lazy("forecast:forecast_view")
+            if query_params:
+                url = f"{url}?{query_params.urlencode()}"
+            return redirect(url)
+        return super().get(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         """Prepare forecast dashboard context with fiscal-year navigation metadata."""
@@ -105,6 +126,25 @@ class ForecastNavbarView(LoginRequiredMixin, TemplateView):
     """Dynamically load forecast navbar/filters."""
 
     template_name = "forecast_navbar.html"
+
+    def get(self, request, *args, **kwargs):
+        """Render the navbar; for an invalid fiscal year, drop it and show an error toast."""
+        fiscal_year_id = request.GET.get("fiscal_year_id")
+        invalid = bool(fiscal_year_id) and not str(fiscal_year_id).isdigit()
+        if invalid:
+            messages.error(
+                request,
+                _('The selected fiscal year "%(year)s" is invalid.')
+                % {"year": str(fiscal_year_id)[:50]},
+            )
+            query_params = request.GET.copy()
+            query_params.pop("fiscal_year_id", None)
+            request.GET = query_params
+        response = super().get(request, *args, **kwargs)
+        if invalid:
+            response.render()
+            response.content += ScriptResponse(msgs=True).content
+        return response
 
     def get_context_data(self, **kwargs):
         """Build navbar/filter context including permissions and period range defaults."""

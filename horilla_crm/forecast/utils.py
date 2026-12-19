@@ -747,6 +747,8 @@ def resolve_forecast_scope(user, user_id=None):
     """
     scope = get_forecast_owner_scope(user)
     if scope is None:
+        if user_id and not str(user_id).isdigit():
+            return None, None, False
         return None, (str(user_id) if user_id else None), True
     if not scope:
         return scope, None, False

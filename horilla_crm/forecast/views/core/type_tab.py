@@ -16,6 +16,7 @@ from horilla.utils.decorators import (
     method_decorator,
     permission_required_or_denied,
 )
+from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import TemplateView
 from horilla.web import ScriptResponse
 
@@ -49,6 +50,18 @@ class ForecastTypeTabView(
 
     def get(self, request, *args, **kwargs):
         """Enforce ownership permissions and render forecast type tab content."""
+        for param, label in (
+            ("fiscal_year_id", _("fiscal year")),
+            ("user_id", _("user")),
+        ):
+            value = request.GET.get(param)
+            if value and not str(value).isdigit():
+                messages.error(
+                    request,
+                    _('The selected %(label)s "%(value)s" is invalid.')
+                    % {"label": label, "value": str(value)[:50]},
+                )
+                return ScriptResponse(reload=True, msgs=True)
         owner_ids, user_id, allowed = resolve_forecast_scope(
             request.user, request.GET.get("user_id")
         )

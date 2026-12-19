@@ -425,6 +425,25 @@ class ForecastTargetFiltersView(LoginRequiredMixin, TemplateView):
     main_url = reverse_lazy("forecast:forecast_target_view")
     list_url = reverse_lazy("forecast:forecast_target_list_view")
 
+    def get(self, request, *args, **kwargs):
+        """Reject non-numeric filter values with an error toast and a page reload."""
+        invalid_params = [
+            label
+            for param, label in (
+                ("forecast_type", _("Forecast Type")),
+                ("period", _("Period")),
+            )
+            if request.GET.get(param) and not request.GET[param].isdigit()
+        ]
+        if invalid_params:
+            messages.error(
+                request,
+                _("Invalid value for: %(params)s.")
+                % {"params": ", ".join(str(p) for p in invalid_params)},
+            )
+            return ScriptResponse(reload=True, msgs=True)
+        return super().get(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         """Populate forecast-target filter dropdown context and defaults."""
 

@@ -462,6 +462,15 @@ class AddStageView(LoginRequiredMixin, View):
             raise HttpNotFound(e) from e
 
         stage_orders = request.GET.getlist("stage_order_custom[]", [])
+        if any(order and not order.lstrip("-").isdigit() for order in stage_orders):
+            # Show the error in the form and add no stage row
+            response = render(
+                request,
+                "partials/custom_stages_error.html",
+                {"error_message": "Stage order must be a whole number."},
+            )
+            response["HX-Reswap"] = "none"
+            return response
         max_order = (
             max([int(order) for order in stage_orders if order], default=0)
             if stage_orders
@@ -533,16 +542,33 @@ class RemoveStageView(LoginRequiredMixin, View):
             return response
 
         stages = []
-        for i, name in enumerate(stage_names):
-            if i != remove_index:
-                stages.append(
-                    {
-                        "name": name.strip(),
-                        "order": int(stage_orders[i]),
-                        "probability": float(stage_probabilities[i]),
-                        "is_final": str(i) in stage_is_finals,
-                    }
-                )
+        try:
+            if len(stage_orders) != len(stage_names) or len(stage_probabilities) != len(
+                stage_names
+            ):
+                raise ValueError
+            for i, name in enumerate(stage_names):
+                if i != remove_index:
+                    stages.append(
+                        {
+                            "name": name.strip(),
+                            "order": int(stage_orders[i]),
+                            "probability": float(stage_probabilities[i]),
+                            "is_final": str(i) in stage_is_finals,
+                        }
+                    )
+        except ValueError:
+            # Show the error in the form and keep the stages as they are
+            response = render(
+                request,
+                "partials/custom_stages_error.html",
+                {
+                    "error_message": "Invalid form data: each stage needs a "
+                    "name, a whole number order and a numeric probability."
+                },
+            )
+            response["HX-Reswap"] = "none"
+            return response
         return render(
             request,
             "lead_status/custom_stages_form.html",

@@ -2,9 +2,11 @@
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.template.loader import render_to_string
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
+from horilla.contrib.generics.templatetags.horilla_tags.components import error_box
 from horilla.shortcuts import get_object_or_404, render
 from horilla.utils.decorators import (
     htmx_required,
@@ -13,7 +15,7 @@ from horilla.utils.decorators import (
 )
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
-from horilla.web import ScriptResponse
+from horilla.web import HttpResponse, ScriptResponse
 
 # Local imports
 from horilla_crm.leads.models import Lead, LeadStatus, LostReason
@@ -75,9 +77,24 @@ class LeadCloseStageView(LoginRequiredMixin, View):
             messages.error(request, _("Please select Converted or Lost."))
             return ScriptResponse(msgs=True, reload=False, status=400)
 
-        reason = (
-            self._reasons(lead).filter(pk=request.POST.get("lost_reason") or 0).first()
-        )
+        reason_id = request.POST.get("lost_reason") or ""
+        if reason_id and not reason_id.isdigit():
+            # Swap the error into the form (a 4xx response would not be swapped)
+            response = HttpResponse(
+                render_to_string(
+                    "components/_error_box.html",
+                    error_box(
+                        _('The selected lost reason "%(reason)s" is invalid.')
+                        % {"reason": reason_id[:50]},
+                        extra_attr="id",
+                        attr_value="reason-error",
+                    ),
+                )
+            )
+            response["HX-Retarget"] = "#reason-error"
+            response["HX-Reswap"] = "outerHTML"
+            return response
+        reason = self._reasons(lead).filter(pk=reason_id or 0).first()
         if reason is None:
             messages.error(request, _("Please select a lost reason."))
             return ScriptResponse(msgs=True, reload=False, status=400)

@@ -29,6 +29,7 @@
                 {% endif %}
             </div>
 
+            {% if bot_rules|length > 1 %}
             <div class="mb-2 p-2">
                 <label class="flex items-center text-sm font-semibold text-primary-600">
                     <input
@@ -40,6 +41,7 @@
                     {% trans "Select All" %}
                 </label>
             </div>
+            {% endif %}
 
             <div class="max-h-[300px] overflow-y-auto custom-scroll">
                 <div class="grid grid-cols-1 gap-2">

@@ -17,6 +17,7 @@ from django.views import View
 
 # First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
+from horilla.contrib.generics.templatetags.horilla_tags.components import error_box
 from horilla.contrib.generics.views import (
     HorillaListView,
     HorillaNavView,
@@ -189,9 +190,11 @@ class WhatsAppBotRuleListView(LoginRequiredMixin, HorillaListView):
         attrs = {}
         if self.request.user.has_perm("whatsapp.view_whatsappbotrule"):
             attrs = {
-                "onclick": "window.location.href='{get_builder_url}'",
-                "style": "cursor:pointer",
-                "class": "hover:text-primary-600",
+                "hx-get": "{get_builder_url}",
+                "hx-target": "#mainContent",
+                "hx-swap": "outerHTML",
+                "hx-push-url": "true",
+                "hx-select": "#mainContent",
             }
         return [{"name": attrs}]
 
@@ -684,6 +687,8 @@ class WhatsAppFieldMappingOptionsView(LoginRequiredMixin, View):
 
         from horilla.contrib.core.models import HorillaContentType
 
+        if not str(content_type_id or "").isdigit():
+            return None
         content_type = HorillaContentType.objects.filter(pk=content_type_id).first()
         if not content_type:
             return None
@@ -696,6 +701,15 @@ class WhatsAppFieldMappingOptionsView(LoginRequiredMixin, View):
             except LookupError:
                 return None
         return model_cls
+
+    @staticmethod
+    def _invalid_module_message(content_type_id, model_cls):
+        """Return an error when a module id was given but is not a known model."""
+        if content_type_id and not model_cls:
+            return _('The selected module "%(module)s" is invalid.') % {
+                "module": str(content_type_id)[:50]
+            }
+        return ""
 
     def _field_choices(self, model_cls):
         """Return [{name, label}] for the model's field-name dropdown."""
@@ -733,7 +747,11 @@ class WhatsAppFieldMappingOptionsView(LoginRequiredMixin, View):
 
         model_cls = self._resolve_model(content_type_id)
         if not model_cls:
-            return JsonResponse({"kind": "text", "fields": []})
+            response = {"kind": "text", "fields": []}
+            error = self._invalid_module_message(content_type_id, model_cls)
+            if error:
+                response["error"] = str(error)
+            return JsonResponse(response)
 
         if not field_name:
             return JsonResponse({"fields": self._field_choices(model_cls)})
@@ -819,6 +837,9 @@ class WhatsAppFieldMappingOptionsView(LoginRequiredMixin, View):
         html = self._render_value_widget(
             model_cls, field_name, builder, row_id, existing_value
         )
+        error = self._invalid_module_message(content_type_id, model_cls)
+        if error:
+            html += render_to_string("components/_error_box.html", error_box(error))
         return HttpResponse(html)
 
     def _value_widget_name_id(self, builder, row_id):
@@ -965,6 +986,7 @@ class WhatsAppKeyValueAddRowView(LoginRequiredMixin, View):
             options_view._resolve_model(content_type_id) if content_type_id else None
         )
         field_choices = options_view._field_choices(model_cls) if model_cls else []
+        error = options_view._invalid_module_message(content_type_id, model_cls)
         html = render_to_string(
             "whatsapp_bot_rule/partials/kv_row.html",
             {
@@ -973,6 +995,7 @@ class WhatsAppKeyValueAddRowView(LoginRequiredMixin, View):
                 "field_name": "",
                 "value": "",
                 "field_choices": field_choices,
+                "error": error,
             },
             request=request,
         )
@@ -1099,6 +1122,16 @@ class WhatsAppRuleAddRowView(LoginRequiredMixin, View):
         from ..forms import RULE_TYPES
 
         branch_id = request.GET.get("branch_id", "0")
+        if not branch_id.isdigit():
+            return HttpResponse(
+                render_to_string(
+                    "components/_error_box.html",
+                    error_box(
+                        _('The selected branch "%(branch)s" is invalid.')
+                        % {"branch": branch_id[:50] or "-"}
+                    ),
+                )
+            )
         prefix = f"branches_rule_type_{branch_id}_"
         max_id = -1
         for key in request.GET:

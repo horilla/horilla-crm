@@ -191,6 +191,7 @@
             var TOKEN_CLOSE = "}" + "}";
             var FIELD_OPTIONS_URL = "{% url 'whatsapp:whatsapp_field_mapping_options_view' %}";
             var fieldListCache = {};
+            var fieldListError = "";
 
             function contentTypeSelect() {
                 return document.getElementById("id_content_type");
@@ -214,6 +215,10 @@
                     return Promise.resolve(fieldListCache[contentTypeId]);
                 }
                 return fetchJson(FIELD_OPTIONS_URL, { content_type_id: contentTypeId }).then(function (data) {
+                    fieldListError = data.error || "";
+                    if (fieldListError) {
+                        return data.fields || [];
+                    }
                     fieldListCache[contentTypeId] = data.fields || [];
                     return fieldListCache[contentTypeId];
                 });
@@ -260,6 +265,7 @@
                         });
                     }
                 });
+                fieldListError = "";
                 var fieldsPromise = contentTypeId ? getFieldList(contentTypeId) : Promise.resolve([]);
                 return fieldsPromise.then(function (fields) {
                     fields.forEach(function (field) {
@@ -377,6 +383,12 @@
                             return; // closed/superseded while loading
                         }
                         panel.innerHTML = "";
+                        if (fieldListError) {
+                            var errorBox = document.createElement("div");
+                            errorBox.className = "bg-red-100 text-red-500 rounded px-3 py-2 m-2 text-xs";
+                            errorBox.textContent = fieldListError;
+                            panel.appendChild(errorBox);
+                        }
                         tokens.forEach(function (token) {
                             var item = document.createElement("button");
                             item.type = "button";

@@ -270,6 +270,8 @@ Backend resolves selected content type and returns allowed field options.
 - Many model-resolution paths iterate installed apps to locate model by name; this favors flexibility but requires unique model naming expectations.
 - OOB operator replacement is intentionally limited to condition-model flows so generic filter behavior remains predictable.
 
+- `GetModelFieldChoicesView` also catches `ValueError` and `TypeError` when looking up the module and passes the message `The selected module "<value>" is invalid.` to `partials/field_select_empty.html`, which shows it in the shared `error_box` below the empty select (nothing is shown when no error is given).
+
 ---
 
 ## Summary

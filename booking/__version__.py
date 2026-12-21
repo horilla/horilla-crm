@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.16"
+__version__ = "1.11.17"
 __module_name__ = _("Booking")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,13 @@ __description__ = _(
     "confirmation, reminder, reschedule, and cancellation emails."
 )
 __icon__ = "/assets/icons/calendar.svg"
+
+__1_11_17__ = _(
+    "My Bookings needs no booking permission, and a booking can be "
+    "changed by a user with the change booking permission or by the "
+    "person it is assigned to. The booking list follows the parent "
+    "record rules and the shared status and provider choices."
+)
 
 __1_11_16__ = _(
     "A booking page can be Group or One-to-One. One-to-One gives each "

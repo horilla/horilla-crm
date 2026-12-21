@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.16"
+__version__ = "1.11.17"
 __module_name__ = _("Meeting Integration")
 __release_date__ = ""
 __description__ = _(
@@ -10,6 +10,12 @@ __description__ = _(
     "OAuth connections, personal meeting URLs, and activity meeting links."
 )
 __icon__ = "meeting/assets/icons/meetings.svg"
+
+__1_11_17__ = _(
+    "The meeting provider and access type choices come from the shared "
+    "choices file. The user meeting settings and the Zoom and Teams "
+    "connections are hidden from Roles and Permissions."
+)
 
 __1_11_16__ = _("The meeting status pills use the shared status badge.")
 

@@ -3,13 +3,25 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.20"
+__version__ = "1.11.21"
 __module_name__ = "Reports"
 __release_date__ = ""
 __description__ = _(
     "Module for creating and customizing reports across all system modules."
 )
 __icon__ = "reports/assets/icons/icon5.svg"
+
+__1_11_21__ = _(
+    "Report folders follow the Report permissions, and moving a report "
+    "to a folder needs the change report permission, or the change own "
+    "permission on a folder the user owns. An invalid module shows an "
+    "error on the create report form and in the report columns field "
+    "instead of a server error, and a report whose model no longer "
+    "exists no longer crashes the report page. The field labels of the "
+    "history reports and the pivot headings are translated, historical "
+    "report labels use the user's calendar, and the report and folder "
+    "list pages and row actions share one template each."
+)
 
 __1_11_20__ = _(
     "Funnel charts follow the registered stage field. A report can chart a "

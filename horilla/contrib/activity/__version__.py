@@ -2,13 +2,21 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.24"
+__version__ = "1.11.25"
 __module_name__ = "Activity"
 __release_date__ = ""
 __description__ = _(
     "Module for tracking and managing activities such as tasks,calls, events, and emails."
 )
 __icon__ = "activity/assets/icons/activity-red.svg"
+
+__1_11_25__ = _(
+    "A non-numeric content type no longer causes a server error on the "
+    "activity create form. The Email tab on a record is open to anyone "
+    "who can access the record and lists every mail on it. Status, "
+    "priority and meeting provider choices come from the shared choices "
+    "file."
+)
 
 __1_11_24__ = _(
     "The Activities page has a Chart layout with a tab for Tasks, Meetings,"

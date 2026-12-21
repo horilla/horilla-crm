@@ -2,13 +2,43 @@
 
 from django.utils.translation import gettext_lazy as _
 
-__version__ = "1.20.0"
+__version__ = "1.21.0"
 __module_name__ = _("Core System")
 __release_date__ = ""
 __description__ = _(
     "Core system providing authentication, configuration, utilities, and platform-level services."
 )
 __icon__ = "assets/icons/logo.png"
+
+__1_21_0__ = _(
+    "Reviews: Review Jobs opens a full page with Details and Decision "
+    "Timeline tabs, a Review History tab, and resubmission of rejected "
+    "fields, and every review decision is now kept in one ledger that "
+    "two approvers can write at once. A record owner with the view own "
+    "permission sees the reviews of their records, and resubmitting a "
+    "rejected field needs change own. Permissions: record screens "
+    "follow the parent record's permission, shift hours have their own "
+    "permissions, supporting models (history, logs, preferences, join "
+    "and child models) are hidden from Roles and Permissions, and "
+    "unused permissions are no longer created and the ones left behind "
+    "are removed. Dates: dashboard charts, reports, exports and the "
+    "forecast show dates, and group periods, by the user's calendar "
+    "(Shamsi quarters and years included). WhatsApp: the tab shows on "
+    "every record and an opportunity chats on its primary contact's "
+    "number. Security: bulk delete checks the delete permission and no "
+    "longer shows database or Python error text, and the Twilio TwiML "
+    "endpoint requires the provider signature, and the dynamic create "
+    "view takes the add permission from the target model only and "
+    "refuses privileged user fields. Malformed ids no longer "
+    "cause server errors in many more views (CRM, forecast, kanban, "
+    "mail, reports, cadences, calls, automations, WhatsApp, approvals, "
+    "fiscal year and the multi-step form), and the French, German and "
+    "Arabic translations are refreshed. Upgrade: roles whose users "
+    "resubmit rejected review fields only as record owners need the "
+    "change own Review Job permission, and back up the database before "
+    "migrating, because reviews migration 0007 and the permission "
+    "clean-up cannot be reversed."
+)
 
 __1_20_0__ = _(
     "Home: the default home page is split into Admin, Manager and My "

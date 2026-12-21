@@ -3,13 +3,20 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.17"
+__version__ = "1.11.18"
 __module_name__ = "Duplicate Control"
 __release_date__ = ""
 __description__ = _(
     "Module for detecting potential duplicate records and supporting merge workflows."
 )
 __icon__ = "duplicates/assets/icons/clone.svg"
+
+__1_11_18__ = _(
+    "An invalid module shows an error in the condition field pickers, "
+    "and a non-numeric step falls back to step 1 in the multi-step "
+    "form, instead of a server error. Matching rule criteria and "
+    "duplicate rule conditions are hidden from Roles and Permissions."
+)
 
 __1_11_17__ = _(
     "Malformed ids and unknown records no longer cause a server error in "

@@ -15,7 +15,7 @@ This module provides:
 
 ## `HorillaDetailView`
 
-Django **`DetailView`** subclass. Template: **`detail_view.html`** (or **`detail_view_split_fragment.html`** when `layout=split`).
+Subclass of `DetailView` (imported from `horilla.views.generic`, like the other generic views). Template: **`detail_view.html`** (or **`detail_view_split_fragment.html`** when `layout=split`).
 
 ### Edit Details (bulk field edit)
 
@@ -100,6 +100,10 @@ Subclasses that set **`model`** are stored in **`HorillaDetailView._view_registr
 
 - Unauthenticated → `login_redirect(request)` (see above).
 - **`get_template_names()`**: if **`layout=split`** (GET) → **`["detail_view_split_fragment.html"]`**.
+
+### `detail_before_tabs` block
+
+`detail_view.html` has an empty `{% block detail_before_tabs %}` just before the tab section. A template that extends it can add content between the header and the tabs without copying the whole template (the review job page uses it).
 
 ### Field lists
 

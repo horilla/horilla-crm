@@ -95,6 +95,8 @@ Changing the access settings needs `opportunities.change_opportunitysettings` (`
 
 ### Ownership and permissions (Team Selling)
 
+`OpportunityTeam`, `OpportunityTeamMember` and `OpportunitySplit` are `@permission_exempt_model`: they get no permissions of their own and are not listed in Roles and Permissions. Adding, editing and removing opportunity team members, adding a default team and managing splits (`opportunity_split/manage.py`) need change access on the opportunity (or superuser); `add_opportunitysplit` no longer grants it. The team member row actions in `detail_sections.py` use the opportunity's change permission and team access. Opportunity Split Settings follows `view_opportunitysettings` and `change_opportunitysettings`. Opportunity contact roles and team members decide edit and delete rights from the records they join (`is_change_granted`, `is_delete_granted`), since they have no owner field; the Edit and Delete actions on related rows of the account, contact and opportunity detail pages use the parent record's change permission.
+
 Team-selling views do **not** require blanket `add_opportunityteammember` /
 `change_opportunityteammember` (etc.) admin grants for day-to-day use:
 

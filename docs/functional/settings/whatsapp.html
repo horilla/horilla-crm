@@ -170,6 +170,14 @@
                     <h2>Chats</h2>
                     <ul>
                         <li>
+                            <strong>WhatsApp tab.</strong> A record of a model that supports WhatsApp (leads,
+                            contacts, opportunities and so on) always shows the WhatsApp tab in its Activity side menu.
+                            The panel tells you why chat is not available: <em>No active WhatsApp account for this
+                                company.</em> when the company has no active account, or <em>This record has no phone
+                                number, so WhatsApp is unavailable.</em> when the record has no number. An opportunity
+                            chats on the phone number of its primary contact.
+                        </li>
+                        <li>
                             <strong>Voice notes.</strong> In a conversation, click the microphone to record, then stop
                             to send, or cancel. A timer shows the length. A received audio message plays inside the
                             chat. Recordings the WhatsApp service does not accept (webm or wav) are converted to a
@@ -179,7 +187,11 @@
                             A conversation linked to a CRM record follows that record's access. Someone who cannot see
                             the record cannot open the chat.
                         </li>
-                        <li>A conversation with no live record needs the WhatsApp conversation permission.</li>
+                        <li>
+                            A conversation with no live record, and the bot's handoff to a person, follow the WhatsApp
+                            account permission. Conversations, messages and attachments have no permissions of their
+                            own.
+                        </li>
                         <li>
                             The API uses the same model permissions and stays inside the caller's company. An API client
                             cannot create a WhatsApp record in, or move one to, another company.

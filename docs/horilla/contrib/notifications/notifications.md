@@ -43,6 +43,7 @@ Models that expose merge fields for **notification templates** register under **
 Lightweight row (not `HorillaCoreModel`) for high volume:
 
 - FK **`user`**, **`read`** flag, **`created_at`**, payload/title/body fields and optional link target (see model for exact columns).
+- `Notification`, `NotificationSoundPreference` are `@permission_exempt_model`: no permissions are created for them and they are not listed in Roles and Permissions.
 - Queried by context processor: `get_user_notifications(request.user).filter(read=False).order_by("-created_at")`.
 
 ### `NotificationSoundPreference`

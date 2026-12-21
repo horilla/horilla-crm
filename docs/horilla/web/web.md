@@ -128,7 +128,7 @@ Validates redirect URLs using Django’s `url_has_allowed_host_and_scheme`. In p
 - **Same host** as the current request (via `allowed_hosts={request.get_host()}`)
 - **Safe scheme** — `require_https` follows `request.is_secure()`
 
-Invalid or empty URLs return `fallback` (default `"/"`).
+A target without a host must start with `/`; a bare word such as `abc` (which `redirect()` would try to reverse as a URL name and fail with `NoReverseMatch`) returns the fallback too. Invalid or empty URLs return `fallback` (default `"/"`).
 
 ### 🧪 Example (all parameters explicit)
 

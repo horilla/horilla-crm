@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.19"
+__version__ = "1.11.20"
 __module_name__ = _("Calls Integration")
 __release_date__ = ""
 __description__ = _(
@@ -12,6 +12,16 @@ __description__ = _(
     "mapping, and company-level access control."
 )
 __icon__ = "assets/fontawesome/svgs/solid/phone.svg"
+
+__1_11_20__ = _(
+    "The Twilio TwiML endpoint requires the provider's webhook "
+    "signature and answers an unknown provider, another provider type "
+    "or a bad signature with the same empty 403, so it no longer shows "
+    "which providers exist. An invalid or unknown id no longer causes a "
+    "server error on the provider fields view, the user settings and "
+    "the call access forms. The agent mapping API follows the main "
+    "model's permission."
+)
 
 __1_11_19__ = _(
     "A call log is authorized by its own record, so a request cannot pick "

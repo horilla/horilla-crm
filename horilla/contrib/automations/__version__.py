@@ -3,13 +3,20 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.13"
+__version__ = "1.11.14"
 __module_name__ = "Automations"
 __release_date__ = ""
 __description__ = _(
     "Module for automating mail and notifications based on model events and conditions."
 )
 __icon__ = "assets/icons/automation.svg"
+
+__1_11_14__ = _(
+    "An invalid automation id shows an error in the template fields "
+    "request, and an invalid module shows an error in the condition "
+    "field pickers, instead of a server error. The unused mail to "
+    "choices endpoint is removed."
+)
 
 __1_11_13__ = _(
     "Date and date-time conditions support Not Equals, and choice and "

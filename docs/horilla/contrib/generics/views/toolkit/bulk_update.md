@@ -295,6 +295,7 @@ Designed for HTMX/list UI workflows with checkbox selection reset.
 ### `400` errors
 
 - invalid `record_ids` JSON
+- an id list that is not a list, or holds an id that is not a number or is too large for the database: `handle_bulk_update_post` catches `ValueError`, `TypeError` and `OverflowError`, logs a warning and shows "The requested data does not exist." with a reload, and the update step rejects the same input
 - unknown field metadata
 - invalid typed value / invalid choice
 - missing required legacy params

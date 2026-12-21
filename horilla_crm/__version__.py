@@ -2,11 +2,26 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.28"
+__version__ = "1.11.29"
 __module_name__ = "CRM"
 __release_date__ = ""
 __description__ = _("CRM module for managing leads, contacts, and opportunities.")
 __icon__ = "assets/icons/icon2.svg"
+
+__1_11_29__ = _(
+    "An invalid id or value shows an error instead of a server error in "
+    "the account hierarchy, the forecast page, navbar and filters, the "
+    "lead close and stage forms, the closed stage dialog, the campaign "
+    "and contact hierarchy, the lead detail tabs, the assignment rule "
+    "navbar and the stage order updates, which answer 400 without the "
+    "exception text. Edit and delete on related rows (contact-account "
+    "links, opportunity roles and team members, opportunity split "
+    "settings and team access) follow the parent record's permission. "
+    "Forecast and chart dates, the forecast period picker and the Won "
+    "Revenue by Month labels use the user's calendar. The campaign "
+    "related list titles are translated. Access type, lead source and "
+    "industry choices come from the shared choices file."
+)
 
 __1_11_28__ = _(
     "The forecast table is laid out like a Group By view, opens on the "

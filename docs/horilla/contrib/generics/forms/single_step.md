@@ -177,6 +177,12 @@ Calls `_setup_file_and_initial()`:
   - `data_uploaded_filename`
   - `data_cleared`
 
+## 3a) Choices of a foreign key with empty choices
+
+Fetching the choices of such a field catches `ValueError`, `TypeError` and `OverflowError` and no longer logs "Error fetching choices"; the field validation reports a bad submitted id to the user.
+
+---
+
 ## 4) Dynamic condition field injection
 
 If `condition_fields` configured:

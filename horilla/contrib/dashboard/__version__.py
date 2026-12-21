@@ -8,11 +8,19 @@ application registry and UI.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.17"
+__version__ = "1.11.18"
 __module_name__ = "Dashboards"
 __release_date__ = ""
 __description__ = _("Module for building and customizing interactive dashboards.")
 __icon__ = "dashboard/assets/icons/icon6.svg"
+
+__1_11_18__ = _(
+    "Chart periods follow the user's calendar: the weeks, months, "
+    "quarters and years of a Shamsi user are Shamsi periods, and the "
+    "date labels of charts are written in the user's calendar. An "
+    "invalid dashboard id shows an error on the component form instead "
+    "of a server error."
+)
 
 __1_11_17__ = _(
     "The default home page is split into Admin, Manager and My dashboards, "

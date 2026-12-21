@@ -66,6 +66,8 @@ This pattern keeps the list view thin while allowing rich action handling inside
 
 Important: even when `record_ids` is passed, branches still re-validate IDs against current queryset before critical operations.
 
+Permission and malformed input (`5d2c02c53`): every bulk delete form and action (mode picker, hard and soft forms, dependency actions, confirm) first checks `delete_<model>` or `delete_own_<model>`; without one it shows "You do not have permission to delete this data." and reloads. A malformed id payload (wrong shape, not a number, too large, nothing selected, nothing found) shows "The requested data does not exist." and reloads instead of a 500, a 400 or an empty form. The dependency actions show their success and error text as toasts through `_render_form` and close the modals on the next tick so the form's after-request handler does not reopen them.
+
 ---
 
 ## Request branches in `handle_bulk_delete_post`
@@ -261,6 +263,7 @@ Returns: number of deleted main rows.
 - `partials/delete_mode_form.html`
 - `partials/bulk_delete_form.html`
 - `partials/soft_delete_form.html`
+- `partials/_bulk_delete_confirm.html` (shared confirm form; `bulk_delete_form.html` and `soft_delete_form.html` only include it, hard or soft, plus `messages.html` so toasts show)
 
 Template responsibilities:
 

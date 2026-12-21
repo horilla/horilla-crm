@@ -135,6 +135,8 @@ Flow:
 
 Returns 400 for invalid shape or unsupported field type, 500 for server errors.
 
+Malformed requests (v1.21.0) no longer return a 500; each shows an error message and reloads the board through a `ScriptResponse`: a non-numeric `item_id` or `new_column` in `update_kanban_item`, an `app_label` / `model_name` that is not a model, a `column_order` that is not valid JSON or not a list, and a non-numeric id inside it. A column order holding an id that is not a stage is rejected as a whole and rolled back. The empty column (`EMPTY_COLUMN_KEY`) and the link columns (keys starting with `LINK_COLUMN_PREFIX`, `"link-"`) the board sends along are skipped in that check. Unexpected errors while saving the order are logged with a traceback.
+
 ---
 
 ## Group-by field selection

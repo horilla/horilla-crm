@@ -5,13 +5,21 @@ Version information for the cadences app
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.15"
+__version__ = "1.11.16"
 __module_name__ = "Cadences"
 __release_date__ = ""
 __description__ = _(
     "Module for managing cadence workflows and runtime activity sequences."
 )
 __icon__ = "cadences/assets/icons/cadence.svg"
+
+__1_11_16__ = _(
+    "An invalid cadence id or follow-up number shows an error instead "
+    "of a server error on the cadence report and the follow-up form. "
+    "The cadence report lists no longer apply an owner filter, because "
+    "follow-ups have no permissions of their own, and the shared "
+    "activity choices are used."
+)
 
 __1_11_15__ = _(
     "The record tab list action is renamed List Fields to match the shared "

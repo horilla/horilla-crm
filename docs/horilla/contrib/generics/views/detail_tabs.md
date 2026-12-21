@@ -49,6 +49,10 @@ Only keys **present** in `urls` get a tab. Supported keys:
 | `notes_attachments` | Notes & Attachments | `tab-notes-attachments-content` | Only if the user may view the record (`check_record_access`); no attachment model permission is needed. |
 | `history` | History | `tab-history-content` | |
 
+### `object_id` validation
+
+`setup()` removes `object_id` from a copy of `request.GET` when it is not made of ASCII digits, before `_prepare_detail_tabs` runs, so every subclass behaves as if no `object_id` was given instead of failing in a lookup or in a tab URL (whose patterns only accept digits).
+
 ### Extension tabs (added by other contrib apps)
 
 `HorillaDetailTabView` itself has **no knowledge of feature-specific tabs** like Cadence or Potential Duplicates. Those contrib apps (`horilla.contrib.cadences`, `horilla.contrib.duplicates`) each wrap `_prepare_detail_tabs` from their own `inject.py` at import time, call the original implementation, then conditionally `self.tabs.append(...)` their own tab dict (same `title` / `url` / `target` / `id` shape as above). See [Cadences — runtime injection](../cadences/cadences.md#runtime-injection-injectpy) and [Duplicates — runtime injection](../duplicates/duplicates.md#runtime-injection-injectpy) for the exact pattern to follow when adding a new extension tab.

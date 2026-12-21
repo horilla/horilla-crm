@@ -54,7 +54,7 @@ When a condition can assign to several people (a role with many users, or severa
 
 `AssignmentRuleConditionForm` reads the posted `assign_to_type` first and the saved one second, so changing the type of a saved condition counts. The field matching the type is required: **Assign To Users** for the user type, **Assign To Roles** for the role type (both labels show the asterisk). The other field is hidden and stays optional.
 
-Conditions belong to the rule: whoever holds `leads.change_leadassignmentrule` can add, edit and delete its conditions (`AssignmentConditionFormView.has_permission()`, `AssignmentConditionDeleteView`) and may choose any active user of the company (`user_can_use` on the condition form). The rule's form needs no add permission just to open, and the activate switch is greyed out without the change permission.
+Conditions belong to the rule (`LeadAssignmentCondition` has no permissions of its own): whoever holds `leads.change_leadassignmentrule` can add, edit and delete its conditions (`AssignmentConditionFormView.has_permission()`, `AssignmentConditionDeleteView`) and may choose any active user of the company (`user_can_use` on the condition form). The rule's form needs no add permission just to open, and the activate switch is greyed out without the change permission.
 
 ### Mail configuration popup
 

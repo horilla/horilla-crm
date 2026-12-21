@@ -39,7 +39,7 @@ horilla/utils/
 | `functional.py` | `cached_property`, `lazy`, `Promise`, … from Django. Documented in [functional.md](./functional.md). |
 | `timezone.py` | `now`, `localtime`, `make_aware`, `UTC`, … from Django. Use `from horilla.utils import timezone`. |
 | `branding.py` | `DEFAULTS` (title, login copy, logo paths) and `load_branding()` merging overrides from `BRANDING_MODULE`. Also used as the fallback **company name** in activity meeting and booking transactional emails when no company is set. |
-| `choices.py` | Shared `(value, label)` tuples and maps (languages, date/time formats, operators, field types, `BLOCKED_EXTENSIONS`). |
+| `choices.py` | Shared `(value, label)` tuples and maps (languages, date/time formats, operators, field types, `BLOCKED_EXTENSIONS`). Also the lists shared by several models: `ACTIVITY_STATUS_CHOICES`, `TASK_PRIORITY_CHOICES`, `MEETING_PROVIDER_CHOICES`, `ACCESS_ALL` / `ACCESS_ROLES` / `ACCESS_USERS` / `ACCESS_CHOICES`, `LEAD_SOURCE_CHOICES` and `INDUSTRY_CHOICES`. Models import them from here (`Activity`, `Lead`, `Account` and `CallIntegrationSetting` keep class attributes such as `Activity.STATUS_CHOICES` pointing at them), so values and labels are defined once and need no migration. |
 | `urls.py` | `build_absolute_url(path, request=None)` prefers `settings.SITE_URL`, falls back to `request.build_absolute_uri(path)`, then the raw path (works from Celery tasks with no request). |
 | `upload.py` | Builds `app_label/model_name/[field_name/]slug-uuid.ext` paths to avoid collisions. |
 | `version.py` | Discovers `module.__version__` metadata and changelog attributes like `__1_2_0__` for about/settings UIs. Platform vs module rules: [versioning.md](../../versioning.md). |

@@ -90,6 +90,8 @@ If not authenticated → `login_redirect(request)` (`horilla.auth.mixins`): a 30
 
 ### Errors
 
+Error text on the page goes through `delete_error_text(exc)`: permission, validation and protected record errors are shown as they are, a missing record or a malformed value gives the standard "does not exist" message, and anything else is logged and shown as a generic message, so database or Python error text never reaches the user. All error paths of the single delete view use it, a `delete_mode` other than `main_hard` or `main_soft` is rejected, a missing id gives the standard message, and error responses no longer use status 500 so htmx still runs the returned script.
+
 On unexpected exceptions → `raise HttpNotFound(e) from e` (**`horilla.web`** — Horilla custom 404 path). Chaining preserves the underlying lookup/permission error in logs while returning the standard 404 UX.
 
 ---

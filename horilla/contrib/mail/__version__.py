@@ -3,13 +3,24 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.20"
+__version__ = "1.11.21"
 __module_name__ = "Mail"
 __release_date__ = ""
 __description__ = _(
     "Module for managing incoming and outgoing emails through mail servers and Outlook."
 )
 __icon__ = "assets/icons/icon1.svg"
+
+__1_11_21__ = _(
+    "Mail used from a record (compose, send, schedule, reschedule, "
+    "preview, drafts, recipients, Insert Fields and delete) needs "
+    "change access on that record and no mail permission; mail with no "
+    "record keeps the mail and template permissions. An invalid draft "
+    "mail id shows an error in the schedule mail form instead of a "
+    "server error. The From and To dates of a scheduled export are "
+    "shown in the user's calendar. Mail attachments and deleted "
+    "incoming message ids are hidden from Roles and Permissions."
+)
 
 __1_11_20__ = _(
     "Scheduled exports move here from the core app. A schedule is sent "

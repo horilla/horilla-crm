@@ -5,13 +5,42 @@ Version information for the Process Builder
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.18"
+__version__ = "1.11.19"
 __module_name__ = "Process Builder"
 __release_date__ = ""
 __description__ = _(
     "Module for managing the process, including approval processes and review processes."
 )
 __icon__ = "assets/icons/process-management.svg"
+
+__1_11_19__ = _(
+    "Review Jobs has a Review Jobs tab and a Review History tab, and a "
+    "job opens in a full page with a Details tab and a Decision "
+    "Timeline tab, like the approval jobs. Approvers decide on a field "
+    "from the page, and the owner corrects a rejected field and "
+    "resubmits it, which sends it back to every approver with the "
+    "previous value shown. The history lists an approved review once, "
+    "and deleting a history row removes it for every approver. Review "
+    "decisions are kept in the ReviewDecision ledger: each approval, "
+    "rejection, edit and resubmission is written when it happens, the "
+    "timeline is read from it without rebuilding anything, a decision "
+    "an edit made obsolete stays in the timeline, and two approvers "
+    "saving together no longer overwrite each other. An invalid "
+    "approval process id, and a negative review process id, show an "
+    "error instead of a server error. A record owner who holds the view "
+    "own Review Job permission sees the reviews of the records they own "
+    "in Review Jobs and Review History, each review once and not when "
+    "they are one of its approvers, and a review job names the owner of "
+    "its record as its owner so the own permissions apply. Resubmitting "
+    "a rejected field needs the change own permission for an owner (an "
+    "approver or a user with the change permission still can), so view "
+    "own only lets an owner look. Review Jobs gets bulk select, and an "
+    "owner or user chip in a field value no longer shows blank lines. "
+    "Upgrade: roles whose users resubmit only because they own the "
+    "record need the change own Review Job permission, and reviews "
+    "migrations 0006 and 0007 move the decisions out of additional_info "
+    "and cannot be reversed, so back up the database first."
+)
 
 __1_11_18__ = _(
     "Pending Approvals and Pending Reviews tables appear on the home "

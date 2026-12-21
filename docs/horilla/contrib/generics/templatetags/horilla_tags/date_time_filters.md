@@ -7,12 +7,13 @@
 It ensures date/time display is consistent with user settings across templates, including history/audit values.
 ---
 ## Provided filters
-This module registers two filters:
+This module registers two saved-format filters:
 - `user_datetime_format`
 - `user_datetime_format_display`
 Both rely on shared helpers from `_shared.py`:
 - `_get_request_user_company()`
 - `format_datetime_value(...)` — delegates to composed `DateTimeFormatter` ([datetime.md](../../formatting/datetime.md), [`_inherit_formatter`](../../../../extension/formatting/inherit.md))
+The module also provides two more, short-label filters, `month_year` and `short_date` (see "`month_year` and `short_date`" below). All four filters are available in every template without a `{% load %}` tag, because the module is registered as a template builtin.
 ---
 ## `user_datetime_format`
 Usage:
@@ -46,6 +47,18 @@ Fallback string-parse path:
 5. on parse failures (`ValueError`, `TypeError`, `OverflowError`), silently keep original string.
 Best for:
 - history/change-display sections where datetime values may already be stringified.
+---
+## `month_year` and `short_date`
+Django's `date` filter only knows the Gregorian calendar, so `{{ value|date:"M Y" }}` stays Gregorian for a Jalali user. These filters send the date through `get_datetime_formatter().format_date(...)` for the request user, so the Jalali extension applies when it is active and plain `strftime` is used otherwise.
+| Filter | Pattern | Example |
+|--------|---------|---------|
+| `{{ value\|month_year }}` | `%b %Y` | `Dec 2026` |
+| `{{ value\|short_date }}` | `%d %b %Y` | `18 Dec 2026` |
+Behavior (both filters):
+- a `datetime` is reduced to its date; `short_date` first moves an aware datetime to the user's time zone (`timezone.localtime`), `month_year` takes the date as it is,
+- an empty value gives `""`,
+- a value without `strftime` is returned unchanged.
+Used by the forecast period picker (`forecast_navbar.html`, `month_year`) and the role targets section (`role_targets_section.html`, `short_date`). Unlike `user_datetime_format`, the pattern is fixed and does not follow the saved date format of the user or company. In Python use `format_date_pattern` (`horilla/contrib/utils/methods.py`) instead.
 ---
 ## Timezone and format behavior
 Because both filters call `format_datetime_value(..., convert_timezone=True)`, they inherit shared rules:

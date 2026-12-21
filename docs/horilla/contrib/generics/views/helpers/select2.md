@@ -269,7 +269,7 @@ Used by:
 - condition field forms,
 - inline edit helpers (`edit_field.py`) for FK/M2M dropdowns.
 
-Front-end initialization is in `static/assets/js/global.js`.
+Front-end initialization is in `static/assets/js/global.js`. The "Select Options..." placeholder uses `gettext`, and `jQuery.fn.select2.defaults` gets a translated `language` object (no results, searching, loading more, load error, the character count messages, item removal labels), because select2's built-in messages are English only. The strings come from the JS catalog (`djangojs.po`).
 
 ---
 

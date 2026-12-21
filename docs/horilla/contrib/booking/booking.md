@@ -185,7 +185,7 @@ are unchanged.
 | Module | Responsibility |
 |---|---|
 | `booking/views/booking_page.py` | BookingPage CRUD, availability settings, embed, toggle helpers |
-| `booking/views/booking_list.py` | Booking list, detail modal, status updates, My Bookings |
+| `booking/views/booking_list.py` | Booking list, detail modal, status updates, My Bookings. My Bookings (menu entry `perm = []`, navbar, list and detail modal) needs no booking permission and lists only bookings the user is involved in. A booking is editable by a user with `change_booking` or by the person it is assigned to (`assigned_to`); `change_own_booking` no longer applies, and `BookingPage` no longer declares `OWNER_FIELDS` |
 | `booking/views/public.py` | Public slot picker, booking form, cancel, reschedule |
 
 The `__init__.py` aggregates all view classes into a flat `__all__` list and re-exports them:

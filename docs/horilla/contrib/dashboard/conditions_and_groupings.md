@@ -84,10 +84,17 @@ All extra groupings are added by `get_extra_grouping_choices(model)` (date bucke
 
 `date_bucket_series(queryset, field_name, period, aggregate, since=None, until=None)` returns `[{"label", "value", "start", "end"}]` oldest first:
 
-- Truncates with `TruncWeek` / `TruncMonth` / `TruncQuarter` / `TruncYear`; records with no date are left out.
-- Every period between the first and last is present (0 when empty), and `since`/`until` widen the range. Returns `[]` when there is nothing and no `since`+`until` pair.
-- Labels: week `"%d %b"`, month `"%b %Y"`, quarter `"Q1 2026"`, year `"2026"`. Weeks start on Monday (`_bucket_start`).
+- The periods follow the user's calendar. `bucket_bounds(day, period)` asks `get_datetime_formatter().period_bounds` for the inclusive first and last day of the week, month, quarter or year holding `day` (falling back to the Gregorian `DateTimeFormatter` when the formatter has none); `_bucket_start` is its first element. With the Jalali calendar a month is a Shamsi month, a week runs Saturday to Friday, and quarters and years are Shamsi ones (see [datetime.md](../generics/formatting/datetime.md#override-hooks--periods)).
+- Two paths. When the user's calendar cuts the period like the Gregorian one (`_uses_calendar_buckets` is false), the database truncates with `TruncWeek` / `TruncMonth` / `TruncQuarter` / `TruncYear`, the same query and result as before. Otherwise (Jalali) `_calendar_bucket_totals` finds the first and last date with one aggregate, builds the periods with `bucket_bounds`, puts every record in its period with one `Case`/`When` annotation and takes the aggregate per period in the database (`Avg`, `Min` and `Max` cannot be put together from per-day values). Records with no date are left out on both paths.
+- Every period between the first and last is present (0 when empty), and `since`/`until` widen the range. Returns `[]` when there is nothing and no `since`+`until` pair. Each entry's `start` and `end` are the real bounds of its period.
+- Labels come from the first day of the period (`_bucket_label`) through `format_chart_date` / `format_chart_quarter`: week `"%d %b"`, month `"%b %Y"`, quarter `"Q1 2026"`, year `"%Y"`, so a Jalali user gets Shamsi month names, quarters and years. See "Date labels" below.
 - `date_bucket_chart_data` links each period to the list filtered by `field between start,end` plus the component's conditions, and labels the axis `"<Verbose Name> (<period>)"` title-cased.
+
+#### Date labels (`dashboard/utils.py`)
+
+- `format_chart_date(value, fmt)` formats a date with a caller-chosen `strftime` pattern through `format_date_pattern` (`horilla/contrib/utils/methods.py`), so the Jalali extension applies when active and the text is plain `strftime` otherwise. `format_datetime_value` is not used because it always applies the saved date format of the user or company (for example `18-12-2026`), while chart axes and descriptions need a short layout such as `Dec 2026` or `18 Dec`.
+- `format_chart_quarter(value)` gives `"Q<n> <year>"`: the month and the year are read back from the formatter (Persian digits included), so a Jalali user gets the Jalali quarter and year (`Q3 ۱۴۰۵`) and not the Gregorian year. The quarter steps of the cumulative target series use it.
+- The weekly (`%d %b`) and monthly (`%b %Y`) steps of the cumulative target series, and the Won Revenue by Month chart (`horilla_crm/opportunities/dashboard.py`), use `format_chart_date`.
 
 ### Number ranges (`number_range_chart_data`)
 

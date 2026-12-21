@@ -36,6 +36,10 @@ Before v1.20.0 both the filter and the table opened on the whole fiscal year. No
 
 `ForecastChartsModalView` does **not** pass `current_quarter_default`: without a range in the request its chart covers all periods of the fiscal year. The table's Chart Analysis button forwards `beginning_period_id` / `ending_period_id` only when they are in the page URL.
 
+### Dates in the user's calendar
+
+The month and year of the begin and end periods in `forecast_navbar.html` (the header button and both dropdowns) use the `month_year` filter instead of `|date:"M Y"`, so a Jalali user sees Shamsi months. The date a role target was set (`forecast_target/role_targets_section.html`) uses `short_date`. Both are in [date_time_filters.md](../../horilla/contrib/generics/templatetags/horilla_tags/date_time_filters.md). The dashboard charts of the forecast app (`forecast/dashboard.py`) are described in [dashboard_registration.md](../dashboard_registration.md).
+
 ### Previous period for trends
 
 `ForecastTypeTabMixin.get_previous_period(periods_qs, first_period)` returns the period right before the first period shown, **across fiscal years** (ordered by fiscal year start date, then `period_number`), or `None`. The first period shown is compared with it even when it is outside the filter, which the quarter default makes common.

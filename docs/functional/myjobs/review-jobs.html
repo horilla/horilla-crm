@@ -35,7 +35,12 @@
                         Go to <strong>My Jobs &rarr; Review Jobs</strong>. The page title is <strong>My Review
                             Jobs</strong>. It lists the pending review jobs assigned to the signed-in user. A user with
                         the view or change permission on Review Job sees every pending job of the company and can open
-                        it.
+                        it. A user with the view own permission on Review Job also sees the reviews of the
+                        records they own, each review once, unless they are one of its approvers.
+                    </p>
+                    <p>
+                        The page has two tabs: <strong>Review Jobs</strong> for the jobs still waiting, and
+                        <strong>Review History</strong> for the reviews that are finished.
                     </p>
                     <p>
                         The review jobs assigned to you also appear in a <strong>Pending Reviews</strong> table on
@@ -99,6 +104,62 @@
                     </figure>
                 </section>
 
+                <section id="review-job-page">
+                    <h2>Review Job Page</h2>
+                    <p>
+                        Click the first column of a row (the review process) to open the job in a full page. The
+                        header names the record, shows its status, the approvers, the progress and the number of
+                        fields reviewed, and, with more than one approver, a line such as <strong>1 / 2
+                            approved</strong>. The page has two tabs.
+                    </p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tab</th>
+                                    <th>Contents</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Details</td>
+                                    <td>
+                                        The fields of the record. A field under review shows its status
+                                        (<strong>Pending</strong>, <strong>Approved</strong> or <strong>Rejected</strong>)
+                                        and a review icon while the job is pending. A field that was edited after it was
+                                        reviewed and waits for a new decision shows its <strong>Previous value</strong>.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Decision Timeline</td>
+                                    <td>
+                                        Every decision, edit and resubmission of the review, newest first, with the
+                                        reviewer, the field, the decision, the comment and the date. A decision that was
+                                        made on a value that has since been replaced stays in the list and says so.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        An approver decides on a field from the page with the same <strong>Field Review</strong> form
+                        described below. The page opens for an approver of the job, for the owners of the record and for
+                        users with the Review Job permission.
+                    </p>
+                </section>
+                <section id="review-history">
+                    <h2>Review History</h2>
+                    <p>
+                        The <strong>Review History</strong> tab lists reviews where every approver has approved. A
+                        review appears once, however many approvers it had. A user with the Review Job permission sees
+                        every approved review of the company; anyone else sees their own. Click the first column to open
+                        the page and its Decision Timeline.
+                    </p>
+                    <p>
+                        A user with the delete permission on Review Job can delete a history row. Deleting it removes
+                        the review for every approver, and pending jobs are never touched.
+                    </p>
+                </section>
                 <section id="review-job">
                     <h2>Review Job</h2>
                     <p>
@@ -211,9 +272,19 @@
 
                     <h3 id="resubmission">Resubmission</h3>
                     <p>
-                        On a rejected field, the record owner can edit the value in the Review Job dialog and click
-                        <strong>Save and resubmit</strong>. That field returns to <strong>Pending</strong> for every
-                        approver. The approver is notified if <strong>Notify on Resubmission</strong> is enabled.
+                        On a rejected field, an approver, a user with the change permission on Review Job, or the record owner
+                        with the change own permission can click the <strong>Edit rejected field</strong> icon on the Details tab,
+                        edit the value in the <strong>New value</strong> box and click <strong>Resubmit</strong>. That
+                        field returns to <strong>Pending</strong> for every approver, the rejection stays in the
+                        Decision Timeline as a decision on the previous value, and the approvers see the <strong>Previous
+                            value</strong>. The approver is notified if <strong>Notify on Resubmission</strong> is
+                        enabled.
+                    </p>
+                    <h3 id="edited-fields">Edited fields</h3>
+                    <p>
+                        When a reviewed field of the record is edited while the review is open, the decisions on the old
+                        value no longer stand: the field goes back to <strong>Pending</strong> for every approver who
+                        had decided it, the edit is added to the Decision Timeline and the approvers are notified.
                     </p>
                 </section>
             </main>

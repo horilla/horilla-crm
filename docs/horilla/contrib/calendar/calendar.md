@@ -45,7 +45,7 @@ Recurring or dated availability windows; used when suggesting meeting times or c
 
 ### `CustomCalendar` / `CustomCalendarCondition`
 
-Organizations define named calendars and rule rows (similar spirit to report conditions) to filter which activities or events appear.
+Organizations define named calendars and rule rows (similar spirit to report conditions) to filter which activities or events appear. `CustomCalendar`, `UserCalendarPreference`, `UserAvailability` and `GoogleCalendarConfig` are `@permission_exempt_model`. Custom calendars need no permission: every user can create, edit and delete their own, `views/custom_calendar.py` limits access to calendars the user owns, and the add, edit and delete buttons in `calendar.html` always show. The calendar preference and availability APIs follow the owner through `own_records_field` (see [permission_registry.md](../../registry/permission_registry.md)).
 
 ### `GoogleIntegrationSetting` / `GoogleCalendarConfig`
 
@@ -237,7 +237,7 @@ The calendar tests moved to the package `horilla/contrib/calendar/tests/` (`__in
 |--------|--------|
 | `views/core.py` | `CalendarView` (also sends `display_formats`, see below), `SaveCalendarPreferencesView`, `ActivityAssigneesView` |
 | `views/calendar_events.py` | `GetCalendarEventsView`, `MarkCompletedView` |
-| `views/custom_calendar.py` | custom calendar form and delete |
+| `views/custom_calendar.py` | custom calendar form and delete: no permission needed, limited to calendars the user owns |
 | `views/unavailability.py` | availability form and delete: no calendar permission is needed; anyone may add a block, and only the owner may change or delete it (`has_permission`, `get_object`); a block is always saved for the current user |
 | `views/helpers.py` | range, team members, all-day span, event payload helpers |
 

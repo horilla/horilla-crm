@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.8"
+__version__ = "1.0.9"
 __module_name__ = _("Jalali Calendar")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,13 @@ __description__ = _(
     "Stored values stay Gregorian. Enable via local_settings.py."
 )
 __icon__ = "assets/icons/calendar-red.svg"
+
+__1_0_9__ = _(
+    "The Shamsi calendar also gives the Shamsi quarter (three Shamsi "
+    "months from Farvardin, Tir, Mehr or Dey) and the Shamsi year (1 "
+    "Farvardin to the last day of Esfand), so dashboard charts group by "
+    "Shamsi weeks, months, quarters and years."
+)
 
 __1_0_8__ = _(
     "This Week and This Month follow the Shamsi calendar: the Shamsi week "

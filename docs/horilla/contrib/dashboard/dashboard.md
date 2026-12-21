@@ -274,6 +274,17 @@ Migrations are gitignored in this repository: after pulling, run `python manage.
 
 ---
 
+## Changes in v1.21.0 (week of 2026-12-14)
+
+| Commit | Change |
+|--------|--------|
+| `ace19ad45`, `7946169e9` | `format_chart_date(value, fmt)` and `format_chart_quarter(value)` in `dashboard/utils.py` format chart labels through `format_date_pattern` (`horilla/contrib/utils/methods.py`), so a Jalali user sees Jalali dates and quarters. |
+| `0e7bb5bac` | Date-bucket charts and the cumulative target charts group by the weeks, months, quarters and years of the user's calendar: `bucket_bounds(day, period)`, `_bucket_label`, and a `Case`/When path (`_calendar_bucket_totals`) used instead of `Trunc` when the calendar is not Gregorian. `DateTimeFormatter.period_bounds` now also returns quarters and years. See [conditions_and_groupings.md](conditions_and_groupings.md#date-buckets-date_bucket_series-date_bucket_chart_data). |
+| `3a8923b09` | `static/assets/js/horilla_charts.js`: `commonStyles.fontFamily` is a getter. On a page with `dir="rtl"` it returns the font stack of the page body (Vazirmatn, then Inter, as `rtl.css` sets it), so the legend labels are measured and drawn with the same font and the items no longer overlap; left-to-right pages still use `'Inter', sans-serif`. |
+| `0dec42e74`, `90eb5edfa` | The chart texts in `horilla_charts.js` go through `gettext` ("Click to view details", "Total", "No Data"). If Django's JS catalog (`/jsi18n/`) did not load, `horilla_charts.js` defines `window.gettext` as a function that returns the English text, so a chart no longer throws and stops rendering. `dashboard_default_home.js` exports `initializeDefaultChart`, `initializeCharts`, `toggleDefaultHomeEditMode`, `saveDefaultHomeOrder` and `resetDefaultHomeToDefault` to `window` before the first `initializeCharts()` call, so the inline `onclick` handlers of `home/home.html` (Reorder) stay defined even when a chart throws. |
+
+---
+
 ## Tests
 
 `horilla/contrib/dashboard/tests/` is a package (`__init__.py` says "Dashboard test package."):

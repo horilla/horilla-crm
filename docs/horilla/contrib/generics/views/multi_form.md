@@ -136,7 +136,7 @@ Final save explicitly handles file fields:
 
 ### Step detection
 
-`get_initial_step()` reads `POST["step"]` with validation and bounds `[1, total_steps]`.
+`get_initial_step()` reads `POST["step"]` with validation and bounds `[1, total_steps]`. A step that is not a number is treated as step 1 everywhere: `get_form_kwargs` reads the posted step once (`posted_step`), `get()` does the same for `?step=` on an edit form, and `form_valid_with_duplicate_check` does too.
 
 ### Concrete form + extensions
 

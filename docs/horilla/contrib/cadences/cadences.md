@@ -210,7 +210,7 @@ The tab itself (`CadenceRecordTabView._check_view_permission`) opens for anyone 
 
 ## Permissions
 
-`CadenceReportView`, `CadenceReportTabView` and `CadenceNavbar` require **`cadences.view_cadence`**; the report's task / call / email tabs use it too and no longer check `activity.view_activity`. A missing cadence in the report shows the 404 page.
+`CadenceReportView`, `CadenceReportTabView` and `CadenceNavbar` require **`cadences.view_cadence`**; the report's task / call / email tabs use it too and no longer check `activity.view_activity`. A missing, non-numeric or oversized `cadence_pk` in `CadenceReportView.get` redirects to the cadence list with "Cadence not found."; the task, call and email tabs and lists read the cadence through `_get_requested_cadence` (`None` for an absent, invalid or missing id) and show an empty tab or list. `CadenceFollowupDoThisValueFieldView.dispatch` catches the `ValueError` of the follow-up form (for example "Invalid follow-up number: ..."), shows its message and closes with a reload. The report and history lists apply no owner filter (the dead own-permission settings on models without an owner were removed).
 
 Follow-ups have no permissions of their own (`CadenceFollowUp` is `@permission_exempt_model`) and follow the cadence:
 

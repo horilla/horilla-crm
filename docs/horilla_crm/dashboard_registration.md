@@ -82,7 +82,9 @@ def forecast_target(user):
 register_target_provider(Opportunity, forecast_target)
 ```
 
-- **Window**: `_forecast_window()` is the `Period` that contains today (current one first), else the current calendar quarter (`Q<n> <year>`, no period, so no targets).
+- **Window**: `_forecast_window()` is the `Period` that contains today (current one first), else the current calendar quarter (`Q<n> <year>` from `format_chart_quarter`, no period, so no targets).
+- **Date labels**: the date range of the chart descriptions and the step labels use `format_chart_date` / `format_chart_quarter`, so they follow the user's calendar. A period named after its own start month (`"December 2026"`) is rebuilt from its start date by `_period_label`, so the description and the Forecast Coverage category follow the language and calendar; any other period name is kept as stored.
+- **Steps (`_buckets(start, end)`)** of Forecast Coverage and Cumulative Achievement: one step per month of the user's calendar (`bucket_bounds(cursor, "month")`, a Shamsi month for Jalali users, cut at the window edges, labelled `%b %Y` of the month's first day); three or more months give monthly steps, a shorter window gives weekly steps labelled by their last day (`%d %b`), at most `MAX_POINTS`. The window itself is still the Gregorian period saved in the forecast settings, so the first and last Shamsi month of a chart can be cut at its edges.
 - **Which forecast type**: targets of different types would count one quota twice, so `_basis` follows one `ForecastType`: the first of `KIND_ORDER` that has a target in scope (`target.forcasts_type__forecast_type`, lowest forecast type id within that kind). Without any target the basis measures deals by `amount`, every category included, no conditions.
 - **Scope**: `scope="admin"` is passed on purpose, so the permission rules decide: `get_forecast_owner_scope(user)` (everyone, or the user and their team). `by_owner` maps `assigned_to` ids to their summed `target_amount`, which is what the Clustered Column chart pairs with each owner's value.
 - Without a target (`total <= 0`) there is no chart.

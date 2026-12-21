@@ -5,7 +5,7 @@ Version information for the field settings app.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.6"
+__version__ = "1.0.7"
 __module_name__ = "Field Management"
 __release_date__ = ""
 __description__ = _(
@@ -14,6 +14,11 @@ __description__ = _(
     "and in what order, per company."
 )
 __icon__ = "field_management/assets/icons/field-requirement.svg"
+
+__1_0_7__ = _(
+    "Custom field values are hidden from Roles and Permissions, because "
+    "nothing can be granted on them."
+)
 
 __1_0_6__ = _(
     "Custom field columns are added to scheduled exports through the mail "

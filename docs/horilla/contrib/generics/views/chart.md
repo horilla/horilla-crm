@@ -265,6 +265,13 @@ What happens:
 
 ---
 
+## Chart JavaScript (`static/assets/js/horilla_charts.js`)
+
+- **Font on right-to-left pages.** `commonStyles.fontFamily` is a getter. When `document.documentElement.dir` is `rtl` it returns the computed font stack of the page body (Vazirmatn, then Inter, as `rtl.css` sets it); otherwise `'Inter', sans-serif`. Legends, axes and labels all read it. `'Inter'` has no Persian glyphs, so the browser measured the legend labels with one fallback font and drew them with another, and the legend items overlapped.
+- **Translation catalog fallback.** The chart texts ("Click to view details", "Total", "No Data") use `gettext` from Django's JS catalog (`/jsi18n/`). If the catalog did not load, the file defines `window.gettext` as a function returning its argument, so the chart renders in English instead of throwing.
+
+---
+
 ## Changes in v1.20.0 (week of 2026-12-07)
 
 - The saved group by is read from `GroupByPreference` (the `KanbanGroupBy` table and its `view_type` were replaced).

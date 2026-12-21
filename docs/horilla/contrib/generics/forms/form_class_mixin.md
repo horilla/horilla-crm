@@ -348,6 +348,8 @@ class MyForm(HorillaFormMixin, forms.ModelForm):
 - `phone_fields = []` on a subclass opts out completely for that form, including all defaults. Use a specific list if you only want to suppress one field while keeping others.
 - `_apply_phone_fields()` is called after `_remove_fields_by_permission()`, so fields already removed by permission rules are not affected.
 
+- `guard_model_choice_overflow(form)` makes a bound form's `ModelChoiceField` and `ModelMultipleChoiceField` report an `OverflowError` (an id larger than the database integer, e.g. `99999999999999999999`) as the normal "Select a valid choice" error instead of a 500. `HorillaFormMixin.full_clean` calls it, so `HorillaModelForm` and `HorillaMultiStepForm` are covered; plain `forms.Form` classes (such as the call access modals) can call it themselves.
+
 ---
 
 ## Summary

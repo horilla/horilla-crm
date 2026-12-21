@@ -402,7 +402,7 @@ Tab pane ids used in `activity_tab.html` / create views:
 
 ### `EmailListView.owner_filtration`
 
-`EmailListView` sets **`owner_filtration = False`**. `HorillaMail` has no `OWNER_FIELDS`, so the base owner filter would incorrectly empty the queryset; access is handled by mail permissions instead.
+`EmailListView` sets **`owner_filtration = False`**. `HorillaMail` has no `OWNER_FIELDS`, so the base owner filter would incorrectly empty the queryset. The Email tab on a record follows the access to that record, not a mail permission: `dispatch` lets in a superuser or anyone `check_record_access` allows for the record, and the tab lists every mail on it (no `created_by` filter), as the activity tabs do.
 
 ### Meeting link errors (`meeting_helpers.generate_meeting_url`)
 

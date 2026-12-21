@@ -78,9 +78,13 @@ Returns `None` when the string cannot be parsed. Calendar extensions (e.g. Jalal
 
 | Method | Default |
 |--------|---------|
-| `period_bounds(period, day, *, user=None)` | Inclusive `(start, end)` dates of the `"week"` or `"month"` that contains `day`; `(None, None)` for any other `period` |
+| `period_bounds(period, day, *, user=None)` | Inclusive `(start, end)` dates of the `"week"`, `"month"`, `"quarter"` or `"year"` that contains `day`; `(None, None)` for any other `period` |
 
-The default is Gregorian, with weeks starting on Monday (`"week"`: Monday to Sunday; `"month"`: first to last day of the month). A calendar extension overrides it so "This Week" and "This Month" follow the calendar the user reads dates in; `user` is passed so the extension can read a per-user date system.
+The default is Gregorian, with weeks starting on Monday (`"week"`: Monday to Sunday; `"month"`: first to last day of the month; `"quarter"`: three months from January, April, July or October; `"year"`: 1 January to 31 December). A calendar extension overrides it so "This Week" and "This Month", and the weeks, months, quarters and years a chart groups by, follow the calendar the user reads dates in; `user` is passed so the extension can read a per-user date system.
+
+The Jalali extension (`horilla_jalali/calendar.py`, `shamsi_period_bounds(period, day)`) returns the Gregorian dates of the Shamsi period: the week runs Saturday to Friday, a quarter is three Shamsi months starting at Farvardin, Tir, Mehr or Dey, and a year runs from 1 Farvardin to the last day of Esfand. It returns `None` for any other `period`, so the Gregorian default applies.
+
+Dashboard charts use this through `bucket_bounds(day, period)` in `horilla/contrib/dashboard/utils.py` (see [conditions_and_groupings.md](../../dashboard/conditions_and_groupings.md#date-buckets-date_bucket_series-date_bucket_chart_data)).
 
 `horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` (used by the history and dashboard date-range presets) asks `get_datetime_formatter().period_bounds(...)` for `this_week` and `this_month`. `today` and `yesterday` are computed directly, and an unknown key returns `(None, None)`. The formatter is imported inside the function because the formatter's app may import `date_ranges`.
 
@@ -95,5 +99,6 @@ The default is Gregorian, with weeks starting on Monday (`"week"`: Monday to Sun
 | List filter row rebuild | `HorillaListView.parse_filter_date_value` / `parse_filter_datetime_value` → formatter `parse_*` |
 | Bulk update coercion | `HorillaBulkUpdateMixin.parse_bulk_date_value` / `parse_bulk_datetime_value` → formatter `parse_*` |
 | Date-range presets | `get_preset_date_bounds()` → formatter `period_bounds` for `this_week` / `this_month` |
+| Chart and report labels | `format_date_pattern(value, fmt)` (`horilla/contrib/utils/methods.py`) → formatter `format_date`, with a `strftime` pattern chosen by the caller (see [utils.md](../../utils/utils.md)) |
 
 Filters `user_datetime_format` and `user_datetime_format_display` pick up composed formatters automatically. List and bulk-update do **not** import Jalali helpers or couple to each other for calendar logic.

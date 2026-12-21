@@ -8,11 +8,20 @@ application registry and UI.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.16"
+__version__ = "1.11.17"
 __module_name__ = "Calendar"
 __release_date__ = ""
 __description__ = _("Module for managing calendar events and schedules.")
 __icon__ = "assets/icons/calendar-red.svg"
+
+__1_11_17__ = _(
+    "Custom calendars need no permission: every user can create, edit "
+    "and delete their own calendars, the views limit access to the "
+    "calendars the user owns, and the add, edit and delete buttons "
+    "always show. The calendar preference and availability APIs follow "
+    "the main model's permission, and the history and preference models "
+    "are hidden from Roles and Permissions."
+)
 
 __1_11_16__ = _(
     "Saving calendar preferences or marking an activity as completed with a"

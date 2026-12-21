@@ -4,7 +4,7 @@ Version information for the whatsapp app
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 __module_name__ = "Whatsapp"
 __description__ = _(
     "WhatsApp Business messaging for records, with company accounts, "
@@ -12,6 +12,17 @@ __description__ = _(
     "automation delivery channel."
 )
 __icon__ = "whatsapp/assets/icons/whatsapp.svg"
+
+__1_0_4__ = _(
+    "The WhatsApp tab shows on every record of a model that has one, "
+    "and the panel says whether there is no active WhatsApp account or "
+    "the record has no phone number. An opportunity chats on the phone "
+    "number of its primary contact. An invalid account, flow, module or "
+    "branch id shows an error in the template and bot rule forms and "
+    "the bot rule builder, instead of a server error. Conversations, "
+    "messages and attachments follow the WhatsApp account permission, "
+    "and the human handoff of the bot uses it too."
+)
 
 __1_0_3__ = _(
     "Agents record and send voice notes from the conversation panel, audio "

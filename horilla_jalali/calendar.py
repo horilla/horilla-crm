@@ -68,24 +68,44 @@ def uses_jalali_calendar(user: Any = None, language: str | None = None) -> bool:
 
 def shamsi_period_bounds(period: str, day: date) -> tuple[date, date] | None:
     """
-    Gregorian ``(start, end)`` of the Shamsi ``"week"`` or ``"month"`` holding ``day``.
+    Gregorian ``(start, end)`` of the Shamsi ``"week"``, ``"month"``,
+    ``"quarter"`` or ``"year"`` holding ``day``.
 
-    The week runs Saturday to Friday, as in Iran. Returns ``None`` for any
-    other ``period``.
+    The week runs Saturday to Friday, as in Iran, and the quarters are the four
+    seasons. Returns ``None`` for any other ``period``.
     """
     if period == "week":
         # weekday(): Monday is 0, so Saturday is 5.
         start = day - timedelta(days=(day.weekday() + 2) % 7)
         return start, start + timedelta(days=6)
-    if period == "month":
-        shamsi = jdatetime.date.fromgregorian(date=day)
-        if shamsi.month == 12:
-            next_month = jdatetime.date(shamsi.year + 1, 1, 1)
-        else:
-            next_month = jdatetime.date(shamsi.year, shamsi.month + 1, 1)
-        start = jdatetime.date(shamsi.year, shamsi.month, 1).togregorian()
-        return start, next_month.togregorian() - timedelta(days=1)
-    return None
+    months = {"month": 1, "quarter": 3, "year": 12}.get(period)
+    if months is None:
+        return None
+    shamsi = jdatetime.date.fromgregorian(date=day)
+    first_month = (shamsi.month - 1) // months * months + 1
+    start = jdatetime.date(shamsi.year, first_month, 1)
+    if first_month + months > 12:
+        following = jdatetime.date(shamsi.year + 1, 1, 1)
+    else:
+        following = jdatetime.date(shamsi.year, first_month + months, 1)
+    return start.togregorian(), following.togregorian() - timedelta(days=1)
+
+
+SHAMSI_SEASONS = ("بهار", "تابستان", "پاییز", "زمستان")
+
+
+def format_shamsi_period(period: str, day: date) -> str:
+    """
+    Short name of the Shamsi period holding ``day``: ``"۵ دی"`` (the week's first
+    day), ``"دی ۱۴۰۵"``, ``"زمستان ۱۴۰۵"`` (a quarter is a season), ``"۱۴۰۵"``.
+    """
+    start = shamsi_period_bounds(period, day)[0]
+    if period == "quarter":
+        shamsi = jdatetime.date.fromgregorian(date=start)
+        season = SHAMSI_SEASONS[(shamsi.month - 1) // 3]
+        return f"{season} {to_persian_digits(str(shamsi.year))}"
+    fmt = {"week": "%-d %B", "month": "%B %Y", "year": "%Y"}[period]
+    return format_gregorian_as_jalali(start, fmt)
 
 
 def _is_plausible_jalali_year(year: int) -> bool:

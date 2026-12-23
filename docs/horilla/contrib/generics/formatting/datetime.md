@@ -78,11 +78,14 @@ Returns `None` when the string cannot be parsed. Calendar extensions (e.g. Jalal
 
 | Method | Default |
 |--------|---------|
-| `period_bounds(period, day, *, user=None)` | Inclusive `(start, end)` dates of the `"week"` or `"month"` that contains `day`; `(None, None)` for any other `period` |
+| `period_bounds(period, day, *, user=None)` | Inclusive `(start, end)` dates of the `"week"`, `"month"`, `"quarter"` or `"year"` that contains `day`; `(None, None)` for any other `period` |
+| `format_period(period, day, *, user=None)` | Short name of that period, as on a chart's axis: `"05 Jan"` (the week's first day), `"Jan 2026"`, `"Q1 2026"`, `"2026"` |
 
-The default is Gregorian, with weeks starting on Monday (`"week"`: Monday to Sunday; `"month"`: first to last day of the month). A calendar extension overrides it so "This Week" and "This Month" follow the calendar the user reads dates in; `user` is passed so the extension can read a per-user date system.
+The default is Gregorian, with weeks starting on Monday (`"week"`: Monday to Sunday; `"month"`: first to last day of the month). A calendar extension overrides both together, so "This Month" and charts by month follow the calendar the user reads dates in; `user` is passed so the extension can read a per-user date system.
 
 `horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` (used by the history and dashboard date-range presets) asks `get_datetime_formatter().period_bounds(...)` for `this_week` and `this_month`. `today` and `yesterday` are computed directly, and an unknown key returns `(None, None)`. The formatter is imported inside the function because the formatter's app may import `date_ranges`.
+
+`get_calendar_period(period, day, shift=0, user=None)` in the same module returns the bounds of the period holding `day`, moved by `shift` periods (`-1` is the previous one). The list filter's This Week, This Month and This Year, the reports' Last/Next operators and the dashboards use it instead of computing Gregorian months themselves. `format_calendar_date(day, fmt)` formats a date in the calendar of the request's user.
 
 ---
 
@@ -95,5 +98,7 @@ The default is Gregorian, with weeks starting on Monday (`"week"`: Monday to Sun
 | List filter row rebuild | `HorillaListView.parse_filter_date_value` / `parse_filter_datetime_value` → formatter `parse_*` |
 | Bulk update coercion | `HorillaBulkUpdateMixin.parse_bulk_date_value` / `parse_bulk_datetime_value` → formatter `parse_*` |
 | Date-range presets | `get_preset_date_bounds()` → formatter `period_bounds` for `this_week` / `this_month` |
+| Relative-date filters | `get_relative_date_bounds()` and `get_report_date_bounds()` → `get_calendar_period()` |
+| Dashboard charts by period | `date_bucket_series()` → `get_calendar_period()` and formatter `format_period` |
 
 Filters `user_datetime_format` and `user_datetime_format_display` pick up composed formatters automatically. List and bulk-update do **not** import Jalali helpers or couple to each other for calendar logic.

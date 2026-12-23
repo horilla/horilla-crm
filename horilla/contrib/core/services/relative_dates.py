@@ -1,7 +1,9 @@
 """
 Relative date ranges for list filters.
 
-* today / yesterday / this_week (Mon-Sun) / this_month / this_year are calendar based.
+* today / yesterday / this_week / this_month / this_year are calendar based and
+  follow the calendar the user reads dates in: Gregorian with weeks from Monday,
+  unless a calendar extension (e.g. Jalali) changes it.
 * this_fiscal_year / this_fiscal_quarter / this_fiscal_period follow the company's
   fiscal year configuration. Without a fiscal year they match nothing.
 """
@@ -13,6 +15,7 @@ from django.apps import apps
 
 from horilla.contrib.utils.middlewares import get_active_company
 from horilla.utils import timezone
+from horilla.utils.date_ranges import get_calendar_period
 
 FISCAL_DATE_OPERATORS = (
     "this_fiscal_period",
@@ -113,14 +116,8 @@ def get_relative_date_bounds(operator, company=None):
     if operator == "yesterday":
         yesterday = today - timedelta(days=1)
         return yesterday, yesterday
-    if operator == "this_week":
-        week_start = today - timedelta(days=today.weekday())
-        return week_start, week_start + timedelta(days=6)
-    if operator == "this_month":
-        last_day = monthrange(today.year, today.month)[1]
-        return today.replace(day=1), today.replace(day=last_day)
-    if operator == "this_year":
-        return date(today.year, 1, 1), date(today.year, 12, 31)
+    if operator in ("this_week", "this_month", "this_year"):
+        return get_calendar_period(operator.removeprefix("this_"), today)
 
     if operator not in FISCAL_DATE_OPERATORS:
         return None, None

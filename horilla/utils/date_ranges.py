@@ -59,3 +59,31 @@ def get_preset_date_bounds(date_range, today, user=None):
         period = key.removeprefix("this_")
         return get_datetime_formatter().period_bounds(period, today, user=user)
     return None, None
+
+
+def format_calendar_date(day, fmt):
+    """Format ``day`` in the calendar the request's user reads dates in."""
+    # Imported here: these apps may import this module.
+    from horilla.contrib.utils.middlewares import get_current_request
+    from horilla.extension.formatting import get_datetime_formatter
+
+    user = getattr(get_current_request(), "user", None)
+    return get_datetime_formatter().format_date(day, fmt, user=user)
+
+
+def get_calendar_period(period, day, shift=0, user=None):
+    """Return the inclusive ``(start, end)`` dates of a calendar period.
+
+    It is the ``"week"``, ``"month"``, ``"quarter"`` or ``"year"`` that contains
+    ``day``, moved by ``shift`` periods (-1 is the previous one, 1 the next), in
+    the calendar the user reads dates in (see ``DateTimeFormatter.period_bounds``).
+    """
+    # Imported here: the formatter's app may import this module.
+    from horilla.extension.formatting import get_datetime_formatter
+
+    formatter = get_datetime_formatter()
+    start, end = formatter.period_bounds(period, day, user=user)
+    for _index in range(abs(shift)):
+        neighbour = start - timedelta(days=1) if shift < 0 else end + timedelta(days=1)
+        start, end = formatter.period_bounds(period, neighbour, user=user)
+    return start, end

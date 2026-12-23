@@ -8,6 +8,7 @@ from horilla.contrib.generics.formatting import DateTimeFormatter
 from horilla.extension.formatting import DateTimeFormatterExtension
 from horilla_jalali.calendar import (
     format_gregorian_as_jalali,
+    format_shamsi_period,
     parse_jalali_date,
     parse_jalali_datetime,
     shamsi_period_bounds,
@@ -58,11 +59,12 @@ class JalaliDateTimeFormatterExtension(DateTimeFormatterExtension):
 
     def period_bounds(self, period, day, *, user=None):
         """
-        The Shamsi week (Saturday to Friday) or month when the Shamsi calendar
-        is active, so "This Week" and "This Month" match the dates shown.
+        The Shamsi week (Saturday to Friday), month, quarter or year when the
+        Shamsi calendar is active, so "This Month" and charts by month match
+        the dates shown.
 
-        Callers without a user (the dashboard's date filter) get the request's
-        user, so a Persian user who chose the Gregorian calendar keeps it.
+        Callers without a user (the dashboards) get the request's user, so a
+        Persian user who chose the Gregorian calendar keeps it.
         """
         if user is None:
             user = _request_user()
@@ -71,6 +73,14 @@ class JalaliDateTimeFormatterExtension(DateTimeFormatterExtension):
             if bounds is not None:
                 return bounds
         return DateTimeFormatter.period_bounds(self, period, day, user=user)
+
+    def format_period(self, period, day, *, user=None):
+        """The Shamsi name of the period when the Shamsi calendar is active."""
+        if user is None:
+            user = _request_user()
+        if uses_jalali_calendar(user=user):
+            return format_shamsi_period(period, day)
+        return DateTimeFormatter.format_period(self, period, day, user=user)
 
     def parse_datetime(self, value, *, user=None):
         """Parse a Jalali datetime string when the Shamsi calendar is active."""

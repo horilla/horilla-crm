@@ -422,9 +422,9 @@ def relative_date_bounds(operator):
     """
     Return inclusive ``(start, end)`` dates for today/yesterday/this_week/this_month.
 
-    Same semantics as ``HorillaFilterSet._get_relative_date_bounds`` (week
-    starts on Monday, "today" is the active timezone's local date), so custom
-    fields filter exactly like model date fields.
+    Same semantics as ``HorillaFilterSet._get_relative_date_bounds`` (weeks and
+    months of the user's calendar, "today" is the active timezone's local date),
+    so custom fields filter exactly like model date fields.
     """
     from horilla.contrib.core.services.relative_dates import get_relative_date_bounds
 

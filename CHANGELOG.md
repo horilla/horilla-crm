@@ -37,6 +37,33 @@ date and open a fresh Unreleased above it.
 ### Security      — vulnerabilities fixed; link the advisory and credit the reporter
 -->
 
+### Changed
+
+- For a user of the Shamsi calendar, This Week, This Month and This Year in list
+  filters, reports and dashboards, Last 6 Months, and charts grouped by week,
+  month, quarter or year follow the Shamsi calendar, with Shamsi labels. Users of
+  the Gregorian calendar see what they saw before. Calendar extensions can
+  override `DateTimeFormatter.format_period` next to `period_bounds`, which now
+  also answers for a quarter and a year.
+- Shamsi dates are written with Latin digits everywhere (`1405-10-02`, `دی 1405`):
+  charts, lists, history, the timeline, the calendar and the date picker. They used
+  Persian digits beside amounts, axes and inputs in Latin ones.
+- A forecast period named after its Gregorian month ("December 2026") reads as its
+  Shamsi dates on the dashboards for a user of that calendar. The period itself, its
+  dates and a name the company chose are unchanged.
+- Chart labels and tooltips are translated: field names, metrics, periods and the
+  tooltips' own texts, with Persian translations.
+
+### Fixed
+
+- A dashboard condition Not Equals with several values excludes each of them; it
+  excluded nothing.
+- A stacked chart or heatmap grouped by a user first shows names instead of ids,
+  and no longer repeats a series for models with a default ordering.
+- A component with a date window (Last 6 Months, Next 7 Days...) opens the records
+  it counted, and each point of Won Revenue by Month opens its own deals.
+- Legend names no longer cover each other in Persian charts.
+
 ## [1.20.0] — 2026-12-14
 
 ### Breaking

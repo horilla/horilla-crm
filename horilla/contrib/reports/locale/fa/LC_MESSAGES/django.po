@@ -425,7 +425,7 @@ msgstr "تعداد رکوردها"
 
 #, python-format
 msgid "%(metric)s of %(field)s"
-msgstr "%(metric)s از %(field)s"
+msgstr "%(metric)s %(field)s"
 
 msgid "Chart type"
 msgstr "نوع نمودار"
@@ -585,10 +585,10 @@ msgid "Adds ready-made reports so you do not have to start from scratch."
 msgstr "گزارش‌های آماده اضافه می‌کند تا لازم نباشد از صفر شروع کنید."
 
 msgid "Last 90 Days"
-msgstr "۹۰ روز گذشته"
+msgstr "90 روز گذشته"
 
 msgid "Next 90 Days"
-msgstr "۹۰ روز آینده"
+msgstr "90 روز آینده"
 
 msgid "Last Week"
 msgstr "هفته گذشته"

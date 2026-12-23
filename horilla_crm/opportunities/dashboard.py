@@ -5,12 +5,11 @@ import logging
 from datetime import timedelta
 
 # First party imports (Horilla)
-from django.db.models.functions import TruncMonth
-
 from horilla.contrib.dashboard.funnel import stage_reach_counts
 from horilla.contrib.dashboard.utils import (
     SHARED_SCOPES,
     DefaultDashboardGenerator,
+    date_bucket_series,
     format_compact_number,
     stage_ids,
 )
@@ -18,6 +17,7 @@ from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.db.models import Count, Sum
 from horilla.utils import timezone
 from horilla.utils.choices import TABLE_FALLBACK_FIELD_TYPES
+from horilla.utils.date_ranges import get_calendar_period
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -207,36 +207,45 @@ def create_pipeline_by_stage_chart(self, queryset, model_info):
 
 
 def create_won_revenue_trend_chart(self, queryset, model_info):
-    """Won revenue per month over the last 6 months."""
+    """Won revenue per month over the last 6 months, in the user's calendar."""
     today = timezone.localdate()
-    month_start = today.replace(day=1)
-    start = month_start
-    for _i in range(5):
-        start = (start - timedelta(days=1)).replace(day=1)
-    rows = {
-        row["month"].date() if hasattr(row["month"], "date") else row["month"]: row[
-            "total"
-        ]
-        for row in queryset.filter(stage__stage_type="won", close_date__gte=start)
-        .annotate(month=TruncMonth("close_date"))
-        .values("month")
-        .annotate(total=Sum("amount"))
-    }
-    months = []
-    cursor = start
-    for _i in range(6):
-        months.append(cursor)
-        cursor = (cursor + timedelta(days=32)).replace(day=1)
-    if not any(rows.get(m) for m in months):
+    start = get_calendar_period("month", today, shift=-5)[0]
+    end = get_calendar_period("month", today)[1]
+    months = date_bucket_series(
+        queryset.filter(
+            stage__stage_type="won", close_date__gte=start, close_date__lte=end
+        ),
+        "close_date",
+        "month",
+        Sum("amount"),
+        since=start,
+        until=end,
+    )
+    if not any(month["value"] for month in months):
         return None
-    section = get_section_info_for_model(queryset.model)
+    model = queryset.model
+    won = stage_ids(model, "won")
     return {
         "title": _("Won Revenue by Month"),
         "type": "line",
         "data": {
-            "labels": [m.strftime("%b %Y") for m in months],
-            "data": [float(rows.get(m) or 0) for m in months],
-            "urls": [section["url"]] * len(months),
+            "labels": [month["label"] for month in months],
+            "data": [month["value"] for month in months],
+            "urls": [
+                self.list_url(
+                    model,
+                    [
+                        ("stage", "exact", won),
+                        (
+                            "close_date",
+                            "between",
+                            month["start"].isoformat(),
+                            month["end"].isoformat(),
+                        ),
+                    ],
+                )
+                for month in months
+            ],
             "labelField": _("Won Revenue"),
         },
     }

@@ -77,7 +77,9 @@
     }
   }
 
-  initializeCharts();
+  if (typeof EChartsConfig !== 'undefined') {
+    EChartsConfig.whenPageReady(initializeCharts);
+  }
 
   var groupSortables = [], defaultHomeEditMode = false;
 

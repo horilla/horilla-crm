@@ -6,13 +6,12 @@ import json
 import logging
 import math
 import uuid
-from calendar import monthrange
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 
 # Third-party imports (Django)
 from django.core.paginator import Paginator
-from django.db.models.functions import TruncMonth, TruncQuarter, TruncWeek, TruncYear
+from django.db.models.functions import TruncDate
 from django.utils.encoding import force_str
 from django.utils.http import urlencode
 from django.utils.text import slugify
@@ -34,6 +33,8 @@ from horilla.db.models import (
     Avg,
     Case,
     Count,
+    DateTimeField,
+    F,
     IntegerField,
     Max,
     Min,
@@ -45,8 +46,17 @@ from horilla.db.models import (
 
 # First party imports (Horilla)
 from horilla.utils import timezone
-from horilla.utils.date_ranges import DATE_RANGE_KEYS, get_preset_date_bounds
+from horilla.utils.date_ranges import (
+    DATE_RANGE_KEYS,
+    format_calendar_date,
+    get_calendar_period,
+    get_preset_date_bounds,
+)
+from horilla.utils.translation import get_language_bidi
 from horilla.utils.translation import gettext as _
+
+# Local imports
+from .field_choice_helpers import NUMBER_RANGE, get_grouping_label
 
 logger = logging.getLogger(__name__)
 
@@ -345,9 +355,10 @@ def _window_bounds(operator, today):
         return today - int(operator.split("_")[1]) * day, today
     if operator == "last_6_months":
         # the current month and the five before it
-        month_index = today.year * 12 + today.month - 1 - 5
-        start = date(month_index // 12, month_index % 12 + 1, 1)
-        return start, today.replace(day=monthrange(today.year, today.month)[1])
+        return (
+            get_calendar_period("month", today, shift=-5)[0],
+            get_calendar_period("month", today)[1],
+        )
     if operator == "in_the_past":
         return date.min, today - day
     return date.min, today + 7 * day  # until_next_7_days
@@ -374,8 +385,9 @@ def _special_condition_q(model, condition):
     """
     ``Q`` for the conditions the Add Component form offers but
     ``apply_conditions`` does not read: relative dates (This Month...), Between,
-    and Equals with several chosen values (Owner = A or B). They are built by the
-    list page's own filter, so a component and the list it links to agree.
+    and Equals or Not Equals with several chosen values (Owner = A or B). They are
+    built by the list page's own filter, so a component and the list it links to
+    agree.
 
     Returns ``None`` for one that has to be skipped, ``_NOT_SPECIAL`` for any
     other condition.
@@ -408,9 +420,12 @@ def _special_condition_q(model, condition):
             model, field, operator, 0, [], [start.strip()], [end.strip()]
         )
     is_choice_or_relation = bool(field_obj.choices) or field_obj.is_relation
-    if operator == "exact" and "," in value and is_choice_or_relation:
+    if operator in ("exact", "ne") and "," in value and is_choice_or_relation:
         values = [item.strip() for item in value.split(",") if item.strip()]
-        return Q(**{f"{field}__in": values}) if values else None
+        if not values:
+            return None
+        chosen = Q(**{f"{field}__in": values})
+        return ~chosen if operator == "ne" else chosen
     return _NOT_SPECIAL
 
 
@@ -511,8 +526,15 @@ def component_filter_rows(conditions):
         join = "AND"
         if rows and str(condition.logical_operator or "").lower() == "or":
             join = "OR"
-        operator = "exact" if condition.operator == "equals" else condition.operator
-        rows.append((condition.field, operator, condition.value, join))
+        operator, value = condition.operator, condition.value
+        if operator == "equals":
+            operator = "exact"
+        elif operator in WINDOW_DATE_OPERATORS:
+            # The list page has no such operator: give it the dates themselves
+            start, end = _window_bounds(operator, timezone.localdate())
+            operator = "between"
+            value = f"{'' if start == date.min else start},{end}"
+        rows.append((condition.field, operator, value, join))
     return rows
 
 
@@ -598,6 +620,20 @@ def ratio_chart_data(numerator, divisor, numerator_name, divisor_name):
     }
 
 
+def group_text(value):
+    """
+    The text a chart shows for a group that has no name of its own: a date in the
+    user's calendar, a yes/no value or an empty one in their language.
+    """
+    if value is None:
+        return _("None")
+    if isinstance(value, bool):
+        return _("True") if value else _("False")
+    if isinstance(value, date) and not isinstance(value, datetime):
+        return format_calendar_date(value, "%Y-%m-%d")
+    return force_str(value)
+
+
 def metric_aggregate(metric):
     """Aggregate for a metric such as ``sum__amount``: sum/average/min/max of a field, else a count."""
     aggregates = {"sum": Sum, "average": Avg, "min": Min, "max": Max}
@@ -612,12 +648,21 @@ def component_aggregate(component):
     return metric_aggregate(component.y_axis_metric_type)
 
 
-def _bucket_start(day, period):
-    """The first day of the week, month, quarter or year that ``day`` falls in."""
-    if period == "week":
-        return day - timedelta(days=day.weekday())
-    month = {"month": day.month, "quarter": (day.month - 1) // 3 * 3 + 1}.get(period, 1)
-    return date(day.year, month, 1)
+def _bucket_case(starts, low=0, high=None):
+    """
+    ``Case`` giving the index in ``starts`` (first days of periods, oldest first) of
+    the period ``bucket_day`` falls in. It halves the list at each step, so a long
+    series costs a few comparisons per record instead of one for every period.
+    """
+    high = len(starts) if high is None else high
+    if high - low == 1:
+        return Value(low)
+    middle = (low + high) // 2
+    return Case(
+        When(bucket_day__lt=starts[middle], then=_bucket_case(starts, low, middle)),
+        default=_bucket_case(starts, middle, high),
+        output_field=IntegerField(),
+    )
 
 
 def date_bucket_series(queryset, field_name, period, aggregate, since=None, until=None):
@@ -627,55 +672,55 @@ def date_bucket_series(queryset, field_name, period, aggregate, since=None, unti
     with no record between the first and the last are included with 0, so a line
     does not skip them; ``since`` and ``until`` widen that range. Records without a
     date are left out.
+
+    The periods and their labels are those of the calendar the user reads dates in
+    (see ``DateTimeFormatter.period_bounds``), so they are not left to the database,
+    which only knows Gregorian ones.
     """
-    truncate = {
-        "week": TruncWeek,
-        "month": TruncMonth,
-        "quarter": TruncQuarter,
-        "year": TruncYear,
-    }[period]
-    rows = (
-        queryset.filter(**{f"{field_name}__isnull": False})
-        .annotate(bucket_start=truncate(field_name))
-        .values("bucket_start")
-        .annotate(value=aggregate)
-        .order_by("bucket_start")
+    # First party imports (Horilla): the formatter's app may import this one
+    from horilla.extension.formatting import get_datetime_formatter
+
+    is_datetime = isinstance(queryset.model._meta.get_field(field_name), DateTimeField)
+    queryset = queryset.filter(**{f"{field_name}__isnull": False}).annotate(
+        bucket_day=TruncDate(field_name) if is_datetime else F(field_name)
     )
-    totals = {}
-    for row in rows:
-        start = row["bucket_start"]
-        totals[start.date() if isinstance(start, datetime) else start] = (
-            row["value"] or 0
-        )
-    days = list(totals) + [day for day in (since, until) if day]
-    if not totals and not (since and until):
+    days = list(
+        queryset.order_by("bucket_day").values_list("bucket_day", flat=True).distinct()
+    )
+    if not days and not (since and until):
         return []
 
-    months = {"month": 1, "quarter": 3, "year": 12}.get(period)
+    # Only the periods that hold a record are looked up in the database
+    starts, end = [], None
+    for day in days:
+        if end is None or day > end:
+            start, end = get_calendar_period(period, day)
+            starts.append(start)
+    totals = {}
+    if starts:
+        rows = (
+            queryset.annotate(bucket=_bucket_case(starts))
+            .values("bucket")
+            .annotate(value=aggregate)
+            .order_by("bucket")
+        )
+        totals = {starts[row["bucket"]]: row["value"] or 0 for row in rows}
+
+    formatter = get_datetime_formatter()
+    days += [day for day in (since, until) if day]
+    last = max(days)
     series = []
-    cursor, last = _bucket_start(min(days), period), _bucket_start(max(days), period)
-    while cursor <= last:
-        if period == "week":
-            next_start = cursor + timedelta(days=7)
-            label = cursor.strftime("%d %b")
-        else:
-            following = divmod(cursor.year * 12 + cursor.month - 1 + months, 12)
-            next_start = date(following[0], following[1] + 1, 1)
-            if period == "month":
-                label = cursor.strftime("%b %Y")
-            elif period == "quarter":
-                label = f"Q{(cursor.month - 1) // 3 + 1} {cursor.year}"
-            else:
-                label = str(cursor.year)
+    start, end = get_calendar_period(period, min(days))
+    while start <= last:
         series.append(
             {
-                "label": label,
-                "value": float(totals.get(cursor, 0)),
-                "start": cursor,
-                "end": next_start - timedelta(days=1),
+                "label": formatter.format_period(period, start),
+                "value": float(totals.get(start, 0)),
+                "start": start,
+                "end": end,
             }
         )
-        cursor = next_start
+        start, end = get_calendar_period(period, end + timedelta(days=1))
     return series
 
 
@@ -709,7 +754,6 @@ def date_bucket_chart_data(queryset, component, conditions, field_name, period):
     if not series:
         return None
     section_info = get_section_info_for_model(queryset.model)
-    label = f"{queryset.model._meta.get_field(field_name).verbose_name} ({period})"
     return {
         "labels": [row["label"] for row in series],
         "data": [row["value"] for row in series],
@@ -727,7 +771,7 @@ def date_bucket_chart_data(queryset, component, conditions, field_name, period):
             )
             for row in series
         ],
-        "labelField": label.title(),
+        "labelField": get_grouping_label(queryset.model, f"{field_name}:{period}"),
     }
 
 
@@ -767,11 +811,12 @@ def number_range_chart_data(queryset, component, conditions, field_name, bands=5
         .values("band")
         .annotate(value=component_aggregate(component))
     }
+    # In a right-to-left page "0 - 20K" would be drawn as "20K - 0" without this mark
+    mark = "\u200e" if get_language_bidi() else ""
     section_info = get_section_info_for_model(queryset.model)
-    label = queryset.model._meta.get_field(field_name).verbose_name
     return {
         "labels": [
-            f"{format_compact_number(edges[i])} - {format_compact_number(edges[i + 1])}"
+            f"{mark}{format_compact_number(edges[i])} - {format_compact_number(edges[i + 1])}"
             for i in range(count)
         ],
         "data": [totals.get(i, 0.0) for i in range(count)],
@@ -783,7 +828,9 @@ def number_range_chart_data(queryset, component, conditions, field_name, bands=5
             )
             for i in range(count)
         ],
-        "labelField": f"{label} (Range)".title(),
+        "labelField": get_grouping_label(
+            queryset.model, f"{field_name}:{NUMBER_RANGE}"
+        ),
     }
 
 

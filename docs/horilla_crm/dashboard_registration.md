@@ -82,7 +82,7 @@ def forecast_target(user):
 register_target_provider(Opportunity, forecast_target)
 ```
 
-- **Window**: `_forecast_window()` is the `Period` that contains today (current one first), else the current calendar quarter (`Q<n> <year>`, no period, so no targets).
+- **Window**: `_forecast_window()` is the `Period` that contains today (current one first), named by `_period_label` (a period named after its Gregorian month, `December 2026`, reads as its dates for a user of another calendar; a name the company chose stays), else the current quarter of the user's calendar (`Q<n> <year>`, no period, so no targets).
 - **Which forecast type**: targets of different types would count one quota twice, so `_basis` follows one `ForecastType`: the first of `KIND_ORDER` that has a target in scope (`target.forcasts_type__forecast_type`, lowest forecast type id within that kind). Without any target the basis measures deals by `amount`, every category included, no conditions.
 - **Scope**: `scope="admin"` is passed on purpose, so the permission rules decide: `get_forecast_owner_scope(user)` (everyone, or the user and their team). `by_owner` maps `assigned_to` ids to their summed `target_amount`, which is what the Clustered Column chart pairs with each owner's value.
 - Without a target (`total <= 0`) there is no chart.

@@ -26,6 +26,7 @@ Everything below applies to custom components (`DashboardComponent`) built with 
 | Operator in `RELATIVE_DATE_OPERATORS` (Today, This Month, fiscal periods...) | `list_filter._relative_date_q(...)` |
 | `between` | value is `"start,end"`; `list_filter._build_row_q(...)` |
 | `exact` with a comma-separated value on a choice or relation field | `field__in=[...]` (Owner is A or B) |
+| `ne` with a comma-separated value on a choice or relation field | `~Q(field__in=[...])` (Status is neither A nor B) |
 | Unknown field path (custom fields) | `_NOT_SPECIAL`, left to `apply_conditions` |
 
 Conditions can also use flags, numbers, dates, choices and related fields such as `Stage - Stage Type` (`stage__stage_type`) through `get_extra_condition_field_choices` / `get_related_field_choices` in `field_choice_helpers.py` (users and the bookkeeping relations `company`, `created_by`, `updated_by` are skipped). A saved or just-submitted field always stays selectable, and an added row lists the same fields as the first.
@@ -38,7 +39,7 @@ Conditions can also use flags, numbers, dates, choices and related fields such a
 |----------|-------|-------------------------------------------------|
 | `next_7_days`, `next_30_days` | Next 7 / 30 Days | today .. today + N days |
 | `last_7_days`, `last_30_days` | Last 7 / 30 Days | today - N days .. today |
-| `last_6_months` | Last 6 Months | first day of the month five months back .. last day of this month |
+| `last_6_months` | Last 6 Months | first day of the month five months back .. last day of this month, in the calendar the user reads dates in |
 | `in_the_past` | In the Past | `date.min` .. yesterday |
 | `until_next_7_days` | Up to Next 7 Days | `date.min` .. today + 7 days |
 
@@ -61,7 +62,7 @@ One component therefore shows each viewer their own records (for example "Owner 
 
 Every KPI, bar and slice links to the list page filtered the same way the component counted:
 
-- `component_filter_rows(conditions)` -> `(field, operator, value, join)` rows; skipped rows are left out, `equals` becomes `exact`.
+- `component_filter_rows(conditions)` -> `(field, operator, value, join)` rows; skipped rows are left out, `equals` becomes `exact`, and a date window becomes `between` its dates (the list page has no such operator).
 - `component_filter_url(section_info, conditions, extra_conditions=None)` -> list URL. `extra_conditions` are `(field, operator, value)` rows that must also match (the clicked group); they go last so they apply to everything before them. A `None` value goes out as `"None"`. `between` rows send `start_value` / `end_value`, matched to rows by position, and a `logic` parameter per row is added only when some row is OR.
 - Home cards use `filtered_list_url(model_class, conditions, extra_params=None, any_of=None)` (see [default_dashboard_generator.md](default_dashboard_generator.md)).
 
@@ -84,10 +85,10 @@ All extra groupings are added by `get_extra_grouping_choices(model)` (date bucke
 
 `date_bucket_series(queryset, field_name, period, aggregate, since=None, until=None)` returns `[{"label", "value", "start", "end"}]` oldest first:
 
-- Truncates with `TruncWeek` / `TruncMonth` / `TruncQuarter` / `TruncYear`; records with no date are left out.
+- The periods are those of the calendar the user reads dates in: `get_calendar_period` asks `DateTimeFormatter.period_bounds` for the bounds of each one, so a calendar extension (e.g. Jalali) changes what is counted, the label and the link together. The records are grouped in the database by a balanced `Case` over the first days of the periods that hold one (`_bucket_case`). Records with no date are left out.
 - Every period between the first and last is present (0 when empty), and `since`/`until` widen the range. Returns `[]` when there is nothing and no `since`+`until` pair.
-- Labels: week `"%d %b"`, month `"%b %Y"`, quarter `"Q1 2026"`, year `"2026"`. Weeks start on Monday (`_bucket_start`).
-- `date_bucket_chart_data` links each period to the list filtered by `field between start,end` plus the component's conditions, and labels the axis `"<Verbose Name> (<period>)"` title-cased.
+- Labels come from `DateTimeFormatter.format_period`: week `"05 Jan"`, month `"Jan 2026"`, quarter `"Q1 2026"`, year `"2026"`. Weeks start on Monday. For a user of the Shamsi calendar: `"05 دی"`, `"دی 1405"`, `"زمستان 1405"`, `"1405"`, weeks from Saturday.
+- `date_bucket_chart_data` links each period to the list filtered by `field between start,end` plus the component's conditions, and labels the axis `"<Verbose Name> (<Period>)"`.
 
 ### Number ranges (`number_range_chart_data`)
 
@@ -96,6 +97,12 @@ Up to `bands=5` equal ranges between the lowest and highest value, with a round 
 ### Aggregation
 
 `metric_aggregate(metric)` maps `sum__field`, `average__field`, `min__field`, `max__field` to `Sum`, `Avg`, `Min`, `Max`; anything else is `Count("id")`. `component_aggregate(component)` is `metric_aggregate(component.y_axis_metric_type)`. `get_metric_choices(model, extra_fields=())` offers "Count of records" plus the four aggregations for every numeric field.
+
+### Names of groupings and groups
+
+- `get_grouping_label(model, grouping_field)` is what a chart calls its grouping (`labelField`, `x_axis_label`): the field's verbose name in the user's language, `"Close Date (Month)"`, `"Amount (Range)"` or `"Stage - Stage Type"`, as the form offers it. `get_field_label` does the same for a plain field and `get_metric_label` for `"Sum of Amount"`.
+- `group_text(value)` is the text of a group without a name of its own: `None`, `True` and `False` translated, a date in the user's calendar.
+- A relation whose model has no `name` (users) is grouped by id and shown by `str(record)`, as the first or the second grouping.
 
 ---
 
@@ -137,4 +144,5 @@ Example: "Won revenue by Account" divided by "Spend by Account" gives revenue pe
 
 - Components (charts, KPIs, tables) leave out records waiting for approval or review (`hide_pending_records`), like the lists. Records come from `get_component_queryset(user, model)`, so a model with `own_records` is restricted to the user's own.
 - The condition text shown under a chart joins rows with their `get_logical_operator_display()` ("AND"/"OR") from the second row on.
-- Choice labels and relation names are converted for display; a `None` group key shows as `"None"`.
+- Choice labels and relation names are converted for display; a `None` group key shows as `"None"` in the user's language.
+- Charts are drawn through `EChartsConfig.whenPageReady(draw)` (`horilla_charts.js`), which waits for Django's JavaScript catalogue and the page's font. Texts the charts add themselves ("Total", "Click to view details") are translated in `horilla/locale/<lang>/LC_MESSAGES/djangojs.po`.

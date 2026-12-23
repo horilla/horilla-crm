@@ -1,3 +1,8 @@
+// Texts come from Django's JavaScript catalogue; a page without it shows them in English
+if (typeof gettext === 'undefined') {
+    window.gettext = function(text) { return text; };
+}
+
 var EChartsConfig = {
 
     // Default colors palette
@@ -19,6 +24,27 @@ var EChartsConfig = {
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
+    },
+
+    /** Whether the page reads right to left (Persian, Arabic, ...) */
+    _isRtl: function() {
+        return document.documentElement.dir === 'rtl' || getComputedStyle(document.body).direction === 'rtl';
+    },
+
+    /** Tooltip parts. Each one is isolated, so a Latin name or a number keeps its order in an RTL page */
+    _tooltipName: function(value) {
+        return '<bdi>' + this.escapeHtml(value) + '</bdi>';
+    },
+    _tooltipNumber: function(value) {
+        var text = value === null || value === undefined || value === '' || isNaN(value) ? value : this._formatAmount(value);
+        return '<bdi dir="ltr">' + this.escapeHtml(text) + '</bdi>';
+    },
+    _tooltipPercent: function(value) {
+        return '<bdi dir="ltr">' + this.escapeHtml(value) + '%</bdi>';
+    },
+    _clickHint: function(hasUrl) {
+        if (!hasUrl) return '';
+        return '<br/><i style="color: #999; font-size: 11px;">' + this.escapeHtml(gettext('Click to view details')) + '</i>';
     },
 
     isDarkMode: function() {
@@ -79,11 +105,11 @@ var EChartsConfig = {
 
     /** Radar tooltip body: only the hovered point's count (falls back to all counts) */
     _radarTooltipHtml: function(title, vals, indicator) {
-        var lines = ['<strong>' + EChartsConfig.escapeHtml(title) + '</strong>'];
+        var lines = ['<strong>' + EChartsConfig._tooltipName(title) + '</strong>'];
         var idx = EChartsConfig._radarHoveredIndex(vals, indicator);
         var from = idx >= 0 ? idx : 0, to = idx >= 0 ? idx + 1 : Math.min(vals.length, indicator.length);
         for (var i = from; i < to; i++) {
-            lines.push(EChartsConfig.escapeHtml(indicator[i].name) + ': <strong>' + EChartsConfig.escapeHtml(vals[i]) + '</strong>');
+            lines.push(EChartsConfig._tooltipName(indicator[i].name) + ': <strong>' + EChartsConfig._tooltipNumber(vals[i]) + '</strong>');
         }
         return lines.join('<br/>');
     },
@@ -93,8 +119,8 @@ var EChartsConfig = {
         var self = this;
         return function(params) {
             var hasUrl = (urls && urls.length > 0) || self._dataHasUrl(params.data);
-            return params.marker + ' ' + EChartsConfig.escapeHtml(params.seriesName) + ': ' + EChartsConfig.escapeHtml(params.value) +
-                (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : '');
+            return params.marker + ' ' + EChartsConfig._tooltipName(params.seriesName) + ': ' + EChartsConfig._tooltipNumber(params.value) +
+                EChartsConfig._clickHint(hasUrl);
         };
     },
 
@@ -102,17 +128,15 @@ var EChartsConfig = {
     _lineAreaTooltipFormatter: function() {
         return function(params) {
             if (!params || !params.length) return '';
-            var tooltip = '<strong>' + EChartsConfig.escapeHtml(params[0].axisValue) + '</strong><br/>';
+            var tooltip = '<strong>' + EChartsConfig._tooltipName(params[0].axisValue) + '</strong><br/>';
             for (var i = 0; i < params.length; i++) {
                 var param = params[i];
                 var v = param.data && typeof param.data === 'object' && param.data.value !== undefined
                     ? param.data.value
                     : param.value;
                 var hasUrl = param.data && param.data.url && param.data.url !== '#';
-                tooltip += param.marker + ' ' + EChartsConfig.escapeHtml(param.seriesName) + ': ' + EChartsConfig.escapeHtml(v);
-                if (hasUrl) {
-                    tooltip += '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>';
-                }
+                tooltip += param.marker + ' ' + EChartsConfig._tooltipName(param.seriesName) + ': ' + EChartsConfig._tooltipNumber(v);
+                tooltip += EChartsConfig._clickHint(hasUrl);
                 tooltip += '<br/>';
             }
             return tooltip;
@@ -140,13 +164,48 @@ var EChartsConfig = {
     },
 
     commonStyles: {
-        fontFamily: "'Inter', sans-serif",
+        // The page's own font, which has the letters of its language. ECharts measures text
+        // apart from the page, so letters it borrows from a fallback font would be measured
+        // narrower than they are drawn (legend names covering each other in Persian).
+        get fontFamily() {
+            return getComputedStyle(document.body).fontFamily || "'Inter', sans-serif";
+        },
         fontSize: 12,
         legendFontSize: 12,
         axisFontSize: 11
     },
 
+    /**
+     * Run ``draw`` once the page has its translations and its font. On a full page load a
+     * chart's script runs before both: its texts would stay English, and its legend would
+     * be laid out for the widths of another font.
+     */
+    whenPageReady: function(draw) {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.whenPageReady(draw), { once: true });
+        } else if (document.fonts) {
+            document.fonts.ready.then(draw);
+        } else {
+            draw();
+        }
+    },
+
     getChartOption: function(config) {
+        const option = this._buildChartOption(config);
+        // Also for the texts that name no font of their own
+        option.textStyle = { fontFamily: this.commonStyles.fontFamily, ...option.textStyle };
+        // Kept inside the chart: a dashboard card cuts off what sticks out of it
+        if (option.tooltip) {
+            option.tooltip = {
+                confine: true,
+                extraCssText: 'max-width:100%;max-height:70vh;overflow-y:auto;box-sizing:border-box;white-space:normal;',
+                ...option.tooltip
+            };
+        }
+        return option;
+    },
+
+    _buildChartOption: function(config) {
         const { type, labels, data, colors, labelField, stackedData, hasMultipleGroups, urls } = config;
         const chartColors = this.defaultColors;
 
@@ -223,6 +282,11 @@ var EChartsConfig = {
         };
     },
 
+    /** Grid of a line drawn from edge to edge: room for half of the last label */
+    getEdgeToEdgeGridConfig: function() {
+        return { ...this.getGridConfig(), right: 24 };
+    },
+
     getGridConfig: function() {
         return {
             left: '3%',
@@ -287,8 +351,8 @@ var EChartsConfig = {
                 trigger: 'item',
                 formatter: function(params) {
                     var hasUrl = self._dataHasUrl(params.data);
-                    return EChartsConfig.escapeHtml(params.seriesName) + '<br/>' + EChartsConfig.escapeHtml(params.name) + ': ' + EChartsConfig.escapeHtml(params.value) + ' (' + params.percent + '%)' +
-                        (hasUrl ? '<br/><i>Click to view details</i>' : '');
+                    return EChartsConfig._tooltipName(params.seriesName) + '<br/>' + EChartsConfig._tooltipName(params.name) + ': ' + EChartsConfig._tooltipNumber(params.value) + ' (' + EChartsConfig._tooltipPercent(params.percent) + ')' +
+                        EChartsConfig._clickHint(hasUrl);
                 }
             },
             legend: this.getLegendConfig(),
@@ -340,8 +404,8 @@ var EChartsConfig = {
                 trigger: 'item',
                 formatter: function(params) {
                     var hasUrl = self._dataHasUrl(params.data);
-                    return EChartsConfig.escapeHtml(params.seriesName) + '<br/>' + EChartsConfig.escapeHtml(params.name) + ': ' + EChartsConfig.escapeHtml(params.value) + ' (' + params.percent + '%)' +
-                        (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : '');
+                    return EChartsConfig._tooltipName(params.seriesName) + '<br/>' + EChartsConfig._tooltipName(params.name) + ': ' + EChartsConfig._tooltipNumber(params.value) + ' (' + EChartsConfig._tooltipPercent(params.percent) + ')' +
+                        EChartsConfig._clickHint(hasUrl);
                 }
             },
             legend: Object.assign({}, this.getLegendConfig(), { data: pieData.map(function(d) { return d.name; }) }),
@@ -390,7 +454,7 @@ var EChartsConfig = {
                 label: {
                     show: true,
                     position: 'center',
-                    formatter: '{label|Total}\n{value|' + total + '}',
+                    formatter: '{label|' + gettext('Total') + '}\n{value|' + total + '}',
                     rich: {
                         label: { fontSize: 14, color: '#8a8f98', lineHeight: 22, align: 'center' },
                         value: { fontSize: 28, fontWeight: 'bold', color: this.getTextColor(), lineHeight: 36, align: 'center' }
@@ -520,7 +584,7 @@ var EChartsConfig = {
                 show: true,
                 type: 'scroll'
             },
-            grid: this.getGridConfig(),
+            grid: this.getEdgeToEdgeGridConfig(),
             xAxis: {
                 type: 'category',
                 data: labels,
@@ -587,12 +651,12 @@ var EChartsConfig = {
         return function(params) {
             var rows = Array.isArray(params) ? params : [params];
             if (!rows.length) return '';
-            var html = '<strong>' + self.escapeHtml(rows[0].axisValueLabel || rows[0].name) + '</strong>';
+            var html = '<strong>' + self._tooltipName(rows[0].axisValueLabel || rows[0].name) + '</strong>';
             rows.forEach(function(row) {
                 var value = self._pointValue(row.data);
                 if (value === null || value === undefined) return;
-                html += '<br/>' + row.marker + ' ' + self.escapeHtml(row.seriesName) + ': ' +
-                    self.escapeHtml(self._formatAmount(value));
+                html += '<br/>' + row.marker + ' ' + self._tooltipName(row.seriesName) + ': ' +
+                    self._tooltipNumber(value);
             });
             return html;
         };
@@ -672,7 +736,7 @@ var EChartsConfig = {
             ...this.getAnimationConfig(),
             tooltip: { trigger: 'axis', formatter: this._forecastAxisTooltip() },
             legend: { ...this.getLegendConfig(), show: true, type: 'scroll' },
-            grid: this.getGridConfig(),
+            grid: this.getEdgeToEdgeGridConfig(),
             xAxis: {
                 type: 'category',
                 data: categories,
@@ -700,7 +764,7 @@ var EChartsConfig = {
         var palette = this.defaultColors;
         var categories = (stackedData && stackedData.categories) || [];
         var target = Number((stackedData && stackedData.target) || 0);
-        var targetLabel = (stackedData && stackedData.targetLabel) || 'Target';
+        var targetLabel = (stackedData && stackedData.targetLabel) || gettext('Target');
         var items = (stackedData && stackedData.series) || [];
         var series = items.map(function(item, index) {
             var entry = {
@@ -736,10 +800,11 @@ var EChartsConfig = {
                 trigger: 'item',
                 formatter: function(param) {
                     var value = self._pointValue(param.data);
-                    var text = '<strong>' + self.escapeHtml(param.name) + '</strong><br/>' + param.marker + ' ' +
-                        self.escapeHtml(param.seriesName) + ': ' + self.escapeHtml(self._formatAmount(value));
+                    var text = '<strong>' + self._tooltipName(param.name) + '</strong><br/>' + param.marker + ' ' +
+                        self._tooltipName(param.seriesName) + ': ' + self._tooltipNumber(value);
                     if (target > 0) {
-                        text += ' (' + Math.round(Number(value || 0) / target * 100) + '% of target)';
+                        var percent = self._tooltipPercent(Math.round(Number(value || 0) / target * 100));
+                        text += ' (' + gettext('%(percent)s of target').replace('%(percent)s', percent) + ')';
                     }
                     return text;
                 }
@@ -827,8 +892,8 @@ var EChartsConfig = {
                 trigger: 'item',
                 formatter: function(params) {
                     var hasUrl = self._dataHasUrl(params.data);
-                    return EChartsConfig.escapeHtml(params.seriesName) + '<br/>' + EChartsConfig.escapeHtml(params.name) + ': ' + EChartsConfig.escapeHtml(params.value) +
-                        (hasUrl ? '<br/><i>Click to view details</i>' : '');
+                    return EChartsConfig._tooltipName(params.seriesName) + '<br/>' + EChartsConfig._tooltipName(params.name) + ': ' + EChartsConfig._tooltipNumber(params.value) +
+                        EChartsConfig._clickHint(hasUrl);
                 }
             },
             legend: this.getLegendConfig(),
@@ -913,7 +978,7 @@ var EChartsConfig = {
                 trigger: 'item',
                 formatter: function(params) {
                     const hasUrl = params.data[2] && params.data[2] !== '#';
-                    return `${EChartsConfig.escapeHtml(params.seriesName)}: ${EChartsConfig.escapeHtml(params.data[1])}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : ''}`;
+                    return `${EChartsConfig._tooltipName(params.seriesName)}: ${EChartsConfig._tooltipNumber(params.data[1])}${EChartsConfig._clickHint(hasUrl)}`;
                 }
             },
             legend: {
@@ -983,12 +1048,12 @@ var EChartsConfig = {
                     const hasUrl = d && d.url && d.url !== '#';
                     return (
                         (params.treePathInfo && params.treePathInfo.length
-                            ? params.treePathInfo.map(function(p) { return EChartsConfig.escapeHtml(p.name); }).join(' / ')
-                            : EChartsConfig.escapeHtml(params.name)) +
+                            ? params.treePathInfo.map(function(p) { return EChartsConfig._tooltipName(p.name); }).join(' / ')
+                            : EChartsConfig._tooltipName(params.name)) +
                         '<br/>' +
-                        (labelField ? EChartsConfig.escapeHtml(labelField) + ': ' : '') +
-                        EChartsConfig.escapeHtml(params.value) +
-                        (hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : '')
+                        (labelField ? EChartsConfig._tooltipName(labelField) + ': ' : '') +
+                        EChartsConfig._tooltipNumber(params.value) +
+                        EChartsConfig._clickHint(hasUrl)
                     );
                 }
             },
@@ -1078,7 +1143,7 @@ var EChartsConfig = {
                 show: true,
                 type: 'scroll'
             },
-            grid: this.getGridConfig(),
+            grid: this.getEdgeToEdgeGridConfig(),
             xAxis: {
                 type: 'category',
                 boundaryGap: false,
@@ -1150,7 +1215,7 @@ var EChartsConfig = {
 
     getStackedVerticalChartOption: function(stackedData, colors, labelField, urls, opts) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         opts = opts || {};
@@ -1247,7 +1312,7 @@ var EChartsConfig = {
                         ? param.data.value
                         : param.value;
                     const hasUrl = param.data && param.data.url && param.data.url !== '#';
-                    return `<strong>${EChartsConfig.escapeHtml(param.name)}</strong><br/>${param.marker} ${EChartsConfig.escapeHtml(param.seriesName)}: ${EChartsConfig.escapeHtml(v)}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : ''}`;
+                    return `<strong>${EChartsConfig._tooltipName(param.name)}</strong><br/>${param.marker} ${EChartsConfig._tooltipName(param.seriesName)}: ${EChartsConfig._tooltipNumber(v)}${EChartsConfig._clickHint(hasUrl)}`;
                 }
             },
             legend: dualLegend,
@@ -1291,7 +1356,7 @@ var EChartsConfig = {
     // Stacked Horizontal Chart Configuration (dual legend when two groups)
     getStackedHorizontalChartOption: function(stackedData, colors, labelField, urls, opts) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getBarChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getBarChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         opts = opts || {};
@@ -1387,7 +1452,7 @@ var EChartsConfig = {
                     const v = param.data && typeof param.data === 'object' && param.data.value !== undefined
                         ? param.data.value : param.value;
                     const hasUrl = param.data && param.data.url && param.data.url !== '#';
-                    return `<strong>${EChartsConfig.escapeHtml(param.name)}</strong><br/>${param.marker} ${EChartsConfig.escapeHtml(param.seriesName)}: ${EChartsConfig.escapeHtml(v)}${hasUrl ? '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>' : ''}`;
+                    return `<strong>${EChartsConfig._tooltipName(param.name)}</strong><br/>${param.marker} ${EChartsConfig._tooltipName(param.seriesName)}: ${EChartsConfig._tooltipNumber(v)}${EChartsConfig._clickHint(hasUrl)}`;
                 }
             },
             legend: dualLegend,
@@ -1468,7 +1533,7 @@ var EChartsConfig = {
     // Heatmap Configuration
     getHeatmapChartOption: function(stackedData, colors, labelField, urls, opts) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         opts = opts || {};
@@ -1483,7 +1548,7 @@ var EChartsConfig = {
         let heatData = built.heatData;
         let maxVal = built.maxVal;
         if (categories.length === 0 || yNames.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         const catIds = originalCats.map(function(_, i) { return '__g_' + i + '__'; });
@@ -1557,11 +1622,8 @@ var EChartsConfig = {
                     const val = params.data[2];
                     const xLabel = categories[xIdx] != null ? categories[xIdx] : xIdx;
                     const yLabel = yNames[yIdx] != null ? yNames[yIdx] : yIdx;
-                    let s = EChartsConfig.escapeHtml(xLabel) + ' × ' + EChartsConfig.escapeHtml(yLabel) + '<br/><strong>' + EChartsConfig.escapeHtml(val) + '</strong>';
-                    if (urls && urls[xIdx] && urls[xIdx] !== '#') {
-                        s += '<br/><i style="color: #999; font-size: 11px;">Click to view details</i>';
-                    }
-                    return s;
+                    let s = EChartsConfig._tooltipName(xLabel) + ' × ' + EChartsConfig._tooltipName(yLabel) + '<br/><strong>' + EChartsConfig._tooltipNumber(val) + '</strong>';
+                    return s + EChartsConfig._clickHint(urls && urls[xIdx] && urls[xIdx] !== '#');
                 }
             },
             grid: [
@@ -1734,7 +1796,7 @@ var EChartsConfig = {
 
     getSankeyChartOption: function(stackedData, colors, labelField, urls) {
         if (!stackedData || !stackedData.categories || !stackedData.series || stackedData.series.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         const palette = this.defaultColors;
@@ -1745,7 +1807,7 @@ var EChartsConfig = {
         const rightTargets = built.rightTargets || [];
 
         if (links.length === 0) {
-            return this.getColumnChartOption(['No Data'], [0], this.defaultColors, labelField);
+            return this.getColumnChartOption([gettext('No Data')], [0], this.defaultColors, labelField);
         }
 
         const textColor = this.getTextColor();
@@ -1827,11 +1889,11 @@ var EChartsConfig = {
                     if (params.dataType === 'edge') {
                         var tgt = params.data.target;
                         if (rightIdToLabel[tgt] != null) tgt = rightIdToLabel[tgt];
-                        return EChartsConfig.escapeHtml(params.data.source) + ' → ' + EChartsConfig.escapeHtml(tgt) + '<br/><strong>' + EChartsConfig.escapeHtml(params.data.value) + '</strong>';
+                        return EChartsConfig._tooltipName(params.data.source) + (EChartsConfig._isRtl() ? ' ← ' : ' → ') + EChartsConfig._tooltipName(tgt) + '<br/><strong>' + EChartsConfig._tooltipNumber(params.data.value) + '</strong>';
                     }
                     if (params.dataType === 'node') {
                         if (rightIdToLabel[params.name] != null) return EChartsConfig.escapeHtml(rightIdToLabel[params.name]);
-                        return EChartsConfig.escapeHtml(params.name);
+                        return EChartsConfig._tooltipName(params.name);
                     }
                     return '';
                 }
@@ -1899,7 +1961,7 @@ var EChartsConfig = {
     // Radar chart — single dimension: one polygon over labels as axes
     getRadarChartOption: function(labels, data, colors, labelField, urls) {
         if (!labels || labels.length === 0) {
-            return this.getPieChartOption(['No Data'], [0], colors, labelField, urls);
+            return this.getPieChartOption([gettext('No Data')], [0], colors, labelField, urls);
         }
 
         function toNum(v) {
@@ -1960,7 +2022,7 @@ var EChartsConfig = {
                 areaStyle: { opacity: 0.2 },
                 data: [{
                     value: values,
-                    name: labelField || 'Value'
+                    name: labelField || gettext('Value')
                 }]
             }]
         };
@@ -2032,7 +2094,7 @@ var EChartsConfig = {
         const categories = stackedData.categories;
         const seriesList = stackedData.series;
         if (!categories || categories.length === 0 || !seriesList || seriesList.length === 0) {
-            return this.getRadarChartOption(['No Data'], [0], this.defaultColors, labelField, urls);
+            return this.getRadarChartOption([gettext('No Data')], [0], this.defaultColors, labelField, urls);
         }
 
         opts = opts || {};
@@ -2052,7 +2114,7 @@ var EChartsConfig = {
 
         const built = this.buildRadarFromStacked(originalStacked, palette, opts.legendSelected || null);
         if (!built.indicator.length || !built.radarData.length) {
-            return this.getRadarChartOption(['No Data'], [0], this.defaultColors, labelField, urls);
+            return this.getRadarChartOption([gettext('No Data')], [0], this.defaultColors, labelField, urls);
         }
 
         const textColor = this.getTextColor();
@@ -2193,7 +2255,7 @@ var EChartsConfig = {
             }
             if (nodes.length === 0) {
                 nodes.push({
-                    name: '(none)',
+                    name: gettext('(none)'),
                     value: 1,
                     itemStyle: {
                         color: self.isDarkMode() ? '#374151' : '#e5e7eb',
@@ -2235,7 +2297,7 @@ var EChartsConfig = {
                 chartInstance.setOption({
                     series: [{
                         id: 'sankey-main',
-                        data: [{ name: '(none)', depth: 0 }],
+                        data: [{ name: gettext('(none)'), depth: 0 }],
                         links: []
                     }]
                 });

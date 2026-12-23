@@ -283,6 +283,7 @@ Migrations are gitignored in this repository: after pulling, run `python manage.
 | `tests.py` | Onboarding per company and builder rules, component description and required fields (a condition is **not** required), default-toggle hint, `HomeDashboardScopeTests` (scopes rule on all three dashboards, My links list the counted records, My Win / Loss, layout order, personal job cards) |
 | `test_conditions.py` | `ApplyConditionsLogicTests` (AND/OR joining, first row ignored, skipped rows), `SpecialConditionTests`, `ComponentFilterUrlTests`, `WindowDateOperatorTests` (the windows, Last 6 Months = this month plus five before, open-ended windows) |
 | `test_component_form.py` | `ComponentFormOrConditionsTests`, `StageFunnelTests`, `DateBucketTests`, `TargetChartTests` (Target Field on all four chart types, the missing-target message), plus the Current User, number-column, table-extras and Divide By tests |
+| `test_chart_labels.py` | Not Equals with several values, date windows and the lists they open, periods of the formatter's calendar, names instead of ids, one series per value, labels in the user's language |
 | `test_tour.py` | The dashboards guided tour |
 
 Run with `python manage.py test horilla.contrib.dashboard`.

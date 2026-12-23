@@ -108,14 +108,13 @@ class HistoryDatetimeShamsiTests(IsolatedHistoryRegistryMixin, SimpleTestCase):
         """fa history_datetime uses Shamsi year digits without Gregorian/AM-PM."""
         with override("fa"):
             text = str(history_datetime(datetime(2026, 8, 19, 15, 7, 13)))
-        self.assertIn("۱۴۰۵", text)
-        self.assertNotIn("1405", text)
+        self.assertIn("1405", text)
         self.assertNotIn("2026", text)
         self.assertNotIn("بعد از ظهر", text)
         self.assertNotIn("قبل از ظهر", text)
         self.assertNotIn("PM", text)
         self.assertNotIn("AM", text)
-        self.assertNotRegex(text, r"[0-9]:[0-9]")
+        self.assertNotRegex(text, r"[۰-۹]")
 
     def test_twelve_hour_format_renders_as_24_hour_without_ampm(self):
         """12-hour user format still renders 24-hour Shamsi without AM/PM."""
@@ -127,33 +126,29 @@ class HistoryDatetimeShamsiTests(IsolatedHistoryRegistryMixin, SimpleTestCase):
             text = str(
                 format_shamsi(datetime(2026, 8, 19, 20, 1, 59), user=user, company=None)
             )
-        self.assertIn("۱۴۰۵", text)
-        self.assertIn("۲۰:۰۱", text)
-        self.assertNotIn("20:01", text)
-        self.assertNotIn("۲۰:۰۱:۵۹", text)
+        self.assertIn("1405", text)
+        self.assertIn("20:01", text)
         self.assertNotIn("20:01:59", text)
         self.assertNotIn("08:01:59", text)
         self.assertNotIn("بعد از ظهر", text)
         self.assertNotIn("PM", text)
 
-    def test_date_only_uses_persian_digits(self):
-        """Date-only values render Shamsi with Persian digits."""
+    def test_date_only_uses_ascii_digits(self):
+        """Date-only values render Shamsi with ASCII digits."""
         with override("fa"):
             text = str(history_datetime(date(2026, 8, 19)))
-        self.assertIn("۱۴۰۵", text)
-        self.assertNotIn("1405", text)
+        self.assertIn("1405", text)
 
     def test_localized_persian_gregorian_converts_to_shamsi(self):
         """Localized Persian Gregorian strings convert to Shamsi display."""
         with override("fa"):
             text = str(history_datetime("19 اوت 2026، ساعت 8:27"))
-        self.assertIn("۱۴۰۵", text)
+        self.assertIn("1405", text)
         self.assertNotIn("اوت", text)
         self.assertNotIn("2026", text)
         self.assertNotIn("ساعت", text)
-        self.assertIn("۰۸:۲۷", text)
-        self.assertNotIn("08:27", text)
-        self.assertNotIn("۰۸:۲۷:۰۰", text)
+        self.assertIn("08:27", text)
+        self.assertNotIn("08:27:00", text)
 
     def test_other_languages_keep_the_default_format(self):
         """Outside Persian the formatter defers and the Gregorian format stays."""
@@ -182,8 +177,8 @@ class HistoryDatetimeShamsiTests(IsolatedHistoryRegistryMixin, SimpleTestCase):
             )
             text = str(format_history_datetime_as_jalali(stored, user=user))
             self.assertEqual(text, str(format_shamsi(value, user=user)))
-        self.assertIn("۱۴۰۵-۰۷-۰۸", text)
-        self.assertIn("۰۲:۵۹", text)
+        self.assertIn("1405-07-08", text)
+        self.assertIn("02:59", text)
 
     def test_date_diff_values_are_not_shifted(self):
         """A date has no time to shift, so a viewer west of UTC still sees the

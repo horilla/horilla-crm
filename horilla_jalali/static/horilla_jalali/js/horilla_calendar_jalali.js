@@ -575,7 +575,7 @@
         return formatWithPersianCalendar(date, { weekday: style || "long" });
     }
 
-    /** e.g. یکشنبه ۲۱ مرداد 1405 */
+    /** e.g. یکشنبه 21 مرداد 1405 */
     function formatJalaliDayHeaderFull(date) {
         var weekday = getJalaliWeekdayName(date, "long");
         var day = getJalaliDayNumber(date);
@@ -588,13 +588,10 @@
     }
 
     function getJalaliDayNumber(date) {
-        return formatWithPersianCalendar(date, {
-            day: "numeric",
-            numberingSystem: "arabext",
-        });
+        return formatWithPersianCalendar(date, { day: "numeric" });
     }
 
-    /** e.g. یکشنبه ۲۱ مرداد */
+    /** e.g. یکشنبه 21 مرداد */
     function formatJalaliDayHeaderWeek(date) {
         var weekday = getJalaliWeekdayName(date, "long");
         var day = getJalaliDayNumber(date);
@@ -1454,29 +1451,21 @@
     ];
     var JALALI_SEASON_NAMES = ["بهار", "تابستان", "پاییز", "زمستان"];
 
-    function toPersianDigits(value) {
-        return String(value).replace(/\d/g, function (digit) {
-            return "۰۱۲۳۴۵۶۷۸۹".charAt(Number(digit));
-        });
-    }
-
     /** Local-midnight Date for a Shamsi day (the timeline compares local dates). */
     function jalaliPartsToLocalDate(year, month, day) {
         var parts = jalaliToGregorianParts(year, month, day);
         return new Date(parts.year, parts.month - 1, parts.day);
     }
 
-    /** e.g. ۱۱ آبان ۱۴۰۵ */
+    /** e.g. 11 آبان 1405 */
     function formatJalaliDayMonthYear(date) {
         var parts = getJalaliPartsFromDate(date);
-        return toPersianDigits(
-            parts.day + " " + JALALI_MONTH_NAMES[parts.month - 1] + " " + parts.year
-        );
+        return parts.day + " " + JALALI_MONTH_NAMES[parts.month - 1] + " " + parts.year;
     }
 
     /**
      * Calendar for the generic timeline view (timeline_view.html): Shamsi
-     * month and season columns, Persian labels. Bars stay on the
+     * month and season columns, Persian month names. Bars stay on the
      * Gregorian ISO dates the server sends.
      */
     var JALALI_TIMELINE_CALENDAR = {
@@ -1497,25 +1486,23 @@
         },
         formatDate: function (date) {
             var parts = getJalaliPartsFromDate(date);
-            return toPersianDigits(
-                parts.year + "/" + padDatePart(parts.month) + "/" + padDatePart(parts.day)
-            );
+            return parts.year + "/" + padDatePart(parts.month) + "/" + padDatePart(parts.day);
         },
         formatDay: function (date) {
-            return toPersianDigits(getJalaliPartsFromDate(date).day);
+            return String(getJalaliPartsFromDate(date).day);
         },
         formatMonth: function (date) {
             var parts = getJalaliPartsFromDate(date);
-            return toPersianDigits(JALALI_MONTH_NAMES[parts.month - 1] + " " + parts.year);
+            return JALALI_MONTH_NAMES[parts.month - 1] + " " + parts.year;
         },
         formatWeek: function (date) {
             var parts = getJalaliPartsFromDate(date);
-            return toPersianDigits(parts.day + " " + JALALI_MONTH_NAMES[parts.month - 1]);
+            return parts.day + " " + JALALI_MONTH_NAMES[parts.month - 1];
         },
         formatQuarter: function (monthStart) {
             var parts = getJalaliPartsFromDate(monthStart);
             var season = JALALI_SEASON_NAMES[Math.floor((parts.month - 1) / 3)];
-            return toPersianDigits(season + " " + parts.year);
+            return season + " " + parts.year;
         },
         formatRange: function (start, end) {
             return formatJalaliDayMonthYear(start) + " – " + formatJalaliDayMonthYear(end);

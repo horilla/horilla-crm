@@ -96,15 +96,15 @@ SHAMSI_SEASONS = ("بهار", "تابستان", "پاییز", "زمستان")
 
 def format_shamsi_period(period: str, day: date) -> str:
     """
-    Short name of the Shamsi period holding ``day``: ``"۵ دی"`` (the week's first
-    day), ``"دی ۱۴۰۵"``, ``"زمستان ۱۴۰۵"`` (a quarter is a season), ``"۱۴۰۵"``.
+    Short name of the Shamsi period holding ``day``: ``"05 دی"`` (the week's first
+    day), ``"دی 1405"``, ``"زمستان 1405"`` (a quarter is a season), ``"1405"``.
     """
     start = shamsi_period_bounds(period, day)[0]
     if period == "quarter":
         shamsi = jdatetime.date.fromgregorian(date=start)
         season = SHAMSI_SEASONS[(shamsi.month - 1) // 3]
-        return f"{season} {to_persian_digits(str(shamsi.year))}"
-    fmt = {"week": "%-d %B", "month": "%B %Y", "year": "%Y"}[period]
+        return f"{season} {shamsi.year}"
+    fmt = {"week": "%d %B", "month": "%B %Y", "year": "%Y"}[period]
     return format_gregorian_as_jalali(start, fmt)
 
 
@@ -159,8 +159,8 @@ def drop_seconds_strftime(fmt: str) -> str:
     return re.sub(r"\s+", " ", out).strip()
 
 
-def to_persian_datetime_digits(text: str) -> str:
-    """Persian digits for the whole datetime; drop seconds from HH:MM:SS."""
+def to_ascii_datetime_digits(text: str) -> str:
+    """ASCII digits for the whole datetime; drop seconds from HH:MM:SS."""
     if not text:
         return text
     prefix = suffix = ""
@@ -170,7 +170,7 @@ def to_persian_datetime_digits(text: str) -> str:
         inner = inner[1:-1]
     inner = strip_ampm_suffix(to_ascii_digits(inner))
     inner = _SECONDS_TAIL.sub(r"\1", inner)
-    return f"{prefix}{to_persian_digits(inner)}{suffix}"
+    return f"{prefix}{inner}{suffix}"
 
 
 def to_24h_strftime(fmt: str) -> str:
@@ -228,7 +228,11 @@ def preserve_rtl_datetime_order(text: str) -> str:
 
 
 def format_gregorian_as_jalali(value: date | datetime | time, fmt: str) -> str:
-    """Format a Gregorian value using Jalali calendar parts and Persian names."""
+    """
+    Format a Gregorian value using Jalali calendar parts and Persian names.
+
+    The digits are ASCII, like the amounts, axes and form inputs beside the dates.
+    """
     if isinstance(value, time) and not isinstance(value, datetime):
         return value.strftime(fmt)
 
@@ -237,12 +241,12 @@ def format_gregorian_as_jalali(value: date | datetime | time, fmt: str) -> str:
         jalali_value = jdatetime.datetime.fromgregorian(
             datetime=value, locale=jdatetime.FA_LOCALE
         )
-        formatted = to_persian_datetime_digits(
+        formatted = to_ascii_datetime_digits(
             strip_ampm_suffix(jalali_value.strftime(jalali_fmt))
         )
         return preserve_rtl_datetime_order(formatted)
     jalali_value = jdatetime.date.fromgregorian(date=value, locale=jdatetime.FA_LOCALE)
-    return to_persian_digits(jalali_value.strftime(jalali_fmt))
+    return to_ascii_digits(jalali_value.strftime(jalali_fmt))
 
 
 _BIDI_MARKS = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")

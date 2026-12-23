@@ -477,7 +477,7 @@ msgid "Tasks Due This Week"
 msgstr "وظایف این هفته"
 
 msgid "Overdue tasks and tasks due in the next 7 days"
-msgstr "وظایف عقب‌افتاده و وظایفی که تا ۷ روز آینده سررسید دارند"
+msgstr "وظایف عقب‌افتاده و وظایفی که تا 7 روز آینده سررسید دارند"
 
 msgid "No tasks due this week. You're all caught up!"
 msgstr "این هفته وظیفه‌ای سررسید ندارد. همه‌ی کارها انجام شده است!"

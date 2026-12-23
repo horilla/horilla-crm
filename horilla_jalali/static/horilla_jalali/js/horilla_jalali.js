@@ -425,7 +425,7 @@
             autoShow: true,
             autoHide: true,
             hideAfterChange: true,
-            persianDigits: true,
+            persianDigits: false,
             time: false,
             zIndex: 10050,
         });

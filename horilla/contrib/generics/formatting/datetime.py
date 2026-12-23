@@ -18,7 +18,8 @@ class DateTimeFormatter:
     Format and parse date/datetime/time with user/company preferences.
 
     Extension apps may subclass via ``DateTimeFormatterExtension`` and override
-    ``format_*`` / ``parse_*`` / ``period_bounds`` (e.g. Jalali).
+    ``format_*`` / ``parse_*`` / ``period_bounds`` / ``format_period``
+    (e.g. Jalali).
     """
 
     def format(self, value, user=None, company=None, convert_timezone=True):
@@ -73,12 +74,12 @@ class DateTimeFormatter:
 
     def period_bounds(self, period, day, *, user=None):
         """
-        Return the inclusive ``(start, end)`` dates of the ``"week"`` or
-        ``"month"`` that contains ``day``, or ``(None, None)`` for another
-        ``period``.
+        Return the inclusive ``(start, end)`` dates of the ``"week"``,
+        ``"month"``, ``"quarter"`` or ``"year"`` that contains ``day``, or
+        ``(None, None)`` for another ``period``.
 
         Gregorian, with weeks starting on Monday. Calendar extensions (e.g.
-        Jalali) override this, so "This Week" and "This Month" follow the
+        Jalali) override this, so "This Month" and charts by month follow the
         calendar the user reads dates in.
         """
         if period == "week":
@@ -88,7 +89,27 @@ class DateTimeFormatter:
             start = day.replace(day=1)
             next_month = (start + timedelta(days=31)).replace(day=1)
             return start, next_month - timedelta(days=1)
+        if period == "quarter":
+            start = day.replace(month=(day.month - 1) // 3 * 3 + 1, day=1)
+            next_quarter = (start + timedelta(days=100)).replace(day=1)
+            return start, next_quarter - timedelta(days=1)
+        if period == "year":
+            return day.replace(month=1, day=1), day.replace(month=12, day=31)
         return None, None
+
+    def format_period(self, period, day, *, user=None):
+        """
+        Short name of the ``"week"``, ``"month"``, ``"quarter"`` or ``"year"``
+        that contains ``day``, as on a chart's axis: ``"05 Jan"`` (the week's
+        first day), ``"Jan 2026"``, ``"Q1 2026"``, ``"2026"``.
+
+        Calendar extensions override it together with ``period_bounds``.
+        """
+        start = self.period_bounds(period, day, user=user)[0]
+        if period == "quarter":
+            return f"Q{(start.month - 1) // 3 + 1} {start.year}"
+        fmt = {"week": "%d %b", "month": "%b %Y", "year": "%Y"}[period]
+        return self.format_date(start, fmt, user=user)
 
     def parse_datetime(self, value, *, user=None):
         """Parse a datetime string into a Gregorian ``datetime`` (or ``None``)."""

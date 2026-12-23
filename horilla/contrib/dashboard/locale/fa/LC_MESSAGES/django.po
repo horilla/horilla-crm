@@ -947,25 +947,25 @@ msgid "This Fiscal Year"
 msgstr "این سال مالی"
 
 msgid "Next 7 Days"
-msgstr "۷ روز آینده"
+msgstr "7 روز آینده"
 
 msgid "Next 30 Days"
-msgstr "۳۰ روز آینده"
+msgstr "30 روز آینده"
 
 msgid "Last 7 Days"
-msgstr "۷ روز گذشته"
+msgstr "7 روز گذشته"
 
 msgid "Last 30 Days"
-msgstr "۳۰ روز گذشته"
+msgstr "30 روز گذشته"
 
 msgid "Last 6 Months"
-msgstr "۶ ماه گذشته"
+msgstr "6 ماه گذشته"
 
 msgid "In the Past"
 msgstr "در گذشته"
 
 msgid "Up to Next 7 Days"
-msgstr "تا ۷ روز آینده"
+msgstr "تا 7 روز آینده"
 
 msgid "Home dashboard"
 msgstr "داشبورد خانه"
@@ -1073,3 +1073,39 @@ msgstr "چیدمان نامعتبر است."
 
 msgid "Invalid layout: the components must match the ones on the dashboard."
 msgstr "چیدمان نامعتبر است: مؤلفه‌ها باید با مؤلفه‌های داشبورد یکی باشند."
+
+#, python-format
+msgid "Preview for %(component)s component"
+msgstr "پیش‌نمایش مؤلفه‌ی %(component)s"
+
+msgid "Select chart type to see preview"
+msgstr "برای دیدن پیش‌نمایش، نوع نمودار را انتخاب کنید"
+
+msgid "Chart type not supported"
+msgstr "این نوع نمودار پشتیبانی نمی‌شود"
+
+msgid "Count of records"
+msgstr "تعداد رکوردها"
+
+msgid "Range"
+msgstr "بازه"
+
+#, python-format
+msgid "%(field)s (%(period)s)"
+msgstr "%(field)s (%(period)s)"
+
+msgid "Category"
+msgstr "دسته"
+
+msgid "No data available"
+msgstr "داده‌ای موجود نیست"
+
+msgid "No KPI data available"
+msgstr "داده‌ای برای این شاخص موجود نیست"
+
+msgid "Component not found"
+msgstr "مؤلفه پیدا نشد"
+
+#, python-format
+msgid "Error: %(error)s"
+msgstr "خطا: %(error)s"

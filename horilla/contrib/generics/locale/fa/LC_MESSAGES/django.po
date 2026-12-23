@@ -989,7 +989,7 @@ msgstr "تعداد رکوردها"
 
 #, python-format
 msgid "%(metric)s of %(field)s"
-msgstr "%(metric)s از %(field)s"
+msgstr "%(metric)s %(field)s"
 
 msgid "(empty)"
 msgstr "(خالی)"

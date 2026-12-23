@@ -75,3 +75,24 @@ msgstr "اعلانی وجود ندارد"
 
 msgid "Select an Option"
 msgstr "یک گزینه را انتخاب کنید"
+
+msgid "Click to view details"
+msgstr "برای دیدن جزئیات کلیک کنید"
+
+msgid "%(percent)s of target"
+msgstr "%(percent)s از هدف"
+
+msgid "Total"
+msgstr "مجموع"
+
+msgid "Target"
+msgstr "هدف"
+
+msgid "Value"
+msgstr "مقدار"
+
+msgid "No Data"
+msgstr "بدون داده"
+
+msgid "(none)"
+msgstr "(هیچ‌کدام)"

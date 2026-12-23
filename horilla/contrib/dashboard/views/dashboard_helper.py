@@ -27,7 +27,14 @@ from horilla.urls import reverse_lazy
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
-from ..field_choice_helpers import parse_date_bucket, parse_sort
+from ..field_choice_helpers import (
+    METRIC_AGGREGATIONS,
+    get_field_label,
+    get_grouping_label,
+    get_metric_label,
+    parse_date_bucket,
+    parse_sort,
+)
 from ..model_lookup import get_model_by_name
 from ..table_extras import get_component_queryset, get_extra_columns, get_row_actions
 from ..utils import (
@@ -36,6 +43,7 @@ from ..utils import (
     apply_request_date_range,
     component_filter_url,
     date_bucket_chart_data,
+    group_text,
     hide_pending_records,
 )
 
@@ -70,8 +78,8 @@ def get_kpi_data(component, request):
 
         # Default: simple record count
         value = queryset.count()
-        metric_label = "Count"
-        field_label_str = module_name.title() if module_name else "Records"
+        metric_label = _("Count")
+        field_label_str = model._meta.verbose_name
 
         if metric_type and metric_type != "count":
             try:
@@ -87,25 +95,14 @@ def get_kpi_data(component, request):
             }
 
             if agg_key in agg_map and field_name:
-                try:
-                    field = model._meta.get_field(field_name)
-                    field_label_str = str(
-                        getattr(field, "verbose_name", field_name) or field_name
-                    )
-                except Exception:
-                    field_label_str = field_name.replace("_", " ").title()
-
+                field_label_str = get_field_label(model, field_name)
                 agg_func = agg_map[agg_key]
                 agg_result = queryset.aggregate(result=agg_func(field_name)).get(
                     "result"
                 )
                 value = agg_result or 0
 
-                metric_label = (
-                    "Average"
-                    if agg_key == "average"
-                    else agg_key.replace("_", " ").title()
-                )
+                metric_label = dict(METRIC_AGGREGATIONS)[agg_key]
 
         section_info = get_section_info_for_model(model)
 
@@ -115,7 +112,7 @@ def get_kpi_data(component, request):
             "value": float(value),
             "url": filtered_url,
             "section": section_info["section"],
-            "label": f"{metric_label} of {field_label_str}",
+            "label": get_metric_label(metric_label, field_label_str),
         }
     except Exception:
         return None
@@ -238,7 +235,11 @@ def get_report_chart_data(component, request):
             except Exception:
                 pass
 
-            labels.append(str(label_value) if label_value is not None else "Unknown")
+            labels.append(
+                group_text(label_value)
+                if label_value is not None
+                else str(_("Unknown"))
+            )
             data.append(float(item["value"]) if item["value"] is not None else 0)
 
             filter_value = item[group_by_field]
@@ -267,7 +268,7 @@ def get_report_chart_data(component, request):
                 "labels": labels,
                 "data": data,
                 "urls": urls,
-                "labelField": group_by_field.replace("_", " ").title(),
+                "labelField": get_grouping_label(model, group_by_field),
             },
             "is_from_report": True,  # Flag to identify report-based charts
             "report_name": report.name,
@@ -366,7 +367,11 @@ def get_chart_data(component, request):
             except Exception:
                 pass
 
-            labels.append(str(label_value) if label_value is not None else "Unknown")
+            labels.append(
+                group_text(label_value)
+                if label_value is not None
+                else str(_("Unknown"))
+            )
             data.append(float(item["value"]) if item["value"] is not None else 0)
 
             filter_value = item[group_by_field]
@@ -392,7 +397,7 @@ def get_chart_data(component, request):
                 "labels": labels,
                 "data": data,
                 "urls": urls,
-                "labelField": group_by_field.replace("_", " ").title(),
+                "labelField": get_grouping_label(model, group_by_field),
             },
             "is_report": component.reports is not None,
         }

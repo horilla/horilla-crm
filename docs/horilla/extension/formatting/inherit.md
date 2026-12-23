@@ -46,7 +46,7 @@ INSTALLED_APPS += ["my_calendar_extensions"]
 
 Restart the dev server after changing extensions.
 
-`period_bounds(period, day, *, user=None)` returns the inclusive `(start, end)` of the `"week"` or `"month"` holding `day` (Gregorian, Monday-first by default). `horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` calls it for the `this_week` and `this_month` presets, so an override changes what those presets mean.
+`period_bounds(period, day, *, user=None)` returns the inclusive `(start, end)` of the `"week"`, `"month"`, `"quarter"` or `"year"` holding `day` (Gregorian, Monday-first by default). `horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` calls it for the `this_week` and `this_month` presets, so an override changes what those presets mean. The relative-date filters and the dashboard charts by period follow it too, through `get_calendar_period` in the same module. `format_period(period, day, *, user=None)` names the same periods (`"Jan 2026"`, `"Q1 2026"`): override the two together.
 
 Template tags keep calling `format_datetime_value()`; that helper delegates to `get_datetime_formatter().format(...)`. List filters and bulk update call `get_datetime_formatter().parse_*(...)`.
 
@@ -58,7 +58,7 @@ Template tags keep calling `format_datetime_value()`; that helper delegates to `
 |-------|------|
 | Base class | `DateTimeFormatterExtension` (`horilla.extension.formatting`) — do **not** instantiate |
 | `_inherit_formatter` | `"<module>.<ClassName>"` — normally `DateTimeFormatter` |
-| Overrides | `format`, `format_datetime`, `format_date`, `format_time`, `parse_date`, `parse_datetime`, `period_bounds` |
+| Overrides | `format`, `format_datetime`, `format_date`, `format_time`, `parse_date`, `parse_datetime`, `period_bounds`, `format_period` |
 | `super()` | Do **not** use zero-arg `super()`; call `DateTimeFormatter.format_date(self, ...)` |
 | App order | Extension app after generics is OK; `bootstrap_extensions()` + `get_datetime_formatter()` still resolve |
 

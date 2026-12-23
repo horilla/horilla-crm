@@ -944,19 +944,19 @@ msgid "Won Revenue"
 msgstr "درآمد به‌دست‌آمده"
 
 msgid "Deals Closing in the Next 30 Days"
-msgstr "معامله‌هایی که تا ۳۰ روز آینده بسته می‌شوند"
+msgstr "معامله‌هایی که تا 30 روز آینده بسته می‌شوند"
 
 msgid "Open deals expected to close soon, earliest first"
 msgstr "معامله‌های بازی که انتظار می‌رود به‌زودی بسته شوند، به ترتیب نزدیک‌ترین"
 
 msgid "No deals closing in the next 30 days."
-msgstr "هیچ معامله‌ای در ۳۰ روز آینده بسته نمی‌شود."
+msgstr "هیچ معامله‌ای در 30 روز آینده بسته نمی‌شود."
 
 msgid "Value of deals at each stage, including closed won and lost"
 msgstr "ارزش معامله‌ها در هر مرحله، شامل برنده و بازنده"
 
 msgid "Closed-won revenue over the last 6 months"
-msgstr "درآمد معامله‌های برنده در ۶ ماه گذشته"
+msgstr "درآمد معامله‌های برنده در 6 ماه گذشته"
 
 msgid "Working with the Opportunities List"
 msgstr "کار با فهرست فرصت‌ها"

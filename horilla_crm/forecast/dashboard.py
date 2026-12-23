@@ -11,9 +11,8 @@ agree.
 """
 
 # Standard library imports
-import calendar
 import logging
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -34,7 +33,9 @@ from horilla.contrib.dashboard.utils import (
     stage_ids,
 )
 from horilla.contrib.utils.methods import get_section_info_for_model
+from horilla.extension.formatting import get_datetime_formatter
 from horilla.utils import timezone
+from horilla.utils.date_ranges import format_calendar_date, get_calendar_period
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -88,7 +89,7 @@ def _forecast_window(today=None):
     The span the forecast cards cover, as ``(start, end, label, period)``.
 
     It is the current forecast period when one is defined, otherwise the current
-    calendar quarter.
+    quarter of the user's calendar.
     """
     today = today or timezone.localdate()
     period = (
@@ -97,17 +98,35 @@ def _forecast_window(today=None):
         .first()
     )
     if period:
-        return period.start_date, period.end_date, str(period.name), period
+        return period.start_date, period.end_date, _period_label(period), period
 
-    first_month = 3 * ((today.month - 1) // 3) + 1
-    start = date(today.year, first_month, 1)
-    last_month = first_month + 2
-    end = date(today.year, last_month, calendar.monthrange(today.year, last_month)[1])
-    return start, end, f"Q{(first_month - 1) // 3 + 1} {today.year}", None
+    start, end = get_calendar_period("quarter", today)
+    return start, end, get_datetime_formatter().format_period("quarter", today), None
+
+
+def _period_label(period):
+    """
+    What a forecast period is called on a card: its name.
+
+    A standard fiscal year names its periods after Gregorian months ("December 2026"),
+    which says little to a user of another calendar. They get the month of their own
+    calendar, or the dates when the period is not one of its months.
+    """
+    start, end = period.start_date, period.end_date
+    gregorian_name = start.strftime("%B %Y")
+    if (
+        period.name != gregorian_name
+        or format_calendar_date(start, "%B %Y") == gregorian_name
+    ):
+        return str(period.name)
+    if get_calendar_period("month", start) == (start, end):
+        return get_datetime_formatter().format_period("month", start)
+    return _window_label(start, end)
 
 
 def _window_label(start, end):
-    return f"{start.strftime('%d %b %Y')} – {end.strftime('%d %b %Y')}"
+    """The first and last day of a span, in the user's calendar."""
+    return " – ".join(format_calendar_date(day, "%d %b %Y") for day in (start, end))
 
 
 def _total(queryset, expression="amount"):
@@ -262,18 +281,15 @@ def forecast_kpi_cards(generator, model_info):
 def _buckets(start, end):
     """
     Split ``start``..``end`` into the steps a running total is drawn at, as
-    ``[(first_day, last_day, label), ...]``: calendar months, or weeks when the span
-    is shorter than three months. At most ``MAX_POINTS`` steps.
+    ``[(first_day, last_day, label), ...]``: months of the user's calendar, or weeks
+    when the span is shorter than three months. At most ``MAX_POINTS`` steps.
     """
     months = []
-    cursor = start.replace(day=1)
+    formatter = get_datetime_formatter()
+    cursor = start
     while cursor <= end:
-        last_day = date(
-            cursor.year, cursor.month, calendar.monthrange(cursor.year, cursor.month)[1]
-        )
-        months.append(
-            (max(cursor, start), min(last_day, end), cursor.strftime("%b %Y"))
-        )
+        last_day = min(get_calendar_period("month", cursor)[1], end)
+        months.append((cursor, last_day, formatter.format_period("month", cursor)))
         cursor = last_day + timedelta(days=1)
     if len(months) >= 3:
         step = -(-len(months) // MAX_POINTS)
@@ -285,7 +301,7 @@ def _buckets(start, end):
     while cursor <= end:
         stop = min(cursor + timedelta(days=6), end)
         # Named by its last day: the running total is as of that day
-        weeks.append((cursor, stop, stop.strftime("%d %b")))
+        weeks.append((cursor, stop, format_calendar_date(stop, "%d %b")))
         cursor = stop + timedelta(days=1)
     return weeks
 
@@ -550,7 +566,10 @@ def create_target_progress_chart(self, queryset, model_info):
             "title": _("Target Progress"),
             "type": "no_target",
             "scopes": SHARED_SCOPES,
-            "description": f"{label} · {_window_label(start, end)}",
+            # The label is already the dates for a period without a name of its own
+            "description": " · ".join(
+                dict.fromkeys((label, _window_label(start, end)))
+            ),
             "data": {"labels": [], "data": []},
         }
     won = basis.measure(

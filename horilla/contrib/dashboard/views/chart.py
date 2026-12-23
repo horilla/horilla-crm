@@ -21,11 +21,16 @@ from horilla.utils.decorators import (
     permission_required_or_denied,
 )
 from horilla.utils.html import js_json
+from horilla.utils.translation import gettext as _
 
 # First party imports (Horilla)
 from horilla.views.generic import View
 
-from ..field_choice_helpers import parse_date_bucket, parse_number_range
+from ..field_choice_helpers import (
+    get_grouping_label,
+    parse_date_bucket,
+    parse_number_range,
+)
 from ..funnel import stage_reach_counts
 from ..model_lookup import get_model_by_name
 
@@ -40,6 +45,7 @@ from ..utils import (
     apply_request_date_range,
     component_filter_url,
     date_bucket_chart_data,
+    group_text,
     hide_pending_records,
     number_range_chart_data,
     ratio_chart_data,
@@ -71,7 +77,7 @@ class ChartPreviewView(View):
             return render(
                 request,
                 "chart/preview_kpi.html",
-                {"title": "Total", "value": "574.34"},
+                {"title": _("Total"), "value": "574.34"},
             )
 
         if component_type == "table_data":
@@ -103,15 +109,15 @@ class ChartPreviewView(View):
             )
 
         message = (
-            "Select component type to see preview"
+            _("Select component type to see preview")
             if not component_type and not chart_type
             else (
-                f"Preview for {component_type} component"
+                _("Preview for %(component)s component") % {"component": component_type}
                 if component_type and component_type != "chart" and not chart_type
                 else (
-                    "Select chart type to see preview"
+                    _("Select chart type to see preview")
                     if component_type == "chart" and not chart_type
-                    else "Chart type not supported"
+                    else _("Chart type not supported")
                 )
             )
         )
@@ -175,9 +181,9 @@ class DashboardComponentChartView(View):
             )
 
             x_axis_label = (
-                component.grouping_field.replace("_", " ").title()
+                get_grouping_label(model, component.grouping_field)
                 if component.grouping_field
-                else "Category"
+                else _("Category")
             )
 
             if component.grouping_field:
@@ -277,12 +283,7 @@ class DashboardComponentChartView(View):
                     except Exception:
                         pass
 
-                    if isinstance(label, (list, dict)):
-                        label = str(label)
-                    elif label is None:
-                        label = "None"
-
-                    labels.append(str(label))
+                    labels.append(group_text(label))
                     # Some aggregations (e.g. Sum on all-null groups) may yield None; treat as 0
                     value = item.get("value")
                     data.append(float(value) if value is not None else 0.0)
@@ -305,7 +306,7 @@ class DashboardComponentChartView(View):
                     "labels": labels,
                     "data": data,
                     "urls": urls,
-                    "labelField": component.grouping_field.replace("_", " ").title(),
+                    "labelField": x_axis_label,
                     "x_axis_label": x_axis_label,
                     "is_condition_based": conditions.exists(),
                 }
@@ -414,7 +415,7 @@ class DashboardComponentChartView(View):
                 )
                 for row in rows
             ],
-            "labelField": component.grouping_field.replace("_", " ").title(),
+            "labelField": x_axis_label,
             "x_axis_label": x_axis_label,
             "is_condition_based": conditions.exists(),
         }
@@ -449,23 +450,20 @@ class DashboardComponentChartView(View):
             # Otherwise CharField+choices stores "finance" but labels are "Finance" —
             # grouped_dict.get("Finance", 0) is always 0 and stacked bars disappear.
             category_keys = [c for c in category_keys if c is not None]
-            try:
-                if hasattr(field, "choices") and field.choices:
-                    category_display = {}
-                    for choice_value, choice_label in field.choices:
-                        category_display[choice_value] = force_str(choice_label)
-                    category_labels = [
-                        force_str(category_display.get(cat, cat))
-                        for cat in category_keys
-                    ]
-                else:
-                    category_labels = [force_str(cat) for cat in category_keys]
-            except Exception:
-                category_labels = [force_str(cat) for cat in category_keys]
-
             is_relation_name = field.is_relation and hasattr(
                 field.remote_field.model, "name"
             )
+            category_display = {}
+            if getattr(field, "choices", None):
+                category_display = dict(field.choices)
+            elif field.is_relation and not is_relation_name:
+                # Records without a "name" (users) are grouped by id
+                category_display = field.remote_field.model.objects.in_bulk(
+                    category_keys
+                )
+            category_labels = [
+                group_text(category_display.get(cat, cat)) for cat in category_keys
+            ]
 
             secondary_field = (
                 resolve_report_field(model, component.secondary_grouping)
@@ -495,20 +493,18 @@ class DashboardComponentChartView(View):
                     agg_func = agg_map[agg_key]
                     agg_field_name = field_name
 
+            # Ordered by the value itself: distinct() also compares the columns of the
+            # model's own ordering, which would repeat a value for each of them
+            secondary_path = component.secondary_grouping
             if secondary_field.is_relation and hasattr(
                 secondary_field.remote_field.model, "name"
             ):
-                secondary_values = list(
-                    queryset.values_list(
-                        f"{component.secondary_grouping}__name", flat=True
-                    ).distinct()
-                )
-            else:
-                secondary_values = list(
-                    queryset.values_list(
-                        component.secondary_grouping, flat=True
-                    ).distinct()
-                )
+                secondary_path = f"{component.secondary_grouping}__name"
+            secondary_values = list(
+                queryset.values_list(secondary_path, flat=True)
+                .distinct()
+                .order_by(secondary_path)
+            )
 
             secondary_values = [val for val in secondary_values if val is not None]
 
@@ -579,7 +575,7 @@ class DashboardComponentChartView(View):
 
                 series_data.append(
                     {
-                        "name": force_str(display_value),
+                        "name": group_text(display_value),
                         "data": series_values,
                     }
                 )
@@ -618,7 +614,7 @@ class DashboardComponentChartView(View):
                     "categories": category_labels,
                     "series": series_data,
                 },
-                "labelField": component.grouping_field.replace("_", " ").title(),
+                "labelField": x_axis_label,
                 "x_axis_label": x_axis_label,
                 "hasMultipleGroups": True,
                 "is_condition_based": conditions.exists(),
@@ -683,9 +679,9 @@ class DashboardComponentChartView(View):
             )
 
             x_axis_label = (
-                component.grouping_field.replace("_", " ").title()
+                get_grouping_label(model, component.grouping_field)
                 if component.grouping_field
-                else "Category"
+                else _("Category")
             )
 
             if use_two_groupings:
@@ -731,14 +727,7 @@ class DashboardComponentChartView(View):
                 except Exception:
                     pass
 
-                if isinstance(label, (list, dict)):
-                    label = str(label)
-                elif label is None:
-                    label = "None"
-                else:
-                    label = str(label)
-
-                labels.append(label)
+                labels.append(group_text(label))
                 data.append(float(item["value"]) if item["value"] is not None else 0)
 
                 urls.append(
@@ -753,7 +742,7 @@ class DashboardComponentChartView(View):
                 "labels": labels,
                 "data": data,
                 "urls": urls,
-                "labelField": component.grouping_field.replace("_", " ").title(),
+                "labelField": x_axis_label,
                 "x_axis_label": x_axis_label,
                 "is_condition_based": conditions.exists(),
                 "is_from_report": True,
@@ -782,7 +771,7 @@ class DashboardComponentChartView(View):
                     return render(
                         request,
                         "partials/centered_message.html",
-                        {"message": "No KPI data available"},
+                        {"message": _("No KPI data available")},
                     )
 
                 bg_colors = [
@@ -838,7 +827,7 @@ class DashboardComponentChartView(View):
                     return render(
                         request,
                         "partials/centered_message.html",
-                        {"message": "No data available"},
+                        {"message": _("No data available")},
                     )
 
                 conditions = component.conditions.all().order_by("sequence", "pk")
@@ -873,11 +862,11 @@ class DashboardComponentChartView(View):
             return render(
                 request,
                 "partials/centered_message.html",
-                {"message": "Component not found"},
+                {"message": _("Component not found")},
             )
         except Exception as e:
             return render(
                 request,
                 "partials/centered_message.html",
-                {"message": f"Error: {e}"},
+                {"message": _("Error: %(error)s") % {"error": e}},
             )

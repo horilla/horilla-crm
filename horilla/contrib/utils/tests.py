@@ -23,10 +23,13 @@ from asgiref.sync import SyncToAsync, ThreadSensitiveContext
 # Third-party imports (Django)
 from django.conf import settings
 from django.http import JsonResponse
+from django.template.loader import render_to_string
 from django.test import SimpleTestCase
 from django.urls import path
 
 # First party imports (Horilla)
+from horilla.contrib.core.models import HorillaAttachment
+from horilla.contrib.utils.methods import sanitize_html
 from horilla.contrib.utils.middlewares import get_current_request
 from horilla.utils.asgi import FreshContextMiddleware
 
@@ -607,3 +610,53 @@ class PipelinedRequestTests(SimpleTestCase):
                     self.results[name]["hung"],
                     f"{name} no longer deadlocks without FreshContextMiddleware",
                 )
+
+
+class SanitizeHtmlClassTests(SimpleTestCase):
+    """Rich text keeps the editor's own classes and none of another page's."""
+
+    def test_classes_pasted_from_another_page_are_removed(self):
+        """Classes that would match Horilla's CSS go; the text and its markup stay."""
+        for value in (
+            "absolute",
+            "flex absolute top-0",
+            "fixed inset-0 z-50",
+            "hidden",
+        ):
+            with self.subTest(value=value):
+                self.assertEqual(
+                    sanitize_html(f'<div class="{value}"><ul><li>One</li></ul></div>'),
+                    "<div><ul><li>One</li></ul></div>",
+                )
+
+    def test_an_editor_class_does_not_carry_others_through(self):
+        """One allowed class in the attribute does not let the rest pass."""
+        self.assertEqual(
+            sanitize_html('<b class="font-bold absolute">One</b>'), "<b>One</b>"
+        )
+
+    def test_classes_the_editor_writes_are_kept(self):
+        """Tables, floated images and the Bold and Italic styles keep their classes."""
+        for html in (
+            '<table class="table table-bordered"><tbody><tr><td>1</td></tr></tbody></table>',
+            '<img src="/media/a.png" class="note-float-left">',
+            '<b class="font-bold">One</b>',
+            '<i class="italic">One</i>',
+        ):
+            with self.subTest(html=html):
+                self.assertEqual(sanitize_html(html), html)
+
+    def test_other_attributes_of_the_element_are_kept(self):
+        """Only the class goes: colors and links of pasted text stay."""
+        self.assertEqual(
+            sanitize_html('<a class="fixed" href="/x/" style="color: red;">One</a>'),
+            '<a href="/x/" style="color: red;">One</a>',
+        )
+
+    def test_a_note_saved_earlier_is_cleaned_when_shown(self):
+        """A note stored with foreign classes shows inside its box, without an edit."""
+        note = HorillaAttachment(
+            pk=1, description='<div class="absolute"><p>Second call</p></div>'
+        )
+        html = render_to_string("partials/notes_entry_bubble.html", {"att": note})
+        self.assertIn("<div><p>Second call</p></div>", html)

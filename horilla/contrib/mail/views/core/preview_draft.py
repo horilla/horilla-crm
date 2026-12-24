@@ -271,7 +271,7 @@ class HorillaMailPreviewView(LoginRequiredMixin, View):
             except Exception as e:
                 rendered_content = (
                     format_html(
-                        "<div class='text-red-500 text-sm'>[Template Error: {}]</div>",
+                        "<div style='color: #dc2626'>[Template Error: {}]</div>",
                         str(e),
                     )
                     + message_content

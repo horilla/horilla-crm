@@ -25,7 +25,7 @@ Large utility surface, including:
 - **`get_horilla_model_class(app_label, model)`** — resolves ORM class via **`HorillaContentType`** rows (not Django stock ContentType).
 - **Template helpers** — `render_template` used across dashboard, activity columns, duplicates, etc.
 - **Queryset helpers** — `apply_conditions`, `get_queryset_for_module`, and related functions consumed by dashboards, reports, and generics filter pipeline.
-- **`sanitize_html` / `sanitize_plain_text`** — bleach-based sanitizers used by notes/attachments (`HorillaAttachment.save`), mail preview, and other user-content surfaces. Prefer these over ad-hoc escaping when persisting rich or plain text from users.
+- **`sanitize_html` / `sanitize_plain_text`** — bleach-based sanitizers used by notes/attachments (`HorillaAttachment.save`), mail preview, and other user-content surfaces. Prefer these over ad-hoc escaping when persisting rich or plain text from users. `sanitize_html` keeps a `class` attribute only when every class in it is in `HTML_ALLOWED_CLASSES` (the classes the Summernote editor writes): classes pasted from another page would otherwise match Horilla's own CSS and Tailwind utilities. Markup that passes through it uses inline `style` instead.
 
 Import paths typically look like:
 

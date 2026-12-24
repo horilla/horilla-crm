@@ -274,7 +274,6 @@ Template:
 | Param | Meaning | Example |
 |---|---|---|
 | `fields` | comma-separated fields to include | `name,code,is_active` |
-| `permission` | comma-separated custom perms (overrides default add perm) | `leads.add_leadstatus` |
 | `target_field` | target `<select name="...">` to receive new option | `lead_status` |
 | `full_width_fields` | comma-separated fields that render full width | `description,notes` |
 | `initial_<field>` | initial value injection | `initial_name=Hot Lead` |
@@ -294,8 +293,8 @@ Template:
 Validation sequence:
 1. resolve model + fields
 2. validate requested field names exist on model
-3. compute required permissions:
-   - custom from `permission` param OR default `"{app}.add_{model}"`
+3. compute required permission: always `"{app}.add_{model}"` of the target model; a `permission` request param is ignored
+   - `fields` containing `is_superuser`, `is_staff`, `password`, `groups` or `user_permissions` -> permission-denied modal; the same fields are left out of the generated form when `fields` is empty
 4. deny:
    - invalid model/fields -> script response closing dynamic modal + reload messages
    - missing permission -> render `403.html` with modal style

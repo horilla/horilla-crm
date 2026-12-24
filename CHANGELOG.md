@@ -37,6 +37,99 @@ date and open a fresh Unreleased above it.
 ### Security      — vulnerabilities fixed; link the advisory and credit the reporter
 -->
 
+## [1.21.0] — 2026-12-21
+
+### Breaking
+
+- Resubmitting a rejected review field as the record owner needs the
+  **change own** Review Job permission. Approvers and users with the change
+  permission are unaffected. Grant it to roles whose users resubmit only
+  because they own the record.
+- Review decisions moved out of `ReviewJob.additional_info` into the
+  `ReviewDecision` ledger. Run `python manage.py migrate` before using this
+  release. Reviews migration `0007_review_decisions_ledger` is hand-written: it
+  copies `field_reviews` and `review_history` of every review job into the
+  ledger, checks that the number of events and the current decisions of each
+  job match, and only then removes those two keys. If a job does not match, the
+  migration stops with the job ids and changes nothing. It cannot be reversed,
+  so back up the database first.
+- Shift hours have their own permissions (`view_shifthour`, `add_shifthour`,
+  `change_shifthour`, `delete_shifthour`) instead of borrowing the business
+  hour ones. A role that only holds the business hour permissions needs the
+  shift hour permissions added to keep managing shift hours.
+- Permissions that nothing can use are no longer created, and the ones left
+  behind are removed after `migrate`: own permissions of models without an
+  owner, and every permission of models marked `@permission_exempt_model`.
+  Existing grants on supporting models move to the main model's permission
+  (for example report folders follow the Report permissions, dated conversion
+  rates follow Multiple Currency, WhatsApp conversations and messages follow
+  the WhatsApp account).
+
+### Added
+
+- Review Jobs has a Review Jobs tab and a Review History tab. A review job opens
+  in a full page with a Details tab and a Decision Timeline tab, approvers
+  decide on a field from the page, and the record owner corrects a rejected
+  field and resubmits it for every approver.
+- The WhatsApp tab shows on every record of a model that has one. An opportunity
+  chats on the phone number of its primary contact.
+- A ViewSet can set `permission_model`, `permission_parent_field` and
+  `own_records_field` so list scoping and object checks follow the main model's
+  permission, a parent record's access or the user's own rows.
+- A `month_year` and a `short_date` template filter that follow the user's
+  calendar.
+
+### Changed
+
+- A record owner with the **view own** Review Job permission sees the reviews of
+  their records in Review Jobs and Review History, each review once and not
+  when they are one of its approvers. A review job reports the record owner as
+  its owner, so the own permissions apply. Review Jobs gets bulk select.
+- Chart periods (weeks, months, quarters and years), chart and forecast date
+  labels, report snapshot labels and scheduled export dates follow the user's
+  calendar, so a Shamsi user sees Shamsi periods and month names.
+- Record screens follow the parent record's permission: the Email tab, mail sent
+  from a record, related rows on accounts, contacts and opportunities, bookings
+  assigned to the user, and custom calendars owned by the user.
+- Supporting models (history and log rows, per-user preferences, integration
+  settings, join and child models) no longer show in Roles and Permissions.
+- The My Settings Shift Hours page needs `view_shifthour` or
+  `view_own_shifthour`.
+- The review timeline is read from the ledger and is no longer rebuilt when the
+  tab is opened.
+- Chart text uses the page font on right-to-left pages so legend items do not
+  overlap.
+- The report and folder list pages and their row actions share one template
+  each.
+
+### Fixed
+
+- Malformed ids and values no longer cause a server error in the account,
+  forecast, lead, opportunity, campaign and contact views, the kanban move and
+  column order, the multi-step form, the fiscal year form, the redirect
+  fallback, the cadence, call provider, automation, mail, report, WhatsApp,
+  approval and dashboard forms, and the role, recycle bin and database setup
+  screens. They show a message instead.
+- Bulk and single delete no longer show database or Python error text.
+- A report whose model no longer exists no longer crashes the report page.
+- Home charts and the default home Reorder button keep working when the
+  JavaScript translation catalog does not load.
+- Texts that stayed English in other languages (report field labels, pivot
+  headings, campaign tabs, currency names, select2 messages, chart tooltips) are
+  translated, and the French, German and Arabic files are refreshed.
+
+### Security
+
+- The dynamic create view takes the required add permission from the target
+  model only, ignoring a permission passed in the request, and refuses the
+  `is_superuser`, `is_staff`, `password`, `groups` and `user_permissions`
+  fields.
+- The list view bulk delete checks the delete permission before every form and
+  action.
+- The Twilio TwiML endpoint requires the provider's webhook signature and gives
+  the same empty 403 for an unknown provider, another provider type and a bad
+  signature, so it no longer shows which providers exist.
+
 ## [1.20.0] — 2026-12-14
 
 ### Breaking

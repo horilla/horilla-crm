@@ -1780,6 +1780,13 @@ tr.row-open:hover > td.row-open-first {
   list-style: circle;
 }
 
+/* Text pasted into the editor keeps the classes of its page until it is saved
+   (sanitize_html drops them). A class such as "absolute" would take the text
+   out of the editor's flow, and the box would not grow with it. */
+.note-editor .note-editable [class] {
+  position: static;
+}
+
 /*
  * Detail tabs: a wide table must scroll inside its tab and never stretch the
  * tab (or push controls such as "Add Task" off screen), however many columns

@@ -343,14 +343,14 @@ class HorillaDynamicCreateView(LoginRequiredMixin, FormView):
     target_model = None
     field_names = None
 
-    def get_permission_from_mapping(self):
-        """Get custom permission from dynamic_create_field_mapping if provided"""
-        permission_param = self.request.GET.get("permission")
-
-        if permission_param:
-            return [p.strip() for p in permission_param.split(",") if p.strip()]
-
-        return None
+    # Never creatable through this endpoint, whatever the caller asks for.
+    SENSITIVE_FIELDS = (
+        "is_superuser",
+        "is_staff",
+        "password",
+        "groups",
+        "user_permissions",
+    )
 
     def get_model_and_fields(self):
         """
@@ -410,14 +410,16 @@ class HorillaDynamicCreateView(LoginRequiredMixin, FormView):
                 )
                 return self._modal_close_with_message_response()
 
-        custom_perms = self.get_permission_from_mapping()
+        if self.field_names:
+            blocked = [f for f in self.field_names if f in self.SENSITIVE_FIELDS]
+            if blocked:
+                return render(request, "403.html", {"modal": True})
 
-        if custom_perms:
-            permissions = custom_perms
-        else:
-            app_label = self.target_model._meta.app_label
-            model_name = self.target_model._meta.model_name
-            permissions = [f"{app_label}.add_{model_name}"]
+        # The required permission always comes from the target model, never
+        # from the request.
+        permissions = [
+            f"{self.target_model._meta.app_label}.add_{self.target_model._meta.model_name}"
+        ]
 
         if not any(request.user.has_perm(perm) for perm in permissions):
             return render(request, "403.html", {"modal": True})
@@ -457,6 +459,7 @@ class HorillaDynamicCreateView(LoginRequiredMixin, FormView):
                     "created_by",
                     "updated_by",
                     "additional_info",
+                    *HorillaDynamicCreateView.SENSITIVE_FIELDS,
                 ]
                 widgets = {
                     field.name: forms.DateInput(attrs={"type": "date"})

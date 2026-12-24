@@ -419,6 +419,12 @@ python manage.py test
 # Run specific app tests
 python manage.py test horilla_crm.leads
 
+# Run a single test file
+python manage.py test horilla_crm.leads.tests.test_convert_permission
+
+# Run a single test case
+python manage.py test horilla_crm.leads.tests.test_convert_permission.LeadConvertPermissionTests.test_convert_permissions_exist
+
 # Run with coverage
 coverage run manage.py test
 coverage html

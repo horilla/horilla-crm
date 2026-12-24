@@ -1,0 +1,44 @@
+# Prepares the environment for the GitHub Copilot coding agent.
+# The job name must stay `copilot-setup-steps`, or Copilot ignores the file.
+#
+# SQLite is the default database and the tests do not need Redis, so no
+# services or secrets are required here.
+
+name: Copilot Setup Steps
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create missing migrations
+        # Migration files are gitignored. Where they are already in the tree,
+        # this reports no changes.
+        run: python manage.py makemigrations --noinput
+
+      - name: Check the project
+        run: python manage.py check

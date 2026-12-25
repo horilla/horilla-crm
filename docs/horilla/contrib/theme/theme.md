@@ -92,6 +92,8 @@ Registers template fragments into `head_end` slot:
 
 - `inject_html/tailwind_dynamic_config.html` (main app pages)
 - `inject_html/tailwind_dynamic_config_login.html` (login page only)
+- `inject_html/tailwind_dynamic_config_mobile.html` (phone layout, `page="mobile"`):
+  the first of the two for a signed-in user, the second on the phone's login page
 
 ## Dynamic Tailwind Injection
 
@@ -101,6 +103,9 @@ Registers template fragments into `head_end` slot:
   `request.active_company.companytheme_set.first.theme`
 - Builds `window.tailwind.config.theme.colors` dynamically.
 - Sets CSS variables for app-specific UI parts (split-view, timeline, calendar, etc.).
+- Sets `--theme-accent` and `--theme-accent-hover` (primary 600 and 700) for
+  stylesheets that Tailwind does not build. Use them with a fallback:
+  `var(--theme-accent, #e54f38)`.
 - Applies SVG filter/hue adjustment based on selected primary color.
 
 ### Login (`tailwind_dynamic_config_login.html`)

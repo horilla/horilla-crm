@@ -58,6 +58,9 @@
     <style>
         /* Split view active tile colors: keep in sync with the active primary theme */
         :root {
+            /* The theme's colour for stylesheets that Tailwind does not build */
+            --theme-accent: {{ theme.primary_600 | default:"#E54F38" }};
+            --theme-accent-hover: {{ theme.primary_700 | default:"#ce4732" }};
             --split-view-active-bg: {{ theme.primary_300 | default:"#FCEDEB" }};
             --split-view-active-border: {{ theme.primary_600 | default:"#E54F38" }};
             --progress-track-bg: {{ theme.primary_200 | default:"#FBE5E1" }};

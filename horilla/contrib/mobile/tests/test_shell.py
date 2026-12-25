@@ -204,7 +204,9 @@ class MobileThemeTests(MobileShellTestBase):
 
     def test_pages_have_the_theme_of_the_company(self):
         """In the Tailwind colours and in the variable the stylesheets use."""
-        CompanyTheme.objects.create(company=self.company, theme=self.theme)
+        CompanyTheme.objects.update_or_create(
+            company=self.company, defaults={"theme": self.theme}
+        )
         self.client.force_login(self.user)
         for url in ("/m/today/", "/m/agenda/", "/m/records/", "/m/more/"):
             with self.subTest(url):

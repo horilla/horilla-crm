@@ -39,7 +39,8 @@
     };
     Object.keys(scales).forEach(function (name) {
       scales[name].forEach(function (shade) {
-        themeData[name + '_' + shade] = dataset[name + shade];
+        // A dash before a digit stays in the dataset key: data-primary-600 is dataset['primary-600'].
+        themeData[name + '_' + shade] = dataset[name + '-' + shade];
       });
     });
   }

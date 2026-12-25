@@ -14,6 +14,7 @@ from unittest import mock, skipUnless
 # Third-party imports (Django)
 from django.conf import settings
 from django.contrib.auth.signals import user_logged_in, user_logged_out
+from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.storage import StaticFilesStorage
 from django.core.cache import cache
 from django.template import Context, Template
@@ -227,6 +228,12 @@ class MobileThemeTests(MobileShellTestBase):
         self.theme.save()
         response = self.client.get("/m/login/")
         self.assertContains(response, 'data-primary-600="#0a7b3c"')
+
+    def test_the_login_script_reads_the_colours_by_their_dataset_keys(self):
+        """Browsers keep a dash before a digit: ``dataset['primary-600']``."""
+        path = finders.find("theme/assets/js/tailwind_dynamic_config_login.js")
+        script = Path(path).read_text(encoding="utf-8")
+        self.assertIn("dataset[name + '-' + shade]", script)
 
     def test_no_fixed_accent_colour_is_left(self):
         """In the stylesheet and the agenda's filter, but as the fallback."""

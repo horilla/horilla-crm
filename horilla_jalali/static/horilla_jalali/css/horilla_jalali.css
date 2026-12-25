@@ -8,8 +8,8 @@
   --horilla-picker-border: #555;
   --horilla-picker-text: #e5e5e5;
   --horilla-picker-muted: #aaa;
-  --horilla-picker-accent: #e54f38;
-  --horilla-picker-accent-hover: #c9432f;
+  --horilla-picker-accent: var(--theme-accent, #e54f38);
+  --horilla-picker-accent-hover: var(--theme-accent-hover, #c9432f);
   --horilla-picker-radius: 0.375rem;
 }
 
@@ -201,7 +201,7 @@ jdp-container .jdp-btn-today:hover {
 .horilla-time-picker__select:focus {
   outline: none;
   border-color: var(--horilla-picker-accent);
-  box-shadow: 0 0 0 2px rgba(229, 79, 56, 0.2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--horilla-picker-accent) 20%, transparent);
 }
 
 .horilla-time-picker__actions {

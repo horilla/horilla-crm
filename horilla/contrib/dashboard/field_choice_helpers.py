@@ -6,6 +6,7 @@ from django.core.exceptions import FieldDoesNotExist
 from django.utils.encoding import force_str
 
 # First party imports (Horilla)
+from horilla.contrib.reports.utils import get_virtual_field
 from horilla.utils.choices import DISPLAYABLE_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 
@@ -24,12 +25,12 @@ NUMERIC_INTERNAL_TYPES = frozenset(
     }
 )
 
-# Aggregations offered for every numeric field, as (key, label prefix).
+# Aggregations offered for every numeric field, as (key, name).
 METRIC_AGGREGATIONS = (
-    ("sum", "Sum"),
-    ("average", "Average"),
-    ("min", "Minimum"),
-    ("max", "Maximum"),
+    ("sum", _("Sum")),
+    ("average", _("Average")),
+    ("min", _("Minimum")),
+    ("max", _("Maximum")),
 )
 
 
@@ -84,10 +85,10 @@ def get_column_choices(model):
 
 # A chart can group a date by these periods; stored as ``<field>:<period>``.
 DATE_BUCKETS = (
-    ("week", "Week"),
-    ("month", "Month"),
-    ("quarter", "Quarter"),
-    ("year", "Year"),
+    ("week", _("Week")),
+    ("month", _("Month")),
+    ("quarter", _("Quarter")),
+    ("year", _("Year")),
 )
 DATE_INTERNAL_TYPES = ("DateField", "DateTimeField")
 
@@ -104,6 +105,13 @@ def _get_field_or_none(model, name):
         return None
 
 
+def _grouped_label(field_label, kind):
+    """``"Close Date (Month)"``: a field and how a chart groups it."""
+    return force_str(
+        _("%(field)s (%(period)s)") % {"field": field_label, "period": kind}
+    )
+
+
 def get_date_bucket_choices(model):
     """``("close_date:month", "Close Date (Month)")`` for every date field of ``model``."""
     choices = []
@@ -111,7 +119,7 @@ def get_date_bucket_choices(model):
         if field.concrete and _plain_field_of_type(field, DATE_INTERNAL_TYPES):
             label = force_str(field.verbose_name or field.name)
             choices.extend(
-                (f"{field.name}:{key}", f"{label} ({period})")
+                (f"{field.name}:{key}", _grouped_label(label, period))
                 for key, period in DATE_BUCKETS
             )
     return choices
@@ -147,10 +155,17 @@ def filter_company_column(choices, request, selected=()):
     ]
 
 
+def get_metric_label(aggregation, field_label):
+    """``"Sum of Amount"``: a field and the aggregation of it a component shows."""
+    return force_str(
+        _("%(metric)s of %(field)s") % {"metric": aggregation, "field": field_label}
+    )
+
+
 def _aggregation_choices(field_name, field_label):
     """One ``<agg>__<field_name>`` choice per aggregation for a numeric field."""
     return [
-        (f"{agg_key}__{field_name}", f"{agg_label} of {field_label}")
+        (f"{agg_key}__{field_name}", get_metric_label(agg_label, field_label))
         for agg_key, agg_label in METRIC_AGGREGATIONS
     ]
 
@@ -162,7 +177,7 @@ def get_metric_choices(model, extra_fields=()):
     (e.g. custom fields) that get the same aggregations. Metrics are stored as
     ``<agg>__<field_name>`` so the metric configuration can be parsed unambiguously.
     """
-    choices = [("count", "Count of records")]
+    choices = [("count", force_str(_("Count of records")))]
     if not model:
         return choices
 
@@ -195,10 +210,10 @@ def add_current_metric_choice(choices, current_metric):
     parts = current_metric.split("__", 1)
     if len(parts) == 2:
         agg_key, field_name = parts
-        agg_label = (
-            "Average" if agg_key == "average" else agg_key.replace("_", " ").title()
+        agg_label = dict(METRIC_AGGREGATIONS).get(
+            agg_key, agg_key.replace("_", " ").title()
         )
-        label = f"{agg_label} of {field_name.replace('_', ' ').title()}"
+        label = get_metric_label(agg_label, field_name.replace("_", " ").title())
     else:
         label = current_metric.replace("_", " ").title()
     choices.append((current_metric, label))
@@ -312,7 +327,10 @@ NUMBER_RANGE = "range"
 def get_number_range_choices(model):
     """``("amount:range", "Amount (Range)")`` for every number field of ``model``."""
     return [
-        (f"{field.name}:{NUMBER_RANGE}", f"{force_str(field.verbose_name)} (Range)")
+        (
+            f"{field.name}:{NUMBER_RANGE}",
+            _grouped_label(force_str(field.verbose_name), _("Range")),
+        )
         for field in model._meta.concrete_fields
         if _plain_field_of_type(field, NUMERIC_INTERNAL_TYPES)
     ]
@@ -337,3 +355,32 @@ def get_extra_grouping_choices(model):
         + get_number_range_choices(model)
         + get_related_field_choices(model, (), _is_choice_or_boolean)
     )
+
+
+def get_field_label(model, name):
+    """
+    What a chart calls the field ``name`` of ``model``, in the user's language:
+    ``"Lead Owner"``, or ``"Stage - Stage Type"`` for a field behind a relation.
+    """
+    labels = []
+    for part in name.split("__"):
+        field = get_virtual_field(model, part) or _get_field_or_none(model, part)
+        if field is None:
+            return name.replace("_", " ").title()
+        label = force_str(field.verbose_name or part)
+        # Django names a field without a verbose name in lower case ("created at")
+        labels.append(label.title() if label == label.lower() else label)
+        model = getattr(field, "related_model", None) or model
+    return " - ".join(labels)
+
+
+def get_grouping_label(model, grouping_field):
+    """
+    What a chart calls its grouping, as the form offers it: ``"Close Date (Month)"``
+    for ``close_date:month``, ``"Amount (Range)"`` for ``amount:range``, else the
+    name of the field.
+    """
+    name, _separator, kind = (grouping_field or "").partition(":")
+    label = get_field_label(model, name)
+    kinds = {**dict(DATE_BUCKETS), NUMBER_RANGE: _("Range")}
+    return _grouped_label(label, kinds[kind]) if kind in kinds else label

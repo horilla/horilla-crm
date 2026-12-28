@@ -11,9 +11,8 @@ agree.
 """
 
 # Standard library imports
-import calendar
 import logging
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -38,6 +37,7 @@ from horilla.contrib.dashboard.utils import (
 )
 from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.utils import timezone
+from horilla.utils.date_ranges import get_calendar_period
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -89,12 +89,16 @@ MAX_POINTS = 12
 def _period_label(period):
     """
     The period's name; a month-name period ("December 2026") is rebuilt from its
-    start date so it follows the active language and calendar.
+    dates so it follows the active language and calendar: the month when it is one
+    of that calendar's, else the first and last day (10 Azar to 10 Dey).
     """
-    name = str(period.name)
-    if period.start_date and name == period.start_date.strftime("%B %Y"):
-        return format_chart_date(period.start_date, "%B %Y")
-    return name
+    name, start, end = str(period.name), period.start_date, period.end_date
+    if not start or name != start.strftime("%B %Y"):
+        return name
+    other_calendar = format_chart_date(start, "%m %Y") != start.strftime("%m %Y")
+    if other_calendar and get_calendar_period("month", start) != (start, end):
+        return _window_label(start, end)
+    return format_chart_date(start, "%B %Y")
 
 
 def _forecast_window(today=None):
@@ -102,7 +106,7 @@ def _forecast_window(today=None):
     The span the forecast cards cover, as ``(start, end, label, period)``.
 
     It is the current forecast period when one is defined, otherwise the current
-    calendar quarter.
+    quarter of the user's calendar.
     """
     today = today or timezone.localdate()
     period = (
@@ -113,10 +117,7 @@ def _forecast_window(today=None):
     if period:
         return period.start_date, period.end_date, _period_label(period), period
 
-    first_month = 3 * ((today.month - 1) // 3) + 1
-    start = date(today.year, first_month, 1)
-    last_month = first_month + 2
-    end = date(today.year, last_month, calendar.monthrange(today.year, last_month)[1])
+    start, end = get_calendar_period("quarter", today)
     return start, end, format_chart_quarter(start), None
 
 
@@ -279,8 +280,8 @@ def forecast_kpi_cards(generator, model_info):
 def _buckets(start, end):
     """
     Split ``start``..``end`` into the steps a running total is drawn at, as
-    ``[(first_day, last_day, label), ...]``: calendar months, or weeks when the span
-    is shorter than three months. At most ``MAX_POINTS`` steps.
+    ``[(first_day, last_day, label), ...]``: months of the user's calendar, or weeks
+    when the span is shorter than three months. At most ``MAX_POINTS`` steps.
     """
     months = []
     cursor = start
@@ -570,7 +571,10 @@ def create_target_progress_chart(self, queryset, model_info):
             "title": _("Target Progress"),
             "type": "no_target",
             "scopes": SHARED_SCOPES,
-            "description": f"{label} · {_window_label(start, end)}",
+            # The label is already the dates for a period without a name of its own
+            "description": " · ".join(
+                dict.fromkeys((label, _window_label(start, end)))
+            ),
             "data": {"labels": [], "data": []},
         }
     won = basis.measure(

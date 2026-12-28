@@ -375,28 +375,11 @@ NO_VALUE_OPERATORS = (
 def get_report_date_bounds(operator):
     """Inclusive ``(start, end)`` dates for a report-only date operator, or
     ``(None, None)`` when `operator` is not one of them."""
-    # Standard library imports
-    from calendar import monthrange
-    from datetime import date
-
     # First party imports (Horilla)
     from horilla.utils import timezone
+    from horilla.utils.date_ranges import get_calendar_period
 
     today = timezone.localdate()
-
-    def month_start(year, month):
-        year += (month - 1) // 12
-        month = (month - 1) % 12 + 1
-        return date(year, month, 1)
-
-    def month_end(year, month):
-        start = month_start(year, month)
-        return start.replace(day=monthrange(start.year, start.month)[1])
-
-    def quarter(shift):
-        year, index = divmod(today.year * 4 + (today.month - 1) // 3 + shift, 4)
-        first_month = index * 3 + 1
-        return month_start(year, first_month), month_end(year, first_month + 2)
 
     days = {
         "last_7_days": (-7, -1),
@@ -409,29 +392,14 @@ def get_report_date_bounds(operator):
     if operator in days:
         a, b = days[operator]
         return today + timedelta(days=a), today + timedelta(days=b)
-    week_start = today - timedelta(days=today.weekday())
-    if operator == "last_week":
-        return week_start - timedelta(days=7), week_start - timedelta(days=1)
-    if operator == "next_week":
-        return week_start + timedelta(days=7), week_start + timedelta(days=13)
-    if operator == "last_month":
-        return (
-            month_start(today.year, today.month - 1),
-            month_end(today.year, today.month - 1),
-        )
-    if operator == "next_month":
-        return (
-            month_start(today.year, today.month + 1),
-            month_end(today.year, today.month + 1),
-        )
-    if operator in ("this_quarter", "last_quarter", "next_quarter"):
-        return quarter(
-            {"this_quarter": 0, "last_quarter": -1, "next_quarter": 1}[operator]
-        )
-    if operator == "last_year":
-        return date(today.year - 1, 1, 1), date(today.year - 1, 12, 31)
-    if operator == "next_year":
-        return date(today.year + 1, 1, 1), date(today.year + 1, 12, 31)
+    # "last_month", "next_year"...; This Week, Month and Year are the list
+    # filter's own operators (see get_relative_date_bounds)
+    which, _separator, period = operator.partition("_")
+    shift = {"last": -1, "this": 0, "next": 1}.get(which)
+    if shift is not None and (
+        period == "quarter" or (shift and period in ("week", "month", "year"))
+    ):
+        return get_calendar_period(period, today, shift)
     return None, None
 
 

@@ -18,6 +18,18 @@ from horilla.utils.translation import gettext_lazy as _
 # Local imports
 from .models import ApprovalProcessRule, ApprovalRule, ApprovalStep
 
+# Upper bound on approver rows read from one POST; the count comes from the client.
+MAX_APPROVER_STEPS = 100
+
+
+def posted_step_count(data):
+    """Return the posted approver row count, limited to 0..MAX_APPROVER_STEPS."""
+    try:
+        total = int(data.get("steps-TOTAL_FORMS", "0"))
+    except (TypeError, ValueError):
+        return 0
+    return max(0, min(total, MAX_APPROVER_STEPS))
+
 
 def record_modification_dict_from_post(data):
     """
@@ -26,10 +38,7 @@ def record_modification_dict_from_post(data):
     Per-stage configuration only when multiple approvers, Everyone, and Sequential.
     Otherwise a single waiting/rejected block applies (stage 1 / all parallel paths).
     """
-    try:
-        total_steps = int(data.get("steps-TOTAL_FORMS", "0"))
-    except ValueError:
-        total_steps = 0
+    total_steps = posted_step_count(data)
     has_multiple = total_steps > 1
     who_overall = data.get("who_overall_method", "anyone")
     who_order = data.get("who_approval_order", "sequential")

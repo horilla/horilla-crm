@@ -26,6 +26,7 @@ from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 
 # Local imports
+from ..forms import posted_step_count
 from ..models import ApprovalCondition, ApprovalProcessRule, ApprovalRule
 
 
@@ -348,11 +349,7 @@ class ApprovalProcessRuleComposeDynamicView(LoginRequiredMixin, View):
 
     def _parse_rows(self, request):
         rows = []
-        try:
-            total = int(request.POST.get("steps-TOTAL_FORMS", "0"))
-        except Exception:
-            total = 0
-        for i in range(total):
+        for i in range(posted_step_count(request.POST)):
             rows.append(
                 {
                     "order": request.POST.get(f"steps-{i}-order", str(i + 1)),

@@ -41,6 +41,7 @@ from ..forms import (
     ApprovalProcessRuleForm,
     ApprovalRuleForm,
     ApprovalStepComposeFormSet,
+    posted_step_count,
 )
 from ..models import ApprovalCondition, ApprovalProcessRule, ApprovalRule, ApprovalStep
 
@@ -494,10 +495,7 @@ class ApprovalProcessRuleComposeView(LoginRequiredMixin, HorillaSingleFormView):
     def _duplicate_approver_error(self):
         """Return an error message if the POSTed approver rows repeat the same approver."""
         post = self.request.POST
-        try:
-            total = int(post.get("steps-TOTAL_FORMS", "0"))
-        except ValueError:
-            total = 0
+        total = posted_step_count(post)
         seen = set()
         valid_count = 0
         for i in range(total):
@@ -592,10 +590,7 @@ class ApprovalProcessRuleComposeView(LoginRequiredMixin, HorillaSingleFormView):
     def _save_steps_from_post(self):
         """Persist approver rows from POST payload to avoid formset index/swap issues."""
         ApprovalStep.objects.filter(approval_process_rule=self.object).delete()
-        try:
-            total = int(self.request.POST.get("steps-TOTAL_FORMS", "0"))
-        except ValueError:
-            total = 0
+        total = posted_step_count(self.request.POST)
         for i in range(total):
             if self.request.POST.get(f"steps-{i}-DELETE") in ("on", "true", "1"):
                 continue

@@ -272,6 +272,21 @@ HTML_ALLOWED_ATTRS = {
     "colgroup": ["span", "width"],
 }
 
+# The only classes rich text may carry: the ones the Summernote editor writes
+# itself. Text pasted from another page brings that page's classes along, and
+# here they would match Horilla's own CSS and Tailwind utilities: "absolute"
+# lifts a note out of its box and over the notes below it.
+HTML_ALLOWED_CLASSES = frozenset(
+    {
+        "font-bold",
+        "italic",
+        "note-float-left",
+        "note-float-right",
+        "table",
+        "table-bordered",
+    }
+)
+
 # Only visual/layout CSS properties — no expression(), url(), or behaviour.
 _CSS_SANITIZER = CSSSanitizer(
     allowed_css_properties=[
@@ -342,10 +357,12 @@ _CSS_SANITIZER = CSSSanitizer(
 _CSS_DANGEROUS_VALUE = re.compile(r"expression\s*\(|url\s*\(", re.IGNORECASE)
 
 
-def _safe_style_attr(tag, name, value):
-    """Attribute callback: drop style values containing dangerous CSS functions."""
-    if name == "style" and _CSS_DANGEROUS_VALUE.search(value):
-        return False
+def _safe_attr_value(name, value):
+    """Drop styles with dangerous CSS functions and classes the editor does not write."""
+    if name == "style":
+        return not _CSS_DANGEROUS_VALUE.search(value)
+    if name == "class":
+        return HTML_ALLOWED_CLASSES.issuperset(value.split())
     return True
 
 
@@ -374,7 +391,7 @@ def sanitize_html(value: str) -> str:
         allowed = HTML_ALLOWED_ATTRS.get(tag, []) + HTML_ALLOWED_ATTRS.get("*", [])
         if name not in allowed:
             return False
-        return _safe_style_attr(tag, name, val)
+        return _safe_attr_value(name, val)
 
     return bleach.clean(
         value,

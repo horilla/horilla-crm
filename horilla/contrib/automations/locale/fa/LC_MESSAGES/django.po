@@ -422,3 +422,11 @@ msgstr "یک گزینه انتخاب کنید"
 
 msgid "List Fields"
 msgstr "فیلدهای فهرست"
+
+#, python-format
+msgid "The selected module \"%(module)s\" is invalid."
+msgstr "ماژول انتخاب‌شده «%(module)s» نامعتبر است."
+
+#, python-format
+msgid "The selected automation \"%(automation)s\" is invalid."
+msgstr "اتوماسیون انتخاب‌شده «%(automation)s» نامعتبر است."

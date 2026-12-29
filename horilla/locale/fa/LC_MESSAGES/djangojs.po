@@ -96,3 +96,39 @@ msgstr "بدون داده"
 
 msgid "(none)"
 msgstr "(هیچ‌کدام)"
+
+msgid "Searching…"
+msgstr "در حال جستجو…"
+
+msgid "Loading more results…"
+msgstr "در حال بارگذاری نتایج بیشتر…"
+
+msgid "The results could not be loaded."
+msgstr "بارگذاری نتایج ممکن نبود."
+
+msgid "Please enter %s or more characters"
+msgstr "لطفاً %s نویسه یا بیشتر وارد کنید"
+
+msgid "Please delete %s characters"
+msgstr "لطفاً %s نویسه حذف کنید"
+
+msgid "You can only select %s items"
+msgstr "فقط می‌توانید %s مورد انتخاب کنید"
+
+msgid "Remove all items"
+msgstr "حذف همه موارد"
+
+msgid "Remove item"
+msgstr "حذف مورد"
+
+msgid "Select Options..."
+msgstr "انتخاب گزینه‌ها..."
+
+msgid "No results found"
+msgstr "نتیجه‌ای پیدا نشد"
+
+msgid "Fold"
+msgstr "جمع کردن"
+
+msgid "Unfold"
+msgstr "باز کردن"

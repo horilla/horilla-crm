@@ -348,3 +348,7 @@ msgstr "افرادی که در این شرکت کار می‌کنند."
 
 msgid "Other companies that work with this one, and their role."
 msgstr "شرکت‌های دیگری که با این شرکت همکاری دارند، و نقش آن‌ها."
+
+#, python-format
+msgid "The selected account \"%(account)s\" is invalid."
+msgstr "حساب انتخاب‌شده «%(account)s» نامعتبر است."

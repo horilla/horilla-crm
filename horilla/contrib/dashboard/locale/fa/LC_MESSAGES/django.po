@@ -1109,3 +1109,6 @@ msgstr "مؤلفه پیدا نشد"
 #, python-format
 msgid "Error: %(error)s"
 msgstr "خطا: %(error)s"
+
+msgid "Dashboard not found."
+msgstr "داشبورد پیدا نشد."

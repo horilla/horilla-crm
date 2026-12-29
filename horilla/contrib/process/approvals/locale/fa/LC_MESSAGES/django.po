@@ -921,3 +921,19 @@ msgstr "تأییدهای در انتظار"
 
 msgid "Waiting for your decision"
 msgstr "در انتظار تصمیم شما"
+
+msgid "Configure Approval Action"
+msgstr "پیکربندی اقدام تأیید"
+
+msgid "Configure Rejection Action"
+msgstr "پیکربندی اقدام رد"
+
+msgid "none"
+msgstr "هیچ‌کدام"
+
+msgid "Invalid approval process selected."
+msgstr "فرآیند تأیید انتخاب‌شده نامعتبر است."
+
+#, python-format
+msgid "The selected approval process \"%(process)s\" is invalid."
+msgstr "فرآیند تأیید انتخاب‌شده «%(process)s» نامعتبر است."

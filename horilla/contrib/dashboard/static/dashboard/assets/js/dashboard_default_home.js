@@ -85,7 +85,9 @@
   window.saveDefaultHomeOrder = saveDefaultHomeOrder;
   window.resetDefaultHomeToDefault = resetDefaultHomeToDefault;
 
-  initializeCharts();
+  if (typeof EChartsConfig !== 'undefined') {
+    EChartsConfig.whenPageReady(initializeCharts);
+  }
 
   var groupSortables = [], defaultHomeEditMode = false;
 

@@ -99,6 +99,7 @@ Dashboard charts use this through `bucket_bounds(day, period)` in `horilla/contr
 | List filter row rebuild | `HorillaListView.parse_filter_date_value` / `parse_filter_datetime_value` → formatter `parse_*` |
 | Bulk update coercion | `HorillaBulkUpdateMixin.parse_bulk_date_value` / `parse_bulk_datetime_value` → formatter `parse_*` |
 | Date-range presets | `get_preset_date_bounds()` → formatter `period_bounds` for `this_week` / `this_month` |
+| Relative-date filters | `get_relative_date_bounds()` and `get_report_date_bounds()` → `horilla.utils.date_ranges.get_calendar_period(period, day, shift=0, user=None)` → formatter `period_bounds` |
 | Chart and report labels | `format_date_pattern(value, fmt)` (`horilla/contrib/utils/methods.py`) → formatter `format_date`, with a `strftime` pattern chosen by the caller (see [utils.md](../../utils/utils.md)) |
 
 Filters `user_datetime_format` and `user_datetime_format_display` pick up composed formatters automatically. List and bulk-update do **not** import Jalali helpers or couple to each other for calendar logic.

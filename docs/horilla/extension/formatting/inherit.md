@@ -46,7 +46,7 @@ INSTALLED_APPS += ["my_calendar_extensions"]
 
 Restart the dev server after changing extensions.
 
-`period_bounds(period, day, *, user=None)` returns the inclusive `(start, end)` of the `"week"`, `"month"`, `"quarter"` or `"year"` holding `day` (Gregorian, Monday-first by default). The dashboard charts and the forecast buckets read all four through `bucket_bounds`, so an override that cuts quarters and years differently (the Jalali extension does) changes those too. `horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` calls it for the `this_week` and `this_month` presets, so an override changes what those presets mean.
+`period_bounds(period, day, *, user=None)` returns the inclusive `(start, end)` of the `"week"`, `"month"`, `"quarter"` or `"year"` holding `day` (Gregorian, Monday-first by default). The dashboard charts and the forecast buckets read all four through `bucket_bounds`, so an override that cuts quarters and years differently (the Jalali extension does) changes those too. `horilla.utils.date_ranges.get_preset_date_bounds(date_range, today, user=None)` calls it for the `this_week` and `this_month` presets, so an override changes what those presets mean. The relative-date filters (This Week, This Month, This Year) and the reports' Last and Next operators follow it too, through `get_calendar_period` in the same module.
 
 Template tags keep calling `format_datetime_value()`; that helper delegates to `get_datetime_formatter().format(...)`. List filters and bulk update call `get_datetime_formatter().parse_*(...)`.
 

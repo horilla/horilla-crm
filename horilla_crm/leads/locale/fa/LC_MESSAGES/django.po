@@ -1094,7 +1094,7 @@ msgid "Untick “Assign using rules” and select another user as the owner."
 msgstr "تیک «تخصیص با استفاده از قوانین» را بردارید و کاربر دیگری را به‌عنوان مالک انتخاب کنید."
 
 msgid "New Leads (7 Days)"
-msgstr "سرنخ‌های جدید (۷ روز)"
+msgstr "سرنخ‌های جدید (7 روز)"
 
 msgid "Hot Leads"
 msgstr "سرنخ‌های داغ"

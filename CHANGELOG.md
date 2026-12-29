@@ -37,6 +37,31 @@ date and open a fresh Unreleased above it.
 ### Security      — vulnerabilities fixed; link the advisory and credit the reporter
 -->
 
+### Changed
+
+- This Week, This Month and This Year in list filters, reports and dashboard
+  conditions, the reports' Last and Next operators, Last 6 Months, and the months
+  of Won Revenue by Month follow the user's calendar, as the chart periods already
+  do. Users of the Gregorian calendar see what they saw before.
+- Shamsi dates are written with Latin digits everywhere (`1405-10-02`, `دی 1405`):
+  charts, lists, history, the timeline, the calendar and the date picker. They used
+  Persian digits beside amounts, axes and inputs in Latin ones.
+- A forecast period named after its Gregorian month ("December 2026") reads as its
+  Shamsi dates on the dashboards when it is not a Shamsi month. Without a forecast
+  period the forecast cards cover the quarter of the user's calendar.
+- Chart labels are translated: field names, metrics, periods and the remaining
+  tooltip texts, with Persian translations.
+
+### Fixed
+
+- A dashboard condition Not Equals with several values excludes each of them; it
+  excluded nothing.
+- A stacked chart or heatmap grouped by a user first shows names instead of ids,
+  and no longer repeats a series for models with a default ordering.
+- A component with a date window (Last 6 Months, Next 7 Days...) opens the records
+  it counted, and each point of Won Revenue by Month opens its own deals.
+- Chart tooltips stay inside their card and read correctly right to left.
+
 ## [1.21.0] — 2026-12-21
 
 ### Breaking

@@ -30,7 +30,7 @@ from horilla.utils import timezone
 from horilla.utils.translation import gettext as _
 
 # Local imports
-from .field_choice_helpers import parse_date_bucket
+from .field_choice_helpers import get_field_label, get_metric_choices, parse_date_bucket
 from .utils import (
     component_aggregate,
     component_filter_url,
@@ -162,11 +162,10 @@ def _clustered(model, queryset, conditions, component, target, agg):
 
 def _metric_name(model, metric):
     """What a metric such as ``sum__budget_cost`` is called: "Budget Cost"."""
-    # Local import: the choices module needs the models
-    from .field_choice_helpers import get_metric_choices
-
-    label = str(dict(get_metric_choices(model)).get(metric) or metric)
-    return label.removeprefix("Sum of ")
+    kind, _separator, field_name = (metric or "").partition("__")
+    if kind == "sum" and field_name:
+        return get_field_label(model, field_name)
+    return str(dict(get_metric_choices(model)).get(metric) or metric)
 
 
 def _paired(groups, targets, target_name=None, value_name=None):
@@ -217,6 +216,8 @@ def _cumulative(model, queryset, conditions, component, target, agg):
     end = target.end or series[-1]["end"]
     today = timezone.localdate()
     total_days = (end - start).days + 1
+    # The value also adds up what the first period holds before the target's start
+    counted_from = min(start, series[0]["start"])
     section_info = get_section_info_for_model(model)
     running, achieved, plan, urls = 0.0, [], [], []
     for step in series:
@@ -232,7 +233,7 @@ def _cumulative(model, queryset, conditions, component, target, agg):
                 (
                     field_name,
                     "between",
-                    f"{start.isoformat()},{step['end'].isoformat()}",
+                    f"{counted_from.isoformat()},{step['end'].isoformat()}",
                 )
             ],
         )

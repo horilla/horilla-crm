@@ -54,6 +54,9 @@ date and open a fresh Unreleased above it.
 
 ### Fixed
 
+- Database connections close after each request instead of staying open unused for
+  60 seconds, which could exhaust the database's connections under load and return
+  server errors. `DB_CONN_MAX_AGE` still sets another value.
 - A dashboard condition Not Equals with several values excludes each of them; it
   excluded nothing.
 - A stacked chart or heatmap grouped by a user first shows names instead of ids,

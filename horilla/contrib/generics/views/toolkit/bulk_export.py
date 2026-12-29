@@ -13,6 +13,7 @@ from io import BytesIO
 
 # Third-party imports (Django)
 from django.contrib import messages
+from django.core.exceptions import ValidationError
 from django.db.models.fields.related import ManyToManyField
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -49,14 +50,19 @@ class HorillaBulkExportMixin:
 
         try:
             record_ids_list = json.loads(record_ids)
-        except json.JSONDecodeError:
+
+            # A single selected record can arrive as a bare id (e.g. "5"),
+            # which json.loads turns into an int; id__in needs an iterable.
+            if not isinstance(record_ids_list, list):
+                record_ids_list = [record_ids_list]
+
+            # Reject anything that is not a valid primary key before it
+            # reaches the query.
+            pk_field = self.model._meta.pk
+            record_ids_list = [pk_field.to_python(rid) for rid in record_ids_list]
+        except (ValueError, TypeError, OverflowError, ValidationError):
             messages.error(self.request, _("Invalid data for the selected records."))
             return RefreshResponse(self.request)
-
-        # A single selected record can arrive as a bare id (e.g. "5"), which
-        # json.loads turns into an int; id__in needs an iterable.
-        if not isinstance(record_ids_list, (list, tuple, set)):
-            record_ids_list = [record_ids_list]
 
         # Ids beyond the 64-bit integer range can never match a row and make
         # the database driver raise OverflowError, so drop them up front.

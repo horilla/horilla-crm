@@ -24,14 +24,15 @@ from asgiref.sync import SyncToAsync, ThreadSensitiveContext
 from django.conf import settings
 from django.http import JsonResponse
 from django.template.loader import render_to_string
-from django.test import SimpleTestCase
-from django.urls import path
+from django.test import RequestFactory, SimpleTestCase
+from django.urls import path, reverse_lazy
 
 # First party imports (Horilla)
 from horilla.contrib.core.models import HorillaAttachment
 from horilla.contrib.utils.methods import sanitize_html
 from horilla.contrib.utils.middlewares import get_current_request
 from horilla.utils.asgi import FreshContextMiddleware
+from horilla.web import safe_url
 
 _leaky_var = contextvars.ContextVar("leaky_var")
 
@@ -660,3 +661,21 @@ class SanitizeHtmlClassTests(SimpleTestCase):
         )
         html = render_to_string("partials/notes_entry_bubble.html", {"att": note})
         self.assertIn("<div><p>Second call</p></div>", html)
+
+
+class SafeUrlTests(SimpleTestCase):
+    """Where a redirect may lead."""
+
+    def setUp(self):
+        self.request = RequestFactory().get("/")
+
+    def test_a_lazy_address_is_read_like_a_plain_one(self):
+        """The mobile login's default is a ``reverse_lazy()``."""
+        address = reverse_lazy("core:login")
+        self.assertEqual(safe_url(self.request, address), str(address))
+
+    def test_a_bare_word_or_another_site_gives_the_fallback(self):
+        """Neither is an address of this site."""
+        for value in ("abc", "https://example.com/", "", None):
+            with self.subTest(value=value):
+                self.assertEqual(safe_url(self.request, value, "/home/"), "/home/")

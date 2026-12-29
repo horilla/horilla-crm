@@ -16,6 +16,8 @@ def safe_url(request, next_url, fallback="/"):
     """
     if not next_url:
         return fallback
+    # A view may pass a reverse_lazy() address, which urlparse() cannot read.
+    next_url = str(next_url)
     if not url_has_allowed_host_and_scheme(
         next_url,
         allowed_hosts={request.get_host()},

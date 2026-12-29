@@ -54,6 +54,8 @@ date and open a fresh Unreleased above it.
 
 ### Fixed
 
+- A client that closes the connection while its request is being served no longer
+  freezes the server process for good; asgiref goes from 3.11.0 to 3.14.0.
 - A dashboard condition Not Equals with several values excludes each of them; it
   excluded nothing.
 - A stacked chart or heatmap grouped by a user first shows names instead of ids,

@@ -305,10 +305,10 @@ class FreshContextMiddlewareTests(SimpleTestCase):
 #
 # The harness serves requests the way uvicorn does: the next request on a
 # keep-alive connection is started from inside the previous request's final
-# send(), so it inherits that request's context. Without FreshContextMiddleware
-# this deadlocks the event loop, so the scenarios run in a child process and
-# each one in its own thread with a deadline; a regression then fails the
-# tests instead of hanging the test run.
+# send(), so it inherits that request's context. A regression here can deadlock
+# the event loop, so the scenarios run in a child process and each one in its
+# own thread with a deadline; it then fails the tests instead of hanging the
+# test run.
 # ---------------------------------------------------------------------------
 
 _context_tags = itertools.count(1)
@@ -327,6 +327,17 @@ def _echo_view(request, number):
             "context_tag": getattr(context, "test_tag", None),
         }
     )
+
+
+def _slow_middleware(get_response):
+    """Keep the sync thread busy before it hands ``/slow/`` to the view."""
+
+    def middleware(request):
+        if request.path == "/slow/":
+            time.sleep(0.2)
+        return get_response(request)
+
+    return middleware
 
 
 def _slow_view(request):
@@ -432,13 +443,14 @@ def run_pipelined_scenarios():
     # Every scenario runs on its own event loop, and a handler's async_to_sync
     # adapters keep the loop they first ran on, so each scenario builds its own
     # handler. horilla.asgi.application is used once, by the first scenario.
-    def thread_local_handler():
-        """Django's handler with only Horilla's sync-only ThreadLocalMiddleware."""
-        with override_settings(MIDDLEWARE=[THREAD_LOCAL_MIDDLEWARE]):
+    def thread_local_handler(*more_middleware):
+        """Django's handler with Horilla's sync-only ThreadLocalMiddleware."""
+        middleware = [THREAD_LOCAL_MIDDLEWARE, *more_middleware]
+        with override_settings(MIDDLEWARE=middleware):
             return ASGIHandler()
 
-    def wrapped_handler():
-        return FreshContextMiddleware(thread_local_handler())
+    def wrapped_handler(*more_middleware):
+        return FreshContextMiddleware(thread_local_handler(*more_middleware))
 
     echo_paths = [f"/echo/{number}/" for number in range(5)]
     results = {}
@@ -457,16 +469,16 @@ def run_pipelined_scenarios():
             results["disconnect_wrapped"] = _run_with_deadline(
                 lambda: _disconnect_then_request(wrapped_handler()), timeout=30
             )
-            # Guards last: each leaves a deadlocked thread behind.
+            results["handover_wrapped"] = _run_with_deadline(
+                lambda: _disconnect_at_handover(
+                    wrapped_handler(f"{__name__}._slow_middleware")
+                ),
+                timeout=10,
+            )
             results["minimal_unwrapped"] = _run_with_deadline(
                 lambda: _keep_alive_connection(thread_local_handler(), echo_paths),
-                timeout=3,
+                timeout=10,
             )
-        # The project's full middleware stack, as horilla.asgi builds it, but
-        # without FreshContextMiddleware.
-        results["project_unwrapped"] = _run_with_deadline(
-            lambda: _project_health(ASGIHandler()), timeout=3
-        )
     return results
 
 
@@ -500,6 +512,32 @@ async def _disconnect_then_request(app):
     return {"aborted": aborted, "after": after}
 
 
+async def _disconnect_at_handover(app):
+    """A client leaves just as sync middleware hands the request to the view.
+
+    Django ends the request while its thread still waits for the event loop.
+    The loop is kept busy from the moment Django cancels the request until the
+    thread waits for it, so the two always meet.
+    """
+    loop = asyncio.get_running_loop()
+    body_sent = False
+
+    async def receive():
+        nonlocal body_sent
+        if not body_sent:
+            body_sent = True
+            return {"type": "http.request", "body": b"", "more_body": False}
+        await asyncio.sleep(0.05)
+        loop.call_soon(loop.call_soon, time.sleep, 0.4)
+        return {"type": "http.disconnect"}
+
+    async def send(message):
+        """The client is gone."""
+
+    await app(_http_scope("/slow/"), receive, send)
+    return await _keep_alive_connection(app, ["/echo/1/"])
+
+
 _CHILD_SCRIPT = """
 import json, os, sys
 import django
@@ -508,7 +546,7 @@ django.setup()
 from horilla.contrib.utils.tests import run_pipelined_scenarios
 sys.stdout.write("RESULT " + json.dumps(run_pipelined_scenarios()) + "\\n")
 sys.stdout.flush()
-os._exit(0)  # deadlocked guard threads must not block interpreter shutdown
+os._exit(0)  # a deadlocked thread must not block interpreter shutdown
 """
 
 
@@ -598,18 +636,19 @@ class PipelinedRequestTests(SimpleTestCase):
         self.assertEqual(value["aborted"], [{}], "the aborted request got a response")
         self.assert_echo_responses(value["after"], ["/echo/1/"])
 
-    def test_the_reproduction_deadlocks_without_the_middleware(self):
-        """Guard: the same scenarios hang without FreshContextMiddleware.
+    def test_a_disconnect_at_the_handover_to_the_view_does_not_hang_the_worker(self):
+        """asgiref before 3.12 blocked the event loop here for good."""
+        self.assert_echo_responses(self.outcome("handover_wrapped"), ["/echo/1/"])
 
-        If this fails, the harness no longer reproduces the bug (or Django,
-        asgiref or asyncio fixed the leak), and the tests above prove nothing.
+    def test_without_the_middleware_requests_share_a_sync_context(self):
+        """Guard: pipelined requests share one context without the middleware.
+
+        If this fails, the harness no longer reproduces the leak (or Django,
+        asgiref or asyncio fixed it), and the tests above prove nothing.
         """
-        for name in ("minimal_unwrapped", "project_unwrapped"):
-            with self.subTest(scenario=name):
-                self.assertTrue(
-                    self.results[name]["hung"],
-                    f"{name} no longer deadlocks without FreshContextMiddleware",
-                )
+        responses = self.outcome("minimal_unwrapped")
+        tags = {response["body"]["context_tag"] for response in responses}
+        self.assertEqual(len(tags), 1, tags)
 
 
 class SanitizeHtmlClassTests(SimpleTestCase):

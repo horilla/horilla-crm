@@ -260,12 +260,18 @@ class HorillaModelForm(HorillaFormMixin, forms.ModelForm):
                             )
                             initial_choices = []
                             if all_values:
-                                selected_objects = related_model.objects.filter(
-                                    pk__in=all_values
-                                )
-                                initial_choices = [
-                                    (obj.pk, str(obj)) for obj in selected_objects
-                                ]
+                                try:
+                                    selected_objects = related_model.objects.filter(
+                                        pk__in=all_values
+                                    )
+                                    initial_choices = [
+                                        (obj.pk, str(obj)) for obj in selected_objects
+                                    ]
+                                except (ValueError, TypeError, OverflowError):
+                                    # Bad submitted id: the field's own
+                                    # validation reports it. Carry on, so the
+                                    # widget below is still replaced.
+                                    initial_choices = []
                             display_value = submitted_values or initial_value
                             object_id = (
                                 self.instance.pk

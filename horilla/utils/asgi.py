@@ -16,11 +16,10 @@ class FreshContextMiddleware:
 
     Django keeps the per-request ``ThreadSensitiveContext`` in a context
     variable. A request that inherits one does not open its own, so its sync
-    code is queued on the previous request's thread. When the previous request
-    ends, ``ThreadSensitiveContext.__aexit__`` joins that thread on the event
-    loop, while the inherited request, running in that thread, waits in
-    ``async_to_sync`` for the same loop. The worker then hangs for good,
-    ``/health/`` included.
+    code is queued on the previous request's thread and waits for it. Before
+    asgiref 3.12 the worker could then hang for good, ``/health/`` included:
+    ``ThreadSensitiveContext.__aexit__`` joined that thread on the event loop
+    while the inherited request, running in it, waited for the same loop.
 
     Starting each call (one HTTP request or one WebSocket connection) from an
     empty context gives every request its own ``ThreadSensitiveContext``,

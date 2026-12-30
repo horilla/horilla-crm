@@ -10,6 +10,9 @@ import re
 # Third-party imports (Django)
 from django.core.files.base import ContentFile
 
+# Local imports
+from ...models import HorillaMailConfiguration
+
 logger = logging.getLogger(__name__)
 
 
@@ -58,3 +61,11 @@ def extract_inline_images_with_cid(html_content):
 
     cleaned_html = re.sub(img_pattern, replace_img, html_content, flags=re.IGNORECASE)
     return cleaned_html, inline_images
+
+
+def is_valid_mail_config(config_id):
+    """Return True if the submitted id belongs to an existing mail configuration."""
+    try:
+        return HorillaMailConfiguration.objects.filter(pk=config_id).exists()
+    except (ValueError, OverflowError):
+        return False

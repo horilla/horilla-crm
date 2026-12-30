@@ -884,7 +884,6 @@ class HorillaSingleFormView(FormViewCommonMixin, FormView):
 
     def form_invalid(self, form):
         """Re-render form with validation errors."""
-        print(form.errors)
         self.save_pending_files_to_session()
         return super().form_invalid(form)
 

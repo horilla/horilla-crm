@@ -24,6 +24,7 @@ from horilla.views.generic import View
 from horilla.web import HttpResponse
 
 from ...models import HorillaMail, HorillaMailAttachment, HorillaMailConfiguration
+from ...views.core.base import is_valid_mail_config
 
 # Local imports
 from .access import record_or_mail_permission_required
@@ -167,12 +168,17 @@ class HorillaMailPreviewView(LoginRequiredMixin, View):
 
             from_mail_config = None
             if from_mail_id:
-                try:
-                    from_mail_config = HorillaMailConfiguration.objects.get(
-                        id=from_mail_id
+                if not is_valid_mail_config(from_mail_id):
+                    return render(
+                        request,
+                        "mail_preview_error.html",
+                        {
+                            "error_message": _(
+                                "Please select a valid mail configuration."
+                            )
+                        },
                     )
-                except HorillaMailConfiguration.DoesNotExist:
-                    pass
+                from_mail_config = HorillaMailConfiguration.objects.get(id=from_mail_id)
 
             draft_mail = None
             content_type = None
@@ -416,6 +422,14 @@ class SaveDraftView(LoginRequiredMixin, View):
             object_id = request.GET.get("object_id")
             company = get_active_company(request)
             pk = request.GET.get("pk")
+
+            if from_mail_id and not is_valid_mail_config(from_mail_id):
+                messages.error(request, _("Please select a valid mail configuration."))
+                # Close only the confirm popup, so the written mail is not lost
+                return HttpResponse(
+                    "<script>$('#reloadMessagesButton').click();"
+                    "closeDeleteModeModal();</script>"
+                )
 
             # Normalize empty HTML content (like <p><br></p> or <p></p>)
             def normalize_html_content(content):

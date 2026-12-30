@@ -23,7 +23,11 @@ from horilla.web import HttpResponse, HxTriggerResponse, JsonResponse, ScriptRes
 # Local imports
 from ...models import HorillaMail, HorillaMailAttachment, HorillaMailConfiguration
 from ...services import HorillaMailManager
-from ...views.core.base import extract_inline_images_with_cid, parse_email_pills_context
+from ...views.core.base import (
+    extract_inline_images_with_cid,
+    is_valid_mail_config,
+    parse_email_pills_context,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -136,6 +140,10 @@ class HorillaMailFormView(LoginRequiredMixin, TemplateView):
             validation_errors["to_email"] = _("To email is required")
         if not form_data["from_mail_id"]:
             validation_errors["from_mail"] = _("From mail configuration is required")
+        elif not is_valid_mail_config(form_data["from_mail_id"]):
+            validation_errors["from_mail"] = _(
+                "Please select a valid mail configuration."
+            )
         return validation_errors
 
     def _build_validation_error_response(self, form_data, validation_errors, kwargs):

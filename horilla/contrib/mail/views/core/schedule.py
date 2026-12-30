@@ -26,7 +26,7 @@ from horilla.views.generic import View
 from horilla.web import HttpResponse, ScriptResponse
 
 from ...models import HorillaMail, HorillaMailAttachment, HorillaMailConfiguration
-from ...views.core.base import extract_inline_images_with_cid
+from ...views.core.base import extract_inline_images_with_cid, is_valid_mail_config
 
 # Local imports
 from .access import record_or_mail_permission_required
@@ -258,6 +258,8 @@ class ScheduleMailView(LoginRequiredMixin, View):
             errors["to_email"] = _("To email is required")
         if not from_mail_id:
             errors["from_mail"] = _("From mail configuration is required")
+        elif not is_valid_mail_config(from_mail_id):
+            errors["from_mail"] = _("Please select a valid mail configuration.")
         if not scheduled_at:
             errors["schedule_datetime"] = _("Schedule time is required")
 

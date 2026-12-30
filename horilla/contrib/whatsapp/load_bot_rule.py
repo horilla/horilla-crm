@@ -123,13 +123,17 @@ class CreateSelectedBotRulesView(LoginRequiredMixin, View):
         selected_names = request.POST.getlist("selected_bot_rules")
         company = get_active_company(request)
 
-        accounts = WhatsAppAccount.objects.filter(pk=request.POST.get("account") or 0)
+        accounts = WhatsAppAccount.objects.all()
         if company:
             accounts = accounts.filter(company=company)
-        account = accounts.first()
+        try:
+            account = accounts.filter(pk=request.POST.get("account") or 0).first()
+        except (ValueError, OverflowError):
+            account = None
         if account is None:
-            messages.error(request, _("Please select a WhatsApp account."))
-            return ScriptResponse(close=True, status=400)
+            messages.error(request, _("Please select a valid WhatsApp account."))
+            # 200, because HTMX does not run the script of an error response
+            return ScriptResponse(msgs=True, close=True)
 
         created, skipped = [], []
         for _app_config, _source, entry in _iter_default_bot_rules():

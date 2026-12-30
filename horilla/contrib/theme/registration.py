@@ -17,3 +17,11 @@ register_html(
     priority=50,
     page="login",
 )
+
+# The phone layout (horilla.contrib.mobile), its login page included.
+register_html(
+    "inject_html/tailwind_dynamic_config_mobile.html",
+    slot="head_end",
+    priority=100,
+    page="mobile",
+)

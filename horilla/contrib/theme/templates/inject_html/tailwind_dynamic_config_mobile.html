@@ -1,0 +1,6 @@
+{# The phone layout has one set of slots for all its pages: the company's theme for a signed-in user, the login theme on its login page. #}
+{% if request.user.is_authenticated %}
+    {% include "inject_html/tailwind_dynamic_config.html" %}
+{% else %}
+    {% include "inject_html/tailwind_dynamic_config_login.html" %}
+{% endif %}

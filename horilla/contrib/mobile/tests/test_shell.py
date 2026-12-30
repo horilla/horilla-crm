@@ -8,11 +8,13 @@ The mobile app is off by default, so these tests run only when
 
 # Standard library imports
 import json
+from pathlib import Path
 from unittest import mock, skipUnless
 
 # Third-party imports (Django)
 from django.conf import settings
 from django.contrib.auth.signals import user_logged_in, user_logged_out
+from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.storage import StaticFilesStorage
 from django.core.cache import cache
 from django.template import Context, Template
@@ -26,6 +28,7 @@ from login_history.models import post_login, post_logout
 from horilla.apps import apps
 from horilla.auth.models import User
 from horilla.contrib.core.models import Company
+from horilla.contrib.theme.models import CompanyTheme, HorillaColorTheme
 
 MOBILE_INSTALLED = apps.is_installed("horilla.contrib.mobile")
 
@@ -188,6 +191,60 @@ class MobileLayoutTests(MobileShellTestBase):
             "&", "&amp;"
         )
         self.assertContains(response, expected)
+
+
+class MobileThemeTests(MobileShellTestBase):
+    """The phone pages wear the theme of the Theme Manager."""
+
+    def setUp(self):
+        """A theme of its own, in a colour that no page has written into it."""
+        super().setUp()
+        self.theme = HorillaColorTheme.objects.create(
+            name="Test green", primary_600="#0a7b3c", primary_700="#07602f"
+        )
+
+    def test_pages_have_the_theme_of_the_company(self):
+        """In the Tailwind colours and in the variable the stylesheets use."""
+        CompanyTheme.objects.update_or_create(
+            company=self.company, defaults={"theme": self.theme}
+        )
+        self.client.force_login(self.user)
+        for url in ("/m/today/", "/m/agenda/", "/m/records/", "/m/more/"):
+            with self.subTest(url):
+                response = self.client.get(url, follow=True)
+                self.assertContains(response, "600: '#0a7b3c'")
+                self.assertContains(response, "--theme-accent: #0a7b3c;")
+
+    def test_a_company_without_a_theme_keeps_the_built_in_colours(self):
+        """As on the desktop."""
+        CompanyTheme.objects.filter(company=self.company).delete()
+        self.client.force_login(self.user)
+        response = self.client.get("/m/more/", follow=True)
+        self.assertContains(response, "--theme-accent: #E54F38;")
+
+    def test_the_login_page_has_the_default_theme(self):
+        """Nobody is signed in, so there is no company yet."""
+        self.theme.is_default = True
+        self.theme.save()
+        response = self.client.get("/m/login/")
+        self.assertContains(response, 'data-primary-600="#0a7b3c"')
+
+    def test_the_login_script_reads_the_colours_by_their_dataset_keys(self):
+        """Browsers keep a dash before a digit: ``dataset['primary-600']``."""
+        path = finders.find("theme/assets/js/tailwind_dynamic_config_login.js")
+        script = Path(path).read_text(encoding="utf-8")
+        self.assertIn("dataset[name + '-' + shade]", script)
+
+    def test_no_fixed_accent_colour_is_left(self):
+        """In the stylesheet and the agenda's filter, but as the fallback."""
+        for name in ("static/mobile/mobile.css", "templates/mobile"):
+            path = Path(mobile_utils.__file__).parent / name
+            files = path.rglob("*.html") if path.is_dir() else [path]
+            for file in files:
+                text = file.read_text(encoding="utf-8").lower()
+                text = text.replace("var(--theme-accent, #e54f38)", "")
+                with self.subTest(file.name):
+                    self.assertNotIn("#e54f38", text)
 
 
 class MobileManifestTests(MobileShellTestBase):

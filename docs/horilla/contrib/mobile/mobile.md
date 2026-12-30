@@ -526,6 +526,10 @@ register_html("my_app/mobile_head.html", slot="head_end", page="mobile")
 
 Desktop JS registered with `js_files` is **not** loaded on mobile pages.
 
+**Colours.** The theme app fills `head_end` with the company's theme from the Theme
+Manager (the default theme on the login page), so `primary-*` classes follow it. In
+`mobile.css` and inline styles use `var(--theme-accent, #e54f38)`, not a fixed colour.
+
 **Bottom navigation.** `navigation.NAV_ITEMS` lists the main tabs in display
 order (My work, Agenda, Records); `MobilePageMixin` adds them to the context. The bar is
 hidden while there is only one page.

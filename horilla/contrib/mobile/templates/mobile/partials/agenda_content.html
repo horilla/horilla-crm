@@ -191,7 +191,7 @@
                     {% for choice in type_filter %}
                         <li>
                             <label class="flex items-center gap-3 px-5 py-3">
-                                <input type="checkbox" name="calendar_types" value="{{ choice.type }}" class="h-5 w-5" style="accent-color: #e54f38;" {% if choice.selected %}checked{% endif %}>
+                                <input type="checkbox" name="calendar_types" value="{{ choice.type }}" class="h-5 w-5" style="accent-color: var(--theme-accent, #e54f38);" {% if choice.selected %}checked{% endif %}>
                                 <span class="h-3 w-3 flex-none rounded-full" style="background-color: {{ choice.color }};" aria-hidden="true"></span>
                                 {{ choice.label }}
                             </label>
@@ -210,7 +210,7 @@
                             {% for member in members %}
                                 <li data-picker-option>
                                     <label class="flex items-center gap-3 px-5 py-3">
-                                        <input type="checkbox" name="members" value="{{ member.id }}" class="h-5 w-5" style="accent-color: #e54f38;" {% if member.selected %}checked{% endif %}>
+                                        <input type="checkbox" name="members" value="{{ member.id }}" class="h-5 w-5" style="accent-color: var(--theme-accent, #e54f38);" {% if member.selected %}checked{% endif %}>
                                         <bdi>{{ member.name }}</bdi>
                                     </label>
                                 </li>

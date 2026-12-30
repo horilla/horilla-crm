@@ -15,7 +15,8 @@ __icon__ = "favicons/android-chrome-192x192.png"
 
 __1_0_10__ = _(
     "The phone pages and the phone sign-in page use the colour theme of the "
-    "Theme Manager, as the desktop does."
+    "Theme Manager, as the desktop does. Edit Details shows custom "
+    "fields in the same places as the desktop Details tab."
 )
 
 __1_0_9__ = _(

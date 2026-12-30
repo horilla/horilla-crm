@@ -2,7 +2,7 @@
 
 Horilla takes security seriously. This document explains how to report vulnerabilities, which versions we support, what is in or out of scope, and how we handle disclosure and CVE assignment.
 
-This policy applies to Horilla CRM ([`horilla/horilla-crm`](https://github.com/horilla/horilla-crm)).
+This policy applies to Horilla CRM on [`horilla/horilla-crm`](https://github.com/horilla/horilla-crm).
 
 ## Supported versions
 

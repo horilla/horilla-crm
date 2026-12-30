@@ -380,6 +380,10 @@ class ShiftHourForm(HorillaModelForm):
                 # Invalid value (e.g. "abc"): skip narrowing; the company field's
                 # own validation will report it as an invalid choice.
                 company_id = None
+            # An id outside the database integer range raises OverflowError
+            # when the queryset is read
+            if company_id is not None and not 0 < company_id < 2**63:
+                company_id = None
         if company_id and "assigned_users" in self.fields:
             self.fields["assigned_users"].queryset = User.objects.filter(
                 company_id=company_id, is_active=True

@@ -736,3 +736,6 @@ msgstr "توالی غیرفعال است."
 
 msgid "The record no longer meets the cadence conditions."
 msgstr "رکورد دیگر با شرط‌های توالی مطابقت ندارد."
+
+msgid "Cadence not found."
+msgstr "توالی پیدا نشد."

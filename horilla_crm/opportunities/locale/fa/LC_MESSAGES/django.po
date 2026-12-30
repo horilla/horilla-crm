@@ -1029,3 +1029,7 @@ msgstr "فرصت (تاریخی)"
 
 msgid "Opportunities (Historical)"
 msgstr "فرصت‌ها (تاریخی)"
+
+#, python-format
+msgid "The selected stage \"%(stage)s\" is invalid."
+msgstr "مرحله انتخاب‌شده «%(stage)s» نامعتبر است."

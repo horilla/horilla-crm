@@ -390,3 +390,7 @@ msgstr "رکورد قفل است و قابل ادغام نیست."
 
 msgid "You don't have permission to merge these records."
 msgstr "شما اجازه ادغام این رکوردها را ندارید."
+
+#, python-format
+msgid "The selected module \"%(module)s\" is invalid."
+msgstr "ماژول انتخاب‌شده «%(module)s» نامعتبر است."

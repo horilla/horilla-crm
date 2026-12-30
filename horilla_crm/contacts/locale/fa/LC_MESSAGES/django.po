@@ -257,3 +257,6 @@ msgstr "شرکت‌هایی که این شخص به آن‌ها تعلق دار�
 
 msgid "Birth date cannot be in the future."
 msgstr "تاریخ تولد نمی‌تواند در آینده باشد."
+
+msgid "Contact not found."
+msgstr "مخاطب پیدا نشد."

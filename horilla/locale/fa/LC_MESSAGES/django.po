@@ -4828,3 +4828,22 @@ msgstr "این صدا برای واتساپ آماده نشد. دوباره تل
 
 msgid "Search Anything..."
 msgstr "جستجو در همه‌چیز..."
+
+msgid "Login Status"
+msgstr "وضعیت ورود"
+
+msgid "Invalid company. Please reload and try again."
+msgstr "شرکت نامعتبر است. لطفاً صفحه را دوباره بارگذاری کنید و باز تلاش کنید."
+
+msgid "Select a valid start date month."
+msgstr "ماه شروع معتبری انتخاب کنید."
+
+msgid "Start date day must be a whole number."
+msgstr "روز شروع باید عدد صحیح باشد."
+
+#, python-format
+msgid "Start date day must be between 1 and %(max_day)s for %(month)s."
+msgstr "روز شروع برای %(month)s باید بین 1 و %(max_day)s باشد."
+
+msgid "Invalid fiscal year instance selected."
+msgstr "سال مالی انتخاب‌شده نامعتبر است."

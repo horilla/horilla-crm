@@ -323,3 +323,6 @@ msgstr "یک سرنخ انتخاب کنید."
 
 msgid "Select a contact."
 msgstr "یک مخاطب انتخاب کنید."
+
+msgid "Campaign not found."
+msgstr "کمپین پیدا نشد."

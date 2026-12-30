@@ -995,3 +995,7 @@ msgstr "ارسال از طریق سرور ایمیل"
 
 msgid "No mail server is set for this schedule. Choose one to resume sending."
 msgstr "برای این زمان‌بندی سرور ایمیلی تعیین نشده است. برای ادامه ارسال، یکی را انتخاب کنید."
+
+#, python-format
+msgid "The selected mail \"%(mail)s\" is invalid."
+msgstr "ایمیل انتخاب‌شده «%(mail)s» نامعتبر است."

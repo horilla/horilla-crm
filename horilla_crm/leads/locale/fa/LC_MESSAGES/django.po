@@ -1235,3 +1235,7 @@ msgstr "فعالیت‌ها، یادداشت‌ها و ایمیل‌های سر�
 
 msgid "Define the reasons offered when a lead is marked as lost."
 msgstr "دلایلی را تعریف کنید که هنگام علامت زدن سرنخ به‌عنوان از دست رفته پیشنهاد می‌شوند."
+
+#, python-format
+msgid "The selected lost reason \"%(reason)s\" is invalid."
+msgstr "دلیل از دست رفتن انتخاب‌شده «%(reason)s» نامعتبر است."

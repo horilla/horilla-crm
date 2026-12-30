@@ -1670,3 +1670,22 @@ msgstr "باز کردن همه"
 
 msgid "Collapse All"
 msgstr "بستن همه"
+
+msgid "Are you sure you want to soft delete all dependencies of this record ?"
+msgstr "آیا مطمئن هستید که می‌خواهید همه وابستگی‌های این رکورد را به طور نرم حذف کنید؟"
+
+msgid "Are you sure you want to hard delete all dependencies of this record ?"
+msgstr "آیا مطمئن هستید که می‌خواهید همه وابستگی‌های این رکورد را به طور دائمی حذف کنید؟"
+
+msgid "Fold"
+msgstr "جمع کردن"
+
+msgid "Something went wrong while deleting. Please try again."
+msgstr "هنگام حذف مشکلی پیش آمد. لطفاً دوباره تلاش کنید."
+
+msgid "Invalid stage order."
+msgstr "ترتیب مراحل نامعتبر است."
+
+#, python-format
+msgid "The selected module \"%(module)s\" is invalid."
+msgstr "ماژول انتخاب‌شده «%(module)s» نامعتبر است."

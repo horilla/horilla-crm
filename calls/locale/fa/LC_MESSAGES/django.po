@@ -1271,3 +1271,6 @@ msgstr "به‌طور پیش‌فرض، شماره‌ای که مدیر سیست
 
 msgid "Caller ID is required. Your changes were not saved."
 msgstr "شناسه تماس‌گیرنده الزامی است. تغییرات شما ذخیره نشد."
+
+msgid "Call provider not found."
+msgstr "ارائه‌دهنده تماس پیدا نشد."

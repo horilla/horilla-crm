@@ -56,6 +56,8 @@ date and open a fresh Unreleased above it.
 
 - A dashboard condition Not Equals with several values excludes each of them; it
   excluded nothing.
+- A dashboard page opens without first working out all of its KPIs and charts. The
+  results were not used, and each card then asked for its own again.
 - A stacked chart or heatmap grouped by a user first shows names instead of ids,
   and no longer repeats a series for models with a default ordering.
 - A component with a date window (Last 6 Months, Next 7 Days...) opens the records

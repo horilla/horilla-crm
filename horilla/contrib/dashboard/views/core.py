@@ -36,7 +36,7 @@ from ..utils import (
     user_can_add_component,
     validate_date_range_request,
 )
-from .dashboard_helper import get_chart_data, get_kpi_data, get_table_data
+from .dashboard_helper import get_table_data
 
 logger = logging.getLogger(__name__)
 
@@ -406,18 +406,8 @@ class DashboardDetailView(RecentlyViewedMixin, TemplateView):
         )
         components = components_qs
 
-        kpi_data = []
-        for component in components.filter(component_type="kpi"):
-            kpi = get_kpi_data(component, self.request)
-            if kpi:
-                kpi_data.append(kpi)
-
-        chart_data = []
-        for component in components.filter(component_type="chart"):
-            chart = get_chart_data(component, self.request)
-            if chart:
-                chart_data.append(chart)
-
+        # Each KPI and chart is worked out by the request its card sends
+        # (DashboardComponentChartView); only the tables are drawn with the page.
         table_contexts = {}
         for component in components.filter(component_type="table_data"):
             model, table_context = get_table_data(component, self.request)
@@ -478,8 +468,6 @@ class DashboardDetailView(RecentlyViewedMixin, TemplateView):
                 "components": components,
                 "has_components": components.exists(),
                 "user_has_custom_dashboard_layout": user_has_custom_dashboard_layout,
-                "kpi_data": kpi_data,
-                "chart_data": chart_data,
                 "table_contexts": table_contexts,
                 "view_id": "dashboard_components",
                 "is_home_view": is_home_view,

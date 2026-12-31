@@ -8,6 +8,7 @@
 - **DefaultHomeLayoutOrder** — lightweight ordering model for the home shell layout.
 - **OnboardingState** — whether the home page **Get started** guide is dismissed, kept per company (see [Get started guide](#get-started-guide-home-page)).
 - **Home** views compose dashboards or fall back to dynamic KPI/chart/table generation (see [default_dashboard_generator.md](default_dashboard_generator.md) for the generator that lives alongside dashboard views in this codebase).
+- **`DashboardDetailView`** draws the page's frame and its tables. Each KPI and chart card asks for its own content (`component_chart`), so the page does not work them out.
 - **REST API** at `/dashboard/`.
 
 ---

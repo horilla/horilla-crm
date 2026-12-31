@@ -63,6 +63,9 @@ date and open a fresh Unreleased above it.
 - A component with a date window (Last 6 Months, Next 7 Days...) opens the records
   it counted, and each point of Won Revenue by Month opens its own deals.
 - Chart tooltips stay inside their card and read correctly right to left.
+- Edit Details, on the desktop and on the phone, shows custom fields in the place they
+  have on the Details tab and leaves out those removed from it; it listed all of them
+  last.
 - The mobile login page opens again without a `next` address; it returned a server
   error.
 

@@ -301,6 +301,32 @@ def merge_custom_fields_into_body(
     return result
 
 
+def arrange_custom_field_entries(entries, obj, request):
+    """
+    Order the Edit Details ``entries`` (``{"info": ..., "editable": bool}``) as
+    the Details tab orders its rows.
+
+    Follows the user's saved ``details_fields`` like
+    :func:`merge_custom_fields_into_body`: a custom field left out of them isn't
+    shown. Without a saved choice the entries keep their order.
+    """
+    ordered_names = _visibility_field_names(
+        _detail_visibility_for(request, obj), "details_fields"
+    )
+    if ordered_names is None:
+        return entries
+    position = {name: index for index, name in enumerate(ordered_names)}
+    kept = [
+        entry
+        for entry in entries
+        if entry["info"]["name"] in position
+        or not is_custom_field_name(entry["info"]["name"])
+    ]
+    return sorted(
+        kept, key=lambda entry: position.get(entry["info"]["name"], len(position))
+    )
+
+
 def apply_custom_fields_to_detail_context(context, obj, request=None, view=None):
     """Add ``(label, cf_<id>)`` rows to context['body'] and set values on obj."""
     if obj is None or not getattr(obj, "pk", None):

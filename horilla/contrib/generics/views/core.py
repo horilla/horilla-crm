@@ -371,7 +371,10 @@ class HorillaDynamicCreateView(LoginRequiredMixin, FormView):
             return model, field_names
         except LookupError:
             logger.warning("Model %s.%s not found", app_label, model_name)
-            messages.error(self.request, f"Model {app_label}.{model_name} not found")
+            messages.error(
+                self.request,
+                _("Model %(model)s not found") % {"model": f"{app_label}.{model_name}"},
+            )
             return None, None
 
     def _modal_close_with_message_response(self):
@@ -406,7 +409,8 @@ class HorillaDynamicCreateView(LoginRequiredMixin, FormView):
             if invalid_fields:
                 messages.error(
                     self.request,
-                    f"Some fields are not valid: {', '.join(invalid_fields)}.",
+                    _("Some fields are not valid: %(fields)s.")
+                    % {"fields": ", ".join(invalid_fields)},
                 )
                 return self._modal_close_with_message_response()
 

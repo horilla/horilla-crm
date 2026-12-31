@@ -445,9 +445,15 @@ class ScoringActiveToggleView(LoginRequiredMixin, View):
             if user.has_perm("scoring_rules.change_scoringrule"):
                 rule.is_active = not rule.is_active
                 if rule.is_active:
-                    messages.success(request, f"{rule.name} activated successfully")
+                    messages.success(
+                        request,
+                        _("%(name)s activated successfully.") % {"name": rule.name},
+                    )
                 else:
-                    messages.success(request, f"{rule.name} deactivated successfully")
+                    messages.success(
+                        request,
+                        _("%(name)s deactivated successfully.") % {"name": rule.name},
+                    )
                 rule.save()
             return ScriptResponse(reload=True)
         except Exception as e:

@@ -738,7 +738,7 @@ msgid "Add Contact Role"
 msgstr "افزودن نقش مخاطب"
 
 msgid "Please select a stage"
-msgstr ""
+msgstr "لطفاً یک مرحله انتخاب کنید"
 
 #| msgid "Invalid percentage value."
 msgid "Invalid stage selected"
@@ -1033,3 +1033,126 @@ msgstr "فرصت‌ها (تاریخی)"
 #, python-format
 msgid "The selected stage \"%(stage)s\" is invalid."
 msgstr "مرحله انتخاب‌شده «%(stage)s» نامعتبر است."
+
+#, python-format
+msgid "%(count)s %(model)s created successfully."
+msgstr "%(count)s %(model)s با موفقیت ایجاد شد."
+
+#, python-format
+msgid "Error saving: %(error)s"
+msgstr "خطا در ذخیره: %(error)s"
+
+msgid "Team Selling is disabled. Enable it to change access."
+msgstr "فروش تیمی غیرفعال است. برای تغییر دسترسی آن را فعال کنید."
+
+#, python-format
+msgid "%(model)s updated successfully."
+msgstr "%(model)s با موفقیت به‌روزرسانی شد."
+
+#, python-format
+msgid "%(model)s created successfully."
+msgstr "%(model)s با موفقیت ایجاد شد."
+
+msgid "User has already been added to this team."
+msgstr "این کاربر از قبل به این تیم اضافه شده است."
+
+#, python-format
+msgid "%(name)s is already a member of this team."
+msgstr "%(name)s از قبل عضو این تیم است."
+
+msgid "Duplicate user in submission"
+msgstr "کاربر تکراری در فرم"
+
+msgid "Team Selling is disabled. Enable it to continue."
+msgstr "فروش تیمی غیرفعال است. برای ادامه آن را فعال کنید."
+
+#, python-format
+msgid "%(name)s is already a member of this opportunity"
+msgstr "%(name)s از قبل عضو این فرصت است"
+
+#, python-format
+msgid "Cannot delete %(name)s from the opportunity team. This member has splits assigned in: %(splits)s."
+msgstr "%(name)s را نمی‌توان از تیم فرصت حذف کرد. برای این عضو در این موارد تقسیم ثبت شده است: %(splits)s."
+
+#, python-format
+msgid "Successfully added %(count)s team member(s) from %(team)s."
+msgstr "%(count)s عضو تیم از %(team)s با موفقیت اضافه شد."
+
+#, python-format
+msgid "%(count)s member(s) were already part of the opportunity team."
+msgstr "%(count)s عضو از قبل در تیم فرصت بودند."
+
+#, python-format
+msgid "Error adding default team members: %(error)s"
+msgstr "خطا در افزودن اعضای تیم پیش‌فرض: %(error)s"
+
+#, python-format
+msgid "User ID %(user_id)s is already a member of this opportunity"
+msgstr "کاربر با شناسه %(user_id)s از قبل عضو این فرصت است"
+
+msgid "Team Selling has been disabled and all existing opportunity teams and their members have been deleted. Opportunity Splits, which require Team Selling, have also been disabled."
+msgstr "فروش تیمی غیرفعال شد و همه تیم‌های فرصت و اعضای آن‌ها حذف شدند. تقسیم فرصت هم که به فروش تیمی نیاز دارد، غیرفعال شد."
+
+#, python-format
+msgid "Failed to save team member: %(error)s"
+msgstr "ذخیره عضو تیم ناموفق بود: %(error)s"
+
+msgid "You cannot delete the owner's split because totals must always equal 100%."
+msgstr "سهم مالک را نمی‌توان حذف کرد، چون مجموع باید همیشه 100% باشد."
+
+msgid "You don't have permission to manage splits."
+msgstr "شما مجوز مدیریت تقسیم‌ها را ندارید."
+
+#, python-format
+msgid "Split for %(name)s deleted successfully."
+msgstr "تقسیم %(name)s با موفقیت حذف شد."
+
+#, python-format
+msgid "Failed to delete split: %(error)s"
+msgstr "حذف تقسیم ناموفق بود: %(error)s"
+
+#, python-format
+msgid "Error: %(error)s"
+msgstr "خطا: %(error)s"
+
+#, python-format
+msgid "%(name)s activated successfully."
+msgstr "%(name)s با موفقیت فعال شد."
+
+#, python-format
+msgid "%(name)s deactivated successfully."
+msgstr "%(name)s با موفقیت غیرفعال شد."
+
+#, python-format
+msgid "Error changing final stage: %(error)s"
+msgstr "خطا در تغییر مرحله نهایی: %(error)s"
+
+msgid "Invalid form data: order or probability missing for one or more stages."
+msgstr "داده‌های فرم نامعتبر است: ترتیب یا احتمال یک یا چند مرحله وارد نشده است."
+
+#, python-format
+msgid "Successfully created %(company)s and associated Opportunity Stages."
+msgstr "%(company)s و مراحل فرصت آن با موفقیت ایجاد شد."
+
+msgid "An error occurred while saving stages. Please try again."
+msgstr "هنگام ذخیره مراحل خطایی رخ داد. لطفاً دوباره تلاش کنید."
+
+#, python-format
+msgid "Stage name cannot be empty for stage %(number)s."
+msgstr "نام مرحله %(number)s نمی‌تواند خالی باشد."
+
+#, python-format
+msgid "Duplicate stage name \"%(name)s\" in submission."
+msgstr "نام مرحله «%(name)s» تکراری است."
+
+#, python-format
+msgid "Probability must be between 0 and 100 for stage: %(name)s"
+msgstr "احتمال مرحله %(name)s باید بین 0 تا 100 باشد"
+
+#, python-format
+msgid "Invalid order for stage %(number)s (\"%(name)s\"). Use a whole number."
+msgstr "ترتیب مرحله %(number)s («%(name)s») نامعتبر است. یک عدد صحیح وارد کنید."
+
+#, python-format
+msgid "Invalid probability for stage \"%(name)s\". Use a number between 0 and 100."
+msgstr "احتمال مرحله «%(name)s» نامعتبر است. عددی بین 0 تا 100 وارد کنید."

@@ -327,9 +327,11 @@ class ChildCampaignDeleteView(LoginRequiredMixin, View):
 
             messages.success(
                 request,
-                _(
-                    f"Successfully removed {child_campaign.campaign_name} from {parent_campaign.campaign_name}'s child campaigns."
-                ),
+                _("Successfully removed %(child)s from %(parent)s's child campaigns.")
+                % {
+                    "child": child_campaign.campaign_name,
+                    "parent": parent_campaign.campaign_name,
+                },
             )
 
             return HxTriggerResponse(id="tab-child_campaigns-btn")

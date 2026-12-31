@@ -183,10 +183,16 @@ class LeadAssignmentActivateView(LoginRequiredMixin, View):
             if request.user.has_perm("leads.change_leadassignmentrule"):
                 if rule.is_active:
                     rule.is_active = False
-                    messages.success(request, f"{rule.name} deactivated successfully.")
+                    messages.success(
+                        request,
+                        _("%(name)s deactivated successfully.") % {"name": rule.name},
+                    )
                 else:
                     rule.is_active = True
-                    messages.success(request, f"{rule.name} activated successfully.")
+                    messages.success(
+                        request,
+                        _("%(name)s activated successfully.") % {"name": rule.name},
+                    )
                 rule.save()
             return ScriptResponse(reload=True)
         except Exception as e:

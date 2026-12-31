@@ -12,6 +12,7 @@ from horilla.shortcuts import get_object_or_404
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import htmx_required, method_decorator
 from horilla.utils.functional import cached_property  # type: ignore
+from horilla.utils.translation import gettext_lazy as _
 
 # First-party imports (Horilla)
 from horilla.web import Http404, ScriptResponse
@@ -54,7 +55,8 @@ class EventCreateForm(
             except Http404:
                 messages.error(
                     request,
-                    f"{self.model._meta.verbose_name} not found or no longer exists.",
+                    _("%(model)s not found or no longer exists.")
+                    % {"model": self.model._meta.verbose_name},
                 )
                 return ScriptResponse(
                     reload=True,

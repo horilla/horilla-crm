@@ -430,3 +430,7 @@ msgstr "ماژول انتخاب‌شده «%(module)s» نامعتبر است."
 #, python-format
 msgid "The selected automation \"%(automation)s\" is invalid."
 msgstr "اتوماسیون انتخاب‌شده «%(automation)s» نامعتبر است."
+
+#, python-format
+msgid "%(created)s automation(s) loaded. %(skipped)s already exist and were skipped."
+msgstr "%(created)s اتوماسیون بارگذاری شد. %(skipped)s اتوماسیون از قبل وجود داشت و رد شد."

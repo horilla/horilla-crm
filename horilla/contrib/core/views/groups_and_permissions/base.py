@@ -707,12 +707,18 @@ class UpdateRoleModelPermissionsView(LoginRequiredMixin, View):
                 role.permissions.add(*permission_objects)
                 for member in members:
                     member.user_permissions.add(*permission_objects)
-                messages.success(request, f"All permissions added for {model_name}.")
+                messages.success(
+                    request,
+                    _("All permissions added for %(model)s.") % {"model": model_name},
+                )
             else:
                 role.permissions.remove(*permission_objects)
                 for member in members:
                     member.user_permissions.remove(*permission_objects)
-                messages.success(request, f"All permissions removed for {model_name}.")
+                messages.success(
+                    request,
+                    _("All permissions removed for %(model)s.") % {"model": model_name},
+                )
 
             return ScriptResponse(msgs=True)
 
@@ -763,7 +769,9 @@ class UpdateRoleAllPermissionsView(LoginRequiredMixin, View):
                     members.values_list("id", flat=True), all_permissions
                 )
                 messages.success(
-                    request, f"All permissions granted to {role.role_name} role."
+                    request,
+                    _("All permissions granted to the %(role)s role.")
+                    % {"role": role.role_name},
                 )
             else:
                 PermissionUtils.revoke_permissions_from_users(
@@ -771,7 +779,9 @@ class UpdateRoleAllPermissionsView(LoginRequiredMixin, View):
                 )
                 PermissionUtils.revoke_permissions_from_role(role, all_permissions)
                 messages.success(
-                    request, f"All permissions revoked from {role.role_name} role."
+                    request,
+                    _("All permissions revoked from the %(role)s role.")
+                    % {"role": role.role_name},
                 )
 
             return ScriptResponse(msgs=True)

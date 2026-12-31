@@ -115,7 +115,7 @@ class DeleteAllNotification(LoginRequiredMixin, View):
             HttpResponse: Rendered sidebar list template.
         """
         get_user_notifications(request.user).delete()
-        messages.success(request, f"All notifications cleared.")
+        messages.success(request, _("All notifications cleared."))
         return render(request, "sidebar_list.html", {"request": request})
 
 

@@ -469,9 +469,8 @@ class ChildAccountDeleteView(LoginRequiredMixin, View):
 
             messages.success(
                 request,
-                _(
-                    f"Successfully removed {child_account} from {parent_account}'s child accounts."
-                ),
+                _("Successfully removed %(child)s from %(parent)s's child accounts.")
+                % {"child": child_account, "parent": parent_account},
             )
 
             return HxTriggerResponse(id="tab-child_accounts-btn")

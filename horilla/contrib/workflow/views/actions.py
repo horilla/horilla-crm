@@ -51,14 +51,17 @@ class WorkflowActiveToggleView(LoginRequiredMixin, View):
                 return ScriptResponse(reload=True)
             rule.is_active = not rule.is_active
             rule.save(update_fields=["is_active"])
-            status = _("activated") if rule.is_active else _("deactivated")
-            messages.success(
-                request, _(f'Workflow rule "{rule.name}" has been {status}.')
+            message = (
+                _('Workflow rule "%(name)s" has been activated.')
+                if rule.is_active
+                else _('Workflow rule "%(name)s" has been deactivated.')
             )
+            messages.success(request, message % {"name": rule.name})
         except Exception as e:
             messages.error(
                 request,
-                _(f"An error occurred while toggling the workflow rule: {str(e)}"),
+                _("An error occurred while toggling the workflow rule: %(error)s")
+                % {"error": e},
             )
         return ScriptResponse(reload=True)
 

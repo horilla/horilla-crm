@@ -390,7 +390,10 @@ class MailServerTestEmailView(LoginRequiredMixin, FormView):
             messages.success(self.request, _("Mail sent successfully"))
         else:
             parsed_error = self.parse_error_message(error)
-            messages.error(self.request, f"{_('Something went wrong:')} {parsed_error}")
+            messages.error(
+                self.request,
+                _("Something went wrong: %(error)s") % {"error": parsed_error},
+            )
 
         return ScriptResponse(close=True, reload=True)
 

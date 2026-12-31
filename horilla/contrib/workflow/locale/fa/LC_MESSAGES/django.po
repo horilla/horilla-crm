@@ -620,3 +620,15 @@ msgstr "%(delay)s %(unit)s %(direction)s %(field)s"
 
 msgid "Runs"
 msgstr "زمان اجرا"
+
+#, python-format
+msgid "Workflow rule \"%(name)s\" has been activated."
+msgstr "قانون گردش کار «%(name)s» فعال شد."
+
+#, python-format
+msgid "Workflow rule \"%(name)s\" has been deactivated."
+msgstr "قانون گردش کار «%(name)s» غیرفعال شد."
+
+#, python-format
+msgid "An error occurred while toggling the workflow rule: %(error)s"
+msgstr "هنگام تغییر وضعیت قانون گردش کار خطایی رخ داد: %(error)s"

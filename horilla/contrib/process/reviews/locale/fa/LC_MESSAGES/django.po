@@ -471,3 +471,11 @@ msgstr "تأییدشده/ردشده: مقداری که درباره آن تصم�
 #, python-format
 msgid "%(done)s / %(total)s approved."
 msgstr "%(done)s از %(total)s تأیید شد."
+
+#, python-format
+msgid "%(name)s activated successfully."
+msgstr "%(name)s با موفقیت فعال شد."
+
+#, python-format
+msgid "%(name)s deactivated successfully."
+msgstr "%(name)s با موفقیت غیرفعال شد."

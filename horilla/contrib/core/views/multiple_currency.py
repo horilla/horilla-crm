@@ -724,11 +724,14 @@ class ChangeDefaultCurrencyView(LoginRequiredMixin, View):
         except MultipleCurrency.DoesNotExist:
             messages.error(
                 self.request,
-                "Invalid currency ID or currency doesn't belong to your company.",
+                _("Invalid currency ID or currency doesn't belong to your company."),
             )
             return ScriptResponse(reload=True)
         except ValueError as e:
-            messages.error(self.request, f"Failed to update conversion rates: {e}")
+            messages.error(
+                self.request,
+                _("Failed to update conversion rates: %(error)s") % {"error": e},
+            )
             return ScriptResponse(reload=True)
 
 

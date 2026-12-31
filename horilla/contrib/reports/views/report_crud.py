@@ -414,7 +414,8 @@ class UpdateReportView(LoginRequiredMixin, HorillaSingleFormView):
             except Http404:
                 messages.error(
                     request,
-                    f"{self.model._meta.verbose_name} not found or no longer exists.",
+                    _("%(model)s not found or no longer exists.")
+                    % {"model": self.model._meta.verbose_name},
                 )
                 return ScriptResponse(
                     reload=True,
@@ -457,7 +458,8 @@ class MoveReportView(LoginRequiredMixin, HorillaSingleFormView):
             except Http404:
                 messages.error(
                     request,
-                    f"{self.model._meta.verbose_name} not found or no longer exists.",
+                    _("%(model)s not found or no longer exists.")
+                    % {"model": self.model._meta.verbose_name},
                 )
                 return ScriptResponse(
                     reload=True,
@@ -531,7 +533,8 @@ class MoveFolderView(LoginRequiredMixin, HorillaSingleFormView):
             except Http404:
                 messages.error(
                     request,
-                    f"{self.model._meta.verbose_name} not found or no longer exists.",
+                    _("%(model)s not found or no longer exists.")
+                    % {"model": self.model._meta.verbose_name},
                 )
                 return ScriptResponse(
                     reload=True,

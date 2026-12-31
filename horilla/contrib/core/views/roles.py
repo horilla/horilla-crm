@@ -177,9 +177,8 @@ class AddUserToRole(LoginRequiredMixin, HorillaSingleFormView):
         users = form.save(commit=True)
         messages.success(
             self.request,
-            _(
-                f"Successfully assigned {len(users)} user(s) to the role '{form.cleaned_data['role']}'."
-            ),
+            _("Successfully assigned %(count)s user(s) to the role '%(role)s'.")
+            % {"count": len(users), "role": form.cleaned_data["role"]},
         )
         if self.request.GET.get("source") == "members":
             # Opened from the role members tab: reload only that list so the
@@ -382,7 +381,10 @@ class DeleteUserFromRole(LoginRequiredMixin, View):
         user.role = None
         user.save()
 
-        messages.success(request, f"{user.username} removed from role")
+        messages.success(
+            request,
+            _("%(username)s removed from the role.") % {"username": user.username},
+        )
 
         if request.GET.get("source") != "modal":
             # Opened from the role members tab: reload that list only

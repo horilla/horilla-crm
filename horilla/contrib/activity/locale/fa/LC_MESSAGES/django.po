@@ -568,3 +568,18 @@ msgstr "رویدادهای امروز"
 
 msgid "Tasks Today"
 msgstr "وظایف امروز"
+
+#, python-format
+msgid "%(model)s not found or no longer exists."
+msgstr "%(model)s یافت نشد یا دیگر وجود ندارد."
+
+msgid "Zoom account not connected. Go to My Settings → Meeting to connect."
+msgstr "حساب زوم متصل نیست. برای اتصال به «تنظیمات من ← جلسه» بروید."
+
+#, python-format
+msgid "Failed to generate meeting link: %(error)s"
+msgstr "ساخت لینک جلسه ناموفق بود: %(error)s"
+
+#, python-format
+msgid "Zoom: %(error)s"
+msgstr "زوم: %(error)s"

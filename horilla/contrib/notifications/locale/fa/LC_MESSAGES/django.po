@@ -147,3 +147,6 @@ msgstr "ارسال با اعلان"
 
 msgid "A notification template with this title already exists in this company."
 msgstr "قالب اعلانی با این عنوان از قبل در این شرکت وجود دارد."
+
+msgid "All notifications cleared."
+msgstr "همه اعلان‌ها پاک شد."

@@ -299,7 +299,9 @@ class MailTemplateCreateUpdateView(LoginRequiredMixin, FormView):
                 form.add_error(None, e)
             return self.form_invalid(form)
         except Exception as e:
-            messages.error(self.request, f"An error occurred: {str(e)}")
+            messages.error(
+                self.request, _("An error occurred: %(error)s") % {"error": e}
+            )
             return self.form_invalid(form)
 
 

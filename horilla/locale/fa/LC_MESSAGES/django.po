@@ -4109,7 +4109,7 @@ msgid "Sidebar"
 msgstr "نوار کناری"
 
 msgid "Each icon is a section of the CRM, such as Home, Sales or Analytics. Click one to see the pages inside it."
-msgstr "هر آیکون یک بخش از CRM است، مثل خانه، فروش یا تحلیل. روی هر کدام کلیک کنید تا صفحه‌های داخلش را ببینید."
+msgstr "هر آیکون یک بخش از CRM است، مثل داشبورد، فروش یا تحلیل. روی هر کدام کلیک کنید تا صفحه‌های داخلش را ببینید."
 
 msgid "Create a record from anywhere. Open this button and pick what you want to add."
 msgstr "از هر جایی رکورد بسازید. این دکمه را باز کنید و چیزی را که می‌خواهید اضافه کنید انتخاب کنید."
@@ -4847,3 +4847,216 @@ msgstr "روز شروع برای %(month)s باید بین 1 و %(max_day)s با
 
 msgid "Invalid fiscal year instance selected."
 msgstr "سال مالی انتخاب‌شده نامعتبر است."
+
+msgid "Enter the full number with country code, e.g. 919876543210."
+msgstr "شماره کامل را با کد کشور وارد کنید، مثلاً 919876543210."
+
+#, python-format
+msgid "Test message sent to +%(number)s. Check that it arrives on WhatsApp."
+msgstr "پیام آزمایشی به +%(number)s ارسال شد. بررسی کنید که در واتساپ رسیده باشد."
+
+#, python-format
+msgid "Test message failed: %(error)s (the text message also failed: %(text_error)s)"
+msgstr "پیام آزمایشی ارسال نشد: %(error)s (پیام متنی هم ارسال نشد: %(text_error)s)"
+
+msgid "Please enter a message or attach a file."
+msgstr "لطفاً پیامی بنویسید یا فایلی پیوست کنید."
+
+msgid "You don't have permission to message this record."
+msgstr "شما مجوز ارسال پیام به این رکورد را ندارید."
+
+msgid "Please select a valid template."
+msgstr "لطفاً یک قالب معتبر انتخاب کنید."
+
+msgid "Please select a valid flow."
+msgstr "لطفاً یک فلوی معتبر انتخاب کنید."
+
+msgid "Please select a valid bot rule."
+msgstr "لطفاً یک قانون بات معتبر انتخاب کنید."
+
+#, python-format
+msgid "Flow sent: %(title)s"
+msgstr "فلو ارسال شد: %(title)s"
+
+#, python-format
+msgid "Failed to send template: %s"
+msgstr "ارسال قالب ناموفق بود: %s"
+
+#, python-format
+msgid "Failed to send flow: %s"
+msgstr "ارسال فلو ناموفق بود: %s"
+
+msgid "A role cannot be its own parent."
+msgstr "یک نقش نمی‌تواند والد خودش باشد."
+
+msgid "This role is already a subrole of the selected parent chain. Choose a role that is not below this role."
+msgstr "این نقش بالادستِ نقش انتخاب‌شده است. نقشی را انتخاب کنید که زیرمجموعه این نقش نباشد."
+
+#, python-format
+msgid "%(name)s removed from the business hour."
+msgstr "%(name)s از ساعت کاری حذف شد."
+
+msgid "Company details updated successfully."
+msgstr "اطلاعات شرکت با موفقیت به‌روزرسانی شد."
+
+msgid "Password reset link is invalid or has expired."
+msgstr "لینک بازنشانی رمز عبور نامعتبر است یا منقضی شده است."
+
+msgid "Your password has been reset successfully."
+msgstr "رمز عبور شما با موفقیت بازنشانی شد."
+
+msgid "Default Currency can not delete"
+msgstr "ارز پیش‌فرض را نمی‌توان حذف کرد"
+
+msgid "Multiple currency is already enabled."
+msgstr "ارز چندگانه از قبل فعال است."
+
+msgid "Multiple currency is already disabled."
+msgstr "ارز چندگانه از قبل غیرفعال است."
+
+msgid "Multiple currency enabled successfully."
+msgstr "ارز چندگانه با موفقیت فعال شد."
+
+msgid "Multiple currency disabled successfully."
+msgstr "ارز چندگانه با موفقیت غیرفعال شد."
+
+msgid "Invalid currency ID or currency doesn't belong to your company."
+msgstr "شناسه ارز نامعتبر است یا این ارز به شرکت شما تعلق ندارد."
+
+msgid "Multiple currencies are disabled for this company."
+msgstr "ارزهای چندگانه برای این شرکت غیرفعال است."
+
+#, python-format
+msgid "Failed to update conversion rates: %(error)s"
+msgstr "به‌روزرسانی نرخ‌های تبدیل ناموفق بود: %(error)s"
+
+#, python-format
+msgid "Successfully deleted %(count)s item(s) from the recycle bin."
+msgstr "%(count)s مورد با موفقیت از سطل بازیافت حذف شد."
+
+#, python-format
+msgid "Record '%(name)s' deleted successfully."
+msgstr "رکورد «%(name)s» با موفقیت حذف شد."
+
+#, python-format
+msgid "Error deleting record: %(error)s"
+msgstr "خطا در حذف رکورد: %(error)s"
+
+#, python-format
+msgid "Failed to delete %(count)s item(s): %(names)s"
+msgstr "حذف %(count)s مورد ناموفق بود: %(names)s"
+
+#, python-format
+msgid "Record '%(name)s' restored successfully."
+msgstr "رکورد «%(name)s» با موفقیت بازیابی شد."
+
+#, python-format
+msgid "Error restoring record: %(error)s"
+msgstr "خطا در بازیابی رکورد: %(error)s"
+
+#, python-format
+msgid "Successfully restored %(count)s item(s) from the recycle bin."
+msgstr "%(count)s مورد با موفقیت از سطل بازیافت بازیابی شد."
+
+#, python-format
+msgid "Failed to restore %(count)s item(s)."
+msgstr "بازیابی %(count)s مورد ناموفق بود."
+
+#, python-format
+msgid "Successfully assigned %(count)s user(s) to the role '%(role)s'."
+msgstr "%(count)s کاربر با موفقیت به نقش «%(role)s» اختصاص یافت."
+
+#, python-format
+msgid "%(username)s removed from the role."
+msgstr "%(username)s از نقش حذف شد."
+
+msgid "User details updated successfully."
+msgstr "اطلاعات کاربر با موفقیت به‌روزرسانی شد."
+
+msgid "Profile updated successfully."
+msgstr "پروفایل با موفقیت به‌روزرسانی شد."
+
+msgid "No login history available for this user."
+msgstr "سابقه ورودی برای این کاربر وجود ندارد."
+
+#, python-format
+msgid "All permissions added for %(model)s."
+msgstr "همه مجوزهای %(model)s اضافه شد."
+
+#, python-format
+msgid "All permissions removed for %(model)s."
+msgstr "همه مجوزهای %(model)s حذف شد."
+
+#, python-format
+msgid "All permissions granted to the %(role)s role."
+msgstr "همه مجوزها به نقش %(role)s داده شد."
+
+#, python-format
+msgid "All permissions revoked from the %(role)s role."
+msgstr "همه مجوزها از نقش %(role)s گرفته شد."
+
+#, python-format
+msgid "Field permission for '%(field)s' created for %(target)s."
+msgstr "مجوز فیلد «%(field)s» برای %(target)s ایجاد شد."
+
+#, python-format
+msgid "Field permission for '%(field)s' updated for %(target)s."
+msgstr "مجوز فیلد «%(field)s» برای %(target)s به‌روزرسانی شد."
+
+#, python-format
+msgid "Successfully saved %(count)s field permissions for %(target)s."
+msgstr "%(count)s مجوز فیلد برای %(target)s با موفقیت ذخیره شد."
+
+msgid "At least one superuser is required. Cannot remove the last superuser."
+msgstr "وجود حداقل یک ابرکاربر الزامی است. آخرین ابرکاربر را نمی‌توان حذف کرد."
+
+#, python-brace-format
+msgid "{name} is no longer a superuser."
+msgstr "{name} دیگر ابرکاربر نیست."
+
+#, python-format
+msgid "Superuser status of %(name)s removed successfully."
+msgstr "وضعیت ابرکاربری %(name)s با موفقیت حذف شد."
+
+#, python-format
+msgid "Permission '%(permission)s' added to %(name)s."
+msgstr "مجوز «%(permission)s» به %(name)s اضافه شد."
+
+#, python-format
+msgid "Permission '%(permission)s' removed from %(name)s."
+msgstr "مجوز «%(permission)s» از %(name)s حذف شد."
+
+msgid "All permissions granted to selected users."
+msgstr "همه مجوزها به کاربران انتخاب‌شده داده شد."
+
+msgid "All permissions revoked from selected users."
+msgstr "همه مجوزها از کاربران انتخاب‌شده گرفته شد."
+
+#, python-format
+msgid "All permissions granted to user %(username)s."
+msgstr "همه مجوزها به کاربر %(username)s داده شد."
+
+#, python-format
+msgid "All permissions revoked from user %(username)s."
+msgstr "همه مجوزها از کاربر %(username)s گرفته شد."
+
+#, python-format
+msgid "All %(model)s permissions added to %(count)s user(s)."
+msgstr "همه مجوزهای %(model)s به %(count)s کاربر اضافه شد."
+
+#, python-format
+msgid "All %(model)s permissions removed from %(count)s user(s)."
+msgstr "همه مجوزهای %(model)s از %(count)s کاربر حذف شد."
+
+#, python-brace-format
+msgid "All permissions added for {model} to user {username}."
+msgstr "همه مجوزهای {model} به کاربر {username} اضافه شد."
+
+#, python-brace-format
+msgid "All permissions removed for {model} from user {username}."
+msgstr "همه مجوزهای {model} از کاربر {username} حذف شد."
+
+# The main menu entry. Here, not in the dashboard app: django.contrib.admin also
+# translates "Home" and its catalog comes before the apps' ones.
+msgid "Home"
+msgstr "داشبورد"

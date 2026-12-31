@@ -1435,7 +1435,8 @@ class HorillaDetailView(DetailView):
             self.object.save()
             messages.success(
                 self.request,
-                _(f"{self.model._meta.verbose_name} Stage Updated Successfully"),
+                _("%(model)s stage updated successfully.")
+                % {"model": self.model._meta.verbose_name},
             )
             if request.POST.get("layout") == "split":
                 context = self.get_context_data(object=self.object)

@@ -1689,3 +1689,93 @@ msgstr "ترتیب مراحل نامعتبر است."
 #, python-format
 msgid "The selected module \"%(module)s\" is invalid."
 msgstr "ماژول انتخاب‌شده «%(module)s» نامعتبر است."
+
+msgid "Please correct the errors below."
+msgstr "لطفاً خطاهای زیر را اصلاح کنید."
+
+msgid "Invalid model or fields"
+msgstr "مدل یا فیلدها نامعتبر است"
+
+#, python-format
+msgid "Model %(model)s not found"
+msgstr "مدل %(model)s یافت نشد"
+
+#, python-format
+msgid "Some fields are not valid: %(fields)s."
+msgstr "برخی فیلدها معتبر نیستند: %(fields)s."
+
+#, python-format
+msgid "%(model)s stage updated successfully."
+msgstr "مرحله %(model)s با موفقیت به‌روزرسانی شد."
+
+msgid "Details updated successfully."
+msgstr "جزئیات با موفقیت به‌روزرسانی شد."
+
+msgid "You don't have permission to modify this item."
+msgstr "شما مجوز تغییر این مورد را ندارید."
+
+msgid "Invalid column order"
+msgstr "ترتیب ستون‌ها نامعتبر است"
+
+#, python-format
+msgid "Invalid model: %(model)s"
+msgstr "مدل نامعتبر: %(model)s"
+
+msgid "This item belongs to a different company than the selected column, so it cannot be moved there."
+msgstr "این مورد به شرکتی غیر از شرکت ستون انتخاب‌شده تعلق دارد، بنابراین نمی‌توان آن را به آنجا منتقل کرد."
+
+msgid "Invalid column value"
+msgstr "مقدار ستون نامعتبر است"
+
+#, python-format
+msgid "Error updating %(model)s: %(error)s"
+msgstr "خطا در به‌روزرسانی %(model)s: %(error)s"
+
+#, python-format
+msgid "Error creating %(model)s: %(error)s"
+msgstr "خطا در ایجاد %(model)s: %(error)s"
+
+#, python-format
+msgid "%(model)s was successfully updated."
+msgstr "%(model)s با موفقیت به‌روزرسانی شد."
+
+#, python-format
+msgid "%(model)s was successfully created."
+msgstr "%(model)s با موفقیت ایجاد شد."
+
+#, python-format
+msgid "%(count)s %(model)s created successfully."
+msgstr "%(count)s %(model)s با موفقیت ایجاد شد."
+
+#, python-format
+msgid "%(field)s: %(message)s"
+msgstr "%(field)s: %(message)s"
+
+#, python-format
+msgid "Saved list '%(name)s' deleted successfully."
+msgstr "لیست ذخیره شده «%(name)s» با موفقیت حذف شد."
+
+msgid "Saved list not found or you don't have permission to delete it."
+msgstr "لیست ذخیره شده یافت نشد یا شما مجوز حذف آن را ندارید."
+
+#, python-format
+msgid "View class %(name)s not found"
+msgstr "کلاس نمای %(name)s یافت نشد"
+
+#, python-format
+msgid "Load More failed: %(error)s"
+msgstr "بارگذاری موارد بیشتر ناموفق بود: %(error)s"
+
+#, python-format
+msgid "Expand failed: %(error)s"
+msgstr "باز کردن ناموفق بود: %(error)s"
+
+#, python-format
+msgid "Delete failed: %(error)s"
+msgstr "حذف ناموفق بود: %(error)s"
+
+msgid "You do not have permission to update this data."
+msgstr "شما مجوز به‌روزرسانی این داده را ندارید."
+
+msgid "No fields were updated as no values were provided."
+msgstr "چون مقداری وارد نشده بود، هیچ فیلدی به‌روزرسانی نشد."

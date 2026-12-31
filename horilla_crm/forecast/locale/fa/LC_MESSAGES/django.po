@@ -892,3 +892,17 @@ msgstr "سال مالی"
 
 msgid "user"
 msgstr "کاربر"
+
+#, python-format
+msgid "Duplicate entry found for user '%(user)s'."
+msgstr "برای کاربر «%(user)s» مورد تکراری یافت شد."
+
+#, python-format
+msgid "Forecast target already exists for user '%(user)s'."
+msgstr "برای کاربر «%(user)s» از قبل هدف پیش‌بینی وجود دارد."
+
+msgid "Duplicate entry found."
+msgstr "مورد تکراری یافت شد."
+
+msgid "Forecast target already exists."
+msgstr "این هدف پیش‌بینی از قبل وجود دارد."

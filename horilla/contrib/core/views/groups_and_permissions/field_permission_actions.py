@@ -186,10 +186,14 @@ class UpdateFieldPermissionView(LoginRequiredMixin, View):
                     }
                 )
 
-            action = "created" if created else "updated"
+            message = (
+                _("Field permission for '%(field)s' created for %(target)s.")
+                if created
+                else _("Field permission for '%(field)s' updated for %(target)s.")
+            )
             messages.success(
                 request,
-                f"Field permission for '{field_name}' {action} successfully for {target_name}",
+                message % {"field": field_name, "target": target_name},
             )
             return JsonResponse(
                 {"success": True, "message": "Field permission updated successfully"}
@@ -273,11 +277,14 @@ class SaveAllFieldPermissionsView(LoginRequiredMixin, View):
 
             messages.success(
                 request,
-                f"Successfully saved {saved_count} field permissions for {target_name}",
+                _("Successfully saved %(count)s field permissions for %(target)s.")
+                % {"count": saved_count, "target": target_name},
             )
 
             return ScriptResponse(reload=True, msgs=True, close=True)
 
         except Exception as e:
-            messages.error(request, f"Error saving field permissions: {str(e)}")
+            messages.error(
+                request, _("Error saving field permissions: {error}").format(error=e)
+            )
             return ScriptResponse(close=True, msgs=True)

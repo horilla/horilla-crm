@@ -172,7 +172,9 @@ class HorillaMailFormView(LoginRequiredMixin, TemplateView):
         try:
             return HorillaContentType.objects.get(model=model_name.lower())
         except HorillaContentType.DoesNotExist:
-            messages.error(request, f"Invalid model name: {model_name}")
+            messages.error(
+                request, _("Invalid model name: %(model)s") % {"model": model_name}
+            )
             return None
 
     def _get_or_create_draft_mail(

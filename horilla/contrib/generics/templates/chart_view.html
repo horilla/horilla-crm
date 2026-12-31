@@ -3,6 +3,7 @@
         id="{{ view_id|safe }}"
         class="w-full relative"
         style="position: relative"
+        data-viewport-fit
         data-filter-reload-url="{% if filter_reload_url %}{{ filter_reload_url }}{% else %}{{ request.path }}{% if full_query %}?{{ full_query }}{% endif %}{% endif %}"
     >
         <div id="loading-indicator-{{ view_id }}" class="htmx-indicator tabloading" style="z-index: 30">
@@ -141,8 +142,11 @@
             </div>
 
             {% if chart_has_data %}
-                <div class="[box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] bg-white rounded-lg p-3 {{ chart_card_height_class|default:'h-[calc(100vh_-_230px)]' }}">
-                    <div class="flex justify-end items-center mb-2">
+                <div
+                    class="[box-shadow:0px_0px_20px_0px_rgb(0_0_0_/_5%)] bg-white rounded-lg p-3 flex flex-col custom-scroll overflow-y-auto {{ chart_card_height_class|default:'h-[calc(100vh_-_230px)]' }}"
+                    data-viewport-flex
+                >
+                    <div class="flex flex-shrink-0 justify-end items-center mb-2">
                         <div class="relative dropdown-wrapper">
                             <button
                                 id="chartViewActionsButton-{{ view_id|slugify }}"
@@ -194,9 +198,7 @@
                         </div>
                     </div>
 
-                    <div class="flex justify-between items-center mt-1">
-                        <div id="{{ chart_dom_id }}" class="w-full" style="min-height: 480px"></div>
-                    </div>
+                    <div id="{{ chart_dom_id }}" class="w-full flex-1 mt-1" style="min-height: 200px"></div>
                 </div>
 
                 <script src="{% static 'assets/js/horilla_charts.js' %}"></script>
@@ -239,6 +241,12 @@
                             instance: myChart,
                             config: config
                         };
+
+                        // The chart fills its card, whose height follows the window
+                        // (data-viewport-flex).
+                        new ResizeObserver(function() {
+                            if (!myChart.isDisposed() && chartDom.clientWidth) myChart.resize();
+                        }).observe(chartDom);
                     })();
                 </script>
             {% else %}

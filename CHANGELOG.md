@@ -62,6 +62,10 @@ date and open a fresh Unreleased above it.
   and no longer repeats a series for models with a default ordering.
 - A component with a date window (Last 6 Months, Next 7 Days...) opens the records
   it counted, and each point of Won Revenue by Month opens its own deals.
+- The Chart layout of a list fits the window; on a low one its axis and legend were cut
+  off. The card scrolls only when less than 200px is left for the chart.
+- Lists and charts fill the page again when the window grows; they kept the height
+  they had in the small window.
 - Chart tooltips stay inside their card and read correctly right to left.
 - The mobile login page opens again without a `next` address; it returned a server
   error.

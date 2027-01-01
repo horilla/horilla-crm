@@ -739,3 +739,14 @@ msgstr "رکورد دیگر با شرط‌های توالی مطابقت ندا�
 
 msgid "Cadence not found."
 msgstr "توالی پیدا نشد."
+
+msgid "Nothing could be created."
+msgstr "چیزی ایجاد نشد."
+
+#, python-format
+msgid "%(name)s activated successfully."
+msgstr "%(name)s با موفقیت فعال شد."
+
+#, python-format
+msgid "%(name)s deactivated successfully."
+msgstr "%(name)s با موفقیت غیرفعال شد."

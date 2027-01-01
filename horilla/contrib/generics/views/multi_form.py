@@ -757,12 +757,14 @@ class HorillaMultiStepFormView(FormViewCommonMixin, FormView):
 
                     self.cleanup_session_data()
 
-                    action = (
-                        "updated" if self.kwargs.get(self.pk_url_kwarg) else "created"
+                    message = (
+                        _("%(model)s was successfully updated.")
+                        if self.kwargs.get(self.pk_url_kwarg)
+                        else _("%(model)s was successfully created.")
                     )
                     messages.success(
                         self.request,
-                        f"{self.model._meta.verbose_name} was successfully {action}.",
+                        message % {"model": self.model._meta.verbose_name},
                     )
 
                     # Check if "save_and_new" button was clicked (only in create mode, last step)
@@ -839,9 +841,14 @@ class HorillaMultiStepFormView(FormViewCommonMixin, FormView):
                 return self.render_to_response(self.get_context_data(form=final_form))
 
         except Exception as e:
-            action = "updating" if self.object else "creating"
+            message = (
+                _("Error updating %(model)s: %(error)s")
+                if self.object
+                else _("Error creating %(model)s: %(error)s")
+            )
             messages.error(
-                self.request, f"Error {action} {self.model.__name__}: {str(e)}"
+                self.request,
+                message % {"model": self.model._meta.verbose_name, "error": e},
             )
             logger.error("Exception in form_valid: %s", str(e))
             import traceback

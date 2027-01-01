@@ -584,3 +584,35 @@ msgstr "نقش‌های دارای دسترسی"
 
 msgid "Enabled  — users can now create meeting links"
 msgstr "فعال شد — کاربران اکنون می‌توانند لینک جلسه بسازند"
+
+msgid "Meeting integration is disabled. Enable it to continue."
+msgstr "یکپارچه‌سازی جلسات غیرفعال است. برای ادامه آن را فعال کنید."
+
+msgid "Meeting integration is disabled. Enable it to change access."
+msgstr "یکپارچه‌سازی جلسات غیرفعال است. برای تغییر دسترسی آن را فعال کنید."
+
+msgid "Meeting integration is disabled or you do not have access to it."
+msgstr "یکپارچه‌سازی جلسات غیرفعال است یا شما به آن دسترسی ندارید."
+
+msgid "Google Meet is already enabled."
+msgstr "گوگل میت از قبل فعال است."
+
+msgid "Google Meet is already disabled."
+msgstr "گوگل میت از قبل غیرفعال است."
+
+#, python-format
+msgid "Zoom OAuth error: %(error)s"
+msgstr "خطای OAuth زوم: %(error)s"
+
+#, python-format
+msgid "Teams OAuth error: %(error)s"
+msgstr "خطای OAuth تیمز: %(error)s"
+
+msgid "Meeting integration is already enabled."
+msgstr "یکپارچه‌سازی جلسات از قبل فعال است."
+
+msgid "Meeting integration is already disabled."
+msgstr "یکپارچه‌سازی جلسات از قبل غیرفعال است."
+
+msgid "Meeting integration is disabled or not accessible."
+msgstr "یکپارچه‌سازی جلسات غیرفعال یا خارج از دسترس است."

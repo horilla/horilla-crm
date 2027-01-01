@@ -212,8 +212,12 @@ class DuplicateRuleToggleView(LoginRequiredMixin, View):
             if request.user.has_perm("duplicates.change_duplicaterule"):
                 rule.is_active = not rule.is_active
                 rule.save()
-                status = _("activated") if rule.is_active else _("deactivated")
-                messages.success(request, f"{rule.name} {status} successfully")
+                message = (
+                    _("%(name)s activated successfully.")
+                    if rule.is_active
+                    else _("%(name)s deactivated successfully.")
+                )
+                messages.success(request, message % {"name": rule.name})
             return ScriptResponse(reload=True)
         except Exception as exc:
             messages.error(request, exc)

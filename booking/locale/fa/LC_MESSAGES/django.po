@@ -908,3 +908,6 @@ msgstr "آن عضو تیم در این زمان آزاد نیست."
 
 msgid "Booking assigned."
 msgstr "رزرو تخصیص داده شد."
+
+msgid "No outgoing mail configuration is set up. Booking confirmation, reminder, and cancellation emails will not be delivered until a mail server is configured."
+msgstr "هیچ سرور ایمیل خروجی تنظیم نشده است. تا وقتی یک سرور ایمیل پیکربندی نشود، ایمیل‌های تأیید، یادآوری و لغو رزرو ارسال نمی‌شوند."

@@ -78,7 +78,7 @@ msgid "Shortcut Keys"
 msgstr "کلیدهای میانبر"
 
 msgid "Home"
-msgstr "خانه"
+msgstr "داشبورد"
 
 msgid "Profile"
 msgstr "نمایه"

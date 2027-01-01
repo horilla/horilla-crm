@@ -1239,3 +1239,52 @@ msgstr "دلایلی را تعریف کنید که هنگام علامت زدن 
 #, python-format
 msgid "The selected lost reason \"%(reason)s\" is invalid."
 msgstr "دلیل از دست رفتن انتخاب‌شده «%(reason)s» نامعتبر است."
+
+msgid "No outgoing mail configuration is set up. Please configure a mail server before enabling email notification."
+msgstr "هیچ سرور ایمیل خروجی تنظیم نشده است. پیش از فعال‌سازی اعلان ایمیلی، یک سرور ایمیل پیکربندی کنید."
+
+#, python-format
+msgid "%(name)s deactivated successfully."
+msgstr "%(name)s با موفقیت غیرفعال شد."
+
+#, python-format
+msgid "%(name)s activated successfully."
+msgstr "%(name)s با موفقیت فعال شد."
+
+msgid "Invalid form data: order or probability missing for one or more stages."
+msgstr "داده‌های فرم نامعتبر است: ترتیب یا احتمال یک یا چند مرحله وارد نشده است."
+
+#, python-format
+msgid "Successfully created %(company)s and associated Lead Stages."
+msgstr "%(company)s و مراحل سرنخ آن با موفقیت ایجاد شد."
+
+msgid "An error occurred while saving stages. Please try again."
+msgstr "هنگام ذخیره مراحل خطایی رخ داد. لطفاً دوباره تلاش کنید."
+
+#, python-format
+msgid "Stage name cannot be empty for stage %(number)s."
+msgstr "نام مرحله %(number)s نمی‌تواند خالی باشد."
+
+#, python-format
+msgid "Duplicate stage name \"%(name)s\" in submission."
+msgstr "نام مرحله «%(name)s» تکراری است."
+
+#, python-format
+msgid "Probability must be between 0 and 100 for stage: %(name)s"
+msgstr "احتمال مرحله %(name)s باید بین 0 تا 100 باشد"
+
+#, python-format
+msgid "Invalid order for stage %(number)s (\"%(name)s\"). Use a whole number."
+msgstr "ترتیب مرحله %(number)s («%(name)s») نامعتبر است. یک عدد صحیح وارد کنید."
+
+#, python-format
+msgid "Invalid probability for stage \"%(name)s\". Use a number between 0 and 100."
+msgstr "احتمال مرحله «%(name)s» نامعتبر است. عددی بین 0 تا 100 وارد کنید."
+
+#, python-format
+msgid "Lead \"%(title)s\" has been successfully converted!"
+msgstr "سرنخ «%(title)s» با موفقیت تبدیل شد!"
+
+#, python-format
+msgid "Error converting lead: %(error)s"
+msgstr "خطا در تبدیل سرنخ: %(error)s"

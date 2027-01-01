@@ -659,3 +659,20 @@ msgstr "هفته %(date)s"
 #, python-format
 msgid "The selected module \"%(module)s\" is invalid."
 msgstr "ماژول انتخاب‌شده «%(module)s» نامعتبر است."
+
+#, python-format
+msgid "%(created)s report(s) loaded successfully. %(skipped)s report(s) already exist and were skipped."
+msgstr "%(created)s گزارش با موفقیت بارگذاری شد. %(skipped)s گزارش از قبل وجود داشت و رد شد."
+
+msgid "Reports loaded successfully"
+msgstr "گزارش‌ها با موفقیت بارگذاری شدند"
+
+msgid "All selected reports already exist"
+msgstr "همه گزارش‌های انتخاب‌شده از قبل وجود دارند"
+
+msgid "No reports were processed"
+msgstr "هیچ گزارشی پردازش نشد"
+
+#, python-format
+msgid "%(model)s not found or no longer exists."
+msgstr "%(model)s یافت نشد یا دیگر وجود ندارد."

@@ -210,8 +210,12 @@ class CadenceToggleView(LoginRequiredMixin, View):
             user = request.user
             if user.has_perm("cadences.change_cadence"):
                 cadence.is_active = not cadence.is_active
-                status = "activated" if cadence.is_active else "deactivated"
-                messages.success(request, f"{cadence.name} {status} successfully")
+                message = (
+                    _("%(name)s activated successfully.")
+                    if cadence.is_active
+                    else _("%(name)s deactivated successfully.")
+                )
+                messages.success(request, message % {"name": cadence.name})
                 cadence.save()
                 return ScriptResponse(reload=True)
             return ScriptResponse(reload=True)

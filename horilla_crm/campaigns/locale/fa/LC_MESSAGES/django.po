@@ -31,7 +31,7 @@ msgstr "وضعیت فعالیت کمپین"
 
 msgid ""
 "Invalid parent campaign. This relationship would create a circular hierarchy."
-msgstr ""
+msgstr "کمپین والد نامعتبر است. این ارتباط یک سلسله‌مراتب حلقوی ایجاد می‌کند."
 
 msgid "Select Campaign"
 msgstr "انتخاب کمپین"
@@ -326,3 +326,7 @@ msgstr "یک مخاطب انتخاب کنید."
 
 msgid "Campaign not found."
 msgstr "کمپین پیدا نشد."
+
+#, python-format
+msgid "Successfully removed %(child)s from %(parent)s's child campaigns."
+msgstr "%(child)s با موفقیت از کمپین‌های فرزند %(parent)s حذف شد."

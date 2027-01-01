@@ -64,6 +64,10 @@ date and open a fresh Unreleased above it.
   results were not used, and each card then asked for its own again.
 - A stacked chart or heatmap grouped by a user first shows names instead of ids,
   and no longer repeats a series for models with a default ordering.
+- Messages after saving, deleting, restoring or changing permissions follow the
+  user's language; about a hundred were always in English. Persian translations are
+  added for them and for the messages that had none, such as the one after editing
+  the profile.
 - A component with a date window (Last 6 Months, Next 7 Days...) opens the records
   it counted, and each point of Won Revenue by Month opens its own deals.
 - The Chart layout of a list fits the window; on a low one its axis and legend were cut

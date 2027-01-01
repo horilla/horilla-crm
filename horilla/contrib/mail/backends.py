@@ -139,7 +139,9 @@ class HorillaDefaultMailBackend(EmailBackend):
                 ).first()
             except Exception:
                 messages.error(
-                    request, f"Email configuration ID {from_mail_id} not found."
+                    request,
+                    _("Email configuration ID %(id)s not found.")
+                    % {"id": from_mail_id},
                 )
                 setattr(_thread_local, "invalid_config", True)
                 return None

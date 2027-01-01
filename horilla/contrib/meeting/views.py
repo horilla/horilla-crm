@@ -797,7 +797,7 @@ class ZoomCallbackView(View):
 
         _config, error = handle_callback(request)
         if error:
-            messages.error(request, f"Zoom OAuth error: {error}")
+            messages.error(request, _("Zoom OAuth error: %(error)s") % {"error": error})
         else:
             messages.success(request, _("Zoom account connected successfully."))
         return redirect(reverse("meeting:meeting_user_settings"))
@@ -839,7 +839,9 @@ class TeamsCallbackView(View):
 
         _config, error = handle_callback(request)
         if error:
-            messages.error(request, f"Teams OAuth error: {error}")
+            messages.error(
+                request, _("Teams OAuth error: %(error)s") % {"error": error}
+            )
         else:
             messages.success(request, _("Teams account connected successfully."))
         return redirect(reverse("meeting:meeting_user_settings"))

@@ -553,8 +553,12 @@ class ReviewProcessToggleActiveView(LoginRequiredMixin, View):
                 return ScriptResponse(reload=True)
             process.is_active = not process.is_active
             process.save(update_fields=["is_active"])
-            status = _("activated") if process.is_active else _("deactivated")
-            messages.success(request, f"{process.title} {status} successfully")
+            message = (
+                _("%(name)s activated successfully.")
+                if process.is_active
+                else _("%(name)s deactivated successfully.")
+            )
+            messages.success(request, message % {"name": process.title})
         except ValidationError as exc:
             messages.error(request, " ".join(exc.messages))
         except Exception:

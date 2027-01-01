@@ -308,14 +308,21 @@ class OpportunityTeamFormView(
                     company=get_active_company(),
                 )
             except Exception as e:
-                messages.error(self.request, f"Failed to save team member: {str(e)}")
+                messages.error(
+                    self.request,
+                    _("Failed to save team member: %(error)s") % {"error": e},
+                )
                 return self.form_invalid(form)
 
         self.request.session["condition_row_count"] = 0
         self.request.session.modified = True
+        message = (
+            _("%(model)s updated successfully.")
+            if self.kwargs.get("pk")
+            else _("%(model)s created successfully.")
+        )
         messages.success(
-            self.request,
-            f"{self.model._meta.verbose_name} {'updated' if self.kwargs.get('pk') else 'created'} successfully.",
+            self.request, message % {"model": self.model._meta.verbose_name}
         )
         return ScriptResponse(reload=True, close=True)
 
@@ -846,9 +853,13 @@ class OpportunityMembersDeleteView(
                 messages.error(
                     request,
                     _(
-                        f"Cannot delete {user.get_full_name() or user.username} from the opportunity team. "
-                        f"This member has splits assigned in: {split_types_list}. "
-                    ),
+                        "Cannot delete %(name)s from the opportunity team. "
+                        "This member has splits assigned in: %(splits)s."
+                    )
+                    % {
+                        "name": user.get_full_name() or user.username,
+                        "splits": split_types_list,
+                    },
                 )
                 return ScriptResponse(
                     reload=True, msgs=True, extra="closeDeleteModeModal();"
@@ -961,24 +972,23 @@ class AddDefaultTeamView(
             if added_count > 0:
                 messages.success(
                     self.request,
-                    _(
-                        f"Successfully added {added_count} team member(s) from {selected_team.team_name}."
-                    ),
+                    _("Successfully added %(count)s team member(s) from %(team)s.")
+                    % {"count": added_count, "team": selected_team.team_name},
                 )
 
             if skipped_count > 0:
                 messages.info(
                     self.request,
-                    _(
-                        f"{skipped_count} member(s) were already part of the opportunity team."
-                    ),
+                    _("%(count)s member(s) were already part of the opportunity team.")
+                    % {"count": skipped_count},
                 )
 
             return ScriptResponse(reload=True, close=True)
 
         except Exception as e:
             messages.error(
-                self.request, _(f"Error adding default team members: {str(e)}")
+                self.request,
+                _("Error adding default team members: %(error)s") % {"error": e},
             )
             return ScriptResponse(msgs=True, close=True)
 

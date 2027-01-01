@@ -683,10 +683,10 @@ msgid "Add"
 msgstr "افزودن"
 
 msgid "Please enter a phone number to call."
-msgstr ""
+msgstr "لطفاً شماره‌ای برای تماس وارد کنید."
 
 msgid "Provider not found."
-msgstr ""
+msgstr "ارائه‌دهنده پیدا نشد."
 
 msgid "Initiating…"
 msgstr ""
@@ -734,16 +734,16 @@ msgid "No users selected yet."
 msgstr ""
 
 msgid "Provider not found"
-msgstr ""
+msgstr "ارائه‌دهنده پیدا نشد"
 
 msgid "Connection successful"
-msgstr ""
+msgstr "اتصال موفق بود"
 
 msgid "Connection failed"
-msgstr ""
+msgstr "اتصال ناموفق بود"
 
 msgid "Provider status updated successfully."
-msgstr ""
+msgstr "وضعیت ارائه‌دهنده با موفقیت به‌روزرسانی شد."
 
 msgid "Activity Call Extension"
 msgstr "افزونه تماس فعالیت"
@@ -1274,3 +1274,29 @@ msgstr "شناسه تماس‌گیرنده الزامی است. تغییرات �
 
 msgid "Call provider not found."
 msgstr "ارائه‌دهنده تماس پیدا نشد."
+
+#, python-format
+msgid "%(label)s is required for %(provider)s so that call status callbacks can be verified. Callbacks are rejected without it."
+msgstr "برای %(provider)s وارد کردن %(label)s الزامی است تا بازخوانی‌های وضعیت تماس تأیید شوند. بدون آن بازخوانی‌ها رد می‌شوند."
+
+msgid "Call integration is not enabled for you."
+msgstr "یکپارچه‌سازی تماس برای شما فعال نیست."
+
+msgid "Could not reach the calling provider. Please try again later."
+msgstr "ارتباط با ارائه‌دهنده تماس برقرار نشد. لطفاً بعداً دوباره تلاش کنید."
+
+msgid "Could not cancel the call. Please try again."
+msgstr "لغو تماس انجام نشد. لطفاً دوباره تلاش کنید."
+
+msgid "Call integration is disabled. Enable it to continue."
+msgstr "یکپارچه‌سازی تماس غیرفعال است. برای ادامه آن را فعال کنید."
+
+msgid "Call integration is disabled. Enable it to change access."
+msgstr "یکپارچه‌سازی تماس غیرفعال است. برای تغییر دسترسی آن را فعال کنید."
+
+msgid "This calling provider no longer exists or is inactive. Your changes were not saved."
+msgstr "این ارائه‌دهنده تماس دیگر وجود ندارد یا غیرفعال است. تغییرات شما ذخیره نشد."
+
+#, python-format
+msgid "Call integration is already %(state)s."
+msgstr "یکپارچه‌سازی تماس از قبل %(state)s است."

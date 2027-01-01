@@ -353,7 +353,10 @@ class BusinessHourHolidayRemoveView(LoginRequiredMixin, View):
             )
         bh, holiday = linked
         bh.holidays.remove(holiday)
-        messages.success(request, f"{holiday.name} removed from business hour")
+        messages.success(
+            request,
+            _("%(name)s removed from the business hour.") % {"name": holiday.name},
+        )
         return HttpResponse(
             "<script>"
             "closeDeleteModeModal();"

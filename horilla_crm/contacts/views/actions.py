@@ -506,9 +506,8 @@ class ChildContactDeleteView(LoginRequiredMixin, View):
 
             messages.success(
                 request,
-                _(
-                    f"Successfully removed {child_contact} from {parent_contact}'s child contacts."
-                ),
+                _("Successfully removed %(child)s from %(parent)s's child contacts.")
+                % {"child": child_contact, "parent": parent_contact},
             )
 
             return HxTriggerResponse(id="tab-child_contacts-btn")

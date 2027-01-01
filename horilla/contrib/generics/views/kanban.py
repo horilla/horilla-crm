@@ -89,7 +89,8 @@ class HorillaKanbanView(HorillaListView):
             except Exception as e:
                 logger.error("Error fetching model: %s", str(e))
                 raise HttpNotFound(
-                    f"Invalid app_label/model_name: {app_label}/{model_name}"
+                    _("Invalid model: %(model)s")
+                    % {"model": f"{app_label}/{model_name}"}
                 ) from e
 
         if self.model is None:
@@ -190,7 +191,8 @@ class HorillaKanbanView(HorillaListView):
                 except LookupError:
                     messages.error(
                         request,
-                        f"Invalid app_label/model_name: {app_label}/{model_name}",
+                        _("Invalid model: %(model)s")
+                        % {"model": f"{app_label}/{model_name}"},
                     )
                     return ScriptResponse(reload=True)
                 view.object_list = view.get_queryset()
@@ -203,7 +205,9 @@ class HorillaKanbanView(HorillaListView):
                 )
             except LookupError:
                 messages.error(
-                    request, f"Invalid app_label/model_name: {app_label}/{model_name}"
+                    request,
+                    _("Invalid model: %(model)s")
+                    % {"model": f"{app_label}/{model_name}"},
                 )
                 return ScriptResponse(reload=True)
 
@@ -212,7 +216,7 @@ class HorillaKanbanView(HorillaListView):
                 item = view.model.objects.get(pk=item_id)
                 if not view.can_user_modify_item(item):
                     messages.error(
-                        request, "You don't have permission to modify this item"
+                        request, _("You don't have permission to modify this item.")
                     )
                     return view._kanban_rejected_response(request)
 
@@ -249,13 +253,15 @@ class HorillaKanbanView(HorillaListView):
                             ):
                                 messages.error(
                                     request,
-                                    "This item belongs to a different company than "
-                                    "the selected column, so it cannot be moved there.",
+                                    _(
+                                        "This item belongs to a different company than "
+                                        "the selected column, so it cannot be moved there."
+                                    ),
                                 )
                                 return view._kanban_rejected_response(request)
                             setattr(item, group_by, related_obj)
                         except (related_model.DoesNotExist, ValueError, TypeError):
-                            messages.error(request, "Invalid column value")
+                            messages.error(request, _("Invalid column value"))
                             return ScriptResponse(reload=True)
 
                 item.save()
@@ -351,7 +357,8 @@ class HorillaKanbanView(HorillaListView):
             except (LookupError, ValueError, AttributeError):
                 messages.error(
                     request,
-                    f"Invalid app_label/model_name: {app_label}/{model_name}",
+                    _("Invalid model: %(model)s")
+                    % {"model": f"{app_label}/{model_name}"},
                 )
                 return ScriptResponse(reload=True)
             main_url = getattr(view, "main_url")
@@ -394,7 +401,7 @@ class HorillaKanbanView(HorillaListView):
                 if not isinstance(column_order, list):
                     raise ValueError("column_order must be a list")
             except (json.JSONDecodeError, TypeError, ValueError):
-                messages.error(request, "Invalid column order")
+                messages.error(request, _("Invalid column order"))
                 return ScriptResponse(reload=True)
 
             try:

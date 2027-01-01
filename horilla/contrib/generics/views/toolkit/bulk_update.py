@@ -235,7 +235,8 @@ class HorillaBulkUpdateMixin:
 
             if not update_dict:
                 messages.info(
-                    self.request, "No fields were updated as no values were provided."
+                    self.request,
+                    _("No fields were updated as no values were provided."),
                 )
                 return ScriptResponse(
                     reload=True,
@@ -278,7 +279,7 @@ class HorillaBulkUpdateMixin:
 
         if not has_change and not has_change_own:
             messages.error(
-                self.request, "You do not have permission to update this data."
+                self.request, _("You do not have permission to update this data.")
             )
             return None, 0, ScriptResponse(reload=True)
 

@@ -259,10 +259,15 @@ class RecycleDeleteView(LoginRequiredMixin, View):
 
         if deleted_count > 0:
             messages.success(
-                request, f"Record '{recycle_obj.record_name()}' deleted successfully."
+                request,
+                _("Record '%(name)s' deleted successfully.")
+                % {"name": recycle_obj.record_name()},
             )
         if failed_records:
-            messages.error(request, f"Error deleting record: {failed_records[0]}")
+            messages.error(
+                request,
+                _("Error deleting record: %(error)s") % {"error": failed_records[0]},
+            )
 
         return HxTriggerResponse(status=200)
 
@@ -293,12 +298,14 @@ class BulkDeleteRecycleBinView(LoginRequiredMixin, View):
         if deleted_count > 0:
             messages.success(
                 request,
-                f"Successfully deleted {deleted_count} item(s) from the recycle bin.",
+                _("Successfully deleted %(count)s item(s) from the recycle bin.")
+                % {"count": deleted_count},
             )
         if failed_records:
             messages.warning(
                 request,
-                f"Failed to delete {len(failed_records)} item(s): {', '.join(failed_records)}",
+                _("Failed to delete %(count)s item(s): %(names)s")
+                % {"count": len(failed_records), "names": ", ".join(failed_records)},
             )
         return HxTriggerResponse(
             extra="$('#unselect-all-btn-RecycleBinlist').click();closeModal();"
@@ -329,10 +336,15 @@ class RecycleRestoreView(LoginRequiredMixin, View):
 
         if restored_count > 0:
             messages.success(
-                request, f"Record '{recycle_obj.record_name()}' restored successfully."
+                request,
+                _("Record '%(name)s' restored successfully.")
+                % {"name": recycle_obj.record_name()},
             )
         if failed_records:
-            messages.error(request, f"Error restoring record: {failed_records[0]}")
+            messages.error(
+                request,
+                _("Error restoring record: %(error)s") % {"error": failed_records[0]},
+            )
 
         return HxTriggerResponse(status=200)
 
@@ -363,12 +375,14 @@ class BulkRestoreRecycleView(LoginRequiredMixin, View):
         if restored_count > 0:
             messages.success(
                 request,
-                f"Successfully restored {restored_count} item(s) from the recycle bin.",
+                _("Successfully restored %(count)s item(s) from the recycle bin.")
+                % {"count": restored_count},
             )
         if failed_records:
             messages.warning(
                 request,
-                f"Failed to restore {len(failed_records)} item(s).",
+                _("Failed to restore %(count)s item(s).")
+                % {"count": len(failed_records)},
             )
         return ScriptResponse(
             reload=True,
@@ -391,11 +405,12 @@ class EmptyRecycleBinView(LoginRequiredMixin, View):
         """
         Handle POST request to empty the recycle bin.
         """
-        deleted_count, _ = RecycleBin.objects.all().delete()
+        deleted_count, _per_model = RecycleBin.objects.all().delete()
 
         messages.success(
             request,
-            f"Successfully deleted {deleted_count} item(s) from the recycle bin.",
+            _("Successfully deleted %(count)s item(s) from the recycle bin.")
+            % {"count": deleted_count},
         )
 
         response = HttpResponse(status=204)

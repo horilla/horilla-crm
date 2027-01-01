@@ -61,7 +61,12 @@ def field_names_from_list(fields_list):
 
 
 def relabel_custom_field_pairs(fields_list):
-    """Replace stored ``cf_*`` labels with the definition name."""
+    """
+    Replace stored ``cf_*`` labels with the definition name.
+
+    Values after the name (the icon and slot of the List Fields rows)
+    are kept.
+    """
     pairs = list(fields_list or [])
     pks = []
     for item in pairs:
@@ -81,7 +86,7 @@ def relabel_custom_field_pairs(fields_list):
         if isinstance(item, (list, tuple)) and len(item) >= 2:
             name = str(item[1])
             verbose = labels.get(name, item[0])
-            relabeled.append([force_str(verbose), name])
+            relabeled.append([force_str(verbose), name, *item[2:]])
         else:
             relabeled.append(item)
     return relabeled

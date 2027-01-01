@@ -56,6 +56,8 @@ date and open a fresh Unreleased above it.
 
 - A client that closes the connection while its request is being served no longer
   freezes the server process for good; asgiref goes from 3.11.0 to 3.14.0.
+- List Fields opens again for a list whose model has custom fields; it
+  returned a server error and the page stayed dark.
 - A dashboard condition Not Equals with several values excludes each of them; it
   excluded nothing.
 - A dashboard page opens without first working out all of its KPIs and charts. The

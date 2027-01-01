@@ -297,12 +297,14 @@ class DeleteSavedListView(LoginRequiredMixin, View):
 
             saved_list.delete()
             messages.success(
-                request, f"Saved list '{saved_list_name}' deleted successfully."
+                request,
+                _("Saved list '%(name)s' deleted successfully.")
+                % {"name": saved_list_name},
             )
         except Exception:
             messages.error(
                 request,
-                "Saved list not found or you don't have permission to delete it.",
+                _("Saved list not found or you don't have permission to delete it."),
             )
 
         query_params = request.GET.copy()

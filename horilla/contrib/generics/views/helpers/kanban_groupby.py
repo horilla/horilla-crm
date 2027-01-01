@@ -189,7 +189,9 @@ class KanbanLoadMoreView(LoginRequiredMixin, View):
 
             view_class = HorillaKanbanView._view_registry.get(model)
             if not view_class:
-                messages.error(request, f"View class {model_name} not found")
+                messages.error(
+                    request, _("View class %(name)s not found") % {"name": model_name}
+                )
                 return ScriptResponse(reload=True)
 
             # FIX: Properly initialize the view with model
@@ -200,7 +202,7 @@ class KanbanLoadMoreView(LoginRequiredMixin, View):
 
             return view.load_more_items(request)
         except Exception as e:
-            messages.error(request, f"Load More failed: {str(e)}")
+            messages.error(request, _("Load More failed: %(error)s") % {"error": e})
             return ScriptResponse(reload=True)
 
 
@@ -225,7 +227,9 @@ class GroupByLoadMoreView(LoginRequiredMixin, View):
 
             view_class = HorillaGroupByView._view_registry.get(model)
             if not view_class:
-                messages.error(request, f"View class {model_name} not found")
+                messages.error(
+                    request, _("View class %(name)s not found") % {"name": model_name}
+                )
                 return ScriptResponse(reload=True)
 
             view = view_class()
@@ -235,7 +239,7 @@ class GroupByLoadMoreView(LoginRequiredMixin, View):
 
             return view.load_more_items(request)
         except Exception as e:
-            messages.error(request, f"Load More failed: {str(e)}")
+            messages.error(request, _("Load More failed: %(error)s") % {"error": e})
             return ScriptResponse(reload=True)
 
 
@@ -261,7 +265,9 @@ class GroupByExpandView(LoginRequiredMixin, View):
 
             view_class = HorillaGroupByView._view_registry.get(model)
             if not view_class:
-                messages.error(request, f"View class {model_name} not found")
+                messages.error(
+                    request, _("View class %(name)s not found") % {"name": model_name}
+                )
                 return ScriptResponse(reload=True)
 
             view = view_class()
@@ -271,7 +277,7 @@ class GroupByExpandView(LoginRequiredMixin, View):
 
             return view.expand_group(request)
         except Exception as e:
-            messages.error(request, f"Expand failed: {str(e)}")
+            messages.error(request, _("Expand failed: %(error)s") % {"error": e})
             return ScriptResponse(reload=True)
 
 

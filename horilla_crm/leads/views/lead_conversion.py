@@ -263,7 +263,8 @@ class LeadConversionView(LoginRequiredMixin, FormView):
 
                 messages.success(
                     self.request,
-                    f'Lead "{self.lead.title}" has been successfully converted!',
+                    _('Lead "%(title)s" has been successfully converted!')
+                    % {"title": self.lead.title},
                 )
                 self.conversion_data = {
                     "account": account,
@@ -272,7 +273,9 @@ class LeadConversionView(LoginRequiredMixin, FormView):
                     "lead": self.lead,
                 }
             except Exception as e:
-                messages.error(self.request, f"Error converting lead: {str(e)}")
+                messages.error(
+                    self.request, _("Error converting lead: %(error)s") % {"error": e}
+                )
                 return self.form_invalid(form)
 
         response = super().form_valid(form)

@@ -264,7 +264,10 @@ class CreateSelectedAutomationsView(LoginRequiredMixin, View):
         if created and skipped:
             messages.success(
                 request,
-                f"{len(created)} automation(s) loaded. {len(skipped)} already exist and were skipped.",
+                _(
+                    "%(created)s automation(s) loaded. %(skipped)s already exist and were skipped."
+                )
+                % {"created": len(created), "skipped": len(skipped)},
             )
         elif created:
             messages.success(request, _("Automations loaded successfully."))

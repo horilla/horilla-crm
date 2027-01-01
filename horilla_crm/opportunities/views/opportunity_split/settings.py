@@ -269,11 +269,15 @@ class OpportunitySplitTypeActiveToggleView(
 
                 if split_type.is_active:
                     messages.success(
-                        request, f"{split_type.split_label} activated successfully."
+                        request,
+                        _("%(name)s activated successfully.")
+                        % {"name": split_type.split_label},
                     )
                 else:
                     messages.success(
-                        request, f"{split_type.split_label} deactivated successfully."
+                        request,
+                        _("%(name)s deactivated successfully.")
+                        % {"name": split_type.split_label},
                     )
 
                 # Trigger HTMX reload (for list/table refresh)
@@ -288,5 +292,5 @@ class OpportunitySplitTypeActiveToggleView(
             messages.error(request, _("Split Type not found."))
             return ScriptResponse(reload=True)
         except Exception as e:
-            messages.error(request, f"Error: {e}")
+            messages.error(request, _("Error: %(error)s") % {"error": e})
             return ScriptResponse(reload=True)

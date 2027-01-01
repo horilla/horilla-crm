@@ -203,12 +203,12 @@ function updateEventStatus(eventId, newStatus) {
         if (ok && data.status === 'success') {
             if (window.hideDetailPopup) window.hideDetailPopup(); else $("#calendarPopup").addClass("hidden");
         } else {
-            showCalendarMessage('error', data.message || 'Failed to update status');
+            showCalendarMessage('error', data.message || CALENDAR_CONFIG.i18n.failedUpdateStatus);
         }
     })
     .catch(error => {
         $('#reloadMainContent').click();
-        showCalendarMessage('error', 'Failed to update status');
+        showCalendarMessage('error', CALENDAR_CONFIG.i18n.failedUpdateStatus);
     });
 }
 
@@ -227,7 +227,7 @@ function editEvent(eventId, editUrl) {
 
 function deleteEvent(eventId, deleteUrl) {
     if (!deleteUrl || deleteUrl === 'None' || deleteUrl === '#') {
-        showCalendarMessage('warning', 'Delete action is not available for this event.');
+        showCalendarMessage('warning', CALENDAR_CONFIG.i18n.deleteNotAvailable);
         return;
     }
 
@@ -247,13 +247,13 @@ function deleteEvent(eventId, deleteUrl) {
         }
         if (window.hideDetailPopup) window.hideDetailPopup(); else $("#calendarPopup").addClass("hidden");
     }).catch(error => {
-        showCalendarMessage('error', 'Failed to delete event');
+        showCalendarMessage('error', CALENDAR_CONFIG.i18n.failedDeleteEvent);
     });
 }
 
 function showEventInfo(eventId, detailUrl) {
     if (!detailUrl || detailUrl === 'None' || detailUrl === '#') {
-        showCalendarMessage('warning', 'Detail view is not available for this event.');
+        showCalendarMessage('warning', CALENDAR_CONFIG.i18n.detailNotAvailable);
         return;
     }
 
@@ -283,7 +283,7 @@ function showEventInfo(eventId, detailUrl) {
     }).then(() => {
         if (window.hideDetailPopup) window.hideDetailPopup(); else $("#calendarPopup").addClass("hidden");
     }).catch(error => {
-        showCalendarMessage('error', 'Failed to load event details');
+        showCalendarMessage('error', CALENDAR_CONFIG.i18n.failedLoadEventDetails);
     }).finally(() => {
         source.remove();
     });

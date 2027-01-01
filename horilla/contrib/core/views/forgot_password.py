@@ -159,7 +159,7 @@ class PasswordResetConfirmView(View):
 
             if not default_token_generator.check_token(user, token):
                 messages.error(
-                    request, "Password reset link is invalid or has expired."
+                    request, _("Password reset link is invalid or has expired.")
                 )
                 context = {"validlink": False}
                 return render(request, self.template_name, context)
@@ -182,7 +182,7 @@ class PasswordResetConfirmView(View):
                     user.save()
                     update_session_auth_hash(request, user)
                     messages.success(
-                        request, "Your password has been reset successfully."
+                        request, _("Your password has been reset successfully.")
                     )
 
                     if request.headers.get("HX-Request") == "true":

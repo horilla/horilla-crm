@@ -4023,6 +4023,13 @@ document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('DOMContentLoaded', scheduleViewportFit);
         document.body.addEventListener('htmx:afterSettle', scheduleViewportFit);
         window.addEventListener('resize', scheduleViewportFit);
+        // #mainContent animates to its new size after a resize or a sidebar
+        // toggle; what was measured before the end is out of date.
+        document.body.addEventListener('transitionend', function (event) {
+            if (event.target.id === 'mainContent') {
+                scheduleViewportFit();
+            }
+        });
     })();
 
 }());

@@ -18,6 +18,7 @@ from horilla.utils.decorators import (
     method_decorator,
     permission_required_or_denied,
 )
+from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
 from horilla.web import HttpNotFound, HttpResponse
 
@@ -335,7 +336,9 @@ class SaveCustomStagesView(LoginRequiredMixin, View, ProgressStepsMixin):
         if len(stage_orders) != n or len(stage_probabilities) != n:
             return self._error_response(
                 request,
-                "Invalid form data: order or probability missing for one or more stages.",
+                _(
+                    "Invalid form data: order or probability missing for one or more stages."
+                ),
             )
 
         try:
@@ -347,11 +350,15 @@ class SaveCustomStagesView(LoginRequiredMixin, View, ProgressStepsMixin):
                 name = name.strip()
                 if not name:
                     return self._error_response(
-                        request, f"Stage name cannot be empty for stage {i + 1}."
+                        request,
+                        _("Stage name cannot be empty for stage %(number)s.")
+                        % {"number": i + 1},
                     )
                 if name in seen_names:
                     return self._error_response(
-                        request, f'Duplicate stage name "{name}" in submission.'
+                        request,
+                        _('Duplicate stage name "%(name)s" in submission.')
+                        % {"name": name},
                     )
                 seen_names.add(name)
                 try:
@@ -359,19 +366,26 @@ class SaveCustomStagesView(LoginRequiredMixin, View, ProgressStepsMixin):
                 except (ValueError, TypeError):
                     return self._error_response(
                         request,
-                        f'Invalid order for stage {i + 1} ("{name}"). Use a whole number.',
+                        _(
+                            'Invalid order for stage %(number)s ("%(name)s"). Use a whole number.'
+                        )
+                        % {"number": i + 1, "name": name},
                     )
                 try:
                     probability = float(stage_probabilities[i])
                 except (ValueError, TypeError):
                     return self._error_response(
                         request,
-                        f'Invalid probability for stage "{name}". Use a number between 0 and 100.',
+                        _(
+                            'Invalid probability for stage "%(name)s". Use a number between 0 and 100.'
+                        )
+                        % {"name": name},
                     )
                 if probability < 0 or probability > 100:
                     return self._error_response(
                         request,
-                        f"Probability must be between 0 and 100 for stage: {name}",
+                        _("Probability must be between 0 and 100 for stage: %(name)s")
+                        % {"name": name},
                     )
                 parsed_stages.append(
                     {
@@ -404,7 +418,9 @@ class SaveCustomStagesView(LoginRequiredMixin, View, ProgressStepsMixin):
                     )
 
             messages.success(
-                request, f"Successfully created {company} and associated Lead Stages."
+                request,
+                _("Successfully created %(company)s and associated Lead Stages.")
+                % {"company": company},
             )
             stages = list(
                 LeadStatus.all_objects.filter(company=company).order_by("order")
@@ -427,7 +443,7 @@ class SaveCustomStagesView(LoginRequiredMixin, View, ProgressStepsMixin):
         except Exception:
             return self._error_response(
                 request,
-                "An error occurred while saving stages. Please try again.",
+                _("An error occurred while saving stages. Please try again."),
             )
 
 
@@ -687,7 +703,9 @@ class CreateStageGroupView(LoginRequiredMixin, View, ProgressStepsMixin):
                 )
                 created_stages.append(stage)
             messages.success(
-                request, f"Successfully created {company} and associated Lead Stages."
+                request,
+                _("Successfully created %(company)s and associated Lead Stages.")
+                % {"company": company},
             )
             signal_kwargs = self.get_signal_kwargs(
                 company=company,

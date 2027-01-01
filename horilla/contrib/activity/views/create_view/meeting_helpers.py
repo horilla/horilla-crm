@@ -14,6 +14,7 @@ from horilla.contrib.utils.middlewares import get_active_company
 # First party imports (Horilla)
 from horilla.utils import timezone
 from horilla.utils.branding import load_branding
+from horilla.utils.translation import gettext_lazy as _
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +38,9 @@ def generate_meeting_url(view_self, provider, host, activity):
                 try:
                     messages.error(
                         view_self.request,
-                        "Zoom account not connected. Go to My Settings → Meeting to connect.",
+                        _(
+                            "Zoom account not connected. Go to My Settings → Meeting to connect."
+                        ),
                     )
                 except Exception:
                     pass
@@ -45,7 +48,9 @@ def generate_meeting_url(view_self, provider, host, activity):
             url, error = create_meeting(config, title, start, end)
             if error:
                 try:
-                    messages.error(view_self.request, f"Zoom: {error}")
+                    messages.error(
+                        view_self.request, _("Zoom: %(error)s") % {"error": error}
+                    )
                 except Exception:
                     pass
             return url or ""
@@ -129,7 +134,10 @@ def generate_meeting_url(view_self, provider, host, activity):
             "Meeting URL generation failed for provider=%s: %s", provider, exc
         )
         try:
-            messages.error(view_self.request, f"Failed to generate meeting link: {exc}")
+            messages.error(
+                view_self.request,
+                _("Failed to generate meeting link: %(error)s") % {"error": exc},
+            )
         except Exception:
             pass
     return ""

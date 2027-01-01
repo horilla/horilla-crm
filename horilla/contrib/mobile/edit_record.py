@@ -2,9 +2,9 @@
 Edit a record's fields on the phone, as Edit Details does on the desktop.
 
 The fields are the desktop Details tab body (``get_effective_body``, so the
-user's own choice on the desktop detail page), without the fields the user may
-not change (a field permission other than ``readwrite``, the section view's
-``non_editable_fields``), then the custom fields. Who may edit is the desktop
+user's own choice on the desktop detail page) with the custom fields in the same
+places as there, without the fields the user may not change (a field permission
+other than ``readwrite``, the section view's ``non_editable_fields``). Who may edit is the desktop
 rule (``can_edit_all_fields``), and the values are saved by the desktop's own
 Edit Details save (``save_all_fields``), with its checks and extensions.
 """
@@ -177,8 +177,8 @@ def editable_fields(request, obj, section_view, hooks, errors=None):
     The inputs of the phone form for ``obj``: the Details tab body without
     the fields the user may not change (field permissions,
     ``get_non_editable_fields()``, and what ``hooks.get_allowed_fields`` leaves
-    out, e.g. under a pending approval), then the custom fields they may
-    change. ``errors`` maps a field name to the message shown under it.
+    out, e.g. under a pending approval), and the custom fields they may
+    change, in the order of that tab. ``errors`` maps a field name to the message shown under it.
     """
     errors = errors or {}
     user = request.user
@@ -187,7 +187,7 @@ def editable_fields(request, obj, section_view, hooks, errors=None):
     non_editable = set(section_view.get_non_editable_fields())
     allowed = hooks.get_allowed_fields(request, obj)
     resolver = get_field_info_resolver()
-    infos = []
+    entries = []
     for _label, name in section_view.get_effective_body():
         if name in non_editable or permissions.get(name, "readwrite") != "readwrite":
             continue
@@ -199,12 +199,19 @@ def editable_fields(request, obj, section_view, hooks, errors=None):
             continue
         if not getattr(field, "editable", False) or field.auto_created:
             continue
-        infos.append((field, resolver.get_field_info(field, obj, user)))
-    for entry in get_extra_fields_provider().get_extra_fields(obj, request, True):
-        if entry["editable"]:
-            infos.append((None, entry["info"]))
+        info = resolver.get_field_info(field, obj, user)
+        entries.append({"info": info, "editable": True, "field": field})
+    provider = get_extra_fields_provider()
+    extra_entries = [
+        entry
+        for entry in provider.get_extra_fields(obj, request, True)
+        if entry["editable"]
+    ]
     inputs = []
-    for field, info in infos:
+    for entry in provider.arrange_fields(
+        entries, extra_entries, obj, section_view.request
+    ):
+        field, info = entry.get("field"), entry["info"]
         item = phone_input(field, info, errors.get(info["name"], ""))
         if item["error"]:
             _keep_typed(item, request.POST)

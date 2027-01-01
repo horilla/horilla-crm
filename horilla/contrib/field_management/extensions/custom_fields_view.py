@@ -30,6 +30,9 @@ to every wizard view automatically. See
 ``horilla/extension/view/resolve.py``'s ``_resolve_via_base_class``.
 """
 
+from horilla.contrib.field_management.custom_fields_integration import (
+    arrange_custom_field_entries,
+)
 from horilla.contrib.field_management.hooks.detail import (
     custom_field_selector_items,
     get_custom_field_entries,
@@ -199,6 +202,11 @@ class CustomFieldExtraFieldsProviderExtension(ViewExtension):
                 "custom_fields: could not add custom fields to bulk-edit form"
             )
         return entries
+
+    def arrange_fields(self, entries, extra_entries, obj, request):
+        """Show the custom fields where the user's Details tab shows them."""
+        entries = super().arrange_fields(entries, extra_entries, obj, request)
+        return arrange_custom_field_entries(entries, obj, request)
 
     def apply_extra_field(self, obj, name, request):
         """Save ``name`` if it's a recognized ``cf_*`` custom field."""

@@ -65,6 +65,11 @@ Defaults return no extras / ignore unknown POST keys. Extensions (Custom Fields)
 override:
 
 - `get_extra_fields(obj, request, can_update)` → list of `{"info": ..., "editable": bool}`
+- `arrange_fields(entries, extra_entries, obj, request)` → the model fields' entries
+  and the extra ones as one list, in the order the form shows them. By default the
+  extra ones come last; Custom Fields puts them where the Details tab shows them and
+  leaves out those the user removed from it. `request` is the one the Details tab
+  view was set up with. The phone form (`horilla.contrib.mobile`) calls it too.
 - `apply_extra_field(obj, name, request)` → `True` if handled (saves immediately)
 
 ---
@@ -75,7 +80,7 @@ override:
 - Template: `partials/edit_all_fields.html`
 - Allowed by `can_edit_all_fields(request, obj)` (see [Who may edit](#who-may-edit))
 - Builds field list from the detail section `body`, field permissions, and
-  `ExtraFieldsProvider`
+  `ExtraFieldsProvider`, in the order of the Details tab
 - Optional query: `pipeline_field`, `return_url` (validated with
   `url_has_allowed_host_and_scheme`)
 - **Cancel** needs a URL it can `hx-get`, so `build_edit_all_fields_context` falls back to the record page when the caller gives no `cancel_url`: `detail_url_name` is tried with the app label prefix first (`<app_label>:<name>`), then as given, so a name passed without its namespace resolves. This fallback sets `cancel_reload`, and the Cancel button then reloads `#mainContent` instead of only the details tab (`partials/inline_edit_banner.html`). A `cancel_url` given by the caller keeps the old behaviour (swap the details tab).

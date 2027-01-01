@@ -215,7 +215,9 @@ class ChangeFinalStage(LoginRequiredMixin, View):
             messages.error(request, _("Stage not found."))
             return ScriptResponse(reload=True)
         except Exception as e:
-            messages.error(request, f"Error changing final stage: {str(e)}")
+            messages.error(
+                request, _("Error changing final stage: %(error)s") % {"error": e}
+            )
             return ScriptResponse(reload=True)
 
 

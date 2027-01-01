@@ -111,7 +111,7 @@ msgid "Dashboard"
 msgstr "داشبورد"
 
 msgid "Home"
-msgstr "خانه"
+msgstr "داشبورد"
 
 msgid "Dashboards"
 msgstr "داشبوردها"
@@ -698,7 +698,7 @@ msgid "You skipped the remaining steps. Click a step above whenever you are read
 msgstr "مراحل باقی‌مانده را رد کردید. هر وقت آماده بودید، روی یکی از مراحل بالا کلیک کنید تا آن را راه‌اندازی کنید."
 
 msgid "Your home page"
-msgstr "صفحه‌ی خانه‌ی شما"
+msgstr "صفحه اصلی شما"
 
 msgid "The overview you land on after signing in: date range, key numbers and charts."
 msgstr "نمای کلی‌ای که بعد از ورود می‌بینید: بازه‌ی تاریخ، اعداد کلیدی و نمودارها."
@@ -755,7 +755,7 @@ msgid "Working with Dashboards"
 msgstr "کار با داشبوردها"
 
 msgid "Create a dashboard, keep dashboards in folders and choose the one you see on Home."
-msgstr "داشبورد بسازید، داشبوردها را در پوشه‌ها نگه دارید و داشبوردی را که در خانه می‌بینید انتخاب کنید."
+msgstr "داشبورد بسازید، داشبوردها را در پوشه‌ها نگه دارید و داشبوردی را که در صفحه اصلی می‌بینید انتخاب کنید."
 
 msgid "A dashboard puts your key numbers and charts on one page."
 msgstr "داشبورد اعداد کلیدی و نمودارهایتان را در یک صفحه کنار هم می‌گذارد."
@@ -773,7 +773,7 @@ msgid "Click a name to open the dashboard."
 msgstr "برای باز کردن داشبورد روی نام آن کلیک کنید."
 
 msgid "Turn this on to show the dashboard on your Home page. Only one dashboard can be the default."
-msgstr "این را روشن کنید تا داشبورد در صفحه‌ی خانه‌ی شما نمایش داده شود. فقط یک داشبورد می‌تواند پیش‌فرض باشد."
+msgstr "این را روشن کنید تا داشبورد در صفحه اصلی شما نمایش داده شود. فقط یک داشبورد می‌تواند پیش‌فرض باشد."
 
 msgid "Mark it as a favourite, edit it, move it to a folder or delete it."
 msgstr "آن را به علاقه‌مندی‌ها اضافه کنید، ویرایش کنید، به پوشه‌ای منتقل کنید یا حذف کنید."
@@ -842,7 +842,7 @@ msgid "Table Options"
 msgstr "گزینه‌های جدول"
 
 msgid "Your Home Page"
-msgstr "صفحه‌ی خانه‌ی شما"
+msgstr "صفحه اصلی شما"
 
 msgid "Date Range"
 msgstr "بازه‌ی تاریخ"
@@ -968,7 +968,7 @@ msgid "Up to Next 7 Days"
 msgstr "تا 7 روز آینده"
 
 msgid "Home dashboard"
-msgstr "داشبورد خانه"
+msgstr "داشبورد صفحه اصلی"
 
 msgid "Which default home dashboard the order is for: admin, manager or my. Empty for a custom dashboard."
 msgstr "این ترتیب برای کدام داشبورد پیش‌فرض خانه است: admin، manager یا my. برای داشبورد سفارشی خالی است."
@@ -1109,3 +1109,6 @@ msgstr "مؤلفه پیدا نشد"
 #, python-format
 msgid "Error: %(error)s"
 msgstr "خطا: %(error)s"
+
+msgid "Dashboard not found."
+msgstr "داشبورد پیدا نشد."

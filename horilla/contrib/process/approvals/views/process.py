@@ -683,7 +683,12 @@ class ApprovalProcessToggleView(LoginRequiredMixin, View):
                         },
                     )
                 else:
-                    messages.success(request, f"{rule.name} {status} successfully")
+                    message = (
+                        _("%(name)s activated successfully.")
+                        if new_state
+                        else _("%(name)s deactivated successfully.")
+                    )
+                    messages.success(request, message % {"name": rule.name})
                 rule.save()
             return ScriptResponse(reload=True)
         except Exception as exc:

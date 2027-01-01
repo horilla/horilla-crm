@@ -425,7 +425,7 @@ class HorillaBulkDeleteMixin:
             return None
         except Exception as e:
             logger.error("Delete failed: %s", str(e))
-            messages.error(request, f"Delete failed: {str(e)}")
+            messages.error(request, _("Delete failed: %(error)s") % {"error": e})
             return ScriptResponse(reload=True)
 
     def _handle_delete_item_with_dependencies(self, request):

@@ -749,8 +749,9 @@ msgstr "پیکربندی سرور SMTP مورد استفاده برای ارسا
 msgid "Outgoing Mail Server Configuration"
 msgstr "پیکربندی سرور ایمیل خروجی"
 
-msgid "Something went wrong:"
-msgstr ""
+#, python-format
+msgid "Something went wrong: %(error)s"
+msgstr "مشکلی پیش آمد: %(error)s"
 
 msgid "Not configured outlook"
 msgstr "آوت‌لوک پیکربندی نشده است"
@@ -995,3 +996,29 @@ msgstr "ارسال از طریق سرور ایمیل"
 
 msgid "No mail server is set for this schedule. Choose one to resume sending."
 msgstr "برای این زمان‌بندی سرور ایمیلی تعیین نشده است. برای ادامه ارسال، یکی را انتخاب کنید."
+
+#, python-format
+msgid "The selected mail \"%(mail)s\" is invalid."
+msgstr "ایمیل انتخاب‌شده «%(mail)s» نامعتبر است."
+
+#, python-format
+msgid "Email configuration ID %(id)s not found."
+msgstr "پیکربندی ایمیل با شناسه %(id)s یافت نشد."
+
+#, python-format
+msgid "An error occurred: %(error)s"
+msgstr "خطایی رخ داد: %(error)s"
+
+msgid "Unknown error occurred"
+msgstr "خطای ناشناخته رخ داد"
+
+msgid "Mail server did not send the message."
+msgstr "سرور ایمیل پیام را ارسال نکرد."
+
+#, python-brace-format
+msgid "Outlook authorization failed: {error}"
+msgstr "مجوزدهی Outlook ناموفق بود: {error}"
+
+#, python-format
+msgid "Invalid model name: %(model)s"
+msgstr "نام مدل نامعتبر: %(model)s"

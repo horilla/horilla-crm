@@ -628,7 +628,9 @@ class DeleteSplitRowView(
         if split_type.totals_100_percent and split.user == opportunity.owner:
             messages.error(
                 request,
-                "You cannot delete the owner's split because totals must always equal 100%.",
+                _(
+                    "You cannot delete the owner's split because totals must always equal 100%."
+                ),
             )
             if request.GET.get("delete") == "true":
                 return HxTriggerResponse(id="tab-splits-btn")
@@ -645,10 +647,14 @@ class DeleteSplitRowView(
         try:
             split.delete()
             messages.success(
-                request, f"Split for {split.user.get_full_name()} deleted successfully."
+                request,
+                _("Split for %(name)s deleted successfully.")
+                % {"name": split.user.get_full_name()},
             )
         except Exception as e:
-            messages.error(request, f"Failed to delete split: {str(e)}")
+            messages.error(
+                request, _("Failed to delete split: %(error)s") % {"error": e}
+            )
             existing_splits = OpportunitySplit.objects.filter(
                 opportunity=opportunity, split_type=split_type
             ).select_related("user")

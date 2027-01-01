@@ -566,7 +566,7 @@ msgstr "این درخواست تأیید دیگر وجود ندارد."
 msgid ""
 "Module not found: the linked record no longer exists. The approval entry has "
 "been removed."
-msgstr ""
+msgstr "ماژول پیدا نشد: رکورد مرتبط دیگر وجود ندارد. این مورد از فهرست تأییدها حذف شد."
 
 msgid "Only the original requester can resubmit this record."
 msgstr "فقط درخواست‌دهنده اصلی می‌تواند این رکورد را مجدداً ارسال کند."
@@ -738,7 +738,7 @@ msgstr "غیرفعال شد"
 msgid ""
 "%(name)s %(status)s successfully. %(deactivated)s deactivated for this "
 "module."
-msgstr ""
+msgstr "%(name)s با موفقیت %(status)s. %(deactivated)s برای این ماژول غیرفعال شد."
 
 msgid "Add Rule"
 msgstr "افزودن قانون"
@@ -921,3 +921,27 @@ msgstr "تأییدهای در انتظار"
 
 msgid "Waiting for your decision"
 msgstr "در انتظار تصمیم شما"
+
+msgid "Configure Approval Action"
+msgstr "پیکربندی اقدام تأیید"
+
+msgid "Configure Rejection Action"
+msgstr "پیکربندی اقدام رد"
+
+msgid "none"
+msgstr "هیچ‌کدام"
+
+msgid "Invalid approval process selected."
+msgstr "فرآیند تأیید انتخاب‌شده نامعتبر است."
+
+#, python-format
+msgid "The selected approval process \"%(process)s\" is invalid."
+msgstr "فرآیند تأیید انتخاب‌شده «%(process)s» نامعتبر است."
+
+#, python-format
+msgid "%(name)s activated successfully."
+msgstr "%(name)s با موفقیت فعال شد."
+
+#, python-format
+msgid "%(name)s deactivated successfully."
+msgstr "%(name)s با موفقیت غیرفعال شد."

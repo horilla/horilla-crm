@@ -664,7 +664,11 @@ class HorillaSingleFormView(FormViewCommonMixin, FormView):
                 self.request.session["condition_row_count"] = 0
                 messages.success(
                     self.request,
-                    f"Created {len(created_instances)} {self.model._meta.verbose_name.lower()}(s) successfully.",
+                    _("%(count)s %(model)s created successfully.")
+                    % {
+                        "count": len(created_instances),
+                        "model": self.model._meta.verbose_name,
+                    },
                 )
                 return ScriptResponse(reload=True, close=True)
             # If no instances created but no errors, show error

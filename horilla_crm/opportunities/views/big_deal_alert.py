@@ -287,7 +287,11 @@ class BigDealAutomationFormView(HorillaAutomationFormView):
                 self.request.session["condition_row_count"] = 0
                 messages.success(
                     self.request,
-                    f"Created {len(created_instances)} {self.model._meta.verbose_name.lower()}(s) successfully!",
+                    _("%(count)s %(model)s created successfully.")
+                    % {
+                        "count": len(created_instances),
+                        "model": self.model._meta.verbose_name,
+                    },
                 )
                 return ScriptResponse(reload=True, close=True)
             if created_instances == []:
@@ -437,5 +441,5 @@ class BigDealAutomationFormView(HorillaAutomationFormView):
                 {"load_url": None, "close_modal": True},
             )
         except Exception as e:
-            messages.error(self.request, f"Error saving: {str(e)}")
+            messages.error(self.request, _("Error saving: %(error)s") % {"error": e})
             return self.form_invalid(form)

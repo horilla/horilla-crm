@@ -57,13 +57,32 @@ date and open a fresh Unreleased above it.
 - Database connections close after each request instead of staying open unused for
   60 seconds, which could exhaust the database's connections under load and return
   server errors. `DB_CONN_MAX_AGE` still sets another value.
+- A client that closes the connection while its request is being served no longer
+  freezes the server process for good; asgiref goes from 3.11.0 to 3.14.0.
+- List Fields opens again for a list whose model has custom fields; it
+  returned a server error and the page stayed dark.
 - A dashboard condition Not Equals with several values excludes each of them; it
   excluded nothing.
+- A dashboard page opens without first working out all of its KPIs and charts. The
+  results were not used, and each card then asked for its own again.
 - A stacked chart or heatmap grouped by a user first shows names instead of ids,
   and no longer repeats a series for models with a default ordering.
+- Messages after saving, deleting, restoring or changing permissions follow the
+  user's language; about a hundred were always in English. Persian translations are
+  added for them and for the messages that had none, such as the one after editing
+  the profile.
 - A component with a date window (Last 6 Months, Next 7 Days...) opens the records
   it counted, and each point of Won Revenue by Month opens its own deals.
+- The Chart layout of a list fits the window; on a low one its axis and legend were cut
+  off. The card scrolls only when less than 200px is left for the chart.
+- Lists and charts fill the page again when the window grows; they kept the height
+  they had in the small window.
 - Chart tooltips stay inside their card and read correctly right to left.
+- Edit Details, on the desktop and on the phone, shows custom fields in the place they
+  have on the Details tab and leaves out those removed from it; it listed all of them
+  last.
+- The mobile login page opens again without a `next` address; it returned a server
+  error.
 
 ## [1.21.0] — 2026-12-21
 

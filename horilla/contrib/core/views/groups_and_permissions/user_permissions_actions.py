@@ -70,13 +70,15 @@ class UpdateUserPermissionsView(LoginRequiredMixin, View):
             user.user_permissions.add(permission)
             messages.success(
                 request,
-                f"Permission '{permission.name}' added to {user.get_full_name()}.",
+                _("Permission '%(permission)s' added to %(name)s.")
+                % {"permission": permission.name, "name": user.get_full_name()},
             )
         else:
             user.user_permissions.remove(permission)
             messages.success(
                 request,
-                f"Permission '{permission.name}' removed from {user.get_full_name()}.",
+                _("Permission '%(permission)s' removed from %(name)s.")
+                % {"permission": permission.name, "name": user.get_full_name()},
             )
 
         return ScriptResponse(msgs=True)
@@ -197,12 +199,16 @@ class UpdateUserAllPermissionsView(LoginRequiredMixin, View):
             if checked:
                 user.user_permissions.add(*all_permissions)
                 messages.success(
-                    request, f"All permissions granted to user {user.username}."
+                    request,
+                    _("All permissions granted to user %(username)s.")
+                    % {"username": user.username},
                 )
             else:
                 user.user_permissions.remove(*all_permissions)
                 messages.success(
-                    request, f"All permissions revoked from user {user.username}."
+                    request,
+                    _("All permissions revoked from user %(username)s.")
+                    % {"username": user.username},
                 )
 
             # Return success response
@@ -271,12 +277,14 @@ class BulkUpdateUserModelPermissionsView(LoginRequiredMixin, View):
             if checked:
                 messages.success(
                     request,
-                    f"All {model_name} permissions added to {users.count()} user(s).",
+                    _("All %(model)s permissions added to %(count)s user(s).")
+                    % {"model": model_name, "count": users.count()},
                 )
             else:
                 messages.success(
                     request,
-                    f"All {model_name} permissions removed from {users.count()} user(s).",
+                    _("All %(model)s permissions removed from %(count)s user(s).")
+                    % {"model": model_name, "count": users.count()},
                 )
 
             return ScriptResponse(msgs=True)

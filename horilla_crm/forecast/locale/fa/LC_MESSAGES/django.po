@@ -878,3 +878,31 @@ msgstr "تیم زیرمجموعه"
 
 msgid "Role / User"
 msgstr "نقش / کاربر"
+
+#, python-format
+msgid "The selected fiscal year \"%(year)s\" is invalid."
+msgstr "سال مالی انتخاب‌شده «%(year)s» نامعتبر است."
+
+#, python-format
+msgid "The selected %(label)s \"%(value)s\" is invalid."
+msgstr "%(label)s انتخاب‌شده «%(value)s» نامعتبر است."
+
+msgid "fiscal year"
+msgstr "سال مالی"
+
+msgid "user"
+msgstr "کاربر"
+
+#, python-format
+msgid "Duplicate entry found for user '%(user)s'."
+msgstr "برای کاربر «%(user)s» مورد تکراری یافت شد."
+
+#, python-format
+msgid "Forecast target already exists for user '%(user)s'."
+msgstr "برای کاربر «%(user)s» از قبل هدف پیش‌بینی وجود دارد."
+
+msgid "Duplicate entry found."
+msgstr "مورد تکراری یافت شد."
+
+msgid "Forecast target already exists."
+msgstr "این هدف پیش‌بینی از قبل وجود دارد."

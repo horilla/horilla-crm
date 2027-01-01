@@ -6,6 +6,7 @@ from horilla.apps import apps
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.generics.views.details import check_record_change_access
 from horilla.shortcuts import get_object_or_404, render
+from horilla.utils.translation import gettext_lazy as _
 from horilla.web import Http404, ScriptResponse
 
 from ...methods import can_change_activity
@@ -88,7 +89,8 @@ class ActivityOwnerPermissionMixin:
 
                     messages.error(
                         request,
-                        f"{self.model._meta.verbose_name} not found or no longer exists.",
+                        _("%(model)s not found or no longer exists.")
+                        % {"model": self.model._meta.verbose_name},
                     )
                     return ScriptResponse(
                         reload=True,

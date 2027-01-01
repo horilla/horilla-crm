@@ -858,3 +858,33 @@ msgstr "روی هر روز، یا در نمای روز و هفته روی هر �
 
 msgid "You can only delete your own unavailability."
 msgstr "فقط می‌توانید عدم دسترسی خودتان را حذف کنید."
+
+msgid "Google Calendar integration is disabled. Enable it to change access."
+msgstr "یکپارچه‌سازی Google Calendar غیرفعال است. برای تغییر دسترسی آن را فعال کنید."
+
+msgid "You do not have access to Google Calendar integration."
+msgstr "شما به یکپارچه‌سازی Google Calendar دسترسی ندارید."
+
+msgid "OAuth state mismatch or invalid OAuth state. Please try again."
+msgstr "وضعیت OAuth مطابقت ندارد یا نامعتبر است. لطفاً دوباره تلاش کنید."
+
+msgid "Google Calendar integration is already enabled."
+msgstr "یکپارچه‌سازی Google Calendar از قبل فعال است."
+
+msgid "Google Calendar integration is already disabled."
+msgstr "یکپارچه‌سازی Google Calendar از قبل غیرفعال است."
+
+msgid "Failed to update status"
+msgstr "به‌روزرسانی وضعیت ناموفق بود"
+
+msgid "Delete action is not available for this event."
+msgstr "حذف برای این رویداد در دسترس نیست."
+
+msgid "Failed to delete event"
+msgstr "حذف رویداد ناموفق بود"
+
+msgid "Detail view is not available for this event."
+msgstr "نمای جزئیات برای این رویداد در دسترس نیست."
+
+msgid "Failed to load event details"
+msgstr "بارگذاری جزئیات رویداد ناموفق بود"

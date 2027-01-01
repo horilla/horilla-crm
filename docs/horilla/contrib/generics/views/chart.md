@@ -52,7 +52,7 @@ class HorillaChartView(HorillaListView):
 | `exclude_chart_fields` / `include_chart_fields` | `""` / `None` | limit X-axis dimension fields; fall back to `exclude_kanban_fields` / `include_kanban_fields` when unset |
 | `exclude_chart_numeric_fields` / `include_chart_numeric_fields` | `""` / `None` | limit Y-axis numeric fields |
 | `chart_numeric_metrics` | `None` | per-field allowed aggregates, e.g. `{"amount": ["avg", "min", "max"]}`; unlisted fields allow all |
-| `chart_card_height_class` | `"h-[calc(100vh_-_230px)]"` | Tailwind height class of the chart card (like the kanban's `height_kanban`), so a chart inside a tab can sit under the tab bar. Exposed as the `chart_card_height_class` context key; the template falls back to the same default. |
+| `chart_card_height_class` | `"h-[calc(100vh_-_230px)]"` | Tailwind height class the chart card opens with, so a chart inside a tab can sit under the tab bar. The page then fits the card to the room left in the window (`data-viewport-fit` / `data-viewport-flex` in `global.js`) and the chart fills it; the card scrolls only when less than 200px is left for the chart. Exposed as the `chart_card_height_class` context key; the template falls back to the same default. |
 | `chart_technical_numeric_fields` | `latitude, longitude, sequence, order, position, rank, version` | numeric names never offered on the Y-axis (also any `*_id`) |
 
 ---

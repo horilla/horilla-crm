@@ -118,3 +118,11 @@ msgstr "داده‌های درخواستی وجود ندارند."
 
 msgid "Create New Rule Criteria"
 msgstr "ایجاد معیار قانون جدید"
+
+#, python-format
+msgid "%(name)s activated successfully."
+msgstr "%(name)s با موفقیت فعال شد."
+
+#, python-format
+msgid "%(name)s deactivated successfully."
+msgstr "%(name)s با موفقیت غیرفعال شد."

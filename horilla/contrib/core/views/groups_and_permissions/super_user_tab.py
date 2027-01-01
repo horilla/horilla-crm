@@ -225,7 +225,8 @@ class ToggleSuperuserView(LoginRequiredMixin, View):
                     user.save(update_fields=["is_superuser"])
                     messages.success(
                         request,
-                        f"Superuser status of {user.get_full_name()} removed successfully",
+                        _("Superuser status of %(name)s removed successfully.")
+                        % {"name": user.get_full_name()},
                     )
 
         return HttpResponse(

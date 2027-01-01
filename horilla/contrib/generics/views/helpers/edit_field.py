@@ -501,7 +501,7 @@ class ExtraFieldsProvider(View):
     ``EditAllFieldsView``/``UpdateAllFieldsView`` only know about real model
     fields (``obj._meta.get_fields()``). Anything else that should appear in
     the bulk-edit grid — custom (``cf_*``) fields, for instance — is added by
-    an ``_inherit_view`` extension overriding these two methods (resolved via
+    an ``_inherit_view`` extension overriding these methods (resolved via
     :func:`get_extra_fields_provider`, the same late-binding pattern as
     :class:`FieldInfoResolver`). The no-op defaults here mean "nothing extra
     to add." Subclasses ``View`` for the same reason as ``FieldInfoResolver``
@@ -512,7 +512,8 @@ class ExtraFieldsProvider(View):
     def get_extra_fields(self, obj, request, can_update):
         """
         Return additional ``{"info": field_info, "editable": bool}`` entries
-        to append to the bulk-edit field list for ``obj``.
+        for the bulk-edit field list of ``obj``; :meth:`arrange_fields` places
+        them among the model fields.
 
         ``field_info`` must have the same shape :meth:`FieldInfoResolver.get_field_info`
         produces (``name``, ``verbose_name``, ``field_type``, ``value``,
@@ -520,6 +521,17 @@ class ExtraFieldsProvider(View):
         plus any field-type-specific keys the template branch needs).
         """
         return []
+
+    def arrange_fields(self, entries, extra_entries, obj, request):
+        """
+        Return the model fields' ``entries`` and the ``extra_entries`` as one
+        list, in the order the form shows them.
+
+        ``request`` is the one the Details tab view of ``obj`` was set up with,
+        so an extension that places its fields on that tab can place them the
+        same way here. By default the extra entries come last.
+        """
+        return [*entries, *extra_entries]
 
     def apply_extra_field(self, obj, name, request):
         """
@@ -653,10 +665,11 @@ def build_edit_all_fields_context(
         fields.append({"info": field_info, "editable": editable})
 
     extra_provider = get_extra_fields_provider()
-    fields.extend(
-        extra_provider.get_extra_fields(
-            obj, request, section_view.edit_field and can_update
-        )
+    extra_fields = extra_provider.get_extra_fields(
+        obj, request, section_view.edit_field and can_update
+    )
+    fields = extra_provider.arrange_fields(
+        fields, extra_fields, obj, section_view.request
     )
 
     return {

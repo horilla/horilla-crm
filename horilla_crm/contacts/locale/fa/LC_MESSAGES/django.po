@@ -22,7 +22,7 @@ msgstr "مخاطبین"
 
 msgid ""
 "Invalid parent contact. This relationship would create a circular hierarchy."
-msgstr ""
+msgstr "مخاطب والد نامعتبر است. این ارتباط یک سلسله‌مراتب حلقوی ایجاد می‌کند."
 
 msgid "Select Contact"
 msgstr "انتخاب مخاطب"
@@ -208,7 +208,7 @@ msgid "Child Contacts"
 msgstr "مخاطبین فرزند"
 
 msgid "Are you sure you want to remove this child contact relationship?"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید این ارتباط مخاطب فرزند را حذف کنید؟"
 
 msgid "View Hierarchy"
 msgstr "مشاهده سلسله‌مراتب"
@@ -257,3 +257,10 @@ msgstr "شرکت‌هایی که این شخص به آن‌ها تعلق دار�
 
 msgid "Birth date cannot be in the future."
 msgstr "تاریخ تولد نمی‌تواند در آینده باشد."
+
+msgid "Contact not found."
+msgstr "مخاطب پیدا نشد."
+
+#, python-format
+msgid "Successfully removed %(child)s from %(parent)s's child contacts."
+msgstr "%(child)s با موفقیت از مخاطبان فرزند %(parent)s حذف شد."

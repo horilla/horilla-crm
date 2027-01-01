@@ -392,3 +392,90 @@ msgstr "بازبینی‌های در انتظار"
 
 msgid "Waiting for your review"
 msgstr "در انتظار بازبینی شما"
+
+msgid "Value Edited"
+msgstr "مقدار ویرایش شد"
+
+msgid "Resubmitted"
+msgstr "ارسال مجدد شد"
+
+msgid "Reviewer"
+msgstr "بازبین"
+
+msgid "Review Decision"
+msgstr "تصمیم بازبینی"
+
+msgid "Review Decisions"
+msgstr "تصمیم‌های بازبینی"
+
+msgid "Review History"
+msgstr "تاریخچه بازبینی"
+
+msgid "Edit & Resubmit"
+msgstr "ویرایش و ارسال مجدد"
+
+msgid "was rejected"
+msgstr "رد شد"
+
+msgid "New value"
+msgstr "مقدار جدید"
+
+msgid "Previous value"
+msgstr "مقدار قبلی"
+
+msgid "Edited"
+msgstr "ویرایش‌شده"
+
+msgid "The record for this review is no longer available."
+msgstr "رکورد این بازبینی دیگر در دسترس نیست."
+
+msgid "Earlier decisions were reset."
+msgstr "تصمیم‌های قبلی بازنشانی شد."
+
+#, python-format
+msgid "Decision on the previous value (%(value)s)."
+msgstr "تصمیم درباره مقدار قبلی (%(value)s)."
+
+#, python-format
+msgid "Previous value: %(value)s."
+msgstr "مقدار قبلی: %(value)s."
+
+msgid "Approvers"
+msgstr "تأییدکنندگان"
+
+msgid "Fields Reviewed"
+msgstr "فیلدهای بازبینی‌شده"
+
+msgid "You do not have access to this review job."
+msgstr "شما به این کار بازبینی دسترسی ندارید."
+
+msgid "This review job no longer exists."
+msgstr "این کار بازبینی دیگر وجود ندارد."
+
+msgid "This field is not part of the review."
+msgstr "این فیلد جزو بازبینی نیست."
+
+#, python-format
+msgid "%(field)s was resubmitted for review."
+msgstr "«%(field)s» برای بازبینی دوباره ارسال شد."
+
+msgid "Only rejected fields can be resubmitted."
+msgstr "فقط فیلدهای ردشده را می‌توان دوباره ارسال کرد."
+
+msgid "This field could not be found."
+msgstr "این فیلد پیدا نشد."
+
+msgid "Approved/rejected: the value that was decided. Edited/resubmitted: the value it replaced."
+msgstr "تأییدشده/ردشده: مقداری که درباره آن تصمیم گرفته شد. ویرایش‌شده/ارسال مجدد: مقداری که جایگزین شد."
+
+#, python-format
+msgid "%(done)s / %(total)s approved."
+msgstr "%(done)s از %(total)s تأیید شد."
+
+#, python-format
+msgid "%(name)s activated successfully."
+msgstr "%(name)s با موفقیت فعال شد."
+
+#, python-format
+msgid "%(name)s deactivated successfully."
+msgstr "%(name)s با موفقیت غیرفعال شد."

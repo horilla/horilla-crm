@@ -622,3 +622,57 @@ msgstr "خودم هستم"
 
 msgid "Second Y-axis (compare with)"
 msgstr "محور Y دوم (مقایسه با)"
+
+#, python-format
+msgid "Sum of %(field)s"
+msgstr "مجموع %(field)s"
+
+#, python-format
+msgid "Avg of %(field)s"
+msgstr "میانگین %(field)s"
+
+#, python-format
+msgid "Count of %(field)s"
+msgstr "تعداد %(field)s"
+
+#, python-format
+msgid "Max of %(field)s"
+msgstr "بیشترین %(field)s"
+
+#, python-format
+msgid "Min of %(field)s"
+msgstr "کمترین %(field)s"
+
+msgid "You don't have permission to delete this folder."
+msgstr "شما اجازه حذف این پوشه را ندارید."
+
+msgid "Module not found: the model linked to this report no longer exists. The report has been deleted."
+msgstr "ماژول پیدا نشد: مدل مرتبط با این گزارش دیگر وجود ندارد. گزارش حذف شد."
+
+msgid "Module not found: the model linked to this report no longer exists, and the report is used by a dashboard component, so it could not be deleted."
+msgstr "ماژول پیدا نشد: مدل مرتبط با این گزارش دیگر وجود ندارد و چون یک مؤلفه داشبورد از این گزارش استفاده می‌کند، حذف آن ممکن نبود."
+
+#, python-format
+msgid "Week of %(date)s"
+msgstr "هفته %(date)s"
+
+#, python-format
+msgid "The selected module \"%(module)s\" is invalid."
+msgstr "ماژول انتخاب‌شده «%(module)s» نامعتبر است."
+
+#, python-format
+msgid "%(created)s report(s) loaded successfully. %(skipped)s report(s) already exist and were skipped."
+msgstr "%(created)s گزارش با موفقیت بارگذاری شد. %(skipped)s گزارش از قبل وجود داشت و رد شد."
+
+msgid "Reports loaded successfully"
+msgstr "گزارش‌ها با موفقیت بارگذاری شدند"
+
+msgid "All selected reports already exist"
+msgstr "همه گزارش‌های انتخاب‌شده از قبل وجود دارند"
+
+msgid "No reports were processed"
+msgstr "هیچ گزارشی پردازش نشد"
+
+#, python-format
+msgid "%(model)s not found or no longer exists."
+msgstr "%(model)s یافت نشد یا دیگر وجود ندارد."

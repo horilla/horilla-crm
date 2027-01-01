@@ -25,7 +25,7 @@ msgstr "حساب‌ها بر اساس نوع حساب"
 
 msgid ""
 "Invalid parent account. This relationship would create a circular hierarchy."
-msgstr ""
+msgstr "حساب والد نامعتبر است. این ارتباط یک سلسله‌مراتب حلقوی ایجاد می‌کند."
 
 msgid "Select Account"
 msgstr "انتخاب حساب"
@@ -299,7 +299,7 @@ msgid "Child Accounts"
 msgstr "حساب‌های فرزند"
 
 msgid "Are you sure you want to remove this child account relationship?"
-msgstr ""
+msgstr "آیا مطمئن هستید که می‌خواهید این ارتباط حساب فرزند را حذف کنید؟"
 
 msgid "View Hierarchy"
 msgstr "مشاهده سلسله‌مراتب"
@@ -348,3 +348,11 @@ msgstr "افرادی که در این شرکت کار می‌کنند."
 
 msgid "Other companies that work with this one, and their role."
 msgstr "شرکت‌های دیگری که با این شرکت همکاری دارند، و نقش آن‌ها."
+
+#, python-format
+msgid "The selected account \"%(account)s\" is invalid."
+msgstr "حساب انتخاب‌شده «%(account)s» نامعتبر است."
+
+#, python-format
+msgid "Successfully removed %(child)s from %(parent)s's child accounts."
+msgstr "%(child)s با موفقیت از حساب‌های فرزند %(parent)s حذف شد."

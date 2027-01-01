@@ -45,7 +45,8 @@ def add_custom_fields_to_column_selector(context):
     except LookupError:
         return context
 
-    extras = custom_field_selector_items(model)
+    # The modal reads (label, name, icon, slot); a custom field has no icon or slot.
+    extras = [[*item, "", ""] for item in custom_field_selector_items(model)]
     if not extras:
         return context
 

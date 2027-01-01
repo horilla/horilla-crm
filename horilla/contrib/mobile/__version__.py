@@ -5,13 +5,18 @@ Version and metadata information for the mobile module.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.9"
+__version__ = "1.0.10"
 __module_name__ = "Mobile"
 __release_date__ = ""
 __description__ = _(
     "Optional installable phone mode under /m/ for quick on-the-go work."
 )
 __icon__ = "favicons/android-chrome-192x192.png"
+
+__1_0_10__ = _(
+    "The phone pages and the phone sign-in page use the colour theme of the "
+    "Theme Manager, as the desktop does."
+)
 
 __1_0_9__ = _(
     "The phone note form drops the pin switch, which only the desktop "

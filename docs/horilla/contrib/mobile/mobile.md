@@ -392,8 +392,8 @@ the "unavailable" page.
 user's own choice on the desktop detail page, or the tab's defaults, run
 through `DesktopLayout` like All fields), without the stage bar's field, the
 fields whose field permission isn't `readwrite` and the names from the
-tab's `get_non_editable_fields()`; then the custom fields the user may change
-(`ExtraFieldsProvider`). Each input is built from the desktop's
+tab's `get_non_editable_fields()`; and the custom fields the user may change
+(`ExtraFieldsProvider`), placed as on that tab. Each input is built from the desktop's
 `FieldInfoResolver.get_field_info()` and posts what the desktop form posts:
 
 | Desktop field | Phone input |

@@ -71,6 +71,9 @@ date and open a fresh Unreleased above it.
 - Lists and charts fill the page again when the window grows; they kept the height
   they had in the small window.
 - Chart tooltips stay inside their card and read correctly right to left.
+- Edit Details, on the desktop and on the phone, shows custom fields in the place they
+  have on the Details tab and leaves out those removed from it; it listed all of them
+  last.
 - The mobile login page opens again without a `next` address; it returned a server
   error.
 

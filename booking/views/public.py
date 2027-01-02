@@ -11,21 +11,20 @@ from datetime import date, datetime, timedelta
 # Third-party imports (Django)
 from django.conf import settings
 from django.core.cache import cache
-from django.db import transaction
-from django.utils.decorators import method_decorator
 from django.views.decorators.clickjacking import xframe_options_exempt
 from django.views.decorators.csrf import csrf_exempt
 
+# First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.core.events import emit
+from horilla.db import transaction
 from horilla.shortcuts import get_object_or_404, redirect, render
 from horilla.urls import reverse_lazy
 from horilla.utils import timezone
 from horilla.utils.choices import WEEK_ORDER
+from horilla.utils.decorators import method_decorator
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
-
-# First party imports (Horilla)
 from horilla.web import HttpResponse, JsonResponse
 
 from ..events import MEETING_SCHEDULED, apply_replies, meeting_payload
@@ -34,8 +33,13 @@ from ..events import MEETING_SCHEDULED, apply_replies, meeting_payload
 from ..models import Booking, BookingPage, build_public_booking_url
 from ..notifications import send_booking_submitted_mail
 from ..utils import (
+    _get_all_slots_aware,
+    _get_day_hours,
+    _get_page_timezone,
+    _get_unavailability_for_users,
     _is_round_robin,
     ensure_meeting_url,
+    get_all_slots_for_tz,
     get_available_slots,
     get_free_members,
     page_person_can_host_meeting,
@@ -54,8 +58,6 @@ class AvailableSlotView(View):
     def get(self, request, slug):
         """Return available and booked time slots as JSON for the requested date."""
         from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-
-        from ..utils import _get_page_timezone, get_all_slots_for_tz
 
         page = get_object_or_404(BookingPage, slug=slug, is_active=True)
         date_str = request.GET.get("date", "")
@@ -145,7 +147,6 @@ class PublicBookingView(View):
 
     def _available_days_json(self, page):
         """Return a JSON array of weekday codes that have available booking hours."""
-        from ..utils import _get_day_hours
 
         schedule = page.shift_hour or page.business_hour
         if not schedule:
@@ -162,14 +163,6 @@ class PublicBookingView(View):
         that have no available slots. The reason is "unavailable" when the host or a
         participant has an unavailability block that day, otherwise "booked"
         (all slots taken or max_per_day reached)."""
-        from ..utils import (
-            _get_all_slots_aware,
-            _get_day_hours,
-            _get_page_timezone,
-            _get_unavailability_for_users,
-            _is_round_robin,
-            get_available_slots,
-        )
 
         today = timezone.localdate()
         max_date = today + timedelta(days=page.booking_window)
@@ -245,8 +238,6 @@ class PublicBookingView(View):
         if booking_date_str and booking_time_str and not errors:
             try:
                 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-
-                from ..utils import _get_page_timezone
 
                 local_dt = datetime.fromisoformat(
                     f"{booking_date_str}T{booking_time_str}"
@@ -353,14 +344,8 @@ class PublicBookingView(View):
                 else "pending"
             )
 
-            if not still_free:
-                slot_taken = {
-                    "booking_time": _(
-                        "That slot is no longer available. Please choose another."
-                    )
-                }
-            else:
-                slot_taken = None
+            booking = None
+            if still_free:
                 booking = Booking.objects.create(
                     booking_page=page,
                     booker_name=booker_name,
@@ -378,8 +363,14 @@ class PublicBookingView(View):
                     ),
                 )
 
-        if slot_taken:
-            return render_errors(slot_taken)
+        if booking is None:
+            return render_errors(
+                {
+                    "booking_time": _(
+                        "That slot is no longer available. Please choose another."
+                    )
+                }
+            )
 
         # A booking that still needs confirmation gets its meeting link only
         # once it is confirmed
@@ -594,7 +585,6 @@ class PublicBookingRescheduleView(View):
         start_dt = None
         if booking_date_str and booking_time_str:
             try:
-                from ..utils import _get_page_timezone
 
                 local_dt = datetime.fromisoformat(
                     f"{booking_date_str}T{booking_time_str}"

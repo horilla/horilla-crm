@@ -8,6 +8,7 @@ from datetime import date, datetime, time, timedelta
 from datetime import timezone as dt_timezone
 
 # First party imports (Horilla)
+from horilla.db.models import Count, Max, Q
 from horilla.utils import timezone
 from horilla.utils.choices import SHORT_TO_DAY_PREFIX, WEEK_ORDER
 
@@ -279,7 +280,6 @@ def _members_at_daily_cap(page, member_ids, day_of, exclude_booking=None) -> set
     """
     if not page.max_per_day:
         return set()
-    from django.db.models import Count
 
     tz = _get_page_timezone(page)
     day_start, day_end = _day_bounds(day_of.astimezone(tz).date(), tz)
@@ -365,7 +365,6 @@ def pick_team_member(page, free_ids):
     - rotate: whoever was assigned longest ago (never-assigned members first).
     Ties are broken by who was assigned longest ago, then by the lower user id.
     """
-    from django.db.models import Count, Max, Q
 
     if page.assignment_mode != "automatic" or not free_ids:
         return None

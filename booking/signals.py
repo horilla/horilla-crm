@@ -5,8 +5,9 @@ This app announces a new booking as the ``meeting.scheduled`` event (see
 events.py) and never imports the modules that listen to it.
 """
 
-from django.db.models.signals import post_save, pre_save
 from django.dispatch import receiver
+
+from horilla.db.models.signals import post_save, pre_save
 
 
 @receiver(pre_save, sender="booking.Booking")

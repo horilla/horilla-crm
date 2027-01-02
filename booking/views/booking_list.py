@@ -15,6 +15,9 @@ from horilla.contrib.generics.views import (
     HorillaNavView,
     HorillaView,
 )
+
+# First party imports (Horilla)
+from horilla.db import transaction
 from horilla.shortcuts import get_object_or_404, render
 from horilla.urls import reverse_lazy
 from horilla.utils.decorators import (
@@ -24,8 +27,6 @@ from horilla.utils.decorators import (
 )
 from horilla.utils.translation import gettext_lazy as _
 from horilla.views.generic import View
-
-# First party imports (Horilla)
 from horilla.web import HttpResponse, ScriptResponse
 
 # Local imports
@@ -486,8 +487,6 @@ class BookingAssignView(LoginRequiredMixin, View):
     def post(self, request, pk):
         """Save the chosen team member, ignoring members who are not free."""
         import threading
-
-        from django.db import transaction
 
         from ..models import build_public_booking_url
         from ..tasks import send_approval_request_email, send_assignment_email

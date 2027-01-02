@@ -6,15 +6,17 @@ Forms for the horilla_booking app.
 from django import forms
 
 # Horilla imports
+from horilla.auth.models import User
 from horilla.contrib.generics.forms import HorillaModelForm
 from horilla.contrib.utils.middlewares import get_active_company
+from horilla.db.models import Count
 from horilla.urls import reverse_lazy
 from horilla.utils.html import format_html
 from horilla.utils.text import slugify
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
-from .models import BookingPage
+from .models import Booking, BookingPage
 
 
 class ColorPickerWidget(forms.TextInput):
@@ -346,7 +348,6 @@ class BookingPageForm(HorillaModelForm):
         self.fields["participants"].required = False
         self.fields["auto_cancel_hours"].required = False
         try:
-            from horilla.auth.models import User
             from horilla.contrib.core.models import ShiftHour
             from horilla.contrib.core.models.business_hours import BusinessHour
             from horilla.contrib.utils.middlewares import _thread_local
@@ -470,10 +471,6 @@ class BookingPageForm(HorillaModelForm):
         if cleaned_data.get("booking_mode") != "round_robin":
             return
 
-        from django.db.models import Count
-
-        from .models import Booking
-
         kept = {person.pk for person in cleaned_data["participants"]}
         removed = set(self.instance.participants.values_list("pk", flat=True)) - kept
         if not removed:
@@ -489,7 +486,6 @@ class BookingPageForm(HorillaModelForm):
         )
         if not rows:
             return
-        from horilla.auth.models import User
 
         people = {
             u.pk: u

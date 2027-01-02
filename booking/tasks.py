@@ -12,15 +12,16 @@ from celery import shared_task
 # Third-party imports (Django)
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives, get_connection
-from django.db.models import Q
-from django.utils.html import escape
 
-# First party imports (Horilla)
 from horilla.contrib.mail.models import HorillaMailConfiguration
 from horilla.contrib.utils.middlewares import _thread_local
+
+# First party imports (Horilla)
+from horilla.db.models import Q
 from horilla.urls import reverse_lazy
 from horilla.utils import timezone
 from horilla.utils.branding import load_branding
+from horilla.utils.html import escape
 
 
 def _format_for_booker(booking):

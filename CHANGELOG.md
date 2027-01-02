@@ -37,8 +37,16 @@ date and open a fresh Unreleased above it.
 ### Security      — vulnerabilities fixed; link the advisory and credit the reporter
 -->
 
+## [1.21.1] — 2027-01-02
+
+Upgrading: run `pip install -r requirements.txt` (asgiref is now pinned to
+3.14.0) and `collectstatic`, and add the `/ws/` block of `docker/nginx.conf` to a
+copied nginx config.
+
 ### Changed
 
+- Phone mode (`/m/`), its sign-in page included, uses the colour theme of the
+  Theme Manager, as the desktop does.
 - This Week, This Month and This Year in list filters, reports and dashboard
   conditions, the reports' Last and Next operators, Last 6 Months, and the months
   of Won Revenue by Month follow the user's calendar, as the chart periods already
@@ -54,6 +62,9 @@ date and open a fresh Unreleased above it.
 
 ### Fixed
 
+- Database connections close after each request instead of staying open unused for
+  60 seconds, which could exhaust the database's connections under load and return
+  server errors. `DB_CONN_MAX_AGE` still sets another value.
 - A client that closes the connection while its request is being served no longer
   freezes the server process for good; asgiref goes from 3.11.0 to 3.14.0.
 - List Fields opens again for a list whose model has custom fields; it
@@ -80,6 +91,19 @@ date and open a fresh Unreleased above it.
   last.
 - The mobile login page opens again without a `next` address; it returned a server
   error.
+- Rich text keeps only the classes the editor writes, so text pasted from another
+  page no longer lies over the notes below it.
+- Bulk export, a From mail server, multi-select fields, the company on the Shift
+  Hour form and Load Bot Rule show an error for an invalid id instead of a server
+  error. Save as Draft no longer falls back to the primary mail server for a
+  server that does not exist.
+- The Docker nginx config forwards WebSockets, so notifications and WhatsApp
+  conversations update live behind it.
+
+### Security
+
+- A very large approver row count posted to an approval rule form can no longer
+  hang the server; the count is limited to 100.
 
 ## [1.21.0] — 2026-12-21
 

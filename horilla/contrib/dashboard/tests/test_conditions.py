@@ -9,10 +9,10 @@ from types import SimpleNamespace
 from urllib.parse import parse_qs, urlparse
 
 # Third-party imports (Django)
-from django.contrib.auth import get_user_model
 from django.test import TestCase
 
 # First party imports (Horilla)
+from horilla.auth.models import User
 from horilla.contrib.core.models import Company
 from horilla.contrib.dashboard.utils import (
     apply_component_conditions,
@@ -36,19 +36,18 @@ class ApplyConditionsLogicTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        user_model = get_user_model()
         for username, first_name in (
             ("alice", "Anna"),
             ("bob", "Ben"),
             ("carol", "Anna"),
             ("dave", "Dan"),
         ):
-            user_model.objects.create(
+            User.objects.create(
                 username=username,
                 email=f"{username}@example.com",
                 first_name=first_name,
             )
-        cls.users = user_model.objects.all()
+        cls.users = User.objects.all()
 
     def usernames(self, conditions):
         """Usernames left after the conditions."""
@@ -141,7 +140,6 @@ class SpecialConditionTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        user_model = get_user_model()
         cls.company_a = Company.objects.create(name="A Co")
         cls.company_b = Company.objects.create(name="B Co")
         cls.company_c = Company.objects.create(name="C Co")
@@ -150,10 +148,10 @@ class SpecialConditionTests(TestCase):
             ("bob", cls.company_b),
             ("carol", cls.company_c),
         ):
-            user_model.objects.create(
+            User.objects.create(
                 username=username, email=f"{username}@example.com", company=company
             )
-        cls.users = user_model.objects.all()
+        cls.users = User.objects.all()
 
     def usernames(self, conditions):
         """Usernames left after the conditions."""
@@ -288,21 +286,20 @@ class WindowDateOperatorTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        user_model = get_user_model()
         # date_joined stands in for a record's date: 40 days ago ... 40 days ahead
         cls.today = timezone.localdate()
         for offset in (-40, -3, 0, 5, 20, 40):
-            user = user_model.objects.create(
+            user = User.objects.create(
                 username=f"d{offset}", email=f"d{offset}@example.com"
             )
-            user_model.objects.filter(pk=user.pk).update(
+            User.objects.filter(pk=user.pk).update(
                 date_joined=timezone.now() + timedelta(days=offset)
             )
 
     def offsets(self, operator):
         """Day offsets of the users a condition on ``date_joined`` keeps."""
         users = apply_component_conditions(
-            get_user_model().objects.all(), [condition("date_joined", operator, "")]
+            User.objects.all(), [condition("date_joined", operator, "")]
         )
         return sorted(
             int(name[1:]) for name in users.values_list("username", flat=True)

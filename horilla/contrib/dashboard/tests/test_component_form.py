@@ -8,12 +8,11 @@ from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 # Third-party imports (Django)
-from django.contrib.auth import get_user_model
 from django.contrib.auth.signals import user_logged_in
 from django.test import RequestFactory, TestCase
-from django.urls import reverse
 
 # First party imports (Horilla)
+from horilla.auth.models import User
 from horilla.contrib.core.models import Company, HorillaContentType
 from horilla.contrib.dashboard.field_choice_helpers import (
     get_column_choices,
@@ -36,6 +35,9 @@ from horilla.contrib.dashboard.views.dashboard_helper import (
     get_table_data,
 )
 from horilla.contrib.utils.middlewares import _thread_local
+from horilla.urls import reverse
+
+# Local imports
 from horilla_crm.leads.models import Lead, LeadStatus
 
 
@@ -53,9 +55,8 @@ class ComponentFormOrConditionsTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
-        user_model = get_user_model()
         cls.company = Company.objects.create(name="Test Co")
-        cls.admin = user_model.objects.create_superuser(
+        cls.admin = User.objects.create_superuser(
             username="admin",
             email="admin@example.com",
             password="pw",
@@ -402,7 +403,7 @@ class ComponentFormOrConditionsTests(TestCase):
 
     def test_a_current_user_condition_shows_each_viewer_their_own_records(self):
         """ "Lead Owner is Current User" counts the records of whoever opens the dashboard."""
-        other = get_user_model().objects.create_superuser(
+        other = User.objects.create_superuser(
             username="other",
             email="other@example.com",
             password="pw",
@@ -504,7 +505,7 @@ class ComponentFormOrConditionsTests(TestCase):
         from horilla.contrib.dashboard import table_extras
         from horilla.contrib.dashboard.forms import DashboardCreateForm
 
-        plain = get_user_model().objects.create_user(
+        plain = User.objects.create_user(
             username="plain",
             email="plain@example.com",
             password="pw",
@@ -555,7 +556,7 @@ class StageFunnelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.company = Company.objects.create(name="Test Co")
-        cls.admin = get_user_model().objects.create_superuser(
+        cls.admin = User.objects.create_superuser(
             username="admin",
             email="admin@example.com",
             password="pw",
@@ -672,7 +673,7 @@ class DateBucketTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.company = Company.objects.create(name="Test Co")
-        cls.admin = get_user_model().objects.create_superuser(
+        cls.admin = User.objects.create_superuser(
             username="admin",
             email="admin@example.com",
             password="pw",
@@ -795,7 +796,7 @@ class TargetChartTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.company = Company.objects.create(name="Test Co")
-        cls.admin = get_user_model().objects.create_superuser(
+        cls.admin = User.objects.create_superuser(
             username="admin",
             email="admin@example.com",
             password="pw",

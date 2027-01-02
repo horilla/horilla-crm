@@ -7,12 +7,13 @@ Contains unit and integration tests for dashboard behavior and permissions.
 # Standard library imports
 from unittest import mock
 
-from django import forms
-
 # Third-party imports (Django)
+from django import forms
 from django.contrib.auth.signals import user_logged_in, user_logged_out
 from django.template.loader import render_to_string
 from django.test import RequestFactory, TestCase
+
+# Third-party imports (other)
 from login_history.models import post_login, post_logout
 
 # First party imports (Horilla)
@@ -20,8 +21,6 @@ from horilla.apps import apps
 from horilla.auth.models import User
 from horilla.contrib.core.models import Company, HorillaContentType
 from horilla.contrib.dashboard.field_choice_helpers import filter_company_column
-
-# Local imports
 from horilla.contrib.dashboard.forms import DashboardCreateForm, DashboardForm
 from horilla.contrib.dashboard.models import (
     Dashboard,
@@ -732,9 +731,8 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
     def _overdue_task(self, title, owner, assignees=()):
         from datetime import timedelta
 
-        from django.utils import timezone
-
         from horilla.contrib.activity.models import Activity
+        from horilla.utils import timezone
 
         task = Activity.objects.create(
             title=title,
@@ -1332,7 +1330,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
     def test_upcoming_bookings_show_for_the_host_only(self):
         from datetime import timedelta
 
-        from django.utils import timezone
+        from horilla.utils import timezone
 
         self._booking(self.rep, timezone.now() + timedelta(days=1))
         self.assertIn("table.upcoming_bookings", self._my_keys(self.rep))
@@ -1341,7 +1339,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
     def test_past_and_cancelled_bookings_are_not_shown(self):
         from datetime import timedelta
 
-        from django.utils import timezone
+        from horilla.utils import timezone
 
         self._booking(self.rep, timezone.now() - timedelta(days=1))
         self._booking(self.rep, timezone.now() + timedelta(days=1), status="cancelled")
@@ -1350,7 +1348,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
     def test_the_job_cards_are_only_on_my_dashboard(self):
         from datetime import timedelta
 
-        from django.utils import timezone
+        from horilla.utils import timezone
 
         self._booking(self.admin, timezone.now() + timedelta(days=1))
         self.assertIn("table.upcoming_bookings", self._my_keys(self.admin))
@@ -1414,7 +1412,7 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
     def test_the_job_cards_render_on_my_page(self):
         from datetime import timedelta
 
-        from django.utils import timezone
+        from horilla.utils import timezone
 
         self._booking(self.rep, timezone.now() + timedelta(days=1))
         response = self._home(self.rep)
@@ -1624,12 +1622,11 @@ class HomeDashboardScopeTests(_LoginSignalsDisabled):
     def test_the_migration_clears_position_based_layouts_only(self):
         import importlib
 
-        from django.apps import apps as django_apps
-
+        from horilla.apps import apps as django_apps
         from horilla.contrib.dashboard.models import DefaultHomeLayoutOrder
 
         migration = importlib.import_module(
-            "horilla.contrib.dashboard.migrations.0006_defaulthomescopepreference_and_more"
+            "horilla.contrib.dashboard.migrations.0002_home_scopes"
         )
         dashboard = Dashboard.objects.create(
             name="Sales", dashboard_owner=self.admin, company=self.company

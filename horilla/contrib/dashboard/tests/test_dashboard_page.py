@@ -8,11 +8,12 @@ import json
 
 # Third-party imports (Django)
 from django.contrib.auth.signals import user_logged_in
-from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
-# First party imports (Horilla)
 from horilla.contrib.dashboard.tests.test_chart_labels import ActivityComponentTestCase
+
+# First party imports (Horilla)
+from horilla.db import connection
 from horilla.urls import reverse
 
 

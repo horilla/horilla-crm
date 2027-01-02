@@ -20,10 +20,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 
-# Third-party imports (Django)
-from django.contrib.auth import get_user_model
-
 # First party imports (Horilla)
+from horilla.auth.models import User
 from horilla.contrib.reports.utils import resolve_report_field
 from horilla.contrib.utils.methods import get_section_info_for_model
 from horilla.utils import timezone
@@ -107,11 +105,7 @@ def _clustered(model, queryset, conditions, component, target, agg):
     """A target and a value for each owner that has a target, the biggest values first."""
     group = component.grouping_field
     field_obj = resolve_report_field(model, group) if group else None
-    if not (
-        field_obj
-        and field_obj.is_relation
-        and field_obj.related_model is get_user_model()
-    ):
+    if not (field_obj and field_obj.is_relation and field_obj.related_model is User):
         return None  # needs a grouping by owner to pair a value with each target
     achieved = {
         row[group]: row["value"] or 0
@@ -123,7 +117,7 @@ def _clustered(model, queryset, conditions, component, target, agg):
     owners = owners[: component.row_limit or MAX_OWNERS]
     names = {
         user.pk: user.get_full_name() or str(user)
-        for user in get_user_model().objects.filter(pk__in=owners)
+        for user in User.objects.filter(pk__in=owners)
     }
     section_info = get_section_info_for_model(model)
     urls = [

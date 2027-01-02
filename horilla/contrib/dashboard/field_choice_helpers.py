@@ -2,11 +2,12 @@
 
 # Third-party imports (Django)
 from django.conf import settings
-from django.core.exceptions import FieldDoesNotExist
 from django.utils.encoding import force_str
 
-# First party imports (Horilla)
 from horilla.contrib.reports.utils import get_virtual_field
+
+# First party imports (Horilla)
+from horilla.core.exceptions import FieldDoesNotExist
 from horilla.utils.choices import DISPLAYABLE_FIELD_TYPES
 from horilla.utils.translation import gettext_lazy as _
 

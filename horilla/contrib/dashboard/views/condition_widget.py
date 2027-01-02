@@ -1,15 +1,13 @@
 """Condition row widgets of the Add Component form, with the dashboard's own date windows."""
 
-# Third-party imports (Django)
-from django.contrib.auth import get_user_model
-from django.db import models
-
 # First party imports (Horilla)
+from horilla.auth.models import User
 from horilla.contrib.generics.views.helpers.condition_widget import (
     GetFieldValueWidgetView,
 )
+from horilla.db import models
 from horilla.urls import reverse
-from horilla.utils.html import format_html, format_html_join
+from horilla.utils.html import format_html_join
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports
@@ -73,7 +71,7 @@ class DashboardFieldValueWidgetView(GetFieldValueWidgetView):
         # the dashboard, so one component can show everyone their own records
         self._offer_current_user = (
             isinstance(model_field, models.ForeignKey)
-            and model_field.related_model is get_user_model()
+            and model_field.related_model is User
         )
         try:
             return super()._render_relational_field_widget(

@@ -14,7 +14,6 @@ from django.core.paginator import Paginator
 from django.db.models.functions import TruncMonth, TruncQuarter, TruncWeek, TruncYear
 from django.utils.encoding import force_str
 from django.utils.http import urlencode
-from django.utils.text import slugify
 
 from horilla.contrib.generics.formatting import DateTimeFormatter
 from horilla.contrib.generics.views.helpers.queryset_utils import (
@@ -33,6 +32,8 @@ from horilla.contrib.utils.methods import (
     get_section_info_for_model,
 )
 from horilla.contrib.utils.middlewares import _thread_local
+
+# First party imports (Horilla)
 from horilla.db.models import (
     Avg,
     Case,
@@ -46,14 +47,13 @@ from horilla.db.models import (
     Value,
     When,
 )
-
-# First party imports (Horilla)
 from horilla.utils import timezone
 from horilla.utils.date_ranges import (
     DATE_RANGE_KEYS,
     get_calendar_period,
     get_preset_date_bounds,
 )
+from horilla.utils.text import slugify
 from horilla.utils.translation import get_language_bidi
 from horilla.utils.translation import gettext as _
 

@@ -19,12 +19,12 @@ Only Single Choice fields can group (a Multiple Choice value belongs to
 several columns at once).
 """
 
+# Standard library imports
 import json
 import logging
 
-from django.apps import apps as django_apps
-from django.db.models import Case, CharField, OuterRef, Subquery, Value, When
-
+# First party imports (Horilla)
+from horilla.apps import apps as django_apps
 from horilla.contrib.core.models import (
     GroupByPreference,
     HorillaContentType,
@@ -38,6 +38,7 @@ from horilla.contrib.field_management.utils.custom_fields import (
     safe_custom_field_label,
     save_custom_field_values,
 )
+from horilla.db.models import Case, CharField, OuterRef, Subquery, Value, When
 from horilla.extension.list import ListExtension
 from horilla.extension.view import ViewExtension
 from horilla.utils.translation import gettext_lazy as _

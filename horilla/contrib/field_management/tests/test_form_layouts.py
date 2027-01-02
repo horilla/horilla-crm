@@ -13,22 +13,22 @@ Lead and Opportunity scenarios live next to their registration, in
 """
 
 # Standard library imports
-import html
-import re
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
 # Third-party imports (Django)
 from django import forms
-from django.apps import apps
 from django.conf import settings
 from django.contrib.auth.models import AnonymousUser, Permission
 from django.contrib.auth.signals import user_logged_in, user_logged_out
 from django.test import RequestFactory, SimpleTestCase, TestCase
+
+# Third-party imports (other)
 from login_history.models import post_login, post_logout
 
 # First party imports (Horilla)
+from horilla.apps import apps
 from horilla.auth.models import User
 from horilla.contrib.core.forms.company import CompanyFormClassSingle
 from horilla.contrib.core.models import Company, HorillaContentType
@@ -859,15 +859,9 @@ class FormLayoutSettingsViewTests(LoginSignalsMixin, CompanyOptInMixin, TestCase
         )
         self.assertContains(response, "fa-grip-vertical")
         self.assertContains(response, 'data-layout-move="up"')
-        # Save and Cancel live in the navbar, which the editor loads over HTMX.
-        navbar_url = re.search(r'id="navBar".*?hx-get="([^"]+)"', content, re.S)
-        self.assertIsNotNone(navbar_url)
-        navbar = self.client.get(
-            html.unescape(navbar_url.group(1)), HTTP_HX_REQUEST="true"
-        )
-        self.assertContains(navbar, "data-layout-cancel")
-        self.assertContains(navbar, "Save Layout")
-        self.assertNotContains(navbar, "Edit Layout")
+        self.assertContains(response, "data-layout-cancel")
+        self.assertContains(response, "Save Layout")
+        self.assertNotContains(response, "Edit Layout")
         # The drag handle must not be a natively draggable image.
         self.assertNotContains(response, "drag.svg")
 

@@ -24,10 +24,10 @@ from importlib import import_module
 
 # Third-party imports (Django)
 from django import forms
-from django.apps import apps as django_apps
 from django.forms.widgets import CheckboxInput, HiddenInput
 
 # First party imports (Horilla)
+from horilla.apps import apps as django_apps
 from horilla.extension.forms import FormExtension
 from horilla.extension.forms.registry import FORM_EXTENSION_REGISTRY
 

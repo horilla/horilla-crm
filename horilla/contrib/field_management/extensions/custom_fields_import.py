@@ -12,13 +12,16 @@ requirement overrides and custom fields.
   rewritten from ``cf_<id>`` to the field label in the downloaded file.
 """
 
+# Standard library imports
 import csv
 import io
 import logging
 
-from django.apps import apps
+# Third-party imports (other)
 from openpyxl import load_workbook
 
+# First party imports (Horilla)
+from horilla.apps import apps
 from horilla.contrib.field_management.utils.custom_fields import (
     custom_field_form_name,
     get_custom_field_definitions,

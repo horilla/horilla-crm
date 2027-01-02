@@ -21,11 +21,13 @@ monkey-patches themselves:
   seam for non-model fields).
 """
 
+# Standard library imports
 from decimal import Decimal, InvalidOperation
 
+# Third-party imports (Django)
 from django.utils.encoding import force_str
-from django.utils.translation import gettext_lazy as _
 
+# First party imports (Horilla)
 from horilla.apps import apps
 from horilla.contrib.field_management.models import (
     CustomFieldDefinition,
@@ -47,6 +49,7 @@ from horilla.contrib.field_management.utils.custom_fields import (
     safe_custom_field_label,
     save_custom_field_values,
 )
+from horilla.utils.translation import gettext_lazy as _
 
 
 def field_names_from_list(fields_list):

@@ -11,12 +11,12 @@ from dataclasses import dataclass
 
 # Third-party imports (Django)
 from django import forms
-from django.apps import apps as django_apps
-from django.db import transaction
 
 # First party imports (Horilla)
+from horilla.apps import apps as django_apps
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.utils.middlewares import get_current_request
+from horilla.db import transaction
 from horilla.urls import NoReverseMatch, Resolver404, get_resolver, resolve, reverse
 
 # Local imports

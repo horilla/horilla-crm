@@ -44,6 +44,8 @@ from horilla.contrib.field_management.hooks.filter import (
 from horilla.contrib.field_management.hooks.list import (
     attach_custom_field_values_to_objects,
 )
+
+# First party imports (Horilla)
 from horilla.extension.view import ViewExtension
 
 
@@ -341,8 +343,7 @@ class CustomFieldScheduleExportProviderExtension(ViewExtension):
 
 def _model_from_request(request):
     """Model named by a field-selection request (``content_type`` / ``model_name``)."""
-    from django.apps import apps as django_apps
-
+    from horilla.apps import apps as django_apps
     from horilla.contrib.core.models import HorillaContentType
 
     content_type_id = request.GET.get("content_type")

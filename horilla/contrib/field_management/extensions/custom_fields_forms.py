@@ -36,17 +36,14 @@ import logging
 import pkgutil
 from importlib import import_module
 
-# Third-party imports (Django)
-from django.apps import apps as django_apps
-
+# First party imports (Horilla)
+from horilla.apps import apps as django_apps
 from horilla.contrib.field_management.custom_fields_integration import (
     apply_multi_step_custom_fields,
     apply_single_form_custom_fields,
     clean_multi_step_custom_fields,
     save_with_custom_fields,
 )
-
-# First party imports (Horilla)
 from horilla.contrib.generics.forms.multi_step import HorillaMultiStepForm
 from horilla.contrib.generics.forms.single_step import HorillaModelForm
 from horilla.extension.forms import FormExtension

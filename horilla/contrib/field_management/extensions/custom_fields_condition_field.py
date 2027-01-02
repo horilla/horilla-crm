@@ -11,9 +11,6 @@ See horilla/horilla-crm#45.
 import logging
 from datetime import date, datetime
 
-from django.db.models import Q
-
-# First party imports (Horilla)
 from horilla.contrib.core.models import HorillaContentType
 from horilla.contrib.field_management.models import (
     CustomFieldDefinition,
@@ -30,6 +27,9 @@ from horilla.contrib.field_management.utils.custom_fields import (
     relative_date_bounds,
     safe_custom_field_label,
 )
+
+# First party imports (Horilla)
+from horilla.db.models import Q
 from horilla.extension.view import ViewExtension
 from horilla.utils import timezone
 from horilla.utils.translation import gettext as _

@@ -12,9 +12,10 @@ new, renamed and deleted fields, company scoping and field permissions apply
 immediately in every worker process.
 """
 
+# Standard library imports
 import logging
 
-from django.db.models import OuterRef, Subquery, TextField, Value
+# Third-party imports (Django)
 from django.db.models.functions import Replace
 
 from horilla.contrib.core.models import HorillaContentType
@@ -26,6 +27,9 @@ from horilla.contrib.field_management.utils.custom_fields import (
 )
 from horilla.contrib.reports.utils import VirtualField
 from horilla.contrib.utils.middlewares import get_current_request
+
+# First party imports (Horilla)
+from horilla.db.models import OuterRef, Subquery, TextField, Value
 from horilla.extension.view import ViewExtension
 
 logger = logging.getLogger(__name__)

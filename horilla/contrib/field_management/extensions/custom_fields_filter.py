@@ -29,13 +29,10 @@ import logging
 import pkgutil
 from importlib import import_module
 
-# Third-party imports (Django)
-from django.apps import apps as django_apps
-
+# First party imports (Horilla)
+from horilla.apps import apps as django_apps
 from horilla.contrib.field_management.hooks.filter import custom_field_row_q
 from horilla.contrib.field_management.utils.custom_fields import is_custom_field_name
-
-# First party imports (Horilla)
 from horilla.contrib.generics.filters import HorillaFilterSet
 from horilla.extension.filter import FilterExtension
 from horilla.extension.filter.registry import FILTER_EXTENSION_REGISTRY

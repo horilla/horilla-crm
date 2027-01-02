@@ -258,8 +258,10 @@ else:
         }
     }
 
-# Connection persistence for better performance
-DATABASES["default"]["CONN_MAX_AGE"] = env.int("DB_CONN_MAX_AGE", default=60)
+# Close the connection after each request. Under ASGI every request runs in its
+# own thread, so a kept connection is never used again and only fills the
+# database's max_connections. Set DB_CONN_MAX_AGE to keep them, e.g. under WSGI.
+DATABASES["default"]["CONN_MAX_AGE"] = env.int("DB_CONN_MAX_AGE", default=0)
 
 
 # Password validation

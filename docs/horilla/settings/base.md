@@ -84,7 +84,7 @@ It supports two modes:
 The sqlite default file is `BASE_DIR/db.sqlite3` (`DB_NAME`, committed default). A developer can point `DB_NAME` at another file in `.env` or `local_settings.py` instead of editing `base.py`.
 
 Also sets:
-- `CONN_MAX_AGE` based on `DB_CONN_MAX_AGE` (default `60`)
+- `CONN_MAX_AGE` based on `DB_CONN_MAX_AGE` (default `0`: under ASGI a kept connection is never reused)
 
 ## 📥 Optional settings read with defaults
 

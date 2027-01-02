@@ -5,7 +5,7 @@ Version information for the field settings app.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.7"
+__version__ = "1.0.8"
 __module_name__ = "Field Management"
 __release_date__ = ""
 __description__ = _(
@@ -14,6 +14,14 @@ __description__ = _(
     "and in what order, per company."
 )
 __icon__ = "field_management/assets/icons/field-requirement.svg"
+
+__1_0_8__ = _(
+    "List Fields opens again for a model with custom fields instead "
+    "of returning a server error. Edit Details, on the desktop and "
+    "on the phone, shows custom fields where the Details tab has "
+    "them and leaves out those removed from it. Relative date "
+    "filters on custom fields follow the user's calendar."
+)
 
 __1_0_7__ = _(
     "Custom field values are hidden from Roles and Permissions, because "

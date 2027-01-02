@@ -128,3 +128,8 @@ An applied-filter chip for a custom field uses the field's name.
 - The report detail table cannot sort by a custom-field column. Reports also
   list text and choice fields under numeric Y-axis choices.
 - Multiple Choice fields cannot group Kanban, Group By or Chart.
+
+## Changes in v1.21.1 (week of 2026-12-28)
+
+- `add_custom_fields_to_column_selector` pads each entry with an empty icon and slot, and `relabel_custom_field_pairs` keeps them, so List Fields opens for a model with custom fields.
+- `arrange_custom_field_entries` (`custom_fields_integration.py`) orders the Edit Details entries, on the desktop and on the phone, by the user's saved `details_fields` and leaves out custom fields removed from it.

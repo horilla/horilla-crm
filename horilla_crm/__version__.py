@@ -2,11 +2,23 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.29"
+__version__ = "1.11.30"
 __module_name__ = "CRM"
 __release_date__ = ""
 __description__ = _("CRM module for managing leads, contacts, and opportunities.")
 __icon__ = "assets/icons/icon2.svg"
+
+__1_11_30__ = _(
+    "Won Revenue by Month follows the user's calendar and each "
+    "point opens its own deals. Forecast dashboard cards follow the "
+    "user's calendar: a Gregorian month period reads as its Shamsi "
+    "dates when it is not a Shamsi month, and without a forecast "
+    "period the cards cover the quarter of the user's calendar. "
+    "Messages after changes to leads, lead conversion, stages, "
+    "opportunity teams and splits, big deal alerts, assignment and "
+    "scoring rules and record hierarchies follow the user's "
+    "language."
+)
 
 __1_11_29__ = _(
     "An invalid id or value shows an error instead of a server error in "

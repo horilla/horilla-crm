@@ -775,3 +775,8 @@ The scheduled export tests are no longer in core: they live in `horilla/contrib/
 - Cross-app utilities (thread local, queryset helpers): [../utils/utils.md](../utils/utils.md)
 - DateTimeFormatter: [../generics/formatting/datetime.md](../generics/formatting/datetime.md)
 - Form extensions: [../../extension/forms/inherit.md](../../extension/forms/inherit.md)
+
+## Changes in v1.21.1 (week of 2026-12-28)
+
+- The Shift Hour form narrows `assigned_users` only by a company id within the database integer range; a larger one is reported as an invalid company instead of raising `OverflowError` on SQLite.
+- Messages in the core views are translatable: pass values through `%(name)s` placeholders, not f-strings inside `_()`.

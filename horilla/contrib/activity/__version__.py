@@ -2,13 +2,19 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.25"
+__version__ = "1.11.26"
 __module_name__ = "Activity"
 __release_date__ = ""
 __description__ = _(
     "Module for tracking and managing activities such as tasks,calls, events, and emails."
 )
 __icon__ = "activity/assets/icons/activity-red.svg"
+
+__1_11_26__ = _(
+    "The messages of the activity create forms, such as a record "
+    "that no longer exists and meeting provider errors, follow the "
+    "user's language."
+)
 
 __1_11_25__ = _(
     "A non-numeric content type no longer causes a server error on the "

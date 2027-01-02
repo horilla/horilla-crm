@@ -2,13 +2,37 @@
 
 from django.utils.translation import gettext_lazy as _
 
-__version__ = "1.21.0"
+__version__ = "1.21.1"
 __module_name__ = _("Core System")
 __release_date__ = ""
 __description__ = _(
     "Core system providing authentication, configuration, utilities, and platform-level services."
 )
 __icon__ = "assets/icons/logo.png"
+
+__1_21_1__ = _(
+    "Calendar: This Week, This Month and This Year in filters, "
+    "reports and dashboard conditions, the reports' Last and Next "
+    "operators, Last 6 Months and Won Revenue by Month follow the "
+    "user's calendar, Shamsi dates are written with Latin digits, "
+    "and chart labels are translated. Messages: the ones shown "
+    "after saving, deleting, restoring or changing permissions "
+    "follow the user's language. Phone mode uses the company's "
+    "colour theme, and Edit Details keeps custom fields where the "
+    "Details tab shows them. Server: database connections close "
+    "after each request by default, a client that disconnects no "
+    "longer freezes a server process (asgiref 3.14.0), and the "
+    "Docker nginx config forwards WebSockets. Fixes: Not Equals "
+    "with several values, dashboard date windows, stacked charts "
+    "and heatmaps by user, charts that fill the window, List Fields "
+    "with custom fields, the phone login page, and pasted text in "
+    "notes. Security: a very large approver row count can no longer "
+    "hang the server, and more invalid ids (bulk export, From mail "
+    "server, multi-select fields, shift hours, WhatsApp bot rules) "
+    "show an error instead of failing. Upgrade: install the "
+    "requirements again, run collectstatic, and update a copied "
+    "nginx config."
+)
 
 __1_21_0__ = _(
     "Reviews: Review Jobs opens a full page with Details and Decision "

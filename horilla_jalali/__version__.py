@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.9"
+__version__ = "1.0.10"
 __module_name__ = _("Jalali Calendar")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,14 @@ __description__ = _(
     "Stored values stay Gregorian. Enable via local_settings.py."
 )
 __icon__ = "assets/icons/calendar-red.svg"
+
+__1_0_10__ = _(
+    "Shamsi dates are written with Latin digits in charts, lists, "
+    "history, the timeline, the calendar and the date picker. This "
+    "Week, This Month and This Year, the report Last and Next "
+    "operators and Last 6 Months follow the Shamsi calendar, and "
+    "the date picker uses the colour theme."
+)
 
 __1_0_9__ = _(
     "The Shamsi calendar also gives the Shamsi quarter (three Shamsi "

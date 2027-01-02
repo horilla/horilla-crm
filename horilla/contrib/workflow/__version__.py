@@ -2,7 +2,7 @@
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.14"
+__version__ = "1.11.15"
 __module_name__ = _("Workflow")
 __release_date__ = ""
 __description__ = _(
@@ -11,6 +11,11 @@ __description__ = _(
     "scheduled relative to record or rule dates."
 )
 __icon__ = "assets/icons/automation.svg"
+
+__1_11_15__ = _(
+    "The message after activating or deactivating a workflow rule "
+    "follows the user's language."
+)
 
 __1_11_14__ = _(
     "A negative workflow rule id shows an error on the rule navbar "

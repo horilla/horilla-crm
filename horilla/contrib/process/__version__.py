@@ -5,13 +5,20 @@ Version information for the Process Builder
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.19"
+__version__ = "1.11.20"
 __module_name__ = "Process Builder"
 __release_date__ = ""
 __description__ = _(
     "Module for managing the process, including approval processes and review processes."
 )
 __icon__ = "assets/icons/process-management.svg"
+
+__1_11_20__ = _(
+    "The number of approver rows read from an approval rule form is "
+    "limited to 100, so a very large value can no longer hang the "
+    "server. The messages after activating or deactivating approval "
+    "and review processes follow the user's language."
+)
 
 __1_11_19__ = _(
     "Review Jobs has a Review Jobs tab and a Review History tab, and a "

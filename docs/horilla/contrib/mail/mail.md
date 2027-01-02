@@ -425,3 +425,8 @@ All five views are `htmx_required` and need `core.can_view_horilla_export` (`per
 - Notifications (parallel channel): [../notifications/notifications.md](../notifications/notifications.md)
 - Generic delete flow (`HorillaSingleDeleteView`): [../generics/views/delete.md](../generics/views/delete.md)
 - CRM auto-pipeline that plugs into this app's registries: [Mail to Lead / Contact](../../../horilla_crm/leads/mail_to_lead.md), [Mail to Contact](../../../horilla_crm/contacts/mail_to_contact.md)
+
+## Changes in v1.21.1 (week of 2026-12-28)
+
+- `is_valid_mail_config` (`views/core/base.py`) returns False for a non-numeric, oversized or unknown `from_mail` id. Send, Schedule, Preview and Save as Draft check it and show "Please select a valid mail configuration."
+- Save as Draft no longer falls back to the primary server when the submitted id does not exist.

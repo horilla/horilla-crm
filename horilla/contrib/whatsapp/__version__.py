@@ -4,7 +4,7 @@ Version information for the whatsapp app
 
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 __module_name__ = "Whatsapp"
 __description__ = _(
     "WhatsApp Business messaging for records, with company accounts, "
@@ -12,6 +12,12 @@ __description__ = _(
     "automation delivery channel."
 )
 __icon__ = "whatsapp/assets/icons/whatsapp.svg"
+
+__1_0_5__ = _(
+    "Load Bot Rule shows an error for an invalid or missing "
+    "WhatsApp account instead of a server error or a modal that "
+    "stays open."
+)
 
 __1_0_4__ = _(
     "The WhatsApp tab shows on every record of a model that has one, "

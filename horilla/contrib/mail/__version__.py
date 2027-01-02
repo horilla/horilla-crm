@@ -3,13 +3,21 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.21"
+__version__ = "1.11.22"
 __module_name__ = "Mail"
 __release_date__ = ""
 __description__ = _(
     "Module for managing incoming and outgoing emails through mail servers and Outlook."
 )
 __icon__ = "assets/icons/icon1.svg"
+
+__1_11_22__ = _(
+    "An invalid From mail server shows an error on send, schedule, "
+    "preview and Save as Draft, and Save as Draft no longer falls "
+    "back to the primary server for an id that does not exist. Mail "
+    "messages follow the user's language, and a template error in "
+    "the preview is shown in red."
+)
 
 __1_11_21__ = _(
     "Mail used from a record (compose, send, schedule, reschedule, "

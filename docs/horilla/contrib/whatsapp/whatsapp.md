@@ -83,3 +83,7 @@ The models carry a "WhatsApp" prefix in `verbose_name` and `verbose_name_plural`
 Nodes and edges have no permissions of their own: the node and edge delete views set `check_delete_permission = False` and rely on the rule's change permission.
 
 Validation: the account form requires phone number id, display phone number, business account id, access token, webhook verify token and app secret; on edit the stored secrets stay required but a blank submit keeps the stored value. A rule has one start node: once it has one, the Start checkbox is removed from the node form for other nodes. An edge is rejected when it would create a loop (target already leads back to the source, or is the source).
+
+## Changes in v1.21.1 (week of 2026-12-28)
+
+- Load Bot Rule treats a non-numeric or oversized account id as no account: it shows "Please select a valid WhatsApp account." and answers 200, so HTMX closes the modal and shows the toast.

@@ -454,3 +454,7 @@ Result:
 - A single selected id is wrapped into a list; ids beyond the 64-bit range are dropped.
 - An export with no matching records reports "No matching records found to export.".
 - Unexpected errors are logged with the traceback.
+
+## Changes in v1.21.1 (week of 2026-12-28)
+
+- `handle_bulk_export_post` converts each id in `record_ids` with the primary key's `to_python` before querying. An invalid value shows "Invalid data for the selected records."

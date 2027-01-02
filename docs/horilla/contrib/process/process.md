@@ -133,3 +133,8 @@ Structured **review cycles** (360 / performance-style) with configurable rules, 
 
 - Generics detail tabs embedding process widgets: [../generics/views/detail_tabs.md](../generics/views/detail_tabs.md)
 - Permission registry concepts: [../core/Registry/permission_registry.md](../core/Registry/permission_registry.md)
+
+## Changes in v1.21.1 (week of 2026-12-28)
+
+- Approval rule forms read `steps-TOTAL_FORMS` through `posted_step_count` (`approvals/forms.py`), which limits it to 0..`MAX_APPROVER_STEPS` (100). Use it wherever the posted row count drives a loop.
+- Activate and deactivate messages of approval and review processes are translatable, one message per state.

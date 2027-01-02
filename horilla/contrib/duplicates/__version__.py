@@ -3,13 +3,18 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.18"
+__version__ = "1.11.19"
 __module_name__ = "Duplicate Control"
 __release_date__ = ""
 __description__ = _(
     "Module for detecting potential duplicate records and supporting merge workflows."
 )
 __icon__ = "duplicates/assets/icons/clone.svg"
+
+__1_11_19__ = _(
+    "The message after activating or deactivating a duplicate rule "
+    "follows the user's language."
+)
 
 __1_11_18__ = _(
     "An invalid module shows an error in the condition field pickers, "

@@ -8,11 +8,21 @@ application registry and UI.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.18"
+__version__ = "1.11.19"
 __module_name__ = "Dashboards"
 __release_date__ = ""
 __description__ = _("Module for building and customizing interactive dashboards.")
 __icon__ = "dashboard/assets/icons/icon6.svg"
+
+__1_11_19__ = _(
+    "A Not Equals condition with several values excludes each of "
+    "them. A component with a date window opens the records it "
+    "counted. This Week, Month and Year and Last 6 Months follow "
+    "the user's calendar. A stacked chart or heatmap grouped by a "
+    "user shows names and no longer repeats a series. Chart labels "
+    "are translated. A dashboard page opens without first working "
+    "out every KPI and chart."
+)
 
 __1_11_18__ = _(
     "Chart periods follow the user's calendar: the weeks, months, "

@@ -5,13 +5,20 @@ Version and metadata information for the theme module.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.9"
+__version__ = "1.11.10"
 __module_name__ = "Theme Manager"
 __release_date__ = ""
 __description__ = _(
     "Module providing customizable color themes and UI personalization."
 )
 __icon__ = "theme/assets/icons/theme.svg"
+
+__1_11_10__ = _(
+    "The company's colour theme applies to the phone pages and the "
+    "phone sign-in page, and stylesheets can use it through "
+    "--theme-accent. The login page reads the theme colour shades "
+    "correctly."
+)
 
 __1_11_9__ = _(
     "The color theme model is hidden from Roles and Permissions, "

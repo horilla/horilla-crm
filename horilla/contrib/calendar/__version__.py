@@ -8,11 +8,15 @@ application registry and UI.
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.17"
+__version__ = "1.11.18"
 __module_name__ = "Calendar"
 __release_date__ = ""
 __description__ = _("Module for managing calendar events and schedules.")
 __icon__ = "assets/icons/calendar-red.svg"
+
+__1_11_18__ = _(
+    "The error and warning messages on the calendar page follow the " "user's language."
+)
 
 __1_11_17__ = _(
     "Custom calendars need no permission: every user can create, edit "

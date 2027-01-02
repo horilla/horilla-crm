@@ -3,13 +3,19 @@
 # First party imports (Horilla)
 from horilla.utils.translation import gettext_lazy as _
 
-__version__ = "1.11.21"
+__version__ = "1.11.22"
 __module_name__ = "Reports"
 __release_date__ = ""
 __description__ = _(
     "Module for creating and customizing reports across all system modules."
 )
 __icon__ = "reports/assets/icons/icon5.svg"
+
+__1_11_22__ = _(
+    "The This, Last and Next date operators follow the user's "
+    "calendar, chart labels are translated, and the message for a "
+    "report that no longer exists follows the user's language."
+)
 
 __1_11_21__ = _(
     "Report folders follow the Report permissions, and moving a report "

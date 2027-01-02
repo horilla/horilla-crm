@@ -469,3 +469,7 @@ to activate advanced behavior.
 ## Summary
 
 `HorillaModelForm` is the comprehensive single-step form base for Horilla generics. It blends permission-aware field shaping, dynamic condition support, robust FK/M2M select validation, date/time widget normalization, and file-state persistence into one reusable form class used across create/update/duplicate flows.
+
+## Changes in v1.21.1 (week of 2026-12-28)
+
+- A tampered multi-select value (such as `abc`) no longer stops the multi-select widget from being set up: the widget is still replaced and field validation reports the error, so the whole queryset is not read on render.

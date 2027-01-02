@@ -5,20 +5,23 @@ Tests for the activity app
 # Standard library imports
 from datetime import timedelta
 
-# Third-party imports (Django)
+# Third-party imports (other)
 from auditlog.models import LogEntry
+
+# Third-party imports (Django)
 from django.contrib.auth.signals import user_logged_in
 from django.test import TestCase
-from django.urls import reverse
 from login_history.models import post_login
 
-# First party imports (Horilla)
 from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.models import Company
 from horilla.contrib.generics.templatetags.horilla_tags.history_display import (
     create_status_display,
     create_type_display,
 )
+
+# First party imports (Horilla)
+from horilla.urls import reverse
 from horilla.utils import timezone
 from horilla.utils.translation import override
 

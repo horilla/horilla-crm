@@ -8,6 +8,7 @@ automation stores the selected channel keys comma-separated, in
 ``get_delivery_channels()`` order (mail, notification, then the rest).
 """
 
+# Standard library imports
 import ast
 import importlib
 import re
@@ -15,12 +16,15 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+# Third-party imports (Django)
 from django.contrib.auth.signals import user_logged_in
-from django.db import models
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.test.utils import isolate_apps
+
+# Third-party imports (other)
 from login_history.models import post_login
 
+# First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.models import Company, HorillaContentType
@@ -33,6 +37,7 @@ from horilla.contrib.mail.models import (
 from horilla.contrib.notifications.delivery import NotificationChannel
 from horilla.contrib.notifications.models import Notification, NotificationTemplate
 from horilla.core.exceptions import ValidationError
+from horilla.db import models
 from horilla.registry.delivery import (
     ADDRESS_PHONE,
     DeliveryChannel,
@@ -44,6 +49,7 @@ from horilla.registry.delivery import (
 )
 from horilla.urls import reverse
 
+# Local imports
 from .forms import DeliveryChannelsField
 from .methods import execute_automation
 from .models import (

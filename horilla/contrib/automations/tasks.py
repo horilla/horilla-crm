@@ -11,25 +11,23 @@ This module provides background tasks for:
 import logging
 from datetime import timedelta
 
-# Third-party imports (Django)
+# Third-party imports (other)
 from celery import shared_task
 from dateutil.relativedelta import relativedelta
-from django.db import models
 
+# First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.core.models import Company, HorillaContentType
 from horilla.contrib.utils.middlewares import _thread_local
-
-# First party imports (Horilla)
+from horilla.db import models
 from horilla.utils import timezone
 
+# Local imports
 from .methods import (
     evaluate_automation_conditions,
     execute_automation,
     trigger_automations,
 )
-
-# Local imports
 from .models import AutomationRunLog, HorillaAutomation
 
 logger = logging.getLogger(__name__)

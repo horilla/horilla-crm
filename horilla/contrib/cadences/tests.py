@@ -8,19 +8,21 @@ from unittest import mock
 
 # Third-party imports (Django)
 from django.contrib.auth.signals import user_logged_in
-from django.db import connection, models
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.test.utils import CaptureQueriesContext, isolate_apps
+
+# Third-party imports (other)
 from login_history.models import post_login
 
 # First party imports (Horilla)
-import horilla.registry.delivery as delivery_registry
 from horilla.auth.models import User
 from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.models import Company, HorillaContentType
 from horilla.contrib.keys.models import ShortcutKey
 from horilla.contrib.notifications.models import Notification, NotificationTemplate
 from horilla.core.exceptions import ValidationError
+from horilla.db import connection, models
+from horilla.registry import delivery as delivery_registry
 from horilla.registry.delivery import (
     ADDRESS_PHONE,
     DeliveryChannel,

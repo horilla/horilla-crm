@@ -4,7 +4,6 @@ Forms for the automations app
 
 # Third-party imports (Django)
 from django import forms
-from django.core.exceptions import ValidationError
 
 # First party imports (Horilla)
 from horilla.apps import apps
@@ -13,6 +12,7 @@ from horilla.contrib.generics.forms import HorillaModelForm, HorillaSelect
 from horilla.contrib.generics.forms.condition_fields import get_model_field_choices
 from horilla.contrib.mail.models import HorillaMailConfiguration
 from horilla.contrib.utils.middlewares import get_active_company
+from horilla.core.exceptions import ValidationError
 from horilla.db import models
 from horilla.registry.delivery import get_delivery_channel, get_delivery_channels
 from horilla.urls import reverse_lazy

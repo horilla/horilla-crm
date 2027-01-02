@@ -2,12 +2,14 @@
 Tests for the calls app
 """
 
-# Third-party imports (Django)
 from unittest.mock import patch
 
+# Third-party imports (Django)
 from django.contrib.messages.storage.fallback import FallbackStorage
-from django.http import QueryDict
 from django.test import RequestFactory, SimpleTestCase, TestCase
+
+# First party imports (Horilla)
+from horilla.web import QueryDict
 
 # Local imports
 from .forms import CallAccessRolesForm, CallAccessUsersForm, CallProviderForm

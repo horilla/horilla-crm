@@ -9,8 +9,8 @@ from operator import or_
 # Third-party imports (Django)
 from django.db import DataError
 from django.db.models.functions import Concat
-from django.http import Http404
 
+# First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.activity.models import Activity
 from horilla.contrib.core.utils import get_allowed_user_ids
@@ -27,10 +27,8 @@ from horilla.utils.decorators import (
     permission_required_or_denied,
 )
 from horilla.utils.translation import gettext_lazy as _
-
-# First party imports (Horilla)
 from horilla.views.generic import TemplateView
-from horilla.web import RedirectResponse
+from horilla.web import Http404, RedirectResponse
 
 # Local imports
 from ..models import Cadence, CadenceFollowUp

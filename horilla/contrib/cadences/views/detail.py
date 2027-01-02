@@ -4,15 +4,11 @@
 from functools import cached_property
 from urllib.parse import urlparse
 
-# Third-party imports (Django)
-from django.utils.html import escape
-
+# First party imports (Horilla)
 from horilla.auth.mixins import LoginRequiredMixin
 from horilla.contrib.generics.views import HorillaNavView
 from horilla.contrib.generics.views.details import HorillaDetailView
 from horilla.db.models import Count
-
-# First party imports (Horilla)
 from horilla.urls import reverse, reverse_lazy
 from horilla.utils.choices import ACTIVITY_STATUS_CHOICES
 from horilla.utils.decorators import (
@@ -20,6 +16,7 @@ from horilla.utils.decorators import (
     method_decorator,
     permission_required_or_denied,
 )
+from horilla.utils.html import escape
 from horilla.utils.translation import gettext_lazy as _
 
 # Local imports

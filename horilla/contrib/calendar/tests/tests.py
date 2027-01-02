@@ -12,16 +12,15 @@ from unittest import mock
 # Third-party imports (Django)
 from django.contrib.auth.models import Permission
 from django.contrib.auth.signals import user_logged_in, user_logged_out
-from django.http import QueryDict
 from django.test import RequestFactory, TestCase
 from django.test.utils import CaptureQueriesContext
+
+# Third-party imports (other)
 from login_history.models import post_login, post_logout
 
 # First party imports (Horilla)
 from horilla.auth.models import User
 from horilla.contrib.activity.models import Activity
-
-# Local imports
 from horilla.contrib.calendar import views
 from horilla.contrib.calendar.forms import CustomCalendarForm
 from horilla.contrib.calendar.models import (
@@ -35,6 +34,7 @@ from horilla.db import connection
 from horilla.registry.feature import FEATURE_REGISTRY
 from horilla.urls import reverse
 from horilla.utils import timezone
+from horilla.web import QueryDict
 
 
 class CalendarEventsTestBase(TestCase):
